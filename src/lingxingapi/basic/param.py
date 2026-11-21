@@ -39,8 +39,8 @@ class RenameSeller(Parameter):
 class RenameSellers(Parameter):
     """将单项或非空 list/tuple 的改名参数归一化为原生字典列表。"""
 
-    renames: list = Field(
-        description="修改店铺名称参数列表",
+    renames: list[object] = Field(
+        description="修改店铺名称参数列表 [原参数 'sid_name_list']",
         examples=[[{"name": "sample-1", "sid": 10041}]],
         # - - - - - - - - - -
         alias="sid_name_list",
@@ -49,9 +49,7 @@ class RenameSellers(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("renames", mode="before")
     @classmethod
-    def _validate_renames(
-        cls: type[RenameSellers], v: object
-    ) -> list[dict[str, int | str]]:
+    def _validate_renames(cls, v: object) -> list[dict[str, int | str]]:
         """逐项校验改名参数，保持输入顺序并生成请求字典。
 
         Args:
@@ -87,7 +85,7 @@ class ExchangeRate(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("date", mode="before")
     @classmethod
-    def _validate_date(cls: type[ExchangeRate], v: object) -> str:
+    def _validate_date(cls, v: object) -> str:
         """沿用日期解析器的默认规则，将日期格式化为年月。
 
         Args:
@@ -113,13 +111,13 @@ class EditExchangeRate(Parameter):
         examples=["2016-12"],
     )
     currency_code: CurrencyCode = Field(
-        description='货币代码, 如 "CNY", "USD", "EUR"',
+        description='货币代码, 如 "CNY", "USD", "EUR" [原参数 \'code\']',
         examples=["VND"],
         # - - - - - - - - - -
         alias="code",
     )
     user_rate: str = Field(
-        description="用户自定义汇率 (对比人民币, 如: 7.2008000000), 最多支持10位小数",
+        description="用户自定义汇率 (对比人民币, 如: 7.2008000000), 最多支持10位小数 [原参数 'my_rate']",
         examples=["0.0003000000"],
         # - - - - - - - - - -
         alias="my_rate",
@@ -128,7 +126,7 @@ class EditExchangeRate(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("date", mode="before")
     @classmethod
-    def _validate_date(cls: type[EditExchangeRate], v: object) -> str:
+    def _validate_date(cls, v: object) -> str:
         """拒绝 None，沿用日期解析器默认规则提取年月。
 
         Args:
@@ -145,7 +143,7 @@ class EditExchangeRate(Parameter):
 
     @field_validator("user_rate", mode="before")
     @classmethod
-    def _validate_user_rate(cls: type[EditExchangeRate], v: object) -> str:
+    def _validate_user_rate(cls, v: object) -> str:
         """校验原始汇率，按当前 Decimal context 量化并保留其字符串表示。
 
         Args:

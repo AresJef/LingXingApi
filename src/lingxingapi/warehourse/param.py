@@ -2,13 +2,13 @@
 from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
-from lingxingapi.base.param import PageOffestAndLength
+from lingxingapi.base.param import PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 
 
 # 仓库 - 仓库设置 ----------------------------------------------------------------------------------------------------------------
 # . Warehouses
-class Warehouses(PageOffestAndLength):
+class Warehouses(PageOffsetAndLength):
     """查询仓库参数"""
 
     # 仓库类型 (1: 本地仓, 3: 海外仓, 4: 亚马逊平台仓, 6: AWD仓 | 默认: 1)
@@ -20,7 +20,7 @@ class Warehouses(PageOffestAndLength):
 
 
 # . Warehouse Bins
-class WarehouseBins(PageOffestAndLength):
+class WarehouseBins(PageOffsetAndLength):
     """查询仓库货架(仓位)参数"""
 
     # 仓库IDs (多个ID用逗号分隔)
@@ -56,7 +56,7 @@ class WarehouseBins(PageOffestAndLength):
 
 # 仓库 - 库存&流水 ---------------------------------------------------------------------------------------------------------------
 # . FBA Inventory
-class FbaInventory(PageOffestAndLength):
+class FbaInventory(PageOffsetAndLength):
     """查询FBA库存参数"""
 
     # 领星店铺ID (多个ID用逗号分隔)
@@ -71,7 +71,7 @@ class FbaInventory(PageOffestAndLength):
 
 
 # . FBA Inventory Detail
-class FbaInventoryDetails(PageOffestAndLength):
+class FbaInventoryDetails(PageOffsetAndLength):
     """查询FBA库存详情参数"""
 
     # fmt: off
@@ -139,7 +139,7 @@ class FbaInventoryDetails(PageOffestAndLength):
 
 
 # . AWD Inventory
-class AwdInventory(PageOffestAndLength):
+class AwdInventory(PageOffsetAndLength):
     """查询AWD仓库库存参数"""
 
     # 搜索字段 ('msku', 'lsku', 'fnsku', 'product_name', 'asin', 'parent_asin', 'spu', 'spu_name')
@@ -207,7 +207,7 @@ class AwdInventory(PageOffestAndLength):
 
 
 # . Seller Inventory
-class SellerInventory(PageOffestAndLength):
+class SellerInventory(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存参数"""
 
     # 仓库IDs (多个ID用逗号分隔)
@@ -226,7 +226,7 @@ class SellerInventory(PageOffestAndLength):
 
 
 # . Seller Inventory Bin
-class SellerInventoryBins(PageOffestAndLength):
+class SellerInventoryBins(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存货架(仓位)参数"""
 
     # 仓库IDs (多个ID用逗号分隔)
@@ -254,7 +254,7 @@ class SellerInventoryBins(PageOffestAndLength):
 
 
 # . Seller Inventory Batch
-class SellerInventoryBatches(PageOffestAndLength):
+class SellerInventoryBatches(PageOffsetAndLength):
     """查询卖家(本地/海外)仓库出入库批次参数"""
 
     # fmt: off
@@ -317,7 +317,7 @@ class SellerInventoryBatches(PageOffestAndLength):
 
 
 # . Seller Inventory Records
-class SellerInventoryRecords(PageOffestAndLength):
+class SellerInventoryRecords(PageOffsetAndLength):
     """查询卖家(本地/海外)仓库出入库批次记录参数"""
 
     # 搜索字段
@@ -376,7 +376,7 @@ class SellerInventoryRecords(PageOffestAndLength):
 
 
 # . Seller Inventory Operations
-class SellerInventoryOperations(PageOffestAndLength):
+class SellerInventoryOperations(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存操作流水参数"""
 
     # 仓库IDs (多个ID用逗号分隔)
@@ -452,7 +452,7 @@ class SellerInventoryOperations(PageOffestAndLength):
 
 
 # . Seller Inventory Bin Records
-class SellerInventoryBinRecords(PageOffestAndLength):
+class SellerInventoryBinRecords(PageOffsetAndLength):
     """查询卖家(本地/海外)仓库货架(仓位)出入流水参数"""
 
     # 仓库IDs (多个ID用逗号分隔)

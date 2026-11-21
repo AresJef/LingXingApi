@@ -287,13 +287,13 @@ class AsyncSshSocksTunnel:
 
         :param config: 已通过 Pydantic 校验的隧道配置。
         """
-        self.config = config
+        self.config: AsyncSshSocksTunnelConfig = config
 
         self.conn: asyncssh.SSHClientConnection | None = None
         self.listener: asyncssh.SSHListener | None = None
 
         self._local_port: int | None = None
-        self._lock = asyncio.Lock()
+        self._lock: asyncio.Lock = asyncio.Lock()
 
     async def __aenter__(self) -> Self:
         """进入异步上下文并启动隧道。

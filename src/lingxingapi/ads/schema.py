@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Any
+from typing import Optional
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base.schema import ResponseV1, ResponseV1Token
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
@@ -183,7 +183,7 @@ class SpCampaign(BaseModel):
         description="每日预算",
         examples=[5.0],
     )
-    last_over_budget_at: str | None = Field(
+    last_over_budget_at: Optional[str] = Field(
         description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
@@ -388,7 +388,7 @@ class SpProduct(BaseModel):
         description="商品ASIN",
         examples=["A00A0AAAA4"],
     )
-    msku: str = Field(
+    msku: StrOrNone2Blank = Field(
         description="亚马逊SKU [原字段 'sku']",
         examples=["000aaAA 000CY"],
         # - - - - - - - - - -
@@ -835,7 +835,7 @@ class SbCampaign(BaseModel):
         description="广告预算类型",
         examples=["daily"],
     )
-    last_over_budget_at: str | None = Field(
+    last_over_budget_at: Optional[str] = Field(
         description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
@@ -996,7 +996,7 @@ class SbCreativeSubpage(BaseModel):
     """SB 广告创意子页面配置"""
 
     asin: StrOrNone2Blank = Field(
-        description="子页面ASIN [原字段 'asin']",
+        description="子页面ASIN",
         examples=["A0000AAADB"],
         # - - - - - - - - - -
         default=None,
@@ -1040,13 +1040,13 @@ class SbCreativeConfig(BaseModel):
         # - - - - - - - - - -
         validation_alias="creativeVersion",
     )
-    asins: list[str] | None = Field(
+    asins: Optional[list[str]] = Field(
         description="广告创意 ASIN 列表",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -
         default=None,
     )
-    asin_excluded: list[str] | None = Field(
+    asin_excluded: Optional[list[str]] = Field(
         description="广告创意排除 ASIN 列表 [原字段 'asinExclusions']",
         examples=[["A0A0A0AAJN"]],
         # - - - - - - - - - -
@@ -1091,7 +1091,7 @@ class SbCreativeConfig(BaseModel):
         # - - - - - - - - - -
         default=None,
     )
-    headlines: list[str] | None = Field(
+    headlines: Optional[list[str]] = Field(
         description="头条列表",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
@@ -1104,7 +1104,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="originalHeadline",
     )
-    headlines_original: list[str] | None = Field(
+    headlines_original: Optional[list[str]] = Field(
         description="原始头条列表 [原字段 'originalHeadlines']",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
@@ -1129,7 +1129,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="customImageUrl",
     )
-    custom_images: list[SbCreativeCustomImage] | None = Field(
+    custom_images: Optional[list[SbCreativeCustomImage]] = Field(
         description="图片素材列表 [原字段 'customImages']",
         examples=[
             [
@@ -1143,21 +1143,21 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="customImages",
     )
-    optimize_properties: list[str] | None = Field(
+    optimize_properties: Optional[list[str]] = Field(
         description="优化属性列表 [原字段 'creativePropertiesToOptimize']",
         examples=[["HEADLINE"]],
         # - - - - - - - - - -
         default=None,
         validation_alias="creativePropertiesToOptimize",
     )
-    video_asset_ids: list[str] | None = Field(
+    video_asset_ids: Optional[list[str]] = Field(
         description="视频素材ID列表 [原字段 'videoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
         default=None,
         validation_alias="videoAssetIds",
     )
-    video_original_asset_ids: list[str] | None = Field(
+    video_original_asset_ids: Optional[list[str]] = Field(
         description="原始素材ID列表 [原字段 'originalVideoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
@@ -1171,7 +1171,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="collectionType",
     )
-    subpages: list[SbCreativeSubpage] | None = Field(
+    subpages: Optional[list[SbCreativeSubpage]] = Field(
         description="子页面列表",
         examples=[
             [
@@ -1285,7 +1285,7 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         validation_alias="creative",
     )
-    video_creatives: list[Any] = Field(
+    video_creatives: list[object] = Field(
         description="视频创意列表",
         examples=[
             [
@@ -1303,7 +1303,7 @@ class SbCreative(BaseModel):
             ]
         ],
     )
-    landing_page: SbCreativeLandingPage | None = Field(
+    landing_page: Optional[SbCreativeLandingPage] = Field(
         description="广告创意着陆页",
         examples=[
             {
@@ -1314,7 +1314,7 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         default=None,
     )
-    asins: list[str] | None = Field(
+    asins: Optional[list[str]] = Field(
         description="广告创意 ASIN 列表 [原字段 'asin']",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -
@@ -1798,7 +1798,7 @@ class SdCampaign(BaseModel):
         description="预算类型",
         examples=["daily"],
     )
-    last_over_budget_at: str | None = Field(
+    last_over_budget_at: Optional[str] = Field(
         description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
@@ -3401,7 +3401,7 @@ class SpTargetReport(BaseModel):
         validation_alias="targeting_type",
     )
     expression: StrOrNone2Blank = Field(
-        description="自动投放/手动商品投放表达式 (JSON 字符串)",
+        description="自动投放/手动商品投放表达式 (JSON 字符串) [原字段 'targeting_expression']",
         examples=[
             '"[{\\"type\\": \\"asinExpandedFrom\\", \\"value\\": \\"0000000001\\"}]"'
         ],
@@ -3855,6 +3855,7 @@ class SbCampaignReport(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: int = Field(
@@ -3864,6 +3865,7 @@ class SbCampaignReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -3877,6 +3879,7 @@ class SbCampaignReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -3890,6 +3893,7 @@ class SbCampaignReport(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[38.99],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: float = Field(
@@ -3908,7 +3912,6 @@ class SbCampaignReport(BaseModel):
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbCampaignReports(ResponseV1Token):
@@ -3975,6 +3978,7 @@ class SbCampaignHour(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     units: int = Field(
@@ -3988,6 +3992,7 @@ class SbCampaignHour(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     ctr: FloatOrNone2Zero = Field(
@@ -4071,6 +4076,7 @@ class SbPlacementReprot(BaseModel):
     placement: str = Field(
         description='广告投放位置 [原字段 "placement_type"]',
         examples=["Other on-Amazon"],
+        # - - - - - - - - - -
         validation_alias="placement_type",
     )
     creative_type: str = Field(
@@ -4100,6 +4106,7 @@ class SbPlacementReprot(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -4113,6 +4120,7 @@ class SbPlacementReprot(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -4130,38 +4138,43 @@ class SbPlacementReprot(BaseModel):
     brand_searches: IntOrNone2Zero = Field(
         description='品牌搜索次数 [原字段 "branded_searches"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="branded_searches",
     )
     video_25pct_views: IntOrNone2Zero = Field(
         description='视频广告播放25%次数 [原字段 "videofirstquartileviews"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="videofirstquartileviews",
     )
     video_50pct_views: IntOrNone2Zero = Field(
         description='视频广告播放50%次数 [原字段 "videomidpointviews"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="videomidpointviews",
     )
     video_75pct_views: IntOrNone2Zero = Field(
         description='视频广告播放75%次数 [原字段 "videothirdquartileviews"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="videothirdquartileviews",
     )
     video_5sec_views: IntOrNone2Zero = Field(
         description='视频广告播放5秒次数 [原字段 "video5secondviews"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video5secondviews",
     )
     video_5sec_view_rate: FloatOrNone2Zero = Field(
         description='视频广告播放5秒观看率 [原字段 "video5secondviewrate"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="video5secondviewrate",
     )
     report_date: str = Field(
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbPlacementReports(ResponseV1Token):
@@ -4236,6 +4249,7 @@ class SbPlacementHour(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     units: int = Field(
@@ -4249,6 +4263,7 @@ class SbPlacementHour(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     ctr: FloatOrNone2Zero = Field(
@@ -4353,6 +4368,7 @@ class SbAdGroupReport(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: int = Field(
@@ -4362,6 +4378,7 @@ class SbAdGroupReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -4375,6 +4392,7 @@ class SbAdGroupReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -4388,6 +4406,7 @@ class SbAdGroupReport(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[38.99],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: float = Field(
@@ -4406,7 +4425,6 @@ class SbAdGroupReport(BaseModel):
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbAdGroupReports(ResponseV1Token):
@@ -4458,6 +4476,7 @@ class SbAdGroupHour(BaseModel):
     ad_group_id: int = Field(
         description='广告组ID [原字段 "group_id"]',
         examples=[600000000000239],
+        # - - - - - - - - - -
         validation_alias="group_id",
     )
     cost: float = Field(
@@ -4479,6 +4498,7 @@ class SbAdGroupHour(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     units: int = Field(
@@ -4492,6 +4512,7 @@ class SbAdGroupHour(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     ctr: FloatOrNone2Zero = Field(
@@ -4580,6 +4601,7 @@ class SbCreativeReport(BaseModel):
     creative_id: int = Field(
         description='广告创意ID [原字段 "ad_creative_id"]',
         examples=[500000000000010],
+        # - - - - - - - - - -
         validation_alias="ad_creative_id",
     )
     cost: float = Field(
@@ -4601,6 +4623,7 @@ class SbCreativeReport(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: int = Field(
@@ -4610,6 +4633,7 @@ class SbCreativeReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -4623,6 +4647,7 @@ class SbCreativeReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -4636,6 +4661,7 @@ class SbCreativeReport(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[38.99],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: float = Field(
@@ -4654,7 +4680,6 @@ class SbCreativeReport(BaseModel):
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbCreativeReports(ResponseV1Token):
@@ -4735,6 +4760,7 @@ class SbKeywordReport(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: int = Field(
@@ -4744,6 +4770,7 @@ class SbKeywordReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -4757,6 +4784,7 @@ class SbKeywordReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -4770,6 +4798,7 @@ class SbKeywordReport(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: float = Field(
@@ -4780,7 +4809,6 @@ class SbKeywordReport(BaseModel):
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbKeywordReports(ResponseV1Token):
@@ -4836,6 +4864,7 @@ class SbKeywordQueryReport(BaseModel):
     query_text: str = Field(
         description='用户使用搜索词 [原字段 "query"]',
         examples=["aaa aaaaaaaaaa aaa aa aaaaaaaq"],
+        # - - - - - - - - - -
         validation_alias="query",
     )
     cost: float = Field(
@@ -4857,6 +4886,7 @@ class SbKeywordQueryReport(BaseModel):
     direct_orders: IntOrNone2Zero = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: IntOrNone2Zero = Field(
@@ -4866,6 +4896,7 @@ class SbKeywordQueryReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -4883,6 +4914,7 @@ class SbKeywordQueryReport(BaseModel):
     direct_sales: FloatOrNone2Zero = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: FloatOrNone2Zero = Field(
@@ -4892,36 +4924,43 @@ class SbKeywordQueryReport(BaseModel):
     video_25pct_views: IntOrNone2Zero = Field(
         description='视频广告播放25%次数 [原字段 "video_first_quartile_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_first_quartile_views",
     )
     video_50pct_views: IntOrNone2Zero = Field(
         description='视频广告播放50%次数 [原字段 "video_midpoint_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_midpoint_views",
     )
     video_75pct_views: IntOrNone2Zero = Field(
         description='视频广告播放75%次数 [原字段 "video_third_quartile_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_third_quartile_views",
     )
     video_100pct_views: IntOrNone2Zero = Field(
         description='视频广告播放100%次数 [原字段 "video_complete_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_complete_views",
     )
     video_5sec_views: IntOrNone2Zero = Field(
         description='视频广告播放5秒次数 [原字段 "video_5_second_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_5_second_views",
     )
     video_5sec_view_rate: FloatOrNone2Zero = Field(
         description='视频广告播放5秒观看率 [原字段 "video_5_second_view_rate"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="video_5_second_view_rate",
     )
     video_unmutes: IntOrNone2Zero = Field(
-        description='视频广告静音取消次数 [原字段 "video_unmutes"]',
+        description='视频广告静音取消次数',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_unmutes",
     )
     report_date: str = Field(
@@ -4931,18 +4970,19 @@ class SbKeywordQueryReport(BaseModel):
     keyword_id: int = Field(
         description='关键词ID [原字段 "target_id"]',
         examples=[40000000000059],
+        # - - - - - - - - - -
         validation_alias="target_id",
     )
     keyword_text: StrOrNone2Blank = Field(
         description='关键词文本 [原字段 "target_text"]',
         examples=["aaa aaaaaaaaa aaa aa aaaaacc"],
+        # - - - - - - - - - -
         validation_alias="target_text",
     )
     match_type: StrOrNone2Blank = Field(
         description="关键词匹配类型",
         examples=["exact"],
     )
-    # fmt: on
 
 
 class SbKeywordQueryReports(ResponseV1Token):
@@ -5041,6 +5081,7 @@ class SbKeywordPlacementReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -5062,6 +5103,7 @@ class SbKeywordPlacementReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: IntOrNone2Zero = Field(
@@ -5151,6 +5193,7 @@ class SbTargetReport(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     new_to_brand_orders: int = Field(
@@ -5160,6 +5203,7 @@ class SbTargetReport(BaseModel):
     new_to_brand_order_pct: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
@@ -5173,6 +5217,7 @@ class SbTargetReport(BaseModel):
     direct_units: IntOrNone2Zero = Field(
         description='直接广告成交商品件数 [原字段 "same_units"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_units",
     )
     new_to_brand_units: int = Field(
@@ -5186,6 +5231,7 @@ class SbTargetReport(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[22.89],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     new_to_brand_sales: float = Field(
@@ -5196,7 +5242,6 @@ class SbTargetReport(BaseModel):
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbTargetReports(ResponseV1Token):
@@ -5252,6 +5297,7 @@ class SbTargetQueryReport(BaseModel):
     query_text: str = Field(
         description='用户使用搜索词 [原字段 "query"]',
         examples=["aaaaaaaaaaaaaaa aaaal"],
+        # - - - - - - - - - -
         validation_alias="query",
     )
     cost: float = Field(
@@ -5281,11 +5327,13 @@ class SbTargetQueryReport(BaseModel):
     click_order_units: IntOrNone2Zero = Field(
         description='点击归因成交商品件数 [原字段 "units_ordered"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="units_ordered",
     )
     view_order_units: IntOrNone2Zero = Field(
         description='浏览后归因成交商品件数 [原字段 "view_units_ordered"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="view_units_ordered",
     )
     sales: float = Field(
@@ -5299,46 +5347,55 @@ class SbTargetQueryReport(BaseModel):
     video_25pct_views: IntOrNone2Zero = Field(
         description='视频广告播放25%次数 [原字段 "video_first_quartile_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_first_quartile_views",
     )
     video_50pct_views: IntOrNone2Zero = Field(
         description='视频广告播放50%次数 [原字段 "video_midpoint_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_midpoint_views",
     )
     video_75pct_views: IntOrNone2Zero = Field(
         description='视频广告播放75%次数 [原字段 "video_third_quartile_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_third_quartile_views",
     )
     video_100pct_views: IntOrNone2Zero = Field(
         description='视频广告播放100%次数 [原字段 "video_complete_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_complete_views",
     )
     video_5sec_views: IntOrNone2Zero = Field(
         description='视频广告播放5秒次数 [原字段 "video_5_second_views"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_5_second_views",
     )
     video_5sec_view_rate: FloatOrNone2Zero = Field(
         description='视频广告播放5秒观看率 [原字段 "video_5_second_view_rate"]',
         examples=[0.0],
+        # - - - - - - - - - -
         validation_alias="video_5_second_view_rate",
     )
     video_unmutes: IntOrNone2Zero = Field(
-        description='视频广告静音取消次数 [原字段 "video_unmutes"]',
+        description='视频广告静音取消次数',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="video_unmutes",
     )
     add_to_cart_times: IntOrNone2Zero = Field(
         description='加入购物车次数 [原字段 "add_to_list"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="add_to_list",
     )
     click_add_to_cart_times: IntOrNone2Zero = Field(
         description='通过点击加入购物次数 [原字段 "add_to_list_from_clicks"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="add_to_list_from_clicks",
     )
     report_date: str = Field(
@@ -5356,9 +5413,9 @@ class SbTargetQueryReport(BaseModel):
     is_asin_target: int = Field(
         description='是否为 ASIN 商品投放 (1: 是, 0: 否) [原字段 "is_asin"]',
         examples=[0],
+        # - - - - - - - - - -
         validation_alias="is_asin",
     )
-    # fmt: on
 
 
 class SbTargetQueryReports(ResponseV1Token):
@@ -5417,6 +5474,7 @@ class SbTargetingHour(BaseModel):
     ad_group_id: IntOrNone2Zero = Field(
         description='广告组ID [原字段 "group_id"]',
         examples=[600000000000243],
+        # - - - - - - - - - -
         validation_alias="group_id",
     )
     targeting_id: int = Field(
@@ -5426,6 +5484,7 @@ class SbTargetingHour(BaseModel):
     targeting_text: StrOrNone2Blank = Field(
         description='目标定位文本 [原字段 "targeting"]',
         examples=["00aa aaa aaaaaaaaaa aaaaa aaa aaabo"],
+        # - - - - - - - - - -
         validation_alias="targeting",
     )
     cost: float = Field(
@@ -5447,6 +5506,7 @@ class SbTargetingHour(BaseModel):
     direct_orders: int = Field(
         description='直接广告订单数 [原字段 "same_orders"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     units: int = Field(
@@ -5460,6 +5520,7 @@ class SbTargetingHour(BaseModel):
     direct_sales: float = Field(
         description='直接广告销售额 [原字段 "same_sales"]',
         examples=[34.89],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     ctr: FloatOrNone2Zero = Field(
@@ -5566,53 +5627,61 @@ class SbAsinAttributionReport(BaseModel):
     orders_14d: int = Field(
         description='广告14天订单数 [原字段 "orders14d"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="orders14d",
     )
     new_to_brand_orders_14d: int = Field(
         description='品牌新买家14天订单数 [原字段 "new_to_brand_purchases14d"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_purchases14d",
     )
     new_to_brand_order_pct_14d: FloatOrNone2Zero = Field(
         description='品牌新买家订单占比14天 [原字段 "new_to_brand_purchases_percentage14d"] (品牌新买家14天订单数 / 广告14天订单数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_purchases_percentage14d",
     )
     units_14d: int = Field(
         description='广告14天成交商品件数 [原字段 "units_sold14d"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="units_sold14d",
     )
     new_to_brand_units_14d: int = Field(
         description='品牌新买家14天成交商品件数 [原字段 "new_to_brand_units_sold14d"]',
         examples=[1],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_units_sold14d",
     )
     new_to_brand_units_pct_14d: FloatOrNone2Zero = Field(
         description='品牌新买家成交商品件数占比14天 [原字段 "new_to_brand_units_sold_percentage14d"] (品牌新买家14天成交商品件数 / 广告14天成交商品件数 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_units_sold_percentage14d",
     )
     sales_14d: float = Field(
-        description="广告14天销售",
+        description="广告14天销售 [原字段 'sales14d']",
         examples=[38.99],
+        # - - - - - - - - - -
         validation_alias="sales14d",
     )
     new_to_brand_sales_14d: float = Field(
         description='品牌新买家14天销售额 [原字段 "new_to_brand_sales14d"]',
         examples=[38.99],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_sales14d",
     )
     new_to_brand_sales_pct_14d: FloatOrNone2Zero = Field(
         description='品牌新买家销售额占比14天 [原字段 "new_to_brand_sales_percentage14d"] (品牌新买家14天销售额 / 广告14天销售 x 100%)',
         examples=[100.0],
+        # - - - - - - - - - -
         validation_alias="new_to_brand_sales_percentage14d",
     )
     report_date: str = Field(
         description="报告日期",
         examples=["2026-10-01"],
     )
-    # fmt: on
 
 
 class SbAsinAttributionReports(ResponseV1Token):
@@ -5669,16 +5738,19 @@ class SbCostAllocationReport(BaseModel):
     allocation_rule_id: StrOrNone2Blank = Field(
         description='设置分摊的事务ID, 用于追踪具体的分摊规则 (UUID) [原字段 "transaction_uuid"]',
         examples=[""],
+        # - - - - - - - - - -
         validation_alias="transaction_uuid",
     )
     allocation_asin_id: str = Field(
         description='分摊产品的MD5值 (ad_group_id, asin, sku) [原字段 "divide_asin_md5"]',
         examples=["00a0aa0000aa000a0aa0a0a0a00a0003"],
+        # - - - - - - - - - -
         validation_alias="divide_asin_md5",
     )
     allocation_ratio: float = Field(
         description='分摊比率 (0.0 - 1.0) [原字段 "percent"]',
         examples=[0.3333],
+        # - - - - - - - - - -
         validation_alias="percent",
     )
     asin: str = Field(
@@ -5688,11 +5760,13 @@ class SbCostAllocationReport(BaseModel):
     msku: str = Field(
         description='商品SKU [原字段 "sku"]',
         examples=["000-0-AAA-AA-00AA-0A0A-AA-ACW"],
+        # - - - - - - - - - -
         validation_alias="sku",
     )
     costs: float = Field(
         description='分摊后的广告花费 [原字段 "spends"]',
         examples=[0.355],
+        # - - - - - - - - - -
         validation_alias="spends",
     )
     impressions: float = Field(
@@ -5710,16 +5784,19 @@ class SbCostAllocationReport(BaseModel):
     direct_orders: float = Field(
         description='分摊后的直接广告订单数 [原字段 "same_orders"]',
         examples=[0.2],
+        # - - - - - - - - - -
         validation_alias="same_orders",
     )
     units: float = Field(
         description='分摊后的广告成交商品件数 [原字段 "units_sold"]',
         examples=[0.2],
+        # - - - - - - - - - -
         validation_alias="units_sold",
     )
     direct_units: float = Field(
         description='分摊后的直接广告成交商品件数 [原字段 "same_units_sold"]',
         examples=[0.2],
+        # - - - - - - - - - -
         validation_alias="same_units_sold",
     )
     sales: float = Field(
@@ -5729,6 +5806,7 @@ class SbCostAllocationReport(BaseModel):
     direct_sales: float = Field(
         description='分摊后的直接广告销售额 [原字段 "same_sales"]',
         examples=[7.798],
+        # - - - - - - - - - -
         validation_alias="same_sales",
     )
     report_date: str = Field(
@@ -5830,19 +5908,19 @@ class SdCampaignReport(BaseModel):
         validation_alias="same_sales",
     )
     new_to_brand_orders_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天订单数",
+        description="品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_orders_new_to_brand_14d",
     )
     new_to_brand_units_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天商品件数",
+        description="品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_units_ordered_new_to_brand_14d",
     )
     new_to_brand_sales_14d: FloatOrNone2Zero = Field(
-        description="品牌新客14天销售额",
+        description="品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="attributed_sales_new_to_brand_14d",
@@ -6060,19 +6138,19 @@ class SdAdGroupReport(BaseModel):
         validation_alias="same_sales",
     )
     new_to_brand_orders_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天订单数",
+        description="品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_orders_new_to_brand_14d",
     )
     new_to_brand_units_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天商品件数",
+        description="品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_units_ordered_new_to_brand_14d",
     )
     new_to_brand_sales_14d: FloatOrNone2Zero = Field(
-        description="品牌新客14天销售额",
+        description="品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="attributed_sales_new_to_brand_14d",
@@ -6312,19 +6390,19 @@ class SdProductReport(BaseModel):
         validation_alias="same_sales",
     )
     new_to_brand_orders_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天订单数",
+        description="品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_orders_new_to_brand_14d",
     )
     new_to_brand_units_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天商品件数",
+        description="品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_units_ordered_new_to_brand_14d",
     )
     new_to_brand_sales_14d: FloatOrNone2Zero = Field(
-        description="品牌新客14天销售额",
+        description="品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="attributed_sales_new_to_brand_14d",
@@ -6592,19 +6670,19 @@ class SdTargetReport(BaseModel):
         validation_alias="same_sales",
     )
     new_to_brand_orders_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天订单数",
+        description="品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_orders_new_to_brand_14d",
     )
     new_to_brand_units_14d: IntOrNone2Zero = Field(
-        description="品牌新客14天商品件数",
+        description="品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="attributed_units_ordered_new_to_brand_14d",
     )
     new_to_brand_sales_14d: FloatOrNone2Zero = Field(
-        description="品牌新客14天销售额",
+        description="品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="attributed_sales_new_to_brand_14d",
@@ -8041,13 +8119,27 @@ class AdsOperationLog(BaseModel):
     )
     before: list[AdsOperation] = Field(
         description="操作前列表 [原字段 'operate_before']；value保持字符串，不执行JSON解码",
-        examples=[[{"code": "IN_BUDGET", "value": "true"}]],
+        examples=[
+            [
+                {
+                    "code": "IN_BUDGET",
+                    "value": "true",
+                },
+            ],
+        ],
         # - - - - - - - - - -
         validation_alias="operate_before",
     )
     after: list[AdsOperation] = Field(
         description="操作后列表 [原字段 'operate_after']；value保持字符串，不执行JSON解码",
-        examples=[[{"code": "IN_BUDGET", "value": "false"}]],
+        examples=[
+            [
+                {
+                    "code": "IN_BUDGET",
+                    "value": "false",
+                },
+            ],
+        ],
         # - - - - - - - - - -
         validation_alias="operate_after",
     )
@@ -8075,8 +8167,18 @@ class AdsOperationLogs(ResponseV1):
                     "operation_type": "update",
                     "operation_source": "history",
                     "operation_time": "2026-10-01 10:19:37",
-                    "before": [{"code": "IN_BUDGET", "value": "true"}],
-                    "after": [{"code": "IN_BUDGET", "value": "false"}],
+                    "before": [
+                        {
+                            "code": "IN_BUDGET",
+                            "value": "true",
+                        },
+                    ],
+                    "after": [
+                        {
+                            "code": "IN_BUDGET",
+                            "value": "false",
+                        },
+                    ],
                 },
             ],
         ],

@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from __future__ import annotations
+
 import datetime
 from typing import Any, Optional
 from typing_extensions import Self
@@ -45,12 +47,9 @@ class AttachmentFile(BaseModel):
 class SpuProductAttribute(BaseModel):
     """SPU 商品属性"""
 
-    # 属性ID
-    attr_id: int
-    # 属性名称
-    attr_name: str
-    # 属性值
-    attr_value: str
+    attr_id: int = Field(description="商品属性 ID。")
+    attr_name: str = Field(description="商品属性名称。")
+    attr_value: str = Field(description="商品属性值。")
 
 
 class CustomField(BaseModel):
@@ -108,7 +107,7 @@ class ResponseV1(BaseResponse):
     # 总数据量
     total_count: int = Field(0, validation_alias="total")
     # 响应数据
-    data: Any = None
+    data: object = None
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="after")
@@ -169,7 +168,7 @@ class FlattenDataRecords(BaseModel):
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
+    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
         try:
             inner: dict = data.pop("data", {})
             data["total"] = max(inner.get("total", 0), data.get("total", 0))
@@ -188,7 +187,7 @@ class FlattenDataList(BaseModel):
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
+    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
         try:
             inner: dict = data.pop("data", {})
             data["total"] = max(inner.get("total", 0), data.get("total", 0))

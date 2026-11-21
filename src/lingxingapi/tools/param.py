@@ -3,13 +3,13 @@ from typing import Any, Optional
 from typing_extensions import Self
 from pydantic import ValidationInfo, Field, field_validator, model_validator
 from lingxingapi import utils
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
 
 
 # 工具数据 ----------------------------------------------------------------------------------------------------------------------
 # . Monitor Keywords
-class MonitorKeywords(PageOffestAndLength):
+class MonitorKeywords(PageOffsetAndLength):
     """查询关键词参数"""
 
     # 领星站点ID列表 (Seller.mid)
@@ -30,7 +30,7 @@ class MonitorKeywords(PageOffestAndLength):
 
 
 # . Monitor Asins
-class MonitorAsins(PageOffestAndLength):
+class MonitorAsins(PageOffsetAndLength):
     """查询ASIN监控参数"""
 
     # 更新开始时间

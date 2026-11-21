@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-c
+from __future__ import annotations
+
 import asyncio
 import datetime
 from typing import Any
@@ -616,7 +618,7 @@ def validate_array_of_unsigned_float(
 
 
 def validate_datetime(
-    dt: str | datetime.date | datetime.datetime | None,
+    dt: object,
     support_none: bool,
     param_name: str,
 ) -> Pydt:

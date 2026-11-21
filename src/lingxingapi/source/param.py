@@ -3,11 +3,11 @@ from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 
 
 # 店铺共享参数 --------------------------------------------------------------------------------------------------------------------
-class Seller(PageOffestAndLength):
+class Seller(PageOffsetAndLength):
     """店铺共享参数"""
 
     # 领星店铺ID
@@ -80,7 +80,7 @@ class FbaRemovalShipments(Orders):
 
 
 # . FBA Inventory Adjustments
-class FbaInventoryAdjustments(PageOffestAndLength):
+class FbaInventoryAdjustments(PageOffsetAndLength):
     """查询 FBA 库存调整参数"""
 
     # 开始日期

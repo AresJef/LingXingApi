@@ -68,7 +68,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000000000000000000000000000.0000000000031',
@@ -76,7 +76,7 @@ class AdsAPI(BaseAPI):
                     "response_time": '2001-05-07 06:36:00',
                     # 响应数据量
                     "response_count": 20,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 240,
                     # 响应数据
                     "data": [
@@ -160,7 +160,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-000000000010',
@@ -168,7 +168,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 06:21:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 56,
                     # 响应数据
                     'data': [
@@ -177,7 +177,7 @@ class AdsAPI(BaseAPI):
                             'profile_id': 90000000000003,
                             # 广告组合ID
                             'portfolio_id': 800000000004,
-                            # 广告组合名称
+                            # 广告组合名称 [原字段 'name']
                             'portfolio_name': 'A000000AAA-000 0A0A 组',
                             # 广告预算 (JSON 字符串)
                             'budget': '{"amount": 1.0, "policy": "dateRange", "startDate": "20260313", "currencyCode": "GBP"}',
@@ -261,7 +261,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-00000000001c',
@@ -269,7 +269,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 06:21:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 259,
                     # 响应数据
                     'data': [
@@ -375,7 +375,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-000000000046',
@@ -383,7 +383,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 06:36:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 542,
                     # 响应数据
                     'data': [
@@ -475,7 +475,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-000000000017',
@@ -483,7 +483,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 06:50:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 1157,
                     # 响应数据
                     'data': [
@@ -595,7 +595,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-000000000053',
@@ -603,7 +603,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 07:04:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 16923,
                     # 响应数据
                     'data': [
@@ -699,7 +699,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-00000000005d',
@@ -707,7 +707,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 07:16:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 1510,
                     # 响应数据
                     'data': [
@@ -805,7 +805,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-00000000001f',
@@ -813,7 +813,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 07:29:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 576,
                     # 响应数据
                     'data': [
@@ -908,7 +908,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 提示信息
                     'message': '操作成功',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
                     # 请求ID
                     'request_id': '00000000-0000-0000-0000-00000000005b',
@@ -916,7 +916,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 07:40:00',
                     # 响应数据量
                     'response_count': 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     'total_count': 988,
                     # 响应数据
                     'data': [
@@ -1012,7 +1012,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 消息提示
                     'message': '操作成功',
-                    # 错误明细
+                    # 错误明细 [原字段 'error_details']
                     'errors': [
                     ],
                     # 请求链路ID
@@ -1021,7 +1021,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 07:50:00',
                     # 当前页数量
                     'response_count': 2,
-                    # 总数量
+                    # 总数量 [原字段 'total']
                     'total_count': 37,
                     # 响应数据
                     'data': [
@@ -1118,38 +1118,46 @@ class AdsAPI(BaseAPI):
 
             .. code-block:: python
 
-                {'code': 0,
-                 # 消息提示
-                 'message': '操作成功',
-                 # 错误明细
-                 'errors': [],
-                 # 请求链路ID
-                 'request_id': '00000000-0000-0000-0000-000000000002',
-                 # 响应时间
-                 'response_time': '2001-05-07 07:50:00',
-                 # 当前页数量
-                 'response_count': 2,
-                 # 总数量
-                 'total_count': 37,
-                 # 响应数据
-                 'data': [{'profile_id': 90000000000004,
-                           # 广告活动ID
-                           'campaign_id': 700000000000112,
-                           # 广告组ID
-                           'ad_group_id': 60000000000208,
-                           # 广告组名称 [原字段 'name']
-                           'ad_group_name': '000 000广告组-广甲',
-                           # 广告状态
-                           'state': 'enabled',
-                           # 服务状态 [原字段 'serving_status']
-                           'status': 'CAMPAIGN_PAUSED',
-                           # 创建时间 (UTC毫秒时间戳) [原字段 'creation_date']
-                           'create_time_ts': 1670754552292,
-                           # 更新时间 (UTC毫秒时间戳) [原字段 'last_updated_date']
-                           'update_time_ts': 1670754552292},
-                          ...],
-                 # 分页游标
-                 'next_token': 'MTAwMDAwMDAwMDAwMzA='}
+                {
+                    # 状态码
+                    "code": 0,
+                    # 消息提示
+                    "message": "操作成功",
+                    # 错误明细 [原字段 'error_details']
+                    "errors": [],
+                    # 请求链路ID
+                    "request_id": "00000000-0000-0000-0000-000000000002",
+                    # 响应时间
+                    "response_time": "2001-05-07 07:50:00",
+                    # 当前页数量
+                    "response_count": 2,
+                    # 总数量 [原字段 'total']
+                    "total_count": 37,
+                    # 响应数据
+                    "data": [
+                        {
+                            # 亚马逊店铺ID (广告帐号ID)
+                            "profile_id": 90000000000004,
+                            # 广告活动ID
+                            "campaign_id": 700000000000112,
+                            # 广告组ID
+                            "ad_group_id": 60000000000208,
+                            # 广告组名称 [原字段 'name']
+                            "ad_group_name": "000 000广告组-广甲",
+                            # 广告状态
+                            "state": "enabled",
+                            # 服务状态 [原字段 'serving_status']
+                            "status": "CAMPAIGN_PAUSED",
+                            # 创建时间 (UTC毫秒时间戳) [原字段 'creation_date']
+                            "create_time_ts": 1670754552292,
+                            # 更新时间 (UTC毫秒时间戳) [原字段 'last_updated_date']
+                            "update_time_ts": 1670754552292,
+                        },
+                        ...,
+                    ],
+                    # 分页游标
+                    "next_token": "MTAwMDAwMDAwMDAwMzA=",
+                }
         """
         url = route.SB_AD_GROUPS
         # 解析并验证参数
@@ -1214,7 +1222,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 消息提示
                     "message": "操作成功",
-                    # 错误明细
+                    # 错误明细 [原字段 'error_details']
                     "errors": [],
                     # 请求链路ID
                     "request_id": "00000000-0000-0000-0000-00000000002d",
@@ -1222,7 +1230,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 08:20:00",
                     # 当前页数量
                     "response_count": 2,
-                    # 总数量
+                    # 总数量 [原字段 'total']
                     "total_count": 258,
                     # 响应数据
                     "data": [
@@ -1241,13 +1249,13 @@ class AdsAPI(BaseAPI):
                             "creative_type": "VIDEO",
                             # 广告创意设置 [原字段 'creative']
                             "creative_config": {
-                                # 广告创意类型
+                                # 广告创意类型 [原字段 'type']
                                 "creative_type": "VIDEO",
                                 # 广告创意状态 [原字段 'creativeStatus']
                                 "creative_status": "PUBLISHED",
                                 # 广告创意版本 [原字段 'creativeVersion']
                                 "creative_version": 1,
-                                # 广告创意 ASIN 列表 [原字段 'asin']
+                                # 广告创意 ASIN 列表
                                 "asins": ["A0AAA0AA6O"],
                                 # 广告创意排除 ASIN 列表 [原字段 'asinExclusions']
                                 "asin_excluded": ["A0A0A0AAJN", ...],
@@ -1288,8 +1296,11 @@ class AdsAPI(BaseAPI):
                                 # 子页面列表
                                 "subpages": [
                                     {
+                                        # 子页面ASIN
                                         "asin": "A0000AAADB",
+                                        # 子页面标题 [原字段 'pageTitle']
                                         "page_title": "aaa RT",
+                                        # 子页面URL [原字段 'url']
                                         "page_url": "https://aaa.aaaaaa.aaa/aaaaaa/aaaa/A0AA0000-00AA-0A0A-A00A-0A000AAA0883",
                                     },
                                     ...,
@@ -1300,12 +1311,18 @@ class AdsAPI(BaseAPI):
                             # 视频创意列表
                             "video_creatives": [
                                 {
+                                    # 原样保留的 JSON 字段：creative_version
                                     "creative_version": "3",
+                                    # 原样保留的 JSON 字段：creative_status
                                     "creative_status": "PUBLISHED",
+                                    # 原样保留的 JSON 字段：creative_type
                                     "creative_type": "VIDEO",
+                                    # 原样保留的 JSON 字段：videos
                                     "videos": [
                                         {
+                                            # 原样保留的 JSON 字段：asset_id
                                             "asset_id": "amzn1.assetlibrary.asset1.0000a0000aaa0a00aaa0aaa000aa023s:version_v1",
+                                            # 原样保留的 JSON 字段：versions
                                             "versions": [],
                                         }
                                     ],
@@ -1397,7 +1414,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 消息提示
                     'message': '操作成功',
-                    # 错误明细
+                    # 错误明细 [原字段 'error_details']
                     'errors': [
                     ],
                     # 请求链路ID
@@ -1406,7 +1423,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 08:18:00',
                     # 当前页数量
                     'response_count': 2,
-                    # 总数量
+                    # 总数量 [原字段 'total']
                     'total_count': 3804,
                     # 响应数据
                     'data': [
@@ -1501,7 +1518,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 消息提示
                     'message': '操作成功',
-                    # 错误明细
+                    # 错误明细 [原字段 'error_details']
                     'errors': [
                     ],
                     # 请求链路ID
@@ -1510,7 +1527,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 08:31:00',
                     # 当前页数量
                     'response_count': 2,
-                    # 总数量
+                    # 总数量 [原字段 'total']
                     'total_count': 11,
                     # 响应数据
                     'data': [
@@ -1595,47 +1612,57 @@ class AdsAPI(BaseAPI):
 
             .. code-block:: python
 
-                result = await client.ads.SbNegativeKeywords(profile_id=90000000000004, offset=0, length=2)
+                result = await client.ads.SbNegativeKeywords(
+                    profile_id=90000000000004, offset=0, length=2
+                )
                 print(result.model_dump())
 
             .. code-block:: python
 
-                {'code': 0,
-                 # 消息提示
-                 'message': '操作成功',
-                 # 错误明细
-                 'errors': [],
-                 # 请求链路ID
-                 'request_id': '00000000-0000-0000-0000-000000000019',
-                 # 响应时间
-                 'response_time': '2001-05-07 08:04:00',
-                 # 当前页数量
-                 'response_count': 2,
-                 # 总数量
-                 'total_count': 128,
-                 # 响应数据
-                 'data': [{'profile_id': 90000000000004,
-                           # 广告活动ID
-                           'campaign_id': 700000000000128,
-                           # 广告组ID
-                           'ad_group_id': 60000000000285,
-                           # 否定关键词ID [原字段 'keyword_id']
-                           'negative_keyword_id': 40000000000006,
-                           # 否定关键词文本 [原字段 'keyword_text']
-                           'negative_keyword_text': 'aaaaa 000 ag',
-                           # 否定匹配方式 [原字段 'match_type']
-                           'negative_keyword_match_type': 'negativeExact',
-                           # 广告状态
-                           'state': 'enabled',
-                           # 服务状态 [原字段 'serving_status']
-                           'status': '',
-                           # 创建时间 (UTC毫秒时间戳) [原字段 'creation_date']
-                           'create_time_ts': 1743039447981,
-                           # 更新时间 (UTC毫秒时间戳) [原字段 'last_updated_date']
-                           'update_time_ts': 1743039448036},
-                          ...],
-                 # 分页游标
-                 'next_token': 'MTAwMDAwMDAwMDAwMjA='}
+                {
+                    # 状态码
+                    "code": 0,
+                    # 消息提示
+                    "message": "操作成功",
+                    # 错误明细 [原字段 'error_details']
+                    "errors": [],
+                    # 请求链路ID
+                    "request_id": "00000000-0000-0000-0000-000000000019",
+                    # 响应时间
+                    "response_time": "2001-05-07 08:04:00",
+                    # 当前页数量
+                    "response_count": 2,
+                    # 总数量 [原字段 'total']
+                    "total_count": 128,
+                    # 响应数据
+                    "data": [
+                        {
+                            # 亚马逊店铺ID (广告帐号ID)
+                            "profile_id": 90000000000004,
+                            # 广告活动ID
+                            "campaign_id": 700000000000128,
+                            # 广告组ID
+                            "ad_group_id": 60000000000285,
+                            # 否定关键词ID [原字段 'keyword_id']
+                            "negative_keyword_id": 40000000000006,
+                            # 否定关键词文本 [原字段 'keyword_text']
+                            "negative_keyword_text": "aaaaa 000 ag",
+                            # 否定匹配方式 [原字段 'match_type']
+                            "negative_keyword_match_type": "negativeExact",
+                            # 广告状态
+                            "state": "enabled",
+                            # 服务状态 [原字段 'serving_status']
+                            "status": "",
+                            # 创建时间 (UTC毫秒时间戳) [原字段 'creation_date']
+                            "create_time_ts": 1743039447981,
+                            # 更新时间 (UTC毫秒时间戳) [原字段 'last_updated_date']
+                            "update_time_ts": 1743039448036,
+                        },
+                        ...,
+                    ],
+                    # 分页游标
+                    "next_token": "MTAwMDAwMDAwMDAwMjA=",
+                }
         """
         url = route.SB_NEGATIVE_KEYWORDS
         # 解析并验证参数
@@ -1699,7 +1726,7 @@ class AdsAPI(BaseAPI):
                     'code': 0,
                     # 消息提示
                     'message': '操作成功',
-                    # 错误明细
+                    # 错误明细 [原字段 'error_details']
                     'errors': [
                     ],
                     # 请求链路ID
@@ -1708,7 +1735,7 @@ class AdsAPI(BaseAPI):
                     'response_time': '2001-05-07 08:18:00',
                     # 当前页数量
                     'response_count': 2,
-                    # 总数量
+                    # 总数量 [原字段 'total']
                     'total_count': 34,
                     # 响应数据
                     'data': [
@@ -1801,13 +1828,21 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     'code': 0,
+                    # 提示信息
                     'message': 'success',
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
+                    # 请求链路id
                     'request_id': '00000000-0000-0000-0000-0000000001af',
+                    # 响应时间
                     'response_time': '2001-05-07 09:48:00',
+                    # 响应数据量
                     'response_count': 2,
+                    # 总数据量 [原字段 'total']
                     'total_count': 2,
+                    # SD 广告活动列表
                     'data': [
                         {
                             # 亚马逊店铺ID (广告帐号ID)
@@ -1843,6 +1878,7 @@ class AdsAPI(BaseAPI):
                         },
                         ...,
                     ],
+                    # 分页游标
                     'next_token': 'MTAwMDAwMDAwMDAwMjM=',
                 }
         """
@@ -1904,13 +1940,21 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     'code': 0,
+                    # 提示信息
                     'message': 'success',
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
+                    # 请求链路id
                     'request_id': '00000000-0000-0000-0000-0000000000a9',
+                    # 响应时间
                     'response_time': '2001-05-07 10:02:00',
+                    # 响应数据量
                     'response_count': 2,
+                    # 总数据量 [原字段 'total']
                     'total_count': 2,
+                    # SD 广告组列表
                     'data': [
                         {
                             # 亚马逊店铺ID (广告帐号ID)
@@ -1998,13 +2042,21 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     'code': 0,
+                    # 提示信息
                     'message': 'success',
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
+                    # 请求链路id
                     'request_id': '00000000-0000-0000-0000-000000000013',
+                    # 响应时间
                     'response_time': '2001-05-07 10:15:00',
+                    # 响应数据量
                     'response_count': 2,
+                    # 总数据量 [原字段 'total']
                     'total_count': 2,
+                    # SD 商品投放列表
                     'data': [
                         {
                             # 亚马逊店铺ID (广告帐号ID)
@@ -2092,13 +2144,21 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     'code': 0,
+                    # 提示信息
                     'message': 'success',
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
+                    # 请求链路id
                     'request_id': '00000000-0000-0000-0000-000000000146',
+                    # 响应时间
                     'response_time': '2001-05-07 10:28:00',
+                    # 响应数据量
                     'response_count': 2,
+                    # 总数据量 [原字段 'total']
                     'total_count': 2,
+                    # SD 目标商品投放列表
                     'data': [
                         {
                             # 亚马逊店铺ID (广告帐号ID)
@@ -2128,6 +2188,7 @@ class AdsAPI(BaseAPI):
                         },
                         ...,
                     ],
+                    # 分页游标
                     'next_token': 'MTAwMDAwMDAwMDgx',
                 }
         """
@@ -2189,13 +2250,21 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     'code': 0,
+                    # 提示信息
                     'message': 'success',
+                    # 错误信息 [原字段 'error_details']
                     'errors': [],
+                    # 请求链路id
                     'request_id': '00000000-0000-0000-0000-000000000052',
+                    # 响应时间
                     'response_time': '2001-05-07 10:42:00',
+                    # 响应数据量
                     'response_count': 2,
+                    # 总数据量 [原字段 'total']
                     'total_count': 2,
+                    # SD 否定目标商品投放列表
                     'data': [
                         {
                             # 亚马逊店铺ID (广告帐号ID)
@@ -2291,7 +2360,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000014c",
@@ -2299,7 +2368,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 10:44:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 33,
                     # SP 广告活动报告列表
                     "data": [
@@ -2391,7 +2460,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000008d",
@@ -2399,7 +2468,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:21:00",
                     # 响应数据量
                     "response_count": 21,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
                     # SP 广告活动小时数据列表
                     "data": [
@@ -2505,7 +2574,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000101",
@@ -2513,7 +2582,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 10:56:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 75,
                     # SP 广告活动投放位置报告列表
                     "data": [
@@ -2605,7 +2674,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-0000000000c7",
@@ -2613,7 +2682,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:23:00",
                     # 响应数据量
                     "response_count": 50,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 50,
                     # SP 广告活动投放位置小时数据列表
                     "data": [
@@ -2721,7 +2790,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000004f",
@@ -2729,7 +2798,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 11:08:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 33,
                     # SP 广告组报告列表
                     "data": [
@@ -2821,7 +2890,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000177",
@@ -2829,7 +2898,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:25:00",
                     # 响应数据量
                     "response_count": 21,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
                     # SP 广告组小时数据列表
                     "data": [
@@ -2937,7 +3006,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-0000000000ea",
@@ -2945,7 +3014,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 11:20:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 33,
                     # SP 商品投放报告列表
                     "data": [
@@ -3043,7 +3112,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000005f",
@@ -3051,7 +3120,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:27:00",
                     # 响应数据量
                     "response_count": 21,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
                     # SP 商品投放小时数据列表
                     "data": [
@@ -3166,7 +3235,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000066",
@@ -3174,7 +3243,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 11:32:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 180,
                     # SP 手动关键词投放报告列表
                     "data": [
@@ -3272,7 +3341,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000096",
@@ -3280,7 +3349,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:30:00",
                     # 响应数据量
                     "response_count": 21,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
                     # SP 手动关键词投放小时数据列表
                     "data": [
@@ -3401,7 +3470,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000009b",
@@ -3409,7 +3478,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 11:44:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 22,
                     # SP 手动关键词的用户搜索词报告列表
                     "data": [
@@ -3519,7 +3588,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000009d",
@@ -3527,7 +3596,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 11:56:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 41,
                     # SP 自动投放/手动商品投放报告列表
                     "data": [
@@ -3542,7 +3611,7 @@ class AdsAPI(BaseAPI):
                             "target_id": 3000000000027,
                             # 投放匹配类型 [原字段 'targeting_type']
                             "expression_type": "TARGETING_EXPRESSION",
-                            # 自动投放/手动商品投放表达式 (JSON 字符串)
+                            # 自动投放/手动商品投放表达式 (JSON 字符串) [原字段 'targeting_expression']
                             "expression": "\\"[{\\\\\\"type\\\\\\": \\\\\\"asinExpandedFrom\\\\\\", \\\\\\"value\\\\\\": \\\\\\"0000000001\\\\\\"}]\\"",
                             # 广告花费
                             "cost": 0.0,
@@ -3625,7 +3694,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000072",
@@ -3633,7 +3702,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:32:00",
                     # 响应数据量
                     "response_count": 21,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
                     # SP投放小时数据列表
                     "data": [
@@ -3754,7 +3823,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000116",
@@ -3762,7 +3831,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 12:08:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 8,
                     # SP 自动投放/手动商品投的用户搜索词报告列表
                     "data": [
@@ -3874,37 +3943,65 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-0000000000b1",
+                    # 响应时间
                     "response_time": "2001-05-07 12:41:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 5,
+                    # SB广告活动日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 700000000000001,
+                            # 广告花费
                             "cost": 5.24,
+                            # 总展示次数
                             "impressions": 126,
+                            # 总点击次数
                             "clicks": 2,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 1,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 1,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 广告成交商品件数
                             "units": 1,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 1,
+                            # 广告销售额
                             "sales": 38.99,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 38.99,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 38.99,
+                            # 广告可见率 - View Through Rate (可见展示次数 / 总展示次数 x 100%)
                             "vtr": 0.0,
+                            # 广告可见点击率 - View Click Through Rate (总点击次数 / 可见展示次数 x 100%)
                             "vctr": 0.0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDAwMDAwMDEw",
                 }
         """
@@ -3963,32 +4060,58 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000159",
+                    # 响应时间
                     "response_time": "2001-05-07 14:17:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
+                    # SB广告活动小时数据数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 70000000000014,
+                            # 广告花费
                             "cost": 4.28,
+                            # 总展示次数
                             "impressions": 67,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 0,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 0.0,
+                            # 点击率 - Click Through Rate (总点击次数 / 总展示次数)
                             "ctr": 0.0149,
+                            # 转化率 - Conversion Rate (广告订单数 / 总点击次数)
                             "cvr": 0.0,
+                            # 平均点击花费 - Cost Per Click (广告花费 / 总点击次数)
                             "cpc": 4.28,
+                            # 平均订单花费 - Cost Per Acquisition (广告花费 / 广告订单数)
                             "cpa": 0.0,
+                            # 广告花费占比 - Ad Cost of Sales (广告花费 / 广告销售额)
                             "acos": 0.0,
+                            # 广告投入回报 - Return On Ad Spend (广告销售额 / 广告花费)
                             "roas": 0.0,
+                            # 数据所属小时 (0-23)
                             "hour": 6,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
@@ -4054,41 +4177,73 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000161",
+                    # 响应时间
                     "response_time": "2001-05-07 12:56:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 12,
+                    # SB广告活动广告位日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000002,
+                            # 广告活动ID
                             "campaign_id": 700000000000155,
+                            # 广告投放位置 [原字段 "placement_type"]
                             "placement": "Other on-Amazon",
+                            # 广告创意类型；官方已作废，具体类型应查询SB广告创意的creative.type
                             "creative_type": "all",
+                            # 广告花费
                             "cost": 2.94,
+                            # 总展示次数
                             "impressions": 47,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 0,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 0,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 0.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 0.0,
+                            # 品牌搜索次数 [原字段 "branded_searches"]
                             "brand_searches": 0,
+                            # 视频广告播放25%次数 [原字段 "videofirstquartileviews"]
                             "video_25pct_views": 0,
+                            # 视频广告播放50%次数 [原字段 "videomidpointviews"]
                             "video_50pct_views": 0,
+                            # 视频广告播放75%次数 [原字段 "videothirdquartileviews"]
                             "video_75pct_views": 0,
+                            # 视频广告播放5秒次数 [原字段 "video5secondviews"]
                             "video_5sec_views": 0,
+                            # 视频广告播放5秒观看率 [原字段 "video5secondviewrate"]
                             "video_5sec_view_rate": 0.0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MGFhMGFhMDBhYWEwMDAwYWEwMDAwYTAwYWEwMDAwMWM=",
                 }
         """
@@ -4147,33 +4302,60 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-00000000000f",
+                    # 响应时间
                     "response_time": "2001-05-07 14:20:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
+                    # SB广告位小时数据数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 70000000000014,
+                            # 广告投放位置
                             "placement": "Top of Search on-Amazon",
+                            # 广告花费
                             "cost": 4.28,
+                            # 总展示次数
                             "impressions": 9,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 0,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 0.0,
+                            # 点击率 - Click Through Rate (总点击次数 / 总展示次数)
                             "ctr": 0.1111,
+                            # 转化率 - Conversion Rate (广告订单数 / 总点击次数)
                             "cvr": 0.0,
+                            # 平均点击花费 - Cost Per Click (广告花费 / 总点击次数)
                             "cpc": 4.28,
+                            # 平均订单花费 - Cost Per Acquisition (广告花费 / 广告订单数)
                             "cpa": 0.0,
+                            # 广告花费占比 - Ad Cost of Sales (广告花费 / 广告销售额)
                             "acos": 0.0,
+                            # 广告投入回报 - Return On Ad Spend (广告销售额 / 广告花费)
                             "roas": 0.0,
+                            # 数据所属小时 (0-23)
                             "hour": 6,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
@@ -4239,38 +4421,67 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000151",
+                    # 响应时间
                     "response_time": "2001-05-07 13:11:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 6,
+                    # SB广告组日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 700000000000001,
+                            # 广告组ID
                             "ad_group_id": 600000000000011,
+                            # 广告花费
                             "cost": 5.24,
+                            # 总展示次数
                             "impressions": 126,
+                            # 总点击次数
                             "clicks": 2,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 1,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 1,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 广告成交商品件数
                             "units": 1,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 1,
+                            # 广告销售额
                             "sales": 38.99,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 38.99,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 38.99,
+                            # 广告可见率 - View Through Rate (可见展示次数 / 总展示次数 x 100%)
                             "vtr": 0.0,
+                            # 广告可见点击率 - View Click Through Rate (总点击次数 / 可见展示次数 x 100%)
                             "vctr": 0.0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDIw",
                 }
         """
@@ -4329,33 +4540,60 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000163",
+                    # 响应时间
                     "response_time": "2001-05-07 14:23:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
+                    # SB广告组小时数据数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 70000000000014,
+                            # 广告组ID [原字段 "group_id"]
                             "ad_group_id": 600000000000007,
+                            # 广告花费
                             "cost": 4.28,
+                            # 总展示次数
                             "impressions": 67,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 0,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 0.0,
+                            # 点击率 - Click Through Rate (总点击次数 / 总展示次数)
                             "ctr": 0.0149,
+                            # 转化率 - Conversion Rate (广告订单数 / 总点击次数)
                             "cvr": 0.0,
+                            # 平均点击花费 - Cost Per Click (广告花费 / 总点击次数)
                             "cpc": 4.28,
+                            # 平均订单花费 - Cost Per Acquisition (广告花费 / 广告订单数)
                             "cpa": 0.0,
+                            # 广告花费占比 - Ad Cost of Sales (广告花费 / 广告销售额)
                             "acos": 0.0,
+                            # 广告投入回报 - Return On Ad Spend (广告销售额 / 广告花费)
                             "roas": 0.0,
+                            # 数据所属小时 (0-23)
                             "hour": 6,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
@@ -4421,39 +4659,69 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-0000000000c2",
+                    # 响应时间
                     "response_time": "2001-05-07 13:26:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 6,
+                    # SB广告创意日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 700000000000001,
+                            # 广告组ID
                             "ad_group_id": 600000000000011,
+                            # 广告创意ID [原字段 "ad_creative_id"]
                             "creative_id": 500000000000001,
+                            # 广告花费
                             "cost": 5.24,
+                            # 总展示次数
                             "impressions": 127,
+                            # 总点击次数
                             "clicks": 2,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 1,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 1,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 50.0,
+                            # 广告成交商品件数
                             "units": 1,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 1,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 1,
+                            # 广告销售额
                             "sales": 38.99,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 38.99,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 38.99,
+                            # 广告可见率 - View Through Rate (可见展示次数 / 总展示次数 x 100%)
                             "vtr": 22.83,
+                            # 广告可见点击率 - View Click Through Rate (总点击次数 / 可见展示次数 x 100%)
                             "vctr": 6.9,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDE3",
                 }
         """
@@ -4521,38 +4789,67 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-00000000015a",
+                    # 响应时间
                     "response_time": "2001-05-07 13:39:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 100,
+                    # SB关键词投放日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 90000000000005,
+                            # 广告活动ID
                             "campaign_id": 70000000000013,
+                            # 广告组ID
                             "ad_group_id": 600000000000005,
+                            # 关键词ID
                             "keyword_id": 400000000003,
+                            # 广告创意类型；官方已作废，具体类型应查询SB广告创意的creative.type
                             "creative_type": "all",
+                            # 广告花费
                             "cost": 2.05,
+                            # 总展示次数
                             "impressions": 91,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 0,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 0,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 0.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 0.0,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 0.0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDAwMDAzOQ==",
                 }
         """
@@ -4621,45 +4918,81 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-00000000007a",
+                    # 响应时间
                     "response_time": "2001-05-07 13:45:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 6,
+                    # SB关键词用户搜索词日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 90000000000005,
+                            # 广告活动ID
                             "campaign_id": 70000000000012,
+                            # 广告组ID
                             "ad_group_id": 600000000000009,
+                            # 用户使用搜索词 [原字段 "query"]
                             "query_text": "aaaaa aa-000a aaaaaaa aaa aa-000a aaaa-aaaaaaaaaaaaa a示a aaaac",
+                            # 广告花费
                             "cost": 1.67,
+                            # 总展示次数
                             "impressions": 1,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 0,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 0.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 0,
+                            # 广告销售额
                             "sales": 28.54,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 0.0,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 0.0,
+                            # 视频广告播放25%次数 [原字段 "video_first_quartile_views"]
                             "video_25pct_views": 0,
+                            # 视频广告播放50%次数 [原字段 "video_midpoint_views"]
                             "video_50pct_views": 0,
+                            # 视频广告播放75%次数 [原字段 "video_third_quartile_views"]
                             "video_75pct_views": 0,
+                            # 视频广告播放100%次数 [原字段 "video_complete_views"]
                             "video_100pct_views": 0,
+                            # 视频广告播放5秒次数 [原字段 "video_5_second_views"]
                             "video_5sec_views": 0,
+                            # 视频广告播放5秒观看率 [原字段 "video_5_second_view_rate"]
                             "video_5sec_view_rate": 0.0,
+                            # 视频广告静音取消次数
                             "video_unmutes": 0,
+                            # 报告日期
                             "report_date": "2026-10-01",
+                            # 关键词ID [原字段 "target_id"]
                             "keyword_id": 40000000000005,
+                            # 关键词文本 [原字段 "target_text"]
                             "keyword_text": "aaaaa aaaaaaaaaaaaaaa 003",
+                            # 关键词匹配类型
                             "match_type": "phrase",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MDAwYWFhMGFhMGEwYTAwMDAwMGFhYWEwMDBhYTBhZTE=",
                 }
         """
@@ -4727,38 +5060,67 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000158",
+                    # 响应时间
                     "response_time": "2001-05-07 14:27:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 21,
+                    # SB关键词广告位日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 9000000000000005,
+                            # 广告活动ID
                             "campaign_id": 700000000000198,
+                            # 关键词ID
                             "keyword_id": 40000000000116,
+                            # 关键词文本
                             "keyword_text": "+aa +aaaa +0009",
+                            # 关键词匹配类型
                             "match_type": "broad",
+                            # 广告位类型 (1: Other Placements, 2: Other on-Amazon, 3: Top of Search)
                             "placement_type": 2,
+                            # 广告创意类型
                             "creative_type": "all",
+                            # 广告花费
                             "cost": 0.0,
+                            # 总展示次数
                             "impressions": 2,
+                            # 总点击次数
                             "clicks": 0,
+                            # 广告订单数
                             "orders": 0,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 0,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 0.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 0.0,
+                            # 广告销售额
                             "sales": 0.0,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 0.0,
+                            # 广告成交商品件数
                             "units": 0,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 0,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDAwMDAwMDE3",
                 }
         """
@@ -4827,38 +5189,67 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000093",
+                    # 响应时间
                     "response_time": "2001-05-07 14:40:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 14,
+                    # SB商品投放日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 9000000000000003,
+                            # 广告活动ID
                             "campaign_id": 700000000000004,
+                            # 广告组ID
                             "ad_group_id": 600000000000008,
+                            # 目标商品广告ID
                             "target_id": 30000000000005,
+                            # 广告创意类型；官方已作废，具体类型应查询SB广告创意的creative.type
                             "creative_type": "all",
+                            # 广告花费
                             "cost": 0.78,
+                            # 总展示次数
                             "impressions": 2,
+                            # 总点击次数
                             "clicks": 1,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 1,
+                            # 品牌新买家广告订单数
                             "new_to_brand_orders": 1,
+                            # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
+                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
                             "new_to_brand_order_rate": 100.0,
+                            # 广告成交商品件数
                             "units": 1,
+                            # 直接广告成交商品件数 [原字段 "same_units"]
                             "direct_units": 1,
+                            # 品牌新买家成交商品件数
                             "new_to_brand_units": 1,
+                            # 广告销售额
                             "sales": 22.89,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 22.89,
+                            # 品牌新买家销售额
                             "new_to_brand_sales": 22.89,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDAwMDAwNTE=",
                 }
         """
@@ -4927,45 +5318,81 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-00000000000c",
+                    # 响应时间
                     "response_time": "2001-05-07 13:57:00",
+                    # 响应数据量
                     "response_count": 18,
+                    # 总数据量 [原字段 'total']
                     "total_count": 22,
+                    # SB商品投放用户搜索词日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 9000000000000001,
+                            # 广告活动ID
                             "campaign_id": 70000000000004,
+                            # 广告组ID
                             "ad_group_id": 600000000000002,
+                            # 用户使用搜索词 [原字段 "query"]
                             "query_text": "aaaaaaaaaaaaaaa aaaal",
+                            # 广告花费
                             "cost": 6.23,
+                            # 总展示次数
                             "impressions": 188,
+                            # 可见展示次数
                             "viewable_impressions": 82,
+                            # 总点击次数
                             "clicks": 7,
+                            # 广告订单数
                             "orders": 1,
+                            # 浏览后归因订单数
                             "view_orders": 1,
+                            # 点击归因成交商品件数 [原字段 "units_ordered"]
                             "click_order_units": 0,
+                            # 浏览后归因成交商品件数 [原字段 "view_units_ordered"]
                             "view_order_units": 1,
+                            # 广告销售额
                             "sales": 37.55,
+                            # 浏览后归因销售额
                             "view_sales": 37.55,
+                            # 视频广告播放25%次数 [原字段 "video_first_quartile_views"]
                             "video_25pct_views": 0,
+                            # 视频广告播放50%次数 [原字段 "video_midpoint_views"]
                             "video_50pct_views": 0,
+                            # 视频广告播放75%次数 [原字段 "video_third_quartile_views"]
                             "video_75pct_views": 0,
+                            # 视频广告播放100%次数 [原字段 "video_complete_views"]
                             "video_100pct_views": 0,
+                            # 视频广告播放5秒次数 [原字段 "video_5_second_views"]
                             "video_5sec_views": 0,
+                            # 视频广告播放5秒观看率 [原字段 "video_5_second_view_rate"]
                             "video_5sec_view_rate": 0.0,
+                            # 视频广告静音取消次数
                             "video_unmutes": 0,
+                            # 加入购物车次数 [原字段 "add_to_list"]
                             "add_to_cart_times": 0,
+                            # 通过点击加入购物次数 [原字段 "add_to_list_from_clicks"]
                             "click_add_to_cart_times": 0,
+                            # 报告日期
                             "report_date": "2026-10-01",
+                            # 目标商品投放ID
                             "target_id": 300000000000004,
+                            # 目标商品投放文本
                             "target_text": "",
+                            # 是否为 ASIN 商品投放 (1: 是, 0: 否) [原字段 "is_asin"]
                             "is_asin_target": 0,
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "YTAwYTBhYWEwMGEwYWEwMDAwMDAwMGFhYWEwMGEwNDk=",
                 }
         """
@@ -5024,35 +5451,64 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000100",
+                    # 响应时间
                     "response_time": "2001-05-07 14:24:00",
+                    # 响应数据量
                     "response_count": 150,
+                    # 总数据量 [原字段 'total']
                     "total_count": 150,
+                    # SB投放小时数据数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 9000000000000003,
+                            # 广告活动ID
                             "campaign_id": 700000000000004,
+                            # 广告组ID [原字段 "group_id"]
                             "ad_group_id": 600000000000008,
+                            # 目标定位ID (keyword_id 或 target_id)
                             "targeting_id": 300000000000002,
+                            # 目标定位文本 [原字段 "targeting"]
                             "targeting_text": "asin=\\"A00AAAAA0C\\"",
+                            # 广告花费
                             "cost": 3.3,
+                            # 总展示次数
                             "impressions": 4,
+                            # 总点击次数
                             "clicks": 2,
+                            # 广告订单数
                             "orders": 1,
+                            # 直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 1,
+                            # 广告成交商品件数
                             "units": 1,
+                            # 广告销售额
                             "sales": 34.89,
+                            # 直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 34.89,
+                            # 点击率 - Click Through Rate (总点击次数 / 总展示次数)
                             "ctr": 0.5,
+                            # 转化率 - Conversion Rate (广告订单数 / 总点击次数)
                             "cvr": 0.5,
+                            # 平均点击花费 - Cost Per Click (广告花费 / 总点击次数)
                             "cpc": 1.65,
+                            # 平均订单花费 - Cost Per Acquisition (广告花费 / 广告订单数)
                             "cpa": 3.3,
+                            # 广告花费占比 - Ad Cost of Sales (广告花费 / 广告销售额)
                             "acos": 0.0946,
+                            # 广告投入回报 - Return On Ad Spend (广告销售额 / 广告花费)
                             "roas": 10.57,
+                            # 数据所属小时 (0-23)
                             "hour": 9,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
@@ -5119,34 +5575,60 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-000000000033",
+                    # 响应时间
                     "response_time": "2001-05-07 14:10:00",
+                    # 响应数据量
                     "response_count": 1,
+                    # 总数据量 [原字段 'total']
                     "total_count": 1,
+                    # SB已购买商品归因日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000002,
+                            # 广告活动ID
                             "campaign_id": 700000000000040,
+                            # 广告活动名称
                             "campaign_name": "00AA-0A0A-A0AAA00AAA-AA-AAL",
+                            # 广告组ID
                             "ad_group_id": 600000000000315,
+                            # 广告组名称
                             "ad_group_name": "00AA-0A0A-A0AAA00AAA-AA-AAA-AG",
+                            # 归因类型
                             "attribution_type": "Promoted",
+                            # 商品ASIN
                             "asin": "A0AAA00AHF",
+                            # 广告14天订单数 [原字段 "orders14d"]
                             "orders_14d": 1,
+                            # 品牌新买家14天订单数 [原字段 "new_to_brand_purchases14d"]
                             "new_to_brand_orders_14d": 1,
+                            # 品牌新买家订单占比14天 [原字段 "new_to_brand_purchases_percentage14d"] (品牌新买家14天订单数 / 广告14天订单数 x 100%)
                             "new_to_brand_order_pct_14d": 100.0,
+                            # 广告14天成交商品件数 [原字段 "units_sold14d"]
                             "units_14d": 1,
+                            # 品牌新买家14天成交商品件数 [原字段 "new_to_brand_units_sold14d"]
                             "new_to_brand_units_14d": 1,
+                            # 品牌新买家成交商品件数占比14天 [原字段 "new_to_brand_units_sold_percentage14d"] (品牌新买家14天成交商品件数 / 广告14天成交商品件数 x 100%)
                             "new_to_brand_units_pct_14d": 100.0,
+                            # 广告14天销售 [原字段 'sales14d']
                             "sales_14d": 38.99,
+                            # 品牌新买家14天销售额 [原字段 "new_to_brand_sales14d"]
                             "new_to_brand_sales_14d": 38.99,
+                            # 品牌新买家销售额占比14天 [原字段 "new_to_brand_sales_percentage14d"] (品牌新买家14天销售额 / 广告14天销售 x 100%)
                             "new_to_brand_sales_pct_14d": 100.0,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMzY=",
                 }
         """
@@ -5212,37 +5694,65 @@ class AdsAPI(BaseAPI):
             .. code-block:: python
 
                 {
+                    # 状态码
                     "code": 0,
+                    # 提示信息
                     "message": "操作成功",
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
+                    # 请求链路id
                     "request_id": "00000000-0000-0000-0000-0000000000bc",
+                    # 响应时间
                     "response_time": "2001-05-07 14:04:00",
+                    # 响应数据量
                     "response_count": 2,
+                    # 总数据量 [原字段 'total']
                     "total_count": 261,
+                    # SB广告费用分摊日报数据
                     "data": [
                         {
+                            # 亚马逊店铺ID (广告帐号ID)
                             "profile_id": 900000000000001,
+                            # 广告活动ID
                             "campaign_id": 700000000000001,
+                            # 广告组ID
                             "ad_group_id": 600000000000011,
+                            # 部门ID
                             "department_id": 200000000000000001,
+                            # 设置分摊的事务ID, 用于追踪具体的分摊规则 (UUID) [原字段 "transaction_uuid"]
                             "allocation_rule_id": "",
+                            # 分摊产品的MD5值 (ad_group_id, asin, sku) [原字段 "divide_asin_md5"]
                             "allocation_asin_id": "0aa00a000a00a000aa000aa0a000a0a1",
+                            # 分摊比率 (0.0 - 1.0) [原字段 "percent"]
                             "allocation_ratio": 0.2,
+                            # 商品ASIN
                             "asin": "A0AA0AA0AD",
+                            # 商品SKU [原字段 "sku"]
                             "msku": "000-0-AAA-AA-00AA-0A0A-AA-AAA-AA1",
+                            # 分摊后的广告花费 [原字段 "spends"]
                             "costs": 1.048,
+                            # 分摊后的展示次数
                             "impressions": 25.2,
+                            # 分摊后的点击次数
                             "clicks": 0.4,
+                            # 分摊后的广告订单数
                             "orders": 0.2,
+                            # 分摊后的直接广告订单数 [原字段 "same_orders"]
                             "direct_orders": 0.2,
+                            # 分摊后的广告成交商品件数 [原字段 "units_sold"]
                             "units": 0.2,
+                            # 分摊后的直接广告成交商品件数 [原字段 "same_units_sold"]
                             "direct_units": 0.2,
+                            # 分摊后的广告销售额
                             "sales": 7.798,
+                            # 分摊后的直接广告销售额 [原字段 "same_sales"]
                             "direct_sales": 7.798,
+                            # 报告日期
                             "report_date": "2026-10-01",
                         },
                         ...,
                     ],
+                    # 分页游标
                     "next_token": "MTAwMDAwMDMx",
                 }
         """
@@ -5309,7 +5819,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000056",
@@ -5317,7 +5827,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 14:56:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5346,11 +5856,11 @@ class AdsAPI(BaseAPI):
                             "sales": 0.0,
                             # 直接广告销售额 [原字段 'same_sales']
                             "direct_sales": 0.0,
-                            # 品牌新客14天订单数
+                            # 品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']
                             "new_to_brand_orders_14d": 0,
-                            # 品牌新客14天商品件数
+                            # 品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']
                             "new_to_brand_units_14d": 0,
-                            # 品牌新客14天销售额
+                            # 品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']
                             "new_to_brand_sales_14d": 0.0,
                             # 报告日期
                             "report_date": "2026-10-01",
@@ -5415,7 +5925,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000005c",
@@ -5423,7 +5933,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:08:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5527,7 +6037,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000170",
@@ -5535,7 +6045,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:11:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5566,11 +6076,11 @@ class AdsAPI(BaseAPI):
                             "sales": 0.0,
                             # 直接广告销售额 [原字段 'same_sales']
                             "direct_sales": 0.0,
-                            # 品牌新客14天订单数
+                            # 品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']
                             "new_to_brand_orders_14d": 0,
-                            # 品牌新客14天商品件数
+                            # 品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']
                             "new_to_brand_units_14d": 0,
-                            # 品牌新客14天销售额
+                            # 品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']
                             "new_to_brand_sales_14d": 0.0,
                             # 报告日期
                             "report_date": "2026-10-01",
@@ -5635,7 +6145,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000003c",
@@ -5643,7 +6153,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:24:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5749,7 +6259,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000018d",
@@ -5757,7 +6267,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:26:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5794,11 +6304,11 @@ class AdsAPI(BaseAPI):
                             "sales": 0.0,
                             # 直接广告销售额 [原字段 'same_sales']
                             "direct_sales": 0.0,
-                            # 品牌新客14天订单数
+                            # 品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']
                             "new_to_brand_orders_14d": 0,
-                            # 品牌新客14天商品件数
+                            # 品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']
                             "new_to_brand_units_14d": 0,
-                            # 品牌新客14天销售额
+                            # 品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']
                             "new_to_brand_sales_14d": 0.0,
                             # 报告日期
                             "report_date": "2026-10-01",
@@ -5863,7 +6373,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-0000000000c6",
@@ -5871,7 +6381,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:39:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -5984,7 +6494,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-00000000019b",
@@ -5992,7 +6502,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:41:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -6031,11 +6541,11 @@ class AdsAPI(BaseAPI):
                             "sales": 0.0,
                             # 直接广告销售额 [原字段 'same_sales']
                             "direct_sales": 0.0,
-                            # 品牌新客14天订单数
+                            # 品牌新客14天订单数 [原字段 'attributed_orders_new_to_brand_14d']
                             "new_to_brand_orders_14d": 0,
-                            # 品牌新客14天商品件数
+                            # 品牌新客14天商品件数 [原字段 'attributed_units_ordered_new_to_brand_14d']
                             "new_to_brand_units_14d": 0,
-                            # 品牌新客14天销售额
+                            # 品牌新客14天销售额 [原字段 'attributed_sales_new_to_brand_14d']
                             "new_to_brand_sales_14d": 0.0,
                             # 报告日期
                             "report_date": "2026-10-01",
@@ -6100,7 +6610,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-000000000165",
@@ -6108,7 +6618,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:54:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -6225,7 +6735,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "success",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "00000000-0000-0000-0000-0000000000cb",
@@ -6233,7 +6743,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2001-05-07 15:57:00",
                     # 响应数据量
                     "response_count": 2,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 2,
                     # 响应数据
                     "data": [
@@ -6797,7 +7307,7 @@ class AdsAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": "操作成功",
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": "E9B07821-38F4-4AC6-A08D-438731E8E915",
@@ -6805,7 +7315,7 @@ class AdsAPI(BaseAPI):
                     "response_time": "2026-10-17 08:00:00",
                     # 响应数据量
                     "response_count": 4,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 217,
                     # 响应数据
                     "data": [

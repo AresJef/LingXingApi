@@ -2,7 +2,7 @@
 from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
     NonEmptyStr,
     NonNegativeInt,
@@ -13,7 +13,7 @@ from lingxingapi.fields import (
 
 # 销售 - Listing ----------------------------------------------------------------------------------------------------------------
 # . Listings
-class Listings(PageOffestAndLength):
+class Listings(PageOffsetAndLength):
     # 领星店铺ID (Seller.sid)
     sids: str = Field(alias="sid")
     # 搜索字段, 可选值为: 'msku', 'lsku', 'asin'
@@ -215,7 +215,7 @@ class UnpairListingProducts(Parameter):
 
 
 # . Listing Global Tags
-class ListingGlobalTags(PageOffestAndLength):
+class ListingGlobalTags(PageOffsetAndLength):
     # 搜索类型, 支持 "tag_name"
     search_field: Optional[NonEmptyStr] = None
     # 搜索值, 仅支持字符串作为检索值
@@ -370,7 +370,7 @@ class EditListingFbms(Parameter):
 
 
 # . Listing Operate Logs
-class ListingOperationLogs(PageOffestAndLength):
+class ListingOperationLogs(PageOffsetAndLength):
     # 领星店铺ID (Listing.sid)
     sid: NonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
@@ -426,7 +426,7 @@ class AmazonChildCategories(AmazonCategories):
 
 # 销售 - 平台订单 ----------------------------------------------------------------------------------------------------------------
 # . Orders
-class Orders(PageOffestAndLength):
+class Orders(PageOffsetAndLength):
     # 查询开始时间, 格式为 "YYYY-MM-DD HH:MM:SS"
     start_time: str = Field(alias="start_date")
     # 查询结束时间, 格式为 "YYYY-MM-DD HH:MM:SS"
@@ -494,7 +494,7 @@ class OrderDetails(Parameter):
 
 
 # . After-Sales Orders
-class AfterSalesOrder(PageOffestAndLength):
+class AfterSalesOrder(PageOffsetAndLength):
     # 查询开始日期, 左闭右开, 格式为 "YYYY-MM-DD"
     start_date: str
     # 查询结束日期, 左闭右开, 格式为 "YYYY-MM-DD"
@@ -660,7 +660,7 @@ class FbmOrderDetail(Parameter):
 
 # 销售 - 促销管理 ----------------------------------------------------------------------------------------------------------------
 # . Promotions
-class Promotions(PageOffestAndLength):
+class Promotions(PageOffsetAndLength):
     # 领星店铺ID列表 (Seller.sid)
     sids: Optional[list] = None
     # 优惠券开始日期, 时间间隔长度不超过90天, 格式为 "YYYY-MM-DD"
@@ -686,7 +686,7 @@ class Promotions(PageOffestAndLength):
 
 
 # . Promotion On Listings
-class PromotionOnListings(PageOffestAndLength):
+class PromotionOnListings(PageOffsetAndLength):
     # 站点日期, 格式为 "YYYY-MM-DD"
     site_date: str
     # 促销开始日期, 格式为 "YYYY-MM-DD"

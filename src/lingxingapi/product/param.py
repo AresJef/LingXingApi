@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
+from __future__ import annotations
+
 from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
     NonEmptyStr,
     CurrencyCode,
@@ -13,33 +15,63 @@ from lingxingapi.fields import (
 
 # 产品 --------------------------------------------------------------------------------------------------------------------------
 # . Products
-class Products(PageOffestAndLength):
+class Products(PageOffsetAndLength):
     """产品列表查询参数"""
 
-    # 领星本地SKU列表
-    lskus: Optional[list] = Field(None, alias="sku_list")
-    # 领星本地SKU识别码
-    sku_identifiers: Optional[list] = Field(None, alias="sku_identifier")
-    # 产品更新开始时间, 左闭右开 (时间戳, 单位: 秒)
-    update_start_time: Optional[int] = Field(None, alias="update_time_start")
-    # 产品更新结束时间, 左闭右开 (时间戳, 单位: 秒)
-    update_end_time: Optional[int] = Field(None, alias="update_time_end")
-    # 产品创建开始时间, 左闭右开 (时间戳, 单位: 秒)
-    create_start_time: Optional[int] = Field(None, alias="create_time_start")
-    # 产品创建结束时间, 左闭右开 (时间戳, 单位: 秒)
-    create_end_time: Optional[int] = Field(None, alias="create_time_end")
+    lskus: Optional[list[object]] = Field(
+        description="领星本地 SKU，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分；None 时省略，空列表不筛选 [原参数 'sku_list']",
+        examples=[['LOCAL0001']],
+        # - - - - - - - - - -
+        default=None,
+        alias="sku_list",
+    )
+    sku_identifiers: Optional[list[object]] = Field(
+        description="领星本地 SKU 识别码，可传单个字符串或字符串列表；保留字符串空白、顺序和重复，逗号字符串不拆分，空列表不接受；None 时省略 [原参数 'sku_identifier_list']",
+        examples=[['S/N1234567890']],
+        # - - - - - - - - - -
+        default=None,
+        alias="sku_identifier_list",
+    )
+    update_start_time: Optional[int] = Field(
+        description="产品更新开始时间，包含边界；支持整数秒或日期时间输入，None 时省略。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'update_time_start']",
+        examples=[1700000000],
+        # - - - - - - - - - -
+        default=None,
+        alias="update_time_start",
+    )
+    update_end_time: Optional[int] = Field(
+        description="产品更新结束时间，不包含边界；支持整数秒或日期时间输入，None 时省略。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'update_time_end']",
+        examples=[1700000000],
+        # - - - - - - - - - -
+        default=None,
+        alias="update_time_end",
+    )
+    create_start_time: Optional[int] = Field(
+        description="产品创建开始时间，包含边界；支持整数秒或日期时间输入，None 时省略。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'create_time_start']",
+        examples=[1700000000],
+        # - - - - - - - - - -
+        default=None,
+        alias="create_time_start",
+    )
+    create_end_time: Optional[int] = Field(
+        description="产品创建结束时间，不包含边界；支持整数秒或日期时间输入，None 时省略。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'create_time_end']",
+        examples=[1700000000],
+        # - - - - - - - - - -
+        default=None,
+        alias="create_time_end",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("lskus", mode="before")
     @classmethod
-    def _validate_lskus(cls, v) -> list[str] | None:
+    def _validate_lskus(cls, v: object) -> list[str] | None:
         if v is None:
             return None
         return utils.validate_array_of_non_empty_str(v, "领星本地SKU lskus")
 
     @field_validator("sku_identifiers", mode="before")
     @classmethod
-    def _validate_sku_identifiers(cls, v) -> list[str] | None:
+    def _validate_sku_identifiers(cls, v: object) -> list[str] | None:
         if v is None:
             return None
         return utils.validate_array_of_str(v, "领星SKU识别码 sku_identifiers")
@@ -52,7 +84,7 @@ class Products(PageOffestAndLength):
         mode="before",
     )
     @classmethod
-    def _validate_time(cls, v: Optional[int], info: ValidationInfo) -> int | None:
+    def _validate_time(cls, v: object, info: ValidationInfo) -> int | None:
         if v is None:
             return None
         dt = utils.validate_datetime(v, False, "产品时间 %s" % info.field_name)
@@ -87,12 +119,27 @@ class EnableDisableProducts(Parameter):
 class ProductDetails(Parameter):
     """产品详情查询参数"""
 
-    # 领星本地产品ID列表 (Product.lsku_id)
-    lsku_ids: Optional[list] = Field(None, alias="productIds")
-    # 领星本地SKU列表 (Product.lsku)
-    lskus: Optional[list] = Field(None, alias="skus")
-    # 领星本地SKU识别码列表 (Product.sku_identifier)
-    sku_identifiers: Optional[list] = Field(None, alias="sku_identifiers")
+    lsku_ids: Optional[list] = Field(
+        description="领星本地产品 ID，可传单个 ID 或列表；接口最多接受 100 项，None 时省略 [原参数 'productIds']",
+        examples=[[10001]],
+        # - - - - - - - - - -
+        default=None,
+        alias="productIds",
+    )
+    lskus: Optional[list] = Field(
+        description="领星本地 SKU，可传单个 SKU 或列表；接口最多接受 100 项，None 时省略 [原参数 'skus']",
+        examples=[["LOCAL0001"]],
+        # - - - - - - - - - -
+        default=None,
+        alias="skus",
+    )
+    sku_identifiers: Optional[list[object]] = Field(
+        description="本地 SKU 识别码，可传单个识别码或列表；接口最多接受 100 项，空字符串用于匹配空识别码，None 时省略。",
+        examples=[["示例"]],
+        # - - - - - - - - - -
+        default=None,
+        alias="sku_identifiers",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("lsku_ids", mode="before")
@@ -885,7 +932,7 @@ class EditProductBrands(Parameter):
 
 
 # . Product Categories
-class ProductCategories(PageOffestAndLength):
+class ProductCategories(PageOffsetAndLength):
     """产品分类查询参数"""
 
     # 领星本地分类ID列表

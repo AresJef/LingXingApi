@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
-from typing import Optional
-from pydantic import BaseModel, ConfigDict
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Literal, Optional
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.main import IncEx
 from lingxingapi.fields import NonNegativeInt
 
 
@@ -14,18 +18,18 @@ class Parameter(BaseModel):
     def model_dump_params(
         self,
         *,
-        include=None,
-        exclude=None,
-        context=None,
-        by_alias=True,
-        exclude_unset=False,
-        exclude_defaults=False,
-        exclude_none=True,
-        round_trip=False,
-        warnings=True,
-        fallback=None,
-        serialize_as_any=False,
-    ) -> dict:
+        include: IncEx | None = None,
+        exclude: IncEx | None = None,
+        context: object = None,
+        by_alias: bool | None = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = True,
+        round_trip: bool = False,
+        warnings: bool | Literal["none", "warn", "error"] = True,
+        fallback: Callable[[object], object] | None = None,
+        serialize_as_any: bool = False,
+    ) -> dict[str, object]:
         """将模型转换为字典, 并按字母顺序排序键 `<'dict'>`.
 
         非 None 的 fallback 转交给 Pydantic 的 BaseModel.model_dump，需该版本支持此参数。
@@ -48,7 +52,7 @@ class Parameter(BaseModel):
         return dict(sorted(res.items()))
 
     @classmethod
-    def model_validate_params(cls, data: object) -> dict:
+    def model_validate_params(cls, data: object) -> dict[str, object]:
         """将传入的数据进行验证, 转换为字典, 且按字母顺序排序键"""
         if isinstance(data, BaseModel) and not isinstance(data, cls):
             data = data.model_dump()
@@ -56,8 +60,14 @@ class Parameter(BaseModel):
 
 
 # 公用参数 -----------------------------------------------------------------------------------------------------------------------
-class PageOffestAndLength(Parameter):
-    # 分页偏移量
-    offset: Optional[NonNegativeInt] = None
-    # 分页长度
-    length: Optional[NonNegativeInt] = None
+class PageOffsetAndLength(Parameter):
+    offset: Optional[NonNegativeInt] = Field(
+        description="分页偏移量，用于指定查询的起始位置；None 时省略。",
+        # - - - - - - - - - -
+        default=None,
+    )
+    length: Optional[NonNegativeInt] = Field(
+        description="每页请求的记录数；None 时省略。",
+        # - - - - - - - - - -
+        default=None,
+    )

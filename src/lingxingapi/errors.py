@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from typing import Any
+from __future__ import annotations
+
 from aiohttp import ClientPayloadError, ClientConnectionError
 from aiohttp_socks import ProxyConnectionError, ProxyTimeoutError
 
@@ -12,9 +13,9 @@ class BaseApiError(Exception):
         self,
         msg: object,
         url: str | None = None,
-        data: Any | None = None,
-        err_code: int | None = None,
-    ):
+        data: object = None,
+        err_code: object = None,
+    ) -> None:
         if not isinstance(msg, str):
             msg = str(msg)
         if url is not None:

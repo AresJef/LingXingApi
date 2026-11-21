@@ -295,7 +295,15 @@ class RenameSellers(BaseModel):
     )
     failure_detail: list[RenameSellersFailureDetail] = Field(
         description="修改失败详情",
-        examples=[[{"sid": 0, "name": "TEST", "message": "店铺记录不存在"}]],
+        examples=[
+            [
+                {
+                    "sid": 0,
+                    "name": "TEST",
+                    "message": "店铺记录不存在",
+                },
+            ],
+        ],
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -464,7 +472,7 @@ class ExchangeRate(BaseModel):
         # - - - - - - - - - -
         validation_alias="code",
     )
-    currency_icon: str = Field(
+    currency_symbol: str = Field(
         description="货币符号 [原字段 'icon']",
         examples=["￥"],
         # - - - - - - - - - -
@@ -519,7 +527,7 @@ class ExchangeRates(ResponseV1):
                     "date": "2026-09-01",
                     "currency": "人民币",
                     "currency_code": "CNY",
-                    "currency_icon": "￥",
+                    "currency_symbol": "￥",
                     "boc_rate": 1.0,
                     "user_rate": 1.0,
                     "update_time": "2001-05-07 05:55:00",

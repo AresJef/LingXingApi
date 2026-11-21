@@ -1,8 +1,22 @@
 # -*- coding: utf-8 -*-
-from pydantic import BaseModel, Field
+from __future__ import annotations
+
+from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+
+
+_PRODUCT_LOGISTICS_SUFFIXES: frozenset[str] = frozenset(
+    {
+        "cg_transport_costs",
+        "currency",
+        "clearance_price",
+        "clearance_price_currency",
+        "bg_import_hs_code",
+        "bg_tax_rate",
+    }
+)
 
 
 # 产品 --------------------------------------------------------------------------------------------------------------------------
@@ -10,351 +24,1724 @@ from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
 class ProductQuotePriceTier(BaseModel):
     """领星本地产品供应商报价定价梯度"""
 
-    # 最小订购量 (MOQ)
-    moq: int
-    # 报价 (不含税) [原字段 'price']
-    price_excl_tax: float = Field(validation_alias="price")
-    # 报价 (含税)
-    price_with_tax: float
+    moq: int = Field(
+        description="适用本档报价的最小采购量。",
+        examples=[0],
+    )
+    price_excl_tax: float = Field(
+        description="本档报价的不含税单价 [原字段 'price']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="price",
+    )
+    price_with_tax: float = Field(
+        description="本档报价的含税单价。",
+        examples=[0.0],
+    )
 
 
 class ProductQuotePricing(BaseModel):
     """领星本地产品供应商报价定价信息"""
 
-    # 报价货币代码 [原字段 'currency']
-    currency_code: str = Field(validation_alias="currency")
-    # 报价货币符号
-    currency_icon: str
-    # 报价是否含税 (0: 否, 1: 是) [原字段 'is_tax']
-    is_tax_inclusive: int = Field(validation_alias="is_tax")
-    # 报价税率 (百分比)
-    tax_rate: float
-    # 报价梯度 [原字段 'step_prices']
-    price_tiers: list[ProductQuotePriceTier] = Field(validation_alias="step_prices")
+    currency_code: str = Field(
+        description="本条报价明细的币种代码 [原字段 'currency']",
+        examples=["CNY"],
+        # - - - - - - - - - -
+        validation_alias="currency",
+    )
+    currency_symbol: str = Field(
+        description="本条报价明细的币种符号 [原字段 'currency_icon']",
+        examples=["￥"],
+        # - - - - - - - - - -
+        validation_alias="currency_icon",
+    )
+    is_tax_inclusive: int = Field(
+        description="报价是否含税：0 否，1 是 [原字段 'is_tax']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="is_tax",
+    )
+    tax_rate: float = Field(
+        description="接口返回的报价税率百分数。",
+        examples=[0.0],
+    )
+    price_tiers: list[ProductQuotePriceTier] = Field(
+        description="按最小采购量区分的阶梯价格列表 [原字段 'step_prices']",
+        examples=[[{"moq": 0, "price_excl_tax": 0.0, "price_with_tax": 0.0}]],
+        # - - - - - - - - - -
+        validation_alias="step_prices",
+    )
 
 
 class ProductSupplierQuote(BaseModel):
     """领星本地产品供应商报价信息"""
 
-    # 领星本地产品ID [原字段 'product_id']
-    lsku_id: int = Field(validation_alias="product_id")
-    # 供应商ID
-    supplier_id: int
-    # 供应商名称
-    supplier_name: str
-    # 供应商编码
-    supplier_code: str
-    # 供应商等级 [原字段 'level_text']
-    supplier_level: str = Field("", validation_alias="level_text")
-    # 供应商员工数 [原字段 'employees_text']
-    supplier_employees: str = Field("", validation_alias="employees_text")
-    # 供应商产品链接 [原字段 'supplier_product_url']
-    supplier_product_urls: list[str] = Field(validation_alias="supplier_product_url")
-    # 供应商备注 [原字段 'remark']
-    supplier_note: str = Field("", validation_alias="remark")
-    # 是否是首选供应商 (0: 否, 1: 是) [原字段 'is_primary']
-    is_primary_supplier: int = Field(validation_alias="is_primary")
-    # 报价ID [原字段 'psq_id']
-    quote_id: int = Field(validation_alias="psq_id")
-    # 报价货币符号 [原字段 'cg_currency_icon']
-    quote_currency_icon: str = Field(validation_alias="cg_currency_icon")
-    # 报价单价 [原字段 'cg_price']
-    quote_price: float = Field(validation_alias="cg_price")
-    # 报价交期 (单位: 天) [原字段 'quote_cg_delivery']
-    quote_delivery_time: int = Field(validation_alias="quote_cg_delivery")
-    # 报价备注 [原字段 'quote_remark']
-    quote_note: str = Field(validation_alias="quote_remark")
-    # 报价列表 [原字段 'quotes']
-    quotes: list[ProductQuotePricing]
+    lsku_id: int = Field(
+        description="报价对应的领星本地产品 ID [原字段 'product_id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="product_id",
+    )
+    supplier_id: int = Field(
+        description="供应商 ID。",
+        examples=[10001],
+    )
+    supplier_name: str = Field(
+        description="供应商名称。",
+        examples=["示例供应商"],
+    )
+    supplier_code: str = Field(
+        description="供应商编码。",
+        examples=["S001"],
+    )
+    supplier_level: str = Field(
+        description="供应商等级 [原字段 'level_text']",
+        examples=["★★★★★"],
+        # - - - - - - - - - -
+        validation_alias="level_text",
+        default="",
+    )
+    supplier_employees: str = Field(
+        description="供应商人员规模的文字说明 [原字段 'employees_text']",
+        examples=["1000人以上"],
+        # - - - - - - - - - -
+        validation_alias="employees_text",
+        default="",
+    )
+    supplier_product_urls: list[str] = Field(
+        description="供应商采购链接列表 [原字段 'supplier_product_url']",
+        examples=[["https://example.test/product"]],
+        # - - - - - - - - - -
+        validation_alias="supplier_product_url",
+    )
+    supplier_note: str = Field(
+        description="供应商备注 [原字段 'remark']",
+        examples=["示例供应商备注"],
+        # - - - - - - - - - -
+        validation_alias="remark",
+        default="",
+    )
+    is_primary_supplier: int = Field(
+        description="是否为首选供应商：0 否，1 是 [原字段 'is_primary']",
+        examples=[1],
+        # - - - - - - - - - -
+        validation_alias="is_primary",
+    )
+    quote_id: int = Field(
+        description="供应商报价 ID [原字段 'psq_id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="psq_id",
+    )
+    quote_currency_symbol: str = Field(
+        description="本条供应商报价的币种符号 [原字段 'cg_currency_icon']",
+        examples=["￥"],
+        # - - - - - - - - - -
+        validation_alias="cg_currency_icon",
+    )
+    quote_price: float = Field(
+        description="供应商报价的采购单价 [原字段 'cg_price']",
+        examples=[10.0],
+        # - - - - - - - - - -
+        validation_alias="cg_price",
+    )
+    quote_note: str = Field(
+        description="本条供应商报价的备注 [原字段 'quote_remark']",
+        examples=["示例报价备注"],
+        # - - - - - - - - - -
+        validation_alias="quote_remark",
+    )
+    quotes: list[ProductQuotePricing] = Field(
+        description="供应商报价明细列表。",
+        examples=[
+            [
+                {
+                    "currency_code": "CNY",
+                    "currency_symbol": "￥",
+                    "is_tax_inclusive": 0,
+                    "tax_rate": 0.0,
+                    "price_tiers": [
+                        {
+                            "moq": 0,
+                            "price_excl_tax": 0.0,
+                            "price_with_tax": 0.0,
+                        },
+                    ],
+                },
+            ],
+        ],
+    )
+
+
+class ProductAuxiliaryMaterial(BaseModel):
+    """领星本地产品关联辅料。"""
+
+    aux_sku: str = Field(
+        description="关联辅料的本地 SKU。",
+        examples=["AUX-001"],
+    )
+    aux_name: str = Field(
+        description="关联辅料的名称。",
+        examples=["示例辅料"],
+    )
+    aux_ratio_qty: int = Field(
+        description="配比中的辅料数量 [原字段 'aux_qty']",
+        examples=[2],
+        # - - - - - - - - - -
+        validation_alias="aux_qty",
+    )
+    sku_ratio_qty: int = Field(
+        description="配比中的产品数量 [原字段 'sku_qty']",
+        examples=[1],
+        # - - - - - - - - - -
+        validation_alias="sku_qty",
+    )
+
+
+class ProductQcFile(BaseModel):
+    """产品质检模板中的图片或附件。"""
+
+    file_id: int = Field(
+        description="质检文件 ID。",
+        examples=[10064],
+    )
+    file_name: str = Field(
+        description="文件名称。",
+        examples=["质检图片.jpg"],
+    )
+    file_url: str = Field(
+        description="文件路径，可能是相对路径。",
+        examples=["/api/file/previewimg/id/10064/type/0.html"],
+    )
+
+
+class ProductQcTemplateItem(BaseModel):
+    """产品质检模板中的检查项目。"""
+
+    item_id: IntOrNone2Zero = Field(
+        description="质检项 ID [原字段 'pqti_id']",
+        examples=[210742283790577665],
+        # - - - - - - - - - -
+        validation_alias="pqti_id",
+    )
+    item_name: str = Field(
+        description="质检项名称 [原字段 'qc_item']",
+        examples=["外观"],
+        # - - - - - - - - - -
+        validation_alias="qc_item",
+    )
+    sort: IntOrNone2Zero = Field(
+        description="质检项的排序值；0 也可能表示领星未提供有效排序。",
+        examples=[0],
+    )
+    content: list[str] = Field(
+        description="该质检项的检查要求列表 [原字段 'qc_content']",
+        examples=[["无破损"]],
+        # - - - - - - - - - -
+        validation_alias="qc_content",
+    )
+    create_time: str = Field(
+        description="领星返回的质检项创建时间，保留原字符串；时区未确认。",
+        examples=["2026-09-09 11:20"],
+    )
+
+
+class ProductQcTemplate(BaseModel):
+    """产品的系统或自定义质检模板。"""
+
+    template_id: IntOrNone2Zero = Field(
+        description="质检模板 ID [原字段 'pqt_id']",
+        examples=[210742283790577664],
+        # - - - - - - - - - -
+        validation_alias="pqt_id",
+    )
+    template_name: str = Field(
+        description="质检模板名称 [原字段 'name']",
+        examples=["openapi"],
+        # - - - - - - - - - -
+        validation_alias="name",
+    )
+    images: list[ProductQcFile] = Field(
+        description="质检图片列表 [原字段 'qc_image']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="qc_image",
+    )
+    attachments: list[ProductQcFile] = Field(
+        description="质检附件列表；接口未返回时为空列表 [原字段 'qc_attachment']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="qc_attachment",
+        default_factory=list,
+    )
+    items: list[ProductQcTemplateItem] = Field(
+        description="模板中的质检项列表；空占位项不代表已配置质检内容 [原字段 'template_item']",
+        examples=[
+            [
+                {
+                    "item_id": 0,
+                    "item_name": "",
+                    "sort": 0,
+                    "content": [],
+                    "create_time": "",
+                },
+            ],
+        ],
+        # - - - - - - - - - -
+        validation_alias="template_item",
+    )
+
+
+class ProductQcStandard(BaseModel):
+    """领星本地产品的质检标准。"""
+
+    qc_method: int = Field(
+        description="质检方式代码：1 抽检，2 全检，3 免检。",
+        examples=[1],
+    )
+    qc_method_desc: str = Field(
+        description="质检方式说明 [原字段 'qc_method_text']",
+        examples=["抽检"],
+        # - - - - - - - - - -
+        validation_alias="qc_method_text",
+    )
+    system_template_id: IntOrNone2Zero = Field(
+        description="该商品引用的系统质检模板 ID [原字段 'pqt_id']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="pqt_id",
+    )
+    system_template: ProductQcTemplate = Field(
+        description="该商品引用的可复用质检模板 [原字段 'system_qc_template']",
+        examples=[
+            {
+                "template_id": 0,
+                "template_name": "",
+                "images": [],
+                "attachments": [],
+                "items": [
+                    {
+                        "item_id": 0,
+                        "item_name": "",
+                        "sort": 0,
+                        "content": [],
+                        "create_time": "",
+                    },
+                ],
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="system_qc_template",
+    )
+    custom_template: ProductQcTemplate = Field(
+        description="为该商品单独维护的补充质检要求 [原字段 'custom_qc_template']",
+        examples=[
+            {
+                "template_id": 0,
+                "template_name": "",
+                "images": [],
+                "attachments": [],
+                "items": [
+                    {
+                        "item_id": 0,
+                        "item_name": "",
+                        "sort": 0,
+                        "content": [],
+                        "create_time": "",
+                    },
+                ],
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="custom_qc_template",
+    )
 
 
 class Product(BaseModel):
     """领星本地产品"""
 
-    # fmt: off
-    # 领星本地产品ID [原字段 'id']
-    lsku_id: int = Field(validation_alias="id")
-    # 领星本地SKU [原字段 'sku']
-    lsku: str = Field(validation_alias="sku")
-    # 领星本地SKU识别码
-    sku_identifier: str
-    # 领星本地产品名称
-    product_name: str
-    # 领星本地产品分类ID [原字段 'cid']
-    category_id: int = Field(validation_alias="cid")
-    # 领星本地产品分类名称
-    category_name: str
-    # 领星本地产品品牌ID
-    brand_id: int = Field(validation_alias="bid")
-    # 领星本地产品品牌名称
-    brand_name: str
-    # 产品图片链接 [原字段 'pic_url']
-    image_url: str = Field(validation_alias="pic_url")
-    # 是否为组合产品 (0: 否, 1: 是) [原字段 'is_combo']
-    is_bundled: int = Field(validation_alias="is_combo")
-    # 产品是否被启用 (0: 未启用, 1: 已启用) [原字段 'open_status']
-    is_enabled: int = Field(validation_alias="open_status")
-    # 产品状态 (0: 停售, 1: 在售, 2: 开发中, 3: 清仓) [原字段 'status']
-    status: int
-    # 产品状态描述 [原字段 'status_text']
-    status_desc: str = Field(validation_alias="status_text")
-    # 创建时间 (UTC秒时间戳) [原字段 'create_time']
-    create_time_ts: int = Field(validation_alias="create_time")
-    # 更新时间 (UTC秒时间戳) [原字段 'update_time']
-    update_time_ts: int = Field(validation_alias="update_time")
-    # 产品开发者用户ID (Account.user_id) [原字段 'product_developer_uid']
-    product_developer_id: int = Field(validation_alias="product_developer_uid")
-    # 产品开发者姓名 (Account.display_name) [原字段 'product_developer']
-    product_developer_name: str = Field(validation_alias="product_developer")
-    # 产品采购人用户ID (Account.user_id) [原字段 'cg_opt_uid']
-    purchase_staff_id: int = Field(validation_alias="cg_opt_uid")
-    # 产品采购人姓名 (Account.display_name) [原字段 'cg_opt_username']
-    purchase_staff_name: str = Field(validation_alias="cg_opt_username")
-    # 采购交期 (单位: 天) [原字段 'cg_delivery']
-    purchase_delivery_time: int = Field(validation_alias="cg_delivery")
-    # 采购运输成本 [原字段 'cg_transport_costs']
-    purchase_transport_costs: float = Field(validation_alias="cg_transport_costs")
-    # 采购成本 [原字段 'cg_price']
-    purchase_price: float = Field(validation_alias="cg_price")
-    # 采购备注 [原字段 'purchase_remark']
-    purchase_note: str = Field(validation_alias="purchase_remark")
-    # 供应商报价信息列表 [原字段 'supplier_quote']
-    supplier_quotes: list[ProductSupplierQuote] = Field(validation_alias="supplier_quote")
-    # 多属性产品ID [原字段 'ps_id']
-    spu_id: int = Field(validation_alias="ps_id")
-    # 多属性产品名称 [原字段 'spu']
-    spu_name: str = Field(validation_alias="spu")
-    # 产品属性列表 [原字段 'attribute']
-    attributes: list[base_schema.SpuProductAttribute] = Field(validation_alias="attribute")
-    # 产品标签列表 [原字段 'global_tags']
-    tags: list[base_schema.TagInfo] = Field(validation_alias="global_tags")
-    # 自定义字段
-    custom_fields: list[base_schema.CustomField]
-    # fmt: on
+    lsku_id: int = Field(
+        description="领星本地产品 ID [原字段 'id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="id",
+    )
+    lsku: str = Field(
+        description="领星本地产品 SKU [原字段 'sku']",
+        examples=["LOCAL0001"],
+        # - - - - - - - - - -
+        validation_alias="sku",
+    )
+    sku_identifier: str = Field(
+        description="本地产品另设的 SKU 识别码，与本地 SKU 分开。",
+        examples=["示例"],
+    )
+    spu_id: int = Field(
+        description="所属 SPU 的领星 ID [原字段 'ps_id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="ps_id",
+    )
+    spu: str = Field(
+        description="所属 SPU 编码",
+        examples=["示例"],
+    )
+    is_combo: int = Field(
+        description="是否为组合产品：0 否，1 是。",
+        examples=[0],
+    )
+    category_id: int = Field(
+        description="本地产品所属分类的 ID [原字段 'cid']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="cid",
+    )
+    category_name: str = Field(
+        description="本地产品所属分类的名称。",
+        examples=[""],
+    )
+    brand_id: int = Field(
+        description="本地产品所属品牌的 ID [原字段 'bid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="bid",
+    )
+    brand_name: str = Field(
+        description="本地产品所属品牌的名称。",
+        examples=["品牌名称"],
+    )
+    image_url: str = Field(
+        description="本地产品图片链接 [原字段 'pic_url']",
+        examples=["https://example.test/image.jpg"],
+        # - - - - - - - - - -
+        validation_alias="pic_url",
+    )
+    product_name: str = Field(
+        description="领星本地产品名称。",
+        examples=["示例商品"],
+    )
+    product_note: str = Field(
+        description="商品资料中维护的产品备注 [原字段 'product_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="product_remark",
+    )
+    is_enabled: int = Field(
+        description="产品是否启用：0 停用，1 启用；与业务状态独立 [原字段 'open_status']",
+        examples=[1],
+        # - - - - - - - - - -
+        validation_alias="open_status",
+    )
+    status: int = Field(
+        description="产品业务状态。领星接口文档列出：0 停售、1 在售、2 开发中、3 清仓。",
+        examples=[1],
+    )
+    status_desc: str = Field(
+        description="领星返回的产品业务状态文字 [原字段 'status_text']",
+        examples=["在售"],
+        # - - - - - - - - - -
+        validation_alias="status_text",
+    )
+    product_developer_id: int = Field(
+        description="产品开发人员的领星用户 ID [原字段 'product_developer_uid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="product_developer_uid",
+    )
+    product_developer_name: str = Field(
+        description="产品开发人员的名称 [原字段 'product_developer']",
+        examples=["白小白"],
+        # - - - - - - - - - -
+        validation_alias="product_developer",
+    )
+    purchase_staff_id: int = Field(
+        description="产品采购人员的领星用户 ID [原字段 'cg_opt_uid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="cg_opt_uid",
+    )
+    purchase_staff_name: str = Field(
+        description="产品采购人员的名称 [原字段 'cg_opt_username']",
+        examples=["黑小黑"],
+        # - - - - - - - - - -
+        validation_alias="cg_opt_username",
+    )
+    purchase_price: float = Field(
+        description="商品资料中登记的采购成本，币种为人民币 [原字段 'cg_price']",
+        examples=[103.156],
+        # - - - - - - - - - -
+        validation_alias="cg_price",
+    )
+    purchase_transport_costs: float = Field(
+        description="商品资料中登记的采购运输成本 [原字段 'cg_transport_costs']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="cg_transport_costs",
+    )
+    purchase_lead_time: int = Field(
+        description="采购交期，单位：天 [原字段 'cg_delivery']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="cg_delivery",
+    )
+    purchase_note: str = Field(
+        description="商品资料中维护的采购备注 [原字段 'purchase_remark']",
+        examples=["示例"],
+        # - - - - - - - - - -
+        validation_alias="purchase_remark",
+    )
+    purchase_1688_note: str = Field(
+        description="商品资料中维护的 1688 下单留言 [原字段 'purchase_1688_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="purchase_1688_remark",
+    )
+    supplier_quotes: list[ProductSupplierQuote] = Field(
+        description="该产品的供应商报价列表 [原字段 'supplier_quote']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="supplier_quote",
+    )
+    auxiliary_materials: list[ProductAuxiliaryMaterial] = Field(
+        description="本地产品的关联辅料列表；无关联辅料时为空列表 [原字段 'aux_relation_list']",
+        examples=[
+            [
+                {
+                    "aux_sku": "AUX-001",
+                    "aux_name": "示例辅料",
+                    "aux_ratio_qty": 2,
+                    "sku_ratio_qty": 1,
+                },
+            ],
+        ],
+        # - - - - - - - - - -
+        validation_alias="aux_relation_list",
+    )
+    qc_standard: ProductQcStandard = Field(
+        description="本地产品的质检标准 [原字段 'new_qc_standard']",
+        examples=[
+            {
+                "qc_method": 1,
+                "qc_method_desc": "抽检",
+                "system_template_id": 0,
+                "system_template": {
+                    "template_id": 0,
+                    "template_name": "",
+                    "images": [],
+                    "attachments": [],
+                    "items": [
+                        {
+                            "item_id": 0,
+                            "item_name": "",
+                            "sort": 0,
+                            "content": [],
+                            "create_time": "",
+                        },
+                    ],
+                },
+                "custom_template": {
+                    "template_id": 0,
+                    "template_name": "",
+                    "images": [],
+                    "attachments": [],
+                    "items": [
+                        {
+                            "item_id": 0,
+                            "item_name": "",
+                            "sort": 0,
+                            "content": [],
+                            "create_time": "",
+                        },
+                    ],
+                },
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="new_qc_standard",
+    )
+    attributes: list[base_schema.SpuProductAttribute] = Field(
+        description="产品属性列表 [原字段 'attribute']",
+        examples=[[{"attr_id": 10001, "attr_name": "示例", "attr_value": "示例"}]],
+        # - - - - - - - - - -
+        validation_alias="attribute",
+    )
+    tags: list[base_schema.TagInfo] = Field(
+        description="关联的产品标签列表 [原字段 'global_tags']",
+        examples=[[{"tag_id": 10001, "tag_name": "示例标签", "tag_color": "#00B51E"}]],
+        # - - - - - - - - - -
+        validation_alias="global_tags",
+    )
+    custom_fields: list[base_schema.CustomField] = Field(
+        description="产品资料中的自定义字段及值。",
+        examples=[[]],
+    )
+    create_time_ts: int = Field(
+        description="产品创建时间的 Unix 时间戳，单位秒 [原字段 'create_time']",
+        examples=[1721317409],
+        # - - - - - - - - - -
+        validation_alias="create_time",
+    )
+    update_time_ts: int = Field(
+        description="产品最后更新时间的 Unix 时间戳，单位秒 [原字段 'update_time']",
+        examples=[1787798859],
+        # - - - - - - - - - -
+        validation_alias="update_time",
+    )
 
 
 class Products(ResponseV1):
     """领星本地产品列表"""
 
-    data: list[Product]
+    data: list[Product] = Field(
+        description="本页返回的领星本地产品列表。",
+        examples=[
+            [
+                {
+                    "lsku_id": 10001,
+                    "lsku": "LOCAL0001",
+                    "sku_identifier": "",
+                    "spu_id": 0,
+                    "spu": "",
+                    "is_combo": 0,
+                    "category_id": 0,
+                    "category_name": "",
+                    "brand_id": 10001,
+                    "brand_name": "品牌名称",
+                    "image_url": "https://example.test/image.jpg",
+                    "product_name": "示例商品",
+                    "product_note": "",
+                    "is_enabled": 1,
+                    "status": 1,
+                    "status_desc": "在售",
+                    "product_developer_id": 0,
+                    "product_developer_name": "",
+                    "purchase_staff_id": 0,
+                    "purchase_staff_name": "",
+                    "purchase_price": 103.156,
+                    "purchase_transport_costs": 0.0,
+                    "purchase_lead_time": 0,
+                    "purchase_note": "",
+                    "purchase_1688_note": "",
+                    "supplier_quotes": [],
+                    "auxiliary_materials": [
+                        {
+                            "aux_sku": "AUX-001",
+                            "aux_name": "示例辅料",
+                            "aux_ratio_qty": 1,
+                            "sku_ratio_qty": 1,
+                        },
+                    ],
+                    "qc_standard": {
+                        "qc_method": 1,
+                        "qc_method_desc": "抽检",
+                        "system_template_id": 0,
+                        "system_template": {
+                            "template_id": 0,
+                            "template_name": "",
+                            "images": [],
+                            "attachments": [],
+                            "items": [
+                                {
+                                    "item_id": 0,
+                                    "item_name": "",
+                                    "sort": 0,
+                                    "content": [],
+                                    "create_time": "",
+                                },
+                            ],
+                        },
+                        "custom_template": {
+                            "template_id": 0,
+                            "template_name": "",
+                            "images": [],
+                            "attachments": [],
+                            "items": [
+                                {
+                                    "item_id": 0,
+                                    "item_name": "",
+                                    "sort": 0,
+                                    "content": [],
+                                    "create_time": "",
+                                },
+                            ],
+                        },
+                    },
+                    "attributes": [],
+                    "tags": [
+                        {
+                            "tag_id": 10001,
+                            "tag_name": "示例标签",
+                            "tag_color": "#00B51E",
+                        },
+                    ],
+                    "custom_fields": [],
+                    "create_time_ts": 1721317409,
+                    "update_time_ts": 1787798859,
+                },
+            ],
+        ],
+    )
 
 
 # . Product Detail
-class ProductBundleItem(BaseModel):
+class ProductComboItem(BaseModel):
     """领星本地产品组合信息"""
 
-    # 领星本地产品ID [原字段 'product_id']
-    lsku_id: int = Field(validation_alias="product_id")
-    # 领星本地SKU [原字段 'sku']
-    lsku: str = Field(validation_alias="sku")
-    # 产品数量 [原字段 'quantity']
-    product_qty: int = Field(validation_alias="quantity")
+    lsku_id: int = Field(
+        description="组合产品所含单品的领星本地产品 ID [原字段 'product_id']",
+        examples=[10104],
+        # - - - - - - - - - -
+        validation_alias="product_id",
+    )
+    lsku: str = Field(
+        description="组合产品所含单品的本地 SKU [原字段 'sku']",
+        examples=["LOCAL0079"],
+        # - - - - - - - - - -
+        validation_alias="sku",
+    )
+    product_qty: int = Field(
+        description="一份组合产品包含的该单品数量 [原字段 'quantity']",
+        examples=[1],
+        # - - - - - - - - - -
+        validation_alias="quantity",
+    )
 
 
 class ProductImage(BaseModel):
     """领星本地产品图片信息"""
 
-    # 图片链接 [原字段 'pic_url']
-    image_url: str = Field(validation_alias="pic_url")
-    # 是否为主图 (0: 否, 1: 是)
-    is_primary: int
-
-
-class ProductCustomsDeclaration(BaseModel):
-    """领星本地产品报关信息"""
-
-    # fmt: off
-    # 报关申报品名 (出口国) [原字段 'customs_export_name']
-    export_name: str = Field("", validation_alias="customs_export_name")
-    # 报关申报HS编码 (出口国) [原字段 'customs_declaration_hs_code']
-    export_hs_code: str = Field("", validation_alias="customs_declaration_hs_code")
-    # 报关申报品名 (进口国) [原字段 'customs_import_name']
-    import_name: str = Field("", validation_alias="customs_import_name")
-    # 报关申报单价 (进口国) [原字段 'customs_import_price']
-    import_price: float = Field(validation_alias="customs_import_price")
-    # 报关申报单价货币代码 (进口国) [原字段 'customs_import_price_currency']
-    currency_code: str = Field(validation_alias="customs_import_price_currency")
-    # 报关申报单价货币符号 (进口国) [原字段 'customs_import_price_currency_icon']
-    currency_icon: str = Field("", validation_alias="customs_import_price_currency_icon")
-    # 报关申报产品单位 [原字段 'customs_declaration_unit']
-    unit: str = Field(validation_alias="customs_declaration_unit")
-    # 报关申报产品规格 [原字段 'customs_declaration_spec']
-    specification: str = Field(validation_alias="customs_declaration_spec")
-    # 报关申报产品原产地 [原字段 'customs_declaration_origin_produce']
-    country_of_origin: str = Field(validation_alias="customs_declaration_origin_produce")
-    # 报关申报内陆来源 [原字段 'customs_declaration_inlands_source']
-    source_from_inland: str = Field(validation_alias="customs_declaration_inlands_source")
-    # 报关申报免税 [原字段 'customs_declaration_exempt']
-    exemption: str = Field(validation_alias="customs_declaration_exempt")
-    # 其他申报要素 [原字段 'other_declare_element']
-    other_details: str = Field("", validation_alias="other_declare_element")
-    # fmt: on
-
-
-class ProductCustomsClearance(BaseModel):
-    """领星本地产品清关信息"""
-
-    # fmt: off
-    # 清关内部编码 [原字段 'customs_clearance_internal_code']
-    internal_code: str = Field(validation_alias="customs_clearance_internal_code")
-    # 清关产品材质 [原字段 'customs_clearance_material']
-    material: str = Field(validation_alias="customs_clearance_material")
-    # 清关产品用途 [原字段 'customs_clearance_usage']
-    usage: str = Field(validation_alias="customs_clearance_usage")
-    # 清关是否享受优惠 [原字段 'customs_clearance_preferential']
-    # (0: 未设置, 1: 不享惠, 2: 享惠, 3: 不确定)
-    preferential: int = Field(validation_alias="customs_clearance_preferential")
-    # 清关是否享受优惠描述 [原字段 'customs_clearance_preferential_text']
-    preferential_desc: str = Field("", validation_alias="customs_clearance_preferential_text")
-    # 清关品牌类型 [原字段 'customs_clearance_brand_type']
-    # (0: 未设置, 1: 无品牌, 2: 境内品牌[自主], 3: 境内品牌[收购], 4: 境外品牌[贴牌], 5: 境外品牌[其他])
-    brand_type: int = Field(validation_alias="customs_clearance_brand_type")
-    # 清关品牌类型描述 [原字段 'customs_clearance_brand_type_text']
-    brand_type_desc: str = Field("", validation_alias="customs_clearance_brand_type_text")
-    # 清关产品型号 [原字段 'customs_clearance_product_pattern']
-    model: str = Field(validation_alias="customs_clearance_product_pattern")
-    # 清关产品图片链接 [原字段 'customs_clearance_pic_url']
-    image_url: str = Field(validation_alias="customs_clearance_pic_url")
-    # 配货备注 [原字段 'allocation_remark']
-    allocation_note: StrOrNone2Blank = Field(validation_alias="allocation_remark")
-    # 织造类型 (0: 未设置, 1: 针织, 2: 梭织) [原字段 'weaving_mode']
-    fabric_type: int = Field(validation_alias="weaving_mode")
-    # 织造类型描述 [原字段 'weaving_mode_text']
-    fabric_type_desc: str = Field("", validation_alias="weaving_mode_text")
-    # 清关申报单价货币代码 [原字段 'customs_clearance_price_currency']
-    clearance_currency_code: str = Field(validation_alias="customs_clearance_price_currency")
-    # 清关申报单价货币符号 [原字段 'customs_clearance_price_currency_icon']
-    clearance_currency_icon: str = Field("", validation_alias="customs_clearance_price_currency_icon")
-    # 清关申报单价 [原字段 'customs_clearance_price']
-    clearance_price: float = Field(validation_alias="customs_clearance_price")
-    # 清关税率 [原字段 'customs_clearance_tax_rate']
-    clearance_tax_rate: float = Field(validation_alias="customs_clearance_tax_rate")
-    # 清关HS编码 [原字段 'customs_clearance_hs_code']
-    clearance_hs_code: str = Field(validation_alias="customs_clearance_hs_code")
-    # 清关备注 [原字段 'customs_clearance_remark']
-    clearance_note: StrOrNone2Blank = Field(validation_alias="customs_clearance_remark")
-    # fmt: on
+    image_url: str = Field(
+        description="产品图片链接 [原字段 'pic_url']",
+        examples=["https://example.test/image-0006.jpg"],
+        # - - - - - - - - - -
+        validation_alias="pic_url",
+    )
+    is_primary: int = Field(
+        description="是否为商品主图：0 否，1 是。",
+        examples=[1],
+    )
 
 
 class ProductOperator(BaseModel):
     """领星本地产品负责人信息"""
 
-    # 负责人帐号ID (Account.user_id) [原字段 'permission_uid']
-    user_id: int = Field(validation_alias="permission_uid")
-    # 负责人姓名 (Account.display_name) [原字段 'permission_user_name']
-    user_name: str = Field(validation_alias="permission_user_name")
+    user_id: int = Field(
+        description="产品负责人的领星用户 ID [原字段 'permission_uid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="permission_uid",
+    )
+    user_name: str = Field(
+        description="产品负责人的名称 [原字段 'permission_user_name']",
+        examples=["示例负责人0005"],
+        # - - - - - - - - - -
+        validation_alias="permission_user_name",
+    )
+
+
+class ProductLogistics(BaseModel):
+    """领星本地产品在一个国家或地区的物流及报关配置。"""
+
+    purchase_transport_costs: float = Field(
+        description="该国家或地区配置的默认头程成本（含税） [原字段 'XX_cg_transport_costs']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="cg_transport_costs",
+    )
+    purchase_transport_currency_code: str = Field(
+        description="默认头程成本的币种代码 [原字段 'XX_currency']",
+        examples=["CNY"],
+        # - - - - - - - - - -
+        validation_alias="currency",
+    )
+    clearance_price: float = Field(
+        description="该国家或地区的清关价格 [原字段 'XX_clearance_price']",
+        examples=[0.0],
+    )
+    clearance_currency_code: str = Field(
+        description="清关价格的币种代码 [原字段 'XX_clearance_price_currency']",
+        examples=["CNY"],
+        # - - - - - - - - - -
+        validation_alias="clearance_price_currency",
+    )
+    customs_import_hs_code: str = Field(
+        description="进口国或地区使用的 HS 编码 [原字段 'XX_bg_import_hs_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="bg_import_hs_code",
+    )
+    customs_import_tax_rate: float = Field(
+        description="该国家或地区的进口报关税率，保留领星返回的数值口径 [原字段 'XX_bg_tax_rate']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="bg_tax_rate",
+    )
+
+
+class ProductCustomsDeclaration(BaseModel):
+    """领星本地产品报关信息"""
+
+    name_cn: str = Field(
+        description="中文报关申报品名 [原字段 'customs_export_name']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_export_name",
+    )
+    name_en: str = Field(
+        description="英文报关申报品名 [原字段 'customs_import_name']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_import_name",
+    )
+    hs_code: str = Field(
+        description="报关申报使用的 HS 编码 [原字段 'customs_declaration_hs_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_declaration_hs_code",
+    )
+    declared_unit: str = Field(
+        description="报关申报使用的计量单位 [原字段 'customs_declaration_unit']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_unit",
+    )
+    declared_unit_price: float = Field(
+        description="报关申报单价 [原字段 'customs_import_price']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="customs_import_price",
+    )
+    currency_code: str = Field(
+        description="报关申报单价的币种代码 [原字段 'customs_import_price_currency']",
+        examples=["USD"],
+        # - - - - - - - - - -
+        validation_alias="customs_import_price_currency",
+    )
+    currency_symbol: str = Field(
+        description="报关申报单价的币种符号 [原字段 'customs_import_price_currency_icon']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_import_price_currency_icon",
+    )
+    first_legal_unit: StrOrNone2Blank = Field(
+        description="法定第一计量单位 [原字段 'customs_declaration_first_unit']",
+        examples=["个"],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_first_unit",
+    )
+    first_legal_unit_rate: FloatOrNone2Zero = Field(
+        description="法定第一计量单位的转换率 [原字段 'customs_declaration_first_unit_rate']",
+        examples=[0.76],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_first_unit_rate",
+    )
+    second_legal_unit: StrOrNone2Blank = Field(
+        description="法定第二计量单位 [原字段 'customs_declaration_second_unit']",
+        examples=["套"],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_second_unit",
+    )
+    second_legal_unit_rate: FloatOrNone2Zero = Field(
+        description="法定第二计量单位的转换率 [原字段 'customs_declaration_second_unit_rate']",
+        examples=[0.69],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_second_unit_rate",
+    )
+    specification: str = Field(
+        description="报关申报使用的商品规格型号 [原字段 'customs_declaration_spec']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_spec",
+    )
+    country_of_origin: str = Field(
+        description="报关申报使用的原产国或地区 [原字段 'customs_declaration_origin_produce']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_origin_produce",
+    )
+    source_from_inland: str = Field(
+        description="报关申报使用的境内货源地 [原字段 'customs_declaration_inlands_source']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_inlands_source",
+    )
+    exemption: str = Field(
+        description="报关申报的征免方式 [原字段 'customs_declaration_exempt']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_exempt",
+    )
+    other_declared_elements: str = Field(
+        description="其他报关申报要素 [原字段 'other_declare_element']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="other_declare_element",
+    )
+
+    extra_quarantine_code: StrOrNone2Blank = Field(
+        description="报关附加检疫码 [原字段 'customs_declaration_extra_quarantine_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_declaration_extra_quarantine_code",
+    )
+    production_or_sales_entity_name: StrOrNone2Blank = Field(
+        description="报关单上的境内生产或销售单位名称 [原字段 'production_and_sales_enterprise_name']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="production_and_sales_enterprise_name",
+    )
+    production_or_sales_entity_code: StrOrNone2Blank = Field(
+        description="报关单上的境内生产或销售单位代码 [原字段 'production_and_sales_enterprise_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="production_and_sales_enterprise_code",
+    )
+    cpsc_certifier_id: StrOrNone2Blank = Field(
+        description="CPSC 证书申报的认证方标识 [原字段 'cps_certifier_id']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="cps_certifier_id",
+    )
+    cpsc_product_id: StrOrNone2Blank = Field(
+        description="CPSC 证书申报的商品标识 [原字段 'cps_product_id']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="cps_product_id",
+    )
+    cpsc_version_id: StrOrNone2Blank = Field(
+        description="CPSC 合规证书的版本标识 [原字段 'cps_version_id']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="cps_version_id",
+    )
+    cpsc_filing_method: StrOrNone2Blank = Field(
+        description="CPSC 证书申报方式 [原字段 'cps_declare_method']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="cps_declare_method",
+    )
+
+
+class ProductCustomsClearance(BaseModel):
+    """领星本地产品清关信息"""
+
+    material_cn: str = Field(
+        description="清关申报使用的中文产品材质 [原字段 'customs_clearance_material']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_material",
+    )
+    material_en: StrOrNone2Blank = Field(
+        description="清关申报使用的英文产品材质 [原字段 'customs_clearance_en_material']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_clearance_en_material",
+    )
+    usage_cn: str = Field(
+        description="清关申报使用的中文产品用途 [原字段 'customs_clearance_usage']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_usage",
+    )
+    usage_en: StrOrNone2Blank = Field(
+        description="清关申报使用的英文产品用途 [原字段 'customs_clearance_en_usage']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_clearance_en_usage",
+    )
+
+    internal_code: str = Field(
+        description="清关资料中的内部编码 [原字段 'customs_clearance_internal_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_internal_code",
+    )
+    export_preference_status: int = Field(
+        description="出口享惠状态：0 未设置，1 不享惠，2 享惠，3 不确定 [原字段 'customs_clearance_preferential']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_preferential",
+    )
+    export_preference_status_desc: str = Field(
+        description="领星返回的出口享惠状态说明 [原字段 'customs_clearance_preferential_text']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_clearance_preferential_text",
+    )
+    brand_type: int = Field(
+        description="清关申报的品牌类型：0 未设置，1 无品牌，2 境内自主品牌，3 境内收购品牌，4 境外贴牌品牌，5 其他境外品牌 [原字段 'customs_clearance_brand_type']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_brand_type",
+    )
+    brand_type_desc: str = Field(
+        description="领星返回的清关品牌类型说明 [原字段 'customs_clearance_brand_type_text']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_clearance_brand_type_text",
+    )
+    model: str = Field(
+        description="清关申报使用的产品型号 [原字段 'customs_clearance_product_pattern']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_product_pattern",
+    )
+    image_url: str = Field(
+        description="清关申报使用的产品图片链接 [原字段 'customs_clearance_pic_url']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_pic_url",
+    )
+    allocation_note: StrOrNone2Blank = Field(
+        description="清关资料中的配货备注 [原字段 'allocation_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="allocation_remark",
+    )
+    weaving_method: int = Field(
+        description="织造方式：0 未设置，1 针织，2 梭织 [原字段 'weaving_mode']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="weaving_mode",
+    )
+    weaving_method_desc: str = Field(
+        description="领星返回的织造方式说明 [原字段 'weaving_mode_text']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="weaving_mode_text",
+    )
+    unit_price: float = Field(
+        description="默认清关单价 [原字段 'customs_clearance_price']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_price",
+    )
+    currency_code: str = Field(
+        description="默认清关单价的币种代码 [原字段 'customs_clearance_price_currency']",
+        examples=["CNY"],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_price_currency",
+    )
+    currency_symbol: str = Field(
+        description="默认清关单价的币种符号 [原字段 'customs_clearance_price_currency_icon']",
+        examples=[""],
+        # - - - - - - - - - -
+        default="",
+        validation_alias="customs_clearance_price_currency_icon",
+    )
+    tax_rate: float = Field(
+        description="默认清关税率 [原字段 'customs_clearance_tax_rate']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_tax_rate",
+    )
+    hs_code: str = Field(
+        description="默认清关使用的 HS 编码 [原字段 'customs_clearance_hs_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_hs_code",
+    )
+    note: StrOrNone2Blank = Field(
+        description="默认清关备注 [原字段 'customs_clearance_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="customs_clearance_remark",
+    )
 
 
 class ProductDetail(BaseModel):
     """领星本地产品详情"""
 
-    # fmt: off
-    # 领星本地产品ID [原字段 'id']
-    lsku_id: int = Field(validation_alias="id")
-    # 领星本地SKU [原字段 'sku']
-    lsku: str = Field(validation_alias="sku")
-    # 领星本地SKU识别码
-    sku_identifier: str
-    # 领星本地产品名称
-    product_name: str
-    # 领星本地产品分类ID [原字段 'cid']
-    category_id: int = Field(validation_alias="cid")
-    # 领星本地产品分类名称
-    category_name: str
-    # 领星本地产品品牌ID
-    brand_id: int = Field(validation_alias="bid")
-    # 领星本地产品品牌名称
-    brand_name: str
-    # 产品图片链接 [原字段 'pic_url']
-    image_url: str = Field(validation_alias="pic_url")
-    # 是否为组合产品 (0: 否, 1: 是) [原字段 'is_combo']
-    is_bundled: int = Field(validation_alias="is_combo")
-    # 组合产品所包含的单品列表 [原字段 'combo_product_list']
-    bundle_items: list[ProductBundleItem] = Field(validation_alias="combo_product_list")
-    # 产品状态 (0: 停售, 1: 在售, 2: 开发中, 3: 清仓) [原字段 'status']
-    status: int
-    # 产品型号 [原字段 'model']
-    product_model: str = Field(validation_alias="model")
-    # 产品单位 [原字段 'unit']
-    product_unit: str = Field(validation_alias="unit")
-    # 产品描述 [原字段 'description']
-    product_description: str = Field(validation_alias="description")
-    # 产品图片列表 [原字段 'picture_list']
-    product_images: list[ProductImage] = Field(validation_alias="picture_list")
-    # 产品特殊属性列表 (1: 含电, 2: 纯电, 3: 液体, 4: 粉末, 5: 膏体, 6: 带磁) [原字段 'special_attr']
-    product_special_attrs: list[int] = Field(validation_alias="special_attr")
-    # 产品开发者用户ID (Account.user_id) [原字段 'product_developer_uid']
-    product_developer_id: int = Field(validation_alias="product_developer_uid")
-    # 产品开发者姓名 (Account.display_name) [原字段 'product_developer']
-    product_developer_name: str = Field(validation_alias="product_developer")
-    # 产品采购人姓名 (Account.display_name) [原字段 'cg_opt_username']
-    purchase_staff_name: str = Field(validation_alias="cg_opt_username")
-    # 采购交期 (单位: 天) [原字段 'cg_delivery']
-    purchase_delivery_time: int = Field(validation_alias="cg_delivery")
-    # 采购价格货币代码 [原字段 'currency']
-    purchase_currency_code: str = Field(validation_alias="currency")
-    # 采购价格 [原字段 'cg_price']
-    purchase_price: float = Field(validation_alias="cg_price")
-    # 采购备注 [原字段 'purchase_remark']
-    purchase_note: str = Field(validation_alias="purchase_remark")
-    # 采购产品材质 [原字段 'cg_product_material']
-    product_material: str = Field(validation_alias="cg_product_material")
-    # 采购产品总重 (单位: G) [原字段 'cg_product_gross_weight']
-    product_gross_weight: FloatOrNone2Zero = Field(validation_alias="cg_product_gross_weight")
-    # 采购产品净重 (单位: G) [原字段 'cg_product_net_weight']
-    product_net_weight: FloatOrNone2Zero = Field(validation_alias="cg_product_net_weight")
-    # 采购产品长度 (单位: CM) [原字段 'cg_product_length']
-    product_length: FloatOrNone2Zero = Field(validation_alias="cg_product_length")
-    # 采购产品宽度 (单位: CM) [原字段 'cg_product_width']
-    product_width: FloatOrNone2Zero = Field(validation_alias="cg_product_width")
-    # 采购产品高度 (单位: CM) [原字段 'cg_product_height']
-    product_height: FloatOrNone2Zero = Field(validation_alias="cg_product_height")
-    # 采购包装长度 (单位: CM) [原字段 'cg_package_length']
-    package_length: FloatOrNone2Zero = Field(validation_alias="cg_package_length")
-    # 采购包装宽度 (单位: CM) [原字段 'cg_package_width']
-    package_width: FloatOrNone2Zero = Field(validation_alias="cg_package_width")
-    # 采购包装高度 (单位: CM) [原字段 'cg_package_height']
-    package_height: FloatOrNone2Zero = Field(validation_alias="cg_package_height")
-    # 采购外箱重量 (单位: KG) [原字段 'cg_box_weight']
-    box_weight: FloatOrNone2Zero = Field(validation_alias="cg_box_weight")
-    # 采购外箱长度 (单位: CM) [原字段 'cg_box_length']
-    box_length: FloatOrNone2Zero = Field(validation_alias="cg_box_length")
-    # 采购外箱宽度 (单位: CM) [原字段 'cg_box_width']
-    box_width : FloatOrNone2Zero = Field(validation_alias="cg_box_width")
-    # 采购外箱高度 (单位: CM) [原字段 'cg_box_height']
-    box_height: FloatOrNone2Zero = Field(validation_alias="cg_box_height")
-    # 采购外箱数量 [原字段 'cg_box_pcs']
-    box_qty: IntOrNone2Zero = Field(validation_alias="cg_box_pcs")
-    # 供应商报价信息列表 [原字段 'supplier_quote']
-    supplier_quotes: list[ProductSupplierQuote] = Field(validation_alias="supplier_quote")
-    # 报关申报品名 (出口国) [原字段 'bg_customs_export_name']
-    customs_export_name: str = Field(validation_alias="bg_customs_export_name")
-    # 报关申报HS编码 (出口国) [原字段 'bg_export_hs_code']
-    customs_export_hs_code: str = Field(validation_alias="bg_export_hs_code")
-    # 报关申报品名 (进口国) [原字段 'bg_customs_import_name']
-    customs_import_name: str = Field(validation_alias="bg_customs_import_name")
-    # 报关申报单价 (进口国) [原字段 'bg_customs_import_price']
-    customs_import_price: FloatOrNone2Zero = Field(validation_alias="bg_customs_import_price")
-    # 报关申报HS编码 (进口国) [原字段 'bg_import_hs_code']
-    customs_import_hs_code: str = Field(validation_alias="bg_import_hs_code")
-    # 报关信息 [原字段 'declaration']
-    customs_declaration: ProductCustomsDeclaration = Field(validation_alias="declaration")
-    # 清关信息 [原字段 'clearance']
-    customs_clearance: ProductCustomsClearance = Field(validation_alias="clearance")
-    # 负责人列表 [原字段 'permission_user_info']
-    operators: list[ProductOperator] = Field(validation_alias="permission_user_info")
-    # 产品标签列表 [原字段 'global_tags']
-    tags: list[base_schema.TagInfo] = Field(validation_alias="global_tags")
-    # 产品附件ID [原字段 'attachment_id']
-    attachment_ids: list[str] = Field(validation_alias="attachment_id")
-    # 自定义字段
-    custom_fields: list[base_schema.CustomField]
+    lsku_id: int = Field(
+        description="领星本地产品 ID [原字段 'id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="id",
+    )
+    lsku: str = Field(
+        description="领星本地产品 SKU [原字段 'sku']",
+        examples=['LOCAL0001'],
+        # - - - - - - - - - -
+        validation_alias="sku",
+    )
+    sku_identifier: str = Field(
+        description="本地产品另设的 SKU 识别码，与本地 SKU 分开。",
+        examples=['示例'],
+    )
+    is_combo: int = Field(
+        description="是否为组合产品：0 否，1 是。",
+        examples=[0],
+    )
+    combo_items: list[ProductComboItem] = Field(
+        description="组成该组合产品的单品列表 [原字段 'combo_product_list']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="combo_product_list",
+    )
+    category_id: int = Field(
+        description="本地产品所属分类的 ID [原字段 'cid']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="cid",
+    )
+    category_name: str = Field(
+        description="本地产品所属分类的名称。",
+        examples=[''],
+    )
+    brand_id: int = Field(
+        description="本地产品所属品牌的 ID [原字段 'bid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="bid",
+    )
+    brand_name: str = Field(
+        description="本地产品所属品牌的名称。",
+        examples=['品牌名称'],
+    )
+    image_url: str = Field(
+        description="本地产品图片链接 [原字段 'pic_url']",
+        examples=['https://example.test/image.jpg'],
+        # - - - - - - - - - -
+        validation_alias="pic_url",
+    )
+    product_images: list[ProductImage] = Field(
+        description="本地产品的图片列表 [原字段 'picture_list']",
+        examples=[
+            [
+                {
+                    "image_url": "https://example.test/image-0010.jpg",
+                    "is_primary": 1,
+                },
+            ],
+        ],
+        # - - - - - - - - - -
+        validation_alias="picture_list",
+    )
+    product_name: str = Field(
+        description="领星本地产品名称。",
+        examples=['示例商品'],
+    )
+    product_note: str = Field(
+        description="商品资料中维护的产品备注 [原字段 'product_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="product_remark",
+    )
+    status: int = Field(
+        description="产品业务状态。领星接口文档列出：0 停售、1 在售、2 开发中、3 清仓。",
+        examples=[1],
+    )
+    product_model: str = Field(
+        description="本地产品的型号 [原字段 'model']",
+        examples=["示例型号0031"],
+        # - - - - - - - - - -
+        validation_alias="model",
+    )
+    product_unit: str = Field(
+        description="本地产品的计量单位，如个、套或台 [原字段 'unit']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="unit",
+    )
+    product_description: str = Field(
+        description="本地产品的描述 [原字段 'description']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="description",
+    )
+    product_special_attrs: list[int] = Field(
+        description="产品特殊属性代码列表；1 含电，2 纯电，3 液体，4 粉末，5 膏体，6 带磁 [原字段 'special_attr']",
+        examples=[
+            [],
+        ],
+        # - - - - - - - - - -
+        validation_alias="special_attr",
+    )
+    product_material: str = Field(
+        description="采购资料中登记的产品材质 [原字段 'cg_product_material']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="cg_product_material",
+    )
+    product_gross_weight: FloatOrNone2Zero = Field(
+        description="商品毛重，单位：g [原字段 'cg_product_gross_weight']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_product_gross_weight",
+    )
+    product_net_weight: FloatOrNone2Zero = Field(
+        description="商品净重，单位：g [原字段 'cg_product_net_weight']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_product_net_weight",
+    )
+    product_length: FloatOrNone2Zero = Field(
+        description="商品本体长度，单位：cm [原字段 'cg_product_length']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_product_length",
+    )
+    product_width: FloatOrNone2Zero = Field(
+        description="商品本体宽度，单位：cm [原字段 'cg_product_width']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_product_width",
+    )
+    product_height: FloatOrNone2Zero = Field(
+        description="商品本体高度，单位：cm [原字段 'cg_product_height']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_product_height",
+    )
+    package_length: FloatOrNone2Zero = Field(
+        description="包装长度，单位：cm [原字段 'cg_package_length']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_package_length",
+    )
+    package_width: FloatOrNone2Zero = Field(
+        description="包装宽度，单位：cm [原字段 'cg_package_width']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_package_width",
+    )
+    package_height: FloatOrNone2Zero = Field(
+        description="包装高度，单位：cm [原字段 'cg_package_height']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_package_height",
+    )
+    box_weight: FloatOrNone2Zero = Field(
+        description="外箱实重，单位：kg [原字段 'cg_box_weight']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_box_weight",
+    )
+    box_length: FloatOrNone2Zero = Field(
+        description="外箱长度，单位：cm [原字段 'cg_box_length']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_box_length",
+    )
+    box_width : FloatOrNone2Zero = Field(
+        description="外箱宽度，单位：cm [原字段 'cg_box_width']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_box_width",
+    )
+    box_height: FloatOrNone2Zero = Field(
+        description="外箱高度，单位：cm [原字段 'cg_box_height']",
+        examples=[1.0],
+        # - - - - - - - - - -
+        validation_alias="cg_box_height",
+    )
+    box_unit_count: IntOrNone2Zero = Field(
+        description="每箱装入的商品数量 [原字段 'cg_box_pcs']",
+        examples=[1],
+        # - - - - - - - - - -
+        validation_alias="cg_box_pcs",
+    )
+    product_developer_id: int = Field(
+        description="产品开发人员的领星用户 ID [原字段 'product_developer_uid']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="product_developer_uid",
+    )
+    product_developer_name: str = Field(
+        description="产品开发人员的名称 [原字段 'product_developer']",
+        examples=['白小白'],
+        # - - - - - - - - - -
+        validation_alias="product_developer",
+    )
+    purchase_staff_name: str = Field(
+        description="产品采购人员的名称 [原字段 'cg_opt_username']",
+        examples=['黑小黑'],
+        # - - - - - - - - - -
+        validation_alias="cg_opt_username",
+    )
+    purchase_price: float = Field(
+        description="商品资料中登记的采购成本，币种为人民币 [原字段 'cg_price']",
+        examples=[103.156],
+        # - - - - - - - - - -
+        validation_alias="cg_price",
+    )
+    purchase_lead_time: int = Field(
+        description="采购交期，单位：天 [原字段 'cg_delivery']",
+        examples=[0],
+        # - - - - - - - - - -
+        validation_alias="cg_delivery",
+    )
+    purchase_note: str = Field(
+        description="商品资料中维护的采购备注 [原字段 'purchase_remark']",
+        examples=['示例'],
+        # - - - - - - - - - -
+        validation_alias="purchase_remark",
+    )
+    purchase_1688_note: str = Field(
+        description="商品资料中维护的 1688 下单留言 [原字段 'purchase_1688_remark']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="purchase_1688_remark",
+    )
+    supplier_quotes: list[ProductSupplierQuote] = Field(
+        description="该产品的供应商报价列表 [原字段 'supplier_quote']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="supplier_quote",
+    )
+    auxiliary_materials: list[ProductAuxiliaryMaterial] = Field(
+        description="本地产品的关联辅料列表；无关联辅料时为空列表 [原字段 'aux_relation_list']",
+        examples=[
+            [
+                {
+                    "aux_sku": "AUX-001",
+                    "aux_name": "示例辅料",
+                    "aux_ratio_qty": 2,
+                    "sku_ratio_qty": 1,
+                },
+            ],
+        ],
+        # - - - - - - - - - -
+        validation_alias="aux_relation_list",
+    )
+    declaration_name_cn: str = Field(
+        description="中文报关申报品名 [原字段 'bg_customs_export_name']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="bg_customs_export_name",
+    )
+    declaration_name_en: str = Field(
+        description="英文报关申报品名 [原字段 'bg_customs_import_name']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="bg_customs_import_name",
+    )
+    customs_export_hs_code: str = Field(
+        description="产品资料中的出口报关 HS 编码 [原字段 'bg_export_hs_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="bg_export_hs_code",
+    )
+    customs_import_hs_code: str = Field(
+        description="产品资料中的进口报关 HS 编码 [原字段 'bg_import_hs_code']",
+        examples=[""],
+        # - - - - - - - - - -
+        validation_alias="bg_import_hs_code",
+    )
+    customs_import_price: FloatOrNone2Zero = Field(
+        description="进口报关申报单价 [原字段 'bg_customs_import_price']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        validation_alias="bg_customs_import_price",
+    )
+    customs_declaration: ProductCustomsDeclaration = Field(
+        description="该产品的报关申报资料 [原字段 'declaration']",
+        examples=[
+            {
+                "name_cn": "",
+                "name_en": "",
+                "hs_code": "",
+                "declared_unit": "",
+                "declared_unit_price": 0.0,
+                "currency_code": "USD",
+                "currency_symbol": "",
+                "first_legal_unit": "",
+                "first_legal_unit_rate": 0.0,
+                "second_legal_unit": "",
+                "second_legal_unit_rate": 0.0,
+                "specification": "",
+                "country_of_origin": "",
+                "source_from_inland": "",
+                "exemption": "",
+                "other_declared_elements": "",
+                "extra_quarantine_code": "",
+                "production_or_sales_entity_name": "",
+                "production_or_sales_entity_code": "",
+                "cpsc_certifier_id": "",
+                "cpsc_product_id": "",
+                "cpsc_version_id": "",
+                "cpsc_filing_method": "",
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="declaration",
+    )
+    customs_clearance: ProductCustomsClearance = Field(
+        description="该产品的默认清关申报资料 [原字段 'clearance']",
+        examples=[
+            {
+                "material_cn": "",
+                "material_en": "",
+                "usage_cn": "",
+                "usage_en": "",
+                "internal_code": "",
+                "export_preference_status": 0,
+                "export_preference_status_desc": "",
+                "brand_type": 0,
+                "brand_type_desc": "",
+                "model": "",
+                "image_url": "",
+                "allocation_note": "",
+                "weaving_method": 0,
+                "weaving_method_desc": "",
+                "unit_price": 0.0,
+                "currency_code": "CNY",
+                "currency_symbol": "",
+                "tax_rate": 0.0,
+                "hs_code": "",
+                "note": "",
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="clearance",
+    )
+    logistics_by_country: dict[str, ProductLogistics] = Field(
+        description="按领星原始国家或地区代码索引的头程成本、清关价格和进口报关配置 [原字段 'product_logistics_relation']",
+        examples=[
+            {
+                "US": {
+                    "purchase_transport_costs": 0.0,
+                    "purchase_transport_currency_code": "CNY",
+                    "clearance_price": 0.0,
+                    "clearance_currency_code": "CNY",
+                    "customs_import_hs_code": "",
+                    "customs_import_tax_rate": 0.0,
+                },
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="product_logistics_relation",
+    )
+    qc_standard: ProductQcStandard = Field(
+        description="本地产品的质检标准 [原字段 'new_qc_standard']",
+        examples=[
+            {
+                "qc_method": 1,
+                "qc_method_desc": "抽检",
+                "system_template_id": 0,
+                "system_template": {
+                    "template_id": 0,
+                    "template_name": "",
+                    "images": [],
+                    "attachments": [],
+                    "items": [
+                        {
+                            "item_id": 0,
+                            "item_name": "",
+                            "sort": 0,
+                            "content": [],
+                            "create_time": "",
+                        },
+                    ],
+                },
+                "custom_template": {
+                    "template_id": 0,
+                    "template_name": "",
+                    "images": [],
+                    "attachments": [],
+                    "items": [
+                        {
+                            "item_id": 0,
+                            "item_name": "",
+                            "sort": 0,
+                            "content": [],
+                            "create_time": "",
+                        },
+                    ],
+                },
+            },
+        ],
+        # - - - - - - - - - -
+        validation_alias="new_qc_standard",
+    )
+    operators: list[ProductOperator] = Field(
+        description="产品负责人列表 [原字段 'permission_user_info']",
+        examples=[
+            [
+                {
+                    "user_id": 10002,
+                    "user_name": "示例负责人0002",
+                },
+            ],
+        ],
+        # - - - - - - - - - -
+        validation_alias="permission_user_info",
+    )
+    attachment_ids: list[str] = Field(
+        description="商品附件 ID 列表 [原字段 'attachment_id']",
+        examples=[
+            [],
+        ],
+        # - - - - - - - - - -
+        validation_alias="attachment_id",
+    )
+    tags: list[base_schema.TagInfo] = Field(
+        description="关联的产品标签列表 [原字段 'global_tags']",
+        examples=[[]],
+        # - - - - - - - - - -
+        validation_alias="global_tags",
+    )
+    custom_fields: list[base_schema.CustomField] = Field(
+        description="产品资料中的自定义字段及值。",
+        examples=[[]],
+    )
+    currency_code: str = Field(
+        description="领星返回的官方汇率币种代码，不代表采购价币种。 [原字段 'currency']",
+        examples=["USD"],
+        # - - - - - - - - - -
+        validation_alias="currency",
+    )
+
+    @field_validator("logistics_by_country", mode="before")
+    @classmethod
+    def _unpack_logistics_country_prefixes(cls, value: object) -> object:
+        if not isinstance(value, list):
+            return value
+
+        logistics_by_country: dict[str, dict[str, object]] = {}
+        for item in value:
+            details: dict[str, object]
+            if type(item) is dict and len(item) == len(_PRODUCT_LOGISTICS_SUFFIXES):
+                first, second, third, fourth, fifth, sixth = item
+                # Exact JSON keys make direct lookups equivalent to per-key partitioning.
+                if (
+                    type(first)
+                    is type(second)
+                    is type(third)
+                    is type(fourth)
+                    is type(fifth)
+                    is type(sixth)
+                    is str
+                ):
+                    prefix, sep, _ = first.partition("_")
+                    if prefix and sep:
+                        wire_prefix: str = prefix + "_"
+                        try:
+                            details = {
+                                "cg_transport_costs": item[
+                                    wire_prefix + "cg_transport_costs"
+                                ],
+                                "currency": item[wire_prefix + "currency"],
+                                "clearance_price": item[wire_prefix + "clearance_price"],
+                                "clearance_price_currency": item[
+                                    wire_prefix + "clearance_price_currency"
+                                ],
+                                "bg_import_hs_code": item[
+                                    wire_prefix + "bg_import_hs_code"
+                                ],
+                                "bg_tax_rate": item[wire_prefix + "bg_tax_rate"],
+                            }
+                        except KeyError:
+                            pass
+                        else:
+                            if prefix in logistics_by_country:
+                                raise ValueError("同一个国家或地区不能重复出现")
+                            logistics_by_country[prefix] = details
+                            continue
+
+            # Preserve per-item validation and error order for unusual inputs.
+            if not isinstance(item, dict) or not item:
+                raise ValueError("每个国家或地区的物流配置必须是非空对象")
+            country_code: str | None = None
+            details = {}
+            for key, field_value in item.items():
+                if not isinstance(key, str):
+                    raise ValueError("物流配置字段必须是字符串")
+                prefix, sep, suffix = key.partition("_")
+                if not prefix or not sep or suffix not in _PRODUCT_LOGISTICS_SUFFIXES:
+                    raise ValueError("未知物流配置字段或缺少国家或地区前缀")
+                if country_code is not None and country_code != prefix:
+                    raise ValueError("同一物流配置对象中不能混用国家或地区前缀")
+                country_code = prefix
+                details[suffix] = field_value
+            if country_code in logistics_by_country:
+                raise ValueError("同一个国家或地区不能重复出现")
+            logistics_by_country[country_code] = details
+        return logistics_by_country
 
 
 class ProductDetails(ResponseV1):
     """领星本地产品详情列表"""
 
-    data: list[ProductDetail]
+    data: list[ProductDetail] = Field(
+        description="本次查询返回的本地产品详情列表。",
+        examples=[
+            [
+                {
+                    "lsku_id": 10046,
+                    "lsku": "LOCAL0071",
+                    "sku_identifier": "",
+                    "is_combo": 0,
+                    "combo_items": [],
+                    "category_id": 0,
+                    "category_name": "",
+                    "brand_id": 10003,
+                    "brand_name": "品牌名称0001",
+                    "image_url": "https://example.test/image-0006.jpg",
+                    "product_images": [
+                        {
+                            "image_url": "https://example.test/image-0006.jpg",
+                            "is_primary": 1,
+                        },
+                    ],
+                    "product_name": "示例商品0058",
+                    "product_note": "",
+                    "status": 0,
+                    "product_model": "示例型号0013",
+                    "product_unit": "",
+                    "product_description": "",
+                    "product_special_attrs": [],
+                    "product_material": "",
+                    "product_gross_weight": 120.0,
+                    "product_net_weight": 0.0,
+                    "product_length": 0.0,
+                    "product_width": 0.0,
+                    "product_height": 0.0,
+                    "package_length": 16.0,
+                    "package_width": 11.2,
+                    "package_height": 3.9,
+                    "box_weight": 0.0,
+                    "box_length": 0.0,
+                    "box_width": 0.0,
+                    "box_height": 0.0,
+                    "box_unit_count": 0,
+                    "product_developer_id": 0,
+                    "product_developer_name": "",
+                    "purchase_staff_name": "",
+                    "purchase_price": 156.25,
+                    "purchase_lead_time": 0,
+                    "purchase_note": "",
+                    "purchase_1688_note": "",
+                    "supplier_quotes": [],
+                    "auxiliary_materials": [
+                        {
+                            "aux_sku": "AUX-0005",
+                            "aux_name": "示例辅料0005",
+                            "aux_ratio_qty": 1,
+                            "sku_ratio_qty": 1,
+                        },
+                    ],
+                    "declaration_name_cn": "",
+                    "declaration_name_en": "",
+                    "customs_export_hs_code": "",
+                    "customs_import_hs_code": "",
+                    "customs_import_price": 0.0,
+                    "customs_declaration": {
+                        "name_cn": "",
+                        "name_en": "",
+                        "hs_code": "",
+                        "declared_unit": "",
+                        "declared_unit_price": 0.0,
+                        "currency_code": "USD",
+                        "currency_symbol": "",
+                        "first_legal_unit": "",
+                        "first_legal_unit_rate": 0.0,
+                        "second_legal_unit": "",
+                        "second_legal_unit_rate": 0.0,
+                        "specification": "",
+                        "country_of_origin": "",
+                        "source_from_inland": "",
+                        "exemption": "",
+                        "other_declared_elements": "",
+                        "extra_quarantine_code": "",
+                        "production_or_sales_entity_name": "",
+                        "production_or_sales_entity_code": "",
+                        "cpsc_certifier_id": "",
+                        "cpsc_product_id": "",
+                        "cpsc_version_id": "",
+                        "cpsc_filing_method": "",
+                    },
+                    "customs_clearance": {
+                        "material_cn": "",
+                        "material_en": "",
+                        "usage_cn": "",
+                        "usage_en": "",
+                        "internal_code": "",
+                        "export_preference_status": 0,
+                        "export_preference_status_desc": "",
+                        "brand_type": 0,
+                        "brand_type_desc": "",
+                        "model": "",
+                        "image_url": "",
+                        "allocation_note": "",
+                        "weaving_method": 0,
+                        "weaving_method_desc": "",
+                        "unit_price": 0.0,
+                        "currency_code": "CNY",
+                        "currency_symbol": "",
+                        "tax_rate": 0.0,
+                        "hs_code": "",
+                        "note": "",
+                    },
+                    "logistics_by_country": {
+                        "US": {
+                            "purchase_transport_costs": 0.0,
+                            "purchase_transport_currency_code": "CNY",
+                            "clearance_price": 0.0,
+                            "clearance_currency_code": "CNY",
+                            "customs_import_hs_code": "",
+                            "customs_import_tax_rate": 0.0,
+                        },
+                    },
+                    "qc_standard": {
+                        "qc_method": 1,
+                        "qc_method_desc": "抽检",
+                        "system_template_id": 0,
+                        "system_template": {
+                            "template_id": 0,
+                            "template_name": "",
+                            "images": [],
+                            "attachments": [],
+                            "items": [
+                                {
+                                    "item_id": 0,
+                                    "item_name": "",
+                                    "sort": 0,
+                                    "content": [],
+                                    "create_time": "",
+                                },
+                            ],
+                        },
+                        "custom_template": {
+                            "template_id": 0,
+                            "template_name": "",
+                            "images": [],
+                            "attachments": [],
+                            "items": [
+                                {
+                                    "item_id": 0,
+                                    "item_name": "",
+                                    "sort": 0,
+                                    "content": [],
+                                    "create_time": "",
+                                },
+                            ],
+                        },
+                    },
+                    "operators": [
+                        {
+                            "user_id": 10002,
+                            "user_name": "示例负责人0002",
+                        },
+                    ],
+                    "attachment_ids": [],
+                    "tags": [],
+                    "custom_fields": [],
+                    "currency_code": "USD",
+                },
+            ],
+        ],
+    )
 
 
 # . Edit Product

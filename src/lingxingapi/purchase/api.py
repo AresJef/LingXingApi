@@ -105,7 +105,7 @@ class PurchaseAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -308,7 +308,7 @@ class PurchaseAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 

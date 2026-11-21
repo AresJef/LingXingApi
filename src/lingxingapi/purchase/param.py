@@ -2,7 +2,7 @@
 from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 
 
@@ -64,7 +64,7 @@ class EditSupplier(Parameter):
 
 
 # . Purchase Plan
-class PurchasePlans(PageOffestAndLength):
+class PurchasePlans(PageOffsetAndLength):
     """查询采购计划参数"""
 
     # fmt: off

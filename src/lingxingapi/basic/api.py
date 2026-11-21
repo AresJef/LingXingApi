@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-c
+from __future__ import annotations
+
 import datetime
+from collections.abc import Mapping
 from decimal import Decimal
 from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
@@ -41,7 +44,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-000000000004',
@@ -49,7 +52,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:11:00',
                     # 响应数据量
                     "response_count": 23,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 23,
                     # 响应数据
                     "data": [
@@ -101,7 +104,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-000000000005',
@@ -109,7 +112,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:12:00',
                     # 响应数据量
                     "response_count": 53,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 53,
                     # 响应数据
                     "data": [
@@ -160,7 +163,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-00000000000A',
@@ -168,7 +171,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:13:00',
                     # 响应数据量
                     "response_count": 232,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 232,
                     # 响应数据
                     "data": [
@@ -227,7 +230,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-00000000000B',
@@ -235,7 +238,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:14:00',
                     # 响应数据量
                     "response_count": 44,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 44,
                     # 响应数据
                     "data": [
@@ -246,7 +249,7 @@ class BasicAPI(BaseAPI):
                             "csid": 200000000000000001,
                             # 亚马逊卖家ID
                             "seller_id": 'A00A0AA0000AAT',
-                            # 领星概念店铺名称 (含区域信息)
+                            # 领星概念店铺名称 (含区域信息) [原字段 'name']
                             "seller_name": '000-AA-DE',
                             # 领星概念店铺账号ID [原字段 'seller_account_id']
                             "account_id": 3001,
@@ -266,7 +269,9 @@ class BasicAPI(BaseAPI):
         data = await self._request_with_sign("GET", route.CONCEPT_SELLERS)
         return schema.ConceptSellers.model_validate(data)
 
-    async def RenameSellers(self, *rename: dict) -> schema.RenameSellersResult:
+    async def RenameSellers(
+        self, *rename: Mapping[str, object] | param.RenameSeller
+    ) -> schema.RenameSellersResult:
         """批量修改领星店铺名称。
 
         ## Docs
@@ -285,31 +290,44 @@ class BasicAPI(BaseAPI):
 
             .. code-block:: python
 
-                result = await client.basic.RenameSellers({"sid": seller_sid, "name": new_name})
+                result = await client.basic.RenameSellers(
+                    {
+                        # 领星店铺ID (Seller.sid)
+                        "sid": seller_sid,
+                        # 新店铺名称
+                        "name": new_name,
+                    },
+                )
                 print(result.model_dump())
 
             .. code-block:: python
 
                 {
-                    "code": 0,  # 状态码
-                    "message": 'success',  # 提示信息
-                    "errors": [],  # 错误信息
-                    "request_id": '00000000-0000-0000-0000-00000000000C',  # 请求ID
-                    "response_time": '2001-05-07 06:07:00',  # 响应时间
+                    # 状态码
+                    "code": 0,
+                    # 提示信息
+                    "message": "success",
+                    # 错误信息 [原字段 'error_details']
+                    "errors": [],
+                    # 请求ID
+                    "request_id": "00000000-0000-0000-0000-00000000000C",
+                    # 响应时间
+                    "response_time": "2001-05-07 06:07:00",
+                    # 批量修改店铺名称的响应结果.
                     "data": {
                         # 修改成功数量 [原字段 'success_num']
-                        'success': 0,
+                        "success": 0,
                         # 修改失败数量 [原字段 'failure_num']
-                        'failure': 1,
+                        "failure": 1,
                         # 修改失败详情
-                        'failure_detail': [
+                        "failure_detail": [
                             {
                                 # 领星店铺ID (Seller.sid)
-                                'sid': 0,
+                                "sid": 0,
                                 # 本地视频素材名称，未匹配素材时为空字符串
-                                'name': 'TEST',
+                                "name": "TEST",
                                 # 失败信息 [原字段 'error']
-                                'message': '店铺记录不存在',
+                                "message": "店铺记录不存在",
                             },
                         ],
                     },
@@ -351,7 +369,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-000000000007',
@@ -359,7 +377,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:15:00',
                     # 响应数据量
                     "response_count": 43,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 43,
                     # 响应数据
                     "data": [
@@ -430,7 +448,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000-0000-0000-0000-000000000006',
@@ -438,7 +456,7 @@ class BasicAPI(BaseAPI):
                     "response_time": '2001-05-07 06:15:00',
                     # 响应数据量
                     "response_count": 24,
-                    # 总数据量
+                    # 总数据量 [原字段 'total']
                     "total_count": 24,
                     # 响应数据
                     "data": [
@@ -450,7 +468,7 @@ class BasicAPI(BaseAPI):
                             # 货币代码 [原字段 'code']
                             "currency_code": 'CNY',
                             # 货币符号 [原字段 'icon']
-                            "currency_icon": '￥',
+                            "currency_symbol": '￥',
                             # 中国银行官方汇率 (对比人民币) [原字段 'rate_org']
                             "boc_rate": 1.0,
                             # 用户汇率 (对比人民币) [原字段 'my_rate']
@@ -514,7 +532,7 @@ class BasicAPI(BaseAPI):
                     "code": 0,
                     # 提示信息
                     "message": 'success',
-                    # 错误信息
+                    # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
                     "request_id": '00000000000000000000000000000000.0000000000026',

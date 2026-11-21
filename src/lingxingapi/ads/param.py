@@ -3,15 +3,21 @@ from __future__ import annotations
 
 import datetime
 from typing import Optional
-from pydantic import ValidationInfo, Field, field_serializer, field_validator, model_validator
+from pydantic import (
+    ValidationInfo,
+    Field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 from lingxingapi import utils
-from lingxingapi.base.param import Parameter, PageOffestAndLength
+from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, CountryCode, NonNegativeInt
 
 
 # 基础数据 ----------------------------------------------------------------------------------------------------------------------
 # . Ads Profiles
-class AdProfiles(PageOffestAndLength):
+class AdProfiles(PageOffsetAndLength):
     """查询广告账号参数。
 
     账号类型在模型中必填；SDK 方法默认传入 "seller"。
@@ -35,7 +41,7 @@ class AdProfiles(PageOffestAndLength):
     """
 
     profile_type: NonEmptyStr = Field(
-        description="广告账号类型",
+        description="广告账号类型 [原参数 'type']",
         examples=["seller"],
         # - - - - - - - - - -
         alias="type",
@@ -43,7 +49,7 @@ class AdProfiles(PageOffestAndLength):
 
 
 # . Ads Entities (Portfolios, Campaigns, etc.)
-class AdEntities(PageOffestAndLength):
+class AdEntities(PageOffsetAndLength):
     """查询广告实体参数，sid 与 profile_id 至少提供一项。
 
     标识沿用现有非负整数校验，0 保留；同时提供时保留两者，None 在请求字典中省略。
@@ -367,6 +373,7 @@ class SbTargetingReports(AdReports):
     ad_type: NonEmptyStr = Field(
         description="SB广告类型；请求字段sponsored_type，官方当前支持ALL",
         examples=["ALL"],
+        # - - - - - - - - - -
         alias="sponsored_type",
     )
     target_type: NonEmptyStr = Field(
@@ -422,7 +429,7 @@ class SbQueryReports(AdReports):
 
 
 # . DSP Reports
-class DspReports(PageOffestAndLength):
+class DspReports(PageOffsetAndLength):
     """查询 DSP 订单日报参数。
 
     Args:
@@ -495,7 +502,7 @@ class DspReports(PageOffestAndLength):
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_serializer("profile_id")
-    def _serialize_profile_id(self, v: int | None) -> str | None:
+    def _serialize_profile_id(self, v: Optional[int]) -> Optional[str]:
         """将已验证的账号ID按接口要求输出为字符串。
 
         Args:
@@ -509,7 +516,9 @@ class DspReports(PageOffestAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
-    def _validate_date(cls, v: str | datetime.date | datetime.datetime, info: ValidationInfo) -> str:
+    def _validate_date(
+        cls, v: str | datetime.date | datetime.datetime, info: ValidationInfo
+    ) -> str:
         """按既有日期解析规则输出DSP报告日期。
 
         Args:
@@ -585,7 +594,7 @@ class DownloadAbaReport(Parameter):
 
 # 操作日志 ----------------------------------------------------------------------------------------------------------------------
 # . Ads Operation Logs
-class AdsOperationLogs(PageOffestAndLength):
+class AdsOperationLogs(PageOffsetAndLength):
     """查询广告操作日志参数。
 
     日期输出为YYYY-MM-DD，接口要求查询间隔不超过一个月；模型不额外校验起止顺序或跨度。
@@ -646,7 +655,7 @@ class AdsOperationLogs(PageOffestAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
-    def _validate_date(cls, v: str, info: ValidationInfo) -> str:
+    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
         """按既有日期解析规则输出操作日志日期。
 
         Args:
@@ -668,7 +677,7 @@ class AdsOperationLogs(PageOffestAndLength):
 
     @field_validator("ad_type", mode="before")
     @classmethod
-    def _validate_ad_type(cls, v) -> str:
+    def _validate_ad_type(cls, v: object) -> str:
         """将字符串广告类型转为小写。
 
         Args:

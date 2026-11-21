@@ -31,190 +31,200 @@ class ProductAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.Products:
-        """查询领星本地产品列表
+        """查询领星本地产品列表。
 
         ## Docs
-        - 产品: [查询本地产品列表](https://apidoc.lingxing.com/#/docs/Product/ProductLists)
+        领星接口文档: 产品.[查询本地产品列表](https://apidoc.lingxing.com/new/api-docs/Product/ProductLists/)
 
-        :param lskus `<'str/list'>`: 领星本地SKU或SKU列表, 默认 `None` (查询所有SKU)
-        :param sku_identifiers `<'str/list'>`: 领星本地SKU识别码或识别码列表, 默认 `None` (查询所有SKU识别码)
-        :param update_start_time `<'str/int/date/datetime'>`: 产品更新开始时间, 左闭右开, 默认 `None`
-        :param update_end_time `<'str/int/date/datetime'>`: 产品更新结束时间, 左闭右开, 默认 `None`
-        :param create_start_time `<'str/int/date/datetime'>`: 产品创建开始时间, 左闭右开, 默认 `None`
-        :param create_end_time `<'str/int/date/datetime'>`: 产品创建结束时间, 左闭右开, 默认 `None`
-        :param offset `<'int'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int'>`: 分页长度, 最大值1000, 默认 `None` (使用: 1000)
-        :returns `<'Products'>`: 返回查询到的领星本地产品列表
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Args:
+            lskus (str | list[str] | None): 领星本地 SKU 或 SKU 列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分。None 或空列表时不筛选。
+            sku_identifiers (str | list[str] | None): 领星本地 SKU 识别码或识别码列表；保留字符串空白、顺序和重复，逗号字符串不拆分，空列表不接受；None 时省略。
+            update_start_time (str | int | datetime.date | datetime.datetime | None): 产品更新开始时间，包含边界；None 时省略。整数输入为秒，日期时间沿当前解析转换；数字字符串不是等价的 Unix 秒输入，当前转换不按输入时区偏移换算。
+            update_end_time (str | int | datetime.date | datetime.datetime | None): 产品更新结束时间，不包含边界；输入转换与 update_start_time 相同，None 时省略。
+            create_start_time (str | int | datetime.date | datetime.datetime | None): 产品创建开始时间，包含边界；输入转换与 update_start_time 相同，None 时省略。
+            create_end_time (str | int | datetime.date | datetime.datetime | None): 产品创建结束时间，不包含边界；输入转换与 update_start_time 相同，None 时省略。
+            offset (int | None): 跳过的记录行数，不是页码；None 时省略，领星默认从第0行开始。
+            length (int | None): 每页记录数；None 时省略，领星默认1000，上限1000，建议传1–1000。传0可能返回全部匹配记录，不是仅查询总数。
+
+        Returns:
+            product.schema.Products: 查询到的领星本地产品列表。
+
+        Examples:
+            查询本地产品列表。此例展示全量响应中的一条记录，日常分页请使用 1–1000 的页长。
+
+            .. code-block:: python
+
+                result = await client.product.Products(length=0)
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星本地产品ID [原字段 'id']
-                    "lsku_id": 1,
-                    # 领星本地SKU [原字段 'sku']
-                    "lsku": "LOCAL********",
-                    # 领星本地SKU识别码
-                    "sku_identifier": "S/N1234567890",
-                    # 领星本地产品名称
-                    "product_name": "P*********",
-                    # 领星本地产品分类ID [原字段 'cid']
-                    "category_id": 1,
-                    # 领星本地产品分类名称
-                    "category_name": "香薰机",
-                    # 领星本地产品品牌ID
-                    "brand_id": 1,
-                    # 领星本地产品品牌名称
-                    "brand_name": "BestTech",
-                    # 产品图片链接 [原字段 'pic_url']
-                    "image_url": "https://image.distributetop.com/****.jpeg",
-                    # 是否为组合产品 (0: 否, 1: 是) [原字段 'is_combo']
-                    "is_bundled": 0,
-                    # 产品是否被启用 (0: 未启用, 1: 已启用) [原字段 'open_status']
-                    "is_enabled": 1,
-                    # 产品状态 (0: 停售, 1: 在售, 2: 开发中, 3: 清仓) [原字段 'status']
-                    "status": 1,
-                    # 产品状态描述 [原字段 'status_text']
-                    "status_desc": "在售",
-                    # 创建时间 (UTC秒时间戳) [原字段 'create_time']
-                    "create_time_ts": 1753330296,
-                    # 更新时间 (UTC秒时间戳) [原字段 'update_time']
-                    "update_time_ts": 1753330796,
-                    # 产品开发者用户ID (Account.user_id) [原字段 'product_developer_uid']
-                    "product_developer_id": 10******,
-                    # 产品开发者姓名 (Account.display_name) [原字段 'product_developer']
-                    "product_developer_name": "超级管理员",
-                    # 产品采购人用户ID (Account.user_id) [原字段 'cg_opt_uid']
-                    "purchase_staff_id": 10******,
-                    # 产品采购人姓名 (Account.display_name) [原字段 'cg_opt_username']
-                    "purchase_staff_name": "超级管理员",
-                    # 采购交期 (单位: 天) [原字段 'cg_delivery']
-                    "purchase_delivery_time": 14,
-                    # 采购运输成本 [原字段 'cg_transport_costs']
-                    "purchase_shipping_costs": 0.0,
-                    # 采购成本 [原字段 'cg_price']
-                    "purchase_price": 100.0,
-                    # 采购备注 [原字段 'purchase_remark']
-                    "purchase_note": "",
-                    # 供应商报价信息列表 [原字段 'supplier_quote']
-                    "supplier_quotes": [
+                    # code
+                    "code": 0,
+                    # message
+                    "message": 'success',
+                    # errors
+                    "errors": [],
+                    # request_id
+                    "request_id": '00000000-0000-4000-8000-000000000001',
+                    # response_time
+                    "response_time": '2026-11-20 00:29:26',
+                    # response_count
+                    "response_count": 5849,
+                    # total_count
+                    "total_count": 5849,
+                    # 本页返回的领星本地产品列表。
+                    "data": [
                         {
-                            # 领星本地产品ID [原字段 'product_id']
-                            "lsku_id": 4*****,
-                            # 供应商ID
-                            "supplier_id": 6***,
-                            # 供应商名称
-                            "supplier_name": "遵*****",
-                            # 供应商编码
-                            "supplier_code": "SU*****",
-                            # 供应商等级 [原字段 'level_text']
-                            "supplier_level": "",
-                            # 供应商员工数 [原字段 'employees_text']
-                            "supplier_employees": "",
-                            # 供应商产品链接 [原字段 'supplier_product_url']
-                            "supplier_product_urls": [],
-                            # 供应商备注 [原字段 'remark']
-                            "supplier_note": "",
-                            # 是否是首选供应商 (0: 否, 1: 是) [原字段 'is_primary']
-                            "is_primary_supplier": 1,
-                            # 报价ID [原字段 'psq_id']
-                            "quote_id": 21****************,
-                            # 报价货币符号 [原字段 'cg_currency_icon']
-                            "quote_currency_icon": "￥",
-                            # 报价单价 [原字段 'cg_price']
-                            "quote_price": 100.0,
-                            # 报价交期 (单位: 天) [原字段 'quote_cg_delivery']
-                            "quote_delivery_time": 14,
-                            # 报价备注 [原字段 'quote_remark']
-                            "quote_note": "",
-                            # 报价列表 [原字段 'quotes']
-                            "quotes": [
+                            # 领星本地产品 ID [原字段 'id']
+                            "lsku_id": 10001,
+                            # 领星本地产品 SKU [原字段 'sku']
+                            "lsku": 'LOCAL0001',
+                            # 本地产品另设的 SKU 识别码，与本地 SKU 分开。
+                            "sku_identifier": '',
+                            # 所属 SPU 的领星 ID [原字段 'ps_id']
+                            "spu_id": 0,
+                            # 所属 SPU 编码
+                            "spu": '',
+                            # 是否为组合产品。
+                            "is_combo": 0,
+                            # 本地产品所属分类的 ID [原字段 'cid']
+                            "category_id": 0,
+                            # 本地产品所属分类的名称。
+                            "category_name": '',
+                            # 本地产品所属品牌的 ID [原字段 'bid']
+                            "brand_id": 10001,
+                            # 本地产品所属品牌的名称。
+                            "brand_name": '品牌名称',
+                            # 本地产品图片链接 [原字段 'pic_url']
+                            "image_url": 'https://example.test/image.jpg',
+                            # 领星本地产品名称。
+                            "product_name": '示例商品',
+                            # 本地产品备注 [原字段 'product_remark']
+                            "product_note": '',
+                            # 产品是否启用，独立于在售、停售等业务状态 [原字段 'open_status']
+                            "is_enabled": 1,
+                            # 产品业务状态：0 停售，1 在售，2 开发中，3 清仓。
+                            "status": 1,
+                            # 接口返回的产品业务状态文字 [原字段 'status_text']
+                            "status_desc": '在售',
+                            # 产品开发人员的领星用户 ID [原字段 'product_developer_uid']
+                            "product_developer_id": 0,
+                            # 产品开发人员的名称 [原字段 'product_developer']
+                            "product_developer_name": '',
+                            # 产品采购人员的领星用户 ID [原字段 'cg_opt_uid']
+                            "purchase_staff_id": 0,
+                            # 产品采购人员的名称 [原字段 'cg_opt_username']
+                            "purchase_staff_name": '',
+                            # 产品资料中登记的采购成本，币种为人民币 [原字段 'cg_price']
+                            "purchase_price": 103.156,
+                            # 产品资料中登记的采购运输成本 [原字段 'cg_transport_costs']
+                            "purchase_transport_costs": 0.0,
+                            # 采购交期，单位：天 [原字段 'cg_delivery']
+                            "purchase_lead_time": 0,
+                            # 产品资料中登记的普通采购备注 [原字段 'purchase_remark']
+                            "purchase_note": '',
+                            # 产品在 1688 采购下单时给卖家的留言 [原字段 'purchase_1688_remark']
+                            "purchase_1688_note": '',
+                            # 该产品的供应商报价列表 [原字段 'supplier_quote']
+                            "supplier_quotes": [],
+                            # 本地产品的关联辅料列表；无关联辅料时为空列表 [原字段 'aux_relation_list']
+                            "auxiliary_materials": [
                                 {
-                                    # 报价货币代码 [原字段 'currency']
-                                    "currency_code": "CNY",
-                                    # 报价货币符号
-                                    "currency_icon": "￥",
-                                    # 报价是否含税 (0: 否, 1: 是) [原字段 'is_tax']
-                                    "is_tax_inclusive": 1,
-                                    # 报价税率 (百分比)
-                                    "tax_rate": 5.0,
-                                    # 报价梯度 [原字段 'step_prices']
-                                    "price_tiers": [
+                                    # 关联辅料的本地 SKU。
+                                    "aux_sku": 'AUX-001',
+                                    # 关联辅料的名称。
+                                    "aux_name": '示例辅料',
+                                    # 配比中的辅料数量 [原字段 'aux_qty']
+                                    "aux_ratio_qty": 1,
+                                    # 配比中的产品数量 [原字段 'sku_qty']
+                                    "sku_ratio_qty": 1,
+                                },
+                            ],
+                            # 本地产品的质检标准 [原字段 'new_qc_standard']
+                            "qc_standard": {
+                                # 质检方式代码：1 抽检，2 全检，3 免检。
+                                "qc_method": 1,
+                                # 质检方式说明 [原字段 'qc_method_text']
+                                "qc_method_desc": '抽检',
+                                # 系统质检模板 ID；接口返回空字符串或 null 时转为 0 [原字段 'pqt_id']
+                                "system_template_id": 0,
+                                # 该商品引用的可复用质检模板 [原字段 'system_qc_template']
+                                "system_template": {
+                                    # 质检模板 ID；空字符串或 null 转为 0 [原字段 'pqt_id']
+                                    "template_id": 0,
+                                    # 质检模板名称 [原字段 'name']
+                                    "template_name": '',
+                                    # 质检图片列表 [原字段 'qc_image']
+                                    "images": [],
+                                    # 质检附件列表；接口未返回时为空列表 [原字段 'qc_attachment']
+                                    "attachments": [],
+                                    # 模板中的质检项列表；空占位项不代表已配置质检内容 [原字段 'template_item']
+                                    "items": [
                                         {
-                                            # 最小订购量
-                                            "moq": 100,
-                                            # 报价 (不含税) [原字段 'price']
-                                            "price_excl_tax": 100.0,
-                                            # 报价 (含税)
-                                            "price_with_tax": 105.0,
+                                            # 质检项 ID；空字符串或 null 转为 0 [原字段 'pqti_id']
+                                            "item_id": 0,
+                                            # 质检项名称 [原字段 'qc_item']
+                                            "item_name": '',
+                                            # 质检项的排序值；0 也可能表示领星未提供有效排序。
+                                            "sort": 0,
+                                            # 该质检项的检查要求列表 [原字段 'qc_content']
+                                            "content": [],
+                                            # 领星返回的质检项创建时间，保留原字符串；时区未确认。
+                                            "create_time": '',
                                         },
-                                        ...
                                     ],
                                 },
-                                ...
+                                # 为该商品单独维护的补充质检要求 [原字段 'custom_qc_template']
+                                "custom_template": {
+                                    # 质检模板 ID；空字符串或 null 转为 0 [原字段 'pqt_id']
+                                    "template_id": 0,
+                                    # 质检模板名称 [原字段 'name']
+                                    "template_name": '',
+                                    # 质检图片列表 [原字段 'qc_image']
+                                    "images": [],
+                                    # 质检附件列表；接口未返回时为空列表 [原字段 'qc_attachment']
+                                    "attachments": [],
+                                    # 模板中的质检项列表；空占位项不代表已配置质检内容 [原字段 'template_item']
+                                    "items": [
+                                        {
+                                            # 质检项 ID；空字符串或 null 转为 0 [原字段 'pqti_id']
+                                            "item_id": 0,
+                                            # 质检项名称 [原字段 'qc_item']
+                                            "item_name": '',
+                                            # 质检项的排序值；0 也可能表示领星未提供有效排序。
+                                            "sort": 0,
+                                            # 该质检项的检查要求列表 [原字段 'qc_content']
+                                            "content": [],
+                                            # 领星返回的质检项创建时间，保留原字符串；时区未确认。
+                                            "create_time": '',
+                                        },
+                                    ],
+                                },
+                            },
+                            # 产品属性列表 [原字段 'attribute']
+                            "attributes": [],
+                            # 关联的产品标签列表 [原字段 'global_tags']
+                            "tags": [
+                                {
+                                    # tag_id
+                                    "tag_id": 10001,
+                                    # tag_name
+                                    "tag_name": '示例标签',
+                                    # tag_color
+                                    "tag_color": '#00B51E',
+                                },
                             ],
+                            # 产品资料中的自定义字段及值。
+                            "custom_fields": [],
+                            # 产品创建时间的 Unix 时间戳，单位秒 [原字段 'create_time']
+                            "create_time_ts": 1721317409,
+                            # 产品最后更新时间的 Unix 时间戳，单位秒 [原字段 'update_time']
+                            "update_time_ts": 1787798859,
                         },
-                        ...
                     ],
-                    # 多属性产品ID [原字段 'ps_id']
-                    "spu_id": 1,
-                    # 多属性产品名称 [原字段 'spu']
-                    "spu_name": "香薰机",
-                    # 产品属性列表 [原字段 'attribute']
-                    "attributes": [
-                        {
-                            # 产品属性ID
-                            "attr_id": 1,
-                            # 产品属性名称
-                            "attr_name": "颜色",
-                            # 产品属性值
-                            "attr_value": "红色",
-                        },
-                        ...
-                    ],
-                    # 产品标签列表 [原字段 'global_tags']
-                    "tags": [
-                        {
-                            # 领星标签ID (GlobalTag.tag_id) [原字段 'global_tag_id']
-                            "tag_id": 9*****************,
-                            # 领星标签名称 (GlobalTag.tag_name) [原字段 'tag_name']
-                            "tag_name": "重点款",
-                            # 领星标签颜色 (如: "#FF0000") [原字段 'color']
-                            "tag_color": "#3BB84C",
-                        },
-                        ...
-                    ],
-                    # 自定义字段
-                    "custom_fields": [
-                        {
-                            # 自定义字段ID
-                            "field_id": "20************",
-                            # 自定义字段名称
-                            "field_name": "字段名",
-                            # 自定义字段值
-                            "field_value": "字段值",
-                        },
-                        ...
-                    ],
-                },
-                ...
-            ],
-        }
-        ```
+                }
         """
         url = route.PRODUCTS
         # 解析并验证参数
@@ -244,308 +254,344 @@ class ProductAPI(BaseAPI):
         lskus: str | list[str] | None = None,
         sku_identifiers: str | list[str] | None = None,
     ) -> schema.ProductDetails:
-        """批量查询领星本地产品详情
+        """批量查询领星本地产品详情。
 
         ## Docs
-        - 产品: [批量查询本地产品详情](https://apidoc.lingxing.com/#/docs/Product/batchGetProductInfo)
+        领星接口文档: 产品.[批量查询本地产品详情](https://apidoc.lingxing.com/new/api-docs/Product/batchGetProductInfo/)
 
-        :param lsku_ids `<'int/list'>`: 领星本地产品ID或产品ID列表,
-            默认 `None` (三码选一必填), 参数来源 `Product.lsku_id`
-        :param lskus `<'str/list'>`: 领星本地SKU或SKU列表,
-            默认 `None` (三码选一必填), 参数来源 `Product.lsku`
-        :param sku_identifiers `<'str/list'>`: 领星本地SKU识别码或识别码列表,
-            默认 `None` (三码选一必填), 参数来源 `Product.sku_identifier`
-        :returns `<'ProductDetails'>`: 返回查询到的领星本地产品详情列表
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        请至少提供一种有效查询条件；None 表示省略。可同时使用多种条件，接口返回匹配任一条件的产品；同一产品被多种条件命中时只返回一条。
+
+        Args:
+            lsku_ids (int | list[int] | None): 领星本地产品 ID 或整数 ID 列表；最多 100 项。
+            lskus (str | list[str] | None): 领星本地 SKU 或 SKU 列表；最多 100 项。单独传空列表不构成有效查询条件。
+            sku_identifiers (str | list[str] | None): 领星本地 SKU 识别码或识别码列表；最多 100 项。空字符串可匹配识别码为空的产品，不等于省略。
+
+        Returns:
+            product.schema.ProductDetails: 查询到的领星本地产品详情列表。
+
+        Examples:
+            按本地 SKU 查询并打印响应；输出取自核验后的脱敏真实样本，各列表最多展示一个代表项。
+
+            .. code-block:: python
+
+                result = await client.product.ProductDetails(lskus='LOCAL0070')
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星本地产品ID [原字段 'id']
-                    "lsku_id": 1,
-                    # 领星本地SKU [原字段 'sku']
-                    "lsku": "SKU********",
-                    # 领星本地SKU识别码
-                    "sku_identifier": "S/N1234567890",
-                    # 领星本地产品名称
-                    "product_name": "P*********",
-                    # 领星本地产品分类ID [原字段 'cid']
-                    "category_id": 1,
-                    # 领星本地产品分类名称
-                    "category_name": "香薰机",
-                    # 领星本地产品品牌ID
-                    "brand_id": 1,
-                    # 领星本地产品品牌名称
-                    "brand_name": "BestTech",
-                    # 产品图片链接 [原字段 'pic_url']
-                    "image_url": "https://image.distributetop.com/****.jpeg",
-                    # 是否为组合产品 (0: 否, 1: 是) [原字段 'is_combo']
-                    "is_bundled": 0,
-                    # 组合产品所包含的单品列表 [原字段 'combo_product_list']
-                    "bundle_items": [
+                    # code
+                    'code': 0,
+                    # message
+                    'message': 'success',
+                    # errors
+                    'errors': [],
+                    # request_id
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # response_time
+                    'response_time': '2001-05-07 05:14:42',
+                    # response_count
+                    'response_count': 1,
+                    # total_count
+                    'total_count': 1,
+                    # 本次查询返回的本地产品详情列表。
+                    'data': [
                         {
-                            # 领星本地产品ID [原字段 'product_id']
-                            "lsku_id": 1,
-                            # 领星本地SKU [原字段 'sku']
-                            "lsku": "SKU********",
-                            # 产品数量 [原字段 'quantity']
-                            "product_qty": 100,
-                        },
-                        ...
-                    ],
-                    # 产品状态 (0: 停售, 1: 在售, 2: 开发中, 3: 清仓) [原字段 'status']
-                    "status": 1,
-                    # 产品型号 [原字段 'model']
-                    "product_model": "AO-1234",
-                    # 产品单位 [原字段 'unit']
-                    "product_unit": "套",
-                    # 产品描述 [原字段 'description']
-                    "product_description": "<p>AO-1234</p>",
-                    # 产品图片列表 [原字段 'picture_list']
-                    "product_images": [
-                        {
-                            # 图片链接 [原字段 'pic_url']
-                            "image_url": "https://image.distributetop.com/****.jpeg",
-                            # 是否为主图 (0: 否, 1: 是)
-                            "is_primary": 1,
-                        },
-                        ...
-                    ],
-                    # 产品特殊属性列表 [原字段 'special_attr']
-                    # (1: 含电, 2: 纯电, 3: 液体, 4: 粉末, 5: 膏体, 6: 带磁)
-                    "product_special_attrs": [3],
-                    # 产品开发者用户ID (Account.user_id) [原字段 'product_developer_uid']
-                    "product_developer_id": 1,
-                    # 产品开发者姓名 (Account.display_name) [原字段 'product_developer']
-                    "product_developer_name": "超级管理员",
-                    # 产品采购人姓名 (Account.display_name) [原字段 'cg_opt_username']
-                    "purchase_staff_name": "超级管理员",
-                    # 采购交期 (单位: 天) [原字段 'cg_delivery']
-                    "purchase_delivery_time": 14,
-                    # 采购价格货币代码 [原字段 'currency']
-                    "purchase_currency_code": "USD",
-                    # 采购价格 [原字段 'cg_price']
-                    "purchase_price": 100.0,
-                    # 采购备注 [原字段 'purchase_remark']
-                    "purchase_note": "",
-                    # 采购产品材质 [原字段 'cg_product_material']
-                    "product_material": "塑料",
-                    # 采购产品总重 (单位: G) [原字段 'cg_product_gross_weight']
-                    "product_gross_weight": 18.0,
-                    # 采购产品净重 (单位: G) [原字段 'cg_product_net_weight']
-                    "product_net_weight": 180.0,
-                    # 采购产品长度 (单位: CM) [原字段 'cg_product_length']
-                    "product_length": 7.5,
-                    # 采购产品宽度 (单位: CM) [原字段 'cg_product_width']
-                    "product_width": 7.5,
-                    # 采购产品高度 (单位: CM) [原字段 'cg_product_height']
-                    "product_height": 7.0,
-                    # 采购包装长度 (单位: CM) [原字段 'cg_package_length']
-                    "package_length": 7.5,
-                    # 采购包装宽度 (单位: CM) [原字段 'cg_package_width']
-                    "package_width": 7.5,
-                    # 采购包装高度 (单位: CM) [原字段 'cg_package_height']
-                    "package_height": 7.0,
-                    # 采购外箱重量 (单位: KG) [原字段 'cg_box_weight']
-                    "box_weight": 18.0,
-                    # 采购外箱长度 (单位: CM) [原字段 'cg_box_length']
-                    "box_length": 50.0,
-                    # 采购外箱宽度 (单位: CM) [原字段 'cg_box_width']
-                    "box_width": 50.0,
-                    # 采购外箱高度 (单位: CM) [原字段 'cg_box_height']
-                    "box_height": 50.0,
-                    # 采购外箱数量 [原字段 'cg_box_pcs']
-                    "box_qty": 1,
-                    # 供应商报价信息列表 [原字段 'supplier_quote']
-                    "supplier_quotes": [
-                        {
-                            # 领星本地产品ID [原字段 'product_id']
-                            "lsku_id": 4*****,
-                            # 供应商ID
-                            "supplier_id": 6***,
-                            # 供应商名称
-                            "supplier_name": "遵*****",
-                            # 供应商编码
-                            "supplier_code": "SU*****",
-                            # 供应商等级 [原字段 'level_text']
-                            "supplier_level": "",
-                            # 供应商员工数 [原字段 'employees_text']
-                            "supplier_employees": "",
-                            # 供应商产品链接 [原字段 'supplier_product_url']
-                            "supplier_product_urls": [],
-                            # 供应商备注 [原字段 'remark']
-                            "supplier_note": "",
-                            # 是否是首选供应商 (0: 否, 1: 是) [原字段 'is_primary']
-                            "is_primary_supplier": 1,
-                            # 报价ID [原字段 'psq_id']
-                            "quote_id": 21****************,
-                            # 报价货币符号 [原字段 'cg_currency_icon']
-                            "quote_currency_icon": "￥",
-                            # 报价单价 [原字段 'cg_price']
-                            "quote_price": 100.0,
-                            # 报价交期 (单位: 天) [原字段 'quote_cg_delivery']
-                            "quote_delivery_time": 14,
-                            # 报价备注 [原字段 'quote_remark']
-                            "quote_note": "",
-                            # 报价列表 [原字段 'quotes']
-                            "quotes": [
+                            # 领星本地产品 ID [原字段 'id']
+                            'lsku_id': 10117,
+                            # 领星本地产品 SKU [原字段 'sku']
+                            'lsku': 'LOCAL0070',
+                            # 本地产品另设的 SKU 识别码，与本地 SKU 分开。
+                            'sku_identifier': 'IDENT0001',
+                            # 是否为组合产品：0 否，1 是。
+                            'is_combo': 0,
+                            # 组成该组合产品的单品列表 [原字段 'combo_product_list']
+                            'combo_items': [],
+                            # 本地产品所属分类的 ID [原字段 'cid']
+                            'category_id': 0,
+                            # 本地产品所属分类的名称。
+                            'category_name': '',
+                            # 本地产品所属品牌的 ID [原字段 'bid']
+                            'brand_id': 10001,
+                            # 本地产品所属品牌的名称。
+                            'brand_name': '品牌名称0003',
+                            # 本地产品图片链接 [原字段 'pic_url']
+                            'image_url': '',
+                            # 本地产品的图片列表 [原字段 'picture_list']
+                            'product_images': [],
+                            # 领星本地产品名称。
+                            'product_name': '示例商品0048',
+                            # 商品资料中维护的产品备注 [原字段 'product_remark']
+                            'product_note': '',
+                            # 产品业务状态。领星接口文档列出：0 停售、1 在售、2 开发中、3 清仓。
+                            'status': 1,
+                            # 本地产品的型号 [原字段 'model']
+                            'product_model': '示例型号0031',
+                            # 本地产品的计量单位，如个、套或台 [原字段 'unit']
+                            'product_unit': '',
+                            # 本地产品的描述 [原字段 'description']
+                            'product_description': '',
+                            # 产品特殊属性代码列表；1 含电，2 纯电，3 液体，4 粉末，5 膏体，6 带磁 [原字段 'special_attr']
+                            'product_special_attrs': [],
+                            # 采购资料中登记的产品材质 [原字段 'cg_product_material']
+                            'product_material': '',
+                            # 商品毛重，单位：g [原字段 'cg_product_gross_weight']
+                            'product_gross_weight': 120.0,
+                            # 商品净重，单位：g [原字段 'cg_product_net_weight']
+                            'product_net_weight': 0.0,
+                            # 商品本体长度，单位：cm [原字段 'cg_product_length']
+                            'product_length': 0.0,
+                            # 商品本体宽度，单位：cm [原字段 'cg_product_width']
+                            'product_width': 0.0,
+                            # 商品本体高度，单位：cm [原字段 'cg_product_height']
+                            'product_height': 0.0,
+                            # 包装长度，单位：cm [原字段 'cg_package_length']
+                            'package_length': 7.0,
+                            # 包装宽度，单位：cm [原字段 'cg_package_width']
+                            'package_width': 6.0,
+                            # 包装高度，单位：cm [原字段 'cg_package_height']
+                            'package_height': 5.0,
+                            # 外箱实重，单位：kg [原字段 'cg_box_weight']
+                            'box_weight': 0.0,
+                            # 外箱长度，单位：cm [原字段 'cg_box_length']
+                            'box_length': 0.0,
+                            # 外箱宽度，单位：cm [原字段 'cg_box_width']
+                            'box_width': 0.0,
+                            # 外箱高度，单位：cm [原字段 'cg_box_height']
+                            'box_height': 0.0,
+                            # 每箱装入的商品数量 [原字段 'cg_box_pcs']
+                            'box_unit_count': 0,
+                            # 产品开发人员的领星用户 ID [原字段 'product_developer_uid']
+                            'product_developer_id': 0,
+                            # 产品开发人员的名称 [原字段 'product_developer']
+                            'product_developer_name': '',
+                            # 产品采购人员的名称 [原字段 'cg_opt_username']
+                            'purchase_staff_name': '',
+                            # 商品资料中登记的采购成本，币种为人民币 [原字段 'cg_price']
+                            'purchase_price': 0.0,
+                            # 采购交期，单位：天 [原字段 'cg_delivery']
+                            'purchase_lead_time': 0,
+                            # 商品资料中维护的采购备注 [原字段 'purchase_remark']
+                            'purchase_note': '',
+                            # 商品资料中维护的 1688 下单留言 [原字段 'purchase_1688_remark']
+                            'purchase_1688_note': '',
+                            # 该产品的供应商报价列表 [原字段 'supplier_quote']
+                            'supplier_quotes': [],
+                            # 本地产品的关联辅料列表；无关联辅料时为空列表 [原字段 'aux_relation_list']
+                            'auxiliary_materials': [
                                 {
-                                    # 报价货币代码 [原字段 'currency']
-                                    "currency_code": "CNY",
-                                    # 报价货币符号
-                                    "currency_icon": "￥",
-                                    # 报价是否含税 (0: 否, 1: 是) [原字段 'is_tax']
-                                    "is_tax_inclusive": 1,
-                                    # 报价税率 (百分比)
-                                    "tax_rate": 5.0,
-                                    # 报价梯度 [原字段 'step_prices']
-                                    "price_tiers": [
+                                    # 关联辅料的本地 SKU。
+                                    'aux_sku': 'AUX-0017',
+                                    # 关联辅料的名称。
+                                    'aux_name': '示例辅料0017',
+                                    # 配比中的辅料数量 [原字段 'aux_qty']
+                                    'aux_ratio_qty': 1,
+                                    # 配比中的产品数量 [原字段 'sku_qty']
+                                    'sku_ratio_qty': 1,
+                                },
+                            ],
+                            # 中文报关申报品名 [原字段 'bg_customs_export_name']
+                            'declaration_name_cn': '',
+                            # 英文报关申报品名 [原字段 'bg_customs_import_name']
+                            'declaration_name_en': '',
+                            # 产品资料中的出口报关 HS 编码 [原字段 'bg_export_hs_code']
+                            'customs_export_hs_code': '',
+                            # 产品资料中的进口报关 HS 编码 [原字段 'bg_import_hs_code']
+                            'customs_import_hs_code': '',
+                            # 进口报关申报单价 [原字段 'bg_customs_import_price']
+                            'customs_import_price': 0.0,
+                            # 该产品的报关申报资料 [原字段 'declaration']
+                            'customs_declaration': {
+                                # 中文报关申报品名 [原字段 'customs_export_name']
+                                'name_cn': '',
+                                # 英文报关申报品名 [原字段 'customs_import_name']
+                                'name_en': '',
+                                # 报关申报使用的 HS 编码 [原字段 'customs_declaration_hs_code']
+                                'hs_code': '',
+                                # 报关申报使用的计量单位 [原字段 'customs_declaration_unit']
+                                'declared_unit': '',
+                                # 报关申报单价 [原字段 'customs_import_price']
+                                'declared_unit_price': 0.0,
+                                # 报关申报单价的币种代码 [原字段 'customs_import_price_currency']
+                                'currency_code': 'USD',
+                                # 报关申报单价的币种符号 [原字段 'customs_import_price_currency_icon']
+                                'currency_symbol': '',
+                                # 法定第一计量单位 [原字段 'customs_declaration_first_unit']
+                                'first_legal_unit': '',
+                                # 法定第一计量单位的转换率 [原字段 'customs_declaration_first_unit_rate']
+                                'first_legal_unit_rate': 0.0,
+                                # 法定第二计量单位 [原字段 'customs_declaration_second_unit']
+                                'second_legal_unit': '',
+                                # 法定第二计量单位的转换率 [原字段 'customs_declaration_second_unit_rate']
+                                'second_legal_unit_rate': 0.0,
+                                # 报关申报使用的商品规格型号 [原字段 'customs_declaration_spec']
+                                'specification': '',
+                                # 报关申报使用的原产国或地区 [原字段 'customs_declaration_origin_produce']
+                                'country_of_origin': '',
+                                # 报关申报使用的境内货源地 [原字段 'customs_declaration_inlands_source']
+                                'source_from_inland': '',
+                                # 报关申报的征免方式 [原字段 'customs_declaration_exempt']
+                                'exemption': '',
+                                # 其他报关申报要素 [原字段 'other_declare_element']
+                                'other_declared_elements': '',
+                                # 报关附加检疫码 [原字段 'customs_declaration_extra_quarantine_code']
+                                'extra_quarantine_code': '',
+                                # 报关单上的境内生产或销售单位名称 [原字段 'production_and_sales_enterprise_name']
+                                'production_or_sales_entity_name': '',
+                                # 报关单上的境内生产或销售单位代码 [原字段 'production_and_sales_enterprise_code']
+                                'production_or_sales_entity_code': '',
+                                # CPSC 证书申报的认证方标识 [原字段 'cps_certifier_id']
+                                'cpsc_certifier_id': '',
+                                # CPSC 证书申报的商品标识 [原字段 'cps_product_id']
+                                'cpsc_product_id': '',
+                                # CPSC 合规证书的版本标识 [原字段 'cps_version_id']
+                                'cpsc_version_id': '',
+                                # CPSC 证书申报方式 [原字段 'cps_declare_method']
+                                'cpsc_filing_method': '',
+                            },
+                            # 该产品的默认清关申报资料 [原字段 'clearance']
+                            'customs_clearance': {
+                                # 清关申报使用的中文产品材质 [原字段 'customs_clearance_material']
+                                'material_cn': '',
+                                # 清关申报使用的英文产品材质 [原字段 'customs_clearance_en_material']
+                                'material_en': '',
+                                # 清关申报使用的中文产品用途 [原字段 'customs_clearance_usage']
+                                'usage_cn': '',
+                                # 清关申报使用的英文产品用途 [原字段 'customs_clearance_en_usage']
+                                'usage_en': '',
+                                # 清关资料中的内部编码 [原字段 'customs_clearance_internal_code']
+                                'internal_code': '',
+                                # 出口享惠状态：0 未设置，1 不享惠，2 享惠，3 不确定 [原字段 'customs_clearance_preferential']
+                                'export_preference_status': 0,
+                                # 领星返回的出口享惠状态说明 [原字段 'customs_clearance_preferential_text']
+                                'export_preference_status_desc': '',
+                                # 清关申报的品牌类型：0 未设置，1 无品牌，2 境内自主品牌，3 境内收购品牌，4 境外贴牌品牌，5 其他境外品牌 [原字段 'customs_clearance_brand_type']
+                                'brand_type': 0,
+                                # 领星返回的清关品牌类型说明 [原字段 'customs_clearance_brand_type_text']
+                                'brand_type_desc': '',
+                                # 清关申报使用的产品型号 [原字段 'customs_clearance_product_pattern']
+                                'model': '',
+                                # 清关申报使用的产品图片链接 [原字段 'customs_clearance_pic_url']
+                                'image_url': '',
+                                # 清关资料中的配货备注 [原字段 'allocation_remark']
+                                'allocation_note': '',
+                                # 织造方式：0 未设置，1 针织，2 梭织 [原字段 'weaving_mode']
+                                'weaving_method': 0,
+                                # 领星返回的织造方式说明 [原字段 'weaving_mode_text']
+                                'weaving_method_desc': '',
+                                # 默认清关单价 [原字段 'customs_clearance_price']
+                                'unit_price': 0.0,
+                                # 默认清关单价的币种代码 [原字段 'customs_clearance_price_currency']
+                                'currency_code': 'CNY',
+                                # 默认清关单价的币种符号 [原字段 'customs_clearance_price_currency_icon']
+                                'currency_symbol': '',
+                                # 默认清关税率 [原字段 'customs_clearance_tax_rate']
+                                'tax_rate': 0.0,
+                                # 默认清关使用的 HS 编码 [原字段 'customs_clearance_hs_code']
+                                'hs_code': '',
+                                # 默认清关备注 [原字段 'customs_clearance_remark']
+                                'note': '',
+                            },
+                            # 键为国家或地区代码，值为同结构的物流配置；实采有 43 项，本例仅展示 US。
+                            'logistics_by_country': {
+                                # 原始地区代码及该地区的默认物流和清关资料。
+                                'US': {
+                                    # 该国家或地区配置的默认头程成本（含税） [原字段 'XX_cg_transport_costs']
+                                    'purchase_transport_costs': 0.0,
+                                    # 默认头程成本的币种代码 [原字段 'XX_currency']
+                                    'purchase_transport_currency_code': 'CNY',
+                                    # 该国家或地区的清关价格 [原字段 'XX_clearance_price']
+                                    'clearance_price': 0.0,
+                                    # 清关价格的币种代码 [原字段 'XX_clearance_price_currency']
+                                    'clearance_currency_code': 'CNY',
+                                    # 进口国或地区使用的 HS 编码 [原字段 'XX_bg_import_hs_code']
+                                    'customs_import_hs_code': '',
+                                    # 该国家或地区的进口报关税率，保留领星返回的数值口径 [原字段 'XX_bg_tax_rate']
+                                    'customs_import_tax_rate': 0.0,
+                                },
+                                # ...,
+                            },
+                            # 本地产品的质检标准 [原字段 'new_qc_standard']
+                            'qc_standard': {
+                                # 质检方式代码：1 抽检，2 全检，3 免检。
+                                'qc_method': 1,
+                                # 质检方式说明 [原字段 'qc_method_text']
+                                'qc_method_desc': '抽检',
+                                # 该商品引用的系统质检模板 ID [原字段 'pqt_id']
+                                'system_template_id': 0,
+                                # 该商品引用的可复用质检模板 [原字段 'system_qc_template']
+                                'system_template': {
+                                    # 质检模板 ID [原字段 'pqt_id']
+                                    'template_id': 0,
+                                    # 质检模板名称 [原字段 'name']
+                                    'template_name': '',
+                                    # 质检图片列表 [原字段 'qc_image']
+                                    'images': [],
+                                    # 质检附件列表；接口未返回时为空列表 [原字段 'qc_attachment']
+                                    'attachments': [],
+                                    # 模板中的质检项列表；空占位项不代表已配置质检内容 [原字段 'template_item']
+                                    'items': [
                                         {
-                                            # 最小订购量
-                                            "moq": 100,
-                                            # 报价 (不含税) [原字段 'price']
-                                            "price_excl_tax": 100.0,
-                                            # 报价 (含税)
-                                            "price_with_tax": 105.0,
+                                            # 质检项 ID [原字段 'pqti_id']
+                                            'item_id': 0,
+                                            # 质检项名称 [原字段 'qc_item']
+                                            'item_name': '',
+                                            # 质检项的排序值；0 也可能表示领星未提供有效排序。
+                                            'sort': 0,
+                                            # 该质检项的检查要求列表 [原字段 'qc_content']
+                                            'content': [],
+                                            # 领星返回的质检项创建时间，保留原字符串；时区未确认。
+                                            'create_time': '',
                                         },
-                                        ...
                                     ],
                                 },
-                                ...
+                                # 为该商品单独维护的补充质检要求 [原字段 'custom_qc_template']
+                                'custom_template': {
+                                    # 质检模板 ID [原字段 'pqt_id']
+                                    'template_id': 0,
+                                    # 质检模板名称 [原字段 'name']
+                                    'template_name': '',
+                                    # 质检图片列表 [原字段 'qc_image']
+                                    'images': [],
+                                    # 质检附件列表；接口未返回时为空列表 [原字段 'qc_attachment']
+                                    'attachments': [],
+                                    # 模板中的质检项列表；空占位项不代表已配置质检内容 [原字段 'template_item']
+                                    'items': [
+                                        {
+                                            # 质检项 ID [原字段 'pqti_id']
+                                            'item_id': 0,
+                                            # 质检项名称 [原字段 'qc_item']
+                                            'item_name': '',
+                                            # 质检项的排序值；0 也可能表示领星未提供有效排序。
+                                            'sort': 0,
+                                            # 该质检项的检查要求列表 [原字段 'qc_content']
+                                            'content': [],
+                                            # 领星返回的质检项创建时间，保留原字符串；时区未确认。
+                                            'create_time': '',
+                                        },
+                                    ],
+                                },
+                            },
+                            # 产品负责人列表 [原字段 'permission_user_info']
+                            'operators': [
+                                {
+                                    # 产品负责人的领星用户 ID [原字段 'permission_uid']
+                                    'user_id': 10005,
+                                    # 产品负责人的名称 [原字段 'permission_user_name']
+                                    'user_name': '示例负责人0004',
+                                },
                             ],
+                            # 商品附件 ID 列表 [原字段 'attachment_id']
+                            'attachment_ids': [],
+                            # 关联的产品标签列表 [原字段 'global_tags']
+                            'tags': [],
+                            # 产品资料中的自定义字段及值。
+                            'custom_fields': [],
+                            # 领星返回的官方汇率币种代码，不代表采购价币种。 [原字段 'currency']
+                            'currency_code': 'USD',
                         },
-                        ...
                     ],
-                    # 报关申报品名 (出口国) [原字段 'bg_customs_export_name']
-                    "customs_export_name": "香薰机",
-                    # 报关申报HS编码 (出口国) [原字段 'bg_export_hs_code']
-                    "customs_export_hs_code": "8*********",
-                    # 报关申报品名 (进口国) [原字段 'bg_customs_import_name']
-                    "customs_import_name": "Essential oil diffuser",
-                    # 报关申报单价 (进口国) [原字段 'bg_customs_import_price']
-                    "customs_import_price": 1.2,
-                    # 报关申报HS编码 (进口国) [原字段 'bg_import_hs_code']
-                    "customs_import_hs_code": "",
-                    # 报关信息 [原字段 'declaration']
-                    "customs_declaration": {
-                        # 报关申报品名 (出口国) [原字段 'customs_export_name']
-                        "export_name": "",
-                        # 报关申报HS编码 (出口国) [原字段 'customs_declaration_hs_code']
-                        "export_hs_code": "",
-                        # 报关申报品名 (进口国) [原字段 'customs_import_name']
-                        "import_name": "",
-                        # 报关申报单价 (进口国) [原字段 'customs_import_price']
-                        "import_price": 1.2,
-                        # 报关申报单价货币代码 (进口国) [原字段 'customs_import_price_currency']
-                        "currency_code": "USD",
-                        # 报关申报单价货币符号 (进口国) [原字段 'customs_import_price_currency_icon']
-                        "currency_icon": "",
-                        # 报关申报产品单位 [原字段 'customs_declaration_unit']
-                        "unit": "套",
-                        # 报关申报产品规格 [原字段 'customs_declaration_spec']
-                        "specification": "香薰机",
-                        # 报关申报产品原产地 [原字段 'customs_declaration_origin_produce']
-                        "country_of_origin": "中国",
-                        # 报关申报内陆来源 [原字段 'customs_declaration_inlands_source']
-                        "source_from_inland": "中国",
-                        # 报关申报免税 [原字段 'customs_declaration_exempt']
-                        "exemption": "",
-                        # 其他申报要素 [原字段 'other_declare_element']
-                        "other_details": "",
-                    },
-                    "customs_clearance": {
-                        # 清关内部编码 [原字段 'customs_clearance_internal_code']
-                        "internal_code": "",
-                        # 清关产品材质 [原字段 'customs_clearance_material']
-                        "material": "",
-                        # 清关产品用途 [原字段 'customs_clearance_usage']
-                        "usage": "",
-                        # 清关是否享受优惠 [原字段 'customs_clearance_preferential']
-                        # (0: 未设置, 1: 不享惠, 2: 享惠, 3: 不确定)
-                        "preferential": 2,
-                        # 清关是否享受优惠描述 [原字段 'customs_clearance_preferential_text']
-                        "preferential_desc": "",
-                        # 清关品牌类型 [原字段 'customs_clearance_brand_type']
-                        # (0: 未设置, 1: 无品牌, 2: 境内品牌[自主], 3: 境内品牌[收购], 4: 境外品牌[贴牌], 5: 境外品牌[其他])
-                        "brand_type": 2,
-                        # 清关品牌类型描述 [原字段 'customs_clearance_brand_type_text']
-                        "brand_type_desc": "",
-                        # 清关产品型号 [原字段 'customs_clearance_product_pattern']
-                        "model": "香薰机",
-                        # 清关产品图片链接 [原字段 'customs_clearance_pic_url']
-                        "image_url": "https://image.umaicloud.com/****.jpg",
-                        # 配货备注 [原字段 'allocation_remark']
-                        "allocation_note": "",
-                        # 织造类型 (0: 未设置, 1: 针织, 2: 梭织) [原字段 'weaving_mode']
-                        "fabric_type": 0,
-                        # 织造类型描述 [原字段 'weaving_mode_text']
-                        "fabric_type_desc": "",
-                        # 清关申报单价货币代码 [原字段 'customs_clearance_price_currency']
-                        "clearance_currency_code": "CNY",
-                        # 清关申报单价货币符号 [原字段 'customs_clearance_price_currency_icon']
-                        "clearance_currency_icon": "",
-                        # 清关申报单价 [原字段 'customs_clearance_price']
-                        "clearance_price": 8.4,
-                        # 清关税率 [原字段 'customs_clearance_tax_rate']
-                        "clearance_tax_rate": 0.0,
-                        # 清关HS编码 [原字段 'customs_clearance_hs_code']
-                        "clearance_hs_code": "8*********",
-                        # 清关备注 [原字段 'customs_clearance_remark']
-                        "clearance_note": "",
-                    },
-                    "operators": [
-                        {
-                            # 负责人帐号ID (Account.user_id) [原字段 'permission_uid']
-                            "user_id": 1,
-                            # 负责人姓名 (Account.display_name) [原字段 'permission_user_name']
-                            "user_name": "超级管理员",
-                        },
-                        ...
-                    ],
-                    # 产品标签列表 [原字段 'global_tags']
-                    "tags": [
-                        {
-                            # 领星标签ID (GlobalTag.tag_id) [原字段 'global_tag_id']
-                            "tag_id": 9*****************,
-                            # 领星标签名称 (GlobalTag.tag_name) [原字段 'tag_name']
-                            "tag_name": "重点款",
-                            # 领星标签颜色 (如: "#FF0000") [原字段 'color']
-                            "tag_color": "#3BB84C",
-                        },
-                        ...
-                    ],
-                    # 产品附件ID [原字段 'attachment_id']
-                    "attachment_ids": [],
-                    # 自定义字段
-                    "custom_fields": [
-                        {
-                            # 自定义字段ID
-                            "field_id": "20************",
-                            # 自定义字段名称
-                            "field_name": "字段名",
-                            # 自定义字段值
-                            "field_value": "字段值",
-                        },
-                        ...
-                    ],
-                },
-                ...
-            ]
-        ```
+                }
         """
         url = route.PRODUCT_DETAILS
         # 解析并验证参数
@@ -1000,7 +1046,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -1173,20 +1219,20 @@ class ProductAPI(BaseAPI):
                     },
                     # 海关报关信息
                     "declaration": {
-                        # 报关申报品名 (出口国) [原字段 'customs_export_name']
-                        "export_name": "香薰机",
-                        # 报关申报HS编码 (出口国) [原字段 'customs_declaration_hs_code']
-                        "export_hs_code": "84********",
-                        # 报关申报品名 (进口国) [原字段 'customs_import_name']
-                        "import_name": "Vaper",
-                        # 报关申报单价 (进口国) [原字段 'customs_import_price']
-                        "import_price": 1.2,
+                        # 中文报关申报品名 [原字段 'customs_export_name']
+                        "name_cn": "香薰机",
+                        # 英文报关申报品名 [原字段 'customs_import_name']
+                        "name_en": "Vaper",
+                        # 报关申报使用的 HS 编码 [原字段 'customs_declaration_hs_code']
+                        "hs_code": "84********",
+                        # 报关申报使用的计量单位 [原字段 'customs_declaration_unit']
+                        "declared_unit": "套",
+                        # 报关申报单价 [原字段 'customs_import_price']
+                        "declared_unit_price": 1.2,
                         # 报关申报单价货币代码 (进口国) [原字段 'customs_import_price_currency']
                         "currency_code": "USD",
                         # 报关申报单价货币符号 (进口国) [原字段 'customs_import_price_currency_icon']
-                        "currency_icon": "$",
-                        # 报关申报产品单位 [原字段 'customs_declaration_unit']
-                        "unit": "套",
+                        "currency_symbol": "$",
                         # 报关申报产品规格 [原字段 'customs_declaration_spec']
                         "specification": "香薰机",
                         # 报关申报产品原产地 [原字段 'customs_declaration_origin_produce']
@@ -1195,8 +1241,8 @@ class ProductAPI(BaseAPI):
                         "source_from_inland": "中国",
                         # 报关申报免税 [原字段 'customs_declaration_exempt']
                         "exemption": "",
-                        # 其他申报要素 [原字段 'other_declare_element']
-                        "other_details": "",
+                        # 其他报关申报要素 [原字段 'other_declare_element']
+                        "other_declared_elements": "",
                     },
                     # 海关清关信息
                     "clearance": {
@@ -1206,11 +1252,10 @@ class ProductAPI(BaseAPI):
                         "material": "",
                         # 清关产品用途 [原字段 'customs_clearance_usage']
                         "usage": "",
-                        # 清关是否享受优惠 [原字段 'customs_clearance_preferential']
-                        # (0: 未设置, 1: 不享惠, 2: 享惠, 3: 不确定)
-                        "preferential": 2,
-                        # 清关是否享受优惠描述 [原字段 'customs_clearance_preferential_text']
-                        "preferential_desc": "享惠",
+                        # 出口享惠状态：0 未设置，1 不享惠，2 享惠，3 不确定 [原字段 'customs_clearance_preferential']
+                        "export_preference_status": 2,
+                        # 领星返回的出口享惠状态说明 [原字段 'customs_clearance_preferential_text']
+                        "export_preference_status_desc": "享惠",
                         # 清关品牌类型 [原字段 'customs_clearance_brand_type']
                         # (0: 未设置, 1: 无品牌, 2: 境内品牌[自主], 3: 境内品牌[收购], 4: 境外品牌[贴牌], 5: 境外品牌[其他])
                         "brand_type": 2,
@@ -1222,22 +1267,22 @@ class ProductAPI(BaseAPI):
                         "image_url": "https://image.umaicloud.com/****.jpg",
                         # 配货备注 [原字段 'allocation_remark']
                         "allocation_note": "",
-                        # 织造类型 (0: 未设置, 1: 针织, 2: 梭织) [原字段 'weaving_mode']
-                        "fabric_type": 0,
-                        # 织造类型描述 [原字段 'weaving_mode_text']
-                        "fabric_type_desc": "",
+                        # 织造方式：0 未设置，1 针织，2 梭织 [原字段 'weaving_mode']
+                        "weaving_method": 0,
+                        # 领星返回的织造方式说明 [原字段 'weaving_mode_text']
+                        "weaving_method_desc": "",
+                        # 默认清关申报单价 [原字段 'customs_clearance_price']
+                        "unit_price": 8.4,
                         # 清关申报单价货币代码 [原字段 'customs_clearance_price_currency']
-                        "clearance_currency_code": "CNY",
+                        "currency_code": "CNY",
                         # 清关申报单价货币符号 [原字段 'customs_clearance_price_currency_icon']
-                        "clearance_currency_icon": "￥",
-                        # 清关申报单价 [原字段 'customs_clearance_price']
-                        "clearance_price": 8.4,
+                        "currency_symbol": "￥",
                         # 清关税率 [原字段 'customs_clearance_tax_rate']
-                        "clearance_tax_rate": 0.0,
+                        "tax_rate": 0.0,
                         # 清关HS编码 [原字段 'customs_clearance_hs_code']
-                        "clearance_hs_code": "8*********",
+                        "hs_code": "8*********",
                         # 清关备注 [原字段 'customs_clearance_remark']
-                        "clearance_note": "",
+                        "note": "",
                     },
                 },
                 # 关联辅料列表 [原字段 'aux_relation_list']
@@ -1586,7 +1631,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -1814,11 +1859,9 @@ class ProductAPI(BaseAPI):
                             # 报价ID [原字段 'psq_id']
                             "quote_id": 21****************,
                             # 报价货币符号 [原字段 'cg_currency_icon']
-                            "quote_currency_icon": "￥",
+                            "quote_currency_symbol": "￥",
                             # 报价单价 [原字段 'cg_price']
                             "quote_price": 10.0,
-                            # 报价交期 (单位: 天) [原字段 'quote_cg_delivery']
-                            "quote_delivery_time": 14,
                             # 报价备注 [原字段 'quote_remark']
                             "quote_note": "",
                             # 报价列表 [原字段 'quotes']
@@ -1827,7 +1870,7 @@ class ProductAPI(BaseAPI):
                                     # 报价货币代码 [原字段 'currency']
                                     "currency_code": "CNY",
                                     # 报价货币符号
-                                    "currency_icon": "￥",
+                                    "currency_symbol": "￥",
                                     # 报价是否含税 (0: 否, 1: 是) [原字段 'is_tax']
                                     "is_tax_inclusive": 1,
                                     # 报价税率 (百分比)
@@ -1859,7 +1902,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -2030,7 +2073,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -2337,7 +2380,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -2450,7 +2493,7 @@ class ProductAPI(BaseAPI):
         # 解析并验证参数
         args = {"offset": offset, "length": length}
         try:
-            p = base_param.PageOffestAndLength.model_validate(args)
+            p = base_param.PageOffsetAndLength.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 

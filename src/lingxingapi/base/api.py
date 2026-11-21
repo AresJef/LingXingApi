@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-c
+from __future__ import annotations
+
 import asyncio, logging
-from typing import Callable, Literal
+from types import TracebackType
+from typing import Callable, Literal, TypeAlias, TypeVar
 from typing_extensions import Self
 from orjson import loads as _orjson_loads
 from Crypto.Cipher._mode_ecb import EcbMode
 from aiohttp_socks import ProxyConnector
-from aiohttp import TCPConnector, ClientTimeout, ClientSession
+from aiohttp import TCPConnector, ClientTimeout, ClientSession, FormData
+from multidict import CIMultiDict
 from lingxingapi import utils, errors
 from lingxingapi.base import route, schema
 from lingxingapi.finance import route as finance_route
@@ -14,6 +18,10 @@ logger = logging.getLogger(__name__)
 
 # Type Aliases ---------------------------------------------------------------------------------------------------------
 REQUEST_METHOD = Literal["GET", "POST", "PUT", "DELETE"]
+_JSONValue: TypeAlias = (
+    str | int | float | bool | None | list["_JSONValue"] | dict[str, "_JSONValue"]
+)
+_RequestError = TypeVar("_RequestError", bound=BaseException)
 
 
 class _ClientState:
@@ -56,7 +64,7 @@ class BaseAPI:
         app_id: str,
         app_secret: str,
         app_cipher: EcbMode,
-        timeout: int | float,
+        timeout: ClientTimeout,
         ignore_timeout: bool,
         ignore_timeout_wait: int | float,
         ignore_timeout_retry: int,
@@ -70,7 +78,7 @@ class BaseAPI:
         ignore_internet_connection_wait: int | float,
         ignore_internet_connection_retry: int,
         max_tcp_connections: int,
-        proxy_connector: ProxyConnector,
+        proxy_connector: ProxyConnector | None,
     ) -> None:
         """领星 API 基础类, 提供公共方法和属性供子类继承使用
 
@@ -137,7 +145,7 @@ class BaseAPI:
 
         :param proxy_connector `<'ProxyConnector/None'>`: 可选的 SOCKS 代理连接器, 用于通过 SOCKS 代理发送请求
         """
-        self._state = _ClientState()
+        self._state: _ClientState = _ClientState()
 
         # API 凭证
         self._app_id: str = app_id
@@ -198,7 +206,12 @@ class BaseAPI:
         """
         return self
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
         """退出 API 客户端异步上下文管理器, 并关闭 HTTP 会话"""
         await self.close()
 
@@ -258,8 +271,11 @@ class BaseAPI:
             {"appId": self._app_id, "refreshToken": str(refresh_token)},
         )
 
-    async def _request_token(self, url: str, params: dict) -> schema.Token:
-        data = await self._request("POST", url, params, extract_data=True)
+    async def _request_token(self, url: str, params: dict[str, str]) -> schema.Token:
+        data = await self._request(
+            "POST", url, {}, extract_data=True,
+            include_params_in_notes=False, _multipart_fields=params,
+        )
         res = schema.Token.model_validate(data)
         self._state.access_token = res.access_token
         self._state.refresh_token = res.refresh_token
@@ -294,18 +310,23 @@ class BaseAPI:
         self,
         method: REQUEST_METHOD,
         url: str,
-        params: dict,
-        body: dict | None = None,
-        headers: dict | None = None,
+        params: dict[str, object],
+        body: dict[str, object] | None = None,
+        headers: dict[str, str] | CIMultiDict[str] | None = None,
         extract_data: bool = False,
         *,
-        _prepare_signed_request: Callable[[], tuple[dict, dict | None]] | None = None,
-    ) -> dict | list:
+        _prepare_signed_request: (
+            Callable[[], tuple[dict[str, object], dict[str, object] | None, CIMultiDict[str]]]
+            | None
+        ) = None,
+        include_params_in_notes: bool = True,
+        _multipart_fields: dict[str, str] | None = None,
+    ) -> _JSONValue:
         """(internal) 发送基础 HTTP 请求, 并对状态码与业务响应数据进行校验
 
         :param method `<'str'>`: HTTP 请求方法, 如: `"GET"`, `"POST"`, `"PUT"`, `"DELETE"`
-        :param url `<'str'>`: 业务请求路径, 如: `"/api/auth-server/oauth/access-token"`
-        :param params `<'dict'>`: 必填公共参数, 包含 (`app_key`, `access_token`, `timestamp`, `sign`)
+        :param url `<'str'>`: 请求路径
+        :param params `<'dict'>`: URL Query 参数；业务鉴权参数为 app_key、timestamp 和 sign，token 通过 Authorization 请求头传递
         :param body `<'dict/None'>`: 可选业务请求参数, 用于 POST/PUT 请求, 默认 `None`
         :param headers `<'dict/None'>`: 可选请求头, 如: `{"X-API-VERSION": "2"}`, 默认 `None`
         :param extract_data `<'bool'>`: 是否提取响应数据中的 `data` 字段并直接返回, 默认为 `False`
@@ -334,14 +355,21 @@ class BaseAPI:
 
             # 发送请求
             if _prepare_signed_request is not None:
-                params, body = _prepare_signed_request()
+                params, body, headers = _prepare_signed_request()
             try:
+                if _multipart_fields is None:
+                    request_options = {"params": params, "json": body, "headers": headers}
+                else:
+                    # 每次尝试重新生成表单与 boundary；凭据不进入 body/params 诊断。
+                    form = FormData()
+                    for name, value in _multipart_fields.items():
+                        form.add_field(name, value, content_type="text/plain")
+                    payload = form()
+                    request_headers = CIMultiDict(headers or {})
+                    request_headers["Content-Type"] = payload.content_type
+                    request_options = {"data": payload, "headers": request_headers}
                 async with self._state.session.request(
-                    method,
-                    url,
-                    params=params,
-                    json=body,
-                    headers=headers,
+                    method, url, **request_options
                 ) as res:
                     # . 检查响应状态码
                     if res.status != 200:
@@ -376,7 +404,10 @@ class BaseAPI:
                     await asyncio.sleep(self._ignore_api_limit_wait)
                     continue
 
-                err = self._add_request_notes(err, params, body, api_limit_retry_count)
+                err = self._add_request_notes(
+                    err, params, body, api_limit_retry_count,
+                    include_params_in_notes=include_params_in_notes,
+                )
                 raise err
 
             # 服务器内部错误处理
@@ -406,7 +437,8 @@ class BaseAPI:
                     continue
 
                 err = self._add_request_notes(
-                    err, params, body, internal_server_error_retry_count
+                    err, params, body, internal_server_error_retry_count,
+                    include_params_in_notes=include_params_in_notes,
                 )
                 raise err
 
@@ -439,7 +471,8 @@ class BaseAPI:
                         "无法连接互联网, 请检查网络连接", url, str(err)
                     )
                     exc = self._add_request_notes(
-                        exc, params, body, internet_connection_retry_count
+                        exc, params, body, internet_connection_retry_count,
+                        include_params_in_notes=include_params_in_notes,
                     )
                     raise exc from err
 
@@ -470,30 +503,38 @@ class BaseAPI:
                     url,
                     str(err),
                 )
-                exc = self._add_request_notes(exc, params, body, timeout_retry_count)
+                exc = self._add_request_notes(
+                    exc, params, body, timeout_retry_count,
+                    include_params_in_notes=include_params_in_notes,
+                )
                 raise exc from err
 
             # 其他异常处理
             except Exception as err:
-                err = self._add_request_notes(err, params, body, 0)
+                err = self._add_request_notes(
+                    err, params, body, 0,
+                    include_params_in_notes=include_params_in_notes,
+                )
                 raise err
 
     async def _request_with_sign(
         self,
         method: REQUEST_METHOD,
         url: str,
-        params: dict | None = None,
-        body: dict | None = None,
-        headers: dict | None = None,
+        params: dict[str, object] | None = None,
+        body: dict[str, object] | None = None,
+        headers: dict[str, str] | CIMultiDict[str] | None = None,
         extract_data: bool = False,
-    ) -> dict | list:
+    ) -> _JSONValue:
         """(internal) 基于 params 和 body 生成签名, 并发送带签名的 HTTP 请求，自动处理过期 Access Token 的获取与刷新
 
-        每次实际发送前更新时间戳和签名。认证失败首次立即处理，后续每次等待 1 秒，
+        业务 token 仅通过单个 Authorization: Bearer 请求头发送，原始 token 以
+        access_token 加入签名参数一次。每次实际发送前更新请求头、时间戳和签名。
+        认证失败首次立即处理，后续每次等待 1 秒，
         无次数上限；等待不占用单次 HTTP 超时。
 
         :param method `<'str'>`: HTTP 请求方法, 如: `"GET"`, `"POST"`, `"PUT"`, `"DELETE"`
-        :param url `<'str'>`: 业务请求路径, 如: `"/api/auth-server/oauth/access-token"`
+        :param url `<'str'>`: 业务请求路径
         :param params `<'dict/None'>`: 可选请求参数, 默认 `None`
         :param body `<'dict/None'>`: 可选业务请参数, 默认 `None`
         :param headers `<'dict/None'>`: 可选请求头, 如: `{"X-API-VERSION": "2"}`, 默认 `None`
@@ -502,13 +543,15 @@ class BaseAPI:
         """
         token_version = self._state.token_version
 
-        def prepare_signed_request() -> tuple[dict, dict | None]:
+        def prepare_signed_request() -> tuple[
+            dict[str, object], dict[str, object] | None, CIMultiDict[str]
+        ]:
             nonlocal token_version
             token_version = self._state.token_version
+            token = self._state.access_token
             request_body = body.copy() if isinstance(body, dict) else body
             reqs_params = {
                 "app_key": self._app_id,
-                "access_token": self._state.access_token,
                 "timestamp": utils.now_ts(),
             }
             if isinstance(params, dict):
@@ -516,8 +559,11 @@ class BaseAPI:
             sign_params = dict(reqs_params)
             if isinstance(request_body, dict):
                 sign_params.update(request_body)
+            sign_params["access_token"] = token
             reqs_params["sign"] = utils.generate_sign(sign_params, self._app_cipher)
-            return reqs_params, request_body
+            request_headers = CIMultiDict(headers or {})
+            request_headers["Authorization"] = "Bearer %s" % token
+            return reqs_params, request_body, request_headers
 
         auth_retried = False
         while True:
@@ -550,7 +596,7 @@ class BaseAPI:
         url: str,
         res_data: bytes,
         extract_data: bool,
-    ) -> dict | list:
+    ) -> _JSONValue:
         """解析并验证响应数据, 并数据中的 `data` 字段
 
         :param url `<'str'>`: 对应业务请求路径, 用于构建错误信息
@@ -634,6 +680,10 @@ class BaseAPI:
                 raise errors.AppIdOrSecretError(
                     "appSecret 不正确, 请检查值有效性", url, data, code
                 )
+            if errno == 2001013:
+                raise errors.AppIdOrSecretError(
+                    "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。", url, data, code
+                )
             if errno == 2001004:
                 raise errors.UnauthorizedApiError(
                     "请求的 api 被未授权, 请联系领星确认", url, data, code
@@ -663,19 +713,27 @@ class BaseAPI:
             if errno == 3001001:
                 # fmt: off
                 raise errors.InvalidParametersError(
-                    "必传参数缺失, 公共参数必须包含 (access_token, app_key, timestamp, sign)",
+                    "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
                     url, data, code,
                 )
                 # fmt: on
+            if errno == 3001022:
+                raise errors.InvalidParametersError(
+                    "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
+                    url,
+                    data,
+                    code,
+                )
+            if errno == 3001025:
+                raise errors.InvalidParametersError(
+                    "Authorization 必须为单个有效的 Bearer 凭据",
+                    url,
+                    data,
+                    code,
+                )
             if errno == 3001002:
                 raise errors.UnauthorizedRequestIpError(
                     "发起请求的 ip 未加入领星 api 白名单", url, data, code
-                )
-
-            # listing 服务相关错误码
-            if data.get("message", "").startswith("请求listing服务失败"):
-                raise errors.InternalServerError(
-                    "领星 API 服务器发生内部错误: 请求listing服务失败", url, data, code
                 )
             # 非法请求?
             if errno == 104:
@@ -687,6 +745,13 @@ class BaseAPI:
                 raise errors.InternalServerError(
                     "领星 API 服务器发生内部错误: app 不存在", url, data, code
                 )
+            # listing 服务相关错误码
+            if isinstance(msg := data.get("message"), str) and msg.startswith(
+                "请求listing服务失败"
+            ):
+                raise errors.InternalServerError(
+                    "领星 API 服务器发生内部错误: 请求listing服务失败", url, data, code
+                )
             # 未知错误码
             raise errors.UnknownRequestError("未知的 api 错误", url, data, code)
 
@@ -697,7 +762,9 @@ class BaseAPI:
         # 返回响应数据
         return data if not extract_data else self._extract_data(data, url, code)
 
-    def _extract_data(self, res_data: dict, url: str, code: int | None = None) -> dict:
+    def _extract_data(
+        self, res_data: dict[str, _JSONValue], url: str, code: object = None
+    ) -> _JSONValue:
         """(internal) 提取响应数据中的 `data` 字段
 
         :param res_data `<'dict'>`: 原始响应数据
@@ -714,14 +781,16 @@ class BaseAPI:
 
     @staticmethod
     def _add_request_notes(
-        err: BaseException,
-        params: dict | None,
-        body: dict | None,
+        err: _RequestError,
+        params: dict[str, object] | None,
+        body: dict[str, object] | None,
         retry_count: int,
-    ) -> BaseException:
+        *,
+        include_params_in_notes: bool = True,
+    ) -> _RequestError:
         """向异常对象添加请求上下文信息。"""
 
-        if params is not None:
+        if include_params_in_notes and params is not None:
             err.add_note("请求参数: %r" % params)
         if body is not None:
             err.add_note("请求实体: %r" % body)
