@@ -79,7 +79,7 @@ class FinanceAPI(BaseAPI):
         领星接口文档: 财务.[查询费用类型列表](https://apidoc.lingxing.com/new/api-docs/Finance/feeManagementType/)
 
         Returns:
-            finance.schema.UserFeeTypes: 费用类型列表及响应信息；缺失的元信息沿用SDK默认生成行为。
+            finance.schema.UserFeeTypes: 费用类型列表；领星不返回链路 ID 或响应时间，SDK 输出的时间是本地补值。
 
         Examples:
             获取费用类型列表。
@@ -156,32 +156,32 @@ class FinanceAPI(BaseAPI):
             mids (int | list[int] | None): 领星站点ID或ID列表；按站点筛选时不传sids。
             sids (int | list[int] | None): 领星店铺ID或ID列表；按店铺筛选时使用，不依赖mids进一步限制。
             event_types (str | list[str] | None): 请求来源名称，例如 ShipmentEventList；可用逗号分隔字符串或字符串列表。
-            transaction_type (str | None): 筛选明细类别，对应返回的 event_detail_type，原请求字段为 type。
+            transaction_type (str | None): 筛选明细类别，对应返回的 event_detail_type。
             search_field (TRANSACTION_SEARCH_FIELD | None): transaction_id 查询记录id，transaction_number 查询领星结算编号；也支持 amazon_order_id 和 settlement_id。
             search_value (str | list[str] | None): 接受单个非空字符串或字符串列表；单值自动包装为请求数组，多值用于批量匹配。
             offset (int | None): 记录偏移量，从0开始；按实际返回条数递增。
             length (int | None): 每页请求条数，服务端范围1至10000；None时沿用服务端默认值。
 
         无搜索值时，结算日期或修改窗口至少提供一种；settlement_id搜索也须提供时间窗口。
-        可选参数为None时省略；不自动翻页，完整拉取需按offset继续读取并核对total_count。
+        完整读取时按 offset 逐页续查，并核对 total_count。
 
         Returns:
             finance.schema.Transactions: 本页交易明细及响应元信息，data为明细列表。
 
         Examples:
-            查询一页明细并打印默认输出，列表仅展示一条完整明细，计数保留完整响应值。
+            按北京时间的记录修改窗口查询指定交易，用于增量同步。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.Transactions(
+                    update_start_time='2026-10-08 09:06:00',
+                    update_end_time='2026-10-08 09:06:02',
+                    sids=[10016],
+                    event_types='ShipmentEventList',
+                    search_field='transaction_id',
+                    search_value=['00001480'],
                     offset=0,
-                    length=2,
-                    sids=[10005],
-                    transaction_start_date="2026-10-06",
-                    transaction_end_date="2026-10-08",
-                    event_types="ShipmentEventList",
-                    search_field="amazon_order_id",
-                    search_value=['000-0000000-0001385'],
+                    length=20,
                 )
                 print(result.model_dump())
 
@@ -207,9 +207,9 @@ class FinanceAPI(BaseAPI):
                         {
                             # 领星记录编号 [原字段 'id']；官方标注为非唯一键，仅用于辅助查询与排查，不作为明细去重或更新匹配依据。
                             "record_id": 1480,
-                            # 领星记录 MD5 标识 [原字段 'md5']；保留接口原值，生成规则未明确，不作为全局唯一键或整行内容校验依据。
+                            # 领星记录 MD5 标识 [原字段 'md5']
                             "record_md5": "aaaaaaaaaaa_00aa0aaa0aa0a000a000000a0a0018b8",
-                            # 领星交易明细记录键 [原字段 'uniqueKey']；根据已验证数据，由 seller_id + financial_event_group_id + event_type + 'EventList' + record_md5 无分隔拼接；官方说明 ServiceFee 在账单 Closed 前可导致键变化，Closed 后保持不变；对于 event_type 为 ServiceFee 的记录，建议先完整获取并校验指定范围内的全部数据，再在同一数据库事务中删除本地同范围的旧记录并写入新数据，避免记录键变化造成旧数据残留；接口请求使用 eventType="ServiceFeeEventList" 获取此类记录，返回数据中的 eventType 为 "ServiceFee"。
+                            # 领星交易明细记录键 [原字段 'uniqueKey']；ServiceFee 在 Closed 前可能变更。
                             "transaction_key": "AA0AAAAA0A5JLAAAAaA0aAAAaAAA0aAaAaaAAAAaA0aAaaAA00A-AFzZShipmentEventListaaaaaaaaaaa_00aa0aaa0aa0a000a000000a0a0018b8",
                             # 财务事件类型，用于确定明细的解释背景 [原字段 'eventType']。
                             "event_type": "Shipment",
@@ -385,13 +385,13 @@ class FinanceAPI(BaseAPI):
             start_date (str | datetime.date | datetime.datetime): 查询开始日期，与结束日期相差不得超过90天。
             end_date (str | datetime.date | datetime.datetime): 查询结束日期；日期对象保留其日历日期，不转换时区。
             date_type (int): 日期类型：0 结算开始时间、1 结算结束时间、2 转账时间，均为本地日期。
-            mids (int | list[int] | None): 领星站点ID或ID列表；按站点筛选时不传sids，None时省略。
+            mids (int | list[int] | None): 领星站点ID或ID列表；按站点筛选时不传sids。
             sids (int | list[int] | None): 领星店铺ID或ID列表；按店铺筛选时使用，不依赖mids进一步限制。
             search_field (SETTLEMENT_SEARCH_FIELD | None): settlement_number（领星结算编号）或settlement_id（亚马逊账单编号），配合search_value使用。
-            search_value (str | list[str] | None): 单个非空字符串或字符串列表，支持批量匹配；请求按数组发送，None时省略。
+            search_value (str | list[str] | None): 单个非空字符串或字符串列表，支持批量匹配；请求按数组发送。
             currency_code (str | None): 转账金额目标转换币种；None 时不指定转换币种。
-            offset (int | None): 记录偏移量，从0开始；按实际返回条数递增，None时省略。
-            length (int | None): 每页请求条数；None时省略，0原样发送，不表示使用默认值。
+            offset (int | None): 记录偏移量，从0开始；按实际返回条数递增。
+            length (int | None): 每页请求条数，0原样发送，不表示使用默认值。
 
         不自动翻页，完整拉取需按offset继续读取并核对total_count。
 
@@ -399,12 +399,17 @@ class FinanceAPI(BaseAPI):
             finance.schema.Settlements: 结算汇总列表及响应数量、总数量等元信息。
 
         Examples:
-            查询指定结算日期范围，并打印公开结果字典。
+            按结算结束日期及亚马逊账单编号查找账单。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.Settlements(
-                    '2025-09-28', '2025-12-26', 1, offset=200, length=200
+                    start_date='2025-09-28',
+                    end_date='2025-12-26',
+                    date_type=1,
+                    search_field='settlement_id',
+                    search_value=['00000005551'],
+                    length=20,
                 )
                 print(result.model_dump())
 
@@ -468,9 +473,9 @@ class FinanceAPI(BaseAPI):
                                 'shipping_credits': 171.4,
                                 # 包装收入金额 [原字段 'packing']
                                 'giftwrap_credits': 0.0,
-                                # 其他收入项金额，保留接口正负号。
+                                # 其他收入项金额。
                                 'other': -183.06,
-                                # 收入项税额，保留接口正负号。
+                                # 收入项税额。
                                 'tax': 8.32,
                                 # 收入合计，以结算币种表示，保留接口正负号 [原字段 'sale']
                                 'total_income': 9132.6,
@@ -544,9 +549,9 @@ class FinanceAPI(BaseAPI):
                                 '2025-12-01': {
                                     # 对账状态 [原字段 'checkStatus']
                                     'check_status': '未对账',
-                                    # 对账人，null 转为空字符串 [原字段 'checkUser']
+                                    # 对账人 [原字段 'checkUser']
                                     'check_user': '',
-                                    # 对账日期，null 转为空字符串 [原字段 'checkDate']
+                                    # 对账日期 [原字段 'checkDate']
                                     'check_date': '',
                                 },
                             },
@@ -638,30 +643,28 @@ class FinanceAPI(BaseAPI):
             fulfillment_type (Literal["FBA", "FBM"] | None): 仅支持FBA或FBM，裁剪两端空白且不区分大小写；分别发送01或02，原始代码及其他值本地拒绝，None不筛选。
             offset (int | None): 记录偏移量，从0开始，None时服务端使用0。
             length (int | None): 服务端每页1至1000条；本地仅校验非负整数，0或超上限值交由服务端校验，None时服务端使用20。
+            筛选条件共同限制结果；各列表内匹配任一值。可选列表不筛选时用 None，空列表仍会发送。
+            字符串及列表元素不能仅含空白；自定义编号须单独传入，不会根据订单编号补齐。
+            请提供完整日期范围；反向日期返回空集不代表没有数据。
+            翻页按实际返回条数递增 offset，结合 total_count 判断是否读完；不用响应页号续查。
 
         Returns:
             finance.schema.ShipmentSettlements: 发货结算商品明细及本页条数、总条数；每次只请求一页。
 
-        SKU、品名、Amazon订单编号、配送编号、自定义编号、跟踪号及国家列表内按任一值匹配。
-        这些筛选字段共同限制结果；可选筛选为None时不限制。
-        自定义编号独立传入，不根据其他订单编号字段自动补填。
-        字符串及列表元素裁剪两端空白后须非空，保留顺序及重复项；空列表原样发送。
-        可选列表建议使用None表示不筛选；seller_ids的空列表仍交由服务端校验。
-        日期、店铺与卖家范围建议完整提供；不以反向日期返回空集判断没有数据。
-        翻页时按实际返回条数递增offset，并结合total_count判断结束；不使用包装页号作为游标。
-
         Examples:
-            查询指定店铺的发货结算明细；筛选配送方式时可将None改为FBA或FBM。
+            查询指定卖家和发货日期范围内的 FBA 发货结算。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.ShipmentSettlements(
-                    sids=1168,
-                    seller_ids="A0AAAAAAAAA0AB",
-                    start_date="2026-10-01",
-                    end_date="2026-10-31",
+                    sids=[1133],
+                    seller_ids=['A0AA0AAAA0000B'],
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
                     date_type=3,
-                    fulfillment_type=None,
+                    amazon_order_ids=['A00-0000000-0000020'],
+                    fulfillment_type='FBA',
+                    length=100,
                 )
                 print(result.model_dump())
 
@@ -757,7 +760,7 @@ class FinanceAPI(BaseAPI):
                             "giftwrap_credits_tax_amt": 0.0,
                             # 领星结算编号 [原字段 'settlementId']；用于关联结算账单，不是 Amazon Settlement ID。
                             "settlement_number": "0AAAA0A000AAB",
-                            # 本接口的结算处理状态 [原字段 'processingStatus']；保留接口原值，与资金转账状态（transfer_status）分别判断。
+                            # 本接口的结算处理状态 [原字段 'processingStatus']，与资金转账状态（transfer_status）分别判断。
                             "processing_status": "已结算",
                             # 结算时间，保留本地时间原文 [原字段 'financePostedDateLocale']；空值不等同于待结算。
                             "settlement_time_loc": "",
@@ -827,12 +830,12 @@ class FinanceAPI(BaseAPI):
 
         Args:
             settlement_date (str | date | datetime): 查询结算月，取输入的日历年月，不换算时区。
-            mids (int | list[int] | None): 领星站点ID（Seller.mid）或列表，与店铺条件共同筛选；None时省略。
+            mids (int | list[int] | None): 领星站点ID（Seller.mid）或列表，与店铺条件共同筛选。
             sids (int | list[int] | None): 领星店铺ID或列表；None时由服务端选择默认范围，不能据此认定覆盖所有店铺。
             reconciliation_status (int | None): 对账状态，0未对账、1已对账；None时不指定此条件。
             received_state (int | None): 转账成功金额与到账金额的匹配状态，0不相符、1相符；金额均为0也属于相符，不等同于是否已收款。
             sort_field (str | None): 已知排序字段 opening_balance、income_amt、refund_amt、expense_amt、other_amt；兼容旧名 income、refund、spend、other，分别映射到相同接口字段；其他非空名称由服务端处理，不保证支持排序，None时省略。
-            sort_type (int | None): 配合排序字段使用，0升序、1降序；SDK发送asc或desc，None时省略。
+            sort_type (int | None): 配合排序字段使用，0升序、1降序；SDK发送asc或desc。
             currency_code (str | None): 目标转换币种；应使用有效的大写三位代码，SDK仅校验长度，None时保持原币种。
             offset (int | None): 记录偏移量，从0开始；每次只取一页，按实际返回条数递增，None时使用服务端默认0。
             length (int | None): 每页请求条数，建议正数；None时使用服务端默认20，0不表示自动拉取全量。
@@ -841,12 +844,16 @@ class FinanceAPI(BaseAPI):
             finance.schema.Receivables: 当前页报告及总记录数，结算月份输出为当月1日的日期字符串。
 
         Examples:
-            查询指定店铺的结算月报告：
+            查询指定店铺和结算月已到账的记录。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.Receivables(
-                    "2026-10", sids=[1127], offset=0, length=100
+                    settlement_date='2025-12',
+                    sids=[1189],
+                    received_state=1,
+                    offset=0,
+                    length=100,
                 )
                 print(result.model_dump())
 
@@ -963,38 +970,38 @@ class FinanceAPI(BaseAPI):
 
         Args:
             seller_ids (str | list[str]): 亚马逊卖家 ID 或列表（Seller.seller_id）。
-            start_date (str | datetime.date | datetime.datetime): 统计开始日期，闭合区间，按既有日期解析规则转换。
-            end_date (str | datetime.date | datetime.datetime): 统计结束日期，闭合区间，按既有日期解析规则转换。
+            start_date (str | datetime.date | datetime.datetime): 统计开始日期，闭合区间。
+            end_date (str | datetime.date | datetime.datetime): 统计结束日期，闭合区间。
             asins (str | list[str] | None): 亚马逊 ASIN 或列表；None 时不筛选。
             mskus (str | list[str] | None): 亚马逊 SKU 或列表；None 时不筛选。
             fnskus (str | list[str] | None): 亚马逊 FNSKU 或列表；None 时不筛选。
-            country_codes (str | list[str] | None): 国家代码（库存位置）或列表，以 locations 发送；None 时不筛选。
+            country_codes (str | list[str] | None): 按库存所在国家或地区代码筛选，可传列表。
             event_types (str | list[str] | None): 库存事件类型或列表；Shipments、CustomerReturns、WhseTransfers、Receipts、VendorReturns、Adjustments 依次转换为字符串代码 01–06。
                 名称按现有数组字符串规则去除首尾空白后匹配；代码及其他非空字符串交由服务端处理，None 时不筛选。
             disposition (str | None): 库存筛选类别；SELLABLE、UNSELLABLE、ALL 依次转换为字符串代码 01、02、03，表示可售、不可售、全部。
                 名称按原输入精确匹配；其他非空字符串随后沿既有字符串规则处理，不保证服务端接受。请使用准确名称或代码，None 时不筛选。
                 返回的 disposition 为实际库存状况描述，不一定与筛选类别名称相同。
             reference_id (str | None): 库存事件引用标识，支持模糊搜索；可传 FBA 字母数字号或数字字符串，并保留前导零。
-                首尾空白沿参数基类规则去除；None 时省略，空字符串不表示仅筛选空引用。引用不是库存流水唯一键，需结合事件类型解释。
-            offset (int | None): 分页偏移量；None 时省略，由服务端使用默认值 0。
+                空字符串不表示仅筛选空引用。引用不是库存流水唯一键，需结合事件类型解释。
+            offset (int | None): 分页偏移量，服务端默认 0。
                 服务端结合 offset 与 length 确定整页，不是精确行截取。
                 建议保持 length 不变，并按 length 的倍数递增 offset；改变 length 后，原 offset 不保证对应相同的记录位置。
-            length (int | None): 分页长度；服务端最大值 1000，None 时省略，由服务端使用默认值 20；本地沿既有非负整数规则验证。
+            length (int | None): 分页长度；服务端最大值 1000，服务端默认 20。
 
         Returns:
             finance.schema.LedgerDetail: 查询到的亚马逊库存明细台账结果。
 
         Examples:
-            查询库存明细台账并打印公开模型字典：
+            按 FNSKU 查不可售库存的分类账明细。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.LedgerDetail(
-                    seller_ids=["AA0AAA0AAAA0B"],
-                    start_date="2026-10-01",
-                    end_date="2026-10-31",
-                    event_types=["06"],
-                    reference_id="40040360129530",
+                    seller_ids=['A0AA0A0AAAAA0B'],
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    fnskus=['A000AAA004'],
+                    disposition='UNSELLABLE',
                     offset=0,
                     length=1000,
                 )
@@ -1104,27 +1111,27 @@ class FinanceAPI(BaseAPI):
         领星接口文档: 财务.[查询库存分类账summary数据](https://apidoc.lingxing.com/new/api-docs/Finance/summaryQuery/)
 
         Args:
-            seller_ids (str | list[str]): 亚马逊卖家 ID（Seller.seller_id），以 sellerIds 数组发送；接受单个字符串或字符串列表/元组。
+            seller_ids (str | list[str]): 亚马逊卖家 ID（Seller.seller_id）；接受单个字符串或字符串列表/元组。
                 元素去除首尾空白后须非空，保留顺序和重复项；空容器保持为空数组，不自动改为省略。
-            query_dimension (int): 查询维度，以 queryType 发送；1 为月维度，2 为日维度，无默认值。
+            query_dimension (int): 查询维度；1 为月维度，2 为日维度。
                 本地沿非负整数规则转换，不额外限定枚举值；其他可转换的非负整数交由服务端处理，不保证服务端接受。
-            start_date (str | datetime.date | datetime.datetime): 统计开始日期，闭合区间，拒绝 None；按既有日期解析规则转换。
+            start_date (str | datetime.date | datetime.datetime): 统计开始日期，闭合区间，拒绝 None。
                 月维度可输入年月或完整日期，发送 YYYY-MM；日维度发送 YYYY-MM-DD。不校验与结束日期的先后关系。
-            end_date (str | datetime.date | datetime.datetime): 统计结束日期，闭合区间，拒绝 None；按既有日期解析规则转换。
+            end_date (str | datetime.date | datetime.datetime): 统计结束日期，闭合区间，拒绝 None。
                 月维度可输入年月或完整日期，发送 YYYY-MM；日维度发送 YYYY-MM-DD。不校验与开始日期的先后关系。
-            asins (str | list[str] | None): 亚马逊 ASIN 或列表；None 时省略，不筛选。
+            asins (str | list[str] | None): 亚马逊 ASIN 或列表。
                 可选商品和库存位置筛选均接受字符串或字符串列表/元组，裁剪元素后保留顺序和重复项；空容器仍发送为空数组。
-                同时提供不同筛选项时取交集。
-            mskus (str | list[str] | None): 卖家商品库存编码（MSKU）或列表；None 时省略，不筛选。
-            fnskus (str | list[str] | None): 亚马逊配送网络商品标识（FNSKU）或列表；None 时省略，不筛选。
-            country_codes (str | list[str] | None): 库存所在国家/地区代码或列表，以 locations 数组发送，不限定为卖家店铺所属国家；None 时省略，不筛选。
+                同时提供不同筛选项时取交集；各项为 None 时不应用该筛选。
+            mskus (str | list[str] | None): 卖家商品库存编码（MSKU）或列表。
+            fnskus (str | list[str] | None): 亚马逊配送网络商品标识（FNSKU）或列表。
+            country_codes (str | list[str] | None): 库存所在国家/地区代码或列表，不限定为卖家店铺所属国家。
             disposition (str | None): 库存筛选类别；SELLABLE、UNSELLABLE、ALL 依次转换为字符串代码 01、02、03，表示可售、不可售、全部。
-                名称按原输入精确匹配；代码及其他非空字符串随后沿既有字符串规则处理，不保证服务端接受。请使用准确名称或代码，None 时省略，不筛选。
+                名称按原输入精确匹配；代码及其他非空字符串随后沿既有字符串规则处理，不保证服务端接受。请使用准确名称或代码。None 时不筛选库存类别。
                 返回的 disposition 为实际库存状况描述，不一定与筛选类别名称相同。
-            offset (int | None): 分页偏移量；None 时省略，由服务端使用默认值 0。
+            offset (int | None): 分页偏移量，服务端默认 0。
                 服务端可能结合 offset 与 length 确定整页，offset 不保证精确逐行偏移。
                 建议保持 length 不变，并按 length 的倍数递增 offset；改变 length 后，原 offset 不保证对应相同的记录位置。
-            length (int | None): 分页长度；服务端最大值 1000，None 时省略，由服务端使用默认值 20；本地沿既有非负整数规则验证，不限制上限。
+            length (int | None): 分页长度；服务端最大值 1000，服务端默认 20。
 
         Returns:
             finance.schema.LedgerSummary: 查询到的亚马逊库存汇总台账结果。
@@ -1193,27 +1200,27 @@ class FinanceAPI(BaseAPI):
                             "opening_balance": 224,
                             # 接收入库的有符号库存数量，包含接口返回的负向调整，不取绝对值。 [原字段 'receipts']
                             "received_qty": 0,
-                            # 客户发货的有符号库存数量，不是订单数或发货次数；保留接口正负号。 [原字段 'customerShipments']
+                            # 客户发货的有符号库存数量，不是订单数或发货次数 [原字段 'customerShipments']
                             "customer_shipment_qty": -57,
-                            # 客户退回的有符号库存数量，不是退货订单数；保留接口正负号。 [原字段 'customerReturns']
+                            # 客户退回的有符号库存数量，不是退货订单数 [原字段 'customerReturns']
                             "customer_returned_qty": 0,
-                            # 卖家移除的有符号库存数量，不是移除订单数；保留接口正负号。 [原字段 'vendorReturns']
+                            # 卖家移除的有符号库存数量，不是移除订单数 [原字段 'vendorReturns']
                             "seller_removal_qty": 0,
-                            # 仓间调拨净变动数量，保留接口正负号；不等同于调拨总量。 [原字段 'warehouseTransferInOrOut']
+                            # 仓间调拨净变动数量；不等同于调拨总量 [原字段 'warehouseTransferInOrOut']
                             "transfer_net_qty": -13,
                             # 仓间调拨在途库存数量，独立列示，不重复计入仓内期末库存计算。 [原字段 'inTransitBetweenWarehouses']
                             "transfer_in_transit_qty": 0,
-                            # 丢失调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'lost']
+                            # 丢失调整的有符号库存数量，不是事件次数 [原字段 'lost']
                             "lost_qty": 0,
-                            # 找回调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'found']
+                            # 找回调整的有符号库存数量，不是事件次数 [原字段 'found']
                             "found_qty": 0,
-                            # 受损调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'damaged']
+                            # 受损调整的有符号库存数量，不是事件次数 [原字段 'damaged']
                             "damaged_qty": 0,
-                            # 弃置调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'disposed']
+                            # 弃置调整的有符号库存数量，不是事件次数 [原字段 'disposed']
                             "disposed_qty": 0,
-                            # 其他事件的有符号库存变动数量，不是事件次数；保留接口正负号。 [原字段 'otherEvents']
+                            # 其他事件的有符号库存变动数量，不是事件次数 [原字段 'otherEvents']
                             "other_event_qty": 0,
-                            # 未知事件的有符号库存变动数量，不是事件次数；保留接口正负号。 [原字段 'unKnownEvents']
+                            # 未知事件的有符号库存变动数量，不是事件次数 [原字段 'unKnownEvents']
                             "unknown_event_qty": 0,
                             # 汇总期末仓内库存数量，不是金额；不另行加上仓间调拨在途库存。 [原字段 'endingWareHouseBalance']
                             "closing_balance": 154,
@@ -1271,12 +1278,12 @@ class FinanceAPI(BaseAPI):
 
         Args:
             start_date (str | datetime.date | datetime.datetime): 查询开始日期，转换为 YYYY-MM-DD；服务端要求起止日期不能跨月份。
-            end_date (str | datetime.date | datetime.datetime): 查询结束日期，转换为 YYYY-MM-DD；本地不额外校验日期先后或是否同月。
+            end_date (str | datetime.date | datetime.datetime): 查询结束日期，转换为 YYYY-MM-DD。
             date_type (int | str): 日期类型。整数 1/2 及字符串 "1"/"2" 分别发送 "01"/"02"；字符串 "01"/"02" 保持。
                 01 按库存动作日期筛选，02 按结算日期筛选；结算日期用于销售、退货场景，其他库存动作可能没有结算日期。
                 布尔值和浮点数在本地拒绝；其他值沿既有非空字符串验证，合法的其他非空字符串交给服务端判断。
                 字符串先去除首尾空白，再按日期类型补零；例如 " 1 " 发送 "01"。
-            transaction_types (int | list[int] | None): 库存动作类型或列表；None 时省略，不筛选类型。可选类型：
+            transaction_types (int | list[int] | None): 库存动作类型或非空列表；None 不筛选类型。可选类型：
                 - 1: 期初库存-FBA上月结存
                 - 10: 调拨入库-FBA补货入库
                 - 11: 调拨入库-FBA途损补回
@@ -1303,14 +1310,15 @@ class FinanceAPI(BaseAPI):
                 - 400: 调整单-尾差调整
                 - 420: 调整单-负库存数量调整
                 - 405: 调整单-期初成本录入
-            transaction_numbers (str | list[str] | None): 库存动作单号或列表；None 时省略，不筛选。
-            source_numbers (str | list[str] | None): 源头单据及完整来源参考信息，或其列表；None 时省略，不筛选。
-            warehouse_names (str | list[str] | None): 仓库名称或列表；None 时省略，不筛选。
-            seller_names (str | list[str] | None): 领星店铺名称或列表；None 时省略，不筛选。
-            mskus (str | list[str] | None): 亚马逊SKU或列表；None 时省略，不筛选。
-            lskus (str | list[str] | None): 领星本地SKU或列表；None 时省略，不筛选。
-            dispositions (int | list[int] | None): 库存属性或列表；1 为可用在途，2 为可用，3 为次品；None 时省略，不筛选。
-            offset (int | None): 分页偏移量；None 时省略，服务端从首项开始。接口按 offset 与 length 确定整页，不保证精确逐行偏移；建议固定 length，并按其倍数递增 offset。
+            transaction_numbers (str | list[str] | None): 库存动作单号或列表。
+            source_numbers (str | list[str] | None): 源头单据及完整来源参考信息，或其列表。
+            warehouse_names (str | list[str] | None): 仓库名称或列表。
+            seller_names (str | list[str] | None): 领星店铺名称或列表。
+            mskus (str | list[str] | None): 亚马逊 SKU 或列表。
+            lskus (str | list[str] | None): 领星本地 SKU 或列表。
+            dispositions (int | list[int] | None): 库存属性或非空列表；1 为可用在途，2 为可用，3 为次品。
+            可选筛选为 None 时不应用；字符串筛选传空列表仍会发送。
+            offset (int | None): 分页偏移量，服务端从首项开始。接口按 offset 与 length 确定整页，不保证精确逐行偏移；建议固定 length，并按其倍数递增 offset。
             length (int | None): 分页长度；None 时 SDK 省略该键，服务端默认分页大小回显为 10000。该值不表示最大允许长度或每次实际返回条数；显式传入时按该值请求。
 
         Returns:
@@ -1472,27 +1480,29 @@ class FinanceAPI(BaseAPI):
         领星接口文档: 财务.[查询广告发票列表](https://apidoc.lingxing.com/new/api-docs/Finance/InvoiceList/)
 
         Args:
-            start_date (str | datetime.date | datetime.datetime): 发票开具开始日期，闭区间，对应返回的invoice_date，不是账单周期开始日期。按输入自身年月日格式化，不转换时区；沿用宽松解析，调用前应核对日期。
-            end_date (str | datetime.date | datetime.datetime): 发票开具结束日期，闭区间，对应invoice_date，不是账单周期结束日期。可跨月，不增加本地日期先后或跨度限制。
-            ads_type (str | list[str] | None): 广告类型字符串或列表。逐项去除首尾空白，将不区分大小写的SP、SB、SBV、SD分别映射为SPONSORED PRODUCTS、SPONSORED BRANDS、SPONSORED BRANDS VIDEO、SPONSORED DISPLAY；其他非空值保留。单值与列表采用相同转换，顺序、重复和空列表保持；None时省略。不同类型可命中同一发票，返回金额不应跨类型直接累计。SBV筛选不保证覆盖视频广告相关发票；相关发票也可能出现在SB结果中。核对视频发票时，可查询SB，按campaign_id关联发票活动与广告创意，并核对创意类型VIDEO；这不表示所有视频发票均归SB，也不保证SB覆盖全部视频发票。
-            mids (int | list[int] | None): 领星站点ID或列表（Seller.mid），实际请求键为mids；与sids同时提供时取交集，None时省略。
-            sids (int | list[int] | None): 领星店铺ID或列表（Seller.sid），实际请求键为sids；与mids同时提供时取交集，None时省略。
-            search_field (str | None): 搜索字段invoice_id、msku、asin或campaign_name。先去首尾空白，再将campaign_name映射为请求中的ads_campaign；其他非空值保留。应与search_value成对使用，单边条件可能不产生筛选；不在本地强制配对，None时省略。
-            search_value (str | None): 搜索值，去首尾空白后与search_field配合使用；发票编号建议传完整值，匹配规则由服务端决定，None时省略。
-            offset (int | None): 与length共同定位整页，不保证精确逐行偏移。建议固定length并按其倍数递增offset，不按累计已收条数定位末页；None时省略并使用服务端默认0，不增加本地对齐限制。
-            length (int | None): 每页请求条数，None时省略并使用服务端默认20；0会原样发送，不表示使用默认值，可能返回空列表但total仍非零。不增加本地上限，返回数量可能小于请求长度。
+            start_date (str | datetime.date | datetime.datetime): 发票开具开始日期，闭区间，对应返回的invoice_date，不是账单周期开始日期。按输入自身年月日查询，不转换时区。
+            end_date (str | datetime.date | datetime.datetime): 发票开具结束日期，闭区间，对应invoice_date，不是账单周期结束日期。可跨月。
+            ads_type (str | list[str] | None): 广告类型字符串或列表。逐项去除首尾空白，将不区分大小写的SP、SB、SBV、SD分别映射为SPONSORED PRODUCTS、SPONSORED BRANDS、SPONSORED BRANDS VIDEO、SPONSORED DISPLAY；其他非空值保留。单值与列表采用相同转换，顺序、重复和空列表保持。不同类型可命中同一发票，返回金额不应跨类型直接累计。SBV筛选不保证覆盖视频广告相关发票；相关发票也可能出现在SB结果中。核对视频发票时，可查询SB，按campaign_id关联发票活动与广告创意，并核对创意类型VIDEO；这不表示所有视频发票均归SB，也不保证SB覆盖全部视频发票。
+            mids (int | list[int] | None): 领星站点ID或列表（Seller.mid）；与 sids 同时提供时取交集。
+            sids (int | list[int] | None): 领星店铺ID或列表（Seller.sid）；与 mids 同时提供时取交集。
+            search_field (str | None): 搜索字段 invoice_id、msku、asin 或 campaign_name。其中 campaign_name 用于按广告活动名称搜索。应与search_value成对使用，单边条件可能不产生筛选。
+            search_value (str | None): 搜索值，去首尾空白后与search_field配合使用；发票编号建议传完整值，匹配规则由服务端决定。
+            offset (int | None): 与length共同定位整页，不保证精确逐行偏移。建议固定length并按其倍数递增offset，不按累计已收条数定位末页；None时省略并使用服务端默认0。
+            length (int | None): 每页请求条数，None时省略并使用服务端默认20；传 0 可能得到空页，total_count 仍可大于 0。返回数量可能小于请求长度。
 
         Returns:
-            finance.schema.AdsInvoices: 广告发票列表及当前页、总记录数量；同一发票可匹配多个广告类型。显式code=0、total=0且data=null的成功空结果输出空列表。
+            finance.schema.AdsInvoices: 广告发票列表及当前页、总记录数量；同一发票可匹配多个广告类型。查询成功且无匹配发票时，data 为空列表，response_count 和 total_count 都为 0。
 
         Examples:
-            查询指定开票日期内的发票，并查看公开模型输出。
+            按开票日期和发票编号查询广告发票。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.AdsInvoices(
-                    start_date="2026-09-01",
-                    end_date="2026-09-30",
+                    start_date='2026-10-30',
+                    end_date='2026-10-31',
+                    search_field='invoice_id',
+                    search_value='3153581U9OT52',
                     offset=0,
                     length=200,
                 )
@@ -1674,32 +1684,23 @@ class FinanceAPI(BaseAPI):
 
         Args:
             sid (int): 领星店铺ID (Seller.sid)。批量查询受sid限定，查询不同店铺发票应按店铺分别请求。
-            invoice_id (str | list[str]): 广告发票完整编号 (AdsInvoice.invoice_id)，必填且不接受None。
-                字符串支持英文逗号分隔的多个编号，沿既有规则仅去除整体首尾空白。
-                列表逐项去除首尾空白后以英文逗号拼接；空列表、空白元素及非字符串元素拒绝。
-                保留顺序和重复；服务端最多支持100个编号，SDK不在本地限制数量。
-                不额外解析或校验原字符串内的逗号分段。
+            invoice_id (str | list[str]): 广告发票完整编号 (AdsInvoice.invoice_id)，必填且不接受 None。多个编号可传非空列表或用英文逗号分隔，最多 100 个。列表中的每项都须为非空编号。
                 对同一组发票和筛选条件统一分页，并通过invoice_id区分所属发票。
             ads_type (str | list[str] | None): 广告类型或类型列表，默认None不筛选。
                 每个字符串先去除首尾空白，再将不区分大小写的SP、SB、SBV、SD分别
                 映射为SPONSORED PRODUCTS、SPONSORED BRANDS、SPONSORED BRANDS VIDEO、
-                SPONSORED DISPLAY。全称及未知非空字符串保留，不增加枚举限制；
+                SPONSORED DISPLAY。全称及未知非空字符串保留；
                 列表顺序、重复及空列表保留，不拆分字符串中的逗号。
                 SBV筛选结果可能为空，即使存在名称包含video或“视频”的SB活动。
-            search_field (str | None): 搜索字段，默认None省略。item用于关联商品，
-                campaign_name用于广告活动名称；先去除首尾空白，再将campaign_name
-                映射为ads_campaign，以search_type发送。其他非空值原样传递，
-                不保证筛选有效；字段名称不自动转换大小写。
-            search_value (str | None): 搜索值，默认None省略，去除首尾空白后不能为空。
-                与search_field同时使用；单独提供任一参数时可能不筛选，SDK不在本地强制配对。
+            search_field (str | None): 搜索字段。item 用于按关联商品筛选，campaign_name 用于按广告活动名称筛选。字段名称区分大小写。
+            search_value (str | None): 与 search_field 成对使用的非空值，单独提供任一参数时可能不筛选。
                 匹配方式与结果由服务端决定。使用item或msku搜索时，
                 未匹配商品可能返回未应用商品筛选的活动结果；返回的items不一定包含搜索值。
-            offset (int | None): 分页偏移量，None省略后服务端默认0，显式0保留。
+            offset (int | None): 分页偏移量，服务端默认 0。
                 服务端按offset与length定位整页，不保证精确逐行偏移；建议固定length，
-                并按0、length、2*length递增offset，不增加本地对齐限制。
-            length (int | None): 分页长度，None省略后服务端默认20。
-                显式0返回空页而非使用默认值；保留既有非负整数验证，不增加本地上限，
-                服务端是否接受具体值由接口决定。
+                并按0、length、2*length递增offset。
+            length (int | None): 分页长度，服务端默认 20。
+                传入 0 返回空页，不使用默认页长。
 
         Returns:
             finance.schema.AdsCampaignInvoices: 查询到的亚马逊广告活动发票明细结果。
@@ -1811,25 +1812,28 @@ class FinanceAPI(BaseAPI):
         Args:
             start_date (str | datetime.date | datetime.datetime): 结算筛选开始日期，包含当日；日期时间仅取日期。
             end_date (str | datetime.date | datetime.datetime): 结算筛选结束日期，包含当日；不得早于开始日期。日维度两日期之差不得超过31天（可含32个日期），月维度须为同一月份，由服务端校验。
-            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月）；None 省略，由服务端默认使用0。此参数不控制汇总，建议使用0或1。
+            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月），服务端默认 0。此参数不控制汇总，建议使用0或1。
             mids (int | list[int] | None): 领星站点 ID 或 ID 列表（Seller.mid），None 不筛选；与 sids 同传不保证交集筛选。
             sids (int | list[int] | None): 领星店铺 ID 或 ID 列表（Seller.sid），None 不筛选。
-            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，由服务端默认使用 Disbursed；未知值不保证正确筛选。
-            summarize (int | None): 0 返回明细，1 返回店铺汇总；None 省略，由服务端默认使用0。建议使用0或1，SDK不增加枚举限制。
+            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，服务端默认 Disbursed；未知值不保证正确筛选。
+            summarize (int | None): 0 返回明细，1 返回店铺汇总，服务端默认 0。建议使用0或1。
             currency_code (str | None): 目标转换币种，经三位字符验证后转为大写；None 保持原币种。支持范围由服务端决定。传入 ZZZ 等服务端不支持的币种时，领星可能返回 HTTP 200、code=0 及非空记录，但部分金额为 null，导致 SDK 响应校验失败。
-            offset (int | None): 分页偏移量，None 省略，由服务端默认使用0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
-            length (int | None): 分页长度，None 省略，由服务端默认使用15；服务端最大10000，0返回空页，不在SDK新增上限。
+            offset (int | None): 分页偏移量，服务端默认 0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
+            length (int | None): 分页长度，服务端默认 15；服务端最大10000，0返回空页。
 
         Returns:
             finance.schema.IncomeStatementSellers: 损益报告的店铺维度结果。
 
         Examples:
-            查询店铺损益明细，输出仅展示一条完整记录。
+            按店铺汇总指定日期范围内的利润。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.IncomeStatementSellers(
-                    "2026-10-01", "2026-10-31", length=100
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    summarize=1,
+                    length=1000,
                 )
                 print(result.model_dump())
 
@@ -1907,7 +1911,7 @@ class FinanceAPI(BaseAPI):
                             "cash_on_delivery": 0.0,
                             # 混仓 VAT 收入金额 [原字段 'sharedComminglingVatIncome']
                             "commingling_vat_income": 0.0,
-                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。
+                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。仅凭这些构成项不一定能核对全部合计，以接口返回值为准。
                             "other_income": 0.0,
                             # 销售及相关收入退款的合计金额 [原字段 'totalSalesRefunds']。 total_sales_refunds = fbm_product_sales_refunds + fba_product_sales_refunds + shipping_credit_refunds + giftwrap_credit_refunds + promotional_rebate_refunds + chargebacks + points_returned。
                             "total_sales_refunds": -964.82,
@@ -2025,7 +2029,7 @@ class FinanceAPI(BaseAPI):
                             "receivables_deductions_alloc": 0.0,
                             # Amazon Shipping 运费调整金额（分摊） [原字段 'sharedAmazonShippingChargeAdjustments']
                             "amazon_shipping_charge_adj_alloc": 0.0,
-                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入，尚无非零样本验证。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。
+                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式，以接口返回的小计为准。
                             "platform_other_fees": 0.0,
                             # 商品推广（Sponsored Products，SP）广告费用 [原字段 'adsSpCost']
                             "ads_sp_cost": -419.0,
@@ -2083,13 +2087,13 @@ class FinanceAPI(BaseAPI):
                             "shipping_label_refunds": 0.0,
                             # 亚马逊积分相关费用的调整金额，不是积分数量或积分退回金额 [原字段 'pointsAdjusted']
                             "points_adjusted": 0.0,
-                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准。
                             "total_fee_refunds": 123.99,
                             # 领星记录的订单站外推广本金金额 [原字段 'customOrderFeePrincipal']
                             "custom_promotion_principal": 0.0,
                             # 领星记录的订单站外推广佣金金额 [原字段 'customOrderFeeCommission']
                             "custom_promotion_commission": 0.0,
-                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准。
                             "custom_promotion_fees": 0.0,
                             # 领星记录的其他自定义费用明细列表，不计入站外推广费用小计 [原字段 'otherFeeStr']
                             "custom_other_fees": [],
@@ -2159,7 +2163,7 @@ class FinanceAPI(BaseAPI):
                             "first_mile_cost": 0.0,
                             # 领星利润报表返回的每件商品头程均价 [原字段 'cgTransportUnitCosts']
                             "first_mile_unit_cost": 0.0,
-                            # 头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']
+                            # 头程成本占商品销售额的比例。候选核对式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']
                             "first_mile_cost_ratio": 0.0,
                             # 领星返回的头程成本明细标记，不用于判断头程成本是否非零 [原字段 'hasCgTransportCostsDetail']
                             "has_first_mile_cost_detail": 1,
@@ -2167,7 +2171,7 @@ class FinanceAPI(BaseAPI):
                             "other_costs": 0.0,
                             # 领星利润报表返回的每件商品其他成本均价 [原字段 'cgOtherUnitCosts']
                             "other_unit_cost": 0.0,
-                            # 其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']
+                            # 其他成本占商品销售额的比例。候选核对式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']
                             "other_cost_ratio": 0.0,
                             # 领星返回的其他成本明细标记，不用于判断其他成本是否非零 [原字段 'hasCgOtherCostsDetail']
                             "has_other_cost_detail": 0,
@@ -2189,7 +2193,7 @@ class FinanceAPI(BaseAPI):
                             "fbm_reshipment_qty": 0,
                             # FBA 退货后重新入库且可售的商品数量 [原字段 'fbaReturnsSaleableQuantity']
                             "fba_returns_saleable_qty": 1,
-                            # 领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
+                            # 领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
                             "cost_of_goods_qty": -240,
                             # 领星利润报表返回的商品成本数量绝对值合计，各项数量按绝对值相加，发出和退回不相互抵销，用作采购均价的数量分母 [原字段 'cgAbsQuantity']。已发放（Disbursed）记录按以下公式核对，结果精确相等；已推迟（Deferred）记录可能不相等，以接口返回值为准。cost_of_goods_abs_qty = fba_product_sales_qty + fbm_product_sales_qty + fba_mcf_fulfillment_qty + fba_reshipment_qty + fbm_reshipment_qty + fba_returns_saleable_qty。
                             "cost_of_goods_abs_qty": 242,
@@ -2199,6 +2203,8 @@ class FinanceAPI(BaseAPI):
                             "gross_profit_margin": -0.3078,
                             # 领星利润报表返回的投资回报率。已发放按平台支出与合计成本的绝对值之和核对，已推迟按平台支出的绝对值核对；以接口返回值为准。已发放（Disbursed）：roi ≈ gross_profit / (abs(platform_expenses) + abs(cost_of_goods))；已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)
                             "roi": -0.2322,
+                            # 领星利润报表返回的汇兑损益金额
+                            "foreign_exchange_gain_loss_amt": 0.0,
                             # 按领星利润报表口径统计的 FBA 补发或换货退回商品件数。 [原字段 'reshipFbaProductSaleRefundsQuantity']
                             "fba_reshipment_returned_qty": 0,
                             # 按领星利润报表口径统计的 FBM 补发或换货退回商品件数。 [原字段 'reshipFbmProductSaleRefundsQuantity']
@@ -2247,7 +2253,7 @@ class FinanceAPI(BaseAPI):
                             "country": "美国",
                             # 店铺所属站点的国家或地区代码，保留接口原值 [原字段 'countryCode']
                             "country_code": "US",
-                            # 店铺负责人名称，多人以英文逗号分隔；显式 null 转为空字符串 [原字段 'sellerPrincipalRealname']
+                            # 店铺负责人名称，多人以英文逗号分隔 [原字段 'sellerPrincipalRealname']
                             "operator_names": "白小白,黑小黑",
                         },
                         ...
@@ -2300,27 +2306,30 @@ class FinanceAPI(BaseAPI):
         Args:
             start_date (str | datetime.date | datetime.datetime): 结算筛选开始日期，包含当日；日期时间仅取日期。
             end_date (str | datetime.date | datetime.datetime): 结算筛选结束日期，包含当日；不得早于开始日期。日维度两日期之差不得超过31天（可含32个日期），月维度须为同一月份，由服务端校验。
-            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月）；None 省略，由服务端默认使用0。此参数不控制汇总，建议使用0或1。
+            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月），服务端默认 0。此参数不控制汇总，建议使用0或1。
             mids (int | list[int] | None): 领星站点 ID 或 ID 列表（Seller.mid），None 不筛选；与 sids 同传不保证交集筛选。
             sids (int | list[int] | None): 领星店铺 ID 或 ID 列表（Seller.sid），None 不筛选。
-            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，由服务端默认使用 Disbursed；未知值不保证正确筛选。
-            summarize (int | None): 0 返回明细，1 按 ASIN 汇总所选时间范围的数据；None 省略，由服务端默认使用0。与 query_dimension 独立，建议使用0或1，SDK不增加枚举限制。
+            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，服务端默认 Disbursed；未知值不保证正确筛选。
+            summarize (int | None): 0 返回明细，1 按 ASIN 汇总所选时间范围的数据，服务端默认 0。与 query_dimension 独立，建议使用0或1。
             currency_code (str | None): 目标转换币种，经三位字符验证后转为大写；None 保持原币种。支持范围由服务端决定。传入 ZZZ 等服务端不支持的币种时，领星可能返回 HTTP 200、code=0 及非空记录，但部分金额为 null，导致 SDK 响应校验失败。
-            search_value (str | list[str] | None): ASIN 搜索值，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分；支持部分 ASIN 搜索，不保证仅按完整 ASIN 精确匹配。None 或空列表时不筛选。
-            offset (int | None): 分页偏移量，None 省略，由服务端默认使用0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
-            length (int | None): 分页长度，None 省略，由服务端默认使用15；服务端最大10000，0返回空页，不在SDK新增上限。
+            search_value (str | list[str] | None): ASIN 搜索值，可传单个字符串或字符串列表，保留顺序和重复，逗号字符串不拆分；支持部分 ASIN 搜索，不保证仅按完整 ASIN 精确匹配。None 或空列表时不筛选。
+            offset (int | None): 分页偏移量，服务端默认 0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
+            length (int | None): 分页长度，服务端默认 15；服务端最大10000，0返回空页。
 
         Returns:
             finance.schema.IncomeStatementAsins: 损益报告的 ASIN 维度结果。
 
         Examples:
-            查询 ASIN 损益明细，输出仅展示一条完整记录。
+            按子 ASIN 汇总指定日期范围内的利润。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.IncomeStatementAsins(
-                    "2026-10-01", "2026-10-31",
-                    mids=1, summarize=1, offset=80, length=20
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    summarize=1,
+                    search_value=['A0AAA0AAAA'],
+                    length=5,
                 )
                 print(result.model_dump())
 
@@ -2398,7 +2407,7 @@ class FinanceAPI(BaseAPI):
                             "cash_on_delivery": 0.0,
                             # 混仓 VAT 收入金额 [原字段 'sharedComminglingVatIncome']
                             "commingling_vat_income": 0.0,
-                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。
+                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。仅凭这些构成项不一定能核对全部合计，以接口返回值为准。
                             "other_income": 0.0,
                             # 销售及相关收入退款的合计金额 [原字段 'totalSalesRefunds']。 total_sales_refunds = fbm_product_sales_refunds + fba_product_sales_refunds + shipping_credit_refunds + giftwrap_credit_refunds + promotional_rebate_refunds + chargebacks + points_returned。
                             "total_sales_refunds": -740.61,
@@ -2516,7 +2525,7 @@ class FinanceAPI(BaseAPI):
                             "receivables_deductions_alloc": 0.0,
                             # Amazon Shipping 运费调整金额（分摊） [原字段 'sharedAmazonShippingChargeAdjustments']
                             "amazon_shipping_charge_adj_alloc": 0.0,
-                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入，尚无非零样本验证。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。
+                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式，以接口返回的小计为准。
                             "platform_other_fees": 0.0,
                             # 商品推广（Sponsored Products，SP）广告费用 [原字段 'adsSpCost']
                             "ads_sp_cost": -630.57,
@@ -2574,13 +2583,13 @@ class FinanceAPI(BaseAPI):
                             "shipping_label_refunds": 0.0,
                             # 亚马逊积分相关费用的调整金额，不是积分数量或积分退回金额 [原字段 'pointsAdjusted']
                             "points_adjusted": 0.0,
-                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准。
                             "total_fee_refunds": 89.65,
                             # 领星记录的订单站外推广本金金额 [原字段 'customOrderFeePrincipal']
                             "custom_promotion_principal": 0.0,
                             # 领星记录的订单站外推广佣金金额 [原字段 'customOrderFeeCommission']
                             "custom_promotion_commission": 0.0,
-                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准。
                             "custom_promotion_fees": 0.0,
                             # 领星记录的其他自定义费用明细列表，不计入站外推广费用小计 [原字段 'otherFeeStr']
                             "custom_other_fees": [],
@@ -2650,7 +2659,7 @@ class FinanceAPI(BaseAPI):
                             "first_mile_cost": 0.0,
                             # 领星利润报表返回的每件商品头程均价 [原字段 'cgTransportUnitCosts']
                             "first_mile_unit_cost": 0.0,
-                            # 头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']
+                            # 头程成本占商品销售额的比例。候选核对式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']
                             "first_mile_cost_ratio": 0.0,
                             # 领星返回的头程成本明细标记，不用于判断头程成本是否非零 [原字段 'hasCgTransportCostsDetail']
                             "has_first_mile_cost_detail": 1,
@@ -2658,7 +2667,7 @@ class FinanceAPI(BaseAPI):
                             "other_costs": 0.0,
                             # 领星利润报表返回的每件商品其他成本均价 [原字段 'cgOtherUnitCosts']
                             "other_unit_cost": 0.0,
-                            # 其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']
+                            # 其他成本占商品销售额的比例。候选核对式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']
                             "other_cost_ratio": 0.0,
                             # 领星返回的其他成本明细标记，不用于判断其他成本是否非零 [原字段 'hasCgOtherCostsDetail']
                             "has_other_cost_detail": 0,
@@ -2680,7 +2689,7 @@ class FinanceAPI(BaseAPI):
                             "fbm_reshipment_qty": 0,
                             # FBA 退货后重新入库且可售的商品数量 [原字段 'fbaReturnsSaleableQuantity']
                             "fba_returns_saleable_qty": 18,
-                            # 领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
+                            # 领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
                             "cost_of_goods_qty": -474,
                             # 领星利润报表返回的商品成本数量绝对值合计，各项数量按绝对值相加，发出和退回不相互抵销，用作采购均价的数量分母 [原字段 'cgAbsQuantity']。已发放（Disbursed）记录按以下公式核对，结果精确相等；已推迟（Deferred）记录可能不相等，以接口返回值为准。cost_of_goods_abs_qty = fba_product_sales_qty + fbm_product_sales_qty + fba_mcf_fulfillment_qty + fba_reshipment_qty + fbm_reshipment_qty + fba_returns_saleable_qty。
                             "cost_of_goods_abs_qty": 510,
@@ -2690,6 +2699,8 @@ class FinanceAPI(BaseAPI):
                             "gross_profit_margin": 0.0446,
                             # 领星利润报表返回的投资回报率。已发放按平台支出与合计成本的绝对值之和核对，已推迟按平台支出的绝对值核对；以接口返回值为准。已发放（Disbursed）：roi ≈ gross_profit / (abs(platform_expenses) + abs(cost_of_goods))；已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)
                             "roi": 0.0463,
+                            # 领星利润报表返回的汇兑损益金额
+                            "foreign_exchange_gain_loss_amt": 0.0,
                             # 按领星利润报表口径统计的 FBA 补发或换货退回商品件数。 [原字段 'reshipFbaProductSaleRefundsQuantity']
                             "fba_reshipment_returned_qty": 0,
                             # 按领星利润报表口径统计的 FBM 补发或换货退回商品件数。 [原字段 'reshipFbmProductSaleRefundsQuantity']
@@ -2821,26 +2832,29 @@ class FinanceAPI(BaseAPI):
         Args:
             start_date (str | datetime.date | datetime.datetime): 结算筛选开始日期，包含当日；日期时间仅取日期。
             end_date (str | datetime.date | datetime.datetime): 结算筛选结束日期，包含当日；不得早于开始日期。日维度两日期之差不得超过31天（可含32个日期），月维度须为同一月份，由服务端校验。
-            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月）；None 省略，由服务端默认使用0。此参数不控制汇总，建议使用0或1。
+            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月），服务端默认 0。此参数不控制汇总，建议使用0或1。
             mids (int | list[int] | None): 领星站点 ID 或 ID 列表（Seller.mid），None 不筛选；与 sids 同传不保证交集筛选。
             sids (int | list[int] | None): 领星店铺 ID 或 ID 列表（Seller.sid），None 不筛选。
-            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，由服务端默认使用 Disbursed；未知值不保证正确筛选。
-            summarize (int | None): 0 返回明细，1 按父 ASIN 汇总所选时间范围的数据；None 省略，由服务端默认使用0。与 query_dimension 独立，建议使用0或1，SDK不增加枚举限制。
+            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部；先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled。None 省略，服务端默认 Disbursed；未知值不保证正确筛选。
+            summarize (int | None): 0 返回明细，1 按父 ASIN 汇总所选时间范围的数据，服务端默认 0。与 query_dimension 独立，建议使用0或1。
             currency_code (str | None): 目标转换币种，经三位字符验证后转为大写；None 保持原币种。支持范围由服务端决定。传入 ZZZ 等服务端不支持的币种时，领星可能返回 HTTP 200、code=0 及非空记录，但部分金额为 null，导致 SDK 响应校验失败。
-            search_value (str | list[str] | None): 父 ASIN 搜索值，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分；支持部分父 ASIN 搜索，不保证仅按完整父 ASIN 精确匹配。None 或空列表时不筛选。
-            offset (int | None): 分页偏移量，None 省略，由服务端默认使用0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
-            length (int | None): 分页长度，None 省略，由服务端默认使用15；服务端最大10000，0返回空页，不在SDK新增上限。
+            search_value (str | list[str] | None): 父 ASIN 搜索值，可传单个字符串或字符串列表，保留顺序和重复，逗号字符串不拆分；支持部分父 ASIN 搜索，不保证仅按完整父 ASIN 精确匹配。None 或空列表时不筛选。
+            offset (int | None): 分页偏移量，服务端默认 0；按整页定位，建议固定页长递增。记录顺序可能变化，跨页结果不保证无重复或遗漏。
+            length (int | None): 分页长度，服务端默认 15；服务端最大10000，0返回空页。
 
         Returns:
             finance.schema.IncomeStatementAsins: 损益报告的父 ASIN 维度结果。
 
         Examples:
-            查询父ASIN利润报告并查看结果。
+            按父 ASIN 查询利润明细。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.IncomeStatementParentAsins(
-                    "2026-10-01", "2026-10-31", mids=1, length=5
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    search_value=['A0AAA0AAAA'],
+                    length=5,
                 )
                 print(result.model_dump())
 
@@ -2918,7 +2932,7 @@ class FinanceAPI(BaseAPI):
                             "cash_on_delivery": 0.0,
                             # 混仓 VAT 收入金额 [原字段 'sharedComminglingVatIncome']
                             "commingling_vat_income": 0.0,
-                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。
+                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。仅凭这些构成项不一定能核对全部合计，以接口返回值为准。
                             "other_income": 0.0,
                             # 销售及相关收入退款的合计金额 [原字段 'totalSalesRefunds']。 total_sales_refunds = fbm_product_sales_refunds + fba_product_sales_refunds + shipping_credit_refunds + giftwrap_credit_refunds + promotional_rebate_refunds + chargebacks + points_returned。
                             "total_sales_refunds": 0.0,
@@ -3036,7 +3050,7 @@ class FinanceAPI(BaseAPI):
                             "receivables_deductions_alloc": 0.0,
                             # Amazon Shipping 运费调整金额（分摊） [原字段 'sharedAmazonShippingChargeAdjustments']
                             "amazon_shipping_charge_adj_alloc": 0.0,
-                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入，尚无非零样本验证。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。
+                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式，以接口返回的小计为准。
                             "platform_other_fees": 0.0,
                             # 商品推广（Sponsored Products，SP）广告费用 [原字段 'adsSpCost']
                             "ads_sp_cost": -5.12,
@@ -3094,13 +3108,13 @@ class FinanceAPI(BaseAPI):
                             "shipping_label_refunds": 0.0,
                             # 亚马逊积分相关费用的调整金额，不是积分数量或积分退回金额 [原字段 'pointsAdjusted']
                             "points_adjusted": 0.0,
-                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准。
                             "total_fee_refunds": 0.0,
                             # 领星记录的订单站外推广本金金额 [原字段 'customOrderFeePrincipal']
                             "custom_promotion_principal": 0.0,
                             # 领星记录的订单站外推广佣金金额 [原字段 'customOrderFeeCommission']
                             "custom_promotion_commission": 0.0,
-                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准。
                             "custom_promotion_fees": 0.0,
                             # 领星记录的其他自定义费用明细列表，不计入站外推广费用小计 [原字段 'otherFeeStr']
                             "custom_other_fees": [],
@@ -3170,7 +3184,7 @@ class FinanceAPI(BaseAPI):
                             "first_mile_cost": 0.0,
                             # 领星利润报表返回的每件商品头程均价 [原字段 'cgTransportUnitCosts']
                             "first_mile_unit_cost": 0.0,
-                            # 头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']
+                            # 头程成本占商品销售额的比例。候选核对式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']
                             "first_mile_cost_ratio": 0.0,
                             # 领星返回的头程成本明细标记，不用于判断头程成本是否非零 [原字段 'hasCgTransportCostsDetail']
                             "has_first_mile_cost_detail": 1,
@@ -3178,7 +3192,7 @@ class FinanceAPI(BaseAPI):
                             "other_costs": 0.0,
                             # 领星利润报表返回的每件商品其他成本均价 [原字段 'cgOtherUnitCosts']
                             "other_unit_cost": 0.0,
-                            # 其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']
+                            # 其他成本占商品销售额的比例。候选核对式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']
                             "other_cost_ratio": 0.0,
                             # 领星返回的其他成本明细标记，不用于判断其他成本是否非零 [原字段 'hasCgOtherCostsDetail']
                             "has_other_cost_detail": 0,
@@ -3200,7 +3214,7 @@ class FinanceAPI(BaseAPI):
                             "fbm_reshipment_qty": 0,
                             # FBA 退货后重新入库且可售的商品数量 [原字段 'fbaReturnsSaleableQuantity']
                             "fba_returns_saleable_qty": 0,
-                            # 领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
+                            # 领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
                             "cost_of_goods_qty": -3,
                             # 领星利润报表返回的商品成本数量绝对值合计，各项数量按绝对值相加，发出和退回不相互抵销，用作采购均价的数量分母 [原字段 'cgAbsQuantity']。已发放（Disbursed）记录按以下公式核对，结果精确相等；已推迟（Deferred）记录可能不相等，以接口返回值为准。cost_of_goods_abs_qty = fba_product_sales_qty + fbm_product_sales_qty + fba_mcf_fulfillment_qty + fba_reshipment_qty + fbm_reshipment_qty + fba_returns_saleable_qty。
                             "cost_of_goods_abs_qty": 3,
@@ -3210,6 +3224,8 @@ class FinanceAPI(BaseAPI):
                             "gross_profit_margin": 0.1313,
                             # 领星利润报表返回的投资回报率。已发放按平台支出与合计成本的绝对值之和核对，已推迟按平台支出的绝对值核对；以接口返回值为准。已发放（Disbursed）：roi ≈ gross_profit / (abs(platform_expenses) + abs(cost_of_goods))；已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)
                             "roi": 0.1512,
+                            # 领星利润报表返回的汇兑损益金额
+                            "foreign_exchange_gain_loss_amt": 0.0,
                             # 按领星利润报表口径统计的 FBA 补发或换货退回商品件数。 [原字段 'reshipFbaProductSaleRefundsQuantity']
                             "fba_reshipment_returned_qty": 0,
                             # 按领星利润报表口径统计的 FBM 补发或换货退回商品件数。 [原字段 'reshipFbmProductSaleRefundsQuantity']
@@ -3340,26 +3356,30 @@ class FinanceAPI(BaseAPI):
         Args:
             start_date (str | datetime.date | datetime.datetime): 结算筛选开始日期，包含当日；日期时间输入仅取日期。
             end_date (str | datetime.date | datetime.datetime): 结算筛选结束日期，包含当日；不得早于开始日期。日维度两日期之差不得超过31天，月维度须为同一月份，由服务端校验。
-            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月）；None 省略，由服务端默认使用0。不控制汇总，月维度仍可返回按日记录；建议使用0或1。
+            query_dimension (int | None): 0 按日期范围，1 查询整月（日期转为年月），服务端默认 0。不控制汇总，月维度仍可返回按日记录；建议使用0或1。
             mids (int | list[int] | None): 领星站点 ID 或 ID 列表（Seller.mid），None 不筛选；与 sids 同传不保证交集筛选。
             sids (int | list[int] | None): 领星店铺 ID 或 ID 列表（Seller.sid），None 不筛选。
-            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 按接口定义不含已发放的预结算订单。先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled；None 省略，由服务端默认使用 Disbursed，未知值不保证正确筛选。
-            summarize (int | None): 0 返回明细，1 按亚马逊 SKU 汇总；None 省略，由服务端默认使用0。与 query_dimension 独立，建议使用0或1；其他非负整数交由服务端处理。
+            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 按接口定义不含已发放的预结算订单。先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled，服务端默认 Disbursed，未知值不保证正确筛选。
+            summarize (int | None): 0 返回明细，1 按亚马逊 SKU 汇总，服务端默认 0。与 query_dimension 独立，建议使用0或1；其他非负整数交由服务端处理。
             currency_code (str | None): 结算金额目标转换货币代码，经三位字符验证后转为大写；None 保持原结算货币，支持范围由服务端决定。传入 ZZZ 等服务端不支持的币种时，领星可能返回 HTTP 200、code=0 及非空记录，但部分金额为 null，导致 SDK 响应校验失败。
-            search_value (str | list[str] | None): 亚马逊 SKU 搜索值，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分；可能匹配部分 SKU，不保证仅按完整 SKU 精确匹配。None 或空列表时不筛选。
-            offset (int | None): 按记录行数偏移；None 省略，由服务端默认使用0，下一页可按已请求的 length 递增。
-            length (int | None): 每页记录数，服务端最大10000；None 省略，由服务端默认使用15，传入0会被领星拒绝。
+            search_value (str | list[str] | None): 亚马逊 SKU 搜索值，可传单个字符串或字符串列表，保留顺序和重复，逗号字符串不拆分；可能匹配部分 SKU，不保证仅按完整 SKU 精确匹配。None 或空列表时不筛选。
+            offset (int | None): 按记录行数偏移，服务端默认 0，下一页可按已请求的 length 递增。
+            length (int | None): 每页记录数，服务端最大10000，服务端默认 15，传入0会被领星拒绝。
 
         Returns:
             finance.schema.IncomeStatementMskus: 损益报告的亚马逊 SKU 维度结果。
 
         Examples:
-            查询亚马逊 SKU 利润报告并查看结果。
+            按卖家 SKU 汇总利润。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.IncomeStatementMskus(
-                    "2026-10-20", "2026-10-20", length=5
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    summarize=1,
+                    search_value=['示例'],
+                    length=5,
                 )
                 print(result.model_dump())
 
@@ -3437,7 +3457,7 @@ class FinanceAPI(BaseAPI):
                             "cash_on_delivery": 0.0,
                             # 混仓 VAT 收入金额 [原字段 'sharedComminglingVatIncome']
                             "commingling_vat_income": 0.0,
-                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。
+                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。仅凭这些构成项不一定能核对全部合计，以接口返回值为准。
                             "other_income": 0.0,
                             # 销售及相关收入退款的合计金额 [原字段 'totalSalesRefunds']。 total_sales_refunds = fbm_product_sales_refunds + fba_product_sales_refunds + shipping_credit_refunds + giftwrap_credit_refunds + promotional_rebate_refunds + chargebacks + points_returned。
                             "total_sales_refunds": -141.56,
@@ -3555,7 +3575,7 @@ class FinanceAPI(BaseAPI):
                             "receivables_deductions_alloc": 0.0,
                             # Amazon Shipping 运费调整金额（分摊） [原字段 'sharedAmazonShippingChargeAdjustments']
                             "amazon_shipping_charge_adj_alloc": 0.0,
-                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入，尚无非零样本验证。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。
+                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式，以接口返回的小计为准。
                             "platform_other_fees": 0.0,
                             # 商品推广（Sponsored Products，SP）广告费用 [原字段 'adsSpCost']
                             "ads_sp_cost": 0.0,
@@ -3613,13 +3633,13 @@ class FinanceAPI(BaseAPI):
                             "shipping_label_refunds": 0.0,
                             # 亚马逊积分相关费用的调整金额，不是积分数量或积分退回金额 [原字段 'pointsAdjusted']
                             "points_adjusted": 0.0,
-                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准。
                             "total_fee_refunds": 16.96,
                             # 领星记录的订单站外推广本金金额 [原字段 'customOrderFeePrincipal']
                             "custom_promotion_principal": 0.0,
                             # 领星记录的订单站外推广佣金金额 [原字段 'customOrderFeeCommission']
                             "custom_promotion_commission": 0.0,
-                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准。
                             "custom_promotion_fees": 0.0,
                             # 领星记录的其他自定义费用明细列表，不计入站外推广费用小计 [原字段 'otherFeeStr']
                             "custom_other_fees": [],
@@ -3689,7 +3709,7 @@ class FinanceAPI(BaseAPI):
                             "first_mile_cost": 0.0,
                             # 领星利润报表返回的每件商品头程均价 [原字段 'cgTransportUnitCosts']
                             "first_mile_unit_cost": 0.0,
-                            # 头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']
+                            # 头程成本占商品销售额的比例。候选核对式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']
                             "first_mile_cost_ratio": 0.0,
                             # 领星返回的头程成本明细标记，不用于判断头程成本是否非零 [原字段 'hasCgTransportCostsDetail']
                             "has_first_mile_cost_detail": 1,
@@ -3697,7 +3717,7 @@ class FinanceAPI(BaseAPI):
                             "other_costs": 0.0,
                             # 领星利润报表返回的每件商品其他成本均价 [原字段 'cgOtherUnitCosts']
                             "other_unit_cost": 0.0,
-                            # 其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']
+                            # 其他成本占商品销售额的比例。候选核对式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']
                             "other_cost_ratio": 0.0,
                             # 领星返回的其他成本明细标记，不用于判断其他成本是否非零 [原字段 'hasCgOtherCostsDetail']
                             "has_other_cost_detail": 0,
@@ -3719,7 +3739,7 @@ class FinanceAPI(BaseAPI):
                             "fbm_reshipment_qty": 0,
                             # FBA 退货后重新入库且可售的商品数量 [原字段 'fbaReturnsSaleableQuantity']
                             "fba_returns_saleable_qty": 0,
-                            # 领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
+                            # 领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
                             "cost_of_goods_qty": -76,
                             # 领星利润报表返回的商品成本数量绝对值合计，各项数量按绝对值相加，发出和退回不相互抵销，用作采购均价的数量分母 [原字段 'cgAbsQuantity']。已发放（Disbursed）记录按以下公式核对，结果精确相等；已推迟（Deferred）记录可能不相等，以接口返回值为准。cost_of_goods_abs_qty = fba_product_sales_qty + fbm_product_sales_qty + fba_mcf_fulfillment_qty + fba_reshipment_qty + fbm_reshipment_qty + fba_returns_saleable_qty。
                             "cost_of_goods_abs_qty": 76,
@@ -3729,6 +3749,8 @@ class FinanceAPI(BaseAPI):
                             "gross_profit_margin": 0.0721,
                             # 领星利润报表返回的投资回报率。已发放按平台支出与合计成本的绝对值之和核对，已推迟按平台支出的绝对值核对；以接口返回值为准。已发放（Disbursed）：roi ≈ gross_profit / (abs(platform_expenses) + abs(cost_of_goods))；已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)
                             "roi": 0.077,
+                            # 领星利润报表返回的汇兑损益金额
+                            "foreign_exchange_gain_loss_amt": 0.0,
                             # 按领星利润报表口径统计的 FBA 补发或换货退回商品件数。 [原字段 'reshipFbaProductSaleRefundsQuantity']
                             "fba_reshipment_returned_qty": 0,
                             # 按领星利润报表口径统计的 FBM 补发或换货退回商品件数。 [原字段 'reshipFbmProductSaleRefundsQuantity']
@@ -3793,21 +3815,21 @@ class FinanceAPI(BaseAPI):
                             "parent_asin": 'A0AAA0AAAA',
                             # 亚马逊 SKU。
                             "msku": '示例',
-                            # 领星本地 SKU；显式 null 转为空字符串 [原字段 'localSku']
+                            # 领星本地 SKU [原字段 'localSku']
                             "lsku": 'LOCAL0001',
-                            # 领星本地商品名称；显式 null 转为空字符串 [原字段 'localName']
+                            # 领星本地商品名称 [原字段 'localName']
                             "product_name": '示例商品',
-                            # 领星本地产品型号；显式 null 转为空字符串 [原字段 'model']
+                            # 领星本地产品型号 [原字段 'model']
                             "product_model": '示例',
-                            # 领星本地产品分类名称；显式 null 转为空字符串 [原字段 'categoryName']
+                            # 领星本地产品分类名称 [原字段 'categoryName']
                             "category_name": '',
-                            # 领星本地产品品牌名称；显式 null 转为空字符串 [原字段 'brandName']
+                            # 领星本地产品品牌名称 [原字段 'brandName']
                             "brand_name": '品牌名称',
-                            # 亚马逊商品标题；显式 null 转为空字符串 [原字段 'itemName']
+                            # 亚马逊商品标题 [原字段 'itemName']
                             "title": 'Example product',
-                            # 亚马逊商品缩略图链接；显式 null 转为空字符串 [原字段 'smallImageUrl']
+                            # 亚马逊商品缩略图链接 [原字段 'smallImageUrl']
                             "thumbnail_url": 'https://example.test/image.jpg',
-                            # 该商品的产品开发负责人姓名；显式 null 转为空字符串 [原字段 'productDeveloperRealname']
+                            # 该商品的产品开发负责人姓名 [原字段 'productDeveloperRealname']
                             "developer_name": '',
                             # 该商品的负责人姓名列表 [原字段 'principalRealname']
                             "operator_names": ['白小白'],
@@ -3865,26 +3887,29 @@ class FinanceAPI(BaseAPI):
         Args:
             start_date (str | datetime.date | datetime.datetime): 结算筛选开始日期，包含当日；日期时间输入仅取日期。
             end_date (str | datetime.date | datetime.datetime): 结算筛选结束日期，包含当日；不得早于开始日期。日维度两日期之差不得超过31天，月维度须为同一月份，由服务端校验。
-            query_dimension (int | None): 0 按日期范围，1 将日期转为年月查询；None 省略，由服务端默认使用0。此参数与 summarize 独立，建议使用0或1。
+            query_dimension (int | None): 0 按日期范围，1 将日期转为年月查询，服务端默认 0。此参数与 summarize 独立，建议使用0或1。
             mids (int | list[int] | None): 领星站点 ID 或 ID 列表（Seller.mid），None 不筛选；与 sids 同传不保证交集筛选。
             sids (int | list[int] | None): 领星店铺 ID 或 ID 列表（Seller.sid），None 不筛选。
-            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部。先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled；None 省略，由服务端默认使用 Disbursed，未知值不保证正确筛选。
-            summarize (int | None): 0 返回明细，1 按领星本地 SKU 汇总；None 省略，由服务端默认使用0。与 query_dimension 独立，建议使用0或1；其他非负整数交由服务端处理。
+            transaction_status (str | None): Deferred 为未进入Transaction报告，Disbursed 为已进入Transaction报告，DisbursedAndPreSettled 为可回款及预结算，All 为全部。先去首尾空白，再将兼容名 DisbursedAndSettled 映射为 DisbursedAndPreSettled，服务端默认 Disbursed，未知值不保证正确筛选。
+            summarize (int | None): 0 返回明细，1 按领星本地 SKU 汇总，服务端默认 0。与 query_dimension 独立，建议使用0或1；其他非负整数交由服务端处理。
             currency_code (str | None): 结算金额目标转换货币代码，经三位字符验证后转为大写；None 保持原结算货币，支持范围由服务端决定。传入 ZZZ 等服务端不支持的币种时，领星可能返回 HTTP 200、code=0 及非空记录，但部分金额为 null，导致 SDK 响应校验失败。
-            search_value (str | list[str] | None): 领星本地 SKU 搜索值，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分。单个搜索值可能匹配包含该值的多个本地 SKU；多个元素（包括重复值）的筛选结果可能与单个值不同，不应自行去重。None 或空列表时不筛选。
-            offset (int | None): 分页偏移量，None 省略，由服务端默认使用0；不保证精确按记录行数偏移，返回顺序可能变化，跨页结果不保证无重复或遗漏。
-            length (int | None): 每页记录数，None 省略，由服务端默认使用15；服务端最大10000，传入0返回空页，总记录数仍可非零。
+            search_value (str | list[str] | None): 领星本地 SKU 搜索值，可传单个字符串或字符串列表，保留顺序和重复，逗号字符串不拆分。单个搜索值可能匹配包含该值的多个本地 SKU；多个元素（包括重复值）的筛选结果可能与单个值不同，不应自行去重。None 或空列表时不筛选。
+            offset (int | None): 分页偏移量，服务端默认 0；不保证精确按记录行数偏移，返回顺序可能变化，跨页结果不保证无重复或遗漏。
+            length (int | None): 每页记录数，服务端默认 15；服务端最大10000，传入0返回空页，总记录数仍可非零。
 
         Returns:
             finance.schema.IncomeStatementLskus: 损益报告的领星本地 SKU 维度结果。
 
         Examples:
-            查询领星本地 SKU 利润报告并查看结果。
+            按领星本地 SKU 查询利润明细。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.finance.IncomeStatementLskus(
-                    "2026-10-20", "2026-10-20", length=5
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    search_value=['LOCAL0001'],
+                    length=5,
                 )
                 print(result.model_dump())
 
@@ -3962,7 +3987,7 @@ class FinanceAPI(BaseAPI):
                             "cash_on_delivery": 0.0,
                             # 混仓 VAT 收入金额 [原字段 'sharedComminglingVatIncome']
                             "commingling_vat_income": 0.0,
-                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。
+                            # 其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。仅凭这些构成项不一定能核对全部合计，以接口返回值为准。
                             "other_income": 0.0,
                             # 销售及相关收入退款的合计金额 [原字段 'totalSalesRefunds']。 total_sales_refunds = fbm_product_sales_refunds + fba_product_sales_refunds + shipping_credit_refunds + giftwrap_credit_refunds + promotional_rebate_refunds + chargebacks + points_returned。
                             "total_sales_refunds": -74.97,
@@ -4080,7 +4105,7 @@ class FinanceAPI(BaseAPI):
                             "receivables_deductions_alloc": 0.0,
                             # Amazon Shipping 运费调整金额（分摊） [原字段 'sharedAmazonShippingChargeAdjustments']
                             "amazon_shipping_charge_adj_alloc": 0.0,
-                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入，尚无非零样本验证。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。
+                            # 平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 以下为对账用近似关系，各项按接口原符号相加；人工处理费按领星对账指南列入。 platform_other_fees ≈ other_service_fees_alloc + fba_liquidation_fees_alloc + shipping_label_purchases + carrier_shipping_label_adj + fba_manual_processing_fees_alloc + mfn_postage_fees_alloc + receivables_deductions_alloc + amazon_shipping_charge_adj_alloc。 此关系仅供对账参考，不是精确等式，以接口返回的小计为准。
                             "platform_other_fees": 0.0,
                             # 商品推广（Sponsored Products，SP）广告费用 [原字段 'adsSpCost']
                             "ads_sp_cost": -103.77,
@@ -4138,13 +4163,13 @@ class FinanceAPI(BaseAPI):
                             "shipping_label_refunds": 0.0,
                             # 亚马逊积分相关费用的调整金额，不是积分数量或积分退回金额 [原字段 'pointsAdjusted']
                             "points_adjusted": 0.0,
-                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 total_fee_refunds = selling_fee_refunds + fba_transaction_fee_refunds + refund_administration_fees + other_transaction_fee_refunds + ads_cost_refunds + shipping_label_refunds + points_adjusted。 以接口返回的小计为准。
                             "total_fee_refunds": 8.99,
                             # 领星记录的订单站外推广本金金额 [原字段 'customOrderFeePrincipal']
                             "custom_promotion_principal": 0.0,
                             # 领星记录的订单站外推广佣金金额 [原字段 'customOrderFeeCommission']
                             "custom_promotion_commission": 0.0,
-                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准，SDK 不重新计算。
+                            # 领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 以接口返回的小计为准。
                             "custom_promotion_fees": 0.0,
                             # 领星记录的其他自定义费用明细列表，不计入站外推广费用小计 [原字段 'otherFeeStr']
                             "custom_other_fees": [],
@@ -4214,7 +4239,7 @@ class FinanceAPI(BaseAPI):
                             "first_mile_cost": 0.0,
                             # 领星利润报表返回的每件商品头程均价 [原字段 'cgTransportUnitCosts']
                             "first_mile_unit_cost": 0.0,
-                            # 头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']
+                            # 头程成本占商品销售额的比例。候选核对式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']
                             "first_mile_cost_ratio": 0.0,
                             # 领星返回的头程成本明细标记，不用于判断头程成本是否非零 [原字段 'hasCgTransportCostsDetail']
                             "has_first_mile_cost_detail": 1,
@@ -4222,7 +4247,7 @@ class FinanceAPI(BaseAPI):
                             "other_costs": 0.0,
                             # 领星利润报表返回的每件商品其他成本均价 [原字段 'cgOtherUnitCosts']
                             "other_unit_cost": 0.0,
-                            # 其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']
+                            # 其他成本占商品销售额的比例。候选核对式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']
                             "other_cost_ratio": 0.0,
                             # 领星返回的其他成本明细标记，不用于判断其他成本是否非零 [原字段 'hasCgOtherCostsDetail']
                             "has_other_cost_detail": 0,
@@ -4244,7 +4269,7 @@ class FinanceAPI(BaseAPI):
                             "fbm_reshipment_qty": 0,
                             # FBA 退货后重新入库且可售的商品数量 [原字段 'fbaReturnsSaleableQuantity']
                             "fba_returns_saleable_qty": 0,
-                            # 领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
+                            # 领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 cost_of_goods_qty = - fba_product_sales_qty - fbm_product_sales_qty - fba_mcf_fulfillment_qty - fba_reshipment_qty - fbm_reshipment_qty + fba_returns_saleable_qty
                             "cost_of_goods_qty": 0,
                             # 领星利润报表返回的商品成本数量绝对值合计，各项数量按绝对值相加，发出和退回不相互抵销，用作采购均价的数量分母 [原字段 'cgAbsQuantity']。已发放（Disbursed）记录按以下公式核对，结果精确相等；已推迟（Deferred）记录可能不相等，以接口返回值为准。cost_of_goods_abs_qty = fba_product_sales_qty + fbm_product_sales_qty + fba_mcf_fulfillment_qty + fba_reshipment_qty + fbm_reshipment_qty + fba_returns_saleable_qty。
                             "cost_of_goods_abs_qty": 0,
@@ -4254,6 +4279,8 @@ class FinanceAPI(BaseAPI):
                             "gross_profit_margin": -0.1055,
                             # 领星利润报表返回的投资回报率。已发放按平台支出与合计成本的绝对值之和核对，已推迟按平台支出的绝对值核对；以接口返回值为准。已发放（Disbursed）：roi ≈ gross_profit / (abs(platform_expenses) + abs(cost_of_goods))；已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)
                             "roi": -0.0945,
+                            # 领星利润报表返回的汇兑损益金额
+                            "foreign_exchange_gain_loss_amt": 0.0,
                             # 按领星利润报表口径统计的 FBA 补发或换货退回商品件数。 [原字段 'reshipFbaProductSaleRefundsQuantity']
                             "fba_reshipment_returned_qty": 0,
                             # 按领星利润报表口径统计的 FBM 补发或换货退回商品件数。 [原字段 'reshipFbmProductSaleRefundsQuantity']
@@ -4302,7 +4329,7 @@ class FinanceAPI(BaseAPI):
                             "seller_names": ['示例店铺'],
                             # 关联站点的国家或地区中文名称列表；字符串输入转为单元素列表 [原字段 'country']
                             "countries": ['美国'],
-                            # 关联站点的国家或地区代码列表，保留接口原值；字符串输入转为单元素列表 [原字段 'countryCode']
+                            # 关联站点的国家或地区代码列表；字符串输入转为单元素列表 [原字段 'countryCode']
                             "country_codes": ['US'],
                             # 关联的 ASIN 列表；显式 null 或空字符串转为空列表。
                             "asins": ['A0AAA0AAAA'],
@@ -4310,19 +4337,19 @@ class FinanceAPI(BaseAPI):
                             "lsku_id": 10001,
                             # 领星本地 SKU [原字段 'localSku']
                             "lsku": 'LOCAL0001',
-                            # 领星本地商品名称；显式 null 转为空字符串 [原字段 'localName']
+                            # 领星本地商品名称 [原字段 'localName']
                             "product_name": '示例商品',
-                            # 领星本地产品型号；显式 null 转为空字符串 [原字段 'model']
+                            # 领星本地产品型号 [原字段 'model']
                             "product_model": '示例',
-                            # 领星本地产品分类名称；显式 null 转为空字符串 [原字段 'categoryName']
+                            # 领星本地产品分类名称 [原字段 'categoryName']
                             "category_name": '',
-                            # 领星本地产品品牌名称；显式 null 转为空字符串 [原字段 'brandName']
+                            # 领星本地产品品牌名称 [原字段 'brandName']
                             "brand_name": '品牌名称',
-                            # 商品标题；显式 null 转为空字符串 [原字段 'itemName']
+                            # 商品标题 [原字段 'itemName']
                             "title": 'Example product',
-                            # 商品缩略图链接；显式 null 转为空字符串 [原字段 'smallImageUrl']
+                            # 商品缩略图链接 [原字段 'smallImageUrl']
                             "thumbnail_url": 'https://example.test/image.jpg',
-                            # 商品开发负责人姓名；显式 null 转为空字符串 [原字段 'productDeveloperRealname']
+                            # 商品开发负责人姓名 [原字段 'productDeveloperRealname']
                             "developer_name": '',
                             # 商品负责人姓名列表；显式 null 或空字符串转为空列表 [原字段 'principalRealname']
                             "operator_names": ['黑小黑'],
