@@ -562,7 +562,7 @@ class PackingGroups(ResponseV2):
     """亚马逊STA包装组"""
 
     data: list[PackingGroup] = Field(
-        description="包装组列表, 服务端成功空结果返回空列表 [原字段 'data.packingGroupList']",
+        description="包装组列表 [原字段 'data.packingGroupList']",
         examples=[
             [
                 {
@@ -596,7 +596,7 @@ class PackingGroups(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict) -> dict:
-        """从data.packingGroupList展平包装组列表，保留现有异常转换。"""
+        """从data.packingGroupList展平包装组列表。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("packingGroupList", [])
@@ -610,19 +610,19 @@ class PackingGroupBoxProduct(StaItem):
     """亚马逊STA包装组装箱商品"""
 
     prep_owner: StrOrNone2Blank = Field(
-        description="预处理方，服务端可返回空字符串 [原字段 'prepOwner']",
+        description="预处理方 [原字段 'prepOwner']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="prepOwner",
     )
     label_owner: StrOrNone2Blank = Field(
-        description="标签处理方，服务端可返回空字符串 [原字段 'labelOwner']",
+        description="标签处理方 [原字段 'labelOwner']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="labelOwner",
     )
     expiration_date: StrOrNone2Blank = Field(
-        description="有效日期，null转为空字符串 [原字段 'expiration']",
+        description="有效日期 [原字段 'expiration']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="expiration",
@@ -635,7 +635,7 @@ class PackingGroupBoxProduct(StaItem):
     )
 
 
-class PackingGroupBoxItem(BaseModel):
+class PackingGroupBox(BaseModel):
     """亚马逊STA包装组中的箱子"""
 
     # 包裹ID [原字段 'packageId']
@@ -737,7 +737,7 @@ class PackingGroupBoxItem(BaseModel):
     )
 
 
-class PackingGroupBox(BaseModel):
+class PackingGroupWithBoxes(BaseModel):
     """亚马逊STA包装组装箱信息"""
 
     # 包装组ID [原字段 'packingGroupId']
@@ -748,7 +748,7 @@ class PackingGroupBox(BaseModel):
         validation_alias="packingGroupId",
     )
     # 装箱列表 [原字段 'shipmentPackingList']
-    boxes: list[PackingGroupBoxItem] = Field(
+    boxes: list[PackingGroupBox] = Field(
         description="装箱列表 [原字段 'shipmentPackingList']",
         examples=[
             [
@@ -796,7 +796,7 @@ class PackingGroupBox(BaseModel):
 class PackingGroupBoxes(ResponseV2):
     """亚马逊STA包装组装箱信息"""
 
-    data: list[PackingGroupBox] = Field(
+    data: list[PackingGroupWithBoxes] = Field(
         description="包装组装箱列表 [原字段 'data.packingGroupList']",
         examples=[
             [
@@ -846,7 +846,7 @@ class PackingGroupBoxes(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """展平data.packingGroupList，沿用现有转换与异常行为。"""
+        """展平data.packingGroupList。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("packingGroupList", [])
@@ -1032,12 +1032,9 @@ class PlacementOptionFee(BaseModel):
         examples=["FEE"],
     )
 
-    # 费用金额 [原字段 'amount']
-    fee_amt: float = Field(
-        description="费用金额 [原字段 'amount']",
+    amount: float = Field(
+        description="费用金额",
         examples=[0.0],
-        # - - - - - - - - - -
-        validation_alias="amount",
     )
 
     # 费用币种代码 [原字段 'code']
@@ -1106,9 +1103,9 @@ class PlacementOptionShipmentAddress(BaseModel):
         validation_alias="postalCode",
     )
 
-    # 公司名称，null转为空字符串 [原字段 'companyName']
+    # 公司名称 [原字段 'companyName']
     company_name: StrOrNone2Blank = Field(
-        description="公司名称，null转为空字符串 [原字段 'companyName']",
+        description="公司名称 [原字段 'companyName']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="companyName",
@@ -1116,13 +1113,13 @@ class PlacementOptionShipmentAddress(BaseModel):
 
     # 电子邮箱，null转为空字符串
     email: StrOrNone2Blank = Field(
-        description="电子邮箱，null转为空字符串",
+        description="电子邮箱",
         examples=[""],
     )
 
-    # 电话号码，null转为空字符串 [原字段 'phoneNumber']
+    # 电话号码 [原字段 'phoneNumber']
     phone: StrOrNone2Blank = Field(
-        description="电话号码，null转为空字符串 [原字段 'phoneNumber']",
+        description="电话号码 [原字段 'phoneNumber']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="phoneNumber",
@@ -1154,7 +1151,7 @@ class PlacementOptionShipment(BaseModel):
 
     # 货件名称，null转为空字符串，字段必须存在 [原字段 'shipmentName']
     shipment_name: StrOrNone2Blank = Field(
-        description="货件名称，null转为空字符串，字段必须存在 [原字段 'shipmentName']",
+        description="货件名称，领星文档注明ACCEPTED状态下提供 [原字段 'shipmentName']",
         examples=["AAA AAA (00/00/0000 00:00)-AAA1"],
         # - - - - - - - - - -
         validation_alias="shipmentName",
@@ -1168,9 +1165,9 @@ class PlacementOptionShipment(BaseModel):
         validation_alias="wareHouseId",
     )
 
-    # 入库区域（中文），null转为空字符串 [原字段 'postalCodeMark']
+    # 入库区域（中文） [原字段 'postalCodeMark']
     inbound_region: StrOrNone2Blank = Field(
-        description="入库区域（中文），null转为空字符串 [原字段 'postalCodeMark']",
+        description="入库区域（中文） [原字段 'postalCodeMark']",
         examples=["西部"],
         # - - - - - - - - - -
         validation_alias="postalCodeMark",
@@ -1195,11 +1192,11 @@ class PlacementOptionShipment(BaseModel):
                 "address_name": "Aaaaaa AA AAAA (AE)",
                 # 邮政编码 [原字段 'postalCode']
                 "postcode": "AA0 0AG",
-                # 公司名称，null转为空字符串 [原字段 'companyName']
+                # 公司名称 [原字段 'companyName']
                 "company_name": "",
                 # 电子邮箱，null转为空字符串
                 "email": "",
-                # 电话号码，null转为空字符串 [原字段 'phoneNumber']
+                # 电话号码 [原字段 'phoneNumber']
                 "phone": "",
             },
         ],
@@ -1325,7 +1322,7 @@ class PlacementOption(BaseModel):
     )
 
     # 分仓方案总费用 [原字段 'feeCount']
-    fee_amt: float = Field(
+    total_fee: float = Field(
         description="分仓方案总费用 [原字段 'feeCount']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -1342,8 +1339,8 @@ class PlacementOption(BaseModel):
                     "charge": "Placement Services",
                     # 费用类型，如FEE、DISCOUNT
                     "type": "FEE",
-                    # 费用金额 [原字段 'amount']
-                    "fee_amt": 0.0,
+                    # 费用金额
+                    "amount": 0.0,
                     # 费用币种代码 [原字段 'code']
                     "currency_code": "GBP",
                 },
@@ -1365,7 +1362,7 @@ class PlacementOption(BaseModel):
                     "shipment_name": "AAA AAA (00/00/0000 00:00)-AAA1",
                     # 亚马逊配送中心编码 [原字段 'wareHouseId']
                     "fulfillment_center_id": "AAA1",
-                    # 入库区域（中文），null转为空字符串 [原字段 'postalCodeMark']
+                    # 入库区域（中文） [原字段 'postalCodeMark']
                     "inbound_region": "",
                     # 收货地址 [原字段 'address']
                     "ship_to_address": {
@@ -1383,11 +1380,11 @@ class PlacementOption(BaseModel):
                         "address_name": "Aaaaaa AA AAAA (AE)",
                         # 邮政编码 [原字段 'postalCode']
                         "postcode": "AA0 0AG",
-                        # 公司名称，null转为空字符串 [原字段 'companyName']
+                        # 公司名称 [原字段 'companyName']
                         "company_name": "",
                         # 电子邮箱，null转为空字符串
                         "email": "",
-                        # 电话号码，null转为空字符串 [原字段 'phoneNumber']
+                        # 电话号码 [原字段 'phoneNumber']
                         "phone": "",
                     },
                     # 货件商品种类数 [原字段 'itemCount']
@@ -1483,7 +1480,7 @@ class PlacementOptions(ResponseV2):
                         },
                     },
                     # 分仓方案总费用 [原字段 'feeCount']
-                    "fee_amt": 0.0,
+                    "total_fee": 0.0,
                     # 费用列表
                     "fees": [
                         {
@@ -1491,8 +1488,8 @@ class PlacementOptions(ResponseV2):
                             "charge": "Placement Services",
                             # 费用类型，如FEE、DISCOUNT
                             "type": "FEE",
-                            # 费用金额 [原字段 'amount']
-                            "fee_amt": 0.0,
+                            # 费用金额
+                            "amount": 0.0,
                             # 费用币种代码 [原字段 'code']
                             "currency_code": "GBP",
                         },
@@ -1506,7 +1503,7 @@ class PlacementOptions(ResponseV2):
                             "shipment_name": "AAA AAA (00/00/0000 00:00)-AAA1",
                             # 亚马逊配送中心编码 [原字段 'wareHouseId']
                             "fulfillment_center_id": "AAA1",
-                            # 入库区域（中文），null转为空字符串 [原字段 'postalCodeMark']
+                            # 入库区域（中文） [原字段 'postalCodeMark']
                             "inbound_region": "",
                             # 收货地址 [原字段 'address']
                             "ship_to_address": {
@@ -1524,11 +1521,11 @@ class PlacementOptions(ResponseV2):
                                 "address_name": "Aaaaaa AA AAAA (AE)",
                                 # 邮政编码 [原字段 'postalCode']
                                 "postcode": "AA0 0AG",
-                                # 公司名称，null转为空字符串 [原字段 'companyName']
+                                # 公司名称 [原字段 'companyName']
                                 "company_name": "",
                                 # 电子邮箱，null转为空字符串
                                 "email": "",
-                                # 电话号码，null转为空字符串 [原字段 'phoneNumber']
+                                # 电话号码 [原字段 'phoneNumber']
                                 "phone": "",
                             },
                             # 货件商品种类数 [原字段 'itemCount']
@@ -1574,7 +1571,7 @@ class PlacementOptions(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict) -> dict:
-        """展平data.placementOptionList，沿用现有转换与异常行为。"""
+        """展平data.placementOptionList。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("placementOptionList", [])
@@ -1658,7 +1655,7 @@ class PlacementOptionShipmentBox(BaseModel):
     )
     # 箱子总数量 [原字段 'total']
     box_qty: int = Field(
-        description="箱子总数量, 保留接口total原值 [原字段 'total']",
+        description="箱子总数 [原字段 'total']",
         examples=[
             1,
         ],
@@ -1702,14 +1699,14 @@ class PlacementOptionShipmentBoxes(BaseModel):
     )
     # 货件重量
     weight: FloatOrNone2Zero = Field(
-        description="货件重量, null转换为0",
+        description="货件重量",
         examples=[
             68.0,
         ],
     )
     # 货件重量单位 [原字段 'weightUnit']
     weight_unit: StrOrNone2Blank = Field(
-        description="货件重量单位, null转换为空字符串 [原字段 'weightUnit']",
+        description="货件重量单位 [原字段 'weightUnit']",
         examples=[
             "KG",
         ],
@@ -1718,14 +1715,14 @@ class PlacementOptionShipmentBoxes(BaseModel):
     )
     # 货件体积
     volume: FloatOrNone2Zero = Field(
-        description="货件体积, null转换为0",
+        description="货件体积",
         examples=[
             0.39,
         ],
     )
     # 货件体积单位 [原字段 'volumeUnit']
     volume_unit: StrOrNone2Blank = Field(
-        description="货件体积单位, 按接口原值返回, null转换为空字符串 [原字段 'volumeUnit']",
+        description="货件体积单位 [原字段 'volumeUnit']",
         examples=[
             "M³",
         ],
@@ -1734,7 +1731,7 @@ class PlacementOptionShipmentBoxes(BaseModel):
     )
     # 装箱列表 [原字段 'shipmentPackingList']
     boxes: list[PlacementOptionShipmentBox] = Field(
-        description="装箱列表, null转换为空列表 [原字段 'shipmentPackingList']",
+        description="装箱列表 [原字段 'shipmentPackingList']",
         examples=[
             [
                 {
@@ -1768,11 +1765,11 @@ class PlacementOptionShipmentBoxes(BaseModel):
 
     @field_validator("boxes", mode="before")
     def _validate_boxes(cls, v: object) -> object:
-        """接口返回null时提供空装箱列表, 其他输入继续交由既有字段验证。"""
+        """将没有装箱数据的结果视为空列表。"""
         return [] if v is None else v
 
 
-class PlacementOptionShipmentsBoxes(BaseModel):
+class PlacementOptionWithBoxes(BaseModel):
     """亚马逊FBA货件计划分仓选项装箱信息"""
 
     # 货件分仓方案ID [原字段 'placementOptionId']
@@ -1840,7 +1837,7 @@ class PlacementOptionShipmentsBoxes(BaseModel):
 class PlacementOptionBoxes(ResponseV2):
     """亚马逊FBA货件计划分仓选项装箱数据"""
 
-    data: list[PlacementOptionShipmentsBoxes] = Field(
+    data: list[PlacementOptionWithBoxes] = Field(
         description="货件分仓方案装箱信息列表 [原字段 'data.placementOptionList']",
         examples=[
             [
@@ -1889,7 +1886,7 @@ class PlacementOptionBoxes(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.placementOptionList, 保留既有缺省值及异常行为。"""
+        """提取data.placementOptionList。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("placementOptionList", [])
@@ -1991,7 +1988,7 @@ class ShipmentItem(BaseModel):
         examples=[2000002],
     )
     asin: StrOrNone2Blank = Field(
-        description="亚马逊ASIN，null转为空字符串",
+        description="亚马逊ASIN",
         examples=["A0AA00AAAI"],
     )
     # 亚马逊SKU
@@ -2249,11 +2246,11 @@ class Shipment(BaseModel):
         examples=[1],
     )
     is_awd: IntOrNone2Zero = Field(
-        description="是否为AWD货件，null或空字符串转为0",
+        description="是否为AWD货件",
         examples=[0],
     )
     remark: StrOrNone2Blank = Field(
-        description="货件备注，null转为空字符串",
+        description="货件备注",
         examples=["示例备注"],
     )
     # STA计划名称
@@ -2499,7 +2496,7 @@ class Shipments(ResponseV1):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.list，保留既有缺省值及异常行为。"""
+        """提取data.list。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("list", [])
@@ -2579,22 +2576,22 @@ class ShipmentDetailAddress(BaseModel):
 
 
 class ShipmentDetailShipperContact(BaseModel):
-    """货件发货方联系人；子字段null转空字符串，缺键仍拒绝。"""
+    """货件发货方联系人。"""
 
     shipper_name: StrOrNone2Blank = Field(
-        description="发货方联系人姓名，null转为空字符串，缺键拒绝 [原字段 'shipperName']",
+        description="发货方联系人姓名 [原字段 'shipperName']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="shipperName",
     )
     shipper_email: StrOrNone2Blank = Field(
-        description="发货方联系人邮箱，null转为空字符串，缺键拒绝 [原字段 'email']",
+        description="发货方联系人邮箱 [原字段 'email']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="email",
     )
     shipper_phone: StrOrNone2Blank = Field(
-        description="发货方联系人电话，null转为空字符串，缺键拒绝 [原字段 'phoneNumber']",
+        description="发货方联系人电话 [原字段 'phoneNumber']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="phoneNumber",
@@ -2911,7 +2908,7 @@ class ShipmentDetails(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.shipmentList，保留既有缺省值及异常行为。"""
+        """提取data.shipmentList。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("shipmentList", [])
@@ -3191,7 +3188,7 @@ class ShipmentBoxes(ResponseV2):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.shipmentList，保留既有缺省值及异常行为。"""
+        """提取data.shipmentList。"""
         try:
             inner: dict = data.pop("data", {})
             data["data"] = inner.get("shipmentList", [])
@@ -3219,7 +3216,7 @@ class ShipmentTransport(BaseModel):
         validation_alias="alphaName",
     )
     transport_alias: StrOrNone2Blank = Field(
-        description="承运方式别名, 显式null转为空字符串, 缺键拒绝 [原字段 'alphaAliasName']",
+        description="承运方式别名 [原字段 'alphaAliasName']",
         examples=["其他"],
         # - - - - - - - - - -
         validation_alias="alphaAliasName",
@@ -3348,7 +3345,7 @@ class ShipmentReceiptRecord(BaseModel):
     )
     # 货件接收日期 [原字段 'received_date_report']
     received_date: str = Field(
-        description="处理后的接收日期 [原字段 'received_date_report']",
+        description="接收报表中的日期 [原字段 'received_date_report']",
         examples=["2026-09-03"],
         # - - - - - - - - - -
         validation_alias="received_date_report",
@@ -3361,14 +3358,14 @@ class ShipmentReceiptRecord(BaseModel):
         validation_alias="received_date",
     )
     received_time_local: StrOrNone2Blank = Field(
-        description="货件接收当地时间原文，null转为空串，不解析或调整时区 [原字段 'received_date_locale']",
+        description="当地接收时间文本，保留接口原文 [原字段 'received_date_locale']",
         examples=["2026-09-03T00:00:00+00:00"],
         # - - - - - - - - - -
         validation_alias="received_date_locale",
     )
     # 货件接收时间 (时间戳) [原字段 'received_date_timestamp']
     received_time_ts: int = Field(
-        description="接口接收时间戳数值，保留原值 [原字段 'received_date_timestamp']",
+        description="领星返回的接收时间戳；换算后可能与 received_time_utc 或 received_time_local 不一致 [原字段 'received_date_timestamp']",
         examples=[1788364800],
         # - - - - - - - - - -
         validation_alias="received_date_timestamp",
