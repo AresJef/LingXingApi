@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from typing import Optional
-from cytimes import parse as _parse
+from rstimes import parse_str as _parse_str
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 from lingxingapi import utils
 from lingxingapi.base.schema import ResponseV1, ResponseV1TraceId, FlattenDataRecords
@@ -87,7 +87,7 @@ class Transaction(BaseModel):
     record_md5: str = Field(
         description=(
             "领星记录 MD5 标识 [原字段 'md5']；"
-            "保留接口原值，生成规则未明确，不作为全局唯一键或整行内容校验依据。"
+            "不可作为全局唯一键或整行内容校验依据。"
         ),
         examples=["aaaaaaaaaaa_aa000a0aaa0aa0000000aa0000000a77"],
         # - - - - - - - - - -
@@ -97,7 +97,7 @@ class Transaction(BaseModel):
     transaction_key: str = Field(
         description=(
             "领星交易明细记录键 [原字段 'uniqueKey']；"
-            "根据已验证数据，由 "
+            "可按以下拼接规则核对："
             "seller_id + "
             "financial_event_group_id + "
             "event_type + "
@@ -105,7 +105,6 @@ class Transaction(BaseModel):
             "record_md5"
             " 无分隔拼接；"
             "官方说明 ServiceFee 在账单 Closed 前可导致键变化，Closed 后保持不变；"
-            "对于 event_type 为 ServiceFee 的记录，建议先完整获取并校验指定范围内的全部数据，再在同一数据库事务中删除本地同范围的旧记录并写入新数据，避免记录键变化造成旧数据残留；"
             '接口请求使用 eventType="ServiceFeeEventList" 获取此类记录，返回数据中的 eventType 为 "ServiceFee"。'
         ),
         examples=[
@@ -755,11 +754,11 @@ class SettlementIncome(BaseModel):
         validation_alias="packing",
     )
     other: float = Field(
-        description="其他收入项金额，保留接口正负号。",
+        description="其他收入项金额。",
         examples=[31.84],
     )
     tax: float = Field(
-        description="收入项税额，保留接口正负号。",
+        description="收入项税额。",
         examples=[112.85],
     )
     total_income: float = Field(
@@ -910,13 +909,13 @@ class SettlementReconciliation(BaseModel):
         validation_alias="checkStatus",
     )
     check_user: StrOrNone2Blank = Field(
-        description="对账人，null 转为空字符串 [原字段 'checkUser']",
+        description="对账人 [原字段 'checkUser']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="checkUser",
     )
     check_date: StrOrNone2Blank = Field(
-        description="对账日期，null 转为空字符串 [原字段 'checkDate']",
+        description="对账日期 [原字段 'checkDate']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="checkDate",
@@ -976,7 +975,7 @@ class Settlement(BaseModel):
             + transfer.current_reserve_amt
         )
 
-    上述应收金额不等同于实际转账金额 transfer_amt；模型不重算或强制校验等式。
+    上述应收金额不等同于实际转账金额 transfer_amt。
     """
 
     # 店铺与市场 -------------------------------------------------------
@@ -1286,23 +1285,10 @@ class Settlement(BaseModel):
     def _validate_reconciliation_result_map(
         cls, v: dict[str, SettlementReconciliation]
     ) -> dict[str, SettlementReconciliation]:
-        """将对账月份键格式化为完整日期，拒绝转换后的重复键。
-
-        缺省日期分量沿用 DEFAULT_DATE；月份输入补1日，完整日期保留实际日。
-        沿用cytimes的宽松解析，不另加严格月份或日历格式限制。
-
-        Args:
-            v: 已完成字典及月度对账子模型校验的字段值。
-
-        Returns:
-            dict[str, SettlementReconciliation]: 日期键格式化后的对账字典。
-
-        Raises:
-            ValueError: 日期无法解析，或不同原始键格式化后发生冲突。
-        """
+        """对账键采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。转换后日期键不得重复。"""
         result: dict[str, SettlementReconciliation] = {}
         for key, value in v.items():
-            date = _parse(key, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+            date = _parse_str(key, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
             if date in result:
                 raise ValueError("对账月份键格式化后重复，无法保留全部月份项")
             result[date] = value
@@ -1787,7 +1773,6 @@ class Receivable(BaseModel):
         )
 
     其他金额已包含两个子项，不重复相加；到账金额 transfer_received_amt 不参与上述余额公式。
-    模型保留接口金额，不重算或强制校验等式。
     """
 
     # 店铺 -------------------------------------------------------
@@ -1928,18 +1913,8 @@ class Receivable(BaseModel):
     @field_validator("settlement_date", mode="after")
     @classmethod
     def _validate_settlement_date(cls, v: str) -> str:
-        """将结算年月规范为完整日期，缺省分量沿用项目 DEFAULT_DATE。
-
-        Args:
-            v: 已完成字符串校验的结算日期。
-
-        Returns:
-            str: YYYY-MM-DD 日期；年月输入补1日，完整日期保留实际日。
-
-        Raises:
-            ValueError: 日期无法解析。沿用 cyTimes 解析规则，不增加严格格式限制。
-        """
-        return _parse(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        """结算日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
+        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
 
 
 class Receivables(ResponseV1):
@@ -2120,10 +2095,7 @@ class LedgerDetail(ResponseV1TraceId, FlattenDataRecords):
 class LedgerSummaryItem(BaseModel):
     """亚马逊库存汇总台账。
 
-    先列联合索引、卖家与库存位置、商品标识和库存状况，再列库存数量；
-    调拨净变动与在途数量相邻展示，汇总日期置于最后。
-
-    库存数量按接口原有正负号相加，变动项按下方字段顺序列示：
+    期末仓内库存按期初库存与有符号变动相加：
         closing_balance = opening_balance + received_qty
             + customer_shipment_qty + customer_returned_qty
             + seller_removal_qty + transfer_net_qty
@@ -2131,7 +2103,6 @@ class LedgerSummaryItem(BaseModel):
             + other_event_qty + unknown_event_qty
 
     transfer_in_transit_qty 独立列示，不重复计入上述仓内库存计算。
-    该关系用于解释字段；SDK 保留各字段原值，不据此重算或强制校验。
     """
 
     # 联合索引 ------------------------------------------------
@@ -2210,19 +2181,19 @@ class LedgerSummaryItem(BaseModel):
         validation_alias="receipts",
     )
     customer_shipment_qty: int = Field(
-        description="客户发货的有符号库存数量，不是订单数或发货次数；保留接口正负号。 [原字段 'customerShipments']",
+        description="客户发货的有符号库存数量，不是订单数或发货次数 [原字段 'customerShipments']",
         examples=[-57],
         # - - - - - - - - - -
         validation_alias="customerShipments",
     )
     customer_returned_qty: int = Field(
-        description="客户退回的有符号库存数量，不是退货订单数；保留接口正负号。 [原字段 'customerReturns']",
+        description="客户退回的有符号库存数量，不是退货订单数 [原字段 'customerReturns']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="customerReturns",
     )
     seller_removal_qty: int = Field(
-        description="卖家移除的有符号库存数量，不是移除订单数；保留接口正负号。 [原字段 'vendorReturns']",
+        description="卖家移除的有符号库存数量，不是移除订单数 [原字段 'vendorReturns']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="vendorReturns",
@@ -2230,7 +2201,7 @@ class LedgerSummaryItem(BaseModel):
 
     # 仓间调拨 ------------------------------------------------
     transfer_net_qty: int = Field(
-        description="仓间调拨净变动数量，保留接口正负号；不等同于调拨总量。 [原字段 'warehouseTransferInOrOut']",
+        description="仓间调拨净变动数量；不等同于调拨总量 [原字段 'warehouseTransferInOrOut']",
         examples=[-13],
         # - - - - - - - - - -
         validation_alias="warehouseTransferInOrOut",
@@ -2244,37 +2215,37 @@ class LedgerSummaryItem(BaseModel):
 
     # 期间库存调整 ------------------------------------------------
     lost_qty: int = Field(
-        description="丢失调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'lost']",
+        description="丢失调整的有符号库存数量，不是事件次数 [原字段 'lost']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="lost",
     )
     found_qty: int = Field(
-        description="找回调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'found']",
+        description="找回调整的有符号库存数量，不是事件次数 [原字段 'found']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="found",
     )
     damaged_qty: int = Field(
-        description="受损调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'damaged']",
+        description="受损调整的有符号库存数量，不是事件次数 [原字段 'damaged']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="damaged",
     )
     disposed_qty: int = Field(
-        description="弃置调整的有符号库存数量，不是事件次数；保留接口正负号。 [原字段 'disposed']",
+        description="弃置调整的有符号库存数量，不是事件次数 [原字段 'disposed']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="disposed",
     )
     other_event_qty: int = Field(
-        description="其他事件的有符号库存变动数量，不是事件次数；保留接口正负号。 [原字段 'otherEvents']",
+        description="其他事件的有符号库存变动数量，不是事件次数 [原字段 'otherEvents']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="otherEvents",
     )
     unknown_event_qty: int = Field(
-        description="未知事件的有符号库存变动数量，不是事件次数；保留接口正负号。 [原字段 'unKnownEvents']",
+        description="未知事件的有符号库存变动数量，不是事件次数 [原字段 'unKnownEvents']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="unKnownEvents",
@@ -2299,18 +2270,8 @@ class LedgerSummaryItem(BaseModel):
     @field_validator("summary_date", mode="after")
     @classmethod
     def _validate_summary_date(cls, v: str) -> str:
-        """将汇总年月或日期规范为完整日期，缺省分量沿用项目 DEFAULT_DATE。
-
-        Args:
-            v: 已完成字符串校验的汇总日期。
-
-        Returns:
-            str: YYYY-MM-DD 日期；年月输入补1日，完整日期保留实际日。
-
-        Raises:
-            ValueError: 日期无法解析。沿用 cyTimes 解析规则，不增加严格格式限制。
-        """
-        return _parse(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        """汇总日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
+        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
 
 
 class LedgerSummary(ResponseV1TraceId, FlattenDataRecords):
@@ -2476,42 +2437,42 @@ class LedgerValuationItem(BaseModel):
         validation_alias="change_quantity",
     )
     purchase_unit_price_chg: float = Field(
-        description="本次库存变动采用的采购成本单价；缺键时由 SDK 补 0.0 [原字段 'change_purchase_unit_price']",
+        description="本次库存变动采用的采购成本单价 [原字段 'change_purchase_unit_price']",
         examples=[70.17],
         # - - - - - - - - - -
         default=0.0,
         validation_alias="change_purchase_unit_price",
     )
     purchase_amt_chg: float = Field(
-        description="本次库存变动的采购成本金额；缺键时由 SDK 补 0.0 [原字段 'change_purchase_amount']",
+        description="本次库存变动的采购成本金额 [原字段 'change_purchase_amount']",
         examples=[-70.17],
         # - - - - - - - - - -
         default=0.0,
         validation_alias="change_purchase_amount",
     )
     logistics_unit_price_chg: float = Field(
-        description="本次库存变动采用的头程物流成本单价；缺键时由 SDK 补 0.0 [原字段 'change_logistics_unit_price']",
+        description="本次库存变动采用的头程物流成本单价 [原字段 'change_logistics_unit_price']",
         examples=[0.0],
         # - - - - - - - - - -
         default=0.0,
         validation_alias="change_logistics_unit_price",
     )
     logistics_amt_chg: float = Field(
-        description="本次库存变动的头程物流成本金额；缺键时由 SDK 补 0.0 [原字段 'change_logistics_amount']",
+        description="本次库存变动的头程物流成本金额 [原字段 'change_logistics_amount']",
         examples=[0.0],
         # - - - - - - - - - -
         default=0.0,
         validation_alias="change_logistics_amount",
     )
     other_unit_price_chg: float = Field(
-        description="本次库存变动采用的其他成本单价；缺键时由 SDK 补 0.0 [原字段 'change_other_unit_price']",
+        description="本次库存变动采用的其他成本单价 [原字段 'change_other_unit_price']",
         examples=[0.0],
         # - - - - - - - - - -
         default=0.0,
         validation_alias="change_other_unit_price",
     )
     other_amt_chg: float = Field(
-        description="本次库存变动的其他成本金额；缺键时由 SDK 补 0.0 [原字段 'change_other_amount']",
+        description="本次库存变动的其他成本金额 [原字段 'change_other_amount']",
         examples=[0.0],
         # - - - - - - - - - -
         default=0.0,
@@ -2760,7 +2721,7 @@ class AdsInvoiceDetailData(BaseModel):
         examples=["1111111A1AA11"],
     )
     payment_method: StrOrNone2Blank = Field(
-        description="付款方式，保留领星返回的字符串，不限制为 UNIFIED_BILLING 或 CREDIT_CARD；null 转为空字符串，字段仍为必填。",
+        description="付款方式，保留领星返回的字符串，不限制为 UNIFIED_BILLING 或 CREDIT_CARD，字段仍为必填。",
         examples=["UNIFIED_BILLING"],
     )
     invoice_amt: float = Field(
@@ -2780,19 +2741,19 @@ class AdsInvoiceDetailData(BaseModel):
         validation_alias="currency_icon",
     )
     billing_address: StrOrNone2Blank = Field(
-        description="账单地址；null 转为空字符串 [原字段 'address']。",
+        description="账单地址 [原字段 'address']。",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="address",
     )
     billing_start_date: StrOrNone2Blank = Field(
-        description="账单周期开始日期；null 转为空字符串，字段仍为必填 [原字段 'from_date']。",
+        description="账单周期开始日期 [原字段 'from_date']。",
         examples=["2026-10-31"],
         # - - - - - - - - - -
         validation_alias="from_date",
     )
     billing_end_date: StrOrNone2Blank = Field(
-        description="账单周期结束日期；null 转为空字符串，字段仍为必填 [原字段 'to_date']。",
+        description="账单周期结束日期 [原字段 'to_date']。",
         examples=["2026-10-31"],
         # - - - - - - - - - -
         validation_alias="to_date",
@@ -2944,11 +2905,11 @@ class AdsCampaignInvoices(ResponseV1):
     - 发票.invoice_amt = 发票.cost_amt + 发票.tax_amt + 发票.other_allocation_amt
 
     最后一条发票金额关系通常成立，极少数历史记录可能不满足，应以接口返回的
-    各项原值为准。以上为金额核对关系，模型不据此强制校验或重算金额。
+    各项原值为准。以上仅供金额核对。
     """
 
     data: list[AdsCampaignInvoice] = Field(
-        description="广告发票活动明细列表；通过invoice_id区分归属，保留接口返回顺序，空列表表示本次查询未返回活动。",
+        description="广告发票活动明细列表；通过invoice_id区分归属，空列表表示本次查询未返回活动。",
         examples=[
             [
                 {
@@ -3220,12 +3181,9 @@ class IncomeStatement(BaseModel):
     other_income: float = Field(
         description=(
             "其他收入及相关调整的合计金额 [原字段 'otherInAmount']。 "
-            "已有非零样本支持的构成项：giftwrap_credits、fba_liquidation_proceeds、"
+            "可用于核对的构成项：giftwrap_credits、fba_liquidation_proceeds、"
             "fba_liquidation_proceeds_adj、a2z_guarantee_claims、points_granted、misc_income。"
-            "按业务分类列入但缺少非零计入证据的候选项：amazon_shipping_reimbursement、"
-            "safe_t_reimbursement、other_reimbursement、netco_transaction、clawbacks。"
-            "cash_on_delivery 和 commingling_vat_income 是否计入尚不确定。"
-            "上述六个已支持构成项不代表始终能单独核对全部合计，以接口返回值为准。"
+            "仅凭这些构成项不一定能核对全部合计，以接口返回值为准。"
         ),
         examples=[0.0],
         # - - - - - - - - - -
@@ -3689,7 +3647,7 @@ class IncomeStatement(BaseModel):
         description=(
             "平台其他费用小计金额 [原字段 'totalPlatformOtherFee']。 "
             "以下为对账用近似关系，各项按接口原符号相加；"
-            "人工处理费按领星对账指南列入，尚无非零样本验证。 "
+            "人工处理费按领星对账指南列入。 "
             "platform_other_fees ≈ "
             "other_service_fees_alloc + "
             "fba_liquidation_fees_alloc + "
@@ -3699,7 +3657,7 @@ class IncomeStatement(BaseModel):
             "mfn_postage_fees_alloc + "
             "receivables_deductions_alloc + "
             "amazon_shipping_charge_adj_alloc。 "
-            "此关系仅供对账参考，不是精确等式或 SDK 计算逻辑，以接口返回的小计为准。"
+            "此关系仅供对账参考，不是精确等式，以接口返回的小计为准。"
         ),
         examples=[0.0],
         # - - - - - - - - - -
@@ -3926,7 +3884,7 @@ class IncomeStatement(BaseModel):
     )
     total_fee_refunds: float = Field(
         description=(
-            "领星利润报表的费用退款及相关调整净额。各项按接口原符号相加。 [原字段 'totalFeeRefunds']。 "
+            "领星利润报表的费用退款及相关调整净额。各项按接口原符号相加 [原字段 'totalFeeRefunds']。 "
             "total_fee_refunds = "
             "selling_fee_refunds + "
             "fba_transaction_fee_refunds + "
@@ -3935,7 +3893,7 @@ class IncomeStatement(BaseModel):
             "ads_cost_refunds + "
             "shipping_label_refunds + "
             "points_adjusted。 "
-            "以接口返回的小计为准，SDK 不重新计算。"
+            "以接口返回的小计为准。"
         ),
         examples=[123.99],
         # - - - - - - - - - -
@@ -3959,7 +3917,7 @@ class IncomeStatement(BaseModel):
         description=(
             "领星记录的订单站外推广费用合计，按接口原符号汇总本金与佣金 [原字段 'customOrderFee']。 "
             "custom_promotion_fees = custom_promotion_principal + custom_promotion_commission。 "
-            "以接口返回的小计为准，SDK 不重新计算。"
+            "以接口返回的小计为准。"
         ),
         examples=[0.0],
         # - - - - - - - - - -
@@ -4231,7 +4189,7 @@ class IncomeStatement(BaseModel):
         validation_alias="cgTransportUnitCosts",
     )
     first_mile_cost_ratio: float = Field(
-        description="头程成本占商品销售额的比例。候选核对公式：first_mile_cost_ratio ≈ abs(first_mile_cost) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgTransport']",
+        description="头程成本占商品销售额的比例；候选核对式：abs(first_mile_cost) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgTransport']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="proportionOfCgTransport",
@@ -4257,7 +4215,7 @@ class IncomeStatement(BaseModel):
         validation_alias="cgOtherUnitCosts",
     )
     other_cost_ratio: FloatOrNone2Zero = Field(
-        description="其他成本占商品销售额的比例。候选核对公式：other_cost_ratio ≈ abs(other_costs) / abs(product_sales)，待非零样本验证 [原字段 'proportionOfCgOtherCosts']",
+        description="其他成本占商品销售额的比例；候选核对式：abs(other_costs) / abs(product_sales)，以接口值为准 [原字段 'proportionOfCgOtherCosts']",
         examples=[0.0],
         # - - - - - - - - - -
         validation_alias="proportionOfCgOtherCosts",
@@ -4339,7 +4297,7 @@ class IncomeStatement(BaseModel):
     )
     cost_of_goods_qty: IntOrNone2Zero = Field(
         description=(
-            "领星利润报表返回的商品成本净数量（带正负号），非 SDK 计算。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 "
+            "领星利润报表返回的商品成本净数量（带正负号）。已发放记录可按以下公式核对 [原字段 'cgQuantity']。 "
             "cost_of_goods_qty ="
             " - fba_product_sales_qty"
             " - fbm_product_sales_qty"
@@ -4400,6 +4358,15 @@ class IncomeStatement(BaseModel):
             "已推迟（Deferred）：roi ≈ gross_profit / abs(platform_expenses)"
         ),
         examples=[-0.2322],
+    )
+
+    # 汇兑损益 ----------------------------------------------------------------
+    foreign_exchange_gain_loss_amt: FloatOrNone2Zero = Field(
+        description="领星利润报表返回的汇兑损益金额 [原字段 'exchangeGainLoss']",
+        examples=[0.0],
+        # - - - - - - - - - -
+        default=0.0,
+        validation_alias="exchangeGainLoss",
     )
 
     # 补发与换货统计 ---------------------------------------------------------
@@ -4476,7 +4443,7 @@ class IncomeStatement(BaseModel):
 
     # 币种信息 ---------------------------------------------------------------
     currency_code: str = Field(
-        description="本条利润报表记录的币种代码，例如 USD、EUR、JPY。",
+        description="本条利润报表记录的币种代码，例如 USD、EUR、JPY [原字段 'currencyCode']",
         examples=["USD"],
         # - - - - - - - - - -
         validation_alias="currencyCode",
@@ -4490,33 +4457,32 @@ class IncomeStatement(BaseModel):
 
     # 交易状态与结算金额 -----------------------------------------------------
     transaction_status: str = Field(
-        description="本条利润报表记录的交易状态码，如 Disbursed、Deferred；不是查询条件，也不表示银行到账状态。",
+        description="本条利润报表记录的交易状态码，如 Disbursed、Deferred；不是查询条件，也不表示银行到账状态 [原字段 'transactionStatusCode']",
         examples=["Disbursed"],
         # - - - - - - - - - -
         validation_alias="transactionStatusCode",
     )
     transaction_status_desc: str = Field(
-        description="交易状态的显示文字，如已发放、已推迟，以接口返回为准。",
+        description="交易状态的显示文字，如已发放、已推迟，以接口返回为准 [原字段 'transactionStatus']",
         examples=["已发放"],
         # - - - - - - - - - -
         validation_alias="transactionStatus",
     )
     deferred_settlement_status: str = Field(
-        description="领星返回的延迟结算子状态码，已发放记录也可能有值。",
+        description="领星返回的延迟结算子状态码，已发放记录也可能有值 [原字段 'deferredSubStatusCode']",
         examples=["Disbursed"],
         # - - - - - - - - - -
         validation_alias="deferredSubStatusCode",
     )
     deferred_settlement_status_desc: str = Field(
-        description="延迟结算子状态的显示文字，可能为空字符串。",
+        description="延迟结算子状态的显示文字，可能为空字符串 [原字段 'deferredSubStatus']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="deferredSubStatus",
     )
     deferred_settlement: float = Field(
         description=(
-            "领星返回的延迟结算相关金额，已发放记录也可能非零，不表示待发放余额。"
-            "接口未返回此字段时默认为 0.0。"
+            "领星返回的延迟结算相关金额，已发放记录也可能非零，不表示待发放余额。接口未返回此字段时默认为 0.0 [原字段 'deferredSettlementAmount']"
         ),
         examples=[5873.23],
         # - - - - - - - - - -
@@ -4525,8 +4491,7 @@ class IncomeStatement(BaseModel):
     )
     settlement_subtotal: float = Field(
         description=(
-            "领星利润报表返回的结算小计，不表示银行到账金额。"
-            "接口未返回此字段时默认为 0.0。"
+            "领星利润报表返回的结算小计，不表示银行到账金额。接口未返回此字段时默认为 0.0 [原字段 'settlementSubtotal']"
         ),
         examples=[5873.23],
         # - - - - - - - - - -
@@ -4537,28 +4502,26 @@ class IncomeStatement(BaseModel):
     # 报告时间 ---------------------------------------------------------------
     report_date_loc: str = Field(
         description=(
-            "领星返回的本地报表归属日期。合法完整日期保留原日期；"
-            "原值仅有年月时，以该月第一天表示。"
-            "不代表实际结算日，也不保证落在查询日期范围内。"
+            "领星返回的本地报表归属日期。合法完整日期保留原日期；原值仅有年月时，以该月第一天表示。不代表实际结算日，也不保证落在查询日期范围内 [原字段 'postedDateLocale']"
         ),
         examples=["2026-10-20"],
         # - - - - - - - - - -
         validation_alias="postedDateLocale",
     )
     report_time_loc: StrOrNone2Blank = Field(
-        description="领星返回的本地报告时间；返回 null 时转为空字符串。",
+        description="领星返回的本地报告时间 [原字段 'postedDateDayLocale']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="postedDateDayLocale",
     )
     report_start_time_loc: StrOrNone2Blank = Field(
-        description="领星返回的本地报告起始时间；返回 null 时转为空字符串，不用查询开始日期补齐。",
+        description="领星返回的本地报告起始时间，无值时不以查询开始日期补齐 [原字段 'minPostedDateDayLocale']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="minPostedDateDayLocale",
     )
     report_end_time_loc: StrOrNone2Blank = Field(
-        description="领星返回的本地报告结束时间；返回 null 时转为空字符串，不用查询结束日期补齐。",
+        description="领星返回的本地报告结束时间，无值时不以查询结束日期补齐 [原字段 'maxPostedDateDayLocale']",
         examples=[""],
         # - - - - - - - - - -
         validation_alias="maxPostedDateDayLocale",
@@ -4576,8 +4539,8 @@ class IncomeStatement(BaseModel):
     @field_validator("report_date_loc", mode="after")
     @classmethod
     def _validate_report_date_loc(cls, value: str) -> str:
-        """沿用 cyTimes 解析规则，将报告月份或日期规范为完整日期。"""
-        return _parse(value, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        """报告日期使用完整日期。"""
+        return _parse_str(value, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
 
 
 # . Income Statement Sellers
@@ -4605,7 +4568,7 @@ class IncomeStatementSeller(IncomeStatement):
         validation_alias="countryCode",
     )
     operator_names: StrOrNone2Blank = Field(
-        description="店铺负责人名称，多人以英文逗号分隔；显式 null 转为空字符串 [原字段 'sellerPrincipalRealname']",
+        description="店铺负责人名称，多人以英文逗号分隔 [原字段 'sellerPrincipalRealname']",
         examples=["白小白,黑小黑"],
         # - - - - - - - - - -
         validation_alias="sellerPrincipalRealname",
@@ -4791,6 +4754,7 @@ class IncomeStatementSellers(ResponseV1, FlattenDataRecords):
               'gross_profit': -2173.83,
               'gross_profit_margin': -0.3078,
               'roi': -0.2322,
+              'foreign_exchange_gain_loss_amt': 0.0,
               'fba_reshipment_returned_qty': 0,
               'fbm_reshipment_returned_qty': 0,
               'total_reshipment_qty': 4,
@@ -4837,19 +4801,19 @@ class IncomeStatementAsin(IncomeStatement):
         examples=[[10001]],
     )
     seller_names: list[str] = Field(
-        description="该记录涉及的店铺名称列表。",
+        description="该记录涉及的店铺名称列表 [原字段 'storeName']",
         examples=[['示例店铺']],
         # - - - - - - - - - -
         validation_alias="storeName",
     )
     country_code: str = Field(
-        description="领星随该记录返回的国家代码。",
+        description="领星随该记录返回的国家代码 [原字段 'countryCode']",
         examples=['US'],
         # - - - - - - - - - -
         validation_alias="countryCode",
     )
     countries: list[str] = Field(
-        description="该记录涉及的国家名称列表。",
+        description="该记录涉及的国家名称列表 [原字段 'country']",
         examples=[['美国']],
         # - - - - - - - - - -
         validation_alias="country",
@@ -4859,7 +4823,7 @@ class IncomeStatementAsin(IncomeStatement):
         examples=['A0AAA0AAAA'],
     )
     parent_asin: str = Field(
-        description="领星返回的商品父 ASIN。",
+        description="领星返回的商品父 ASIN [原字段 'parentAsin']",
         examples=['A0AAA0AAAA'],
         # - - - - - - - - - -
         validation_alias="parentAsin",
@@ -4869,61 +4833,61 @@ class IncomeStatementAsin(IncomeStatement):
         examples=[['A0AAA0AAAA']],
     )
     lsku: StrOrNone2Blank = Field(
-        description="该商品在领星关联的本地 SKU，不是亚马逊 MSKU。",
+        description="该商品在领星关联的本地 SKU，不是亚马逊 MSKU [原字段 'localSku']",
         examples=['LOCAL0001'],
         # - - - - - - - - - -
         validation_alias="localSku",
     )
     product_name: StrOrNone2Blank = Field(
-        description="领星本地商品名称，与亚马逊商品标题分开。",
+        description="领星本地商品名称，与亚马逊商品标题分开 [原字段 'localName']",
         examples=['示例商品'],
         # - - - - - - - - - -
         validation_alias="localName",
     )
     product_model: StrOrNone2Blank = Field(
-        description="领星返回的商品型号。",
+        description="领星返回的商品型号 [原字段 'model']",
         examples=['示例'],
         # - - - - - - - - - -
         validation_alias="model",
     )
     category_name: StrOrNone2Blank = Field(
-        description="领星本地商品分类名称。",
+        description="领星本地商品分类名称 [原字段 'categoryName']",
         examples=[''],
         # - - - - - - - - - -
         validation_alias="categoryName",
     )
     brand_name: StrOrNone2Blank = Field(
-        description="领星本地商品品牌名称。",
+        description="领星本地商品品牌名称 [原字段 'brandName']",
         examples=['品牌名称'],
         # - - - - - - - - - -
         validation_alias="brandName",
     )
     title: StrOrNone2Blank = Field(
-        description="亚马逊商品标题。",
+        description="亚马逊商品标题 [原字段 'itemName']",
         examples=['Example product'],
         # - - - - - - - - - -
         validation_alias="itemName",
     )
     thumbnail_url: StrOrNone2Blank = Field(
-        description="亚马逊商品缩略图链接。",
+        description="亚马逊商品缩略图链接 [原字段 'smallImageUrl']",
         examples=['https://example.test/image.jpg'],
         # - - - - - - - - - -
         validation_alias="smallImageUrl",
     )
     developer_name: StrOrNone2Blank = Field(
-        description="该商品的产品开发负责人姓名。",
+        description="该商品的产品开发负责人姓名 [原字段 'productDeveloperRealname']",
         examples=['白小白'],
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
     )
     operator_names: list[str] = Field(
-        description="该商品的负责人姓名列表。",
+        description="该商品的负责人姓名列表 [原字段 'principalRealname']",
         examples=[['白小白']],
         # - - - - - - - - - -
         validation_alias="principalRealname",
     )
     tag_ids: list[int] = Field(
-        description="亚马逊 Listing 的标签 ID 列表。",
+        description="亚马逊 Listing 的标签 ID 列表 [原字段 'listingTagIds']",
         examples=[[10001]],
         # - - - - - - - - - -
         validation_alias="listingTagIds",
@@ -5121,6 +5085,7 @@ class IncomeStatementAsins(ResponseV1, FlattenDataRecords):
            'gross_profit': 666.72,
            'gross_profit_margin': 0.0446,
            'roi': 0.0463,
+           'foreign_exchange_gain_loss_amt': 0.0,
            'fba_reshipment_returned_qty': 0,
            'fbm_reshipment_returned_qty': 0,
            'total_reshipment_qty': 11,
@@ -5250,49 +5215,49 @@ class IncomeStatementMsku(IncomeStatement):
         examples=['示例'],
     )
     lsku: StrOrNone2Blank = Field(
-        description="领星本地 SKU；显式 null 转为空字符串 [原字段 'localSku']",
+        description="领星本地 SKU [原字段 'localSku']",
         examples=['LOCAL0001'],
         # - - - - - - - - - -
         validation_alias="localSku",
     )
     product_name: StrOrNone2Blank = Field(
-        description="领星本地商品名称；显式 null 转为空字符串 [原字段 'localName']",
+        description="领星本地商品名称 [原字段 'localName']",
         examples=['示例商品'],
         # - - - - - - - - - -
         validation_alias="localName",
     )
     product_model: StrOrNone2Blank = Field(
-        description="领星本地产品型号；显式 null 转为空字符串 [原字段 'model']",
+        description="领星本地产品型号 [原字段 'model']",
         examples=['示例'],
         # - - - - - - - - - -
         validation_alias="model",
     )
     category_name: StrOrNone2Blank = Field(
-        description="领星本地产品分类名称；显式 null 转为空字符串 [原字段 'categoryName']",
+        description="领星本地产品分类名称 [原字段 'categoryName']",
         examples=[''],
         # - - - - - - - - - -
         validation_alias="categoryName",
     )
     brand_name: StrOrNone2Blank = Field(
-        description="领星本地产品品牌名称；显式 null 转为空字符串 [原字段 'brandName']",
+        description="领星本地产品品牌名称 [原字段 'brandName']",
         examples=['品牌名称'],
         # - - - - - - - - - -
         validation_alias="brandName",
     )
     title: StrOrNone2Blank = Field(
-        description="亚马逊商品标题；显式 null 转为空字符串 [原字段 'itemName']",
+        description="亚马逊商品标题 [原字段 'itemName']",
         examples=['Example product'],
         # - - - - - - - - - -
         validation_alias="itemName",
     )
     thumbnail_url: StrOrNone2Blank = Field(
-        description="亚马逊商品缩略图链接；显式 null 转为空字符串 [原字段 'smallImageUrl']",
+        description="亚马逊商品缩略图链接 [原字段 'smallImageUrl']",
         examples=['https://example.test/image.jpg'],
         # - - - - - - - - - -
         validation_alias="smallImageUrl",
     )
     developer_name: StrOrNone2Blank = Field(
-        description="该商品的产品开发负责人姓名；显式 null 转为空字符串 [原字段 'productDeveloperRealname']",
+        description="该商品的产品开发负责人姓名 [原字段 'productDeveloperRealname']",
         examples=[''],
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
@@ -5497,6 +5462,7 @@ class IncomeStatementMskus(ResponseV1, FlattenDataRecords):
            'gross_profit': 145.62,
            'gross_profit_margin': 0.0721,
            'roi': 0.077,
+           'foreign_exchange_gain_loss_amt': 0.0,
            'fba_reshipment_returned_qty': 0,
            'fbm_reshipment_returned_qty': 0,
            'total_reshipment_qty': 0,
@@ -5567,7 +5533,7 @@ class IncomeStatementLsku(IncomeStatement):
         validation_alias="country",
     )
     country_codes: list[str] = Field(
-        description="关联站点的国家或地区代码列表，保留接口原值；字符串输入转为单元素列表 [原字段 'countryCode']",
+        description="关联站点的国家或地区代码列表；字符串输入转为单元素列表 [原字段 'countryCode']",
         examples=[['US']],
         # - - - - - - - - - -
         validation_alias="countryCode",
@@ -5591,43 +5557,43 @@ class IncomeStatementLsku(IncomeStatement):
         validation_alias="localSku",
     )
     product_name: StrOrNone2Blank = Field(
-        description="领星本地商品名称；显式 null 转为空字符串 [原字段 'localName']",
+        description="领星本地商品名称 [原字段 'localName']",
         examples=['示例商品'],
         # - - - - - - - - - -
         validation_alias="localName",
     )
     product_model: StrOrNone2Blank = Field(
-        description="领星本地产品型号；显式 null 转为空字符串 [原字段 'model']",
+        description="领星本地产品型号 [原字段 'model']",
         examples=['示例'],
         # - - - - - - - - - -
         validation_alias="model",
     )
     category_name: StrOrNone2Blank = Field(
-        description="领星本地产品分类名称；显式 null 转为空字符串 [原字段 'categoryName']",
+        description="领星本地产品分类名称 [原字段 'categoryName']",
         examples=[''],
         # - - - - - - - - - -
         validation_alias="categoryName",
     )
     brand_name: StrOrNone2Blank = Field(
-        description="领星本地产品品牌名称；显式 null 转为空字符串 [原字段 'brandName']",
+        description="领星本地产品品牌名称 [原字段 'brandName']",
         examples=['品牌名称'],
         # - - - - - - - - - -
         validation_alias="brandName",
     )
     title: StrOrNone2Blank = Field(
-        description="商品标题；显式 null 转为空字符串 [原字段 'itemName']",
+        description="商品标题 [原字段 'itemName']",
         examples=['Example product'],
         # - - - - - - - - - -
         validation_alias="itemName",
     )
     thumbnail_url: StrOrNone2Blank = Field(
-        description="商品缩略图链接；显式 null 转为空字符串 [原字段 'smallImageUrl']",
+        description="商品缩略图链接 [原字段 'smallImageUrl']",
         examples=['https://example.test/image.jpg'],
         # - - - - - - - - - -
         validation_alias="smallImageUrl",
     )
     developer_name: StrOrNone2Blank = Field(
-        description="商品开发负责人姓名；显式 null 转为空字符串 [原字段 'productDeveloperRealname']",
+        description="商品开发负责人姓名 [原字段 'productDeveloperRealname']",
         examples=[''],
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
@@ -5837,6 +5803,7 @@ class IncomeStatementLskus(ResponseV1, FlattenDataRecords):
            'gross_profit': -91.09,
            'gross_profit_margin': -0.1055,
            'roi': -0.0945,
+           'foreign_exchange_gain_loss_amt': 0.0,
            'fba_reshipment_returned_qty': 0,
            'fbm_reshipment_returned_qty': 0,
            'total_reshipment_qty': 1,
