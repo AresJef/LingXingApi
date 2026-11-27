@@ -1,4 +1,6 @@
-# -*- coding: utf-8 -*-c
+# -*- coding: utf-8 -*-
+from __future__ import annotations
+
 import datetime
 from typing import Literal
 from lingxingapi import errors
@@ -21,6 +23,7 @@ class SourceAPI(BaseAPI):
 
     # 公共 API --------------------------------------------------------------------------------------
     # 订单数据 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # . Orders -----------------------------------------------------------------------------------------------------------------
     async def Orders(
         self,
         sid: int,
@@ -31,121 +34,134 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.Orders:
-        """查询亚马逊所有类型(FBA & FBM)的源订单
+        """按店铺和日期范围查询亚马逊源订单明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-所有订单](https://apidoc.lingxing.com/#/docs/SourceData/AllOrders)
-        - 对应亚马逊 'All Orders Report By Last Update' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - 所有订单](https://apidoc.lingxing.com/new/api-docs/SourceData/AllOrders/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param date_type `<'int/None'>`: 日期类型, 默认 `None` (使用: 1)
+        Args:
+            sid (int): 领星店铺 ID。
+            start_date (str | date | datetime): 所选日期口径的开始日期。按下单日期查询时，领星文档注明包含当天。
+            end_date (str | date | datetime): 所选日期口径的结束日期。按下单日期查询时，领星文档注明不包含当天。
+            date_type (int | None): 1 为下单日期，2 为亚马逊订单更新时间；不传时由领星默认按 1 查询。
+            offset (int | None): 分页偏移量，不传时领星默认 0。
+            length (int | None): 每页请求的记录数，不传时领星文档注明默认 1000。
 
-            - `1`: 下单日期
-            - `2`: 亚马逊订单更新时间
+        Returns:
+            source.schema.Orders: 本页订单商品明细、返回条数和匹配总条数。
 
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'Orders'>`: 返回查询到的亚马逊所有类型(FBA & FBM)的源订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Examples:
+            按下单日期查询订单。下方为脱敏样本，店铺 ID 是示例值。
+
+            .. code-block:: python
+
+                result = await client.source.Orders(
+                    sid=91001,
+                    start_date='2026-10-12',
+                    end_date='2026-10-13',
+                    date_type=1,
+                    offset=0,
+                    length=1000,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 亚马逊订单编号
-                    "amazon_order_id": "113-*******-*******",
-                    # 卖家提供的订单编号
-                    "merchant_order_id": "113-*******-*******",
-                    # 配送方式 ("Amazon" [AFN] 或 "Merchant" [MFN])
-                    "fulfillment_channel": "Amazon",
-                    # 销售渠道 (如: "Amazon.com")
-                    "sales_channel": "Amazon.com",
-                    # 销售子渠道 (CBA/WBA) [原字段 'order_channel']
-                    "sales_sub_channel": "",
-                    # 订单配送服务级别 [原字段 'ship_service_level']
-                    "shipment_service": "Expedited",
-                    # 是否为B2B订单 [原字段 'is_business_order']
-                    "is_b2b_order": "false",
-                    # 订单状态
-                    "order_status": "Shipped",
-                    # 订单商品状态 [原字段 'item_status']
-                    "order_item_status": "Shipped",
-                    # 商品ASIN
-                    "asin": "B0D*******",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 领星产品ID [原字段 'pid']
-                    "lsku_id": 2*****,
-                    # 本地SKU [原字段 'local_sku']
-                    "lsku": "LOCAL********",
-                    # 领星产品名称 [原字段 'local_name']
-                    "product_name": "Apple",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # ASIN链接 [原字段 'url']
-                    "asin_url": "",
-                    # 商品促销标识 [原字段 'promotion_ids']
-                    "promotion_labels": "",
-                    # 订单商品总数量 [原字段 'quantity']
-                    "order_qty": 1,
-                    # 商品销售金额 [原字段 'item_price']
-                    "sales_amt": 27.98,
-                    # 商品销售金额税费 [原字段 'item_tax']
-                    "sales_tax_amt": 2.31,
-                    # 买家支付运费金额 [原字段 'shipping_price']
-                    "shipping_credits_amt": 0.33,
-                    # 买家支付运费税费 [原字段 'shipping_tax']
-                    "shipping_credits_tax_amt": 0.0,
-                    # 买家支付礼品包装费金额 [原字段 'gift_wrap_price']
-                    "giftwrap_credits_amt": 0.0,
-                    # 买家支付礼品包装费税费 [原字段 'gift_wrap_tax']
-                    "giftwrap_credits_tax_amt": 0.0,
-                    # 卖家商品促销折扣金额 [原字段 'item_promotion_discount']
-                    "promotion_discount_amt": 0.0,
-                    # 卖家商品运费折扣金额 [原字段 'ship_promotion_discount']
-                    "shipping_discount_amt": 0.33,
-                    # 货币代码 [原字段 'currency']
-                    "currency_code": "USD",
-                    # 买家国家代码 [原字段 'ship_country']
-                    "buyer_country_code": "US",
-                    # 买家州/省 [原字段 'ship_state']
-                    "buyer_state": "TX",
-                    # 买家城市 [原字段 'ship_city']
-                    "buyer_city": "ROWLETT",
-                    # 买家邮编 [原字段 'ship_postal_code']
-                    "buyer_postcode": "75088-8321",
-                    # 订单购买时间 (UTC时间) [原字段 'purchase_date']
-                    "purchase_time_utc": "2025-08-23T18:54:00+00:00",
-                    # 订单购买时间 (本地时间) [原字段 'purchase_date_local']
-                    "purchase_time_loc": "2025-08-23 11:54:00",
-                    # 订单购买日期 (本地日期) [原字段 'purchase_date_locale']
-                    "purchase_date_loc": "2025-08-23",
-                    # 订单发货时间 (本地时间) [原字段 'shipment_date']
-                    "shipment_time_loc": "2025-08-23T23:48:09-07:00",
-                    # 订单更新时间 (时间戳) [原字段 'last_updated_time']
-                    "update_time_ts": 1756248908,
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': '操作成功',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页返回条数
+                    'response_count': 1,
+                    # 匹配总条数
+                    'total_count': 1,
+                    # 订单商品明细
+                    'data': [
+                        {
+                            # 领星店铺ID。
+                            'sid': 91001,
+                            # 亚马逊订单编号。
+                            'amazon_order_id': '000-0000000-0000039',
+                            # 卖家提供的订单编号。
+                            'merchant_order_id': '000-0000000-0000039',
+                            # 配送方式 ("Amazon" [AFN] 或 "Merchant" [MFN])。
+                            'fulfillment_channel': 'Amazon',
+                            # 销售渠道 (如: "Amazon.com")。
+                            'sales_channel': 'Amazon.com',
+                            # 销售子渠道 (CBA/WBA)。 [原字段 'order_channel']
+                            'sales_sub_channel': '',
+                            # 订单配送服务级别。 [原字段 'ship_service_level']
+                            'shipment_service': 'Standard',
+                            # 是否为 B2B 订单，以字符串表示。 [原字段 'is_business_order']
+                            'is_b2b_order': 'false',
+                            # 订单状态。
+                            'order_status': 'Shipped',
+                            # 订单商品状态。 [原字段 'item_status']
+                            'order_item_status': 'Shipped',
+                            # 商品ASIN。
+                            'asin': 'A0AAAAAABP',
+                            # 亚马逊SKU。 [原字段 'sku']
+                            'msku': '000-0-AAA-AA-00AA-0A0A-AA-ABN',
+                            # 领星产品ID。 [原字段 'pid']
+                            'lsku_id': 82002,
+                            # 本地SKU。 [原字段 'local_sku']
+                            'lsku': '000-0-AAA-AA-00AA-0A0A-AA-ABN',
+                            # 领星产品名称。 [原字段 'local_name']
+                            'product_name': '示例本地商品 3',
+                            # 商品标题。 [原字段 'product_name']
+                            'title': '示例亚马逊商品 1',
+                            # 商品链接。 [原字段 'url']
+                            'asin_url': '',
+                            # 本条订单商品明细的购买件数，不是整单件数。 [原字段 'quantity']
+                            'order_qty': 1,
+                            # 买家为本条订单商品支付的金额。 [原字段 'item_price']
+                            'sales_amt': 29.98,
+                            # 买家为本条订单商品支付的税费。 [原字段 'item_tax']
+                            'sales_tax_amt': 1.71,
+                            # 买家支付运费金额。 [原字段 'shipping_price']
+                            'shipping_credits_amt': 0.0,
+                            # 买家支付运费税费。 [原字段 'shipping_tax']
+                            'shipping_credits_tax_amt': 0.0,
+                            # 买家支付礼品包装费金额。 [原字段 'gift_wrap_price']
+                            'giftwrap_credits_amt': 0.0,
+                            # 买家支付礼品包装费税费。 [原字段 'gift_wrap_tax']
+                            'giftwrap_credits_tax_amt': 0.0,
+                            # 卖家商品促销折扣金额。 [原字段 'item_promotion_discount']
+                            'promotion_discount_amt': 0.0,
+                            # 卖家商品运费折扣金额。 [原字段 'ship_promotion_discount']
+                            'shipping_discount_amt': 0.0,
+                            # 本条订单商品对应的促销标识，保留领星字符串。 [原字段 'promotion_ids']
+                            'promotion_labels': '',
+                            # 货币代码。 [原字段 'currency']
+                            'currency_code': 'USD',
+                            # 买家国家代码。 [原字段 'ship_country']
+                            'buyer_country_code': 'US',
+                            # 买家州/省。 [原字段 'ship_state']
+                            'buyer_state': '',
+                            # 买家城市。 [原字段 'ship_city']
+                            'buyer_city': '',
+                            # 买家邮编。 [原字段 'ship_postal_code']
+                            'buyer_postcode': '',
+                            # 下单时间（UTC）。 [原字段 'purchase_date']
+                            'purchase_time_utc': '2026-10-12T17:10:29+00:00',
+                            # 下单时间（店铺当地时间）。 [原字段 'purchase_date_local']
+                            'purchase_time_loc': '2026-10-12 10:10:29',
+                            # 下单日期（店铺当地日期）。 [原字段 'purchase_date_locale']
+                            'purchase_date_loc': '2026-10-12',
+                            # 发货时间，保留领星返回的时区偏移。 [原字段 'shipment_date']
+                            'shipment_time_loc': '2026-10-20T10:54:34-07:00',
+                            # 订单更新时间（Unix 秒时间戳）。 [原字段 'last_updated_time']
+                            'update_time_ts': 1792518884,
+                        },
+                    ],
+                }
         """
         url = route.ORDERS
         # 解析并验证参数
@@ -166,6 +182,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.Orders.model_validate(data)
 
+    # . FBA Orders -------------------------------------------------------------------------------------------------------------
     async def FbaOrders(
         self,
         sid: int,
@@ -176,117 +193,132 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaOrders:
-        """查询亚马逊FBA源订单
+        """按领星店铺和日期范围查询亚马逊 FBA 订单的货件商品明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-FBA订单](https://apidoc.lingxing.com/#/docs/SourceData/FbaOrders)
-        - 对应亚马逊 'Amazon-Fulfilled Shipments Report' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - FBA 订单](https://apidoc.lingxing.com/new/api-docs/SourceData/FbaOrders/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param date_type `<'int/None'>`: 日期类型, 默认 `None` (使用: 1)
+        Args:
+            sid (int): 领星店铺 ID。
+            start_date (str | date | datetime): 按 date_type 筛选的开始日期，包含当天；发送格式为 YYYY-MM-DD。
+            end_date (str | date | datetime): 按 date_type 筛选的结束日期，不包含当天；发送格式为 YYYY-MM-DD。
+            date_type (int | None): 1 为下单日期，2 为配送日期；不传时由领星默认按 1 查询。
+            offset (int | None): 分页偏移量，不传时领星默认 0。
+            length (int | None): 每页请求的记录数，不传时领星默认 1000；翻页时建议固定页长。返回零行不代表匹配总数为零。
 
-            - `1`: 下单日期
-            - `2`: 配送日期
+        Returns:
+            source.schema.FbaOrders: 本页货件商品明细、返回条数和匹配总条数。
 
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaOrders'>`: 返回查询到的亚马逊FBA源订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Examples:
+            按下单日期查询 FBA 订单。示例使用脱敏店铺与响应。
+
+            .. code-block:: python
+
+                result = await client.source.FbaOrders(
+                    sid=91001,
+                    start_date='2026-10-12',
+                    end_date='2026-10-13',
+                    date_type=1,
+                    offset=0,
+                    length=1000,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 亚马逊订单编号
-                    "amazon_order_id": "114-*******-*******",
-                    # 亚马逊订单商品编号
-                    "amazon_order_item_id": "1367***********",
-                    # 配送方式 (AFN 或 MFN)
-                    "fulfillment_channel": "AFN",
-                    # 亚马逊货件编号
-                    "shipment_id": "Bqy******",
-                    # 亚马逊货件商品编号
-                    "shipment_item_id": "DLXY*********",
-                    # 订单配送服务级别 [原字段 'ship_service_level']
-                    "shipment_service": "Expedited",
-                    # 承运商代码 [原字段 'carrier']
-                    "shipment_carrier": "AMZN_US",
-                    # 追踪单号
-                    "tracking_number": "TBA************",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # 发货商品数量 [原字段 'quantity_shipped']
-                    "shipped_qty": 1,
-                    # 商品销售金额 [原字段 'item_price']
-                    "sales_amt": 34.98,
-                    # 商品销售金额税费 [原字段 'item_tax']
-                    "sales_tax_amt": 2.54,
-                    # 买家支付运费金额 [原字段 'shipping_price']
-                    "shipping_credits_amt": 0.0,
-                    # 买家支付运费税费 [原字段 'shipping_tax']
-                    "shipping_credits_tax_amt": 0.0,
-                    # 买家支付礼品包装费金额 [原字段 'gift_wrap_price']
-                    "giftwrap_credits_amt": 0.0,
-                    # 买家支付礼品包装费税费 [原字段 'gift_wrap_tax']
-                    "giftwrap_credits_tax_amt": 0.0,
-                    # 卖家商品促销折扣金额 [原字段 'item_promotion_discount']
-                    "promotion_discount_amt": 0.0,
-                    # 卖家商品运费折扣金额 [原字段 'ship_promotion_discount']
-                    "shipping_discount_amt": 0.0,
-                    # 亚马逊积分抵付款金额 (日本站) [原字段 'points_granted']
-                    "points_discount_amt": 0.0,
-                    # 货币代码 [原字段 'currency']
-                    "currency_code": "USD",
-                    # 买家国家代码 [原字段 'ship_country']
-                    "buyer_country_code": "US",
-                    # 买家州/省 [原字段 'ship_state']
-                    "buyer_state": "NC",
-                    # 买家城市 [原字段 'ship_city']
-                    "buyer_city": "RALEIGH",
-                    # 买家地址 [原字段 'ship_address_1']
-                    "buyer_address": "",
-                    # 买家邮编 [原字段 'ship_postal_code']
-                    "buyer_postcode": "27614-9689",
-                    # 买家名称
-                    "buyer_name": "",
-                    # 买家邮箱
-                    "buyer_email": "****@marketplace.amazon.com",
-                    # 买家电话 [原字段 'buyer_phone_number']
-                    "buyer_phone": "",
-                    # 收件人名称
-                    "recipient_name": "",
-                    # 订单购买时间 (UTC时间) [原字段 'purchase_date']
-                    "purchase_time_utc": "2025-08-17T12:39:08+00:00",
-                    # 订单支付时间 (UTC时间) [原字段 'payments_date']
-                    "payments_time_utc": "2025-08-18T09:09:35+00:00",
-                    # 订单发货时间 (UTC时间) [原字段 'shipment_date']
-                    "shipment_time_utc": "2025-08-18T08:11:52+00:00",
-                    # 预计送达时间 (UTC时间) [原字段 'estimated_arrival_date']
-                    "estimated_arrival_time_utc": "2025-08-19T03:00:00+00:00",
-                    # 报告数据时间 (UTC时间) [原字段 'reporting_date']
-                    "report_time_utc": "2025-08-18T09:12:04+00:00",
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': '操作成功',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页返回条数
+                    'response_count': 1,
+                    # 匹配总条数
+                    'total_count': 1,
+                    # 本页货件商品明细
+                    'data': [
+                        {
+                            # 亚马逊订单编号。
+                            'amazon_order_id': '000-0000000-0000039',
+                            # 亚马逊订单商品编号。
+                            'amazon_order_item_id': '000000000000038',
+                            # 配送方式 (AFN 或 MFN)。
+                            'fulfillment_channel': 'AFN',
+                            # 亚马逊货件编号。
+                            'shipment_id': 'Aaa0AAa1n',
+                            # 亚马逊货件商品编号。
+                            'shipment_item_id': 'AaaA0a0AA00bO',
+                            # 订单配送服务级别。 [原字段 'ship_service_level']
+                            'shipment_service': 'Standard',
+                            # 承运商代码。 [原字段 'carrier']
+                            'shipment_carrier': 'AMZN_US',
+                            # 追踪单号。
+                            'tracking_number': 'AAA000000000039',
+                            # 亚马逊SKU。 [原字段 'sku']
+                            'msku': '000-0-AAA-AA-00AA-0A0A-AA-ABM',
+                            # 商品标题。 [原字段 'product_name']
+                            'title': '示例亚马逊商品 1',
+                            # 本条货件商品的发货件数。 [原字段 'quantity_shipped']
+                            'shipped_qty': 1,
+                            # 商品销售金额。 [原字段 'item_price']
+                            'sales_amt': 29.98,
+                            # 商品销售金额税费。 [原字段 'item_tax']
+                            'sales_tax_amt': 1.71,
+                            # 买家支付运费金额。 [原字段 'shipping_price']
+                            'shipping_credits_amt': 0.0,
+                            # 买家支付运费税费。 [原字段 'shipping_tax']
+                            'shipping_credits_tax_amt': 0.0,
+                            # 买家支付礼品包装费金额。 [原字段 'gift_wrap_price']
+                            'giftwrap_credits_amt': 0.0,
+                            # 买家支付礼品包装费税费。 [原字段 'gift_wrap_tax']
+                            'giftwrap_credits_tax_amt': 0.0,
+                            # 卖家商品促销折扣金额。 [原字段 'item_promotion_discount']
+                            'promotion_discount_amt': 0.0,
+                            # 卖家商品运费折扣金额。 [原字段 'ship_promotion_discount']
+                            'shipping_discount_amt': 0.0,
+                            # 日本站积分字段。 [原字段 'points_granted']
+                            'points_discount_amt': 0.0,
+                            # 货币代码。 [原字段 'currency']
+                            'currency_code': 'USD',
+                            # 收件人名称。
+                            'recipient_name': '',
+                            # 收件联系电话 [原字段 'ship_phone_number']
+                            'recipient_phone': '',
+                            # 收件国家代码。 [原字段 'ship_country']
+                            'recipient_country_code': 'US',
+                            # 收件州/省。 [原字段 'ship_state']
+                            'recipient_state': '',
+                            # 收件城市。 [原字段 'ship_city']
+                            'recipient_city': '',
+                            # 收件地址第一行。 [原字段 'ship_address_1']
+                            'recipient_address1': '',
+                            # 收件邮编。 [原字段 'ship_postal_code']
+                            'recipient_postcode': '',
+                            # 买家名称。
+                            'buyer_name': '',
+                            # 买家邮箱。
+                            'buyer_email': '',
+                            # 买家电话。 [原字段 'buyer_phone_number']
+                            'buyer_phone': '',
+                            # 订单购买时间 (UTC时间)。 [原字段 'purchase_date']
+                            'purchase_time_utc': '2026-10-12T17:10:28+00:00',
+                            # 订单支付时间 (UTC时间)。 [原字段 'payments_date']
+                            'payments_time_utc': '2026-10-20T17:54:34+00:00',
+                            # 订单发货时间 (UTC时间)。 [原字段 'shipment_date']
+                            'shipment_time_utc': '2026-10-20T17:54:34+00:00',
+                            # 预计送达时间 (UTC时间)。 [原字段 'estimated_arrival_date']
+                            'estimated_arrival_time_utc': '2026-10-26T03:00:00+00:00',
+                            # 报告数据时间 (UTC时间)。 [原字段 'reporting_date']
+                            'report_time_utc': '2026-10-20T20:54:41+00:00',
+                        },
+                    ],
+                }
         """
         url = route.FBA_ORDERS
         # 解析并验证参数
@@ -299,7 +331,7 @@ class SourceAPI(BaseAPI):
             "length": length,
         }
         try:
-            p = param.Orders.model_validate(args)
+            p = param.FbaOrders.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -307,6 +339,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaOrders.model_validate(data)
 
+    # . FBA Replacement Orders -------------------------------------------------------------------------------------------------
     async def FbaReplacementOrders(
         self,
         sid: int,
@@ -316,68 +349,84 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaReplacementOrders:
-        """查询亚马逊FBA换货源订单
+        """按领星店铺和日期范围查询亚马逊 FBA 换货商品明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-FBA换货订单](https://apidoc.lingxing.com/#/docs/SourceData/fbaExchangeOrderList)
-        - 对应亚马逊 'Replacements Report' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - FBA 换货订单](https://apidoc.lingxing.com/new/api-docs/SourceData/fbaExchangeOrderList/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaReplacementOrders'>`: 返回查询到的亚马逊FBA换货订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Args:
+            sid (int): 领星店铺 ID。
+            start_date (str | date | datetime): 开始日期，包含当天；发送格式为 YYYY-MM-DD。
+            end_date (str | date | datetime): 结束日期，不包含当天；发送格式为 YYYY-MM-DD。
+            offset (int | None): 分页偏移量，不传时领星默认 0。
+            length (int | None): 每页请求的记录数，不传时领星默认 1000。
+
+        Returns:
+            source.schema.FbaReplacementOrders: 本页换货商品明细、返回条数和匹配总条数。
+
+        Examples:
+            按日期范围查询 FBA 换货。下方只展示首条明细，保留领星返回的总数和本页条数。
+
+            .. code-block:: python
+
+                result = await client.source.FbaReplacementOrders(
+                    sid=91002,
+                    start_date='2025-11-27',
+                    end_date='2026-11-27',
+                    offset=0,
+                    length=3,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 9857,
-                    # 订单唯一哈希值 (不是唯一键)
-                    "order_hash": "26f96f**************************",
-                    # 原始亚马逊订单编号 [原字段 'original_amazon_order_id']
-                    "amazon_order_id": "113-*******-*******",
-                    # 原始亚马逊配送中心代码 [原字段 'original_fulfillment_center_id']
-                    "fulfillment_center_id": "SBD6",
-                    # 换货商品ASIN
-                    "asin": "B0D*******",
-                    # 换货商品SKU [原字段 'seller_sku']
-                    "msku": "SKU*********",
-                    # 换货亚马逊订单编号
-                    "replacement_amazon_order_id": "113-*******-*******",
-                    # 换货亚马逊配送中心代码 [原字段 'fulfillment_center_id']
-                    "replacement_fulfillment_center_id": "SBD6",
-                    # 换货数量 [原字段 'quantity']
-                    "replacement_qty": 1,
-                    # 换货原因代码
-                    "replacement_reason_code": 2,
-                    # 换货原因描述 [原字段 'replacement_reason_msg']
-                    "replacement_reason_desc": "Defective(存在缺陷)",
-                    # 换货时间 (UTC时间) [原字段 'shipment_date']
-                    "replacement_time_utc": "2025-08-25 17:00:00",
-                    # 数据同步时间 (时间戳) [原字段 'sync_time']
-                    "sync_time_ts": -210424147,
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': '操作成功',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页返回条数
+                    'response_count': 3,
+                    # 匹配总条数
+                    'total_count': 574,
+                    # 本页换货商品明细
+                    'data': [
+                        {
+                            # 领星店铺ID。
+                            'sid': 91002,
+                            # 订单哈希值，不是唯一键。
+                            'order_hash': '0aaaaaa0a0a0a000aaaaa0a00a000039',
+                            # 原始亚马逊订单编号。
+                            'original_amazon_order_id': '000-0000000-0000042',
+                            # 原始亚马逊配送中心代码。
+                            'original_fulfillment_center_id': 'BTR1',
+                            # 换货亚马逊订单编号。
+                            'replacement_amazon_order_id': '000-0000000-0000043',
+                            # 换货亚马逊配送中心代码。 [原字段 'fulfillment_center_id']
+                            'replacement_fulfillment_center_id': 'BTR1',
+                            # 换货商品ASIN。
+                            'asin': 'A00AAAAA1N',
+                            # 换货亚马逊SKU。 [原字段 'seller_sku']
+                            'msku': '000-00-AAAA-AA-00AA-0A0A-AA-ABM',
+                            # 本条商品的换货件数。 [原字段 'quantity']
+                            'replacement_qty': 1,
+                            # 换货原因代码。
+                            'replacement_reason_code': 0,
+                            # 领星返回的换货原因说明。 [原字段 'replacement_reason_msg']
+                            'replacement_reason_desc': 'Other(其他)',
+                            # 换货时间，保留领星原始字符串，不补时区。 [原字段 'shipment_date']
+                            'replacement_time': '2025-11-30 16:00:00',
+                            # 领星返回的数据同步时间戳，数字字符串转整数，不换算单位。 [原字段 'sync_time']
+                            'sync_time_ts': 1635023008,
+                        },
+                    ],
+                }
         """
         url = route.FBA_REPLACEMENT_ORDERS
         # 解析并验证参数
@@ -389,7 +438,7 @@ class SourceAPI(BaseAPI):
             "length": length,
         }
         try:
-            p = param.Orders.model_validate(args)
+            p = param.FbaReplacementOrders.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -397,6 +446,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaReplacementOrders.model_validate(data)
 
+    # . FBA Return Orders ------------------------------------------------------------------------------------------------------
     async def FbaReturnOrders(
         self,
         sid: int,
@@ -407,97 +457,102 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaReturnOrders:
-        """查询亚马逊FBA退货源订单
+        """按领星店铺和日期范围查询亚马逊 FBA 退货订单商品明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-FBA退货订单](https://apidoc.lingxing.com/#/docs/SourceData/RefundOrders)
-        - 对应亚马逊 'FBA Customer Returns' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - FBA 退货订单](https://apidoc.lingxing.com/new/api-docs/SourceData/RefundOrders/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param date_type `<'int/None'>`: 日期类型, 默认 `None` (使用: 1)
+        Args:
+            sid (int): 领星店铺 ID。
+            start_date (str | date | datetime): 按 date_type 筛选的开始日期，包含当天；发送格式为 YYYY-MM-DD。
+            end_date (str | date | datetime): 按 date_type 筛选的结束日期，不包含当天；发送格式为 YYYY-MM-DD。
+            date_type (int | None): 1 按站点退货日期查询，2 按北京时间的更新日期查询；不传时由领星默认按 1 查询。
+            offset (int | None): 分页偏移量，不传时领星默认 0。
+            length (int | None): 每页请求的记录数，不传时领星默认 1000。
 
-            - `1`: 退货日期 (站点时间)
-            - `2`: 更新日期 (北京时间)
+        Returns:
+            source.schema.FbaReturnOrders: 本页退货商品明细、返回条数和匹配总条数。
 
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaReturnOrders'>`: 返回查询到的亚马逊FBA退货源订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Examples:
+            按站点退货日期查询 FBA 退货订单。示例使用脱敏店铺与响应。
+
+            .. code-block:: python
+
+                result = await client.source.FbaReturnOrders(
+                    sid=91001,
+                    start_date='2025-08-03',
+                    end_date='2025-08-10',
+                    date_type=1,
+                    offset=1,
+                    length=1,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 9857,
-                    # 亚马逊订单编号 [原字段 'order_id']
-                    "amazon_order_id": "113-*******-*******",
-                    # 亚马逊配送中心代码
-                    "fulfillment_center_id": "PCW1",
-                    # 退货商品ASIN
-                    "asin": "B0D*******",
-                    # 退货亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 退货领星本地SKU [原字段 'local_sku']
-                    "lsku": "LOCAL********",
-                    # 退货亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 退货商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # 退货商品数量 [原字段 'quantity']
-                    "return_qty": 1,
-                    # 退货状态 [原字段 'status']
-                    "return_status": "Unit returned to inventory",
-                    # 退货原因 [原字段 'reason']
-                    "return_reason": "UNDELIVERABLE_UNKNOWN",
-                    # 退货备注 [原字段 'remark']
-                    "return_note": "",
-                    # 退货处置结果 [原字段 'detailed_disposition']
-                    "disposition": "SELLABLE",
-                    # LNP编码号 [原字段 'license_plate_number']
-                    "lpn_number": "LPN***********",
-                    # 买家评论
-                    "customer_comments": "",
-                    # 订单购买时间 (UTC时间) [原字段 'purchase_date']
-                    "purchase_time_utc": "2025-07-09T21:54:01Z",
-                    # 订单购买日期 (本地日期) [原字段 'purchase_date_locale']
-                    "purchase_date_loc": "2025-07-09",
-                    # 退货时间 (UTC时间) [原字段 'return_date']
-                    "return_time_utc": "2025-08-07T01:57:29+01:00",
-                    # 退货日期 (本地日期) [原字段 'return_date_locale']
-                    "return_date_loc": "2025-08-06",
-                    # 数据最后修改时间 (北京时间) [原字段 'gmt_modified']
-                    "update_time_cnt": "2025-08-07 13:04:59",
-                    # 退货标签 [原字段 'tag']
-                    "tags": [
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': '操作成功',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页返回条数
+                    'response_count': 1,
+                    # 匹配总条数
+                    'total_count': 11,
+                    # 本页退货商品明细
+                    'data': [
                         {
-                            # 标签名称
-                            "tag_name": "尺码问题",
-                            # 标签颜色
-                            "tag_color": "#FF0000",
+                            # 领星店铺ID。
+                            'sid': 91001,
+                            # 亚马逊订单编号。 [原字段 'order_id']
+                            'amazon_order_id': '000-0000000-0000041',
+                            # 亚马逊配送中心代码。
+                            'fulfillment_center_id': 'PCW1',
+                            # 退货商品ASIN。
+                            'asin': 'A0A0A00ABM',
+                            # 退货亚马逊SKU。 [原字段 'sku']
+                            'msku': '000-00-AAAA-AA-00AA-0A0A-AA-ABM',
+                            # 退货领星本地SKU。 [原字段 'local_sku']
+                            'lsku': '000-00-AAAA-AA-00AA-0A0A-AA-ABM',
+                            # 退货亚马逊FNSKU。
+                            'fnsku': 'A000000ABO',
+                            # 退货商品标题。 [原字段 'product_name']
+                            'title': '示例亚马逊商品 1',
+                            # 本条商品明细的退货件数。 [原字段 'quantity']
+                            'return_qty': 1,
+                            # 退货状态。 [原字段 'status']
+                            'return_status': 'Unit returned to inventory',
+                            # 退货原因。 [原字段 'reason']
+                            'return_reason': 'UNDELIVERABLE_UNKNOWN',
+                            # 退回商品的库存状态分类，不是退货流程状态。 [原字段 'detailed_disposition']
+                            'disposition': 'SELLABLE',
+                            # 退货商品的 LPN 编号，与业务标签分开。 [原字段 'license_plate_number']
+                            'lpn_number': 'AAAAA000000038',
+                            # 退货备注。 [原字段 'remark']
+                            'return_note': '',
+                            # 买家评论。
+                            'customer_comments': '',
+                            # 退货标签。 [原字段 'tag']
+                            'tags': [],
+                            # 订单购买时间 (UTC时间)。 [原字段 'purchase_date']
+                            'purchase_time_utc': '2025-07-09T21:54:01Z',
+                            # 订单购买日期 (本地日期)。 [原字段 'purchase_date_locale']
+                            'purchase_date_loc': '2025-07-09',
+                            # 退货时间，保留领星返回的时区偏移。 [原字段 'return_date']
+                            'return_time': '2025-08-07T01:57:29+01:00',
+                            # 领星单独返回的站点退货日期，不从退货时间换算。 [原字段 'return_date_locale']
+                            'return_date_loc': '2025-08-06',
+                            # 数据最后修改时间 (北京时间)。 [原字段 'gmt_modified']
+                            'update_time_cnt': '2026-10-03 12:44:11',
                         },
-                        ...
                     ],
-                },
-                ...
-            ],
-        }
-        ```
+                }
         """
         url = route.FBA_RETURN_ORDERS
         # 解析并验证参数
@@ -510,7 +565,7 @@ class SourceAPI(BaseAPI):
             "length": length,
         }
         try:
-            p = param.Orders.model_validate(args)
+            p = param.FbaReturnOrders.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -518,6 +573,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaReturnOrders.model_validate(data)
 
+    # . FBA Shipments ----------------------------------------------------------------------------------------------------------
     async def FbaShipments(
         self,
         sid: int,
@@ -527,154 +583,171 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaShipments:
-        """查询亚马逊FBA发货源订单
+        """查询亚马逊 FBA 发货报表明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表—Amazon Fulfilled Shipments v1](https://apidoc.lingxing.com/#/docs/SourceData/v1getAmazonFulfilledShipmentsList)
-        - 对应亚马逊 'Amazon Fulfilled Shipments' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - Amazon Fulfilled Shipments v1](https://apidoc.lingxing.com/new/api-docs/SourceData/v1getAmazonFulfilledShipmentsList/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_time `<'str/date/datetime'>`: 查询发货开始时间 `shipment_time_loc`
-        :param end_time `<'str/date/datetime'>`: 查询发货结束时间 `shipment_time_loc`
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaShipments'>`: 返回查询到的亚马逊FBA发货源订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Args:
+            sid (int): 领星店铺 ID。
+            start_time (str | datetime.date | datetime.datetime): 发货开始时间，按站点当地时间填写；只传日期时用当天 00:00:00。
+            end_time (str | datetime.date | datetime.datetime): 发货结束时间，按站点当地时间填写；查到当天结束时请传具体时刻。
+            offset (int | None): 分页偏移量；翻页时保持页长一致。
+            length (int | None): 每页请求的记录数。
+
+        Returns:
+            source.schema.FbaShipments: FBA 发货明细、本次返回条数和匹配总数。
+
+        Examples:
+            按店铺和发货时间查询。下方输出只展示一条发货明细，计数保留原值。
+
+            .. code-block:: python
+
+                result = await client.source.FbaShipments(
+                    sid=90001,
+                    start_time='2026-10-20 00:00:00',
+                    end_time='2026-10-27 00:00:00',
+                    length=4,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 亚马逊订单编号
-                    "amazon_order_id": "114-*******-*******",
-                    # 亚马逊订单商品编号
-                    "amazon_order_item_id": "1373***********",
-                    # 商家订单编号
-                    "merchant_order_id": "",
-                    # 商家订单商品编号
-                    "merchant_order_item_id": "",
-                    # 销售渠道 (如: "amazon.com")
-                    "sales_channel": "amazon.com",
-                    # 配送方式 (AFN 或 MFN)
-                    "fulfillment_channel": "AFN",
-                    # 亚马逊配送中心代码
-                    "fulfillment_center_id": "AFW1",
-                    # 亚马逊货件编号
-                    "shipment_id": "BB3******",
-                    # 亚马逊货件商品编号
-                    "shipment_item_id": "D0k**********",
-                    # 订单配送服务级别 [原字段 'ship_service_level']
-                    "shipment_service": "Expedited",
-                    # 承运商代码 [原字段 'carrier']
-                    "shipment_carrier": "AMZN_US",
-                    # 追踪单号
-                    "tracking_number": "TBA3***********",
-                    # 亚马逊SKU
-                    "msku": "SKU*********",
-                    # 领星本地SKU [原字段 'local_sku']
-                    "lsku": "LOCAL********",
-                    # 领星产品名称 [原字段 'local_name']
-                    "product_name": "JBL",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # 发货商品数量 [原字段 'quantity_shipped']
-                    "shipped_qty": 1,
-                    # 商品销售金额 [原字段 'item_price']
-                    "sales_amt": 27.98,
-                    # 商品销售金额税费 [原字段 'item_tax']
-                    "sales_tax_amt": 1.89,
-                    # 买家支付运费金额 [原字段 'shipping_price']
-                    "shipping_credits_amt": 0.0,
-                    # 买家支付运费税费 [原字段 'shipping_tax']
-                    "shipping_credits_tax_amt": 0.0,
-                    # 买家支付礼品包装费金额 [原字段 'gift_wrap_price']
-                    "giftwrap_credits_amt": 0.0,
-                    # 买家支付礼品包装费税费 [原字段 'gift_wrap_tax']
-                    "giftwrap_credits_tax_amt": 0.0,
-                    # 卖家商品促销折扣金额 [原字段 'item_promotion_discount']
-                    "promotion_discount_amt": 0.0,
-                    # 卖家商品运费折扣金额 [原字段 'ship_promotion_discount']
-                    "shipping_discount_amt": 0.0,
-                    # 亚马逊积分抵付款金额 (日本站) [原字段 'points_granted']
-                    "points_discount_amt": 0.0,
-                    # 货币代码 [原字段 'currency']
-                    "currency_code": "USD",
-                    # 买家国家代码 [原字段 'ship_country']
-                    "buyer_country_code": "US",
-                    # 买家州/省 [原字段 'ship_state']
-                    "buyer_state": "TX",
-                    # 买家城市 [原字段 'ship_city']
-                    "buyer_city": "KENDALIA",
-                    # 买家地址1 [原字段 'ship_address_1']
-                    "buyer_address1": "",
-                    # 买家地址2 [原字段 'ship_address_2']
-                    "buyer_address2": "",
-                    # 买家地址3 [原字段 'ship_address_3']
-                    "buyer_address3": "",
-                    # 买家邮编 [原字段 'ship_postal_code']
-                    "buyer_postcode": "78027-1803",
-                    # 买家名称
-                    "buyer_name": "",
-                    # 买家邮箱
-                    "buyer_email": "b589v2l553nyyh2@marketplace.amazon.com",
-                    # 买家电话 [原字段 'buyer_phone_number']
-                    "buyer_phone": "",
-                    # 收件人名称
-                    "recipient_name": "",
-                    # 账单国家代码 [原字段 'bill_country']
-                    "billing_country_code": "",
-                    # 账单州/省 [原字段 'bill_state']
-                    "billing_state": "",
-                    # 账单城市 [原字段 'bill_city']
-                    "billing_city": "",
-                    # 账单地址1 [原字段 'bill_address_1']
-                    "billing_address1": "",
-                    # 账单地址2 [原字段 'bill_address_2']
-                    "billing_address2": "",
-                    # 账单地址3 [原字段 'bill_address_3']
-                    "billing_address3": "",
-                    # 账单邮编 [原字段 'bill_postal_code']
-                    "billing_postcode": "",
-                    # 订单购买时间 (UTC时间) [原字段 'purchase_date']
-                    "purchase_time_utc": "2025-08-25T18:21:12+00:00",
-                    # 订单购买日期 (本地时间) [原字段 'purchase_date_locale']
-                    "purchase_time_loc": "2025-08-25T11:21:12-07:00",
-                    # 订单付款时间 (UTC时间) [原字段 'payments_date']
-                    "payments_time_utc": "2025-08-26T04:20:05+00:00",
-                    # 订单付款时间 (本地时间) [原字段 'payments_date_locale']
-                    "payments_time_loc": "2025-08-25T21:20:05-07:00",
-                    # 订单发货时间 (UTC时间) [原字段 'shipment_date']
-                    "shipment_time_utc": "2025-08-26T04:20:05+00:00",
-                    # 订单发货时间 (本地时间) [原字段 'shipment_date_locale']
-                    "shipment_time_loc": "2025-08-25T21:20:05-07:00",
-                    # 预计送达时间 (UTC时间) [原字段 'estimated_arrival_date']
-                    "estimated_arrival_time_utc": "2025-08-27T03:00:00+00:00",
-                    # 预计送达日期 (本地日期) [原字段 'estimated_arrival_date_locale']
-                    "estimated_arrival_date_loc": "2025-08-26",
-                    # 报告数据时间 (UTC时间) [原字段 'reporting_date']
-                    "report_time_utc": "2025-08-26T07:20:13+00:00",
-                    # 报告数据时间 (本地时间) [原字段 'reporting_date_locale']
-                    "report_time_loc": "2025-08-26T00:20:13-07:00",
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    "code": 0,
+                    # 响应消息
+                    "message": '操作成功',
+                    # 错误明细
+                    "errors": [],
+                    # 请求 ID
+                    "request_id": '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    "response_time": '2001-05-07 05:14:42',
+                    # 本次返回条数
+                    "response_count": 2,
+                    # 匹配总数
+                    "total_count": 2,
+                    # FBA 发货明细
+                    "data": [
+                        {
+                            # 领星店铺 ID
+                            "sid": 90001,
+                            # 亚马逊订单编号
+                            "amazon_order_id": '000-0000000-0000001',
+                            # 亚马逊订单商品编号
+                            "amazon_order_item_id": '000000000000002',
+                            # 商家订单编号
+                            "merchant_order_id": '',
+                            # 商家订单商品编号
+                            "merchant_order_item_id": '',
+                            # 销售渠道 (如: "amazon.com")
+                            "sales_channel": 'amazon.com',
+                            # 配送方式 (AFN 或 MFN)
+                            "fulfillment_channel": 'AFN',
+                            # 亚马逊配送中心代码
+                            "fulfillment_center_id": 'ATL2',
+                            # 亚马逊货件编号
+                            "shipment_id": 'AaA0aA00c',
+                            # 亚马逊货件商品编号
+                            "shipment_item_id": 'AAaaa00aAA0aB',
+                            # 订单配送服务级别
+                            "shipment_service": 'Standard',
+                            # 承运商代码
+                            "shipment_carrier": 'USPS',
+                            # 追踪单号
+                            "tracking_number": '0000000000000000000001',
+                            # 亚马逊 SKU
+                            "msku": '000-0-AAA-AA-00AA-0A0A-AA-AAB',
+                            # 领星本地 SKU
+                            "lsku": '000-0-AAA-AA-00AA-0A0A-AA-AAB',
+                            # 领星产品名称
+                            "product_name": '示例商品 001',
+                            # 商品标题
+                            "title": '示例商品 001',
+                            # 发货商品数量
+                            "shipped_qty": 1,
+                            # 商品销售金额
+                            "sales_amt": 29.98,
+                            # 商品销售金额税费
+                            "sales_tax_amt": 1.57,
+                            # 买家支付运费金额
+                            "shipping_credits_amt": 0.0,
+                            # 买家支付运费税费
+                            "shipping_credits_tax_amt": 0.0,
+                            # 买家支付礼品包装费金额
+                            "giftwrap_credits_amt": 0.0,
+                            # 买家支付礼品包装费税费
+                            "giftwrap_credits_tax_amt": 0.0,
+                            # 卖家商品促销折扣金额
+                            "promotion_discount_amt": 0.0,
+                            # 卖家商品运费折扣金额
+                            "shipping_discount_amt": 0.0,
+                            # 亚马逊积分抵付款金额 (日本站)
+                            "points_discount_amt": 0.0,
+                            # 货币代码
+                            "currency_code": 'USD',
+                            # 收件人名称
+                            "recipient_name": '',
+                            # 收件联系电话
+                            "recipient_phone": '',
+                            # 收件国家代码
+                            "recipient_country_code": '',
+                            # 收件州/省
+                            "recipient_state": '',
+                            # 收件城市
+                            "recipient_city": '',
+                            # 收件地址1
+                            "recipient_address1": '',
+                            # 收件地址2
+                            "recipient_address2": '',
+                            # 收件地址3
+                            "recipient_address3": '',
+                            # 收件邮编
+                            "recipient_postcode": '',
+                            # 买家名称
+                            "buyer_name": '',
+                            # 买家邮箱
+                            "buyer_email": '',
+                            # 买家电话
+                            "buyer_phone": '',
+                            # 账单国家代码
+                            "billing_country_code": '',
+                            # 账单州/省
+                            "billing_state": '',
+                            # 账单城市
+                            "billing_city": '',
+                            # 账单地址1
+                            "billing_address1": '',
+                            # 账单地址2
+                            "billing_address2": '',
+                            # 账单地址3
+                            "billing_address3": '',
+                            # 账单邮编
+                            "billing_postcode": '',
+                            # 订单购买时间 (UTC时间)
+                            "purchase_time_utc": '2026-10-16T14:06:41+00:00',
+                            # 订单购买时间（站点时间）
+                            "purchase_time_loc": '2026-10-16T07:06:41-07:00',
+                            # 订单付款时间 (UTC时间)
+                            "payments_time_utc": '2026-10-23T21:58:46+00:00',
+                            # 订单付款时间（站点时间）
+                            "payments_time_loc": '2026-10-23T14:58:46-07:00',
+                            # 发货时间（UTC）
+                            "shipment_time_utc": '2026-10-23T21:05:45+00:00',
+                            # 订单发货时间（站点时间）
+                            "shipment_time_loc": '2026-10-23T14:05:45-07:00',
+                            # 预计送达时间（UTC）
+                            "estimated_arrival_time_utc": '2026-10-27T03:00:00+00:00',
+                            # 预计送达日期（站点当地日期）
+                            "estimated_arrival_date_loc": '2026-10-26',
+                            # 报告数据时间 (UTC时间)
+                            "report_time_utc": '2026-10-23T22:05:51+00:00',
+                            # 报告数据时间（站点时间）
+                            "report_time_loc": '2026-10-23T15:05:51-07:00',
+                        },
+                    ],
+                }
         """
         url = route.FBA_SHIPMENTS_V1
         # 解析并验证参数
@@ -694,6 +767,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaShipments.model_validate(data)
 
+    # . FBM Return Orders ------------------------------------------------------------------------------------------------------
     async def FbmReturnOrders(
         self,
         sid: int,
@@ -704,145 +778,152 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbmReturnOrders:
-        """查询亚马逊FBM退货源订单
+        """查询亚马逊 FBM 退货报表明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-FBM退货订单](https://apidoc.lingxing.com/#/docs/SourceData/fbmReturnOrderList)
-        - 对应亚马逊 'Returns Report' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - FBM退货订单](https://apidoc.lingxing.com/new/api-docs/SourceData/fbmReturnOrderList/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param date_type `<'int/None'>`: 日期类型, 默认 `None` (使用: 1)
+        Args:
+            sid (int): 领星店铺 ID。
+            start_date (str | date | datetime): 按所选日期口径查询，包含开始日，字符串格式为 YYYY-MM-DD。
+            end_date (str | date | datetime): 按所选日期口径查询，不包含结束日，字符串格式为 YYYY-MM-DD。
+            date_type (int | None): 1 按退货日期筛选，2 按下单日期筛选；不传时由领星默认按 1 查询。
+            offset (int | None): 分页偏移量，不传时领星默认 0。
+            length (int | None): 每页请求的记录数，不传时领星默认 1000。
 
-            - `1`: 退货日期
-            - `2`: 下单日期
+        Returns:
+            source.schema.FbmReturnOrders: 本页退货明细和匹配记录总数。
 
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbmReturnOrders'>`: 返回查询到的亚马逊FBM退货源订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+        Examples:
+            按退货日期查询。下方只展示本页首条明细，页内条数和匹配总数仍为完整返回值。
+
+            .. code-block:: python
+
+                result = await client.source.FbmReturnOrders(
+                    sid=95002,
+                    start_date='2025-11-27',
+                    end_date='2026-11-27',
+                    date_type=1,
+                    offset=0,
+                    length=3,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 领星店铺名称
-                    "seller_name": "Store-UK",
-                    # 国家 (中文)
-                    "country": "英国",
-                    # 订单唯一哈希值 (不是唯一键)
-                    "order_hash": "ae6ab186************************",
-                    # 亚马逊订单编号 [原字段 'order_id']
-                    "amazon_order_id": "205-*******-*******",
-                    # 商品ASIN
-                    "asin": "B0C*******",
-                    # 亚马逊SKU [原字段 'seller_sku']
-                    "msku": "SKU*********",
-                    # 领星本地SKU [原字段 'local_sku']
-                    "lsku": "LOCAL********",
-                    # 领星产品名称 [原字段 'local_name']
-                    "product_name": "JBL",
-                    # 品牌名称 [原字段 'brand_title']
-                    "brand": "FastTech",
-                    # 商品标题 [原字段 'item_name']
-                    "title": "Product Title",
-                    # 商品类目 [原字段 'category_title_path']
-                    "category": "",
-                    # 商品 ASIN 链接
-                    "asin_url": "https://www.amazon.co.uk/dp/B0C*******",
-                    # 商品图片链接 [原字段 'pic_url']
-                    "image_url": "https://image.distributetop.com/****.jpg",
-                    # 货币代码
-                    "currency_code": "",
-                    # 订单商品销售金额 [原字段 'order_amount']
-                    "order_amt": 35.57,
-                    # 订单商品退款金额 [原字段 'refunded_amount']
-                    "refund_amt": 0.0,
-                    # 订单商品数量 [原字段 'order_quantity']
-                    "order_qty": 1,
-                    # 退货商品数量 [原字段 'return_quantity']
-                    "return_qty": 1,
-                    # 退货状态
-                    "return_status": "Approved",
-                    # 退货类型
-                    "return_type": "C-Returns",
-                    # 退货原因
-                    "return_reason": "CR-NO_REASON_GIVEN(客户退货-未提供原因)",
-                    # 退货解决方案 [原字段 'resolution']
-                    "return_resolution": "StandardRefund",
-                    # 退货备注 [原字段 'remark']
-                    "return_note": "",
-                    # 退货RMA编号 [原字段 'rma_id']
-                    "rma_number": "DdVn6hR1RRMA",
-                    # 退货RMA提供者 [原字段 'rma_id_provider']
-                    "rma_provider": "",
-                    # 退货承运商 [原字段 'return_carrier']
-                    "carrier": "",
-                    # 退货追踪单号 [原字段 'tracking_id']
-                    "tracking_number": "",
-                    # 发票编号
-                    "invoice_number": "",
-                    # 物流标签类型
-                    "label_type": "AmazonUnPaidLabel",
-                    # 物流标签费用
-                    "label_cost": 0.0,
-                    # 物流标签费用支付方
-                    "label_payer": "Customer",
-                    # 是否为Prime订单 (N: No, Y: Yes)
-                    "is_prime": "N",
-                    # 是否在退货政策内 (N: No, Y: Yes) [原字段 'in_policy']
-                    "is_within_policy": "Y",
-                    # 是否是A-to-Z索赔订单 (N: No, Y: Yes) [原字段 'a_to_z_claim']
-                    "is_a_to_z_claim": "N",
-                    # Safe-T索赔ID
-                    "safet_claim_id": "",
-                    # Safe-T索赔原因 [原字段 'safet_action_reason']
-                    "safet_claim_reason": "",
-                    # Safe-T索赔状态
-                    "safet_claim_state": "",
-                    # Safe-T索赔赔付金额 [原字段 'safet_claim_reimbursement_amount']
-                    "safet_claim_reimbursement_amt": 0.0,
-                    # Safe-T索赔时间 [原字段 'safet_claim_creation_time']
-                    "safet_claim_time": "",
-                    # 购买日期
-                    "order_date": "2024-07-27",
-                    # 退货日期
-                    "return_date": "2024-08-12",
-                    # 退货送达日期
-                    "return_delivery_date": "2024-08-14",
-                    # 数据同步时间 (时间戳) [原字段 'sync_time']
-                    "sync_time_ts": 0,
-                    # 退货标签 [原字段 'tag_type_ids']
-                    "tags": [
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': '操作成功',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页返回条数
+                    'response_count': 2,
+                    # 匹配总条数
+                    'total_count': 2,
+                    # 本页退货明细
+                    'data': [
                         {
-                            # 标签名称
-                            "tag_name": "尺码问题",
-                            # 标签颜色
-                            "tag_color": "#FF0000",
+                            # 领星店铺 ID。
+                            'sid': 95002,
+                            # 领星店铺名称。
+                            'seller_name': '示例店铺 95002',
+                            # 店铺所在国家名称，不是国家代码。
+                            'country': '美国',
+                            # 亚马逊订单编号 [原字段 'order_id']
+                            'amazon_order_id': '000-0000000-0000001',
+                            # 领星 FBM 退货记录 ID，不是亚马逊订单号；本接口不支持用此 ID 筛选，也不保证全局唯一 [原字段 'id']
+                            'return_record_id': 100000000000,
+                            # 领星返回的订单哈希值，不作为全局唯一键。
+                            'order_hash': 'a0aa0a0aa0000a0000a0a00aa0a0aa0c',
+                            # 是否为 Prime 订单；Y 表示是，N 表示否。
+                            'is_prime': 'N',
+                            # 商品ASIN。
+                            'asin': 'A0A0AAAAAB',
+                            # 亚马逊SKU [原字段 'seller_sku']
+                            'msku': '000-00-AA-00-0A0A-AB',
+                            # 领星本地SKU [原字段 'local_sku']
+                            'lsku': '000-00-AA-00-0A0A-AB',
+                            # 领星产品名称 [原字段 'local_name']
+                            'product_name': '示例商品 001',
+                            # 品牌名称 [原字段 'brand_title']
+                            'brand': '示例品牌 001',
+                            # 亚马逊商品标题 [原字段 'item_name']
+                            'title': '示例商品标题 001',
+                            # 商品分类路径 [原字段 'category_title_path']
+                            'category': '',
+                            # 亚马逊商品详情页链接。
+                            'asin_url': 'https://product.example.invalid/dp/A0A0AAAAAB',
+                            # 商品图片链接 [原字段 'pic_url']
+                            'image_url': 'https://image.example.invalid/product-001.jpg',
+                            # 原订单的商品数量 [原字段 'order_quantity']
+                            'order_qty': 1,
+                            # 该退货明细的商品数量 [原字段 'return_quantity']
+                            'return_qty': 1,
+                            # 货币代码。
+                            'currency_code': 'USD',
+                            # 领星返回的订单金额 [原字段 'order_amount']
+                            'order_amt': 169.73,
+                            # 领星返回的退款金额 [原字段 'refunded_amount']
+                            'refund_amt': 0.0,
+                            # 发票编号。
+                            'invoice_number': '',
+                            # 退货状态。
+                            'return_status': 'Approved',
+                            # 退货类型。
+                            'return_type': 'C-Returns',
+                            # 退货原因。
+                            'return_reason': 'CR-ORDERED_WRONG_ITEM(客户退货-订购错误商品)',
+                            # 退货解决方案 [原字段 'resolution']
+                            'return_resolution': 'StandardRefund',
+                            # 退货备注 [原字段 'remark']
+                            'return_note': '',
+                            # 退货业务标签列表；SDK 标签对象返回名称和颜色 [原字段 'tag_type_ids']
+                            'tags': [],
+                            # 退货授权编号（RMA） [原字段 'rma_id']
+                            'rma_number': 'AaAA0aaAAAAB',
+                            # 退货授权编号的提供方 [原字段 'rma_id_provider']
+                            'rma_provider': '',
+                            # 退货承运商，不是原订单的配送承运商。
+                            'return_carrier': 'UPS',
+                            # 退货运单跟踪号 [原字段 'tracking_id']
+                            'tracking_number': '0AA000A00000000002',
+                            # 退货面单类型。
+                            'label_type': 'AmazonPrePaidLabel',
+                            # 退货面单费用金额 [原字段 'label_cost']
+                            'label_cost_amt': 16.6,
+                            # 退货面单费用的支付方。
+                            'label_payer': 'Customer',
+                            # 是否在退货政策范围内；Y 表示是，N 表示否 [原字段 'in_policy']
+                            'is_within_policy': 'Y',
+                            # 是否标记 A-to-Z 索赔；Y 表示是，N 表示否 [原字段 'a_to_z_claim']
+                            'is_a_to_z_claim': 'N',
+                            # SAFE-T 索赔编号。
+                            'safet_claim_id': '',
+                            # SAFE-T 索赔原因 [原字段 'safet_action_reason']
+                            'safet_claim_reason': '',
+                            # SAFE-T 索赔状态。
+                            'safet_claim_state': '',
+                            # SAFE-T 索赔赔付金额；领星返回空字符串或 null 时 SDK 输出 0.0，不代表实际赔付为零 [原字段 'safet_claim_reimbursement_amount']
+                            'safet_claim_reimbursement_amt': 0.0,
+                            # SAFE-T 索赔创建时间 [原字段 'safet_claim_creation_time']
+                            'safet_claim_time': '',
+                            # 下单日期，格式为 YYYY-MM-DD。
+                            'order_date': '2026-06-04',
+                            # 退货日期，格式为 YYYY-MM-DD。
+                            'return_date': '2026-06-10',
+                            # 退货包裹送达日期；有值时为 YYYY-MM-DD。
+                            'return_delivery_date': '2026-06-12',
+                            # 领星返回的数据同步时间戳，保留原始整数；0 不作为有效同步日期 [原字段 'sync_time']
+                            'sync_time_ts': 0,
                         },
-                        ...
                     ],
-                },
-                ...
-            ],
-        }
-        ```
+                }
         """
         url = route.FBM_RETURN_ORDERS
         # 解析并验证参数
@@ -855,7 +936,7 @@ class SourceAPI(BaseAPI):
             "length": length,
         }
         try:
-            p = param.Orders.model_validate(args)
+            p = param.FbmReturnOrders.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -864,6 +945,7 @@ class SourceAPI(BaseAPI):
         return schema.FbmReturnOrders.model_validate(data)
 
     # FBA 库存数据 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # . FBA Removal Orders -----------------------------------------------------------------------------------------------------
     async def FbaRemovalOrders(
         self,
         sid: int,
@@ -874,95 +956,103 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaRemovalOrders:
-        """查询亚马逊FBA移除订单
+        """查询亚马逊 FBA 移除订单的商品明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-移除订单(新）](https://apidoc.lingxing.com/#/docs/SourceData/RemovalOrderListNew)
-        - 对应亚马逊 'Fulfillment-Removal Order Detail' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - 移除订单（新）](https://apidoc.lingxing.com/new/api-docs/SourceData/RemovalOrderListNew/)
 
-        ## Notice
-        - 报告为 seller_id 维度, 请求会返回 sid 对应 seller_id 下所有移除订单数据
-        - 同一个 seller_id 授权的店铺任取一个 sid 请求报告数据即可
+        Args:
+            sid (int): 领星店铺 ID。按该店铺对应的亚马逊卖家查询，返回结果可能包含该卖家的其他站点。
+            start_date (str | datetime.date | datetime.datetime): 按 date_type 筛选的开始日期，包含当天。
+            end_date (str | datetime.date | datetime.datetime): 按 date_type 筛选的结束日期，不包含当天。
+            date_type (str): 日期筛选口径。update_date 按数据更新日期（默认），request_date 按移除申请日期。
+            offset (int | None): 分页偏移量。
+            length (int | None): 每页请求的记录数。请勿用 0 请求空页，领星仍可能返回记录。
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param date_type `<'str/None'>`: 日期类型, 默认 `"update_date"`
+        Returns:
+            source.schema.FbaRemovalOrders: 本页移除订单明细、返回条数和匹配总数。
 
-            - `'update_date'`: 数据更新日期
-            - `'request_date'`: 移除请求日期
+        Examples:
+            按数据更新日期查询移除订单。下方输出只展示一条商品明细，计数保留原值。
 
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaRemovalOrders'>`: 返回查询到的亚马逊FBA移除订单结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            "data": [
+            .. code-block:: python
+
+                result = await client.source.FbaRemovalOrders(
+                    sid=90001,
+                    start_date="2026-11-09",
+                    end_date="2026-11-16",
+                    date_type="update_date",
+                    length=2,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 亚马逊卖家ID
-                    "seller_id": "AVI**********",
-                    # 站点区域
-                    "region": "na",
-                    # 站点国家代码
-                    "country_code": "US",
-                    # 移除订单编号 [原字段 'order_id']
-                    "removal_order_id": "IJW*******",
-                    # 移除订单类型 (Return 或 Disposal) [原字段 'order_type']
-                    "removal_order_type": "Return",
-                    # 移除订单状态 [原字段 'order_status']
-                    "removal_order_status": "Completed",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 领星本地SKU [原字段 'local_sku']
-                    "lsku": "LOCAL********",
-                    # 亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 领星产品名称 [原字段 'local_name']
-                    "product_name": "JBL",
-                    # 库存处置结果
-                    "disposition": "Unsellable",
-                    # 移除商品请求数量 [原字段 'requested_quantity']
-                    "requested_qty": 5,
-                    # 取消移除商品数量 [原字段 'cancelled_quantity']
-                    "cancelled_qty": 0,
-                    # 移除处理中商品数量 [原字段 'in_process_quantity']
-                    "processing_qty": 0,
-                    # 已处置商品数量 [原字段 'disposed_quantity']
-                    "disposed_qty": 0,
-                    # 已发货商品数量 [原字段 'shipped_quantity']
-                    "shipped_qty": 5,
-                    # 移除商品费用
-                    "removal_fee": 5.2,
-                    # 货币代码 [原字段 'currency']
-                    "currency_code": "USD",
-                    # 收件地址 [原字段 'address_detail']
-                    "ship_to_address": "Y10062,85756,7480 E Sycamore Park Blvd Tucson,AZ,美国",
-                    # 移除请求时间 [原字段 'request_date']
-                    "request_time": "2025-07-28T12:39:45-03:00",
-                    # 数据更新时间 [原字段 'last_updated_date']
-                    "update_time": "2025-08-11T20:31:38-03:00",
-                },
-                ...
-            ]
-        }
-        ```
+                    # 业务状态码
+                    "code": 0,
+                    # 响应消息
+                    "message": "success",
+                    # 错误明细
+                    "errors": [],
+                    # 请求 ID
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+                    # 响应时间
+                    "response_time": "2001-05-07 05:14:42",
+                    # 本次返回条数
+                    "response_count": 1,
+                    # 匹配总数
+                    "total_count": 1,
+                    # FBA 移除订单商品明细
+                    "data": [
+                        {
+                            # 移除订单归属的领星店铺 ID；0 表示尚未确定归属店铺
+                            "sid": 90002,
+                            # 亚马逊卖家 ID
+                            "seller_id": "AAAA0AAA000AB",
+                            # 站点区域
+                            "region": "na",
+                            # 站点国家代码
+                            "country_code": "CA",
+                            # 亚马逊卖家 SKU
+                            "msku": "000-00-AAAA-AA-00AA-0A0A-AA-AAC",
+                            # 亚马逊 FNSKU
+                            "fnsku": "A000A000A2",
+                            # 领星本地 SKU
+                            "lsku": "000-00-AAAA-AA-00AA-0A0A-AA-AAC",
+                            # 领星商品名称
+                            "product_name": "示例商品 002",
+                            # 被移除库存的属性，例如 Sellable
+                            "disposition": "Sellable",
+                            # 移除订单编号
+                            "removal_order_id": "0A0 1",
+                            # 移除订单类型，例如 Return 或 Disposal
+                            "removal_order_type": "Return",
+                            # 移除订单状态
+                            "removal_order_status": "Completed",
+                            # 提交移除申请的时间，含时区偏移
+                            "request_time": "2026-11-02T20:30:02-06:00",
+                            # 订单最近更新的时间，含时区偏移
+                            "update_time": "2026-11-09T13:15:13-06:00",
+                            # 处理中件数
+                            "processing_qty": 0,
+                            # 已发货件数
+                            "shipped_qty": 1,
+                            # 已处置件数
+                            "disposed_qty": 0,
+                            # 已取消件数
+                            "cancelled_qty": 0,
+                            # 移除申请件数。对账公式：requested_qty = processing_qty + shipped_qty + disposed_qty + cancelled_qty。
+                            "requested_qty": 1,
+                            # 本条移除订单商品明细的总移除费
+                            "removal_fee": 0.36,
+                            # 移除费用的币种代码
+                            "currency_code": "CAD",
+                            # 退回货物的收件地址
+                            "ship_to_address": "",
+                        },
+                    ],
+                }
         """
         url = route.FBA_REMOVAL_ORDERS
         # 解析并验证参数
@@ -983,6 +1073,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaRemovalOrders.model_validate(data)
 
+    # . FBA Removal Shipments --------------------------------------------------------------------------------------------------
     async def FbaRemovalShipments(
         self,
         start_date: str | datetime.date | datetime.datetime,
@@ -993,137 +1084,146 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaRemovalShipments:
-        """查询亚马逊FBA移除货件
+        """查询亚马逊 FBA 移除货件的商品明细。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-移除货件(新）](https://apidoc.lingxing.com/#/docs/SourceData/RemovalShipmentList)
-        - 对应亚马逊 'Fulfillment-Removal Shipment Detail' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - 移除货件（新）](https://apidoc.lingxing.com/new/api-docs/SourceData/RemovalShipmentList/)
 
-        ## Notice
-        - 参数 sid 和 seller_id 为可选参数, 若不传入, 则返回所有授权 seller_id 下的移除货件数据
-        - 报告为 seller_id 维度, 若按 sid 请求则返回对应 seller_id 下所有移除货件数据
-        - 同一个 seller_id 授权的店铺任取一个 sid 请求报告数据即可
+        Args:
+            start_date (str | datetime.date | datetime.datetime): 发货开始日期，包含当天。
+            end_date (str | datetime.date | datetime.datetime): 发货结束日期，不包含当天。
+            sid (int | None): 领星店铺 ID。按该店铺对应的亚马逊卖家查询；与 seller_id 同传时，以 sid 为准。
+            seller_id (str | None): 亚马逊卖家 ID。
+            offset (int | None): 分页偏移量。
+            length (int | None): 每页请求的记录数。请勿用 0 请求空页，领星仍可能返回记录。
 
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param sid `<'int/None'>`: 领星店铺ID, 默认 `None`
-        :param seller_id `<'str/None'>`: 亚马逊卖家ID, 默认 `None`
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaRemovalShipments'>`: 返回查询到的亚马逊FBA移除货件结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            data: [
+        Returns:
+            source.schema.FbaRemovalShipments: 本页移除货件明细、返回条数和匹配总数。
+
+        Examples:
+            按发货日期查询移除货件。下方只展示一条货件明细，计数保留原值。
+
+            .. code-block:: python
+
+                result = await client.source.FbaRemovalShipments(
+                    start_date="2026-11-04",
+                    end_date="2026-11-14",
+                    sid=90003,
+                    seller_id="AAAA0AAA000AD",
+                    length=3,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星站点ID
-                    "mid": 1,
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 站点国家 (中文) [原字段 'marketplace']
-                    "country": "美国",
-                    # 亚马逊卖家ID
-                    "seller_id": "AVI**********",
-                    # 领星店铺帐号名称
-                    "seller_account_name": "Store-NA",
-                    # 店铺信息列表 [原字段 'seller_name']
-                    "sellers": [
+                    # 业务状态码
+                    "code": 0,
+                    # 响应消息
+                    "message": "success",
+                    # 错误明细
+                    "errors": [],
+                    # 请求 ID
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+                    # 响应时间
+                    "response_time": "2001-05-07 05:14:42",
+                    # 本次返回条数
+                    "response_count": 3,
+                    # 匹配总数
+                    "total_count": 3,
+                    # 本页移除货件明细
+                    "data": [
                         {
-                            # 领星站点ID
-                            "mid": 1,
-                            # 领星店铺ID
-                            "sid": 1,
-                            # 领星店铺名称 [原字段 'name']
-                            "seller_name": "Store-NA-US",
-                            # 站点国家 (中文) [原字段 'marketplace']
-                            "country": "美国"
+                            # 领星店铺 ID
+                            "sid": 90004,
+                            # 领星站点 ID
+                            "mid": 2,
+                            # 站点国家名称
+                            "country": "加拿大",
+                            # 亚马逊卖家 ID
+                            "seller_id": "AAAA0AAA000AD",
+                            # 领星店铺帐号名称
+                            "seller_account_name": "示例名称 002",
+                            # 店铺信息列表
+                            "sellers": [
+                                {
+                                    # 领星站点 ID
+                                    "mid": 2,
+                                    # 领星店铺 ID
+                                    "sid": 90004,
+                                    # 领星店铺名称
+                                    "seller_name": "示例名称 002",
+                                    # 站点国家名称
+                                    "country": "加拿大",
+                                },
+                            ],
+                            # 亚马逊 SKU
+                            "msku": "000-00-AAAA-AA-00AA-0A0A-AA-AAB",
+                            # 亚马逊FNSKU
+                            "fnsku": "A000A000AE",
+                            # 商品信息列表
+                            "products": [
+                                {
+                                    # 领星本地 SKU
+                                    "lsku": "000-00-AAAA-AA-00AA-0A0A-AA-AAB",
+                                    # 领星产品名称
+                                    "product_name": "示例名称 003",
+                                },
+                            ],
+                            # 被移除库存的属性，例如 Sellable 或 Unsellable
+                            "disposition": "Sellable",
+                            # 移除订单编号
+                            "removal_order_id": "AA 4",
+                            # 移除订单类型
+                            "removal_order_type": "Return",
+                            # 提交移除申请的时间，含时区偏移
+                            "request_time": "2026-11-02T18:29:14-08:00",
+                            # 货件业务标识，与 uuid_seq 一起识别一条移除货件明细
+                            "uuid": "00a00aaa00aaa00a0aaaaaaa0000a0a2",
+                            # 同一货件业务标识下的明细序号
+                            "uuid_seq": 1,
+                            # 已发货商品数量
+                            "shipped_qty": 1,
+                            # 实际发货时间，含时区偏移
+                            "shipment_time": "2026-11-05T11:29:08-08:00",
+                            # 同一发货时间的 Unix 时间戳，单位为秒
+                            "shipment_time_ts": 1793906948,
+                            # 承运商
+                            "carrier": "AMZL_CA_PREMIUM",
+                            # 运单号
+                            "tracking_number": "AAA000000000004",
+                            # 移除货件的仓库入库单号
+                            "warehouse_inbound_number": "AAA000000000003",
+                            # 移除货件收货地址
+                            "ship_to_address": {
+                                # 国家代码
+                                "country_code": "",
+                                # 州/省
+                                "state": "",
+                                # 城市
+                                "city": "",
+                                # 县/郡
+                                "county": "",
+                                # 区/镇
+                                "district": "",
+                                # 详细地址
+                                "address": "",
+                                # 地址行1
+                                "address_line1": "",
+                                # 地址行2
+                                "address_line2": "",
+                                # 地址行3
+                                "address_line3": "",
+                                # 邮编
+                                "postcode": "",
+                                # 收件人名称
+                                "name": "",
+                                # 收件人电话
+                                "phone": "",
+                            },
                         },
-                        ...
                     ],
-                    # 移除业务标识 (唯一移除货件行) [原字段 'uuid_new']
-                    "uuid": "a644f4d*************************",
-                    # 移除业务标识序号 [原字段 'uuid_num_new']
-                    "uuid_seq": 1,
-                    # 移除货件ID [原字段 'order_id']
-                    "removal_shipment_id": "nIU*******",
-                    # 移除货件类型 [原字段 'removal_order_type']
-                    "removal_shipment_type": "Return",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 商品信息列表 [原字段 'local_info']
-                    "products": [
-                        {
-                            # 领星本地SKU [原字段 'local_sku']
-                            "lsku": "LOCAL********",
-                            # 领星产品名称 [原字段 'local_name']
-                            "product_name": "JBL",
-                        },
-                        ...
-                    ],
-                    # 库存处置结果
-                    "disposition": "Unsellable",
-                    # 已发货商品数量 [原字段 'shipped_quantity']
-                    "shipped_qty": 1,
-                    # 货件成运商
-                    "carrier": "UPS_GR_PL",
-                    # 货件追踪单号
-                    "tracking_number": "1ZA8**************",
-                    # 移除货件的仓库入库单号 [原字段 'overseas_removal_order_no']
-                    "warehouse_inbound_number": "OWR25**********",
-                    # 移除货件收货地址 [原字段 'delivery_info']
-                    "ship_to_address": {
-                        # 国家代码 [原字段 'ship_country']
-                        "country_code": "US",
-                        # 州/省 [原字段 'ship_state']
-                        "state": "AZ",
-                        # 城市 [原字段 'ship_city']
-                        "city": "Tucson",
-                        # 县/郡
-                        "county": "",
-                        # 区/镇
-                        "district": "",
-                        # 详细地址
-                        "address": "Y10062,85756,7480 E Sycamore Park Blvd,Tucson,AZ,US 美国",
-                        # 地址行1
-                        "address_line1": "7480 E Sycamore Park Blvd",
-                        # 地址行2
-                        "address_line2": "",
-                        # 地址行3
-                        "address_line3": "",
-                        # 邮编 [原字段 'ship_postal_code']
-                        "postcode": "85756",
-                        # 收件人名称
-                        "name": "Y10062",
-                        # 收件人电话
-                        "phone": "",
-                    },
-                    # 移除请求时间 [原字段 'request_date']
-                    "request_time": "2025-07-08T07:36:15-07:00",
-                    # 移除发货时间 [原字段 'shipment_date']
-                    "shipment_time": "2025-08-06T09:27:38-07:00",
-                    # 移除发货时间 (时间戳) [原字段 'shipment_date_timestamp']
-                    "shipment_time_ts": 1754497658,
-                },
-                ...
-            ],
-        }
-        ```
+                }
         """
         url = route.FBA_REMOVAL_SHIPMENTS
         # 解析并验证参数
@@ -1144,6 +1244,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaRemovalShipments.model_validate(data)
 
+    # . FBA Inventory ----------------------------------------------------------------------------------------------------------
     async def FbaInventory(
         self,
         sid: int,
@@ -1151,84 +1252,96 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaInventory:
-        """查询亚马逊FBA库存源数据
+        """查询指定领星店铺的亚马逊 FBA 库存源数据。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-FBA库存](https://apidoc.lingxing.com/#/docs/SourceData/ManageInventory)
-        - 对应亚马逊 'FBA Manage Inventory' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - FBA 库存](https://apidoc.lingxing.com/new/api-docs/SourceData/ManageInventory/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaInventory'>`: 返回查询到的亚马逊FBA库存结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            data: [
+        Args:
+            sid (int): 领星店铺 ID。
+            offset (int | None): 分页偏移量。
+            length (int | None): 每页请求的记录数。请勿用 0 请求空页，领星仍可能返回记录。
+
+        Returns:
+            source.schema.FbaInventory: 本页库存明细、返回条数和匹配总数。
+
+        Examples:
+            查询库存的第一页。下方只展示一条库存明细，计数保留原值。
+
+            .. code-block:: python
+
+                result = await client.source.FbaInventory(
+                    sid=90002,
+                    offset=0,
+                    length=2,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 商品ASIN
-                    "asin": "B0D*******",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # 商品状态
-                    "condition": "New",
-                    # 商品单位标准价格 [原字段 'your_price']
-                    "standard_price": 39.99,
-                    # 商品单位到手价格
-                    "landed_price": 39.99,
-                    # 商品单位体积 [原字段 'per_unit_volume']
-                    "item_volume": 0.02,
-                    # 商品单位采购成本 [原字段 'cg_price']
-                    "cost_of_goods": 0.0,
-                    # 是否是FBM配送 (Yes, No)
-                    "mfn_listing_exists": "No",
-                    # FBM可售库存数量 [原字段 'mfn_fulfillable_quantity']
-                    "mfn_fulfillable_qty": 0,
-                    # 是否是FBA配送 (Yes, No)
-                    "afn_listing_exists": "Yes",
-                    # FBA在库库存数量 [原字段 'afn_warehouse_quantity']
-                    # (afn_fulfillable_qty + afn_unsellable_qty + afn_reserved_qty)
-                    "afn_warehouse": 1602,
-                    # FBA可售库存数量 [原字段 'afn_fulfillable_quantity']
-                    "afn_fulfillable_qty": 1598,
-                    # FBA不可售库存数量 [原字段 'afn_unsellable_quantity']
-                    "afn_unsellable_qty": 0,
-                    # FBA预留库存数量 [原字段 'afn_reserved_quantity']
-                    "afn_reserved_qty": 2,
-                    # FBA总库存数量 [原字段 'afn_total_quantity']
-                    # (afn_warehouse_qty + afn_inbound_working&shipped&receiving_qty)
-                    "afn_total_qty": 1602,
-                    # FBA 发货计划入库的库存数量 [原字段 'afn_inbound_working_quantity']
-                    "afn_inbound_working_qty": 0,
-                    # FBA 发货在途的库存数量 [原字段 'afn_inbound_shipped_quantity']
-                    "afn_inbound_shipped_qty": 0,
-                    # FBA 发货入库接收中的库存数量 [原字段 'afn_inbound_receiving_quantity']
-                    "afn_inbound_receiving_qty": 0,
-                    # 库存更新时间 (北京时间) [原字段 'gmt_modified']
-                    "update_time": "2025-09-03 03:17:48",
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    "code": 0,
+                    # 响应消息
+                    "message": "success",
+                    # 错误明细
+                    "errors": [],
+                    # 请求 ID
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+                    # 响应时间
+                    "response_time": "2001-05-07 05:14:42",
+                    # 本次返回条数
+                    "response_count": 2,
+                    # 匹配总数
+                    "total_count": 390,
+                    # 本页库存明细
+                    "data": [
+                        {
+                            # 商品ASIN。
+                            "asin": "A00AAAAAFK",
+                            # 亚马逊SKU [原字段 'sku']。
+                            "msku": "000-AA-00AA-0A-AF",
+                            # 亚马逊FNSKU。
+                            "fnsku": "A000AA011R",
+                            # 商品标题 [原字段 'product_name']。
+                            "title": "示例商品 206",
+                            # 商品状态。
+                            "condition": "",
+                            # 商品单位标准价格 [原字段 'your_price']。
+                            "standard_price": 0.0,
+                            # 商品单位到手价格。
+                            "landed_price": 0.0,
+                            # 商品单位体积 [原字段 'per_unit_volume']。
+                            "item_volume": 0.0,
+                            # 商品单位采购成本 [原字段 'cg_price']。
+                            "cost_of_goods": 0.0,
+                            # 是否是FBM配送 (Yes, No)。
+                            "mfn_listing_exists": "",
+                            # FBM可售库存数量 [原字段 'mfn_fulfillable_quantity']。
+                            "mfn_fulfillable_qty": 0,
+                            # 是否是FBA配送 (Yes, No)。
+                            "afn_listing_exists": "",
+                            # FBA可售库存数量 [原字段 'afn_fulfillable_quantity']。
+                            "afn_fulfillable_qty": 0,
+                            # FBA不可售库存数量 [原字段 'afn_unsellable_quantity']。
+                            "afn_unsellable_qty": 0,
+                            # FBA预留库存数量 [原字段 'afn_reserved_quantity']。
+                            "afn_reserved_qty": 0,
+                            # FBA 仓内库存件数 [原字段 'afn_warehouse_quantity']。按本接口可见分项对账：afn_warehouse_qty ≈ afn_fulfillable_qty + afn_unsellable_qty + afn_reserved_qty。差额可能来自亚马逊运营中心之间的调拨量（afn-fc-transfer-quantity），本接口未单独返回该字段。
+                            "afn_warehouse_qty": 0,
+                            # FBA 发货计划入库的库存数量 [原字段 'afn_inbound_working_quantity']。
+                            "afn_inbound_working_qty": 0,
+                            # FBA 发货在途的库存数量 [原字段 'afn_inbound_shipped_quantity']。
+                            "afn_inbound_shipped_qty": 0,
+                            # FBA 发货入库接收中的库存数量 [原字段 'afn_inbound_receiving_quantity']。
+                            "afn_inbound_receiving_qty": 0,
+                            # FBA 总库存件数 [原字段 'afn_total_quantity']。对账公式：afn_total_qty = afn_warehouse_qty + afn_inbound_working_qty + afn_inbound_shipped_qty + afn_inbound_receiving_qty。
+                            "afn_total_qty": 0,
+                            # 库存更新时间 (北京时间) [原字段 'gmt_modified']。
+                            "update_time": "2024-11-19 18:52:40",
+                        },
+                    ],
+                }
         """
         url = route.FBA_INVENTORY
         # 解析并验证参数
@@ -1246,6 +1359,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaInventory.model_validate(data)
 
+    # . FBA Reserved Inventory -------------------------------------------------------------------------------------------------
     async def FbaReservedInventory(
         self,
         sid: int,
@@ -1253,59 +1367,72 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaReservedInventory:
-        """查询亚马逊FBA预留库存源数据
+        """查询指定领星店铺的亚马逊 FBA 预留库存。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-预留库存](https://apidoc.lingxing.com/#/docs/SourceData/ReservedInventory)
-        - 对应亚马逊 'FBA Reserved Inventory Report' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - 预留库存](https://apidoc.lingxing.com/new/api-docs/SourceData/ReservedInventory/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaReservedInventory'>`: 返回查询到的亚马逊FBA可售库存结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            data: [
+        Args:
+            sid (int): 领星店铺 ID。
+            offset (int | None): 分页偏移量。
+            length (int | None): 每页请求的记录数。请勿用 0 请求空页，领星仍可能返回记录。
+
+        Returns:
+            source.schema.FbaReservedInventory: 本页预留库存明细、返回条数和匹配总数。
+
+        Examples:
+            查询预留库存的第一页。下方只展示一条库存明细，计数保留原值。
+
+            .. code-block:: python
+
+                result = await client.source.FbaReservedInventory(
+                    sid=90002,
+                    offset=0,
+                    length=2,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 商品ASIN
-                    "asin": "B0D*******",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # FBA 预留库存总数量 [原字段 'reserved_qty']
-                    # (afn_reserved_fc_processing&fc_transfer_qty&customer_order_qty)
-                    "afn_reserved_qty": 1184,
-                    # FBA 在库待调仓的库存数量 [原字段 'reserved_fc_processing']
-                    "afn_reserved_fc_processing_qty": 1020,
-                    # FBA 在库调仓中的库存数量 [原字段 'reserved_fc_transfers']
-                    "afn_reserved_fc_transfers_qty": 37,
-                    # FBA 在库待发货的库存数量 [原字段 'reserved_customerorders']
-                    "afn_reserved_customer_order_qty": 127,
-                    # 库存更新时间 (北京时间) [原字段 'gmt_modified']
-                    "update_time": "2025-09-03 06:22:12",
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    "code": 0,
+                    # 响应消息
+                    "message": "success",
+                    # 错误明细
+                    "errors": [],
+                    # 请求 ID
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+                    # 响应时间
+                    "response_time": "2001-05-07 05:14:42",
+                    # 本次返回条数
+                    "response_count": 2,
+                    # 匹配总数
+                    "total_count": 384,
+                    # 本页预留库存明细
+                    "data": [
+                        {
+                            # 商品ASIN。
+                            "asin": "A00AAAAAFK",
+                            # 亚马逊SKU [原字段 'sku']。
+                            "msku": "000-AA-00AA-0A-AF",
+                            # 亚马逊FNSKU。
+                            "fnsku": "A000AA011L",
+                            # 商品标题 [原字段 'product_name']。
+                            "title": "示例商品 201",
+                            # 亚马逊运营中心处理中而预留的库存件数 [原字段 'reserved_fc_processing']。
+                            "afn_reserved_fc_processing_qty": 0,
+                            # FBA 在库调仓中的库存数量 [原字段 'reserved_fc_transfers']。
+                            "afn_reserved_fc_transfers_qty": 0,
+                            # 为买家订单预留的库存件数 [原字段 'reserved_customerorders']。
+                            "afn_reserved_customer_order_qty": 0,
+                            # FBA 预留库存总件数 [原字段 'reserved_qty']。按本接口可见分项对账：afn_reserved_qty ≈ afn_reserved_fc_processing_qty + afn_reserved_fc_transfers_qty + afn_reserved_customer_order_qty。
+                            "afn_reserved_qty": 0,
+                            # 库存更新时间 [原字段 'gmt_modified']。
+                            "update_time": "2024-11-19 18:52:40",
+                        },
+                    ],
+                }
         """
         url = route.FBA_RESERVED_INVENTORY
         # 解析并验证参数
@@ -1323,204 +1450,214 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaReservedInventory.model_validate(data)
 
+    # . FBA Inventory Health ---------------------------------------------------------------------------------------------------
     async def FbaInventoryHealth(
         self,
-        sid: int,
+        sids: int | list[int],
         *,
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaInventoryHealth:
-        """查询亚马逊FBA库存健康源数据
+        """查询一个或多个亚马逊店铺的 FBA 库存健康数据。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表—库龄表](https://apidoc.lingxing.com/#/docs/SourceData/getFbaAgeList)
-        - 对应亚马逊 'Manage Inventory Health' 源报告
+        领星接口文档: 亚马逊源表数据.[查询亚马逊源报表：库龄表](https://apidoc.lingxing.com/new/api-docs/SourceData/getFbaAgeList/)
 
-        :param sid `<'int'>`: 领星店铺ID
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 默认 `None` (使用: 1000)
-        :returns `<'FbaInventoryHealth'>`: 返回查询到的亚马逊FBA库健康结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            data: [
+        Args:
+            sids (int | list[int]): 领星店铺 ID；传单个 ID 或非空 ID 列表。
+            offset (int | None): 从结果开头跳过的记录数。
+            length (int | None): 每页请求的记录数；省略时领星返回最多 20 条。
+
+        Returns:
+            source.schema.FbaInventoryHealth: 本页库存健康记录及匹配总数。每条记录的 sid 标识所属店铺。
+
+        Examples:
+            查询两个店铺。下方是已验证响应的节选，data 只展示第一条，响应计数保持原值。
+
+            .. code-block:: python
+
+                result = await client.source.FbaInventoryHealth(sids=[90002, 90001], offset=0, length=150)
+                print(result.model_dump())
+
+            .. code-block:: python
+
                 {
-                    # 领星店铺ID
-                    "sid": 1,
-                    # 站点国家 [原字段 'marketplace']
-                    "country": "US",
-                    # 商品ASIN
-                    "asin": "B0F*******",
-                    # 亚马逊SKU [原字段 'sku']
-                    "msku": "SKU*********",
-                    # 亚马逊FNSKU
-                    "fnsku": "X00*******",
-                    # 商品标题 [原字段 'product_name']
-                    "title": "Product Title",
-                    # 商品状态
-                    "condition": "New",
-                    # 商品类目 [原字段 'product_group']
-                    "category": "gl_office_product",
-                    # 商品类目排名 [原字段 'sales_rank']
-                    "category_rank": 10659,
-                    # 商品仓储类型
-                    "storage_type": "Other",
-                    # 商品总仓储使用量 (排除待移除商品仓储使用量)
-                    "storage_volume": 27.058595,
-                    # 商品单位体积
-                    "item_volume": 0.026245,
-                    # 体积单位 [原字段 'volume_unit_measurement']
-                    "volume_unit": "cubic feet",
-                    # 可售库存数量 [原字段 'available']
-                    "afn_fulfillable_qty": 1031,
-                    # 待移除库存数量 [原字段 'pending_removal_quantity']
-                    "afn_pending_removal_qty": 0,
-                    # FBA 总发货库存数量 [原字段 'inbound_quantity']
-                    # (inbound_working + inbound_shipped + inbound_received)
-                    "afn_inbound_total_qty": 0,
-                    # FBA 发货计划入库的库存数量 [原字段 'inbound_working']
-                    "afn_inbound_working_qty": 0,
-                    # FBA 发货在途的库存数量 [原字段 'inbound_shipped']
-                    "afn_inbound_shipped_qty": 0,
-                    # FBA 发货入库接收中的库存数量 [原字段 'inbound_received']
-                    "afn_inbound_receiving_qty": 0,
-                    # 库龄0-30天的库存数量 [原字段 'inv_age_0_to_30_days']
-                    "age_0_to_30_days_qty": 0,
-                    # 库龄31-60天的库存数量 [原字段 'inv_age_31_to_60_days']
-                    "age_31_to_60_days_qty": 2,
-                    # 库龄61-90天的库存数量 [原字段 'inv_age_61_to_90_days']
-                    "age_61_to_90_days_qty": 1,
-                    # 库龄0-90天的库存数量 [原字段 'inv_age_0_to_90_days']
-                    "age_0_to_90_days_qty": 3,
-                    # 库龄91-180天的库存数量 [原字段 'inv_age_91_to_180_days']
-                    "age_91_to_180_days_qty": 1109,
-                    # 库龄181-270天的库存数量 [原字段 'inv_age_181_to_270_days']
-                    "age_181_to_270_days_qty": 0,
-                    # 库龄181-330天的库存数量 [原字段 'inv_age_181_to_330_days']
-                    "age_181_to_330_days_qty": 0,
-                    # 库龄271-330天的库存数量 [原字段 'inv_age_271_to_330_days_quantity']
-                    "age_271_to_330_days_qty": 0,
-                    # 库龄271-365天的库存数量 [原字段 'inv_age_271_to_365_days']
-                    "age_271_to_365_days_qty": 0,
-                    # 库龄331-365天的库存数量 [原字段 'inv_age_331_to_365_days']
-                    "age_331_to_365_days_qty": 0,
-                    # 库龄365天以上的库存数量 [原字段 'inv_age_365_plus_days']
-                    "age_365_plus_days_qty": 0,
-                    # 库龄180天以上收取长期仓储费的库存数量 [原字段 'qty_to_be_charged_ltsf_6_mo']
-                    "ltsf_180_plus_days_qty": 0,
-                    # 库龄180天以上预估收取长期仓储费的金额 [原字段 'projected_ltsf_6_mo']
-                    "estimated_ltsf_180_plus_fee": 0.0,
-                    # 库龄365天以上收取长期仓储费的库存数量 [原字段 'qty_to_be_charged_ltsf_12_mo']
-                    "ltsf_365_plus_days_qty": 0,
-                    # 库龄365天以上预估收取长期仓储费的金额 [原字段 'projected_ltsf_12_mo']
-                    "estimated_ltsf_365_plus_fee": 0.0,
-                    # 预估截至下一收费日期 (每月15日) 长期仓储费金额 [原字段 'estimated_ltsf_next_charge']
-                    "estimated_ltsf_next_charge_fee": 0.0,
-                    # 是否免除低库存费 (Yes, No) [原字段 'exempted_from_low_inventory_level_fee']
-                    "is_lilf_exempted": "Yes",
-                    # 当前周是否收取低库存费 (Yes, No) [原字段 'low_Inventory_Level_fee_applied_in_current_week']
-                    "is_lilf_applied_in_current_week": "No",
-                    # 是否免除低库存成本覆盖费 (Yes, No) [原字段 'exempted_from_low_inventory_cost_coverage_fee']
-                    "is_licc_exempted": "Yes",
-                    # 当前周是否收取低库存成本覆盖费 (Yes, No) [原字段 'low_inventory_cost_coverage_fee_applied_in_current_week']
-                    "is_licc_applied_in_current_week": "No",
-                    # 预估往后30天内的仓储费金额 (月度仓储 + 长期仓储 + 低库存 + 库存成本覆盖) [原字段 'estimated_storage_cost_next_month']
-                    "estimated_30_days_storage_fee": 20.4,
-                    # 货币代码 [原字段 'currency']
-                    "currency_code": "USD",
-                    # 商品标准价 (不包含促销, 运费, 积分) [原字段 'your_price']
-                    "standard_price": 39.89,
-                    # 商品优惠价 [原字段 'sales_price']
-                    "sale_price": 0.0,
-                    # 商品促销价 [原字段 'featuredoffer_price']
-                    "offer_price": 39.89,
-                    # 商品最低价 (含运费) [原字段 'lowest_price_new_plus_shipping']
-                    "lowest_price": 35.9,
-                    # 商品最低二手价 (含运费) [原字段 'lowest_price_used']
-                    "lowest_used_price": 0.0,
-                    # 最近7天发货销售额 [原字段 'sales_shipped_last_7_days']
-                    "shipped_7d_amt": 9796.72,
-                    # 最近30天发货销售额 [原字段 'sales_shipped_last_30_days']
-                    "shipped_30d_amt": 16675.3,
-                    # 最近60天发货销售额 [原字段 'sales_shipped_last_60_days']
-                    "shipped_60d_amt": 25892.12,
-                    # 最近90天发货销售额 [原字段 'sales_shipped_last_90_days']
-                    "shipped_90d_amt": 30838.75,
-                    # 最近7天发货数量 [原字段 'units_shipped_t7']
-                    "shipped_7d_qty": 272,
-                    # 最近30天发货数量 [原字段 'units_shipped_t30']
-                    "shipped_30d_qty": 454,
-                    # 最近60天发货数量 [原字段 'units_shipped_t60']
-                    "shipped_60d_qty": 690,
-                    # 最近90天发货数量 [原字段 'units_shipped_t90']
-                    "shipped_90d_qty": 816,
-                    # 库存售出率 (过去 90 天销量除以平均可售库存) [原字段 'sell_through']
-                    "sell_through_rate": 0.49,
-                    # 历史连续至少6个月无销售库存 [原字段 'no_sale_last_6_months']
-                    "historical_no_sale_6m": 0,
-                    # 历史供货天数 (取短期&长期更大值)
-                    "historical_days_of_supply": 195.7,
-                    # 历史短期供货天数 [原字段 'short_term_historical_days_of_supply']
-                    "historical_st_days_of_supply": 108.0,
-                    # 历史长期供货天数 [原字段 'long_term_historical_days_of_supply']
-                    "historical_lt_days_of_supply": 195.7,
-                    # 预估可供货天数 [原字段 'days_of_supply']
-                    "estimated_days_of_supply": 175,
-                    # 基于过去30天数据预估可供货周数 [原字段 'weeks_of_cover_t30']
-                    "estimated_weeks_of_cover_30d": 9,
-                    # 基于过去90天数据预估可供货周数 [原字段 'weeks_of_cover_t90']
-                    "estimated_weeks_of_cover_90d": 16,
-                    # 预估冗余库存数量 [原字段 'estimated_excess_quantity']
-                    "estimated_excess": 0,
-                    # 库存健康状态 [原字段 'fba_inventory_level_health_status']
-                    "inventory_health_status": "Healthy",
-                    # 库存预警信息 [原字段 'alert']
-                    "inventory_alert": "Low traffic",
-                    # 推荐安全库存水平 [原字段 'healthy_inventory_level']
-                    "recommended_healthy_qty": 0,
-                    # 推荐最低库存水平 [原字段 'fba_minimum_inventory_level']
-                    "recommended_minimum_qty": 372,
-                    # 推荐移除库存数量 [原字段 'recommended_removal_quantity']
-                    "recommended_removal_qty": 0,
-                    # 推荐促销价格
-                    "recommended_sales_price": 0.0,
-                    # 推荐促销天数 [原字段 'recommended_sale_duration_days']
-                    "recommended_sales_days": 0,
-                    # 推荐操作
-                    "recommended_action": "NoRestockExcessActionRequired",
-                    # 预计推荐操作节省仓储费用 [原字段 'estimated_cost_savings_of_recommended_actions']
-                    "estimated_savings_of_recommended_actions": 0.0,
-                    # 数据日期 [原字段 'snapshot_date']
-                    "report_date": "2025-09-02",
-                },
-                ...
-            ],
-        }
-        ```
+                    # 业务状态码
+                    'code': 0,
+                    # 提示信息
+                    'message': 'success',
+                    # 错误明细
+                    'errors': [],
+                    # 请求链路 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本页实际记录数
+                    'response_count': 110,
+                    # 匹配总记录数
+                    'total_count': 110,
+                    # 本页库存健康记录
+                    'data': [
+                        {
+                            # 该行所属的领星店铺 ID。
+                            'sid': 90002,
+                            # 站点国家 [原字段 'marketplace']
+                            'country': 'US',
+                            # 商品ASIN
+                            'asin': 'A0AAAAAADT',
+                            # 亚马逊SKU [原字段 'sku']
+                            'msku': '000-0-AAA-AA-00AA-0A0A-AA-AAD',
+                            # 亚马逊FNSKU
+                            'fnsku': 'A000AAAA4D',
+                            # 商品标题 [原字段 'product_name']
+                            'title': '示例商品 094',
+                            # 商品状态
+                            'condition': '',
+                            # 商品类目 [原字段 'product_group']
+                            'category': 'gl_office_product',
+                            # 商品类目排名 [原字段 'sales_rank']
+                            'category_rank': 0,
+                            # 商品仓储类型
+                            'storage_type': 'Standard',
+                            # 库存占用总体积，不包括待移除库存占用的体积；单位见 volume_unit。
+                            'storage_volume': 0.0,
+                            # 单件商品体积，单位见 volume_unit。
+                            'item_volume': 0.0,
+                            # 体积单位 [原字段 'volume_unit_measurement']
+                            'volume_unit': '',
+                            # 可售库存数量 [原字段 'available']
+                            'afn_fulfillable_qty': 0,
+                            # 待移除库存数量 [原字段 'pending_removal_quantity']
+                            'afn_pending_removal_qty': -1,
+                            # FBA 发货计划入库的库存数量 [原字段 'inbound_working']
+                            'afn_inbound_working_qty': 0,
+                            # FBA 发货在途的库存数量 [原字段 'inbound_shipped']
+                            'afn_inbound_shipped_qty': 0,
+                            # FBA 发货入库接收中的库存数量 [原字段 'inbound_received']
+                            'afn_inbound_receiving_qty': 0,
+                            # FBA 入库总件数 [原字段 'inbound_quantity']。对账公式：afn_inbound_total_qty = afn_inbound_working_qty + afn_inbound_shipped_qty + afn_inbound_receiving_qty。
+                            'afn_inbound_total_qty': 0,
+                            # 库龄0-30天的库存数量 [原字段 'inv_age_0_to_30_days']
+                            'age_0_to_30_days_qty': 0,
+                            # 库龄31-60天的库存数量 [原字段 'inv_age_31_to_60_days']
+                            'age_31_to_60_days_qty': 0,
+                            # 库龄61-90天的库存数量 [原字段 'inv_age_61_to_90_days']
+                            'age_61_to_90_days_qty': 0,
+                            # 库龄91-180天的库存数量 [原字段 'inv_age_91_to_180_days']
+                            'age_91_to_180_days_qty': 0,
+                            # 库龄181-270天的库存数量 [原字段 'inv_age_181_to_270_days']
+                            'age_181_to_270_days_qty': 0,
+                            # 库龄271-330天的库存数量 [原字段 'inv_age_271_to_330_days_quantity']
+                            'age_271_to_330_days_qty': 0,
+                            # 库龄331-365天的库存数量 [原字段 'inv_age_331_to_365_days']
+                            'age_331_to_365_days_qty': 0,
+                            # 库龄365天以上的库存数量 [原字段 'inv_age_365_plus_days']
+                            'age_365_plus_days_qty': 0,
+                            # 库龄 0–90 天的库存汇总件数 [原字段 'inv_age_0_to_90_days']。对账公式：age_0_to_90_days_qty = age_0_to_30_days_qty + age_31_to_60_days_qty + age_61_to_90_days_qty。
+                            'age_0_to_90_days_qty': 0,
+                            # 库龄 181–330 天的库存汇总件数 [原字段 'inv_age_181_to_330_days']。对账公式：age_181_to_330_days_qty = age_181_to_270_days_qty + age_271_to_330_days_qty。
+                            'age_181_to_330_days_qty': 0,
+                            # 库龄 271–365 天的库存汇总件数 [原字段 'inv_age_271_to_365_days']。对账公式（已验证样本）：age_271_to_365_days_qty = age_271_to_330_days_qty + age_331_to_365_days_qty。
+                            'age_271_to_365_days_qty': 0,
+                            # 库龄 180–365 天档的长期仓储费计费件数 [原字段 'qty_to_be_charged_ltsf_6_mo']
+                            'ltsf_180_to_365_days_qty': 0,
+                            # 库龄 180–365 天档的预计长期仓储费 [原字段 'projected_ltsf_6_mo']
+                            'estimated_ltsf_180_to_365_fee': 0.0,
+                            # 库龄365天以上收取长期仓储费的库存数量 [原字段 'qty_to_be_charged_ltsf_12_mo']
+                            'ltsf_365_plus_days_qty': 0,
+                            # 库龄365天以上预估收取长期仓储费的金额 [原字段 'projected_ltsf_12_mo']
+                            'estimated_ltsf_365_plus_fee': 0.0,
+                            # 预估截至下一收费日期 (每月15日) 长期仓储费金额 [原字段 'estimated_ltsf_next_charge']
+                            'estimated_ltsf_next_charge_fee': 0.0,
+                            # 是否免除低库存费 (Yes, No) [原字段 'exempted_from_low_inventory_level_fee']
+                            'is_lilf_exempted': 'Yes',
+                            # 当前周是否收取低库存费 (Yes, No) [原字段 'low_Inventory_Level_fee_applied_in_current_week']
+                            'is_lilf_applied_in_current_week': 'No',
+                            # 是否免除低库存成本覆盖费 (Yes, No) [原字段 'exempted_from_low_inventory_cost_coverage_fee']
+                            'is_licc_exempted': '',
+                            # 当前周是否收取低库存成本覆盖费 (Yes, No) [原字段 'low_inventory_cost_coverage_fee_applied_in_current_week']
+                            'is_licc_applied_in_current_week': '',
+                            # 未来 30 天预计仓储费，包括月度仓储费和长期仓储费 [原字段 'estimated_storage_cost_next_month']
+                            'estimated_30_days_storage_fee': 0.0,
+                            # 商品标准价 (不包含促销, 运费, 积分) [原字段 'your_price']
+                            'standard_price': 0.0,
+                            # 商品促销价 [原字段 'sales_price']
+                            'sale_price': 0.0,
+                            # 商品详情页的 Featured Offer 价格 [原字段 'featuredoffer_price']
+                            'featured_offer_price': 29.98,
+                            # 亚马逊商城同款新品最低价，含运费 [原字段 'lowest_price_new_plus_shipping']
+                            'lowest_price': 0.0,
+                            # 商品最低二手价 (含运费) [原字段 'lowest_price_used']
+                            'lowest_used_price': 0.0,
+                            # 最近7天发货数量 [原字段 'units_shipped_t7']
+                            'shipped_7d_qty': 0,
+                            # 最近7天发货销售额 [原字段 'sales_shipped_last_7_days']
+                            'shipped_7d_amt': 0.0,
+                            # 最近30天发货数量 [原字段 'units_shipped_t30']
+                            'shipped_30d_qty': 0,
+                            # 最近30天发货销售额 [原字段 'sales_shipped_last_30_days']
+                            'shipped_30d_amt': 0.0,
+                            # 最近60天发货数量 [原字段 'units_shipped_t60']
+                            'shipped_60d_qty': 2,
+                            # 最近60天发货销售额 [原字段 'sales_shipped_last_60_days']
+                            'shipped_60d_amt': 59.96,
+                            # 最近90天发货数量 [原字段 'units_shipped_t90']
+                            'shipped_90d_qty': 4,
+                            # 最近90天发货销售额 [原字段 'sales_shipped_last_90_days']
+                            'shipped_90d_amt': 119.92,
+                            # 库存售出率 (过去 90 天销量除以平均可售库存) [原字段 'sell_through']
+                            'sell_through_rate': -1.0,
+                            # 在亚马逊运营中心存放超过 180 天、且连续至少 6 个月未售出的库存件数 [原字段 'no_sale_last_6_months']
+                            'historical_no_sale_6m_qty': 0,
+                            # 历史短期供货天数 [原字段 'short_term_historical_days_of_supply']
+                            'historical_st_days_of_supply': 1.0,
+                            # 历史长期供货天数 [原字段 'long_term_historical_days_of_supply']
+                            'historical_lt_days_of_supply': 3.0,
+                            # 历史供货天数。短期和长期原值均非空时，可按 historical_days_of_supply = max(historical_st_days_of_supply, historical_lt_days_of_supply) 核对。
+                            'historical_days_of_supply': 3.0,
+                            # 预估可供货天数 [原字段 'days_of_supply']
+                            'estimated_days_of_supply': 0,
+                            # 基于过去30天数据预估可供货周数 [原字段 'weeks_of_cover_t30']
+                            'estimated_weeks_of_cover_30d': 0.0,
+                            # 基于过去90天数据预估可供货周数 [原字段 'weeks_of_cover_t90']
+                            'estimated_weeks_of_cover_90d': 0.0,
+                            # 预估冗余库存数量 [原字段 'estimated_excess_quantity']
+                            'estimated_excess_qty': 0,
+                            # 库存健康状态 [原字段 'fba_inventory_level_health_status']
+                            'inventory_health_status': 'Out of stock',
+                            # 库存预警信息 [原字段 'alert']
+                            'inventory_alert': '',
+                            # 亚马逊建议维持的健康库存件数 [原字段 'healthy_inventory_level']
+                            'recommended_healthy_qty': 0,
+                            # 推荐最低库存水平 [原字段 'fba_minimum_inventory_level']
+                            'recommended_minimum_qty': 163,
+                            # 推荐移除库存数量 [原字段 'recommended_removal_quantity']
+                            'recommended_removal_qty': 0,
+                            # 推荐促销价格
+                            'recommended_sales_price': 0.0,
+                            # 推荐促销天数 [原字段 'recommended_sale_duration_days']
+                            'recommended_sales_days': 0,
+                            # 推荐操作
+                            'recommended_action': 'SendToFBA',
+                            # 预计推荐操作节省仓储费用 [原字段 'estimated_cost_savings_of_recommended_actions']
+                            'estimated_savings_of_recommended_actions': 0.0,
+                            # 货币代码 [原字段 'currency']
+                            'currency_code': 'USD',
+                            # 库存报表的快照日期 [原字段 'snapshot_date']
+                            'report_date': '2026-11-26',
+                        },
+                    ],
+                }
         """
         url = route.FBA_INVENTORY_HEALTH
         # 解析并验证参数
         args = {
-            "sid": sid,
+            "sids": sids,
             "offset": offset,
             "length": length,
         }
         try:
-            p = param.Seller.model_validate(args)
+            p = param.FbaInventoryHealth.model_validate(args)
         except Exception as err:
             raise errors.InvalidParametersError(err, url, args) from err
 
@@ -1528,6 +1665,7 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.FbaInventoryHealth.model_validate(data)
 
+    # . FBA Inventory Adjustments ----------------------------------------------------------------------------------------------
     async def FbaInventoryAdjustments(
         self,
         start_date: str | datetime.date | datetime.datetime,
@@ -1539,46 +1677,84 @@ class SourceAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.FbaInventoryAdjustments:
-        """查询亚马逊FBA库存调整源数据
+        """按报表日期查询亚马逊 FBA 库存调整记录。
 
         ## Docs
-        - 亚马逊源表数据: [查询亚马逊源报表-盘存记录](https://apidoc.lingxing.com/#/docs/SourceData/AdjustmentList)
+        - 领星接口文档: 亚马逊源表数据.[查询亚马逊源报表 - 盘存记录](https://apidoc.lingxing.com/new/api-docs/SourceData/AdjustmentList/)
 
-        :param start_date `<'str/date/datetime'>`: 查询开始日期
-        :param end_date `<'str/date/datetime'>`: 查询结束日期
-        :param sids `<'int/list[int]/None'>`: 领星店铺ID或ID列表, 默认 `None` (所有店铺)
-        :param search_field `<'str/None'>`: 搜索字段, 默认 `None` (不搜索), 可选值:
+        Args:
+            start_date (str | date | datetime): 库存调整报表的起始日期（report_date，含当天）。
+            end_date (str | date | datetime): 库存调整报表的结束日期（report_date，含当天）。
+            sids (int | list[int] | None): 领星店铺 ID 或 ID 列表；不传时不按店铺筛选。
+            search_field (str | None): 搜索字段：asin、msku、fnsku、title、transaction_item_id。按 ASIN 筛选实测未生效；需要按商品筛选时，使用 msku 或 fnsku。
+            search_value (str | None): 搜索值。要按字段搜索，请同时传入 search_field 和 search_value；实测只传其中一项时未筛选。
+            offset (int | None): 分页偏移量。
+            length (int | None): 分页长度，领星接受 1–10000，不传时默认 20。
 
-            - `'asin'`: 按 ASIN 搜索
-            - `'msku'`: 按亚马逊 SKU 搜索
-            - `'fnsku'`: 按亚马逊 FNSKU 搜索
-            - `'title'`: 按商品标题搜索
-            - `'transaction_item_id'`: 按调整交易ID搜索
+        Returns:
+            source.schema.FbaInventoryAdjustments: 库存调整明细及分页计数。
 
-        :param search_value `<'str/None'>`: 搜索值, 默认 `None` (search_field 有值时必填)
-        :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
-        :param length `<'int/None'>`: 分页长度, 最大值 10000, 默认 `None` (使用: 20)
-        :returns `<'FbaInventoryAdjustments'>`: 返回查询到的亚马逊FBA库存调整结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "44DAC5AE-7D76-9054-2431-0EF7E357CFE5",
-            # 响应时间
-            "response_time": "2025-08-13 19:23:04",
-            # 响应数据量
-            "response_count": 2,
-            # 总数据量
-            "total_count": 2,
-            # 响应数据
-            data: []
-        }
-        ```
+        Examples:
+            查询指定店铺和日期范围内某个 MSKU 的库存调整记录。
+
+            .. code-block:: python
+
+                result = await client.source.FbaInventoryAdjustments(
+                    start_date='2026-10-01',
+                    end_date='2026-10-31',
+                    sids=[90003],
+                    search_field='msku',
+                    search_value='000-0-AAA-AA-00AA-0A0A-AA-AAF',
+                    offset=0,
+                    length=4,
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
+                {
+                    # 状态码。
+                    "code": 0,
+                    # 响应消息。
+                    "message": 'success',
+                    # 错误明细。
+                    "errors": [],
+                    # 请求链路 ID。
+                    "request_id": '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间。
+                    "response_time": '2001-05-07 05:14:42',
+                    # 本页条目数。
+                    "response_count": 1,
+                    # 符合条件的记录总数。
+                    "total_count": 1,
+                    # 库存调整明细列表。
+                    "data": [
+                        {
+                            # 领星店铺 ID。
+                            "sid": 90003,
+                            # 库存调整交易编号。
+                            "transaction_item_id": '00000000000015',
+                            # 亚马逊运营中心编码。
+                            "fulfillment_center_id": 'LGB7',
+                            # 卖家商品库存编码（MSKU）。
+                            "msku": '000-0-AAA-AA-00AA-0A0A-AA-AAF',
+                            # 亚马逊物流库存编码（FNSKU）。
+                            "fnsku": 'A000AAAAAG',
+                            # 商品标题。 [原字段 'item_name']
+                            "title": '示例商品 007',
+                            # 本条记录的库存调整件数。 [原字段 'quantity']
+                            "adjustment_qty": 1,
+                            # 库存调整原因代码。 [原字段 'reason']
+                            "adjustment_reason": 'N',
+                            # 库存调整原因说明。 [原字段 'reason_text']
+                            "adjustment_reason_desc": 'Transfer from holding account',
+                            # 实际库存状况，如 SELLABLE、DEFECTIVE、CUSTOMER_DAMAGED。
+                            "disposition": 'SELLABLE',
+                            # 库存调整报表日期，也是起止日期的筛选依据。
+                            "report_date": '2026-10-03',
+                        },
+                    ],
+                }
         """
         url = route.FBA_INVENTORY_ADJUSTMENTS
         # 解析并验证参数
@@ -1601,6 +1777,7 @@ class SourceAPI(BaseAPI):
         return schema.FbaInventoryAdjustments.model_validate(data)
 
     # 报告导出 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # . Export Report Task -----------------------------------------------------------------------------------------------------
     async def ExportReportTask(
         self,
         seller_id: str,
@@ -1610,46 +1787,58 @@ class SourceAPI(BaseAPI):
         start_time: str | datetime.date | datetime.datetime | None = None,
         end_time: str | datetime.date | datetime.datetime | None = None,
     ) -> schema.ExportReportTask:
-        """创建报告导出任务
+        """为指定亚马逊卖家创建一次报告导出任务。
 
         ## Docs
-        - 亚马逊源表数据: [报告导出 - 创建导出任务](https://apidoc.lingxing.com/#/docs/Statistics/reportCreateReportExportTask)
+        领星接口文档: 亚马逊源表数据.[报告导出 - 创建导出任务](https://apidoc.lingxing.com/new/api-docs/Statistics/reportCreateReportExportTask/)
 
-        :param seller_id `<'str'>`: 亚马逊卖家ID, 参数来源: `Seller.seller_id`
-        :param marketplace_ids `<'str/list[str]'>`: 亚马逊站点ID或ID列表, 参数来源: `Seller.marketplace_id`
-        :param region `<'str'>`: 亚马逊站点区域, 参数来源: `Seller.region`, 可选值:
+        Args:
+            seller_id (str): 亚马逊卖家 ID，取自店铺的 Seller.seller_id。
+            marketplace_ids (str | list[str]): 亚马逊市场 ID；可传一个 ID 或 ID 列表，发送时统一为列表。
+            region (str): 亚马逊站点区域：na 为北美，eu 为欧洲，fe 为远东。
+            report_type (str): 亚马逊报告类型，使用所需报表对应的报告类型代码。
+            start_time (str | date | datetime | None): 报告数据开始时间；按 UTC 发送，不带时区按 UTC 解释，仅在报告支持日期时传入。
+            end_time (str | date | datetime | None): 报告数据结束时间；按 UTC 发送，不带时区按 UTC 解释，仅在报告支持日期时传入。
 
-            - `'NA'`: 北美站点
-            - `'EU'`: 欧洲站点
-            - `'FE'`: 远东站点
+        Returns:
+            source.schema.ExportReportTask: 新建导出任务的回执，包含查询用的任务 ID。
 
-        :param report_type `<'str'>`: 报告类型, 可选值请参考亚马逊官方: [Report Type Values](https://apidoc.lingxing.com/#/docs/Statistics/reportTypeList)
-        :param start_time `<'str/date/datetime/None'>`: 报告数据开始时间, 默认 `None`
-        :param end_time `<'str/date/datetime/None'>`: 报告数据结束时间, 默认 `None`
-        :returns `<'ExportReportTask'>`: 返回创建的报告导出任务结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "2273ee319fe84b539b6269bb664c22fb.208.17569687977541427",
-            # 响应时间
-            "response_time": "2025-09-04 14:53:17",
-            # 响应数据量
-            "response_count": 1,
-            # 总数据量
-            "total_count": 1,
-            # 响应数据
-            "data": {
-                # 报告导出任务ID
-                "task_id": "620358fe-ca1e-4241-b2ef-c3f1e3aae5e6"
-            },
-        }
-        ```
+        Examples:
+            为一个站点发起预留库存快照导出。 下方为脱敏示例。
+
+            .. code-block:: python
+
+                result = await client.source.ExportReportTask(
+                    seller_id='EXAMPLESELLER001',
+                    marketplace_ids=['ATVPDKIKX0DER'],
+                    region='na',
+                    report_type='GET_RESERVED_INVENTORY_DATA',
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
+                {
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': 'success',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本次返回对象的数量
+                    'response_count': 1,
+                    # 匹配对象数
+                    'total_count': 1,
+                    # 业务数据
+                    'data': {
+                        # 报告导出任务 ID，传给 ExportReportResult 查询任务进度。
+                        'task_id': '00000000-0000-4000-8000-000000000001',
+                    },
+                }
         """
         url = route.EXPORT_REPORT_TASK
         # 解析并验证参数
@@ -1670,55 +1859,67 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.ExportReportTask.model_validate(data)
 
+    # . Export Report Result ---------------------------------------------------------------------------------------------------
     async def ExportReportResult(
         self,
         seller_id: str,
         task_id: str,
         region: REPORT_REGION,
     ) -> schema.ExportReportResult:
-        """查询报告导出结果
+        """查询已有亚马逊报告导出任务的进度和结果。
 
         ## Docs
-        - 亚马逊源表数据: [报告导出-查询导出任务结果](https://apidoc.lingxing.com/#/docs/Statistics/reportQueryReportExportTask)
+        领星接口文档: 亚马逊源表数据.[报告导出 - 查询导出任务结果](https://apidoc.lingxing.com/new/api-docs/Statistics/reportQueryReportExportTask/)
 
-        :param seller_id `<'str'>`: 亚马逊卖家ID, 参数来源: `Seller.seller_id`
-        :param task_id `<'str'>`: 报告导出任务ID, 参数来源: `ExportReportTask.task_id`
-        :param region `<'str'>`: 亚马逊站点区域, 参数来源: `Seller.region`, 可选值:
+        Args:
+            seller_id (str): 亚马逊卖家 ID，取自店铺的 Seller.seller_id。
+            task_id (str): 报告导出任务 ID，取自 ExportReportTask 响应的 data.task_id。
+            region (str): 亚马逊站点区域，沿用创建该报告导出任务时传入的 region（包括大小写）。
 
-            - `'NA'`: 北美站点
-            - `'EU'`: 欧洲站点
-            - `'FE'`: 远东站点
+        Returns:
+            source.schema.ExportReportResult: 按 data.progress_status 判断是否已完成；业务状态码为 0 不代表导出成功。刚创建的任务可能先返回 UNKNOWN，可用同一 task_id 稍后查询。
 
-        :returns `<'ExportReportResult'>`: 返回查询的报告导出结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "2273ee319fe84b539b6269bb664c22fb.208.17569687977541427",
-            # 响应时间
-            "response_time": "2025-09-04 14:53:17",
-            # 响应数据量
-            "response_count": 1,
-            # 总数据量
-            "total_count": 1,
-            # 响应数据
-            "data": {
-                # 报告文件ID
-                "report_document_id": "",
-                # 报告生成进度状态
-                "progress_status": "",
-                # 报告压缩算法
-                "compression_algorithm": "",
-                # 报告下载链接
-                "url": "",
-            },
-        }
-        ```
+        Examples:
+            查询同一个导出任务；确认 DONE 且拿到非空文件 ID 和链接后再下载。 下方为脱敏示例。
+
+            .. code-block:: python
+
+                result = await client.source.ExportReportResult(
+                    seller_id='EXAMPLESELLER001',
+                    task_id='00000000-0000-4000-8000-000000000001',
+                    region='na',
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
+                {
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': 'success',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本次返回对象的数量
+                    'response_count': 1,
+                    # 匹配对象数
+                    'total_count': 1,
+                    # 业务数据
+                    'data': {
+                        # 报告文件 ID，非空时可用于 ExportReportRefresh 续期下载链接；空字符串表示没有可用文件 ID，不要与创建导出任务返回的 task_id 混用。
+                        'report_document_id': 'example-report-document-001',
+                        # 报告生成状态：IN_PROGRESS 导出中、CANCELLED 已取消、DONE 已完成、FATAL 导出失败、IN_QUEUE 排队中、UNKNOWN 未知；UNKNOWN 不一定是终态。
+                        'progress_status': 'DONE',
+                        # 报告内容的压缩算法（例如 GZIP）；非空时按返回值选择解压方式，空字符串表示领星未提供算法，不表示文件未压缩。
+                        'compression_algorithm': '',
+                        # 报告下载链接，有效期 5 分钟；当 progress_status 为 DONE 且链接非空时，请及时下载。领星返回 null 时，本字段为空字符串。
+                        'url': 'https://example.invalid/report/original',
+                    },
+                }
         """
         url = route.EXPORT_REPORT_RESULT
         # 解析并验证参数
@@ -1736,51 +1937,63 @@ class SourceAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.ExportReportResult.model_validate(data)
 
+    # . Export Report Refresh --------------------------------------------------------------------------------------------------
     async def ExportReportRefresh(
         self,
         seller_id: str,
         report_document_id: str,
         region: REPORT_REGION,
     ) -> schema.ExportReportRefresh:
-        """报告导出结果续期
+        """为已有亚马逊报告续期下载链接，不创建新的导出任务。
 
         ## Docs
-        - 亚马逊源表数据: [报告导出 - 报告下载链接续期](https://apidoc.lingxing.com/#/docs/Statistics/AmazonReportExportTask)
+        领星接口文档: 亚马逊源表数据.[报告导出 - 报告下载链接续期](https://apidoc.lingxing.com/new/api-docs/Statistics/AmazonReportExportTask/)
 
-        :param seller_id `<'str'>`: 亚马逊卖家ID, 参数来源: `Seller.seller_id`
-        :param report_document_id `<'str'>`: 报告文件ID, 参数来源: `ExportReportResult.report_document_id`
-        :param region `<'str'>`: 亚马逊站点区域, 参数来源: `Seller.region`, 可选值:
+        Args:
+            seller_id (str): 亚马逊卖家 ID，取自店铺的 Seller.seller_id。
+            report_document_id (str): 报告文件 ID，取自 ExportReportResult 响应的 data.report_document_id。
+            region (str): 亚马逊站点区域，沿用创建该报告导出任务时传入的 region（包括大小写）。
 
-            - `'NA'`: 北美站点
-            - `'EU'`: 欧洲站点
-            - `'FE'`: 远东站点
+        Returns:
+            source.schema.ExportReportRefresh: 同一份报告的文件 ID 与续期后的下载链接。
 
-        :returns `<'ExportReportRefresh'>`: 返回报告下载链接续期结果
-        ```python
-        {
-            # 状态码
-            "code": 0,
-            # 提示信息
-            "message": "success",
-            # 错误信息
-            "errors": [],
-            # 请求ID
-            "request_id": "2273ee319fe84b539b6269bb664c22fb.208.17569687977541427",
-            # 响应时间
-            "response_time": "2025-09-04 14:53:17",
-            # 响应数据量
-            "response_count": 1,
-            # 总数据量
-            "total_count": 1,
-            # 响应数据
-            "data": {
-                # 报告文件ID
-                "report_document_id": ""
-                # 报告下载链接
-                "url": "",
-            },
-        }
-        ```
+        Examples:
+            使用查询结果中的报告文件 ID，取得同一份报告的新下载链接。 下方为脱敏示例。
+
+            .. code-block:: python
+
+                result = await client.source.ExportReportRefresh(
+                    seller_id='EXAMPLESELLER001',
+                    report_document_id='example-report-document-001',
+                    region='na',
+                )
+                print(result.model_dump())
+
+            .. code-block:: python
+
+                {
+                    # 业务状态码
+                    'code': 0,
+                    # 响应消息
+                    'message': 'success',
+                    # 错误信息
+                    'errors': [],
+                    # 请求 ID
+                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    # 响应时间
+                    'response_time': '2001-05-07 05:14:42',
+                    # 本次返回对象的数量
+                    'response_count': 1,
+                    # 匹配对象数
+                    'total_count': 1,
+                    # 业务数据
+                    'data': {
+                        # 此次续期的报告文件 ID。
+                        'report_document_id': 'example-report-document-001',
+                        # 续期获得的报告下载链接，非空时可下载该报告。
+                        'url': 'https://example.invalid/report/renewed',
+                    },
+                }
         """
         url = route.EXPORT_REPORT_REFRESH
         # 解析并验证参数
