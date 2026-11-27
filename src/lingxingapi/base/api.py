@@ -13,6 +13,7 @@ from multidict import CIMultiDict
 from lingxingapi import utils, errors
 from lingxingapi.base import route, schema
 from lingxingapi.finance import route as finance_route
+from lingxingapi.product import route as product_route
 
 logger = logging.getLogger(__name__)
 
@@ -228,7 +229,7 @@ class BaseAPI:
         """(Internal) 获取领星 API 的访问令牌
 
         ## Docs
-        - 授权: [获取 access-token和refresh-token](https://apidoc.lingxing.com/#/docs/Authorization/GetToken)
+        - 授权: [获取 access-token和refresh-token](https://apidoc.lingxing.com/new/api-docs/Authorization/GetToken/)
 
         :returns `<'Token'>`: 返回接口的访问令牌
         ```python
@@ -251,7 +252,7 @@ class BaseAPI:
         """(Internal) 基于 refresh_token 刷新领星 API 的访问令牌
 
         ## Docs
-        - 授权: [续约接口令牌](https://apidoc.lingxing.com/#/docs/Authorization/RefreshToken)
+        - 授权: [续约接口令牌](https://apidoc.lingxing.com/new/api-docs/Authorization/RefreshToken/)
 
         :param refresh_token `<'str'>`: 用于续约 refresh_token 的令牌
         :returns `<'Token'>`: 返回接口的访问令牌
@@ -752,6 +753,9 @@ class BaseAPI:
                 raise errors.InternalServerError(
                     "领星 API 服务器发生内部错误: 请求listing服务失败", url, data, code
                 )
+            # 业务处理失败
+            if errno == 1000 and url in (product_route.EDIT_PRODUCT_CATEGORIES,):
+                raise errors.BusinessOperationError("业务处理失败", url, data, code)
             # 未知错误码
             raise errors.UnknownRequestError("未知的 api 错误", url, data, code)
 
