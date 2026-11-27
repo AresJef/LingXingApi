@@ -53,25 +53,27 @@ class FbaAPI(BaseAPI):
             start_date (str | datetime.date | datetime.datetime): 开始日期（北京时间），双闭区间；按输入自身日历分量取日期，不自动转换时区。
             end_date (str | datetime.date | datetime.datetime): 结束日期（北京时间），双闭区间，采用与 start_date 相同的日期归一化规则。
             date_type (int): 日期类型，1为创建日期，2为计划更新日期（planUpdateTime）。
-            plan_name (str | None): STA计划名称，模糊搜索，默认 None（不筛选）。
-            shipment_ids (str | list[str] | None): 货件ID或货件单号，精确搜索，默认 None（不筛选）。
-            statuses (str | list[str] | None): STA计划状态，可选 ACTIVE、VOIDED、SHIPPED、ERRORED，默认 None（不筛选）。
-            sids (int | list[int] | None): 领星店铺ID，默认 None（不筛选）。
+            plan_name (str | None): STA计划名称，模糊搜索。
+            shipment_ids (str | list[str] | None): 货件ID或货件单号，精确搜索。
+            statuses (str | list[str] | None): STA计划状态，可选 ACTIVE、VOIDED、SHIPPED、ERRORED。
+            sids (int | list[int] | None): 领星店铺ID。
             page (int): 分页页码，默认 1。
-            length (int): 分页大小，默认 200；服务端上限200，超限由服务端校验并按现有SDK错误映射抛出异常。
+            length (int): 分页大小，默认及服务端上限均为 200。
 
         Returns:
             fba.schema.StaPlans: STA计划列表及响应元信息。
 
         Examples:
-            查询STA计划并查看返回数据。
+            按创建时间查询进行中的入库计划。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.StaPlans(
-                    start_date="2024-01-01",
-                    end_date="2026-10-18",
+                    start_date='2026-10-01',
+                    end_date='2026-10-18',
                     date_type=1,
+                    statuses=['ACTIVE'],
+                    page=1,
                     length=2,
                 )
                 print(result.model_dump())
@@ -193,20 +195,20 @@ class FbaAPI(BaseAPI):
         """查询单个STA计划的完整详情。
 
         ## Docs
-        - 领星接口文档: FBA - FBA货件(STA).[查询STA任务详情](https://apidoc.lingxing.com/new/api-docs/FBA/StaTaskDetail/)
+        领星接口文档: FBA - FBA货件(STA).[查询STA任务详情](https://apidoc.lingxing.com/new/api-docs/FBA/StaTaskDetail/)
 
         Args:
-            sid (int): 领星店铺ID。沿用非负整数转换，计划归属由服务端校验。
+            sid (int): 领星店铺ID。
             inbound_plan_id (str): STA计划ID，来源为StaPlans返回的StaPlan.inbound_plan_id。
-                去除两端空白后须为非空字符串；不额外限制UUID外形或长度。
+                去除首尾空白后须非空。
 
         Returns:
             fba.schema.StaPlanDetailData: 单个STA计划详情，不分页。data为对象，响应和总数量均为1；
-                包含计划、货件、发货地址与商品。position_type保留字符串，空货件列表保留为空列表。
-                计划不存在或不属于指定店铺时由服务端返回业务错误，沿用SDK错误码映射。
+                包含计划、货件、发货地址与商品。
+                计划不存在或不属于指定店铺时，接口报错。
 
         Examples:
-            查询并打印结果。列表只展示一个代表项，计数保留完整结果的原值。
+            查询并打印结果。
 
             .. code-block:: python
 
@@ -347,16 +349,15 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA - FBA货件(STA).[查询包装组](https://apidoc.lingxing.com/new/api-docs/FBA/ListPackingGroupItems/)
 
         Args:
-            sid (int): 领星店铺ID，沿用非负整数转换。
+            sid (int): 领星店铺ID。
             inbound_plan_id (str): STA计划ID，来源为StaPlan.inbound_plan_id；去除两端空白后须非空。
 
         Returns:
             fba.schema.PackingGroups: 包装组列表，不分页；response_count和total_count为包装组数量。
-                服务端对不存在、不规范ID或店铺不匹配可能返回成功空列表，不能证明计划存在或店铺归属。
-                缺必填参数的服务端响应为业务码400；不额外增加计划存在性或归属校验。
+                未找到计划、计划ID格式错误或店铺不匹配时，也可能返回空列表。
 
         Examples:
-            以下为脱敏后的结构示例；无包装组时data为空列表，两项计数为0。
+            查询并打印结果。
 
             .. code-block:: python
 
@@ -383,7 +384,7 @@ class FbaAPI(BaseAPI):
                     "response_count": 1,
                     # 总数据量
                     "total_count": 1,
-                    # 包装组列表, 服务端成功空结果返回空列表 [原字段 'data.packingGroupList']
+                    # 包装组列表 [原字段 'data.packingGroupList']
                     "data": [
                         {
                             # 包装组ID [原字段 'packingGroupId']
@@ -453,21 +454,20 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA - FBA货件(STA).[查询STA任务包装组装箱信息](https://apidoc.lingxing.com/new/api-docs/FBA/QuerySTATaskBoxInformation/)
 
         Args:
-            sid (int): 领星店铺ID，沿用非负整数转换。必须使用该计划所属店铺的SID；
+            sid (int): 领星店铺ID，须为计划所属店铺。
                 SID错配或为0时，服务端仍可能返回箱子，但商品资料为空，成功不表示归属正确。
             inbound_plan_id (str): STA计划ID，来源为StaPlan.inbound_plan_id；裁剪后须非空。
-            packing_group_ids (str | list[str] | tuple[str, ...]): 同一计划的包装组ID，
-                来源为PackingGroups.packing_group_id。单字符串转为一项列表，list/tuple逐项裁剪非空字符串，
-                保留顺序和重复项；不拆分逗号字符串。空列表由服务端以业务码400拒绝。
-                无匹配包装组或计划时由服务端拒绝；混合已知、未知ID可能只返回已知项，不能证明全部ID有效。
+            packing_group_ids (str | list[str] | tuple[str, ...]): 同一计划的包装组ID，来源为PackingGroups.packing_group_id。
+                至少提供一个ID；多个ID请传列表或元组，逗号分隔字符串不会被拆分。
+                混合已知与未知ID时，可能只返回已知项；没有匹配项时接口报错。
 
         Returns:
             fba.schema.PackingGroupBoxes: 包装组及其箱子、商品，不分页；两项计数均为包装组数量。
-                商品数量来自quantityInBox，箱内总量来自total；箱号数字字符串转为整数，尺寸和重量转为float。
-                商品有效日期null转为空字符串；箱内处理方的空值保留，不用包装组级别的处理方补齐。
+                商品数量来自quantityInBox，箱内总量来自total。
+                箱内预处理方和标签处理方可能未指定，不代表采用包装组的设置。
 
         Examples:
-            以下为脱敏后的完整非空返回示例。
+            查询并打印结果。
 
             .. code-block:: python
 
@@ -550,11 +550,11 @@ class FbaAPI(BaseAPI):
                                             ),
                                             # 商品缩略图 [原字段 'url']
                                             "thumbnail_url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AaAaAa+aA._AA17_.jpg",
-                                            # 预处理方，服务端可返回空字符串 [原字段 'prepOwner']
+                                            # 预处理方 [原字段 'prepOwner']
                                             "prep_owner": "SELLER",
-                                            # 标签处理方，服务端可返回空字符串 [原字段 'labelOwner']
+                                            # 标签处理方 [原字段 'labelOwner']
                                             "label_owner": "SELLER",
-                                            # 有效日期，null转为空字符串 [原字段 'expiration']
+                                            # 有效日期 [原字段 'expiration']
                                             "expiration_date": "",
                                             # 单箱商品数量 [原字段 'quantityInBox']
                                             "item_qty": 44,
@@ -593,22 +593,18 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA - FBA货件(STA).[查询货件方案](https://apidoc.lingxing.com/new/api-docs/FBA/ShipmentPreView/)
 
         Args:
-            sid (int): 领星店铺ID，沿用非负整数转换；必须使用该计划所属店铺的SID。
+            sid (int): 领星店铺ID，须为计划所属店铺。
                 SID错配或为0时由服务端以业务码-1拒绝。
             inbound_plan_id (str): STA计划ID，来源为StaPlan.inbound_plan_id；裁剪后须非空。
-                未知或格式错误的计划ID由服务端以业务码-1拒绝；缺失sid、缺失或空白计划ID由服务端以业务码400拒绝。
-                SDK在请求前拒绝缺失参数及裁剪后为空的计划ID。
+                计划ID不存在或格式错误时，接口报错。
 
         Returns:
             fba.schema.PlacementOptions: 分仓方案及其时区、费用、货件和商品，不分页；两项计数均为方案数量。
-                data展平服务端的placementOptionList；费用转为float，地址和入库区域的null转为空字符串。
-                商品父ASIN、名称、本地SKU、标题及图片地址可返回null，SDK将其转为空字符串。
-                过期时间保留日期、纳秒、时区偏移及规则列表；item_count为商品种类数，items_qty为申报总数量。
-                服务端文档仅声明ACCEPTED状态提供shipmentName；该字段的null转为空字符串，
-                缺键仍拒绝。
+                过期时间包含日期、纳秒、时区偏移及规则列表；item_count为商品种类数，items_qty为申报总数量。
+                领星文档注明货件名称在ACCEPTED状态下提供。
 
         Examples:
-            以下为脱敏返回示例，非空列表仅展示第一个元素，数量汇总保留原值。
+            查询并打印结果。
 
             .. code-block:: python
 
@@ -642,7 +638,7 @@ class FbaAPI(BaseAPI):
                             "placement_option_id": "pl00aa0aa0-0000-0000-a0aa-aaaa0a000001",
                             # 货件分仓状态，如OFFERED、ACCEPTED、EXPIRED [原字段 'placementStatus']
                             "placement_status": "ACCEPTED",
-                            # 货件分仓过期时间，保留日期、纳秒和时区规则
+                            # 货件分仓过期时间
                             "expiration": {
                                 # 年份值
                                 "year": 2026,
@@ -682,7 +678,7 @@ class FbaAPI(BaseAPI):
                                 },
                             },
                             # 分仓方案总费用 [原字段 'feeCount']
-                            "fee_amt": 0.0,
+                            "total_fee": 0.0,
                             # 费用列表
                             "fees": [
                                 {
@@ -690,8 +686,8 @@ class FbaAPI(BaseAPI):
                                     "charge": "Placement Services",
                                     # 费用类型，如FEE、DISCOUNT
                                     "type": "FEE",
-                                    # 费用金额 [原字段 'amount']
-                                    "fee_amt": 0.0,
+                                    # 费用金额
+                                    "amount": 0.0,
                                     # 费用币种代码 [原字段 'code']
                                     "currency_code": "GBP",
                                 },
@@ -701,11 +697,11 @@ class FbaAPI(BaseAPI):
                                 {
                                     # 货件ID [原字段 'shipmentId']
                                     "shipment_id": "sh000aa000-aaaa-0aaa-aa00-aa00aaa0a0b3",
-                                    # 货件名称，服务端仅在ACCEPTED时提供，当前SDK要求存在 [原字段 'shipmentName']
+                                    # 货件名称，领星文档注明ACCEPTED状态下提供 [原字段 'shipmentName']
                                     "shipment_name": "AAA AAA (00/00/0000 00:00)-AAA1",
                                     # 亚马逊配送中心编码 [原字段 'wareHouseId']
                                     "fulfillment_center_id": "AAA1",
-                                    # 入库区域（中文），null转为空字符串 [原字段 'postalCodeMark']
+                                    # 入库区域（中文） [原字段 'postalCodeMark']
                                     "inbound_region": "东部",
                                     # 收货地址 [原字段 'address']
                                     "ship_to_address": {
@@ -723,11 +719,11 @@ class FbaAPI(BaseAPI):
                                         "address_name": "Aaaaaa AA AAAA (AE)",
                                         # 邮政编码 [原字段 'postalCode']
                                         "postcode": "AA0 0AG",
-                                        # 公司名称，null转为空字符串 [原字段 'companyName']
+                                        # 公司名称 [原字段 'companyName']
                                         "company_name": "",
-                                        # 电子邮箱，null转为空字符串
+                                        # 电子邮箱
                                         "email": "",
-                                        # 电话号码，null转为空字符串 [原字段 'phoneNumber']
+                                        # 电话号码 [原字段 'phoneNumber']
                                         "phone": "",
                                     },
                                     # 货件商品种类数 [原字段 'itemCount']
@@ -800,12 +796,10 @@ class FbaAPI(BaseAPI):
             inbound_plan_id (str): STA计划ID, 参数来源: StaPlan.inbound_plan_id。
 
         Returns:
-            fba.schema.PlacementOptionBoxes: 货件分仓方案及各货件的装箱明细, 不分页。
+            fba.schema.PlacementOptionBoxes: 货件分仓方案及各货件的装箱明细，不分页。box_qty为领星报告的箱数，item_qty为商品数量。体积按接口返回的单位解读，不沿用尺寸单位。
 
         Examples:
-            查询计划的装箱信息并打印默认公开字段字典。total保留为box_qty原值,
-            商品数量使用item_qty, 体积单位按接口原值返回。非空列表仅展示第一个元素,
-            数量汇总保留原值。
+            查询并打印结果。
 
             .. code-block:: python
 
@@ -844,15 +838,15 @@ class FbaAPI(BaseAPI):
                                 {
                                     # 货件ID [原字段 'shipmentId']
                                     "shipment_id": "sh000aa000-aaaa-0aaa-aa00-aa00aaa0a0a1",
-                                    # 货件重量, null转换为0
+                                    # 货件重量
                                     "weight": 68.0,
-                                    # 货件重量单位, null转换为空字符串 [原字段 'weightUnit']
+                                    # 货件重量单位 [原字段 'weightUnit']
                                     "weight_unit": "KG",
-                                    # 货件体积, null转换为0
+                                    # 货件体积
                                     "volume": 0.39,
-                                    # 货件体积单位, 按接口原值返回, null转换为空字符串 [原字段 'volumeUnit']
+                                    # 货件体积单位 [原字段 'volumeUnit']
                                     "volume_unit": "M³",
-                                    # 装箱列表, null转换为空列表 [原字段 'shipmentPackingList']
+                                    # 装箱列表 [原字段 'shipmentPackingList']
                                     "boxes": [
                                         {
                                             # 箱子名称 [原字段 'boxName']
@@ -869,7 +863,7 @@ class FbaAPI(BaseAPI):
                                             "height": 40.0,
                                             # 箱子尺寸单位 [原字段 'lengthUnit']
                                             "dimension_unit": "CM",
-                                            # 箱子总数量, 保留接口total原值 [原字段 'total']
+                                            # 箱子总数 [原字段 'total']
                                             "box_qty": 1,
                                             # 箱内商品列表 [原字段 'productList']
                                             "items": [
@@ -934,42 +928,41 @@ class FbaAPI(BaseAPI):
         """查询FBA货件列表。
 
         ## Docs
-        领星接口文档: FBA - FBA货件(STA).[查询货件列表](https://apidoc.lingxing.com/#/docs/FBA/FBAShipmentList)
+        领星接口文档: FBA - FBA货件(STA).[查询货件列表](https://apidoc.lingxing.com/new/api-docs/FBA/FBAShipmentList/)
 
         Args:
-            sids (int | list[int]): 领星店铺ID或非空ID列表，按逗号分隔发送；保留0。
+            sids (int | list[int]): 领星店铺ID或非空ID列表。
             start_date (str | datetime.date | datetime.datetime): 货件创建开始日期，左闭右开。
-                日期解析取输入自身日历分量，不自动转换时区。
             end_date (str | datetime.date | datetime.datetime): 货件创建结束日期，左闭右开。
-                日期解析取输入自身日历分量，不自动转换时区。
+                创建日期与子筛选日期均按输入自身日历日期取值，不转换时区。
             sub_start_date (str | datetime.date | datetime.datetime | None): 子筛选开始日期，左闭右开，
-                使用自身日历日期；None时省略。
+                按输入自身日历日期取值。
             sub_end_date (str | datetime.date | datetime.datetime | None): 子筛选结束日期，左闭右开，
-                使用自身日历日期；None时省略。
+                按输入自身日历日期取值。
             sub_date_type (int | None): 子筛选日期类型，1表示货件修改日期并发送update，
-                也接受字符串update；None时省略。
-            shipment_ids (str | list[str] | None): 货件ID或ID列表，裁剪后按逗号分隔发送；
-                空容器发送空字符串，None时省略。
-            shipment_statuses (str | list[str] | None): 货件状态或状态列表，本地按非空字符串校验后
-                按逗号分隔发送；空容器发送空字符串，None时省略。
-            length (int | None): 分页长度，沿用非负整数转换；None时省略并由服务端处理，0原样发送。
-            offset (int | None): 分页偏移量，沿用非负整数转换；None时省略，0原样发送。
+                也接受字符串update。
+            shipment_ids (str | list[str] | None): 货件ID或ID列表；空列表发送空字符串。
+            shipment_statuses (str | list[str] | None): 货件状态或状态列表；空列表发送空字符串。
+            length (int | None): 分页长度。
+            offset (int | None): 分页偏移量。
 
         Returns:
             fba.schema.Shipments: FBA货件列表与响应计数。
 
         Examples:
-            查询并打印结果。列表只展示一个代表项，计数保留完整结果的原值。
+            在创建日期范围内，按次级更新时间筛选货件；sub_date_type=1 按修改日期筛选。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.Shipments(
-                    sids=[10014],
-                    start_date="2026-07-01",
-                    end_date="2026-10-22",
-                    shipment_ids="FBA00AA0A0NH",
+                    sids=[10069],
+                    start_date='2026-10-01',
+                    end_date='2026-10-21',
+                    sub_start_date='2026-10-01',
+                    sub_end_date='2026-10-21',
+                    sub_date_type=1,
+                    length=4,
                     offset=0,
-                    length=2,
                 )
                 print(result.model_dump())
 
@@ -1053,9 +1046,9 @@ class FbaAPI(BaseAPI):
                             "closed_time": "2026-10-21 11:04",
                             # 是否为STA货件 (0: 否, 1: 是)
                             "is_sta": 1,
-                            # 是否为AWD货件，null或空字符串转为0
+                            # 是否为AWD货件
                             "is_awd": 0,
-                            # 货件备注，null转为空字符串
+                            # 货件备注
                             "remark": "",
                             # STA计划名称
                             "sta_plan_name": "",
@@ -1137,7 +1130,7 @@ class FbaAPI(BaseAPI):
                                 {
                                     # 唯一键
                                     "id": 2001379,
-                                    # 亚马逊ASIN，null转为空字符串
+                                    # 亚马逊ASIN
                                     "asin": "A0AA0A0ABU",
                                     # 亚马逊SKU
                                     "msku": "000-AA-000-AP-B",
@@ -1213,27 +1206,25 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA - FBA货件(STA).[查询货件详情](https://apidoc.lingxing.com/new/api-docs/FBA/ShipmentDetailList/)
 
         Args:
-            sid (int): 领星店铺ID，按非负整数转换，0原样发送。
-            inbound_plan_id (str | None): STA计划ID，与shipment_ids同时提供；
-                使用货件单号时省略。字符串裁剪首尾空白且不能为空。
-            shipment_ids (str | list[str] | None): STA货件ID或ID列表，与inbound_plan_id
-                同时提供；使用货件单号时省略。保留空容器、顺序及重复项。
-            shipment_confirmation_id (str | None): 货件单号，字符串裁剪首尾空白且不能为空；
-                不可与inbound_plan_id或shipment_ids混传。None时省略。
+            sid (int): 领星店铺ID。
+            inbound_plan_id (str | None): STA计划ID。
+            shipment_ids (str | list[str] | None): STA货件ID或ID列表。
+            shipment_confirmation_id (str | None): 货件单号。
 
-            缺少完整查询标识或混传时拒绝；非零业务码沿用异常行为。
+            提供STA计划ID和货件ID，或单独提供货件单号。计划ID和单号不能是空白字符串；即使货件ID传空列表，也不能与单号同传。
 
         Returns:
             fba.schema.ShipmentDetails: 货件详情列表及响应元数据。
 
         Examples:
-            查询并打印结果。列表只展示一个代表项，计数保留完整结果的原值。
+            已知入库计划 ID 和该计划下的货件 ID 时，查询货件详情。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.ShipmentDetails(
-                    sid=10014,
-                    shipment_confirmation_id="FBA00AA0A0NH",
+                    sid=10069,
+                    inbound_plan_id='wf0000a00a-aa0a-00a0-0a00-a00a0a00a008',
+                    shipment_ids=['sh000000a0-a000-0a00-a000-000aa0aa0ab2'],
                 )
                 print(result.model_dump())
 
@@ -1335,11 +1326,11 @@ class FbaAPI(BaseAPI):
                             },
                             # 发货方联系人，对象及三个子字段必填 [原字段 'shipperContact']
                             "shipper_contact": {
-                                # 发货方联系人姓名，null转为空字符串，缺键拒绝 [原字段 'shipperName']
+                                # 发货方联系人姓名 [原字段 'shipperName']
                                 "shipper_name": "",
-                                # 发货方联系人邮箱，null转为空字符串，缺键拒绝 [原字段 'email']
+                                # 发货方联系人邮箱 [原字段 'email']
                                 "shipper_email": "",
-                                # 发货方联系人电话，null转为空字符串，缺键拒绝 [原字段 'phoneNumber']
+                                # 发货方联系人电话 [原字段 'phoneNumber']
                                 "shipper_phone": "",
                             },
                             # 追踪号码 [原字段 'trackingNumber']
@@ -1418,27 +1409,25 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA - FBA货件(STA).[查询货件装箱信息](https://apidoc.lingxing.com/new/api-docs/FBA/ListShipmentBoxes/)
 
         Args:
-            sid (int): 领星店铺ID，按非负整数转换，0原样发送。
-            inbound_plan_id (str | None): STA计划ID，与shipment_ids同时提供；
-                使用货件单号时省略。字符串裁剪首尾空白且不能为空。
-            shipment_ids (str | list[str] | None): STA货件ID或ID列表，与inbound_plan_id
-                同时提供；使用货件单号时省略。保留空容器、顺序及重复项。
-            shipment_confirmation_id (str | None): 货件单号，字符串裁剪首尾空白且不能为空；
-                不可与inbound_plan_id或shipment_ids混传。None时省略。
+            sid (int): 领星店铺ID。
+            inbound_plan_id (str | None): STA计划ID。
+            shipment_ids (str | list[str] | None): STA货件ID或ID列表。
+            shipment_confirmation_id (str | None): 货件单号。
 
-            缺少完整查询标识或混传时拒绝；非零业务码沿用异常行为。
+            提供STA计划ID和货件ID，或单独提供货件单号。计划ID和单号不能是空白字符串；即使货件ID传空列表，也不能与单号同传。
 
         Returns:
             fba.schema.ShipmentBoxes: 货件装箱列表及响应元数据。
 
         Examples:
-            查询并打印结果。列表只展示一个代表项，计数保留完整结果的原值。
+            已知入库计划 ID 和该计划下的货件 ID 时，查询货件箱信息。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.ShipmentBoxes(
-                    sid=10014,
-                    shipment_confirmation_id="FBA00AAA0AAB",
+                    sid=10069,
+                    inbound_plan_id='wf0000a00a-aa0a-00a0-0a00-a00a0a00a008',
+                    shipment_ids=['sh000000a0-a000-0a00-a000-000aa0aa0ab2'],
                 )
                 print(result.model_dump())
 
@@ -1661,22 +1650,24 @@ class FbaAPI(BaseAPI):
 
         Args:
             sid (int): 领星店铺ID。
-            date (str | datetime.date | datetime.datetime | None): 接收日期；与shipment_ids至少提供一种，允许同时提供；None时省略。
-            shipment_ids (str | list[str] | None): FBA货件单号或单号列表；未提供date时不能为空，None时省略。
-            offset (int | None): 分页偏移量；None时省略，服务端默认0。
-            length (int | None): 分页长度；None时省略，服务端默认1000。
+            date (str | datetime.date | datetime.datetime | None): 接收日期；与货件单号至少提供一种，也可同时提供。
+            shipment_ids (str | list[str] | None): FBA货件单号或单号列表；未提供日期时不能为空。
+            offset (int | None): 分页偏移量，服务端默认0。
+            length (int | None): 分页长度，服务端默认1000。
 
         Returns:
-            fba.schema.ShipmentReceiptRecords: FBA接收明细与数量；uid_md5和uid_idx共同组成唯一索引，时间原文保留。
+            fba.schema.ShipmentReceiptRecords: FBA接收明细与数量；uid_md5和uid_idx共同组成唯一索引。
+                接收日期、接口返回的 UTC 与当地时间文本、时间戳分别提供，时间戳换算后可能与时间文本不同。
 
         Examples:
-            仅按货件单号查询接收明细。
+            按指定货件和入库事件日期查询接收记录。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.ShipmentReceiptRecords(
                     sid=10058,
-                    shipment_ids=["FBA00A0AAAAB"],
+                    date='2026-09-03',
+                    shipment_ids=['FBA00A0AAAAB'],
                     offset=0,
                     length=100,
                 )
@@ -1724,11 +1715,11 @@ class FbaAPI(BaseAPI):
                             "received_qty": 300,
                             # 处理后的接收日期 [原字段 'received_date_report']
                             "received_date": "2026-09-03",
-                            # 接口UTC接收时间字符串，保留原文 [原字段 'received_date']
+                            # UTC接收时间字符串 [原字段 'received_date']
                             "received_time_utc": "2026-09-03T00:00:00+00:00",
-                            # 货件接收当地时间原文，null转为空串，不解析或调整时区 [原字段 'received_date_locale']
+                            # 货件接收地当地时间 [原字段 'received_date_locale']
                             "received_time_local": "2026-09-03T00:00:00+00:00",
-                            # 接口接收时间戳数值，保留原值 [原字段 'received_date_timestamp']
+                            # 接收时间戳，可能与上述时间文本对应的时刻不同 [原字段 'received_date_timestamp']
                             "received_time_ts": 1788364800,
                         },
                     ],
@@ -1837,22 +1828,25 @@ class FbaAPI(BaseAPI):
         领星接口文档: FBA.[地址簿-发货地址列表](https://apidoc.lingxing.com/new/api-docs/FBA/ShipFromAddressList/)
 
         Args:
-            sids (int | list[int] | None): 店铺ID或ID列表；None不筛选。原校验也支持非空tuple，允许0和bool并保留重复项。
-            search_field (ADDRESS_SEARCH_FIELD | None): 官方支持alias_name和sender_name；None不筛选，本地校验非空字符串。
-            search_value (str | None): 对应字段的模糊搜索内容；None不筛选。
-            offset (int | None): 分页偏移量；None省略，由接口默认0。
-            length (int | None): 分页长度；None省略，由接口默认20。
+            sids (int | list[int] | None): 店铺ID、非空ID列表或非空元组。
+            search_field (ADDRESS_SEARCH_FIELD | None): 搜索字段，alias_name为地址别名，sender_name为发货方名称。
+            search_value (str | None): 对应字段的模糊搜索内容。
+            offset (int | None): 分页偏移量，服务端默认0。
+            length (int | None): 分页长度，服务端默认20。
 
         Returns:
             fba.schema.ShipFromAddresses: 发货地址列表及响应数量。
 
         Examples:
-            查询店铺发货地址并打印结果。
+            按发货地址别名查询。下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.fba.ShipFromAddresses(
-                    sids=[10001], offset=0, length=2,
+                    search_field='alias_name',
+                    search_value='示例示例示名',
+                    offset=0,
+                    length=2,
                 )
                 print(result.model_dump())
 
