@@ -18,18 +18,7 @@ from lingxingapi.fields import NonEmptyStr, CountryCode, NonNegativeInt
 # 基础数据 ----------------------------------------------------------------------------------------------------------------------
 # . Ads Profiles
 class AdProfiles(PageOffsetAndLength):
-    """查询广告账号参数。
-
-    账号类型在模型中必填；SDK 方法默认传入 "seller"。
-
-    Args:
-        profile_type (str): 广告账号类型，去除首尾空白后必须非空；请求别名为 type。
-        offset (int | None): 分页偏移量，默认 None；None 不输出到请求字典，0 保留。
-        length (int | None): 分页长度，默认 None；None 不输出到请求字典，0 保留。
-
-    Raises:
-        pydantic.ValidationError: 账号类型缺失或不符合非空字符串规则，或分页参数
-            无法按现有规则解析为非负整数。
+    """查询广告账号参数。账号类型必填；通过公开方法调用时默认 seller。
 
     Examples:
         查询 seller 类型广告账号，从第0条开始返回最多20条记录。
@@ -50,21 +39,7 @@ class AdProfiles(PageOffsetAndLength):
 
 # . Ads Entities (Portfolios, Campaigns, etc.)
 class AdEntities(PageOffsetAndLength):
-    """查询广告实体参数，sid 与 profile_id 至少提供一项。
-
-    标识沿用现有非负整数校验，0 保留；同时提供时保留两者，None 在请求字典中省略。
-
-    Args:
-        sid (int | None): 领星店铺ID，默认 None。
-        profile_id (int | None): 广告账号ID，默认 None；Portfolios 同时提供两个标识时，以 profile_id 指定的广告账号为准。其他接口按各自的账号选择规则处理。
-        state (str | None): 广告实体状态，默认 None 并省略请求键，给定字符串去除首尾空白后须非空。
-        next_token (str | None): 上一页返回的分页游标，默认 None 并省略请求键；Portfolios 同时提供 offset 时按游标定位。
-        offset (int | None): 非负分页偏移量，默认 None 并省略请求键，0 保留。
-        length (int | None): 非负分页长度，默认 None 并省略请求键，0 保留。
-
-    Raises:
-        pydantic.ValidationError: 两个标识均缺失或为 None，或任一给定值不符合
-            现有字段校验规则。
+    """查询广告实体参数。sid 与 profile_id 至少提供一项；各方法的账号选择及分页规则见对应接口。
 
     Examples:
         使用店铺ID或广告账号ID指定查询账号。
@@ -84,19 +59,19 @@ class AdEntities(PageOffsetAndLength):
         default=None,
     )
     profile_id: Optional[NonNegativeInt] = Field(
-        description="广告账号ID (AdProfiles.profile_id)；与 sid 至少提供一项；Portfolios 同时提供两者时，以 profile_id 指定的广告账号为准；其他接口按各自的账号选择规则处理",
+        description="广告账号ID（AdProfiles.profile_id）；与 sid 至少提供一项",
         examples=[90000000000003],
         # - - - - - - - - - -
         default=None,
     )
     state: Optional[NonEmptyStr] = Field(
-        description='广告实体状态 ("enabled", "paused", "archived")；None 时省略请求参数，由服务端应用默认筛选',
+        description='广告实体状态（enabled、paused、archived）',
         examples=["enabled"],
         # - - - - - - - - - -
         default=None,
     )
     next_token: Optional[NonEmptyStr] = Field(
-        description="分页游标, 上次分页结果中的next_token",
+        description="上一页返回的非空分页游标",
         examples=["MTAwMDAwMDAwMDAwMDE="],
         # - - - - - - - - - -
         default=None,
@@ -105,14 +80,7 @@ class AdEntities(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="after")
     def _validate_identifiers(self) -> AdEntities:
-        """在字段校验完成后，要求至少一个标识不是 None。
-
-        Returns:
-            AdEntities: 当前模型实例，保留已解析的全部字段。
-
-        Raises:
-            ValueError: sid 和 profile_id 均为 None。
-        """
+        """要求至少提供 sid 或 profile_id。"""
         if self.sid is None and self.profile_id is None:
             raise ValueError("sid 和 profile_id 至少提供一个")
         return self
@@ -120,17 +88,10 @@ class AdEntities(PageOffsetAndLength):
 
 # . SP Negative Targets
 class SpNegativeTargeting(AdEntities):
-    """查询 SP 否定投放参数。
-
-    sid 与 profile_id 至少提供一项。SpNegativeKeywords 使用 keyword，
-    SpNegativeTargets 使用 target；这两个 SDK 方法不提供 state 筛选。
+    """查询 SP 否定投放参数。SpNegativeKeywords 固定使用 keyword，SpNegativeTargets 固定使用 target。
 
     Args:
-        target_type (str): 否定投放类型，去除首尾空白后须非空；两个 SDK 方法分别固定为 keyword、target。
-        campaign_id (int | None): 非负广告活动ID，默认 None；None 省略请求参数并查询所有活动，0 保留。
-
-    Raises:
-        pydantic.ValidationError: 未提供查询账号，或给定参数不符合非负整数、非空字符串规则。
+        campaign_id (int | None): 广告活动ID；不填则查询所有活动。
 
     Examples:
         按广告账号与活动查询否定关键词。
@@ -153,33 +114,16 @@ class SpNegativeTargeting(AdEntities):
 
 # . SB Targets
 class SbTargeting(AdEntities):
-    """查询 SB 关键词或商品定位参数。
-
-    Args:
-        ad_type (str): 广告类型，SB、SBV或ALL；请求别名为ads_type。
-        target_type (str): 投放类型，keyword、product或ALL；仅精确的product
-            转换为producttarget，请求别名为targeting_type。
-        sid (int | None): 领星店铺ID，与profile_id至少提供一项。
-        profile_id (int | None): 广告账号ID。
-        state (str | None): 继承的通用字段；两个SB投放查询方法不提供此筛选。
-        next_token (str | None): 上页返回的游标，None省略。
-        offset (int | None): 非负偏移量，None省略，0保留。
-        length (int | None): 非负分页长度，None省略，0保留。
-
-    Raises:
-        pydantic.ValidationError: 标识缺失或字段不符合原有非负整数、非空字符串规则。
-
-    字符串沿用去除首尾空白的校验，不增加枚举限制或改变已有转换顺序。
-    """
+    """查询 SB 关键词或商品定位参数。"""
 
     ad_type: NonEmptyStr = Field(
-        description="SB广告类型 [请求字段 'ads_type']",
+        description="SB 广告类型（SB、SBV、ALL） [请求字段 'ads_type']",
         examples=["SB"],
         # - - - - - - - - - -
         alias="ads_type",
     )
     target_type: NonEmptyStr = Field(
-        description="SB投放类型 [请求字段 'targeting_type']",
+        description="SB 投放类型；商品投放可用 product 或 producttarget，关键词用 keyword，全部用 ALL [请求字段 'targeting_type']",
         examples=["producttarget"],
         # - - - - - - - - - -
         alias="targeting_type",
@@ -189,32 +133,14 @@ class SbTargeting(AdEntities):
     @field_validator("target_type", mode="before")
     @classmethod
     def _validate_target_type(cls, v: object) -> object:
-        """转换Python接口的商品投放名称，其他输入交给字段校验。
-
-        Args:
-            v (object): 字段校验前的原始输入，可能不是字符串。
-
-        Returns:
-            object: 精确的product字符串变为producttarget；其他值保持原样。
-        """
+        """将精确字符串 product 映射为 producttarget。"""
         return "producttarget" if v == "product" else v
 
 
 # 报告 -------------------------------------------------------------------------------------------------------------------------
 # . Ad Reports
 class AdReports(AdEntities):
-    """查询广告日报参数。
-
-    标识和分页字段沿用AdEntities，具体支持字段以所调用方法为准。
-    report_date按既有日期解析器取年月日，不自动换算时区；不检查接口的查询时间范围。
-    缺少日的月份字符串补为1日，越界日可能归一化，建议明确提供完整YYYY-MM-DD。
-
-    Args:
-        report_date (str | date | datetime): 报告日期，输出为YYYY-MM-DD字符串。
-        show_detail (int | None): 完整归因期标记，0为否、1为是；模型默认None并省略，SP日报方法固定传0。
-
-    Raises:
-        pydantic.ValidationError: 日期无法解析，账号标识缺失或其他参数不符合已有校验规则。
+    """查询广告日报参数。日期按输入的年月日查询，不转换时区。缺少日的月份字符串按 1 日处理；越界日可能归一化，建议传入完整有效日期。
 
     Examples:
         使用广告账号查询指定日期的默认归因范围。
@@ -238,16 +164,7 @@ class AdReports(AdEntities):
     @field_validator("report_date", mode="before")
     @classmethod
     def _validate_report_date(cls, v: object) -> str:
-        """按既有解析规则转换报告日期。
-
-        Args:
-            v (object): 校验前的日期输入，支持日期字符串及date、datetime对象。
-
-        Returns:
-            str: 解析结果的年月日，格式为YYYY-MM-DD；不额外换算时区或检查查询时间范围。
-
-        Raises:
-            ValueError: 输入为None或既有日期解析器无法解析输入。
+        """取输入日期的年月日，格式为 YYYY-MM-DD；不转换时区。
 
         Examples:
             >>> print(AdReports._validate_report_date("2026-10-01"))
@@ -259,18 +176,7 @@ class AdReports(AdEntities):
 
 # . Ad Hour Reports
 class AdHourData(Parameter):
-    """查询广告小时数据参数。
-
-    报告日期按既有日期解析器取年月日，不自动换算时区；日期范围和聚合维度由具体接口规定。
-    该模型只提供单个campaign_id，不提供批量活动或分页参数。
-
-    Args:
-        report_date (str | date | datetime): 报告日期，输出为YYYY-MM-DD；建议提供完整有效日期。
-        campaign_id (int): 广告活动ID，沿用非负整数校验，0不会被省略。
-        agg_dimension (str | None): 聚合维度，默认None并省略；字符串去除首尾空白后须非空。
-
-    Raises:
-        pydantic.ValidationError: 日期无法解析，活动ID或聚合维度不符合已有校验规则。
+    """查询单个广告活动的小时数据。日期按输入的年月日查询，不转换时区。可查询时间范围及聚合维度见对应方法。
 
     Examples:
         查询指定活动的广告及投放小时数据。
@@ -298,16 +204,7 @@ class AdHourData(Parameter):
     @field_validator("report_date", mode="before")
     @classmethod
     def _validate_report_date(cls, v: object) -> str:
-        """按既有解析规则转换报告日期。
-
-        Args:
-            v (object): 校验前的日期输入，支持日期字符串及date、datetime对象。
-
-        Returns:
-            str: 解析结果的年月日，格式为YYYY-MM-DD；不额外换算时区或检查查询时间范围。
-
-        Raises:
-            ValueError: 输入为None或既有日期解析器无法解析输入。
+        """取输入日期的年月日，格式为 YYYY-MM-DD；不转换时区。
 
         Examples:
             >>> print(AdHourData._validate_report_date("2026-10-01"))
@@ -319,15 +216,7 @@ class AdHourData(Parameter):
 
 # . SP Query Reports
 class SpQueryReports(AdReports):
-    """查询SP用户搜索词日报参数。
-
-    日期、标识和分页规则沿用AdReports。SDK关键词与商品投放搜索词方法分别固定target_type。
-
-    Args:
-        target_type (str): keyword表示关键词；target表示商品投放或关键词组。去除首尾空白后须非空，模型不额外限制枚举。
-
-    Raises:
-        pydantic.ValidationError: 投放类型为空或继承参数不符合已有校验规则。
+    """查询 SP 用户搜索词日报参数。
 
     Examples:
         查询指定日期的关键词搜索词。
@@ -344,16 +233,7 @@ class SpQueryReports(AdReports):
 
 # . SB Target Reports
 class SbTargetingReports(AdReports):
-    """查询SB广告投放日报参数。
-
-    日期、账号标识与分页字段继承AdReports；具体接口支持范围以调用方法为准。
-
-    Args:
-        ad_type (str): SB广告类型；请求字段sponsored_type，官方当前支持ALL
-        target_type (str): SB投放类型；精确product输入序列化为producttarget，keyword和ALL沿用既有校验
-
-    Raises:
-        pydantic.ValidationError: 自有字段或继承字段不符合既有校验规则。
+    """查询 SB 广告投放日报参数。
 
     Examples:
         序列化后的请求参数：
@@ -377,7 +257,7 @@ class SbTargetingReports(AdReports):
         alias="sponsored_type",
     )
     target_type: NonEmptyStr = Field(
-        description="SB投放类型；精确product输入序列化为producttarget，keyword和ALL沿用既有校验",
+        description="SB 投放类型；商品投放输入 product 时映射为 producttarget，其他可用类型包括 keyword、ALL",
         examples=["keyword"],
     )
 
@@ -385,28 +265,13 @@ class SbTargetingReports(AdReports):
     @field_validator("target_type", mode="before")
     @classmethod
     def _validate_target_type(cls, v: object) -> object:
-        """转换Python接口的商品投放名称，其他输入交给字段校验。
-
-        Args:
-            v (object): 字段校验前的原始输入，可能不是字符串。
-
-        Returns:
-            object: 精确的product字符串变为producttarget；其他值保持原样。
-        """
+        """将精确字符串 product 映射为 producttarget。"""
         return "producttarget" if v == "product" else v
 
 
 # . SB Query Reports
 class SbQueryReports(AdReports):
-    """查询SB用户搜索词日报参数。
-
-    日期、账号标识与分页字段继承AdReports；具体接口支持范围以调用方法为准。
-
-    Args:
-        target_type (str): 搜索词投放类型；keyword表示关键词，target表示商品投放；沿用非空字符串校验，不额外限制枚举
-
-    Raises:
-        pydantic.ValidationError: 自有字段或继承字段不符合既有校验规则。
+    """查询 SB 用户搜索词日报参数。
 
     Examples:
         序列化后的请求参数：
@@ -423,7 +288,7 @@ class SbQueryReports(AdReports):
     """
 
     target_type: NonEmptyStr = Field(
-        description="搜索词投放类型；keyword表示关键词，target表示商品投放；沿用非空字符串校验，不额外限制枚举",
+        description="搜索词投放类型：keyword 为关键词，target 为商品投放",
         examples=["keyword"],
     )
 
@@ -586,7 +451,7 @@ class DownloadAbaReport(Parameter):
             ValueError: 输入为None或既有日期解析器无法解析输入。
         """
         dt = utils.validate_datetime(v, False, "ABA报表开始日期")
-        # cyTimes的周从周一开始；ABA的周从周日开始。
+        # rsTimes 的周从周一开始；ABA的周从周日开始。
         if not dt.is_weekday("Sun"):
             dt = dt.to_prev_weekday("Sun")
         return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
@@ -595,24 +460,7 @@ class DownloadAbaReport(Parameter):
 # 操作日志 ----------------------------------------------------------------------------------------------------------------------
 # . Ads Operation Logs
 class AdsOperationLogs(PageOffsetAndLength):
-    """查询广告操作日志参数。
-
-    日期输出为YYYY-MM-DD，接口要求查询间隔不超过一个月；模型不额外校验起止顺序或跨度。
-    广告类型转为小写，其余文本去除首尾空白；模型不额外限制广告类型、操作对象或来源的枚举。
-    日志来源在本模型中必填，SDK方法默认传入all。分页查询不保证跨页完整性。
-
-    Args:
-        sid (int): 领星店铺ID，沿用非负整数校验，与响应中的广告账号profile_id不同。
-        start_date (str | date | datetime): 操作日志开始日期，输出为YYYY-MM-DD。
-        end_date (str | date | datetime): 操作日志结束日期，输出为YYYY-MM-DD。
-        ad_type (str): 广告类型，接口支持SP、SB、SD；转为小写后使用请求别名sponsored_type。
-        operation_target (str): 操作对象，使用请求别名operate_type；campaigns广告活动、adGroups广告组、productAds广告、keywords关键词、negativeKeywords否定关键词、targets商品投放、negativeTargets否定商品投放、profiles预算设置。去除首尾空白后须非空。
-        log_source (str): 日志来源，all全部、erp仅ERP调整、amazon仅亚马逊后台调整；去除首尾空白后须非空。
-        offset (int | None): 从0开始的偏移量，默认None并省略，显式0保留。
-        length (int | None): 分页长度，默认None并省略；接口默认15，显式0保留，不额外设置长度上限。
-
-    Raises:
-        pydantic.ValidationError: 必填参数缺失、日期无法解析，或参数不符合既有类型及非空、非负校验。
+    """查询指定店铺的广告操作日志。起止日期间隔不得超过一个月；可同时传入非空游标和 offset；按偏移量分页可能有遗漏、重叠或顺序差异。
 
     Examples:
         将日期、广告类型和请求别名序列化。
@@ -628,45 +476,42 @@ class AdsOperationLogs(PageOffsetAndLength):
         examples=[10105],
     )
     start_date: str = Field(
-        description="开始日期, 日期间隔不能超过1个月；输出为YYYY-MM-DD，模型不额外校验起止顺序或跨度",
+        description="操作日志开始日期；起止日期间隔不得超过一个月",
         examples=["2026-10-01"],
     )
     end_date: str = Field(
-        description="结束日期, 日期间隔不能超过1个月；输出为YYYY-MM-DD，模型不额外校验起止顺序或跨度",
+        description="操作日志结束日期",
         examples=["2026-10-16"],
     )
     ad_type: str = Field(
-        description="广告类型 ('sp', 'sb', 'sd')；转为小写，模型不额外限制枚举 [请求字段 'sponsored_type']",
+        description="广告类型：SP、SB、SD（不区分大小写） [请求字段 'sponsored_type']",
         examples=["SP"],
         # - - - - - - - - - -
         alias="sponsored_type",
     )
     operation_target: NonEmptyStr = Field(
-        description="操作对象；campaigns广告活动、adGroups广告组、productAds广告、keywords关键词、negativeKeywords否定关键词、targets商品投放、negativeTargets否定商品投放、profiles预算设置；去除首尾空白后须非空，模型不额外限制枚举 [请求字段 'operate_type']",
+        description="操作对象：campaigns（广告活动）、adGroups（广告组）、productAds（广告）、keywords（关键词）、negativeKeywords（否定关键词）、targets（商品投放）、negativeTargets（否定商品投放）、profiles（预算设置） [请求字段 'operate_type']",
         examples=["campaigns"],
         # - - - - - - - - - -
         alias="operate_type",
     )
     log_source: NonEmptyStr = Field(
-        description="日志来源；all全部、erp仅ERP调整、amazon仅亚马逊后台调整；模型中必填，SDK方法默认all；去除首尾空白后须非空，模型不额外限制枚举",
+        description="日志来源：all（全部）、erp（仅 ERP）、amazon（仅亚马逊后台）",
         examples=["all"],
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    next_token: Optional[NonEmptyStr] = Field(
+        description="上一页返回的非空分页游标，可与 offset 同时传入",
+        examples=["example-cursor"],
+        # - - - - - - - - - -
+        default=None,
+    )
+
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
     def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """按既有日期解析规则输出操作日志日期。
-
-        Args:
-            v (str | date | datetime): 校验前的日期输入。
-            info (ValidationInfo): 正在校验的日期字段信息，用于错误提示。
-
-        Returns:
-            str: 解析结果的年月日，格式为YYYY-MM-DD；不换算时区或校验查询间隔。
-
-        Raises:
-            ValueError: 输入为None或既有日期解析器无法解析输入。
+        """取输入日期的年月日，格式为 YYYY-MM-DD；不转换时区。
 
         Examples:
             >>> AdsOperationLogs(sid=10105, start_date="2026-10-01 12:30:00", end_date="2026-10-16", ad_type="SP", operation_target="campaigns", log_source="all").start_date
@@ -678,16 +523,7 @@ class AdsOperationLogs(PageOffsetAndLength):
     @field_validator("ad_type", mode="before")
     @classmethod
     def _validate_ad_type(cls, v: object) -> str:
-        """将字符串广告类型转为小写。
-
-        Args:
-            v (object): 校验前的广告类型输入。
-
-        Returns:
-            str: 输入字符串的小写形式；不额外限制枚举。
-
-        Raises:
-            ValueError: 输入不是字符串。
+        """将广告类型转为小写。
 
         Examples:
             >>> AdsOperationLogs._validate_ad_type("SP")
