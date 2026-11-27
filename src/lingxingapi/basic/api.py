@@ -24,7 +24,7 @@ class BasicAPI(BaseAPI):
         """查询所有的亚马逊站点信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询亚马逊市场列表](https://apidoc.lingxing.com/#/docs/BasicData/AllMarketplace)
+        领星接口文档: 基础数据.[查询亚马逊市场列表](https://apidoc.lingxing.com/new/api-docs/BasicData/AllMarketplace/)
 
         Returns:
             basic.schema.Marketplaces: 所有亚马逊站点的查询结果。
@@ -81,10 +81,10 @@ class BasicAPI(BaseAPI):
         """查询亚马逊指定国家的省/州信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询亚马逊国家下地区列表](https://apidoc.lingxing.com/#/docs/BasicData/WorldStateLists)
+        领星接口文档: 基础数据.[查询亚马逊国家下地区列表](https://apidoc.lingxing.com/new/api-docs/BasicData/WorldStateLists/)
 
         Args:
-            country_code (str): 国家代码，如 "US"。
+            country_code (str): 两字符国家代码，例如 "US" 或 "CA"。SDK 保留输入的大小写。
 
         Returns:
             basic.schema.States: 指定国家的省/州查询结果。
@@ -143,7 +143,7 @@ class BasicAPI(BaseAPI):
         """查询已授权到领星 ERP 的全部亚马逊店铺信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询亚马逊店铺列表](https://apidoc.lingxing.com/#/docs/BasicData/SellerLists)
+        领星接口文档: 基础数据.[查询亚马逊店铺列表](https://apidoc.lingxing.com/new/api-docs/BasicData/SellerLists/)
 
         Returns:
             basic.schema.Sellers: 领星亚马逊店铺查询结果。
@@ -210,7 +210,7 @@ class BasicAPI(BaseAPI):
         """查询全部亚马逊概念店铺信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询亚马逊概念店铺列表](https://apidoc.lingxing.com/#/docs/BasicData/ConceptSellerLists)
+        领星接口文档: 基础数据.[查询亚马逊概念店铺列表](https://apidoc.lingxing.com/new/api-docs/BasicData/ConceptSellerLists/)
 
         Returns:
             basic.schema.ConceptSellers: 领星亚马逊概念店铺查询结果。
@@ -275,7 +275,7 @@ class BasicAPI(BaseAPI):
         """批量修改领星店铺名称。
 
         ## Docs
-        领星接口文档: 基础数据.[批量修改店铺名称](https://apidoc.lingxing.com/#/docs/BasicData/SellerBatchRename)
+        领星接口文档: 基础数据.[批量修改店铺名称](https://apidoc.lingxing.com/new/api-docs/BasicData/SellerBatchRename/)
 
         Args:
             *rename (dict): 要修改的店铺字典，接口支持最多10个店铺。
@@ -283,19 +283,17 @@ class BasicAPI(BaseAPI):
                 name 是新店铺名称，类型为 str。
 
         Returns:
-            basic.schema.RenameSellersResult: 批量修改店铺名称的响应结果。
+            basic.schema.RenameSellersResult: 批量修改结果；即使外层 code=0，也要检查失败数量和逐店失败详情。
 
         Examples:
-            确认目标店铺与新名称后执行改名并查看返回数据；调用会修改真实店铺名称。
+            先用 Sellers 获取要改名的店铺 SID，把示例中的 SID 和名称换成自己的值。调用后检查成功数和失败数。 下方为返回结构示例。
 
             .. code-block:: python
 
                 result = await client.basic.RenameSellers(
                     {
-                        # 领星店铺ID (Seller.sid)
-                        "sid": seller_sid,
-                        # 新店铺名称
-                        "name": new_name,
+                        "sid": 10001,
+                        "name": "示例店铺新名称",
                     },
                 )
                 print(result.model_dump())
@@ -305,31 +303,22 @@ class BasicAPI(BaseAPI):
                 {
                     # 状态码
                     "code": 0,
-                    # 提示信息
+                    # 失败信息 [原字段 'error']
                     "message": "success",
                     # 错误信息 [原字段 'error_details']
                     "errors": [],
                     # 请求ID
-                    "request_id": "00000000-0000-0000-0000-00000000000C",
+                    "request_id": "00000000-0000-0000-0000-000000000099",
                     # 响应时间
-                    "response_time": "2001-05-07 06:07:00",
+                    "response_time": "2001-05-07 06:08:00",
                     # 批量修改店铺名称的响应结果.
                     "data": {
                         # 修改成功数量 [原字段 'success_num']
-                        "success": 0,
+                        "success": 1,
                         # 修改失败数量 [原字段 'failure_num']
-                        "failure": 1,
+                        "failure": 0,
                         # 修改失败详情
-                        "failure_detail": [
-                            {
-                                # 领星店铺ID (Seller.sid)
-                                "sid": 0,
-                                # 本地视频素材名称，未匹配素材时为空字符串
-                                "name": "TEST",
-                                # 失败信息 [原字段 'error']
-                                "message": "店铺记录不存在",
-                            },
-                        ],
+                        "failure_detail": [],
                     },
                 }
         """
@@ -349,7 +338,7 @@ class BasicAPI(BaseAPI):
         """查询全部领星 ERP 账号信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询ERP用户信息列表](https://apidoc.lingxing.com/#/docs/BasicData/AccoutLists)
+        领星接口文档: 基础数据.[查询ERP用户信息列表](https://apidoc.lingxing.com/new/api-docs/BasicData/AccoutLists/)
 
         Returns:
             basic.schema.Accounts: 领星 ERP 账号查询结果。
@@ -400,7 +389,7 @@ class BasicAPI(BaseAPI):
                             "phone": '00000000002',
                             # 领星帐号创建时间 (北京时间)
                             "create_time": '2001-05-07 05:15',
-                            # 领星帐号最后登录时间 (北京时间)
+                            # 领星帐号最后登录时间（北京时间），可能返回 '-' 占位
                             "last_login_time": '-',
                             # 领星帐号最后登录IP
                             "last_login_ip": '',
@@ -425,13 +414,13 @@ class BasicAPI(BaseAPI):
         """查询指定月份的汇率信息。
 
         ## Docs
-        领星接口文档: 基础数据.[查询汇率](https://apidoc.lingxing.com/#/docs/BasicData/Currency)
+        领星接口文档: 基础数据.[查询汇率](https://apidoc.lingxing.com/new/api-docs/BasicData/Currency/)
 
         Args:
-            date (str | datetime.date | datetime.datetime | None): 查询月份；字符串、date 或 datetime 会转换为 YYYY-MM；None 无法通过参数校验。
+            date (str | datetime.date | datetime.datetime): 必须提供查询月份；接受日期字符串、date 或 datetime，按 YYYY-MM 查询。
 
         Returns:
-            basic.schema.ExchangeRates: 指定月份的货币汇率查询结果。
+            basic.schema.ExchangeRates: 指定月份的货币汇率查询结果。汇率表示 1 单位对应币种可折合的人民币金额。
 
         Examples:
             查询指定月份汇率并查看返回数据。
@@ -469,9 +458,9 @@ class BasicAPI(BaseAPI):
                             "currency_code": 'CNY',
                             # 货币符号 [原字段 'icon']
                             "currency_symbol": '￥',
-                            # 中国银行官方汇率 (对比人民币) [原字段 'rate_org']
+                            # 中国银行官方汇率（1 单位该币种折合的人民币金额） [原字段 'rate_org']
                             "boc_rate": 1.0,
-                            # 用户汇率 (对比人民币) [原字段 'my_rate']
+                            # 用户汇率（1 单位该币种折合的人民币金额） [原字段 'my_rate']
                             "user_rate": 1.0,
                             # 用户汇率修改时间 (北京时间)
                             "update_time": '2001-05-07 05:55:00',
@@ -489,7 +478,7 @@ class BasicAPI(BaseAPI):
             raise errors.InvalidParametersError(err, url, args) from err
 
         # 发送请求
-        data = await self._request_with_sign("POST", url, body={"date": p.date})
+        data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.ExchangeRates.model_validate(data)
 
     async def EditExchangeRate(
@@ -501,18 +490,17 @@ class BasicAPI(BaseAPI):
         """修改指定月份、指定币种的用户汇率。
 
         ## Docs
-        领星接口文档: 基础数据.[修改我的汇率](https://apidoc.lingxing.com/#/docs/BasicData/ExchangeRateUpdate)
+        领星接口文档: 基础数据.[修改我的汇率](https://apidoc.lingxing.com/new/api-docs/BasicData/ExchangeRateUpdate/)
 
         Args:
             date (str | datetime.date | datetime.datetime): 修改月份；有效日期字符串（如 "2016-12"、"2016-12-01"）、date 或 datetime 会转换为 YYYY-MM。
             currency_code (str): 三字符货币代码，如 "VND"。
-            user_rate (str | float | Decimal): 对比人民币的用户自定义汇率，须为有限正数，按现有参数模型量化至10位小数。
+            user_rate (str | float | Decimal): 1 单位该币种折合的人民币金额，须为有限正数；量化至十位小数，极小的正数可能归零。
 
         Returns:
             base.schema.ResponseResult: 业务成功时的汇率修改结果。
 
         Raises:
-            errors.InvalidParametersError: 日期、货币代码或汇率未通过现有参数验证。
             errors.InternalServerError: 服务端返回 code=100、message="未知异常"、error_details=["操作失败"] 时，请求层抛出异常，不返回 ResponseResult。
 
         Examples:
