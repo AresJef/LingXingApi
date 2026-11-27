@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from __future__ import annotations
+
 from typing import Any
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base.schema import ResponseV1, ResponseV1TraceId, FlattenDataRecords
@@ -51,7 +53,7 @@ class MoniterKeyword(BaseModel):
     # ASIN备注 [原字段 'asin_remark']
     asin_note: str = Field(validation_alias="asin_remark")
     # 监控创建人
-    monitor_creator_name: str = Field(validation_alias="creator")
+    creator_name: str = Field(validation_alias="creator")
     # 监控人列表
     monitor_user_names: list[str] = Field(validation_alias="monitors")
     # ASIN监控创建时间 [原字段 'asin_create_time']
