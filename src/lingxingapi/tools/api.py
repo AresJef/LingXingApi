@@ -30,7 +30,7 @@ class ToolsAPI(BaseAPI):
         """查询关键词监控
 
         ## Docs
-        - 工具: [关键词列表](https://apidoc.lingxing.com/#/docs/Tools/GetKeywordList)
+        - 工具: [关键词列表](https://apidoc.lingxing.com/new/api-docs/Tools/GetKeywordList/)
 
         :param mid `<'str/None'>`: 领星站点ID列表 (Seller.mid), 默认 `None` (不筛选)
         :param start_date `<'str/date/datetime/None'>`: 关键词监控创建开始日期,
@@ -98,7 +98,7 @@ class ToolsAPI(BaseAPI):
                     # ASIN备注 [原字段 'asin_remark']
                     "asin_note": "",
                     # 监控创建人
-                    "monitor_creator_name": "周思琪",
+                    "creator_name": "周思琪",
                     # 监控人列表
                     "monitor_user_names": ["周思琪"],
                     # ASIN监控创建时间 [原字段 'asin_create_time']
@@ -144,7 +144,7 @@ class ToolsAPI(BaseAPI):
         """查询ASIN监控
 
         ## Docs
-        - 工具: [查询竞品监控列表](https://apidoc.lingxing.com/#/docs/Tools/CompetitiveMonitorList)
+        - 工具: [查询竞品监控列表](https://apidoc.lingxing.com/new/api-docs/Tools/CompetitiveMonitorList/)
 
         :param start_time `<'str/date/datetime/None'>`: 更新开始时间, 默认 `None` (不筛选)
         :param end_time `<'str/date/datetime/None'>`: 更新结束时间, 默认 `None` (不筛选)
