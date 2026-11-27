@@ -31,7 +31,7 @@ class AdProfile(BaseModel):
         examples=["EUR"],
     )
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000001],
     )
     profile_type: str = Field(
@@ -74,7 +74,7 @@ class Portfolio(BaseModel):
     """广告组合"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000003],
     )
     portfolio_id: int = Field(
@@ -150,7 +150,7 @@ class SpCampaign(BaseModel):
     """SP 广告活动"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     portfolio_id: IntOrNone2Zero = Field(
@@ -184,7 +184,7 @@ class SpCampaign(BaseModel):
         examples=[5.0],
     )
     last_over_budget_at: Optional[str] = Field(
-        description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
+        description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
         validation_alias="lastOverBudgetAt",
@@ -267,7 +267,7 @@ class SpAdGroup(BaseModel):
     """SP 广告组"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -369,7 +369,7 @@ class SpProduct(BaseModel):
     """SP 广告商品"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -469,10 +469,10 @@ class SpProducts(ResponseV1Token):
 
 # . SP Keywords
 class SpKeyword(BaseModel):
-    """SP 关键词投放投放"""
+    """SP 关键词投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -553,7 +553,7 @@ class SpTarget(BaseModel):
     """SP 自动投放/手动商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -577,7 +577,7 @@ class SpTarget(BaseModel):
         examples=['[{"type": "queryHighRelMatches"}]'],
     )
     expression_resolved: StrOrNone2Blank = Field(
-        description="自动投放/手动商品投放表达式表达式解析 (JSON 字符串) [原字段 'resolved_expression']",
+        description="自动投放/手动商品投放解析后的表达式 (JSON 字符串) [原字段 'resolved_expression']",
         examples=['[{"type": "queryHighRelMatches"}]'],
         # - - - - - - - - - -
         validation_alias="resolved_expression",
@@ -641,7 +641,7 @@ class SpNegativeKeyword(BaseModel):
     """SP 否定手动关键词投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -723,7 +723,7 @@ class SpNegativeTarget(BaseModel):
     """SP 否定自动投放/手动商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -806,7 +806,7 @@ class SbCampaign(BaseModel):
     """SB 广告活动"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000006],
     )
     portfolio_id: IntOrNone2Zero = Field(
@@ -836,7 +836,7 @@ class SbCampaign(BaseModel):
         examples=["daily"],
     )
     last_over_budget_at: Optional[str] = Field(
-        description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
+        description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
         validation_alias="lastOverBudgetAt",
@@ -848,6 +848,12 @@ class SbCampaign(BaseModel):
     bid_optimization: IntOrNone2Zero = Field(
         description="是否使用自动竞价 (0: 否, 1: 是)",
         examples=[1],
+    )
+    bidding: StrOrNone2Blank = Field(
+        description="SB 广告活动的竞价配置（JSON 字符串）",
+        examples=['{"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"}'],
+        # - - - - - - - - - -
+        default="",
     )
     start_time: StrOrNone2Blank = Field(
         description="开始时间 [原字段 'start_date']",
@@ -892,6 +898,7 @@ class SbCampaigns(ResponseV1Token):
                     "last_over_budget_at": "2026-10-12 22:17:35",
                     "bid_multiplier": 0.0,
                     "bid_optimization": 1,
+                    "bidding": '{"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"}',
                     "start_time": "2022-11-17 00:00:00",
                     "end_time": "",
                     "state": "enabled",
@@ -907,7 +914,7 @@ class SbAdGroup(BaseModel):
     """SB 广告组"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -1217,7 +1224,7 @@ class SbCreative(BaseModel):
     """SB 广告创意"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000001],
     )
     campaign_id: int = Field(
@@ -1347,14 +1354,7 @@ class SbCreative(BaseModel):
     @field_validator("video_creatives", mode="before")
     @classmethod
     def _validate_video_creatives(cls, value: object) -> object:
-        """将显式null转换为空列表，保留其他输入供列表外层校验。
-
-        Args:
-            value (object): 字段校验前的原始输入；字段缺失仍由必填约束处理。
-
-        Returns:
-            object: null对应空列表；其他输入保持原样。
-        """
+        """上游显式 null 的视频创意列表返回空列表。"""
         return [] if value is None else value
 
 
@@ -1437,7 +1437,7 @@ class SbKeyword(BaseModel):
     """SB 广告投放目标"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000006],
     )
     campaign_id: int = Field(
@@ -1513,7 +1513,7 @@ class SbTarget(BaseModel):
     """SB 目标商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000006],
     )
     campaign_id: int = Field(
@@ -1591,7 +1591,7 @@ class SbNegativeKeyword(BaseModel):
     """SB 否定关键词投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000004],
     )
     campaign_id: int = Field(
@@ -1673,7 +1673,7 @@ class SbNegativeTarget(BaseModel):
     """SB 否定目标商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000001],
     )
     campaign_id: int = Field(
@@ -1763,7 +1763,7 @@ class SdCampaign(BaseModel):
     """SD 广告活动"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     portfolio_id: IntOrNone2Zero = Field(
@@ -1790,6 +1790,11 @@ class SdCampaign(BaseModel):
         # - - - - - - - - - -
         validation_alias="cost_type",
     )
+    bidding: StrOrNone2Blank = Field(
+        description="SD 广告活动的竞价配置（JSON 字符串）",
+        # - - - - - - - - - -
+        default="",
+    )
     budget: float = Field(
         description="每日预算",
         examples=[14.0],
@@ -1799,7 +1804,7 @@ class SdCampaign(BaseModel):
         examples=["daily"],
     )
     last_over_budget_at: Optional[str] = Field(
-        description="时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']",
+        description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
         validation_alias="lastOverBudgetAt",
@@ -1855,6 +1860,7 @@ class SdCampaigns(ResponseV1Token):
                     "campaign_name": "00-广告角",
                     "tactic": "T00020",
                     "bid_type": "cpc",
+                    "bidding": "",
                     "budget": 14.0,
                     "budget_type": "daily",
                     "last_over_budget_at": "2026-10-12 22:17:35",
@@ -1875,7 +1881,7 @@ class SdAdGroup(BaseModel):
     """SD 广告组"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000006],
     )
     campaign_id: int = Field(
@@ -1953,7 +1959,7 @@ class SdProduct(BaseModel):
     """SD 商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000006],
     )
     campaign_id: int = Field(
@@ -2031,7 +2037,7 @@ class SdTarget(BaseModel):
     """SD 目标商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2119,7 +2125,7 @@ class SdNegativeTarget(BaseModel):
     """SD 否定目标商品投放"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000001],
     )
     campaign_id: int = Field(
@@ -2210,7 +2216,7 @@ class SpCampaignReport(BaseModel):
     """SP 广告活动报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2301,7 +2307,7 @@ class SpCampaignHour(BaseModel):
     """SP 广告活动小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2422,7 +2428,7 @@ class SpPlacementReport(BaseModel):
     """SP 广告活动投放位置报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2515,7 +2521,7 @@ class SpPlacementHour(BaseModel):
     """SP 广告活动投放位置小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2641,7 +2647,7 @@ class SpAdGroupReport(BaseModel):
     """SP 广告组报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2732,7 +2738,7 @@ class SpAdGroupHour(BaseModel):
     """SP 广告组小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2860,7 +2866,7 @@ class SpProductReport(BaseModel):
     """SP 商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -2968,7 +2974,7 @@ class SpProductHour(BaseModel):
     """SP 商品投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3111,7 +3117,7 @@ class SpKeywordReport(BaseModel):
     """SP 手动关键词投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3217,7 +3223,7 @@ class SpKeywordHour(BaseModel):
     """SP 手动关键词投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3379,7 +3385,7 @@ class SpTargetReport(BaseModel):
     """SP 自动投放/手动商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3491,7 +3497,7 @@ class SpTargetHour(BaseModel):
     """SP投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3520,11 +3526,9 @@ class SpTargetHour(BaseModel):
         # - - - - - - - - - -
         validation_alias="targeting",
     )
-    target_type: StrOrNone2Blank = Field(
-        description="投放匹配类型 [原字段 'match_type']",
+    match_type: StrOrNone2Blank = Field(
+        description="投放匹配类型",
         examples=["BROAD"],
-        # - - - - - - - - - -
-        validation_alias="match_type",
     )
     asin: str = Field(
         description="商品ASIN",
@@ -3624,7 +3628,7 @@ class SpTargetHourData(ResponseV1):
                     "ad_id": 500000000000002,
                     "target_id": 40000000000006,
                     "target_text": "000 aaaac",
-                    "target_type": "BROAD",
+                    "match_type": "BROAD",
                     "asin": "A0AAAA0A0F",
                     "msku": "AA-000*0C",
                     "cost": 1.5,
@@ -3655,7 +3659,7 @@ class SpQueryBaseReport(BaseModel):
     """SP 用户搜索词基础报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000007],
     )
     campaign_id: int = Field(
@@ -3774,7 +3778,7 @@ class SpKeywordQueryReports(ResponseV1Token):
 
 # . SP Query Target Reports
 class SpTargetQueryReport(SpQueryBaseReport):
-    """SP 自动投放/手动商品投的用户搜索词报告"""
+    """SP 自动投放/手动商品投放的用户搜索词报告"""
 
     target_id: int = Field(
         description="自动投放/手动商品投放ID",
@@ -3793,10 +3797,10 @@ class SpTargetQueryReport(SpQueryBaseReport):
 
 
 class SpTargetQueryReports(ResponseV1Token):
-    """SP 自动投放/手动商品投的用户搜索词报告列表"""
+    """SP 自动投放/手动商品投放的用户搜索词报告列表"""
 
     data: list[SpTargetQueryReport] = Field(
-        description="SP 自动投放/手动商品投的用户搜索词报告列表",
+        description="SP 自动投放/手动商品投放的用户搜索词报告列表",
         examples=[
             [
                 {
@@ -3829,7 +3833,7 @@ class SbCampaignReport(BaseModel):
     """SB 广告活动报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -3869,7 +3873,7 @@ class SbCampaignReport(BaseModel):
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
-        description="品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)",
+        description="领星返回的品牌新买家订单转化率，以百分数表示。源指标为空时输出 0.0，无法仅凭该值区分缺失与实际零。",
         examples=[0.0],
     )
     units: int = Field(
@@ -3952,7 +3956,7 @@ class SbCampaignHour(BaseModel):
     """SB 广告活动小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4033,7 +4037,7 @@ class SbCampaignHourData(ResponseV1):
     """SB 广告活动小时数据列表"""
 
     data: list[SbCampaignHour] = Field(
-        description="SB广告活动小时数据数据",
+        description="SB广告活动小时数据",
         examples=[
             [
                 {
@@ -4062,11 +4066,11 @@ class SbCampaignHourData(ResponseV1):
 
 
 # . SB Campaign Placement Reports
-class SbPlacementReprot(BaseModel):
+class SbPlacementReport(BaseModel):
     """SB 广告活动投放位置报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4180,7 +4184,7 @@ class SbPlacementReprot(BaseModel):
 class SbPlacementReports(ResponseV1Token):
     """SB 广告活动投放位置报告列表"""
 
-    data: list[SbPlacementReprot] = Field(
+    data: list[SbPlacementReport] = Field(
         description="SB广告活动广告位日报数据",
         examples=[
             [
@@ -4219,7 +4223,7 @@ class SbPlacementHour(BaseModel):
     """SB 广告活动投放位置小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4304,7 +4308,7 @@ class SbPlacementHourData(ResponseV1):
     """SB 广告活动投放位置小时数据列表"""
 
     data: list[SbPlacementHour] = Field(
-        description="SB广告位小时数据数据",
+        description="SB广告位小时数据",
         examples=[
             [
                 {
@@ -4338,7 +4342,7 @@ class SbAdGroupReport(BaseModel):
     """SB 广告组报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4382,7 +4386,7 @@ class SbAdGroupReport(BaseModel):
         validation_alias="new_to_brand_order_percentage",
     )
     new_to_brand_order_rate: FloatOrNone2Zero = Field(
-        description="品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)",
+        description="领星返回的品牌新买家订单转化率，以百分数表示。源指标为空时输出 0.0，无法仅凭该值区分缺失与实际零。",
         examples=[0.0],
     )
     units: int = Field(
@@ -4466,7 +4470,7 @@ class SbAdGroupHour(BaseModel):
     """SB 广告组小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4553,7 +4557,7 @@ class SbAdGroupHourData(ResponseV1):
     """SB 广告组小时数据列表"""
 
     data: list[SbAdGroupHour] = Field(
-        description="SB广告组小时数据数据",
+        description="SB广告组小时数据",
         examples=[
             [
                 {
@@ -4587,7 +4591,7 @@ class SbCreativeReport(BaseModel):
     """SB 广告创意报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4722,7 +4726,7 @@ class SbKeywordReport(BaseModel):
     """SB 关键词投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -4850,7 +4854,7 @@ class SbKeywordQueryReport(BaseModel):
     """SB 关键词的用户搜索词报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -5031,7 +5035,7 @@ class SbKeywordPlacementReport(BaseModel):
     """SB 关键词投放位置报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[9000000000000005],
     )
     campaign_id: int = Field(
@@ -5155,7 +5159,7 @@ class SbTargetReport(BaseModel):
     """SB 目标商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[9000000000000005],
     )
     campaign_id: int = Field(
@@ -5283,7 +5287,7 @@ class SbTargetQueryReport(BaseModel):
     """SB 目标商品投放的用户搜索词报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[9000000000000001],
     )
     campaign_id: int = Field(
@@ -5393,7 +5397,7 @@ class SbTargetQueryReport(BaseModel):
         validation_alias="add_to_list",
     )
     click_add_to_cart_times: IntOrNone2Zero = Field(
-        description='通过点击加入购物次数 [原字段 "add_to_list_from_clicks"]',
+        description='通过点击加入购物车次数 [原字段 "add_to_list_from_clicks"]',
         examples=[0],
         # - - - - - - - - - -
         validation_alias="add_to_list_from_clicks",
@@ -5464,7 +5468,7 @@ class SbTargetingHour(BaseModel):
     """SB 目标关键词或商品投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -5481,8 +5485,8 @@ class SbTargetingHour(BaseModel):
         description="目标定位ID (keyword_id 或 target_id)",
         examples=[400000000000030],
     )
-    targeting_text: StrOrNone2Blank = Field(
-        description='目标定位文本 [原字段 "targeting"]',
+    target_text: StrOrNone2Blank = Field(
+        description="目标定位文本，可为关键词或投放表达式 [原字段 'targeting']",
         examples=["00aa aaa aaaaaaaaaa aaaaa aaa aaabo"],
         # - - - - - - - - - -
         validation_alias="targeting",
@@ -5561,7 +5565,7 @@ class SbTargetingHourData(ResponseV1):
     """SB 目标关键词或商品投放小时数据列表"""
 
     data: list[SbTargetingHour] = Field(
-        description="SB投放小时数据数据",
+        description="SB投放小时数据",
         examples=[
             [
                 {
@@ -5569,7 +5573,7 @@ class SbTargetingHourData(ResponseV1):
                     "campaign_id": 700000000000004,
                     "ad_group_id": 600000000000008,
                     "targeting_id": 300000000000002,
-                    "targeting_text": 'asin="A00AAAAA0C"',
+                    "target_text": 'asin="A00AAAAA0C"',
                     "cost": 3.3,
                     "impressions": 4,
                     "clicks": 2,
@@ -5597,11 +5601,11 @@ class SbAsinAttributionReport(BaseModel):
     """SB 广告商品归因报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: IntOrNone2Zero = Field(
-        description="广告活动ID",
+        description="广告活动ID；非 SB2 活动的该 ID 为 null 时输出 0",
         examples=[700000000000040],
     )
     campaign_name: StrOrNone2Blank = Field(
@@ -5609,7 +5613,7 @@ class SbAsinAttributionReport(BaseModel):
         examples=["00AA-0A0A-A0AAA00AAA-AA-AAL"],
     )
     ad_group_id: IntOrNone2Zero = Field(
-        description="广告组ID",
+        description="广告组ID；非 SB2 活动的该 ID 为 null 时输出 0",
         examples=[600000000000315],
     )
     ad_group_name: StrOrNone2Blank = Field(
@@ -5661,7 +5665,7 @@ class SbAsinAttributionReport(BaseModel):
         validation_alias="new_to_brand_units_sold_percentage14d",
     )
     sales_14d: float = Field(
-        description="广告14天销售 [原字段 'sales14d']",
+        description="广告14天销售额 [原字段 'sales14d']",
         examples=[38.99],
         # - - - - - - - - - -
         validation_alias="sales14d",
@@ -5720,7 +5724,7 @@ class SbCostAllocationReport(BaseModel):
     """SB 广告费用分摊报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[900000000000002],
     )
     campaign_id: int = Field(
@@ -5854,7 +5858,7 @@ class SdCampaignReport(BaseModel):
     """SD 广告活动报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -5966,7 +5970,7 @@ class SdCampaignHour(BaseModel):
     """SD 广告活动小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6047,7 +6051,7 @@ class SdCampaignHourData(ResponseV1):
     """SD 广告活动小时数据列表"""
 
     data: list[SdCampaignHour] = Field(
-        description="SD 广告活动小时数据数据",
+        description="SD 广告活动小时数据",
         examples=[
             [
                 {
@@ -6080,7 +6084,7 @@ class SdAdGroupReport(BaseModel):
     """SD 广告组报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6197,7 +6201,7 @@ class SdAdGroupHour(BaseModel):
     """SD 广告组小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6284,7 +6288,7 @@ class SdAdGroupHourData(ResponseV1):
     """SD 广告组小时数据列表"""
 
     data: list[SdAdGroupHour] = Field(
-        description="SD 广告组小时数据数据",
+        description="SD 广告组小时数据",
         examples=[
             [
                 {
@@ -6318,7 +6322,7 @@ class SdProductReport(BaseModel):
     """SD 商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6448,11 +6452,11 @@ class SdProductReports(ResponseV1Token):
 
 
 # . SD Product Hour Data
-class SpdProductHour(BaseModel):
+class SdProductHour(BaseModel):
     """SD 商品投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6550,8 +6554,8 @@ class SpdProductHour(BaseModel):
 class SdProductHourData(ResponseV1):
     """SD 商品投放小时数据列表"""
 
-    data: list[SpdProductHour] = Field(
-        description="SD 商品投放小时数据数据",
+    data: list[SdProductHour] = Field(
+        description="SD 商品投放小时数据",
         examples=[
             [
                 {
@@ -6588,7 +6592,7 @@ class SdTargetReport(BaseModel):
     """SD 目标商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6733,7 +6737,7 @@ class SdTargetHour(BaseModel):
     """SD 目标商品投放小时数据"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000009],
     )
     campaign_id: int = Field(
@@ -6844,7 +6848,7 @@ class SdTargetHourData(ResponseV1):
     """SD 目标商品投放小时数据列表"""
 
     data: list[SdTargetHour] = Field(
-        description="SD 目标商品投放小时数据数据",
+        description="SD 目标商品投放小时数据",
         examples=[
             [
                 {
@@ -6883,7 +6887,7 @@ class SdMatchedTargetReport(BaseModel):
     """SD 匹配的目标商品投放报告"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[9000000000000005],
     )
     campaign_id: int = Field(
@@ -8027,7 +8031,7 @@ class DownloadAbaReport(ResponseV1):
 
 
 # 操作日志 ----------------------------------------------------------------------------------------------------------------------
-class AdsOperation(BaseModel):
+class AdsOperationValue(BaseModel):
     """广告操作"""
 
     code: str = Field(
@@ -8035,7 +8039,7 @@ class AdsOperation(BaseModel):
         examples=["IN_BUDGET"],
     )
     value: StrOrNone2Blank = Field(
-        description="操作值；None转为空字符串，其他字符串原样保留，不执行JSON解码",
+        description="操作值（字符串，可包含 JSON 文本）",
         examples=["true"],
     )
 
@@ -8044,7 +8048,7 @@ class AdsOperationLog(BaseModel):
     """广告操作日志"""
 
     profile_id: int = Field(
-        description="亚马逊店铺ID (广告帐号ID)",
+        description="亚马逊广告账号 ID",
         examples=[90000000000001],
     )
     campaign_id: int = Field(
@@ -8056,21 +8060,21 @@ class AdsOperationLog(BaseModel):
         examples=["CAMPAIGN-00001"],
     )
     ad_group_id: IntOrNone2Zero = Field(
-        description="广告组ID；None转为0",
+        description="广告组ID",
         examples=[0],
     )
     ad_group_name: StrOrNone2Blank = Field(
-        description="广告组名称；None转为空字符串",
+        description="广告组名称",
         examples=[""],
     )
     ad_object_id: IntOrNone2Zero = Field(
-        description="广告对象ID [原字段 'object_id']；对象类型由operation_target指定，None转为0",
+        description="广告对象ID [原字段 'object_id']；对象类型由operation_target指定",
         examples=[700000000000001],
         # - - - - - - - - - -
         validation_alias="object_id",
     )
     ad_object_name: StrOrNone2Blank = Field(
-        description="广告对象名称 [原字段 'object_name']；None转为空字符串",
+        description="广告对象名称 [原字段 'object_name']",
         examples=["CAMPAIGN-00001"],
         # - - - - - - - - - -
         validation_alias="object_name",
@@ -8082,43 +8086,43 @@ class AdsOperationLog(BaseModel):
         validation_alias="sponsored_type",
     )
     operator_id: IntOrNone2Zero = Field(
-        description="操作用户ID [原字段 'user_id']；None转为0",
+        description="操作用户ID [原字段 'user_id']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="user_id",
     )
     operator_name: StrOrNone2Blank = Field(
-        description="操作用户名称 [原字段 'user_name']；None转为空字符串",
+        description="操作用户名称 [原字段 'user_name']",
         examples=["亚马逊日志"],
         # - - - - - - - - - -
         validation_alias="user_name",
     )
     operation_target: StrOrNone2Blank = Field(
-        description="操作对象 [原字段 'operate_type']；None转为空字符串",
+        description="操作对象 [原字段 'operate_type']",
         examples=["campaigns"],
         # - - - - - - - - - -
         validation_alias="operate_type",
     )
     operation_type: StrOrNone2Blank = Field(
-        description="操作类型 [原字段 'change_type']；None转为空字符串",
+        description="操作类型 [原字段 'change_type']",
         examples=["update"],
         # - - - - - - - - - -
         validation_alias="change_type",
     )
     operation_source: StrOrNone2Blank = Field(
-        description="操作来源 [原字段 'function_name']；None转为空字符串",
+        description="操作来源 [原字段 'function_name']",
         examples=["history"],
         # - - - - - - - - - -
         validation_alias="function_name",
     )
     operation_time: str = Field(
-        description="操作时间 [原字段 'operate_time']；站点时间字符串，不解析时区或转换为UTC",
+        description="操作时间（站点本地时间文本） [原字段 'operate_time']",
         examples=["2026-10-01 10:19:37"],
         # - - - - - - - - - -
         validation_alias="operate_time",
     )
-    before: list[AdsOperation] = Field(
-        description="操作前列表 [原字段 'operate_before']；value保持字符串，不执行JSON解码",
+    before: list[AdsOperationValue] = Field(
+        description="操作前列表 [原字段 'operate_before']",
         examples=[
             [
                 {
@@ -8130,8 +8134,8 @@ class AdsOperationLog(BaseModel):
         # - - - - - - - - - -
         validation_alias="operate_before",
     )
-    after: list[AdsOperation] = Field(
-        description="操作后列表 [原字段 'operate_after']；value保持字符串，不执行JSON解码",
+    after: list[AdsOperationValue] = Field(
+        description="操作后列表 [原字段 'operate_after']",
         examples=[
             [
                 {
@@ -8145,7 +8149,7 @@ class AdsOperationLog(BaseModel):
     )
 
 
-class AdsOperationLogs(ResponseV1):
+class AdsOperationLogs(ResponseV1Token):
     """广告操作日志"""
 
     data: list[AdsOperationLog] = Field(
