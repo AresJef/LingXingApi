@@ -46,7 +46,7 @@ class StaPlans(Parameter):
         alias="dateEnd",
     )
     date_type: NonNegativeInt = Field(
-        description="日期类型 (1: 创建日期; 2: 更新日期) [原参数 'dateType']",
+        description="日期筛选类型，1为计划创建日期，2为计划更新日期 [原参数 'dateType']",
         examples=[1],
         # - - - - - - - - - -
         alias="dateType",
@@ -85,7 +85,7 @@ class StaPlans(Parameter):
         default=1,
     )
     length: NonNegativeInt = Field(
-        description="分页大小, 服务端上限200, 超限由服务端校验",
+        description="分页大小，服务端上限200",
         examples=[200],
         # - - - - - - - - - -
         default=200,
@@ -95,18 +95,7 @@ class StaPlans(Parameter):
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
     def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """将日期输入归一化为日期字符串。
-
-        Args:
-            v: 原始日期输入，沿用日期解析器支持的格式。
-            info: 提供当前字段名的校验信息。
-
-        Returns:
-            str: 输入解析结果的年月日，格式为 YYYY-MM-DD。
-
-        Raises:
-            ValueError: 输入为 None 或无法解析为日期。
-        """
+        """将输入日期转换为YYYY-MM-DD。"""
         dt = utils.validate_datetime(v, False, "日期 %s" % info.field_name)
         return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
@@ -131,17 +120,7 @@ class StaPlans(Parameter):
     @field_validator("shipment_ids", mode="before")
     @classmethod
     def _validate_shipment_ids(cls, v: object) -> Optional[list[str]]:
-        """将货件筛选值归一化为列表。
-
-        Args:
-            v: 单个货件ID或货件单号、字符串列表或元组，或 None。
-
-        Returns:
-            list[str] | None: 裁剪后的字符串列表，保留顺序、重复项和空容器；None 不筛选。
-
-        Raises:
-            ValueError: 输入类型不符，或元素不是非空字符串。
-        """
+        """将货件筛选值转换为ID或单号列表。"""
         if v is None:
             return None
         return utils.validate_array_of_non_empty_str(
@@ -151,17 +130,7 @@ class StaPlans(Parameter):
     @field_validator("statuses", mode="before")
     @classmethod
     def _validate_statuses(cls, v: object) -> Optional[list[str]]:
-        """归一化状态列表并校验可选状态。
-
-        Args:
-            v: 单个状态、状态字符串列表或元组，或 None。
-
-        Returns:
-            list[str] | None: 裁剪后的状态列表，保留顺序、重复项和空容器；None 不筛选。
-
-        Raises:
-            ValueError: 输入类型或元素格式不符，或状态不在可选范围内。
-        """
+        """验证并转换STA计划状态列表。"""
         if v is None:
             return None
         statuses = utils.validate_array_of_non_empty_str(v, "STA计划状态列表 statuses")
@@ -175,17 +144,7 @@ class StaPlans(Parameter):
     @field_validator("sids", mode="before")
     @classmethod
     def _validate_sids(cls, v: object) -> Optional[list[int]]:
-        """将店铺筛选值归一化为非负整数列表。
-
-        Args:
-            v: 单个非负整数、非空整数列表或元组，或 None；允许零和 bool。
-
-        Returns:
-            list[int] | None: 保留元素类型、顺序和重复项的新列表；None 不筛选。
-
-        Raises:
-            ValueError: 输入类型不符、容器为空，或元素不是非负整数。
-        """
+        """将店铺筛选值转换为非负整数列表。"""
         if v is None:
             return None
         return utils.validate_array_of_unsigned_int(v, "领星店铺ID列表 sids")
@@ -206,11 +165,7 @@ class PackingGroupBoxes(StaID):
     @field_validator("packing_group_ids", mode="before")
     @classmethod
     def _validate_packing_group_ids(cls, v: object) -> list[str]:
-        """裁剪单字符串或list/tuple中的非空字符串，保留顺序和重复项。
-
-        空容器保留为空列表，由服务端拒绝；不把逗号字符串拆成多个ID。
-        输入类型或列表元素不符时抛出ValueError。
-        """
+        """将包装组ID转换为列表，不拆分逗号拼接。"""
         return utils.validate_array_of_non_empty_str(
             v, "包装组ID列表 packing_group_ids"
         )
@@ -224,7 +179,7 @@ class Shipments(PageOffsetAndLength):
 
     # 领星店铺IDs (多个ID用逗号分隔)
     sids: NonEmptyStr = Field(
-        description="领星店铺ID，单个非负整数或非空整数list/tuple转换为逗号分隔字符串，保留0、bool、顺序和重复项 [请求字段 'sid']",
+        description="领星店铺ID或非空ID列表 [请求字段 'sid']",
         examples=[[10001]],
         # - - - - - - - - - -
         alias="sid",
@@ -241,7 +196,7 @@ class Shipments(PageOffsetAndLength):
     )
     # 子筛选开始日期, 左闭右开
     sub_start_date: Optional[str] = Field(
-        description="子筛选开始日期，左闭右开，取自身日历日期，None时省略 [请求字段 'start_extra_date']",
+        description="子筛选开始日期，左闭右开，取自身日历日期 [请求字段 'start_extra_date']",
         examples=["2026-10-16"],
         # - - - - - - - - - -
         default=None,
@@ -249,7 +204,7 @@ class Shipments(PageOffsetAndLength):
     )
     # 子筛选结束日期, 左闭右开
     sub_end_date: Optional[str] = Field(
-        description="子筛选结束日期，左闭右开，取自身日历日期，None时省略 [请求字段 'end_extra_date']",
+        description="子筛选结束日期，左闭右开，取自身日历日期 [请求字段 'end_extra_date']",
         examples=["2026-10-25"],
         # - - - - - - - - - -
         default=None,
@@ -257,7 +212,7 @@ class Shipments(PageOffsetAndLength):
     )
     # 子筛选日期类型 (1: 货件修改日期)
     sub_date_type: Optional[str] = Field(
-        description="子筛选日期类型，与1相等的输入或字符串update转换为update，None时省略 [请求字段 'extra_date_field']",
+        description="子筛选日期类型，1或字符串update表示按货件修改日期筛选 [请求字段 'extra_date_field']",
         examples=["update"],
         # - - - - - - - - - -
         default=None,
@@ -265,7 +220,7 @@ class Shipments(PageOffsetAndLength):
     )
     # 货件IDs (多个ID用逗号分隔)
     shipment_ids: Optional[str] = Field(
-        description="货件ID，单个字符串或list/tuple裁剪后以逗号连接，空容器发送空字符串，None时省略 [请求字段 'shipment_id']",
+        description="货件ID，单个字符串或list/tuple裁剪后以逗号连接，空容器发送空字符串 [请求字段 'shipment_id']",
         examples=["FBA00A0AA00C"],
         # - - - - - - - - - -
         default=None,
@@ -274,7 +229,7 @@ class Shipments(PageOffsetAndLength):
     # 货件状态 (多个状态用逗号分隔)
     # ('DELETED', 'CLOSED', 'CANCELLED', 'WORKING', 'RECEIVING', 'SHIPPED', 'READY_TO_SHIP')
     shipment_statuses: Optional[str] = Field(
-        description="货件状态，单个字符串或list/tuple按非空字符串校验后以逗号连接，空容器发送空字符串，None时省略 [请求字段 'shipment_status']",
+        description="货件状态，单个字符串或list/tuple按非空字符串校验后以逗号连接，空容器发送空字符串 [请求字段 'shipment_status']",
         examples=["SHIPPED"],
         # - - - - - - - - - -
         default=None,
@@ -285,7 +240,7 @@ class Shipments(PageOffsetAndLength):
     @field_validator("sids", mode="before")
     @classmethod
     def _validate_sids(cls, v: object) -> str:
-        """将非负整数或非空list/tuple转换为逗号分隔ID，保留0、bool、顺序和重复项。"""
+        """将店铺ID转换为逗号分隔的请求字符串。"""
         ids = utils.validate_array_of_unsigned_int(v, "领星店铺ID列表 sids")
         return ",".join(map(str, ids))
 
@@ -299,7 +254,7 @@ class Shipments(PageOffsetAndLength):
     @field_validator("sub_start_date", "sub_end_date", mode="before")
     @classmethod
     def _validate_sub_date(cls, v: object, info: ValidationInfo) -> Optional[str]:
-        """None保持不筛选，其余解析为自身日历日期，不自动转换时区。"""
+        """按输入自身的日历日期取值，不转换时区。"""
         if v is None:
             return None
         dt = utils.validate_datetime(v, False, "日期 %s" % info.field_name)
@@ -308,7 +263,7 @@ class Shipments(PageOffsetAndLength):
     @field_validator("sub_date_type", mode="before")
     @classmethod
     def _validate_sub_date_type(cls, v: object) -> object:
-        """None保持不筛选；与1相等的输入或字符串update输出update，其余拒绝。"""
+        """将货件修改日期筛选转换为update。"""
         if v is None:
             return None
         if v == 1:
@@ -320,7 +275,7 @@ class Shipments(PageOffsetAndLength):
     @field_validator("shipment_ids", mode="before")
     @classmethod
     def _validate_shipment_ids(cls, v: object) -> Optional[str]:
-        """裁剪单字符串或list/tuple中的非空字符串并以逗号连接，空容器保留为空字符串。"""
+        """将货件ID转换为逗号分隔的请求字符串。"""
         if v is None:
             return None
         ids = utils.validate_array_of_non_empty_str(v, "货件IDs shipment_ids")
@@ -329,7 +284,7 @@ class Shipments(PageOffsetAndLength):
     @field_validator("shipment_statuses", mode="before")
     @classmethod
     def _validate_shipment_statuses(cls, v: object) -> Optional[str]:
-        """裁剪单个或列表中的非空状态字符串并以逗号连接，保留顺序和重复项。"""
+        """将货件状态转换为逗号分隔的请求字符串。"""
         if v is None:
             return None
         statuses = utils.validate_array_of_non_empty_str(
@@ -372,31 +327,14 @@ class ShipmentDetails(StaID):
     @field_validator("shipment_ids", mode="before")
     @classmethod
     def _validate_shipment_ids(cls, v: object) -> Optional[list[str]]:
-        """归一化货件ID，保留空容器、顺序及重复项；None 由查询方式校验。
-
-        Args:
-            v: 单个货件ID、字符串列表或元组，或 None。
-
-        Returns:
-            list[str] | None: 裁剪后的字符串列表，或 None。
-
-        Raises:
-            ValueError: 类型不符，或元素不是非空字符串。
-        """
+        """将货件ID转换为列表。"""
         if v is None:
             return None
         return utils.validate_array_of_non_empty_str(v, "FBA货件IDs shipment_ids")
 
     @model_validator(mode="after")
     def _validate_query_mode(self) -> ShipmentDetails:
-        """校验完整的计划/货件ID组合，或独立货件单号。
-
-        Returns:
-            ShipmentDetails: 已通过查询方式校验的参数。
-
-        Raises:
-            ValueError: 缺少完整标识，或混传两种查询方式。
-        """
+        """验证计划ID与货件ID组合，或独立货件单号。"""
         if self.shipment_confirmation_id is not None:
             if self.inbound_plan_id is not None or self.shipment_ids is not None:
                 raise ValueError(
@@ -445,31 +383,14 @@ class ShipmentBoxes(StaID):
     @field_validator("shipment_ids", mode="before")
     @classmethod
     def _validate_shipment_ids(cls, v: object) -> Optional[list[str]]:
-        """归一化货件ID，保留空容器、顺序及重复项；None由查询方式校验。
-
-        Args:
-            v: 单个货件ID、字符串列表或元组，或 None。
-
-        Returns:
-            list[str] | None: 裁剪后的字符串列表，或 None。
-
-        Raises:
-            ValueError: 类型不符，或元素不是非空字符串。
-        """
+        """将货件ID转换为列表。"""
         if v is None:
             return None
         return utils.validate_array_of_non_empty_str(v, "FBA货件IDs shipment_ids")
 
     @model_validator(mode="after")
     def _validate_query_mode(self) -> ShipmentBoxes:
-        """校验完整的计划/货件ID组合，或独立货件单号。
-
-        Returns:
-            ShipmentBoxes: 已通过查询方式校验的参数。
-
-        Raises:
-            ValueError: 缺少完整标识，或混传两种查询方式。
-        """
+        """验证计划ID与货件ID组合，或独立货件单号。"""
         if self.shipment_confirmation_id is not None:
             if self.inbound_plan_id is not None or self.shipment_ids is not None:
                 raise ValueError(
@@ -502,7 +423,7 @@ class ShipmentTransports(StaID):
 class ShipmentReceiptRecords(PageOffsetAndLength):
     """查询FBA到货接收明细参数。
 
-    日期与货件单号至少提供一种，允许同时提供；未提供日期时货件单号列表不能为空。None参数省略。
+    日期和货件单号至少提供一种，也可同时提供；未提供日期时，货件单号列表不能为空。
     """
 
     # 领星店铺ID
@@ -531,7 +452,7 @@ class ShipmentReceiptRecords(PageOffsetAndLength):
     @field_validator("date", mode="before")
     @classmethod
     def _validate_date(cls, v: object) -> Optional[str]:
-        """将日期转换为YYYY-MM-DD，None保持省略。"""
+        """将日期转换为YYYY-MM-DD。"""
         if v is None:
             return None
         dt = utils.validate_datetime(v, False, "收件日期 date")
@@ -540,7 +461,7 @@ class ShipmentReceiptRecords(PageOffsetAndLength):
     @field_validator("shipment_ids", mode="before")
     @classmethod
     def _validate_shipment_ids(cls, v: object) -> Optional[list[str]]:
-        """裁剪单号并转为列表，保留空容器、顺序及重复项；None保持省略。"""
+        """将货件单号转换为列表。"""
         if v is None:
             return None
         return utils.validate_array_of_non_empty_str(v, "FBA货件单号列表 shipment_ids")
@@ -571,7 +492,7 @@ class ShipFromAddresses(PageOffsetAndLength):
     # 领星店铺ID
     sids: Optional[list[object]] = Field(
         None,
-        description="领星店铺ID或ID列表；None不筛选，单个非负整数或非空list/tuple经校验转换，保留重复项。 [原参数 'sid']",
+        description="领星店铺ID、非空ID列表或非空元组 [原参数 'sid']",
         examples=[[10001]],
         # - - - - - - - - - -
         alias="sid",
