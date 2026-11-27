@@ -47,7 +47,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊的Listing信息
 
         ## Docs
-        - 销售 - Listing: [查询亚马逊Listing](https://apidoc.lingxing.com/#/docs/Sale/Listing)
+        - 销售 - Listing: [查询亚马逊Listing](https://apidoc.lingxing.com/new/api-docs/Sale/Listing/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表, 参数来源: `Seller.sid`
         :param search_field `<'str'>`: 搜索字段, 默认 `None` (不搜索)
@@ -339,7 +339,7 @@ class SalesAPI(BaseAPI):
         """批量更新Listing的负责人
 
         ## Docs:
-        - 销售 - Listing: [批量分配Listing负责人](https://apidoc.lingxing.com/#/docs/Sale/UpdatePrincipal)
+        - 销售 - Listing: [批量分配Listing负责人](https://apidoc.lingxing.com/new/api-docs/Sale/UpdatePrincipal/)
 
         :params *operator `<'dict'>`: 支持最多200个Listing的负责人分配信息
 
@@ -394,7 +394,7 @@ class SalesAPI(BaseAPI):
         """批量修改Listing的价格
 
         ## Docs:
-        - 销售 - Listing: [批量修改Listing价格](https://apidoc.lingxing.com/#/docs/Sale/pricingSubmit)
+        - 销售 - Listing: [批量修改Listing价格](https://apidoc.lingxing.com/new/api-docs/Sale/pricingSubmit/)
 
         :params *prices `<'dict'>`: 支持多个Listing的价格修改信息
 
@@ -463,7 +463,7 @@ class SalesAPI(BaseAPI):
         """批量添加Listing与领星本地SKU的配对关系
 
         ## Docs:
-        - 销售 - Listing: [批量添加/编辑Listing配对](https://apidoc.lingxing.com/#/docs/Sale/Productlink)
+        - 销售 - Listing: [批量添加/编辑Listing配对](https://apidoc.lingxing.com/new/api-docs/Sale/Productlink/)
 
         :params *pair_product `<'dict'>`: 支持添加多个Listing与领星本地SKU的配对关系
 
@@ -519,7 +519,7 @@ class SalesAPI(BaseAPI):
         """批量解除Listing与领星本地SKU的配对关系
 
         ## Docs:
-        - 销售 - Listing: [解除Listing配对](https://apidoc.lingxing.com/#/docs/Sale/UnlinkListing)
+        - 销售 - Listing: [解除Listing配对](https://apidoc.lingxing.com/new/api-docs/Sale/UnlinkListing/)
 
         :params *unpair_product `<'dict'>`: 支持解除多个Listing与领星本地SKU的配对关系
 
@@ -568,7 +568,7 @@ class SalesAPI(BaseAPI):
         """查询Listing可标记的全局标签
 
         ## Docs:
-        - 销售 - Listing: [查询Listing标签列表](https://apidoc.lingxing.com/#/docs/Sale/globalTagPageList)
+        - 销售 - Listing: [查询Listing标签列表](https://apidoc.lingxing.com/new/api-docs/Sale/globalTagPageList/)
 
         :param search_value `<'str'>`: 查询的标签名称, 默认 `None` (所有标签),
             参数来源: `ListingGlobalTag.tag_name`
@@ -605,7 +605,7 @@ class SalesAPI(BaseAPI):
                     # 标签当前关联对象的总数量 [原字段 'relation_count']
                     'tag_attachment_count': 1,
                     # 标签最初创建者 (Account.display_name) [原字段 'create_by_name']
-                    'created_by': '白小白',
+                    'creator_name': '白小白',
                     # 标签创建时间 (北京时间) [原字段 'create_by']
                     'create_time': '2023-08-20 09:53:08',
                     # 标签最后编辑者 (Account.display_name) [原字段 'modify_by_name']
@@ -639,7 +639,7 @@ class SalesAPI(BaseAPI):
         """创建Listing可设置的全局标签
 
         ## Docs:
-        - 销售 - Listing: [添加Listing标签](https://apidoc.lingxing.com/#/docs/Sale/globalTagAddTag)
+        - 销售 - Listing: [添加Listing标签](https://apidoc.lingxing.com/new/api-docs/Sale/globalTagAddTag/)
 
         :param tag_name `<'str'>`: 领星标签名称, 如: `"特殊Listing"`
         :returns `<'ResponseResult'>`: 返回添加结果
@@ -676,7 +676,7 @@ class SalesAPI(BaseAPI):
         """删除Listing可设置的全局标签
 
         ## Docs:
-        - 销售 - Listing: [删除Listing标签](https://apidoc.lingxing.com/#/docs/Sale/globalTagRemoveTag)
+        - 销售 - Listing: [删除Listing标签](https://apidoc.lingxing.com/new/api-docs/Sale/globalTagRemoveTag/)
 
         :param *tag_id `<'int'>`: 支持最多删除200个标签ID, 参数来源: `ListingGlobalTag.tag_id`
         :returns `<'ResponseResult'>`: 返回删除结果
@@ -713,7 +713,7 @@ class SalesAPI(BaseAPI):
         """查询指定Listing当前标记的标签
 
         ## Docs:
-        - 销售 - Listing: [查询Listing标记标签列表](https://apidoc.lingxing.com/#/docs/Sale/queryListingRelationTagList)
+        - 销售 - Listing: [查询Listing标记标签列表](https://apidoc.lingxing.com/new/api-docs/Sale/queryListingRelationTagList/)
 
         :param *msku `<'dict'>`: 支持最多查询100个Listing当前标记的标签
 
@@ -784,7 +784,7 @@ class SalesAPI(BaseAPI):
         """批量给指定Listing设置标签
 
         ## Docs:
-        - 销售 - Listing: [Listing新增商品标签](https://apidoc.lingxing.com/#/docs/Sale/AddGoodsTag)
+        - 销售 - Listing: [Listing新增商品标签](https://apidoc.lingxing.com/new/api-docs/Sale/AddGoodsTag/)
 
         :param tag_ids `<'int/list[int]'>`: 单个领星标签ID或ID列表, 参数来源: `ListingGlolbalTag.tag_id`
         :param *msku `<'dict'>`: 需要设置对应标签的Listing信息
@@ -832,7 +832,7 @@ class SalesAPI(BaseAPI):
         """批量给指定Listing移除标签
 
         ## Docs:
-        - 销售 - Listing: [Listing删除商品标签](https://apidoc.lingxing.com/#/docs/Sale/DeleteGoodsTag)
+        - 销售 - Listing: [Listing删除商品标签](https://apidoc.lingxing.com/new/api-docs/Sale/DeleteGoodsTag/)
 
         :param tag_ids `<'int/list[int]'>`: 单个领星标签ID或ID列表, 参数来源: `ListingGlolbalTag.tag_id`
         :param *msku `<'dict'>`: 需要移除对应标签的Listing信息
@@ -876,7 +876,7 @@ class SalesAPI(BaseAPI):
         """批量获取Listing的预估FBA费用
 
         ## Docs:
-        - 销售 - Listing: [批量获取Listing费用](https://apidoc.lingxing.com/#/docs/Sale/GetPrices)
+        - 销售 - Listing: [批量获取Listing费用](https://apidoc.lingxing.com/new/api-docs/Sale/GetPrices/)
 
         :param *msku `<'dict'>`: 支持最多500个Listing的FBA费用查询
 
@@ -940,7 +940,7 @@ class SalesAPI(BaseAPI):
         """批量修改FBM库存和处理时间
 
         ## Docs:
-        - 销售 - Listing: [修改FBM库存&处理时间](https://apidoc.lingxing.com/#/docs/Sale/UpdateFbmInventory)
+        - 销售 - Listing: [修改FBM库存&处理时间](https://apidoc.lingxing.com/new/api-docs/Sale/UpdateFbmInventory/)
 
         :params *msku `<'dict'>`: 支持最多200个Listing的FBM库存修改
 
@@ -1014,7 +1014,7 @@ class SalesAPI(BaseAPI):
         """查询Listing操作日志
 
         ## Docs:
-        - 销售 - Listing: [查询Listing操作日志列表](https://apidoc.lingxing.com/#/docs/Sale/listingOperateLogPageList)
+        - 销售 - Listing: [查询Listing操作日志列表](https://apidoc.lingxing.com/new/api-docs/Sale/listingOperateLogPageList/)
 
         :param sid `<'int'>`: 领星店铺ID, 参数来源: `Listing.sid`
         :param msku `<'str'>`: 亚马逊卖家SKU, 参数来源: `Listing.msku`
@@ -1096,7 +1096,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊根分类列表
 
         ## Docs:
-        - 销售 - 刊登管理: [刊登管理-查询 Amazon 根分类](https://apidoc.lingxing.com/#/docs/Sale/PublishManageCategoryRoot)
+        - 销售 - 刊登管理: [刊登管理-查询 Amazon 根分类](https://apidoc.lingxing.com/new/api-docs/Sale/PublishManageCategoryRoot/)
 
         :param sid `<'int'>`: 领星店铺ID, 参数来源: `Seller.sid`
         :return `<'AmazonRootCategories'>`: 返回查询到的亚马逊根分类信息列表
@@ -1169,7 +1169,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊子分类列表
 
         ## Docs:
-        - 销售 - 刊登管理: [刊登管理-查询 Amazon 子分类](https://apidoc.lingxing.com/#/docs/Sale/PublishManageCategoryChildren)
+        - 销售 - 刊登管理: [刊登管理-查询 Amazon 子分类](https://apidoc.lingxing.com/new/api-docs/Sale/PublishManageCategoryChildren/)
 
         :param sid `<'int'>`: 领星店铺ID, 参数来源: `Seller.sid`
         :param category_uid `<'int'>`: 分类唯一标识, 参数来源: `AmazonRootCategory.category_uid` 或 `AmazonChildCategory.category_uid`
@@ -1254,7 +1254,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊订单
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊订单列表](https://apidoc.lingxing.com/#/docs/Sale/Orderlists)
+        - 销售 - 平台订单: [查询亚马逊订单列表](https://apidoc.lingxing.com/new/api-docs/Sale/Orderlists/)
 
         :param start_time `<'str/date/datetime'>`: 查询开始时间
         :param end_time `<'str/date/datetime'>`: 查询结束时间
@@ -1432,7 +1432,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊订单详情
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊订单详情](https://apidoc.lingxing.com/#/docs/Sale/OrderDetail)
+        - 销售 - 平台订单: [查询亚马逊订单详情](https://apidoc.lingxing.com/new/api-docs/Sale/OrderDetail/)
 
         :param *amazon_order_ids `<'str'>`: 支持最多查询200个订单详情, 参数来源: `Order.amazon_order_id`
         :returns `<'OrderDetails'>`: 返回查询到的订单详情信息列表
@@ -1693,7 +1693,7 @@ class SalesAPI(BaseAPI):
         """更新订单备注
 
         ## Docs
-        - 销售 - 平台订单: [SC订单-设置订单备注](https://apidoc.lingxing.com/#/docs/Sale/ScOrderSetRemark)
+        - 销售 - 平台订单: [SC订单-设置订单备注](https://apidoc.lingxing.com/new/api-docs/Sale/ScOrderSetRemark/)
 
         :param sid `<'int'>`: 领星店铺ID, 参数来源: `Order.sid`
         :param amazon_order_id `<'str'>`: 亚马逊订单ID, 参数来源: `Order.amazon_order_id`
@@ -1743,7 +1743,7 @@ class SalesAPI(BaseAPI):
         """查询售后订单
 
         ## Docs:
-        - 销售 - 平台订单: [查询售后订单列表](https://apidoc.lingxing.com/#/docs/Sale/afterSaleList)
+        - 销售 - 平台订单: [查询售后订单列表](https://apidoc.lingxing.com/new/api-docs/Sale/afterSaleList/)
 
         :param start_date `<'str/date/datetime'>`: 查询开始日期, 左闭右开
         :param end_date `<'str/date/datetime'>`: 查询结束日期, 左闭右开
@@ -1936,7 +1936,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊多渠道订单
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊多渠道订单列表-v2](https://apidoc.lingxing.com/#/docs/Sale/OrderMCFOrders)
+        - 销售 - 平台订单: [查询亚马逊多渠道订单列表-v2](https://apidoc.lingxing.com/new/api-docs/Sale/MCFOrderList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表,
             默认 `None` (查询所有店铺), 参数来源: `Order.sid`
@@ -2050,7 +2050,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊多渠道订单的商品信息详情
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-商品信息](https://apidoc.lingxing.com/#/docs/Sale/ProductInformation)
+        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-商品信息](https://apidoc.lingxing.com/new/api-docs/Sale/ProductInformation/)
 
         :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
 
@@ -2167,7 +2167,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊多渠道订单的退货换货信息详情
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-退货换货信息](https://apidoc.lingxing.com/#/docs/Sale/ReturnInfomation)
+        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-退货换货信息](https://apidoc.lingxing.com/new/api-docs/Sale/ReturnInfomation/)
 
         :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
 
@@ -2303,7 +2303,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊多渠道订单的物流信息详情
 
         ## Docs:
-        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-物流信息](https://apidoc.lingxing.com/#/docs/Sale/LogisticsInformation)
+        - 销售 - 平台订单: [查询亚马逊多渠道订单详情-物流信息](https://apidoc.lingxing.com/new/api-docs/Sale/LogisticsInformation/)
 
         :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
 
@@ -2462,7 +2462,7 @@ class SalesAPI(BaseAPI):
         """查询多渠道订单的交易明细
 
         ## Docs:
-        - 销售 - 平台订单: [多渠道订单-交易明细](https://apidoc.lingxing.com/#/docs/Sale/MutilChannelTransactionDetail)
+        - 销售 - 平台订单: [多渠道订单-交易明细](https://apidoc.lingxing.com/new/api-docs/Sale/MutilChannelTransactionDetail/)
 
         :param sid `<'int'>`: 领星店铺ID, 必须是 int 类型, 参数来源: `McfOrder.sid`
         :param amazon_order_id `<'str'>`: 多渠道亚马逊订单ID,
@@ -2556,7 +2556,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊自发货订单
 
         ## Docs:
-        - 销售 - 自发货管理: [查询亚马逊自发货订单列表](https://apidoc.lingxing.com/#/docs/Sale/FBMOrderList)
+        - 销售 - 自发货管理: [查询亚马逊自发货订单列表](https://apidoc.lingxing.com/new/api-docs/Sale/FBMOrderList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表, 参数来源: `Order.sid`
         :param purchase_start_time `<'str/date/datetime'>`: 订购开始时间, 默认 `None`,
@@ -2650,7 +2650,7 @@ class SalesAPI(BaseAPI):
         """查询亚马逊自发货订单详情
 
         ## Docs:
-        - 销售 - 自发货管理: [查询亚马逊自发货订单详情](https://apidoc.lingxing.com/#/docs/Sale/FBMOrderDetail)
+        - 销售 - 自发货管理: [查询亚马逊自发货订单详情](https://apidoc.lingxing.com/new/api-docs/Sale/FBMOrderDetail/)
 
         :param order_number `<'int'>`: 自发货订单号, 必须是 int 类型, 参数来源: `FbmOrder.order_number`
         :returns `<'FbmOrderDetailData'>`: 返回查询到的自发货订单
@@ -2809,7 +2809,7 @@ class SalesAPI(BaseAPI):
         """查询促销列表 - 优惠券
 
         ## Docs:
-        - 销售 - 促销管理: [查询促销活动列表-优惠券](https://apidoc.lingxing.com/#/docs/Sale/promotionalActivitiesCouponList)
+        - 销售 - 促销管理: [查询促销活动列表-优惠券](https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesCouponList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表,
             默认 `None` (查询所有店铺), 参数来源: `Seller.sid`
@@ -2908,7 +2908,7 @@ class SalesAPI(BaseAPI):
         """查询促销列表 - Deal
 
         ## Docs:
-        - 销售 - 促销管理: [查询促销活动列表-秒杀](https://apidoc.lingxing.com/#/docs/Sale/promotionalActivitiesSecKillList)
+        - 销售 - 促销管理: [查询促销活动列表-秒杀](https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesSecKillList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表,
             默认 `None` (查询所有店铺), 参数来源: `Seller.sid`
@@ -3013,7 +3013,7 @@ class SalesAPI(BaseAPI):
         """查询促销列表 - 活动
 
         ## Docs:
-        - 销售 - 促销管理: [查询促销活动列表-管理促销](https://apidoc.lingxing.com/#/docs/Sale/promotionalActivitiesManageList)
+        - 销售 - 促销管理: [查询促销活动列表-管理促销](https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesManageList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表,
             默认 `None` (查询所有店铺), 参数来源: `Seller.sid`
@@ -3120,7 +3120,7 @@ class SalesAPI(BaseAPI):
         """查询促销列表 - 价格折扣
 
         ## Docs:
-        - 销售 - 促销管理: [查询促销活动列表-会员折扣](https://apidoc.lingxing.com/#/docs/Sale/promotionalActivitiesVipDiscountList)
+        - 销售 - 促销管理: [查询促销活动列表-会员折扣](https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesVipDiscountList/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID或ID列表,
             默认 `None` (查询所有店铺), 参数来源: `Seller.sid`
@@ -3211,7 +3211,7 @@ class SalesAPI(BaseAPI):
         """查询应用到 Listing 上的促销列表
 
         ## Docs:
-        - 销售 - 促销管理: [查询商品折扣列表](https://apidoc.lingxing.com/#/docs/Sale/promotionListingList)
+        - 销售 - 促销管理: [查询商品折扣列表](https://apidoc.lingxing.com/new/api-docs/Sale/promotionListingList/)
 
         :param site_date `<'str/date/datetime'>`: 站点日期, 必须是 str, date 或 datetime 类型
         :param start_date `<'str/date/datetime'>`: 促销开始日期, 默认 `None`
