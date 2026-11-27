@@ -130,7 +130,7 @@ class ResponseV1Token(ResponseV1):
     """响应数据 - 下划线命名 + 分页游标 (next_token)"""
 
     # 分页游标
-    next_token: StrOrNone2Blank
+    next_token: StrOrNone2Blank = ""
 
 
 class ResponseV1TraceId(ResponseV1):
