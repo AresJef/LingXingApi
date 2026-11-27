@@ -9,7 +9,7 @@ from time import time as _unix_time
 from hashlib import md5 as _hashlib_md5
 from base64 import b64encode as _b64encode
 from urllib.parse import quote_plus as _urllib_quote
-from cytimes import Pydt
+from rstimes import Pydt
 from Crypto.Cipher import AES
 from Crypto.Cipher._mode_ecb import EcbMode
 from orjson import dumps as _orjson_dumps, OPT_SORT_KEYS
