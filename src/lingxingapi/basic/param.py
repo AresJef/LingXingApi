@@ -14,10 +14,10 @@ from lingxingapi.fields import (
 
 # . Country Code ----------------------------------------------------------------------------------------------------------------
 class CountryCode(Parameter):
-    """国家代码参数；去除首尾空白后保留原大小写，要求恰好两个字符。"""
+    """国家代码（两位字符，保留大小写）。"""
 
     country_code: CountryCodeField = Field(
-        description='国家代码, 如: "US", "CA"',
+        description="两字符国家代码，例如 \"US\" 或 \"CA\"；保留输入大小写",
         examples=["US"],
     )
 
@@ -50,20 +50,7 @@ class RenameSellers(Parameter):
     @field_validator("renames", mode="before")
     @classmethod
     def _validate_renames(cls, v: object) -> list[dict[str, int | str]]:
-        """逐项校验改名参数，保持输入顺序并生成请求字典。
-
-        Args:
-            v: 单项参数，或由单项参数组成的非空 list/tuple；单项可为字典
-                或 RenameSeller 模型。
-
-        Returns:
-            list[dict[str, int | str]]: 经 RenameSeller 校验、按请求字段输出的
-                字典列表；不增加批量数量上限。
-
-        Raises:
-            ValueError: list/tuple 为空。
-            pydantic.ValidationError: 任一单项无法通过 RenameSeller 校验。
-        """
+        """逐项处理店铺改名；支持单项或非空列表、元组，保留输入顺序。"""
         if isinstance(v, (list, tuple)):
             if len(v) <= 0:
                 raise ValueError("必须提供至少一个 rename 来修改店铺名称")
@@ -75,7 +62,7 @@ class RenameSellers(Parameter):
 
 # . Excahnge Rate ---------------------------------------------------------------------------------------------------------------
 class ExchangeRate(Parameter):
-    """汇率查询参数；日期解析后提取年月，不支持 None。"""
+    """汇率查询月份。"""
 
     date: str = Field(
         description='日期, 格式为 "YYYY-MM"',
@@ -86,25 +73,14 @@ class ExchangeRate(Parameter):
     @field_validator("date", mode="before")
     @classmethod
     def _validate_date(cls, v: object) -> str:
-        """沿用日期解析器的默认规则，将日期格式化为年月。
-
-        Args:
-            v: 交给 utils.validate_datetime 的原始日期，常见为字符串或
-                date/datetime 对象；None 无法通过参数校验。
-
-        Returns:
-            str: 格式为 YYYY-MM 的年月字符串。
-
-        Raises:
-            ValueError: 原始日期无法解析。
-        """
+        """取查询月份（YYYY-MM）。"""
         dt = utils.validate_datetime(v, True, "汇率日期 date")
         return "%04d-%02d" % (dt.year, dt.month)
 
 
 # . Edit Exchange Rate ----------------------------------------------------------------------------------------------------------
 class EditExchangeRate(Parameter):
-    """汇率修改参数；日期取年月，汇率按当前 Decimal context 量化后转为字符串。"""
+    """汇率修改参数。"""
 
     date: str = Field(
         description='汇率日期, 格式为 "YYYY-MM"',
@@ -117,7 +93,7 @@ class EditExchangeRate(Parameter):
         alias="code",
     )
     user_rate: str = Field(
-        description="用户自定义汇率 (对比人民币, 如: 7.2008000000), 最多支持10位小数 [原参数 'my_rate']",
+        description="1 单位该币种折合的人民币金额；须为有限正数，量化至十位小数，极小的正数可能归零 [原参数 'my_rate']",
         examples=["0.0003000000"],
         # - - - - - - - - - -
         alias="my_rate",
@@ -127,34 +103,12 @@ class EditExchangeRate(Parameter):
     @field_validator("date", mode="before")
     @classmethod
     def _validate_date(cls, v: object) -> str:
-        """拒绝 None，沿用日期解析器默认规则提取年月。
-
-        Args:
-            v: 原始日期，常见为字符串或 date/datetime 对象。
-
-        Returns:
-            str: 格式为 YYYY-MM 的年月字符串。
-
-        Raises:
-            ValueError: 日期为 None 或无法解析。
-        """
+        """取修改月份（YYYY-MM）。"""
         dt = utils.validate_datetime(v, False, "汇率日期 date")
         return "%04d-%02d" % (dt.year, dt.month)
 
     @field_validator("user_rate", mode="before")
     @classmethod
     def _validate_user_rate(cls, v: object) -> str:
-        """校验原始汇率，按当前 Decimal context 量化并保留其字符串表示。
-
-        Args:
-            v: 原始汇率，常见为 str、int、float 或 Decimal。
-
-        Returns:
-            str: 十位小数量化结果的字符串，沿用 Decimal 的指数表示；极小
-                正数可能量化为零，关闭异常 trap 时也可能得到特殊值。
-
-        Raises:
-            ValueError: 原始汇率无法转换、非有限或小于等于零。
-            decimal.DecimalException: 量化触发的 context 异常，原样传播。
-        """
+        """汇率须为有限正数，量化至 10 位小数；极小正数可能归零。"""
         return str(utils.validate_exchange_rate(v, "用户自定义汇率 user_rate"))
