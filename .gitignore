@@ -75,3 +75,10 @@ __pycache__
 *.whl
 tempCodeRunnerFile.py
 /tools
+
+# Local project files #
+/AGENTS.md
+/PROJECT_RULES.md
+/tasks/
+/docs/
+/conftest.py
