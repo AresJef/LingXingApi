@@ -52,7 +52,7 @@ class WarehouseAPI(BaseAPI):
         """查询仓库
 
         ## Docs
-        - 仓库 - 仓库设置: [查询仓库列表](https://apidoc.lingxing.com/#/docs/Warehouse/WarehouseLists)
+        - 仓库 - 仓库设置: [查询仓库列表](https://apidoc.lingxing.com/new/api-docs/Warehouse/WarehouseLists/)
 
         :param warehouse_type `<'int/None'>`: 仓库类型 (1: 本地仓, 3: 海外仓, 4: 亚马逊平台仓, 6: AWD仓),
             默认 `None` (查询`1: 本地仓`)
@@ -142,7 +142,7 @@ class WarehouseAPI(BaseAPI):
         """查询仓库货架(仓位)
 
         ## Docs
-        - 仓库 - 仓库设置: [查询本地仓位列表](https://apidoc.lingxing.com/#/docs/Warehouse/warehouseBin)
+        - 仓库 - 仓库设置: [查询本地仓位列表](https://apidoc.lingxing.com/new/api-docs/Warehouse/warehouseBin/)
 
         :param warehouse_ids `<'int/list[int]/None'>`: 仓库IDs,
             默认 `None` (查询所有仓库)
@@ -240,7 +240,7 @@ class WarehouseAPI(BaseAPI):
         """查询FBA库存
 
         ## Docs
-        - 仓库 - 库存&流水: [查询FBA库存列表](https://apidoc.lingxing.com/#/docs/Warehouse/FBAStock)
+        - 仓库 - 库存&流水: [查询FBA库存列表](https://apidoc.lingxing.com/new/api-docs/Warehouse/FBAStock/)
 
         :param sids `<'int/list[int]'>`: 领星店铺ID
         :param offset `<'int/None'>`: 分页偏移量, 默认 `None` (使用: 0)
@@ -412,7 +412,7 @@ class WarehouseAPI(BaseAPI):
         """查询FBA库存详情
 
         ## Docs
-        - 仓库 - 库存&流水: [查询FBA库存列表-v2](https://apidoc.lingxing.com/#/docs/Warehouse/FBAStockDetail)
+        - 仓库 - 库存&流水: [查询FBA库存列表-v2](https://apidoc.lingxing.com/new/api-docs/Warehouse/FBAStock_v2/)
 
         :param search_field `<'str/None'>`: 搜索字段, 默认 `None` (不搜索), 可选值:
 
@@ -659,7 +659,7 @@ class WarehouseAPI(BaseAPI):
         """查询AWD库存
 
         ## Docs
-        - 仓库 - 库存&流水: [查询AWD库存列表](https://apidoc.lingxing.com/#/docs/Warehouse/AwdWarehouseDetail)
+        - 仓库 - 库存&流水: [查询AWD库存列表](https://apidoc.lingxing.com/new/api-docs/Warehouse/AwdWarehouseDetail/)
 
         :param search_field `<'str/None'>`: 搜索字段, 默认 `None` (不搜索), 可选值:
 
@@ -821,7 +821,7 @@ class WarehouseAPI(BaseAPI):
         """卖家(本地/海外)仓库库存产品信息
 
         ## Docs
-        - 仓库 - 库存&流水: [查询仓库库存明细](https://apidoc.lingxing.com/#/docs/Warehouse/InventoryDetails)
+        - 仓库 - 库存&流水: [查询仓库库存明细](https://apidoc.lingxing.com/new/api-docs/Warehouse/InventoryDetails/)
 
         :param warehouse_ids `<'int/list[int]/None'>`: 仓库ID或ID列表, 默认 `None` (不筛选)
         :param lsku `<'str/None'>`: 领星本地SKU, 默认 `None` (不筛选)
@@ -948,7 +948,7 @@ class WarehouseAPI(BaseAPI):
         """查询卖家(本地/海外)仓库库存货架(仓位)信息
 
         ## Docs
-        - 仓库 - 库存&流水: [查询仓位库存明细](https://apidoc.lingxing.com/#/docs/Warehouse/inventoryBinDetails)
+        - 仓库 - 库存&流水: [查询仓位库存明细](https://apidoc.lingxing.com/new/api-docs/Warehouse/inventoryBinDetails/)
 
         :param warehouse_ids `<'int/list[int]/None'>`: 仓库ID或ID列表, 默认 `None` (不筛选)
         :param bin_types `<'int/list[int]/None'>`: 仓位类型ID或ID列表, 默认 `None` (不筛选), 可选值:
@@ -1068,7 +1068,7 @@ class WarehouseAPI(BaseAPI):
         """查询卖家(本地/海外)仓库出入库批次明细
 
         ## Docs
-        - 仓库 - 库存&流水: [查询批次明细](https://apidoc.lingxing.com/#/docs/Warehouse/GetBatchDetailList)
+        - 仓库 - 库存&流水: [查询批次明细](https://apidoc.lingxing.com/new/api-docs/Warehouse/GetBatchDetailList/)
 
         :param search_field `<'str/None'>`: 搜索字段, 默认 `None` (不搜索), 可选值:
 
@@ -1229,7 +1229,7 @@ class WarehouseAPI(BaseAPI):
         """查询卖家(本地/海外)仓库出入库批次流水
 
         ## Docs
-        - 仓库 - 库存&流水: [查询批次流水](https://apidoc.lingxing.com/#/docs/Warehouse/GetBatchStatementList)
+        - 仓库 - 库存&流水: [查询批次流水](https://apidoc.lingxing.com/new/api-docs/Warehouse/GetBatchStatementList/)
 
         :param search_field `<'str/None'>`: 搜索字段, 默认 `None` (不搜索), 可选值:
 
@@ -1406,7 +1406,7 @@ class WarehouseAPI(BaseAPI):
         """查询卖家(本地/海外)仓库出入库操作流水
 
         ## Docs
-        - 仓库 - 库存&流水: [查询库存流水(新)](https://apidoc.lingxing.com/#/docs/Warehouse/WarehouseStatementNew)
+        - 仓库 - 库存&流水: [查询库存流水(新)](https://apidoc.lingxing.com/new/api-docs/Warehouse/WarehouseStatementNew/)
 
         :param warehouse_ids `<'int/list[int]/None'>`: 仓库ID或ID列表, 默认 `None` (不筛选)
         :param transaction_types `<'int/list[int]/None'>`: 操作类型ID或ID列表, 默认 `None` (不筛选), 可选值:
@@ -1648,7 +1648,7 @@ class WarehouseAPI(BaseAPI):
         """查询卖家(本地/海外)仓库货架(仓位)出入流水
 
         ## Docs
-        - 仓库 - 库存&流水: [查询仓位流水](https://apidoc.lingxing.com/#/docs/Warehouse/wareHouseBinStatement)
+        - 仓库 - 库存&流水: [查询仓位流水](https://apidoc.lingxing.com/new/api-docs/Warehouse/wareHouseBinStatement/)
 
         :param warehouse_ids `<'int/list[int]/None'>`: 仓库ID或ID列表, 默认 `None` (不筛选)
         :param transaction_types `<'int/list[int]/None'>`: 出入库类型ID或ID列表, 默认 `None` (不筛选), 可选值:
