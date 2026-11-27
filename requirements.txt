@@ -2,8 +2,8 @@
 aiohttp>=3.8.4
 aiohttp_socks>=0.11.0
 asyncssh>=2.23.1
-cytimes>=3.1.0
-numpy>=1.25.2
+rsTimes>=1.1.1
+numpy>=2.5.3
 orjson>=3.10.2
 pycryptodome>=3.23.0
 pydantic>=2.7.4
