@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-c
+from __future__ import annotations
+
 import datetime
 from typing import Literal
 from lingxingapi import errors
@@ -43,18 +45,18 @@ class AdsAPI(BaseAPI):
         """查询广告账号列表。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[查询广告账号列表](https://apidoc.lingxing.com/#/docs/newAd/baseData/dspAccountList)
+        领星接口文档: 新广告 - 基础数据.[查询广告账号列表](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/dspAccountList/)
 
         Args:
-            profile_type (AD_PROFILE_TYPE): 广告账号类型，默认 "seller"；类型提示列出 "dsp"、"seller"、"vendor"。
-            offset (int | None): 分页偏移量，默认 None；为 None 时SDK省略请求体中的 offset。
-            length (int | None): 分页长度，默认 None；为 None 时SDK省略请求体中的 length。
+            profile_type (AD_PROFILE_TYPE): 广告账号类型：dsp、seller、vendor；默认 seller。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长。
 
         Returns:
-            ads.schema.AdProfiles: 广告账号的分页查询结果。
+            ads.schema.AdProfiles: 广告账号的分页查询结果。记录中的 profile_id 可用于其他广告查询。
 
         Examples:
-            查询 seller 第一页并查看返回数据。
+            查询 seller 第一页。
 
             .. code-block:: python
 
@@ -89,7 +91,7 @@ class AdsAPI(BaseAPI):
                             "country_code": 'NL',
                             # 店铺货币代码
                             "currency_code": 'EUR',
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000001,
                             # 广告帐号类型 [原字段 'type']
                             "profile_type": 'seller',
@@ -132,21 +134,21 @@ class AdsAPI(BaseAPI):
         """查询广告组合。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[广告组合](https://apidoc.lingxing.com/#/docs/newAd/baseData/portfolios)
+        领星接口文档: 新广告 - 基础数据.[广告组合](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/portfolios/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告组合状态，可传 enabled、paused、archived；默认 None，不输出该请求参数。查询结果可能为空。
-            next_token (str | None): 上一页返回的分页游标，默认 None；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，0 保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端决定默认分页长度。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告组合状态：enabled、paused、archived。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长。
 
         Returns:
             ads.schema.Portfolios: 查询到的广告组合及当前页游标、总数量。
 
         Examples:
-            指定广告账号、状态和分页范围查询广告组合并查看返回数据。
+            指定广告账号、状态和分页范围查询广告组合。
 
             .. code-block:: python
 
@@ -173,7 +175,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000003,
                             # 广告组合ID
                             'portfolio_id': 800000000004,
@@ -233,21 +235,21 @@ class AdsAPI(BaseAPI):
         """查询 SP 广告活动。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP广告活动](https://apidoc.lingxing.com/#/docs/newAd/baseData/spCampaigns)
+        领星接口文档: 新广告 - 基础数据.[SP广告活动](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spCampaigns/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告活动状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告活动状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpCampaigns: 查询到的 SP 广告活动及当前页游标、总数量；返回记录不包含 tags 字段。
+            ads.schema.SpCampaigns: 查询到的 SP 广告活动及当前页游标、总数量。
 
         Examples:
-            指定广告账号、状态和分页范围查询 SP 广告活动并查看返回数据。
+            指定广告账号、状态和分页范围查询 SP 广告活动。
 
             .. code-block:: python
 
@@ -274,7 +276,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000003,
                             # 广告组合ID
                             'portfolio_id': 80000000000012,
@@ -290,7 +292,7 @@ class AdsAPI(BaseAPI):
                             'premium_bid_adjustment': 0,
                             # 每日预算
                             'daily_budget': 6.0,
-                            # 时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']
+                            # 上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']
                             'last_over_budget_at': '2026-10-12 22:17:35',
                             # 竞价策略 (JSON 字符串)
                             'bidding': '{"strategy": "manual", "adjustments": [{"predicate": "placementRestOfSearch", "percentage": 50}, {"predicate": "placementTop", "percentage": 80}]}',
@@ -347,21 +349,21 @@ class AdsAPI(BaseAPI):
         """查询 SP 广告组。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP广告组](https://apidoc.lingxing.com/#/docs/newAd/baseData/spAdGroups)
+        领星接口文档: 新广告 - 基础数据.[SP广告组](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spAdGroups/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SpAdGroups: 查询到的 SP 广告组及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -388,7 +390,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 700000000000128,
@@ -447,21 +449,21 @@ class AdsAPI(BaseAPI):
         """查询 SP 广告商品。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP广告商品](https://apidoc.lingxing.com/#/docs/newAd/baseData/spProductAds)
+        领星接口文档: 新广告 - 基础数据.[SP广告商品](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spProductAds/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpProducts: 查询到的 SP 广告商品及视频详情及当前页游标、总数量。
+            ads.schema.SpProducts: 查询到的 SP 广告商品及其视频详情，含分页游标和总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -488,7 +490,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 7000000000264,
@@ -567,21 +569,21 @@ class AdsAPI(BaseAPI):
         """查询 SP 关键词。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP关键词](https://apidoc.lingxing.com/#/docs/newAd/baseData/spKeywords)
+        领星接口文档: 新广告 - 基础数据.[SP关键词](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spKeywords/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SpKeywords: 查询到的 SP 手动关键词投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -608,7 +610,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 700000000000097,
@@ -668,24 +670,24 @@ class AdsAPI(BaseAPI):
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.SpTargets:
-        """查询 SP 商品定位。
+        """查询 SP 自动投放和手动商品投放。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP商品定位](https://apidoc.lingxing.com/#/docs/newAd/baseData/spTargets)
+        领星接口文档: 新广告 - 基础数据.[SP商品定位](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spTargets/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SpTargets: 查询到的 SP 自动投放/手动商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -712,7 +714,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 700000000000111,
@@ -724,7 +726,7 @@ class AdsAPI(BaseAPI):
                             'expression_type': 'auto',
                             # 自动投放/手动商品投放表达式 (JSON 字符串)
                             'expression': '[{"type": "queryHighRelMatches"}]',
-                            # 自动投放/手动商品投放表达式表达式解析 (JSON 字符串) [原字段 'resolved_expression']
+                            # 自动投放/手动商品投放解析后的表达式 (JSON 字符串) [原字段 'resolved_expression']
                             'expression_resolved': '[{"type": "queryHighRelMatches"}]',
                             # 竞价
                             'bid': 0.45,
@@ -777,25 +779,30 @@ class AdsAPI(BaseAPI):
         """查询 SP 否定关键词。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP否定投放](https://apidoc.lingxing.com/#/docs/newAd/baseData/spNegativeTargetsOrKeywords)
+        领星接口文档: 新广告 - 基础数据.[SP否定投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spNegativeTargetsOrKeywords/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            campaign_id (int | None): 广告活动ID，来源为 SpCampaigns 返回记录的 campaign_id，默认 None；None 省略请求键并查询所有活动。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            campaign_id (int | None): 广告活动ID，来源为SpCampaigns.campaign_id；不填则查询所有活动。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpNegativeKeywords: 查询到的 SP 否定关键词及当前页游标、总数量。返回记录不包含 negative_type 字段。
+            ads.schema.SpNegativeKeywords: 查询到的 SP 否定关键词及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            按广告活动查询 SP 否定关键词。下方为返回结构示例。
 
             .. code-block:: python
 
-                result = await client.ads.SpNegativeKeywords(profile_id=90000000000004, offset=0, length=2)
+                result = await client.ads.SpNegativeKeywords(
+                    profile_id=90000000000009,
+                    campaign_id=70000000000134,
+                    offset=0,
+                    length=2,
+                )
                 print(result.model_dump())
 
             .. code-block:: python
@@ -818,7 +825,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 70000000000079,
@@ -880,25 +887,30 @@ class AdsAPI(BaseAPI):
         """查询 SP 否定目标。
 
         ## Docs
-        领星接口文档: 新广告 - 基础数据.[SP否定投放](https://apidoc.lingxing.com/#/docs/newAd/baseData/spNegativeTargetsOrKeywords)
+        领星接口文档: 新广告 - 基础数据.[SP否定投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/spNegativeTargetsOrKeywords/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            campaign_id (int | None): 广告活动ID，来源为 SpCampaigns 返回记录的 campaign_id，默认 None；None 省略请求键并查询所有活动。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值 0，显式传入 0 时保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值 15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            campaign_id (int | None): 广告活动ID，来源为SpCampaigns.campaign_id；不填则查询所有活动。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpNegativeTargets: 查询到的 SP 否定目标及当前页游标、总数量。返回记录不包含 negative_match_type 字段。
+            ads.schema.SpNegativeTargets: 查询到的 SP 否定目标及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            按广告活动查询 SP 否定目标。下方为返回结构示例。
 
             .. code-block:: python
 
-                result = await client.ads.SpNegativeTargets(profile_id=90000000000004, offset=0, length=2)
+                result = await client.ads.SpNegativeTargets(
+                    profile_id=90000000000009,
+                    campaign_id=700000000000143,
+                    offset=0,
+                    length=2,
+                )
                 print(result.model_dump())
 
             .. code-block:: python
@@ -921,7 +933,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000004,
                             # 广告活动ID
                             'campaign_id': 700000000000087,
@@ -987,18 +999,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB广告活动](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/hsaCampaigns/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): enabled、paused或archived；默认None，省略并查询所有状态。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbCampaigns: SB 广告活动及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1026,7 +1038,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000006,
                             # 广告组合ID
                             'portfolio_id': 800000000000005,
@@ -1040,12 +1052,14 @@ class AdsAPI(BaseAPI):
                             'budget': 1.0,
                             # 广告预算类型
                             'budget_type': 'daily',
-                            # 时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']
+                            # 上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']
                             'last_over_budget_at': '2026-10-12 22:17:35',
                             # 自定义竞价调整
                             'bid_multiplier': 0.0,
                             # 是否使用自动竞价 (0: 否, 1: 是)
                             'bid_optimization': 1,
+                            # SB 广告活动的竞价配置（JSON 字符串）
+                            'bidding': '{"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"}',
                             # 开始时间 [原字段 'start_date']
                             'start_time': '2022-11-17 00:00:00',
                             # 结束时间 [原字段 'end_date']
@@ -1098,18 +1112,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB 广告组](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/hsaAdGroups/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): enabled、paused或archived；默认None，省略并查询所有状态。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbAdGroups: SB 广告组及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1136,7 +1150,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 700000000000112,
@@ -1195,20 +1209,19 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB广告创意](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sbAdHasProductAds/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            next_token (str | None): 上一页返回的非空分页游标；建议与 offset 分开使用。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbCreatives: 广告创意、创意配置、着陆页、视频创意列表，以及当前页游标、总数量。
 
-        使用 offset/length 或 next_token 分页时，返回结果可能出现重复或遗漏；
-        分段查询结果不保证与单次查询一致，去重也不能保证恢复完整数据。
+        offset/length 或 next_token 分页可能重复或遗漏，去重不能补回遗漏项。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1235,7 +1248,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 700000000000170,
@@ -1311,18 +1324,18 @@ class AdsAPI(BaseAPI):
                             # 视频创意列表
                             "video_creatives": [
                                 {
-                                    # 原样保留的 JSON 字段：creative_version
+                                    # 视频创意版本
                                     "creative_version": "3",
-                                    # 原样保留的 JSON 字段：creative_status
+                                    # 视频创意状态
                                     "creative_status": "PUBLISHED",
-                                    # 原样保留的 JSON 字段：creative_type
+                                    # 视频创意类型
                                     "creative_type": "VIDEO",
-                                    # 原样保留的 JSON 字段：videos
+                                    # 视频素材列表
                                     "videos": [
                                         {
-                                            # 原样保留的 JSON 字段：asset_id
+                                            # 视频素材ID
                                             "asset_id": "amzn1.assetlibrary.asset1.0000a0000aaa0a00aaa0aaa000aa023s:version_v1",
-                                            # 原样保留的 JSON 字段：versions
+                                            # 素材版本列表
                                             "versions": [],
                                         }
                                     ],
@@ -1389,22 +1402,27 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB广告的投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sbTargeting/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            ad_type (str): 广告类型，SB、SBV或ALL；默认ALL。只查询关键词投放。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            ad_type (str): 广告类型：SB、SBV 或 ALL；默认 ALL。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbKeywords: SB 关键词投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            按广告账号查询 SB 关键词。下方为返回结构示例。
 
             .. code-block:: python
 
-                result = await client.ads.SbKeywords(profile_id=90000000000006, offset=0, length=2)
+                result = await client.ads.SbKeywords(
+                    profile_id=90000000000009,
+                    ad_type='SB',
+                    offset=0,
+                    length=2,
+                )
                 print(result.model_dump())
 
             .. code-block:: python
@@ -1428,7 +1446,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000006,
                             # 广告活动ID
                             'campaign_id': 700000000000090,
@@ -1493,22 +1511,27 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB广告的投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sbTargeting/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            ad_type (str): 广告类型，SB、SBV或ALL；默认ALL。只查询商品投放。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            ad_type (str): 广告类型：SB、SBV 或 ALL；默认 ALL。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbTargets: SB 目标商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            按广告账号查询 SB 商品投放。下方为返回结构示例。
 
             .. code-block:: python
 
-                result = await client.ads.SbTargets(profile_id=90000000000006, offset=0, length=2)
+                result = await client.ads.SbTargets(
+                    profile_id=90000000000009,
+                    ad_type='SB',
+                    offset=0,
+                    length=2,
+                )
                 print(result.model_dump())
 
             .. code-block:: python
@@ -1532,7 +1555,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000006,
                             # 广告活动ID
                             'campaign_id': 700000000000000039,
@@ -1597,18 +1620,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB 否定关键词投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/hsaNegativeKeywords/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): enabled、paused或archived；默认None，省略并查询所有状态。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbNegativeKeywords: SB 否定关键词投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1637,7 +1660,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 700000000000128,
@@ -1701,18 +1724,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: [新广告 - 基础数据 - SB否定商品投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/hsaNegativeTargets/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): enabled、paused或archived；默认None，省略并查询所有状态。
-            next_token (str | None): 上次响应的分页游标；默认None；同时传offset时以游标定位。
-            offset (int | None): 非负记录偏移量，默认None，由服务端采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None，由服务端采用15。
+            sid (int | None): 领星店铺ID。sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SbNegativeTargets: SB否定目标商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看公开字段。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1740,7 +1763,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 900000000000001,
                             # 广告活动ID
                             'campaign_id': 700000000000000038,
@@ -1807,18 +1830,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: 新广告 - 基础数据.[SD广告活动](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sdCampaigns/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值0，显式0保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值15。
+            sid (int | None): 领星店铺ID；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdCampaigns: 查询到的SD广告活动及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1845,7 +1868,7 @@ class AdsAPI(BaseAPI):
                     # SD 广告活动列表
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000007,
                             # 广告组合ID
                             'portfolio_id': 0,
@@ -1857,11 +1880,13 @@ class AdsAPI(BaseAPI):
                             'tactic': 'T00020',
                             # 竞价类型 [原字段 'cost_type']
                             'bid_type': 'cpc',
+                            # SD 广告活动的竞价配置（JSON 字符串）
+                            'bidding': '',
                             # 每日预算
                             'budget': 14.0,
                             # 预算类型
                             'budget_type': 'daily',
-                            # 时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']
+                            # 上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']
                             'last_over_budget_at': '2026-10-12 22:17:35',
                             # 开始时间 [原字段 'start_date']
                             'start_time': '2020-09-29 00:00:00',
@@ -1919,18 +1944,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: 新广告 - 基础数据.[SD广告组](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sdAdGroups/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值0，显式0保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值15。
+            sid (int | None): 领星店铺ID；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdAdGroups: 查询到的SD广告组及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -1957,7 +1982,7 @@ class AdsAPI(BaseAPI):
                     # SD 广告组列表
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000006,
                             # 广告活动ID
                             'campaign_id': 70000000000077,
@@ -2021,18 +2046,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: 新广告 - 基础数据.[SD商品投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sdProductAds/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值0，显式0保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值15。
+            sid (int | None): 领星店铺ID；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdProducts: 查询到的SD商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -2059,7 +2084,7 @@ class AdsAPI(BaseAPI):
                     # SD 商品投放列表
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000006,
                             # 广告活动ID
                             'campaign_id': 700000000000168,
@@ -2123,18 +2148,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: 新广告 - 基础数据.[SD目标商品投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sdTargets/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值0，显式0保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值15。
+            sid (int | None): 领星店铺ID；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdTargets: 查询到的SD目标商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -2161,7 +2186,7 @@ class AdsAPI(BaseAPI):
                     # SD 目标商品投放列表
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 90000000000007,
                             # 广告活动ID
                             'campaign_id': 700000000000033,
@@ -2229,18 +2254,18 @@ class AdsAPI(BaseAPI):
         领星接口文档: 新广告 - 基础数据.[SD否定目标商品投放](https://apidoc.lingxing.com/new/api-docs/newAd/baseData/sdNegativeTargets/)
 
         Args:
-            sid (int | None): 领星店铺ID，默认 None；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
-            profile_id (int | None): 广告账号ID，来源为 AdProfiles 返回记录的 profile_id，默认 None；None 不输出到请求字典。
-            state (str | None): 广告状态，可传 enabled（启用）、paused（暂停）、archived（归档）；默认 None，省略请求参数并查询所有状态。
-            next_token (str | None): 上一页返回的分页游标，默认 None，首次查询无需提供；与 offset 同时提供时按游标定位。
-            offset (int | None): 按记录数计算的非负分页偏移量，默认 None；None 省略请求键，由服务端采用默认值0，显式0保留。
-            length (int | None): 非负分页长度，默认 None；None 省略请求键，由服务端采用默认值15。
+            sid (int | None): 领星店铺ID；与 profile_id 至少提供一项，同时提供时以 profile_id 指定的广告账号为准。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。
+            state (str | None): 广告状态：enabled（启用）、paused（暂停）、archived（归档）；不填则查询所有状态。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdNegativeTargets: 查询到的SD否定目标商品投放及当前页游标、总数量。
 
         Examples:
-            指定广告账号和分页范围查询并查看返回数据。
+            指定广告账号和分页范围查询。
 
             .. code-block:: python
 
@@ -2267,7 +2292,7 @@ class AdsAPI(BaseAPI):
                     # SD 否定目标商品投放列表
                     'data': [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             'profile_id': 900000000000001,
                             # 广告活动ID
                             'campaign_id': 70000000000159,
@@ -2337,16 +2362,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpCampaignReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpCampaignReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2373,7 +2398,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告活动报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 70000000000204,
@@ -2443,10 +2468,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpCampaignHourData: 按小时返回，不提供分页参数。
+            ads.schema.SpCampaignHourData: 按小时返回。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2473,7 +2498,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告活动小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -2551,16 +2576,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpPlacementReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpPlacementReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2587,7 +2612,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告活动投放位置报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 700000000000008,
@@ -2657,10 +2682,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpPlacementHourData: 按小时返回，不提供分页参数。
+            ads.schema.SpPlacementHourData: 按小时返回。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2687,7 +2712,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告活动投放位置小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -2767,16 +2792,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpAdGroupReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpAdGroupReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2803,7 +2828,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告组报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000011,
@@ -2873,10 +2898,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpAdGroupHourData: 按小时返回，不提供分页参数。
+            ads.schema.SpAdGroupHourData: 按小时返回。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -2903,7 +2928,7 @@ class AdsAPI(BaseAPI):
                     # SP 广告组小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -2983,16 +3008,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpProductReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpProductReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3019,7 +3044,7 @@ class AdsAPI(BaseAPI):
                     # SP 商品投放报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 70000000000305,
@@ -3095,10 +3120,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpProductHourData: 按广告维度返回，不提供分页参数。
+            ads.schema.SpProductHourData: 按广告维度返回小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3125,7 +3150,7 @@ class AdsAPI(BaseAPI):
                     # SP 商品投放小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -3212,16 +3237,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpKeywordReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpKeywordReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3248,7 +3273,7 @@ class AdsAPI(BaseAPI):
                     # SP 手动关键词投放报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 700000000000083,
@@ -3324,10 +3349,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpKeywordHourData: 按广告及投放维度返回，不提供分页参数。
+            ads.schema.SpKeywordHourData: 按广告及投放维度返回小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3354,7 +3379,7 @@ class AdsAPI(BaseAPI):
                     # SP 手动关键词投放小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -3447,16 +3472,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpKeywordQueryReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpKeywordQueryReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3483,7 +3508,7 @@ class AdsAPI(BaseAPI):
                     # SP 手动关键词的用户搜索词报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 700000000000215,
@@ -3565,16 +3590,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpTargetReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpTargetReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3601,7 +3626,7 @@ class AdsAPI(BaseAPI):
                     # SP 自动投放/手动商品投放报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000007,
                             # 广告活动ID
                             "campaign_id": 700000000000227,
@@ -3677,10 +3702,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID，可取同日日报或SpCampaigns返回的campaign_id。
 
         Returns:
-            ads.schema.SpTargetHourData: 按广告及投放维度返回，不提供分页参数。结果可包含关键词投放，未在本地按投放类型筛选。
+            ads.schema.SpTargetHourData: 按广告及投放维度返回小时数据。结果可包含关键词投放。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3707,7 +3732,7 @@ class AdsAPI(BaseAPI):
                     # SP投放小时数据列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 70000000000006,
@@ -3719,8 +3744,8 @@ class AdsAPI(BaseAPI):
                             "target_id": 40000000000006,
                             # 投放文本 [原字段 'targeting']
                             "target_text": "000 aaaac",
-                            # 投放匹配类型 [原字段 'match_type']
-                            "target_type": "BROAD",
+                            # 投放匹配类型
+                            "match_type": "BROAD",
                             # 商品ASIN
                             "asin": "A0AAAA0A0F",
                             # 亚马逊SKU
@@ -3800,16 +3825,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
             sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。
-            next_token (str | None): 上一页返回的游标，默认None；与offset同时提供时按游标定位。
-            offset (int | None): 非负记录偏移量，默认None并省略，由接口采用0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，由接口采用15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SpTargetQueryReports: 返回默认归因范围的日报指标，不提供完整归因期开关。
+            ads.schema.SpTargetQueryReports: 返回默认归因范围的日报指标。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3833,10 +3858,10 @@ class AdsAPI(BaseAPI):
                     "response_count": 2,
                     # 总数据量 [原字段 'total']
                     "total_count": 8,
-                    # SP 自动投放/手动商品投的用户搜索词报告列表
+                    # SP 自动投放/手动商品投放的用户搜索词报告列表
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000004,
                             # 广告活动ID
                             "campaign_id": 700000000000007,
@@ -3919,21 +3944,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbCampaignReports: data集合仅展示首项，数量字段保留完整返回值。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbCampaignReports: 返回 SB 广告活动日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -3960,7 +3980,7 @@ class AdsAPI(BaseAPI):
                     # SB广告活动日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 700000000000001,
@@ -3978,7 +3998,7 @@ class AdsAPI(BaseAPI):
                             "new_to_brand_orders": 1,
                             # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
-                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
+                            # 领星返回的品牌新买家订单转化率（百分数）
                             "new_to_brand_order_rate": 0.0,
                             # 广告成交商品件数
                             "units": 1,
@@ -4042,15 +4062,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID；此方法只查询单个活动。接口支持最近60天。
 
         Returns:
-            ads.schema.SbCampaignHourData: data集合仅展示首项，数量字段保留完整返回值。按小时返回，不提供分页参数。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbCampaignHourData: 返回 SB 广告活动的小时数据。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4074,10 +4089,10 @@ class AdsAPI(BaseAPI):
                     "response_count": 2,
                     # 总数据量 [原字段 'total']
                     "total_count": 2,
-                    # SB广告活动小时数据数据
+                    # SB广告活动小时数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 70000000000014,
@@ -4153,21 +4168,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbPlacementReports: data集合仅展示首项，数量字段保留完整返回值。creative_type已被官方标为作废，创意类型应查询SB广告创意数据。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbPlacementReports: 返回按广告位统计的 SB 广告活动日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4194,7 +4204,7 @@ class AdsAPI(BaseAPI):
                     # SB广告活动广告位日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000002,
                             # 广告活动ID
                             "campaign_id": 700000000000155,
@@ -4284,15 +4294,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID；此方法只查询单个活动。接口支持最近60天。
 
         Returns:
-            ads.schema.SbPlacementHourData: data集合仅展示首项，数量字段保留完整返回值。按小时返回，不提供分页参数。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbPlacementHourData: 返回按广告位统计的 SB 小时数据。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4316,10 +4321,10 @@ class AdsAPI(BaseAPI):
                     "response_count": 2,
                     # 总数据量 [原字段 'total']
                     "total_count": 2,
-                    # SB广告位小时数据数据
+                    # SB广告位小时数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 70000000000014,
@@ -4397,21 +4402,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbAdGroupReports: data集合仅展示首项，数量字段保留完整返回值。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbAdGroupReports: 返回 SB 广告组日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4438,7 +4438,7 @@ class AdsAPI(BaseAPI):
                     # SB广告组日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 700000000000001,
@@ -4458,7 +4458,7 @@ class AdsAPI(BaseAPI):
                             "new_to_brand_orders": 1,
                             # 品牌新买家订单占比 [原字段 "new_to_brand_order_percentage"] (品牌新买家广告订单数 / 广告订单数 x 100%)
                             "new_to_brand_order_pct": 100.0,
-                            # 品牌新买家订单转化率 (品牌新买家广告订单数 / 总点击次数 x 100%)
+                            # 领星返回的品牌新买家订单转化率（百分数）
                             "new_to_brand_order_rate": 0.0,
                             # 广告成交商品件数
                             "units": 1,
@@ -4522,15 +4522,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID；此方法只查询单个活动。接口支持最近60天。
 
         Returns:
-            ads.schema.SbAdGroupHourData: data集合仅展示首项，数量字段保留完整返回值。按小时返回，不提供分页参数。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbAdGroupHourData: 返回 SB 广告组小时数据。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4554,10 +4549,10 @@ class AdsAPI(BaseAPI):
                     "response_count": 2,
                     # 总数据量 [原字段 'total']
                     "total_count": 2,
-                    # SB广告组小时数据数据
+                    # SB广告组小时数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 70000000000014,
@@ -4635,21 +4630,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbCreativeReports: data集合仅展示首项，数量字段保留完整返回值。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbCreativeReports: 返回 SB 广告创意日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4676,7 +4666,7 @@ class AdsAPI(BaseAPI):
                     # SB广告创意日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 700000000000001,
@@ -4765,21 +4755,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认10；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 10。
 
         Returns:
-            ads.schema.SbKeywordReports: data集合仅展示首项，数量字段保留完整返回值。creative_type已被官方标为作废，创意类型应查询SB广告创意数据。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbKeywordReports: 返回 SB 关键词投放日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4806,7 +4791,7 @@ class AdsAPI(BaseAPI):
                     # SB关键词投放日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000005,
                             # 广告活动ID
                             "campaign_id": 70000000000013,
@@ -4894,21 +4879,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset二选一；官方请求字段为nextToken。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；与 offset 二选一。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbKeywordQueryReports: data集合仅展示首项，数量字段保留完整返回值。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbKeywordQueryReports: 返回按搜索词统计的 SB 关键词投放日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -4935,7 +4915,7 @@ class AdsAPI(BaseAPI):
                     # SB关键词用户搜索词日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000005,
                             # 广告活动ID
                             "campaign_id": 70000000000012,
@@ -5036,21 +5016,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。建议与offset分别使用。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbKeywordPlacementReports: data集合仅展示首项，数量字段保留完整返回值。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbKeywordPlacementReports: 返回按广告位统计的 SB 关键词日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5077,7 +5052,7 @@ class AdsAPI(BaseAPI):
                     # SB关键词广告位日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000198,
@@ -5165,21 +5140,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。建议与offset分别使用。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认10；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 10。
 
         Returns:
-            ads.schema.SbTargetReports: data集合仅展示首项，数量字段保留完整返回值。creative_type已被官方标为作废，创意类型应查询SB广告创意数据。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbTargetReports: 返回 SB 商品投放日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5206,7 +5176,7 @@ class AdsAPI(BaseAPI):
                     # SB商品投放日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000003,
                             # 广告活动ID
                             "campaign_id": 700000000000004,
@@ -5295,20 +5265,15 @@ class AdsAPI(BaseAPI):
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
             profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset二选一；官方请求字段为nextToken。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            next_token (str | None): 上一页返回的非空分页游标；与 offset 二选一。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbTargetQueryReports: data集合展示一条完整记录，数量字段保留完整返回值。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbTargetQueryReports: 返回按搜索词统计的 SB 商品投放日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5335,7 +5300,7 @@ class AdsAPI(BaseAPI):
                     # SB商品投放用户搜索词日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000001,
                             # 广告活动ID
                             "campaign_id": 70000000000004,
@@ -5379,7 +5344,7 @@ class AdsAPI(BaseAPI):
                             "video_unmutes": 0,
                             # 加入购物车次数 [原字段 "add_to_list"]
                             "add_to_cart_times": 0,
-                            # 通过点击加入购物次数 [原字段 "add_to_list_from_clicks"]
+                            # 通过点击加入购物车次数 [原字段 "add_to_list_from_clicks"]
                             "click_add_to_cart_times": 0,
                             # 报告日期
                             "report_date": "2026-10-01",
@@ -5433,15 +5398,10 @@ class AdsAPI(BaseAPI):
             campaign_id (int): 广告活动ID；此方法只查询单个活动。接口支持最近60天。
 
         Returns:
-            ads.schema.SbTargetingHourData: data集合仅展示首项，数量字段保留完整返回值。按小时返回，不提供分页参数。聚合维度固定为target；SDK不按关键词或商品投放类型进行本地筛选。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbTargetingHourData: 返回按投放目标聚合的 SB 小时数据，包括关键词投放和商品投放。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5465,10 +5425,10 @@ class AdsAPI(BaseAPI):
                     "response_count": 150,
                     # 总数据量 [原字段 'total']
                     "total_count": 150,
-                    # SB投放小时数据数据
+                    # SB投放小时数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000003,
                             # 广告活动ID
                             "campaign_id": 700000000000004,
@@ -5476,8 +5436,8 @@ class AdsAPI(BaseAPI):
                             "ad_group_id": 600000000000008,
                             # 目标定位ID (keyword_id 或 target_id)
                             "targeting_id": 300000000000002,
-                            # 目标定位文本 [原字段 "targeting"]
-                            "targeting_text": "asin=\\"A00AAAAA0C\\"",
+                            # 目标定位文本，可为关键词或投放表达式 [原字段 'targeting']
+                            "target_text": "asin=\\"A00AAAAA0C\\"",
                             # 广告花费
                             "cost": 3.3,
                             # 总展示次数
@@ -5551,21 +5511,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbAsinAttributionReports: data集合仅展示首项，数量字段保留完整返回值。返回14天归因指标；非SB2活动的空ID沿用模型既有转换规则。两账号标识同时提供时按profile_id定位。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbAsinAttributionReports: 返回已购买商品的 SB 14 天归因指标。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5592,7 +5547,7 @@ class AdsAPI(BaseAPI):
                     # SB已购买商品归因日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000002,
                             # 广告活动ID
                             "campaign_id": 700000000000040,
@@ -5618,7 +5573,7 @@ class AdsAPI(BaseAPI):
                             "new_to_brand_units_14d": 1,
                             # 品牌新买家成交商品件数占比14天 [原字段 "new_to_brand_units_sold_percentage14d"] (品牌新买家14天成交商品件数 / 广告14天成交商品件数 x 100%)
                             "new_to_brand_units_pct_14d": 100.0,
-                            # 广告14天销售 [原字段 'sales14d']
+                            # 广告14天销售额 [原字段 'sales14d']
                             "sales_14d": 38.99,
                             # 品牌新买家14天销售额 [原字段 "new_to_brand_sales14d"]
                             "new_to_brand_sales_14d": 38.99,
@@ -5671,20 +5626,15 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。
-            next_token (str | None): 上一页返回的游标，默认None并省略。与offset同时提供时优先使用游标。
-            offset (int | None): 非负记录偏移量，默认None并省略；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
-            ads.schema.SbCostAllocationReports: data集合仅展示首项，数量字段保留完整返回值。
-
-        Raises:
-            errors.InvalidParametersError: 请求参数不符合既有校验规则。
-            errors.RequestError: 请求失败或服务端返回接口错误。
-            pydantic.ValidationError: 返回内容不符合响应模型。
+            ads.schema.SbCostAllocationReports: 返回 SB 广告费用分摊日报。
 
         Examples:
-            查询报告并查看model_dump()返回的数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5711,7 +5661,7 @@ class AdsAPI(BaseAPI):
                     # SB广告费用分摊日报数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 900000000000001,
                             # 广告活动ID
                             "campaign_id": 700000000000001,
@@ -5796,16 +5746,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。
-            next_token (str | None): 上一页返回的分页游标，默认None并省略；同时提供offset时两项均发送。
-            offset (int | None): 非负分页偏移量，默认None并省略，接口默认0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdCampaignReports: 返回SD广告活动报表的默认归因数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5832,7 +5782,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -5911,7 +5861,7 @@ class AdsAPI(BaseAPI):
             ads.schema.SdCampaignHourData: 返回SD广告活动小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -5938,7 +5888,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6014,16 +5964,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。
-            next_token (str | None): 上一页返回的分页游标，默认None并省略；同时提供offset时两项均发送。
-            offset (int | None): 非负分页偏移量，默认None并省略，接口默认0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdAdGroupReports: 返回SD广告组报表的默认归因数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6050,7 +6000,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6131,7 +6081,7 @@ class AdsAPI(BaseAPI):
             ads.schema.SdAdGroupHourData: 返回SD广告组小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6158,7 +6108,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6236,16 +6186,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。
-            next_token (str | None): 上一页返回的分页游标，默认None并省略；同时提供offset时两项均发送。
-            offset (int | None): 非负分页偏移量，默认None并省略，接口默认0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdProductReports: 返回SD广告商品报表的默认归因数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6272,7 +6222,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6359,7 +6309,7 @@ class AdsAPI(BaseAPI):
             ads.schema.SdProductHourData: 返回SD广告小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6386,7 +6336,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6471,16 +6421,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。
-            next_token (str | None): 上一页返回的分页游标，默认None并省略；同时提供offset时两项均发送。
-            offset (int | None): 非负分页偏移量，默认None并省略，接口默认0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdTargetReports: 返回SD商品定位报表的默认归因数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6507,7 +6457,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000009,
                             # 广告活动ID
                             "campaign_id": 700000000000175,
@@ -6596,7 +6546,7 @@ class AdsAPI(BaseAPI):
             ads.schema.SdTargetHourData: 返回SD投放小时数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6623,7 +6573,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6712,16 +6662,16 @@ class AdsAPI(BaseAPI):
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
             sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。
-            next_token (str | None): 上一页返回的分页游标，默认None并省略；同时提供offset时两项均发送。
-            offset (int | None): 非负分页偏移量，默认None并省略，接口默认0；显式0保留。
-            length (int | None): 非负分页长度，默认None并省略，接口默认15；显式0保留。
+            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
+            offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
+            length (int | None): 非负页长；不填时接口默认为 15。
 
         Returns:
             ads.schema.SdMatchedTargetReports: 返回在ASIN商品详情页展示且发生点击的匹配目标默认归因数据。
 
         Examples:
-            查询报告并查看返回数据。
+            查询报告。
 
             .. code-block:: python
 
@@ -6748,7 +6698,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 9000000000000005,
                             # 广告活动ID
                             "campaign_id": 700000000000293,
@@ -6847,7 +6797,7 @@ class AdsAPI(BaseAPI):
             length (int | None): 分页长度，默认None并省略，接口默认20；显式0保留。
 
         Returns:
-            ads.schema.DspReports: DSP订单日报记录、当前页数量、总数量和下一页游标；无数据时游标为空字符串。
+            ads.schema.DspReports: DSP订单日报记录、当前页数量、总数量和下一页游标。
                 扩展数值字段缺键、None或空字符串时输出零，零不一定表示接口实际返回了零；基础字段仍按其必填类型校验。
                 金额、比率和计算指标直接解析接口返回值，SDK不重新计算。
 
@@ -7262,6 +7212,7 @@ class AdsAPI(BaseAPI):
         operation_target: AD_OPERATION_TARGET,
         *,
         log_source: LOG_SOURCE = "all",
+        next_token: str | None = None,
         offset: int | None = None,
         length: int | None = None,
     ) -> schema.AdsOperationLogs:
@@ -7272,19 +7223,20 @@ class AdsAPI(BaseAPI):
 
         Args:
             sid (int): 领星店铺ID，与响应中的广告账号profile_id不同。
-            start_date (str | date | datetime): 操作日志开始日期，输出为YYYY-MM-DD；接口要求查询间隔不超过一个月，模型不额外校验起止顺序或跨度。
-            end_date (str | date | datetime): 操作日志结束日期，输出为YYYY-MM-DD；与start_date的间隔不超过一个月。
-            ad_type (str): 广告类型，接口支持SP、SB、SD；请求时转为小写并使用sponsored_type字段，模型不额外限制枚举。
-            operation_target (str): 操作对象，请求字段为operate_type；campaigns广告活动、adGroups广告组、productAds广告、keywords关键词、negativeKeywords否定关键词、targets商品投放、negativeTargets否定商品投放、profiles预算设置。去除首尾空白后须非空，模型不额外限制枚举。
-            log_source (str): 日志来源，默认all；all包括ERP与亚马逊后台调整，erp仅ERP调整，amazon仅亚马逊后台调整。去除首尾空白后须非空，模型不额外限制枚举。
-            offset (int | None): 从0开始的偏移量，默认None并省略，显式0保留；不保证跨页拼接完整或排序稳定。
-            length (int | None): 分页长度，默认None并省略，接口默认15；显式0保留，模型不额外设置长度上限。
+            start_date (str | date | datetime): 操作日志开始日期；起止均按传入的年月日查询，忽略时分秒，间隔不得超过一个月。
+            end_date (str | date | datetime): 操作日志结束日期。
+            ad_type (str): 广告类型：SP、SB、SD（不区分大小写）。
+            operation_target (str): 操作对象：campaigns（广告活动）、adGroups（广告组）、productAds（广告）、keywords（关键词）、negativeKeywords（否定关键词）、targets（商品投放）、negativeTargets（否定商品投放）、profiles（预算设置）。
+            log_source (str): 日志来源：all（默认，含 ERP 和亚马逊后台）、erp（仅 ERP）、amazon（仅亚马逊后台）。
+            next_token (str | None): 上一页返回的非空分页游标，可与 offset 同时传入，两者均发送。
+            offset (int | None): 从 0 开始的记录偏移量；按偏移量分页可能有遗漏、重叠或顺序差异。
+            length (int | None): 非负页长，不填时接口默认为 15。
 
         Returns:
-            ads.schema.AdsOperationLogs: 广告操作日志列表；可空整数和文本按模型转为0或空字符串，操作前后value保持字符串，不执行JSON解码，操作时间保持站点时间文本。
+            ads.schema.AdsOperationLogs: 广告操作日志列表及分页游标。
 
         Examples:
-            查询广告活动操作日志并查看返回数据。
+            查询广告活动操作日志。
 
             .. code-block:: python
 
@@ -7320,7 +7272,7 @@ class AdsAPI(BaseAPI):
                     # 响应数据
                     "data": [
                         {
-                            # 亚马逊店铺ID (广告帐号ID)
+                            # 亚马逊广告账号 ID
                             "profile_id": 90000000000001,
                             # 广告活动ID
                             "campaign_id": 700000000000001,
@@ -7346,7 +7298,7 @@ class AdsAPI(BaseAPI):
                             "operation_type": "update",
                             # 操作来源 [原字段 'function_name']
                             "operation_source": "history",
-                            # 操作时间 [原字段 'operate_time']
+                            # 操作时间（站点本地时间） [原字段 'operate_time']
                             "operation_time": "2026-10-01 10:19:37",
                             # 操作前列表 [原字段 'operate_before']
                             "before": [
@@ -7369,6 +7321,8 @@ class AdsAPI(BaseAPI):
                         },
                         ...,
                     ],
+                    # 分页游标
+                    "next_token": "",
                 }
         """
         url = route.ADS_OPERATION_LOGS
@@ -7380,6 +7334,7 @@ class AdsAPI(BaseAPI):
             "ad_type": ad_type,
             "operation_target": operation_target,
             "log_source": log_source,
+            "next_token": next_token,
             "offset": offset,
             "length": length,
         }
