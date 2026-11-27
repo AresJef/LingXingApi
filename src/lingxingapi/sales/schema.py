@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from __future__ import annotations
+
 from typing import Any
 from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi import errors
@@ -307,7 +309,7 @@ class ListingGlobalTag(BaseModel):
     # 标签当前关联对象的总数量 [原字段 'relation_count']
     tag_attachment_count: int = Field(validation_alias="relation_count")
     # 标签最初创建者 (Account.display_name) [原字段 'create_by_name']
-    created_by: StrOrNone2Blank = Field(validation_alias="create_by_name")
+    creator_name: StrOrNone2Blank = Field(validation_alias="create_by_name")
     # 标签创建时间 (北京时间) [原字段 'create_by']
     create_time: str = Field(validation_alias="create_by")
     # 标签最后编辑者 (Account.display_name) [原字段 'modify_by_name']
