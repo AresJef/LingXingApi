@@ -1,0 +1,30 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "status": "PAID_IN_FULL",
+        "amount": 501.66,
+        "sid": 6450,
+        "country": "美国",
+        "invoice_id": "FCHTG1AE3-0554",
+        "payment_method": "UNIFIED_BILLING",
+        "from_date": "2023-01-31",
+        "to_date": "2023-02-01",
+        "currency_icon": "$",
+        "cost_amount": 0,
+        "tax_amount": 0.0,
+        "other_allocation_fee": 0,
+        "invoice_date": "2023-01-31",
+        "store_name": "570-XG-AK"
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 594
+  }
+}

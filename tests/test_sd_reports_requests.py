@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pydantic import BaseModel
 import asyncio
 from copy import deepcopy
 from datetime import date, datetime, timezone
@@ -31,7 +32,7 @@ HOURLY = (
     ("SdTargetHourData", route.SD_TARGET_HOUR_DATA, {"agg_dimension": "both_ad_target"}),
 )
 
-def synthetic_response():
+def synthetic_response() -> dict[str, object]:
     return {
         "code": 0,
         "message": "success",
@@ -63,8 +64,8 @@ def synthetic_response():
     ],
 )
 def test_daily_exact_route_headers_fixed_discriminator_and_no_none(
-    method, url, fixed, ids, wire, paging
-):
+    method: str, url: str, fixed: dict[str, object], ids: dict[str, int | None], wire: dict[str, int], paging: dict[str, int | str]
+) -> None:
     raw = synthetic_response()
     before = deepcopy(raw)
     signed = AsyncMock(return_value=raw)
@@ -89,8 +90,8 @@ def test_daily_exact_route_headers_fixed_discriminator_and_no_none(
 @pytest.mark.parametrize("method,url,fixed", HOURLY)
 @pytest.mark.parametrize("campaign_id,wire", [(1, 1), (0, 0), (" 12 ", 12)])
 def test_hourly_exact_single_campaign_and_aggregation_without_pagination(
-    method, url, fixed, campaign_id, wire
-):
+    method: str, url: str, fixed: dict[str, str], campaign_id: int | str, wire: int
+) -> None:
     raw = synthetic_response()
     before = deepcopy(raw)
     signed = AsyncMock(return_value=raw)
@@ -129,8 +130,8 @@ def test_hourly_exact_single_campaign_and_aggregation_without_pagination(
     ],
 )
 def test_existing_date_normalization_is_characterized_without_new_calendar_or_timezone_rule(
-    model, extra, value, normalized
-):
+    model: type[BaseModel], extra: dict[str, int], value: date | datetime | int | str, normalized: str
+) -> None:
     assert (
         model.model_validate_params({"report_date": value, **extra})["report_date"]
         == normalized
@@ -139,7 +140,12 @@ def test_existing_date_normalization_is_characterized_without_new_calendar_or_ti
 
 @pytest.mark.parametrize("method,url,fixed", (*DAILY, *HOURLY))
 @pytest.mark.parametrize("value", [None, {}, "not-a-date"])
-def test_invalid_report_date_never_sends_a_request(method, url, fixed, value):
+def test_invalid_report_date_never_sends_a_request(
+    method: str,
+    url: str,
+    fixed: dict[str, str],
+    value: dict[str, object] | str | None,
+) -> None:
     signed = AsyncMock()
     kwargs = (
         {"campaign_id": 1} if "HourData" in method else {"sid": 1, "profile_id": None}
@@ -163,7 +169,12 @@ def test_invalid_report_date_never_sends_a_request(method, url, fixed, value):
         {"sid": 1, "profile_id": "invalid"},
     ],
 )
-def test_daily_invalid_identifiers_are_not_discarded(method, url, fixed, ids):
+def test_daily_invalid_identifiers_are_not_discarded(
+    method: str,
+    url: str,
+    fixed: dict[str, object],
+    ids: dict[str, int | str | None],
+) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError):
         asyncio.run(
@@ -178,7 +189,12 @@ def test_daily_invalid_identifiers_are_not_discarded(method, url, fixed, ids):
 
 @pytest.mark.parametrize("method,url,fixed", HOURLY)
 @pytest.mark.parametrize("value", [-1, 1.5, None, []])
-def test_hourly_invalid_campaign_never_sends_request(method, url, fixed, value):
+def test_hourly_invalid_campaign_never_sends_request(
+    method: str,
+    url: str,
+    fixed: dict[str, str],
+    value: float | int | list[object] | None,
+) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError):
         asyncio.run(
@@ -191,7 +207,7 @@ def test_hourly_invalid_campaign_never_sends_request(method, url, fixed, value):
     signed.assert_not_awaited()
 
 
-def test_scope_and_existing_sdk_boundaries_are_explicit():
+def test_scope_and_existing_sdk_boundaries_are_explicit() -> None:
     assert len(DAILY) == 5 and len(HOURLY) == 4
     assert len({method for method, _, _ in (*DAILY, *HOURLY)}) == 9
     for method, _, _ in DAILY:
@@ -210,5 +226,5 @@ def test_scope_and_existing_sdk_boundaries_are_explicit():
         )
 
 
-def test_original_product_hour_public_class_name_is_preserved():
-    assert get_args(schema.SdProductHourData.model_fields["data"].annotation)[0] is schema.SpdProductHour
+def test_original_product_hour_public_class_name_is_preserved() -> None:
+    assert get_args(schema.SdProductHourData.model_fields["data"].annotation)[0] is schema.SdProductHour

@@ -1,0 +1,1349 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.EditSupplier",
+  "source_sha256": "7138100c282d3d12605a7e59658f06bdf8cefbce5ffd15c554425d9d6ea2aad4",
+  "checks": {
+    "wire_and_receipt": {
+      "status": "proved"
+    },
+    "before_and_after": {
+      "status": "proved"
+    },
+    "associations_cleared": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-network-requests",
+    "supplier-deletion"
+  ],
+  "samples": [
+    {
+      "label": "create-a-auto-code",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/create-a-auto-code",
+      "fixture": "edit_supplier-create-a-auto-code.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "create-b-explicit-code",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 2,
+        "level": 2,
+        "payment_method": 1,
+        "settlement_description": "SDK Test Settlement",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/create-b-explicit-code",
+      "fixture": "edit_supplier-create-b-explicit-code.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "contact-and-address",
+      "request": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/contact-and-address",
+      "fixture": "edit_supplier-contact-and-address.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "omitted-fields-and-settlement",
+      "request": {
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/omitted-fields-and-settlement",
+      "fixture": "edit_supplier-omitted-fields-and-settlement.json",
+      "sha256": "8ad30a2b9e306add331a7d7b01b9118a013dd9a7d813862fe10dc37881b572de"
+    },
+    {
+      "label": "restore-contact-baseline",
+      "request": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/restore-contact-baseline",
+      "fixture": "edit_supplier-restore-contact-baseline.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "explicit-empty-contact-fields",
+      "request": {
+        "address": "",
+        "contact_number": "",
+        "contact_person": "",
+        "email": "",
+        "fax": "",
+        "qq": "",
+        "remark": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": ""
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/explicit-empty-contact-fields",
+      "fixture": "edit_supplier-explicit-empty-contact-fields.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "grading-low",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 1,
+        "level": 1,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/grading-low",
+      "fixture": "edit_supplier-grading-low.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "grading-high-pay-2",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 5,
+        "level": 5,
+        "payment_method": 2,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/grading-high-pay-2",
+      "fixture": "edit_supplier-grading-high-pay-2.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "invalid-employee-level",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 6,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/invalid-employee-level",
+      "fixture": "edit_supplier-invalid-employee-level.json",
+      "sha256": "b54ffe51f4fe59298be0023c2f66288ee2d5aec0289ad0aba0fdc63486fac444"
+    },
+    {
+      "label": "invalid-rating",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "level": 6,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/invalid-rating",
+      "fixture": "edit_supplier-invalid-rating.json",
+      "sha256": "3c38cecc1c90ea497349b8d9bf4db7d22334b9f24ebb542fa911190574c50ced"
+    },
+    {
+      "label": "code-change-on-edit",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B-ALT",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/code-change-on-edit",
+      "fixture": "edit_supplier-code-change-on-edit.json",
+      "sha256": "288c252941e29dfe5a345feedc6c35f9ced6b61c8d7b0a99485e995652acee42"
+    },
+    {
+      "label": "restore-explicit-code",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/restore-explicit-code",
+      "fixture": "edit_supplier-restore-explicit-code.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "cash-settlement-with-description",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_method": 1,
+        "settlement_description": "SDK Test Cash",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/cash-settlement-with-description",
+      "fixture": "edit_supplier-cash-settlement-with-description.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "monthly-settlement-with-description",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_description": "SDK Test Monthly",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/monthly-settlement-with-description",
+      "fixture": "edit_supplier-monthly-settlement-with-description.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "invalid-settlement-method",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 99,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/invalid-settlement-method",
+      "fixture": "edit_supplier-invalid-settlement-method.json",
+      "sha256": "8ad30a2b9e306add331a7d7b01b9118a013dd9a7d813862fe10dc37881b572de"
+    },
+    {
+      "label": "invalid-payment-method",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_method": 99,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/invalid-payment-method",
+      "fixture": "edit_supplier-invalid-payment-method.json",
+      "sha256": "1519ef00cf63afadcb73359abc7f9001a1ee5ea6251c43aca27be5239fd0dd2b"
+    },
+    {
+      "label": "prepay-decimal-string",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "prepay_percent": "20.00",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/prepay-decimal-string",
+      "fixture": "edit_supplier-prepay-decimal-string.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "prepay-percent-string",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "prepay_percent": "12.50%",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/prepay-percent-string",
+      "fixture": "edit_supplier-prepay-percent-string.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "prepay-zero-credit-placeholder",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "credit_code": "SDKTEST-NOT-REGISTERED",
+        "prepay_percent": "0",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/prepay-zero-credit-placeholder",
+      "fixture": "edit_supplier-prepay-zero-credit-placeholder.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "prepay-credit-clear",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "credit_code": "",
+        "prepay_percent": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/prepay-credit-clear",
+      "fixture": "edit_supplier-prepay-credit-clear.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "associate-one-staff",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [
+          92001
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/associate-one-staff",
+      "fixture": "edit_supplier-associate-one-staff.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "associate-two-staff",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [
+          92001,
+          92002
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/associate-two-staff",
+      "fixture": "edit_supplier-associate-two-staff.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "staff-omitted",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/staff-omitted",
+      "fixture": "edit_supplier-staff-omitted.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "staff-explicit-clear",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/staff-explicit-clear",
+      "fixture": "edit_supplier-staff-explicit-clear.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "account-add",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "name": "SDK Test Account A",
+            "remark": "SDK test"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/account-add",
+      "fixture": "edit_supplier-account-add.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "account-update-and-add-second",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000001",
+            "name": "SDK Test Account A Edited",
+            "remark": "SDK note updated",
+            "version": "1"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "name": "SDK Test Account B",
+            "remark": "SDK test other"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/account-update-and-add-second",
+      "fixture": "edit_supplier-account-update-and-add-second.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "account-omitted",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/account-omitted",
+      "fixture": "edit_supplier-account-omitted.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "legacy-and-nonempty-accounts",
+      "request": {
+        "account_name": "SDK TEST HOLDER",
+        "bank_card_number": "0000000000000000011",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "SDK TEST BANK",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000001",
+            "name": "SDK Test Account A Edited",
+            "remark": "",
+            "version": "2"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 1,
+            "key": "demo00000000000002",
+            "name": "SDK Test Account B",
+            "remark": "SDK test other",
+            "version": "1"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/legacy-and-nonempty-accounts",
+      "fixture": "edit_supplier-legacy-and-nonempty-accounts.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "legacy-bank-and-account-clear",
+      "request": {
+        "account_name": "",
+        "bank_card_number": "",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/legacy-bank-and-account-clear",
+      "fixture": "edit_supplier-legacy-bank-and-account-clear.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "legacy-bank-only",
+      "request": {
+        "account_name": "SDK TEST HOLDER",
+        "bank_card_number": "0000000000000000011",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "SDK TEST BANK",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/legacy-bank-only",
+      "fixture": "edit_supplier-legacy-bank-only.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "legacy-bank-omitted",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/legacy-bank-omitted",
+      "fixture": "edit_supplier-legacy-bank-omitted.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "legacy-bank-explicit-empty",
+      "request": {
+        "account_name": "",
+        "bank_card_number": "",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/legacy-bank-explicit-empty",
+      "fixture": "edit_supplier-legacy-bank-explicit-empty.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "contacts-omitted-with-settlement",
+      "request": {
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/contacts-omitted-with-settlement",
+      "fixture": "edit_supplier-contacts-omitted-with-settlement.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "supplement-two-new-accounts",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "name": "SDK Test Account A",
+            "remark": "SDK test"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "name": "SDK Test Account B",
+            "remark": "SDK test other"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-two-new-accounts",
+      "fixture": "edit_supplier-supplement-two-new-accounts.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "supplement-switch-default-and-disable",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "key": "demo00000000000003",
+            "name": "SDK Test Account A",
+            "remark": "SDK test",
+            "version": "1"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000004",
+            "name": "SDK Test Account B",
+            "remark": "SDK test other",
+            "version": "1"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-switch-default-and-disable",
+      "fixture": "edit_supplier-supplement-switch-default-and-disable.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "supplement-clear-account-only",
+      "request": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-clear-account-only",
+      "fixture": "edit_supplier-supplement-clear-account-only.json",
+      "sha256": "8e661d562390b00e1503a169a9c2902e2f99dc152666d85bc214d0365410fd89"
+    },
+    {
+      "label": "supplement-contact-populate",
+      "request": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-contact-populate",
+      "fixture": "edit_supplier-supplement-contact-populate.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "supplement-contact-omission",
+      "request": {
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-contact-omission",
+      "fixture": "edit_supplier-supplement-contact-omission.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    },
+    {
+      "label": "supplement-contact-clear",
+      "request": {
+        "address": "",
+        "contact_number": "",
+        "contact_person": "",
+        "email": "",
+        "fax": "",
+        "qq": "",
+        "remark": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": ""
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSupplier/supplement-contact-clear",
+      "fixture": "edit_supplier-supplement-contact-clear.json",
+      "sha256": "7f9df506c131a628725bc5a05a70e6451552388b3c08ca1ff11e58bfde48ca09"
+    }
+  ],
+  "targets": [
+    {
+      "label": "create-a-auto-code",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A"
+      }
+    },
+    {
+      "label": "create-b-explicit-code",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 2,
+        "level": 2,
+        "payment_method": 1,
+        "settlement_description": "SDK Test Settlement",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B"
+      }
+    },
+    {
+      "label": "contact-and-address",
+      "arguments": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      }
+    },
+    {
+      "label": "omitted-fields-and-settlement",
+      "arguments": {
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "restore-contact-baseline",
+      "arguments": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      }
+    },
+    {
+      "label": "explicit-empty-contact-fields",
+      "arguments": {
+        "address": "",
+        "contact_number": "",
+        "contact_person": "",
+        "email": "",
+        "fax": "",
+        "qq": "",
+        "remark": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": ""
+      }
+    },
+    {
+      "label": "grading-low",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 1,
+        "level": 1,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "grading-high-pay-2",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 5,
+        "level": 5,
+        "payment_method": 2,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "invalid-employee-level",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "employees": 6,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "invalid-rating",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "level": 6,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "code-change-on-edit",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B-ALT",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "restore-explicit-code",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_code": "SDK-DEMO-SUPPLIER-B",
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "cash-settlement-with-description",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_method": 1,
+        "settlement_description": "SDK Test Cash",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "monthly-settlement-with-description",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_description": "SDK Test Monthly",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "invalid-settlement-method",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 99,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "invalid-payment-method",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_method": 99,
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "prepay-decimal-string",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "prepay_percent": "20.00",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "prepay-percent-string",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "prepay_percent": "12.50%",
+        "settlement_method": 8,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "prepay-zero-credit-placeholder",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "credit_code": "SDKTEST-NOT-REGISTERED",
+        "prepay_percent": "0",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "prepay-credit-clear",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "credit_code": "",
+        "prepay_percent": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "associate-one-staff",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [
+          92001
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "associate-two-staff",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [
+          92001,
+          92002
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "staff-omitted",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "staff-explicit-clear",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "purchaser": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "account-add",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "name": "SDK Test Account A",
+            "remark": "SDK test"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "account-update-and-add-second",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000001",
+            "name": "SDK Test Account A Edited",
+            "remark": "SDK note updated",
+            "version": "1"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "name": "SDK Test Account B",
+            "remark": "SDK test other"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "account-omitted",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "legacy-and-nonempty-accounts",
+      "arguments": {
+        "account_name": "SDK TEST HOLDER",
+        "bank_card_number": "0000000000000000011",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "SDK TEST BANK",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000001",
+            "name": "SDK Test Account A Edited",
+            "remark": "",
+            "version": "2"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 1,
+            "key": "demo00000000000002",
+            "name": "SDK Test Account B",
+            "remark": "SDK test other",
+            "version": "1"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "legacy-bank-and-account-clear",
+      "arguments": {
+        "account_name": "",
+        "bank_card_number": "",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "legacy-bank-only",
+      "arguments": {
+        "account_name": "SDK TEST HOLDER",
+        "bank_card_number": "0000000000000000011",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "SDK TEST BANK",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "legacy-bank-omitted",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "legacy-bank-explicit-empty",
+      "arguments": {
+        "account_name": "",
+        "bank_card_number": "",
+        "contact_number": "",
+        "contact_person": "",
+        "open_bank": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "contacts-omitted-with-settlement",
+      "arguments": {
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "supplement-two-new-accounts",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "name": "SDK Test Account A",
+            "remark": "SDK test"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "name": "SDK Test Account B",
+            "remark": "SDK test other"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "supplement-switch-default-and-disable",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [
+          {
+            "account_id": "0000000000000000011",
+            "account_name": "SDK TEST HOLDER A",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 0,
+            "is_open": 0,
+            "key": "demo00000000000003",
+            "name": "SDK Test Account A",
+            "remark": "SDK test",
+            "version": "1"
+          },
+          {
+            "account_id": "0000000000000000012",
+            "account_name": "SDK TEST HOLDER B",
+            "bank_name": "SDK TEST BANK",
+            "is_default": 1,
+            "is_open": 1,
+            "key": "demo00000000000004",
+            "name": "SDK Test Account B",
+            "remark": "SDK test other",
+            "version": "1"
+          }
+        ],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "supplement-clear-account-only",
+      "arguments": {
+        "contact_number": "",
+        "contact_person": "",
+        "payment_account_group": [],
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-A",
+        "sys_supplier_id": 90001
+      }
+    },
+    {
+      "label": "supplement-contact-populate",
+      "arguments": {
+        "address": "SDK Test Address",
+        "contact_number": "00000000000",
+        "contact_person": "SDK Test Contact",
+        "email": "supplier-sdk@example.invalid",
+        "fax": "0000000000",
+        "qq": "000000001",
+        "remark": "SDK controlled test only",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": "https://example.invalid"
+      }
+    },
+    {
+      "label": "supplement-contact-omission",
+      "arguments": {
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002
+      }
+    },
+    {
+      "label": "supplement-contact-clear",
+      "arguments": {
+        "address": "",
+        "contact_number": "",
+        "contact_person": "",
+        "email": "",
+        "fax": "",
+        "qq": "",
+        "remark": "",
+        "settlement_method": 7,
+        "supplier_name": "SDK-DEMO-SUPPLIER-B",
+        "sys_supplier_id": 90002,
+        "url": ""
+      }
+    }
+  ],
+  "coverage": {
+    "writes": 39,
+    "successes": 33,
+    "rejections": 6,
+    "independent_reads": 43
+  },
+  "diagnostics": [],
+  "source_business_attempts": 39,
+  "imported_read_count": 0
+}

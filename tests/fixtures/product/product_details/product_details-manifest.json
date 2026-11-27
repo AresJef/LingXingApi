@@ -1,0 +1,1412 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.ProductDetails",
+  "source_sha256": "56a16d43b8c5cb98cac04263c5ce37d4bd99c9663411f48a69bdf0fced15901b",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "sdk_filter_union_within_frozen_rows": {
+      "status": "proved"
+    },
+    "empty_identifier_observation": {
+      "status": "observed"
+    },
+    "nonempty_combo_items": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "other-new-live-requests",
+    "nonempty-live-quotes-qc-files",
+    "public-cross-endpoint-identity-join",
+    "excluded-direct-wire-string-id-and-nonzero-responses"
+  ],
+  "samples": [
+    {
+      "label": "id-single",
+      "request": {
+        "productIds": [
+          10116
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-single.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "sku-single",
+      "request": {
+        "skus": [
+          "LOCAL0070"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-single.json",
+      "sha256": "206700c6ad1f9891484ef52deec8d0706939a5a7872f860cdae95d10b5ce64e6"
+    },
+    {
+      "label": "ident-single",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-single.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "id-multi",
+      "request": {
+        "productIds": [
+          10117,
+          10116
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-multi.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "sku-multi",
+      "request": {
+        "skus": [
+          "LOCAL0070",
+          "LOCAL0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-multi.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "ident-multi",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0001",
+          "IDENT0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-multi.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "ident-blank",
+      "request": {
+        "sku_identifiers": [
+          ""
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-blank.json",
+      "sha256": "4079ed0d16fae0cef4a15043da72eb94fec924a1fb62aee92f89e37a69ce5dd4"
+    },
+    {
+      "label": "id-missing",
+      "request": {
+        "productIds": [
+          10001
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_details-id-missing.json",
+      "sha256": "ab76ec3a55633ec5e914842761b316b00c18773da0c9bdabba22bb45a02c5699"
+    },
+    {
+      "label": "id-mixed",
+      "request": {
+        "productIds": [
+          10117,
+          10001,
+          10116
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-mixed.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "id-duplicate",
+      "request": {
+        "productIds": [
+          10116,
+          10116
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-duplicate.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "sku-missing",
+      "request": {
+        "skus": [
+          "LOCAL0117"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_details-sku-missing.json",
+      "sha256": "ab76ec3a55633ec5e914842761b316b00c18773da0c9bdabba22bb45a02c5699"
+    },
+    {
+      "label": "sku-mixed",
+      "request": {
+        "skus": [
+          "LOCAL0070",
+          "LOCAL0117",
+          "LOCAL0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-mixed.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "sku-duplicate",
+      "request": {
+        "skus": [
+          "LOCAL0116",
+          "LOCAL0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-duplicate.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "ident-missing",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0003"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_details-ident-missing.json",
+      "sha256": "ab76ec3a55633ec5e914842761b316b00c18773da0c9bdabba22bb45a02c5699"
+    },
+    {
+      "label": "ident-mixed",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0001",
+          "IDENT0003",
+          "IDENT0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-mixed.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "ident-duplicate",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0002",
+          "IDENT0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-duplicate.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "sku-space",
+      "request": {
+        "skus": [
+          "LOCAL0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-space.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "ident-space",
+      "request": {
+        "sku_identifiers": [
+          " IDENT0002 "
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-space.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "sku-case",
+      "request": {
+        "skus": [
+          "local0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-case.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "ident-case",
+      "request": {
+        "sku_identifiers": [
+          "ident0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-case.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "id-sku-disjoint",
+      "request": {
+        "productIds": [
+          10116
+        ],
+        "skus": [
+          "LOCAL0070"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-sku-disjoint.json",
+      "sha256": "75cef6bc7904dc7d88dac471aedf1a47f141ab6f612a54c8df58a53c1706f75c"
+    },
+    {
+      "label": "id-ident-disjoint",
+      "request": {
+        "productIds": [
+          10117
+        ],
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-ident-disjoint.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "sku-ident-disjoint",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0002"
+        ],
+        "skus": [
+          "LOCAL0070"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-ident-disjoint.json",
+      "sha256": "7083e02142e3b266740572189bf4390573a3ad8cad289bf36a60463d2569ce99"
+    },
+    {
+      "label": "all-selectors",
+      "request": {
+        "productIds": [
+          10116
+        ],
+        "sku_identifiers": [
+          "IDENT0001"
+        ],
+        "skus": [
+          "LOCAL0070"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-all-selectors.json",
+      "sha256": "75cef6bc7904dc7d88dac471aedf1a47f141ab6f612a54c8df58a53c1706f75c"
+    },
+    {
+      "label": "conflicting-matches",
+      "request": {
+        "productIds": [
+          10116
+        ],
+        "skus": [
+          "LOCAL0117"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-conflicting-matches.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "matching-overlap",
+      "request": {
+        "productIds": [
+          10116
+        ],
+        "sku_identifiers": [
+          "IDENT0002"
+        ],
+        "skus": [
+          "LOCAL0116"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-matching-overlap.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "empty-skus-with-id",
+      "request": {
+        "productIds": [
+          10116
+        ],
+        "skus": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-empty-skus-with-id.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "id-100",
+      "request": {
+        "productIds": [
+          10002,
+          10003,
+          10004,
+          10005,
+          10006,
+          10007,
+          10008,
+          10009,
+          10010,
+          10011,
+          10012,
+          10013,
+          10014,
+          10015,
+          10016,
+          10017,
+          10018,
+          10019,
+          10020,
+          10021,
+          10022,
+          10023,
+          10024,
+          10025,
+          10026,
+          10027,
+          10028,
+          10029,
+          10030,
+          10031,
+          10032,
+          10033,
+          10034,
+          10035,
+          10036,
+          10037,
+          10038,
+          10039,
+          10040,
+          10041,
+          10042,
+          10043,
+          10044,
+          10045,
+          10046,
+          10047,
+          10048,
+          10049,
+          10050,
+          10051,
+          10052,
+          10053,
+          10054,
+          10055,
+          10056,
+          10057,
+          10058,
+          10059,
+          10060,
+          10061,
+          10062,
+          10063,
+          10064,
+          10065,
+          10066,
+          10067,
+          10068,
+          10069,
+          10070,
+          10071,
+          10072,
+          10073,
+          10074,
+          10075,
+          10076,
+          10077,
+          10078,
+          10079,
+          10080,
+          10081,
+          10082,
+          10083,
+          10084,
+          10085,
+          10086,
+          10087,
+          10088,
+          10089,
+          10090,
+          10091,
+          10092,
+          10093,
+          10094,
+          10095,
+          10096,
+          10097,
+          10098,
+          10099,
+          10100,
+          10101
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-id-100.json",
+      "sha256": "234a067c1f683fd90e1fe97c2e8b3567a7b60e3d660975138a88e6ed559810ab"
+    },
+    {
+      "label": "sku-100",
+      "request": {
+        "skus": [
+          "LOCAL0042",
+          "LOCAL0038",
+          "LOCAL0002",
+          "LOCAL0043",
+          "LOCAL0039",
+          "LOCAL0099",
+          "LOCAL0040",
+          "LOCAL0003",
+          "LOCAL0098",
+          "LOCAL0004",
+          "LOCAL0041",
+          "LOCAL0044",
+          "LOCAL0005",
+          "LOCAL0101",
+          "LOCAL0045",
+          "LOCAL0006",
+          "LOCAL0100",
+          "LOCAL0011",
+          "LOCAL0007",
+          "LOCAL0046",
+          "LOCAL0094",
+          "LOCAL0105",
+          "LOCAL0012",
+          "LOCAL0008",
+          "LOCAL0047",
+          "LOCAL0104",
+          "LOCAL0009",
+          "LOCAL0048",
+          "LOCAL0103",
+          "LOCAL0049",
+          "LOCAL0102",
+          "LOCAL0010",
+          "LOCAL0095",
+          "LOCAL0107",
+          "LOCAL0013",
+          "LOCAL0106",
+          "LOCAL0016",
+          "LOCAL0052",
+          "LOCAL0050",
+          "LOCAL0014",
+          "LOCAL0097",
+          "LOCAL0053",
+          "LOCAL0108",
+          "LOCAL0051",
+          "LOCAL0015",
+          "LOCAL0071",
+          "LOCAL0109",
+          "LOCAL0019",
+          "LOCAL0055",
+          "LOCAL0017",
+          "LOCAL0020",
+          "LOCAL0056",
+          "LOCAL0110",
+          "LOCAL0054",
+          "LOCAL0018",
+          "LOCAL0059",
+          "LOCAL0072",
+          "LOCAL0023",
+          "LOCAL0096",
+          "LOCAL0057",
+          "LOCAL0021",
+          "LOCAL0060",
+          "LOCAL0076",
+          "LOCAL0001",
+          "LOCAL0114",
+          "LOCAL0113",
+          "LOCAL0022",
+          "LOCAL0058",
+          "LOCAL0112",
+          "LOCAL0111",
+          "LOCAL0024",
+          "LOCAL0025",
+          "LOCAL0115",
+          "LOCAL0061",
+          "LOCAL0028",
+          "LOCAL0029",
+          "LOCAL0026",
+          "LOCAL0027",
+          "LOCAL0077",
+          "LOCAL0075",
+          "LOCAL0074",
+          "LOCAL0068",
+          "LOCAL0069",
+          "LOCAL0032",
+          "LOCAL0062",
+          "LOCAL0030",
+          "LOCAL0064",
+          "LOCAL0034",
+          "LOCAL0093",
+          "LOCAL0033",
+          "LOCAL0063",
+          "LOCAL0031",
+          "LOCAL0035",
+          "LOCAL0065",
+          "LOCAL0067",
+          "LOCAL0036",
+          "LOCAL0037",
+          "LOCAL0066",
+          "LOCAL0078",
+          "LOCAL0073"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-sku-100.json",
+      "sha256": "234a067c1f683fd90e1fe97c2e8b3567a7b60e3d660975138a88e6ed559810ab"
+    },
+    {
+      "label": "ident-100",
+      "request": {
+        "sku_identifiers": [
+          "IDENT0002",
+          "IDENT0001",
+          "IDENT0004",
+          "IDENT0005",
+          "IDENT0016",
+          "IDENT0027",
+          "IDENT0038",
+          "IDENT0049",
+          "IDENT0060",
+          "IDENT0071",
+          "IDENT0082",
+          "IDENT0093",
+          "IDENT0006",
+          "IDENT0007",
+          "IDENT0008",
+          "IDENT0009",
+          "IDENT0010",
+          "IDENT0011",
+          "IDENT0012",
+          "IDENT0013",
+          "IDENT0014",
+          "IDENT0015",
+          "IDENT0017",
+          "IDENT0018",
+          "IDENT0019",
+          "IDENT0020",
+          "IDENT0021",
+          "IDENT0022",
+          "IDENT0023",
+          "IDENT0024",
+          "IDENT0025",
+          "IDENT0026",
+          "IDENT0028",
+          "IDENT0029",
+          "IDENT0030",
+          "IDENT0031",
+          "IDENT0032",
+          "IDENT0033",
+          "IDENT0034",
+          "IDENT0035",
+          "IDENT0036",
+          "IDENT0037",
+          "IDENT0039",
+          "IDENT0040",
+          "IDENT0041",
+          "IDENT0042",
+          "IDENT0043",
+          "IDENT0044",
+          "IDENT0045",
+          "IDENT0046",
+          "IDENT0047",
+          "IDENT0048",
+          "IDENT0050",
+          "IDENT0051",
+          "IDENT0052",
+          "IDENT0053",
+          "IDENT0054",
+          "IDENT0055",
+          "IDENT0056",
+          "IDENT0057",
+          "IDENT0058",
+          "IDENT0059",
+          "IDENT0061",
+          "IDENT0062",
+          "IDENT0063",
+          "IDENT0064",
+          "IDENT0065",
+          "IDENT0066",
+          "IDENT0067",
+          "IDENT0068",
+          "IDENT0069",
+          "IDENT0070",
+          "IDENT0072",
+          "IDENT0073",
+          "IDENT0074",
+          "IDENT0075",
+          "IDENT0076",
+          "IDENT0077",
+          "IDENT0078",
+          "IDENT0079",
+          "IDENT0080",
+          "IDENT0081",
+          "IDENT0083",
+          "IDENT0084",
+          "IDENT0085",
+          "IDENT0086",
+          "IDENT0087",
+          "IDENT0088",
+          "IDENT0089",
+          "IDENT0090",
+          "IDENT0091",
+          "IDENT0092",
+          "IDENT0094",
+          "IDENT0095",
+          "IDENT0096",
+          "IDENT0097",
+          "IDENT0098",
+          "IDENT0099",
+          "IDENT0100",
+          "IDENT0101"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-ident-100.json",
+      "sha256": "75cef6bc7904dc7d88dac471aedf1a47f141ab6f612a54c8df58a53c1706f75c"
+    },
+    {
+      "label": "sdk-comma-sku",
+      "request": {
+        "skus": [
+          "LOCAL0116,LOCAL0070"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_details-sdk-comma-sku.json",
+      "sha256": "ab76ec3a55633ec5e914842761b316b00c18773da0c9bdabba22bb45a02c5699"
+    },
+    {
+      "label": "baseline-repeat",
+      "request": {
+        "productIds": [
+          10116
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-baseline-repeat.json",
+      "sha256": "6466265a3a46abe26d8496f6875738e3ced2ceb45822de687cae5d88492a9934"
+    },
+    {
+      "label": "combo-supplement",
+      "request": {
+        "productIds": [
+          10111,
+          10112,
+          10113,
+          10114,
+          10115
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_details-combo-supplement.json",
+      "sha256": "5ecca8cdd548bafaf0ba636341255bfc6366ea11310bc0812cfaf3381b415230"
+    }
+  ],
+  "targets": [
+    {
+      "label": "id-single",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ]
+      }
+    },
+    {
+      "label": "sku-single",
+      "arguments": {
+        "lskus": [
+          "LOCAL0070"
+        ]
+      }
+    },
+    {
+      "label": "ident-single",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "id-multi",
+      "arguments": {
+        "lsku_ids": [
+          10117,
+          10116
+        ]
+      }
+    },
+    {
+      "label": "sku-multi",
+      "arguments": {
+        "lskus": [
+          "LOCAL0070",
+          "LOCAL0116"
+        ]
+      }
+    },
+    {
+      "label": "ident-multi",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0001",
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "ident-blank",
+      "arguments": {
+        "sku_identifiers": [
+          ""
+        ]
+      }
+    },
+    {
+      "label": "id-missing",
+      "arguments": {
+        "lsku_ids": [
+          10001
+        ]
+      }
+    },
+    {
+      "label": "id-mixed",
+      "arguments": {
+        "lsku_ids": [
+          10117,
+          10001,
+          10116
+        ]
+      }
+    },
+    {
+      "label": "id-duplicate",
+      "arguments": {
+        "lsku_ids": [
+          10116,
+          10116
+        ]
+      }
+    },
+    {
+      "label": "sku-missing",
+      "arguments": {
+        "lskus": [
+          "LOCAL0117"
+        ]
+      }
+    },
+    {
+      "label": "sku-mixed",
+      "arguments": {
+        "lskus": [
+          "LOCAL0070",
+          "LOCAL0117",
+          "LOCAL0116"
+        ]
+      }
+    },
+    {
+      "label": "sku-duplicate",
+      "arguments": {
+        "lskus": [
+          "LOCAL0116",
+          "LOCAL0116"
+        ]
+      }
+    },
+    {
+      "label": "ident-missing",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0003"
+        ]
+      }
+    },
+    {
+      "label": "ident-mixed",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0001",
+          "IDENT0003",
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "ident-duplicate",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0002",
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "sku-space",
+      "arguments": {
+        "lskus": [
+          "LOCAL0116"
+        ]
+      }
+    },
+    {
+      "label": "ident-space",
+      "arguments": {
+        "sku_identifiers": [
+          " IDENT0002 "
+        ]
+      }
+    },
+    {
+      "label": "sku-case",
+      "arguments": {
+        "lskus": [
+          "local0116"
+        ]
+      }
+    },
+    {
+      "label": "ident-case",
+      "arguments": {
+        "sku_identifiers": [
+          "ident0002"
+        ]
+      }
+    },
+    {
+      "label": "id-sku-disjoint",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ],
+        "lskus": [
+          "LOCAL0070"
+        ]
+      }
+    },
+    {
+      "label": "id-ident-disjoint",
+      "arguments": {
+        "lsku_ids": [
+          10117
+        ],
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "sku-ident-disjoint",
+      "arguments": {
+        "lskus": [
+          "LOCAL0070"
+        ],
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "all-selectors",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ],
+        "lskus": [
+          "LOCAL0070"
+        ],
+        "sku_identifiers": [
+          "IDENT0001"
+        ]
+      }
+    },
+    {
+      "label": "conflicting-matches",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ],
+        "lskus": [
+          "LOCAL0117"
+        ]
+      }
+    },
+    {
+      "label": "matching-overlap",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ],
+        "lskus": [
+          "LOCAL0116"
+        ],
+        "sku_identifiers": [
+          "IDENT0002"
+        ]
+      }
+    },
+    {
+      "label": "empty-skus-with-id",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ],
+        "lskus": []
+      }
+    },
+    {
+      "label": "id-100",
+      "arguments": {
+        "lsku_ids": [
+          10002,
+          10003,
+          10004,
+          10005,
+          10006,
+          10007,
+          10008,
+          10009,
+          10010,
+          10011,
+          10012,
+          10013,
+          10014,
+          10015,
+          10016,
+          10017,
+          10018,
+          10019,
+          10020,
+          10021,
+          10022,
+          10023,
+          10024,
+          10025,
+          10026,
+          10027,
+          10028,
+          10029,
+          10030,
+          10031,
+          10032,
+          10033,
+          10034,
+          10035,
+          10036,
+          10037,
+          10038,
+          10039,
+          10040,
+          10041,
+          10042,
+          10043,
+          10044,
+          10045,
+          10046,
+          10047,
+          10048,
+          10049,
+          10050,
+          10051,
+          10052,
+          10053,
+          10054,
+          10055,
+          10056,
+          10057,
+          10058,
+          10059,
+          10060,
+          10061,
+          10062,
+          10063,
+          10064,
+          10065,
+          10066,
+          10067,
+          10068,
+          10069,
+          10070,
+          10071,
+          10072,
+          10073,
+          10074,
+          10075,
+          10076,
+          10077,
+          10078,
+          10079,
+          10080,
+          10081,
+          10082,
+          10083,
+          10084,
+          10085,
+          10086,
+          10087,
+          10088,
+          10089,
+          10090,
+          10091,
+          10092,
+          10093,
+          10094,
+          10095,
+          10096,
+          10097,
+          10098,
+          10099,
+          10100,
+          10101
+        ]
+      }
+    },
+    {
+      "label": "sku-100",
+      "arguments": {
+        "lskus": [
+          "LOCAL0042",
+          "LOCAL0038",
+          "LOCAL0002",
+          "LOCAL0043",
+          "LOCAL0039",
+          "LOCAL0099",
+          "LOCAL0040",
+          "LOCAL0003",
+          "LOCAL0098",
+          "LOCAL0004",
+          "LOCAL0041",
+          "LOCAL0044",
+          "LOCAL0005",
+          "LOCAL0101",
+          "LOCAL0045",
+          "LOCAL0006",
+          "LOCAL0100",
+          "LOCAL0011",
+          "LOCAL0007",
+          "LOCAL0046",
+          "LOCAL0094",
+          "LOCAL0105",
+          "LOCAL0012",
+          "LOCAL0008",
+          "LOCAL0047",
+          "LOCAL0104",
+          "LOCAL0009",
+          "LOCAL0048",
+          "LOCAL0103",
+          "LOCAL0049",
+          "LOCAL0102",
+          "LOCAL0010",
+          "LOCAL0095",
+          "LOCAL0107",
+          "LOCAL0013",
+          "LOCAL0106",
+          "LOCAL0016",
+          "LOCAL0052",
+          "LOCAL0050",
+          "LOCAL0014",
+          "LOCAL0097",
+          "LOCAL0053",
+          "LOCAL0108",
+          "LOCAL0051",
+          "LOCAL0015",
+          "LOCAL0071",
+          "LOCAL0109",
+          "LOCAL0019",
+          "LOCAL0055",
+          "LOCAL0017",
+          "LOCAL0020",
+          "LOCAL0056",
+          "LOCAL0110",
+          "LOCAL0054",
+          "LOCAL0018",
+          "LOCAL0059",
+          "LOCAL0072",
+          "LOCAL0023",
+          "LOCAL0096",
+          "LOCAL0057",
+          "LOCAL0021",
+          "LOCAL0060",
+          "LOCAL0076",
+          "LOCAL0001",
+          "LOCAL0114",
+          "LOCAL0113",
+          "LOCAL0022",
+          "LOCAL0058",
+          "LOCAL0112",
+          "LOCAL0111",
+          "LOCAL0024",
+          "LOCAL0025",
+          "LOCAL0115",
+          "LOCAL0061",
+          "LOCAL0028",
+          "LOCAL0029",
+          "LOCAL0026",
+          "LOCAL0027",
+          "LOCAL0077",
+          "LOCAL0075",
+          "LOCAL0074",
+          "LOCAL0068",
+          "LOCAL0069",
+          "LOCAL0032",
+          "LOCAL0062",
+          "LOCAL0030",
+          "LOCAL0064",
+          "LOCAL0034",
+          "LOCAL0093",
+          "LOCAL0033",
+          "LOCAL0063",
+          "LOCAL0031",
+          "LOCAL0035",
+          "LOCAL0065",
+          "LOCAL0067",
+          "LOCAL0036",
+          "LOCAL0037",
+          "LOCAL0066",
+          "LOCAL0078",
+          "LOCAL0073"
+        ]
+      }
+    },
+    {
+      "label": "ident-100",
+      "arguments": {
+        "sku_identifiers": [
+          "IDENT0002",
+          "IDENT0001",
+          "IDENT0004",
+          "IDENT0005",
+          "IDENT0016",
+          "IDENT0027",
+          "IDENT0038",
+          "IDENT0049",
+          "IDENT0060",
+          "IDENT0071",
+          "IDENT0082",
+          "IDENT0093",
+          "IDENT0006",
+          "IDENT0007",
+          "IDENT0008",
+          "IDENT0009",
+          "IDENT0010",
+          "IDENT0011",
+          "IDENT0012",
+          "IDENT0013",
+          "IDENT0014",
+          "IDENT0015",
+          "IDENT0017",
+          "IDENT0018",
+          "IDENT0019",
+          "IDENT0020",
+          "IDENT0021",
+          "IDENT0022",
+          "IDENT0023",
+          "IDENT0024",
+          "IDENT0025",
+          "IDENT0026",
+          "IDENT0028",
+          "IDENT0029",
+          "IDENT0030",
+          "IDENT0031",
+          "IDENT0032",
+          "IDENT0033",
+          "IDENT0034",
+          "IDENT0035",
+          "IDENT0036",
+          "IDENT0037",
+          "IDENT0039",
+          "IDENT0040",
+          "IDENT0041",
+          "IDENT0042",
+          "IDENT0043",
+          "IDENT0044",
+          "IDENT0045",
+          "IDENT0046",
+          "IDENT0047",
+          "IDENT0048",
+          "IDENT0050",
+          "IDENT0051",
+          "IDENT0052",
+          "IDENT0053",
+          "IDENT0054",
+          "IDENT0055",
+          "IDENT0056",
+          "IDENT0057",
+          "IDENT0058",
+          "IDENT0059",
+          "IDENT0061",
+          "IDENT0062",
+          "IDENT0063",
+          "IDENT0064",
+          "IDENT0065",
+          "IDENT0066",
+          "IDENT0067",
+          "IDENT0068",
+          "IDENT0069",
+          "IDENT0070",
+          "IDENT0072",
+          "IDENT0073",
+          "IDENT0074",
+          "IDENT0075",
+          "IDENT0076",
+          "IDENT0077",
+          "IDENT0078",
+          "IDENT0079",
+          "IDENT0080",
+          "IDENT0081",
+          "IDENT0083",
+          "IDENT0084",
+          "IDENT0085",
+          "IDENT0086",
+          "IDENT0087",
+          "IDENT0088",
+          "IDENT0089",
+          "IDENT0090",
+          "IDENT0091",
+          "IDENT0092",
+          "IDENT0094",
+          "IDENT0095",
+          "IDENT0096",
+          "IDENT0097",
+          "IDENT0098",
+          "IDENT0099",
+          "IDENT0100",
+          "IDENT0101"
+        ]
+      }
+    },
+    {
+      "label": "sdk-comma-sku",
+      "arguments": {
+        "lskus": [
+          "LOCAL0116,LOCAL0070"
+        ]
+      }
+    },
+    {
+      "label": "baseline-repeat",
+      "arguments": {
+        "lsku_ids": [
+          10116
+        ]
+      }
+    },
+    {
+      "label": "combo-supplement",
+      "arguments": {
+        "lsku_ids": [
+          10111,
+          10112,
+          10113,
+          10114,
+          10115
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 33,
+    "empty_responses": 4,
+    "row_appearances": 242,
+    "distinct_products": 107,
+    "combo_parent_rows": 5,
+    "combo_items": 9
+  },
+  "diagnostics": [],
+  "source_business_attempts": 33,
+  "imported_read_count": 0
+}

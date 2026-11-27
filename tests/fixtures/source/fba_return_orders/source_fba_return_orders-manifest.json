@@ -1,0 +1,504 @@
+{
+  "samples": [
+    {
+      "label": "return-1",
+      "fixture": "source_fba_return_orders-return-1.json",
+      "sha256": "198de9e0906aebc391f1a90691c5f53e5b9a800b09cb3a4397575feaf4355e18",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-08-06",
+        "end_date": "2025-08-07",
+        "date_type": 1,
+        "length": 6
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2025-08-07",
+        "length": 6,
+        "sid": 91001,
+        "start_date": "2025-08-06"
+      }
+    },
+    {
+      "label": "return-2",
+      "fixture": "source_fba_return_orders-return-2.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-08-06",
+        "end_date": "2025-08-07",
+        "date_type": 2,
+        "length": 6
+      },
+      "request": {
+        "date_type": 2,
+        "end_date": "2025-08-07",
+        "length": 6,
+        "sid": 91001,
+        "start_date": "2025-08-06"
+      }
+    },
+    {
+      "label": "updated-1",
+      "fixture": "source_fba_return_orders-updated-1.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-03",
+        "end_date": "2026-10-04",
+        "date_type": 1,
+        "length": 6
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-04",
+        "length": 6,
+        "sid": 91001,
+        "start_date": "2026-10-03"
+      }
+    },
+    {
+      "label": "updated-2",
+      "fixture": "source_fba_return_orders-updated-2.json",
+      "sha256": "85903b4eb7083877a00007d22eef6a641208ce16b326a1df1714a91619565175",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-03",
+        "end_date": "2026-10-04",
+        "date_type": 2,
+        "length": 6
+      },
+      "request": {
+        "date_type": 2,
+        "end_date": "2026-10-04",
+        "length": 6,
+        "sid": 91001,
+        "start_date": "2026-10-03"
+      }
+    },
+    {
+      "label": "first-two",
+      "fixture": "source_fba_return_orders-first-two.json",
+      "sha256": "bdb244fd0b3f85ec3897760ec95ecad0c1d329fd222f1b7e81119447412b52a8",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-08-03",
+        "end_date": "2025-08-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 2
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2025-08-10",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2025-08-03"
+      }
+    },
+    {
+      "label": "second-row",
+      "fixture": "source_fba_return_orders-second-row.json",
+      "sha256": "0de7ca48c6eac231be1b05000252b027c427b8153036be7937139b64d5ad644b",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-08-03",
+        "end_date": "2025-08-10",
+        "date_type": 1,
+        "offset": 1,
+        "length": 1
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2025-08-10",
+        "length": 1,
+        "offset": 1,
+        "sid": 91001,
+        "start_date": "2025-08-03"
+      }
+    },
+    {
+      "label": "repeat",
+      "fixture": "source_fba_return_orders-repeat.json",
+      "sha256": "bdb244fd0b3f85ec3897760ec95ecad0c1d329fd222f1b7e81119447412b52a8",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-08-03",
+        "end_date": "2025-08-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 2
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2025-08-10",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2025-08-03"
+      }
+    },
+    {
+      "label": "01-baseline",
+      "fixture": "source_fba_return_orders-01-baseline.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "02-find-nonempty",
+      "fixture": "source_fba_return_orders-02-find-nonempty.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91002,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91002,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "03-find-nonempty",
+      "fixture": "source_fba_return_orders-03-find-nonempty.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "04-explicit-date-type-1",
+      "fixture": "source_fba_return_orders-04-explicit-date-type-1.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "05-date-type-2",
+      "fixture": "source_fba_return_orders-05-date-type-2.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 2,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 2,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "06-second-page",
+      "fixture": "source_fba_return_orders-06-second-page.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 2
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "07-one-row-overlap",
+      "fixture": "source_fba_return_orders-07-one-row-overlap.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 1,
+        "offset": 1
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "08-past-end-page",
+      "fixture": "source_fba_return_orders-08-past-end-page.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 100000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "09-upper-half",
+      "fixture": "source_fba_return_orders-09-upper-half.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 8,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "10-adjacent-day",
+      "fixture": "source_fba_return_orders-10-adjacent-day.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-11",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-11",
+        "length": 8,
+        "sid": 91001,
+        "start_date": "2026-11-10"
+      }
+    },
+    {
+      "label": "11-zero-length",
+      "fixture": "source_fba_return_orders-11-zero-length.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "12-unknown-type",
+      "fixture": "source_fba_return_orders-12-unknown-type.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 3,
+        "length": 2
+      },
+      "request": {
+        "date_type": 3,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "14-equal-window",
+      "fixture": "source_fba_return_orders-14-equal-window.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-09",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-09",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "15-reverse-window",
+      "fixture": "source_fba_return_orders-15-reverse-window.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-08",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-08",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "16-no-optional-fields",
+      "fixture": "source_fba_return_orders-16-no-optional-fields.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10"
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "17-default-explicit",
+      "fixture": "source_fba_return_orders-17-default-explicit.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 1000,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "18-length-above-default",
+      "fixture": "source_fba_return_orders-18-length-above-default.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1001
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 1001,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "19-unknown-shop",
+      "fixture": "source_fba_return_orders-19-unknown-shop.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 0,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 0,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "20-stable-repeat",
+      "fixture": "source_fba_return_orders-20-stable-repeat.json",
+      "sha256": "d0d4aa5861fedc0a52d365e728b377c83573cc057d6726b689d76e074acc9416",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    }
+  ]
+}

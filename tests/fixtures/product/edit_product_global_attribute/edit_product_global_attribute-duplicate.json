@@ -1,0 +1,13 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.EditProductGlobalAttribute",
+  "response": {
+    "code": 301000,
+    "message": "",
+    "error_details": "错误：属性已存在 [请求码:A0B1C2]",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": null,
+    "total": 0
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptions",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000566",
+    "responseTime": "2001-05-07T05:15:09.000",
+    "request_id": "00000000000000000000000000000000.0000000000566",
+    "response_time": "2001-05-07T05:15:09.000",
+    "data": {
+      "inboundPlanId": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+      "placementOptionList": [
+        {
+          "placementOptionId": "pla00a00a0-a000-000a-a000-000000a0a00d",
+          "placementStatus": "ACCEPTED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "fixedOffset": true,
+                "transitions": [],
+                "transitionRules": []
+              }
+            },
+            "dayOfYear": 289,
+            "dayOfWeek": "FRIDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 16,
+            "year": 2026,
+            "monthValue": 10,
+            "nano": 192000000,
+            "hour": 1,
+            "minute": 19,
+            "second": 27
+          },
+          "feeCount": 0,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 0,
+              "code": "GBP"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sh0a0a000a-a00a-00aa-a00a-aa000a000001",
+              "shipmentName": "AAA AAA (00/00/0000 00:00)-AAA3",
+              "address": {
+                "addressLine1": "Aaaa AA0 Aaaaaaa Aas",
+                "addressLine2": null,
+                "city": "Aaa Aaaaaaaaap",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "Aaaaaa AA Aaaaaaaa Aaa. AAA0_AA0 Aaaaaf",
+                "postalCode": "AA00 0AI",
+                "stateOrProvinceCode": "AAAAAAAAH",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": null,
+              "wareHouseId": "AAA2",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-AA-000AA 0A0A-AF",
+                  "fnsku": "A000AAA0AR",
+                  "asin": "A0A00A0A9I",
+                  "parentAsin": "A0AAAA0AJW",
+                  "productName": "000-AA-000AA 0A0A-AC",
+                  "sku": "000AA000AA0A0AAL",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/000a00a0aaaa00a0aaa00aaa0a0aa003.jpg",
+                  "title": "000AA Aaa Aaaaaaaaaa Aaaaa Aaaa Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa aaa AA Aaaa 0000, 0000, 0000, 0000 AaaaaaAaa 0000, 0000, 0000, 0000, 0000 AaaaAaa 0000,0000 Aaaaaaf",
+                  "quantity": 900
+                }
+              ],
+              "quantity": 900
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

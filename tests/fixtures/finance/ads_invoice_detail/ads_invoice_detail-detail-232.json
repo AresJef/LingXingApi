@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": {
+      "amount": 2.38,
+      "address": null,
+      "invoice_id": "263594148ABL64",
+      "payment_method": "CREDIT_CARD",
+      "from_date": "2026-08-02",
+      "to_date": "2026-10-28",
+      "currency_icon": "$",
+      "currency_code": "USD",
+      "invoice_date": "2026-10-28"
+    },
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 0
+  }
+}

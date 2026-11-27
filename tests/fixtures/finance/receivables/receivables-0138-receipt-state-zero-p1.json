@@ -1,0 +1,37 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.Receivables",
+  "response": {
+    "code": 0,
+    "data": [
+      {
+        "storeName": "000-BA",
+        "sid": 1161,
+        "country": "德国",
+        "countryCode": "DE",
+        "settlementDate": "2025-12",
+        "archiveStatus": 0,
+        "archiveStatusName": "未对账",
+        "currencyCode": "EUR",
+        "currencyIcon": "€",
+        "beginningBalanceCurrencyAmount": 3041.79,
+        "incomeAmount": 59734.93,
+        "refundAmount": -2104.05,
+        "spendAmount": -21135.93,
+        "other": 0,
+        "card": 0,
+        "otherItem": 0,
+        "convertedSuccessAmount": 35213.14,
+        "convertedFailedAmount": 0,
+        "receivedAmount": 5632.26,
+        "endingBalance": 4323.6,
+        "remark": null
+      }
+    ],
+    "response_time": "2001-05-07 05:14:42",
+    "total": 1,
+    "error_details": [],
+    "message": "操作成功",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85"
+  }
+}

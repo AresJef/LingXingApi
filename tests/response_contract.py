@@ -1,19 +1,24 @@
 """只读共享契约检查；输入/输出别名按各自语义解释，不读取 Secret。"""
 
+from __future__ import annotations
+
 import copy
 import json
 import types
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Union, get_args, get_origin
+from typing import Any, NoReturn, TypeVar, Union, get_args, get_origin
 
 from pydantic import AliasChoices, BaseModel, ValidationError
-from pydantic_core import SchemaValidator
+from pydantic.fields import FieldInfo
+from pydantic_core import CoreSchema, SchemaValidator
+from lingxingapi.base.api import _JSONValue
 from lingxingapi.base.schema import BaseResponse, ResponseV1
 from lingxingapi.basic.schema import Marketplaces, RenameSellersResult
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RAW = ROOT / "tools/data_raw/basic/marketplace-原始数据.json"
 DEFAULT_FIXTURE = ROOT / "tests/fixtures/basic/marketplaces.json"
+_Model = TypeVar("_Model", bound=BaseModel)
 
 RENAME_SELLERS_CONTRACT_NOTICE = (
     "RenameSellers 明确契约：仅忽略原始顶层 total；模型验证失败数为 0 时允许空 failure_detail。"
@@ -22,25 +27,28 @@ RENAME_SELLERS_CONTRACT_NOTICE = (
 
 
 class ContractError(AssertionError):
-    def __init__(self, status, issues):
+    status: str
+    issues: tuple[str, ...]
+
+    def __init__(self, status: str, issues: Iterable[str]) -> None:
         self.status, self.issues = status, tuple(issues)
         super().__init__("\n".join(self.issues))
 
 
-def select_fixture_path(dataset=None):
+def select_fixture_path(dataset: str | Path | None = None) -> Path:
     return DEFAULT_FIXTURE if dataset is None else Path(dataset).expanduser().resolve()
 
 
-def has_model(annotation):
+def has_model(annotation: object) -> bool:
     return isinstance(annotation, type) and issubclass(annotation, BaseModel) or any(has_model(arg) for arg in get_args(annotation))
 
 
-def _successful_response(value):
+def _successful_response(value: object) -> bool:
     return type(value) is dict and (type(value.get("code")) is int and value["code"] == 0
                                    or type(value.get("code")) is str and value["code"] == "200")
 
 
-def input_keys(model, name, field):
+def input_keys(model: type[BaseModel], name: str, field: FieldInfo) -> tuple[str, ...]:
     alias = field.validation_alias or field.alias or name
     keys = alias.choices if isinstance(alias, AliasChoices) else [alias]
     if any(type(key) is not str for key in keys):
@@ -50,7 +58,7 @@ def input_keys(model, name, field):
     return tuple(dict.fromkeys(keys))
 
 
-def field_keys(model, direction="input"):
+def field_keys(model: type[BaseModel], direction: str = "input") -> dict[str, tuple[str, object]]:
     keys = {}
     for name, field in model.model_fields.items():
         aliases = input_keys(model, name, field) if direction == "input" else (field.serialization_alias or field.alias or name,)
@@ -61,7 +69,7 @@ def field_keys(model, direction="input"):
     return keys
 
 
-def contract_issues(value, annotation, path="$", direction="input"):
+def contract_issues(value: object, annotation: object, path: str = "$", direction: str = "input") -> list[str]:
     """只核对字段及可观察的嵌套结构；类型、约束与转换由完整Schema验证。"""
     origin, args = get_origin(annotation), get_args(annotation)
     if origin in (Union, types.UnionType):
@@ -113,9 +121,9 @@ def contract_issues(value, annotation, path="$", direction="input"):
     return []
 
 
-def _count_reference(raw, model, direction):
+def _count_reference(raw: object, model: type[_Model], direction: str) -> _Model:
     """复用实际core schema的输入链；独立数量核对前移除根模型after计算。"""
-    def input_schema(schema):
+    def input_schema(schema: CoreSchema) -> CoreSchema:
         if schema["type"] == "function-after":
             return input_schema(schema["schema"])
         if schema["type"] in {"function-wrap", "definitions"}:
@@ -131,7 +139,7 @@ def _count_reference(raw, model, direction):
         raise ContractError("difference", [f"数量输入Schema验证失败：{type(exc).__name__}；未显示字段值"]) from None
 
 
-def _sdk_expected_counts(reference):
+def _sdk_expected_counts(reference: ResponseV1) -> tuple[int, int]:
     """独立核验ResponseV1._set_count，不使用其已计算结果作预期。"""
     count, total, data = reference.response_count, reference.total_count, reference.data
     if isinstance(data, list):
@@ -143,7 +151,7 @@ def _sdk_expected_counts(reference):
     return count, max(total, count) if count > 0 else total
 
 
-def _container_annotation(annotation, container):
+def _container_annotation(annotation: object, container: type[object]) -> object:
     if annotation is container or get_origin(annotation) is container:
         return annotation
     if get_origin(annotation) in (Union, types.UnionType):
@@ -151,7 +159,13 @@ def _container_annotation(annotation, container):
     return None
 
 
-def parsed_value_issues(raw, parsed, path="$", direction="input", annotation=None):
+def parsed_value_issues(
+    raw: object,
+    parsed: object,
+    path: str = "$",
+    direction: str = "input",
+    annotation: object = None,
+) -> list[str]:
     """核对实际选中分支的覆盖及数量；类型和值转换由完整Schema决定。"""
     if isinstance(parsed, BaseModel):
         reference = _count_reference(raw, type(parsed), direction) if isinstance(parsed, ResponseV1) and direction == "input" else None
@@ -195,7 +209,7 @@ def parsed_value_issues(raw, parsed, path="$", direction="input", annotation=Non
     return []
 
 
-def _schema_error_issues(error, model):
+def _schema_error_issues(error: ValidationError, model: type[BaseModel]) -> list[str]:
     """只显示已声明字段名/索引；不渲染Pydantic的input、msg、ctx或任意字典键。"""
     known, seen, pending = set(), set(), [model]
     while pending:
@@ -215,7 +229,7 @@ def _schema_error_issues(error, model):
     return sorted(set(issues))
 
 
-def _validation_input(value, annotation):
+def _validation_input(value: object, annotation: object) -> object:
     """把合法输出名映射到合法输入名，仅供模型验证；不改变实际待写入值。"""
     origin, args = get_origin(annotation), get_args(annotation)
     if origin in (Union, types.UnionType):
@@ -232,7 +246,9 @@ def _validation_input(value, annotation):
     return value
 
 
-def _validate_response(raw, model, *, direction="input", rename_success_empty=False):
+def _validate_response(
+    raw: object, model: type[_Model], *, direction: str = "input", rename_success_empty: bool = False
+) -> _Model:
     if not _successful_response(raw):
         raise ContractError("difference", ["$.code: 不是成功业务响应"])
     issues = contract_issues(raw, model, direction=direction)
@@ -242,7 +258,7 @@ def _validate_response(raw, model, *, direction="input", rename_success_empty=Fa
         raise ContractError("difference", [*sorted(issues), *_schema_error_issues(exc, model)]) from None
     except Exception as exc:
         raise ContractError("difference", [*sorted(issues), f"当前 schema 解析失败：{type(exc).__name__}"]) from None
-    def approved_issues(items):
+    def approved_issues(items: Iterable[str]) -> list[str]:
         # 只有固定模型的显式入口启用；计数先经完整 SDK 模型验证，null 明细不获豁免。
         if (rename_success_empty and model is RenameSellersResult and type(raw) is dict
                 and type(raw.get("data")) is dict and type(raw["data"].get("failure_detail")) is list
@@ -270,7 +286,9 @@ def _validate_response(raw, model, *, direction="input", rename_success_empty=Fa
     return parsed
 
 
-def validate_response(raw, model=Marketplaces, *, direction="input"):
+def validate_response(
+    raw: object, model: type[BaseModel] = Marketplaces, *, direction: str = "input"
+) -> BaseModel:
     """公共默认入口始终严格；不因模型名称自动启用接口例外。"""
     return _validate_response(raw, model, direction=direction)
 
@@ -291,7 +309,9 @@ def check_rename_sellers_scenario(parsed: RenameSellersResult, scenario: str | N
         raise ContractError("difference", [f"RenameSellers 场景不符：{scenario}；成功/失败计数或失败目标与固定请求不符"])
 
 
-def validate_rename_sellers_response(raw, *, direction="input", scenario=None) -> RenameSellersResult:
+def validate_rename_sellers_response(
+    raw: object, *, direction: str = "input", scenario: str | None = None
+) -> RenameSellersResult:
     """已确认的专用契约；可额外要求固定成功/失败场景。"""
     # total 是此接口获准忽略的原始字段；只构造核验视图，不修改 caller 或保存的数据。
     view = {key: value for key, value in raw.items() if key != "total"} if direction == "input" and type(raw) is dict else raw
@@ -300,8 +320,8 @@ def validate_rename_sellers_response(raw, *, direction="input", scenario=None) -
     return parsed
 
 
-def load_json_bytes(data):
-    def unique_fields(pairs):
+def load_json_bytes(data: bytes) -> _JSONValue:
+    def unique_fields(pairs: list[tuple[str, _JSONValue]]) -> dict[str, _JSONValue]:
         result = {}
         for key, value in pairs:
             if key in result:
@@ -309,7 +329,7 @@ def load_json_bytes(data):
             result[key] = value
         return result
 
-    def invalid_number(value):
+    def invalid_number(value: str) -> NoReturn:
         raise ContractError("input_error", ["JSON 包含非标准数值"])
 
     try:
@@ -332,7 +352,7 @@ def validate_fixture(path: Path) -> Marketplaces:
 
 
 
-def validate_rename_sellers_fixture(path: Path, *, scenario=None) -> RenameSellersResult:
+def validate_rename_sellers_fixture(path: Path, *, scenario: str | None = None) -> RenameSellersResult:
     """独立 RenameSellers fixture 入口，复用相同专用契约，不写样本。"""
     path = Path(path)
     if path.suffix != ".json" or path.is_symlink() or not path.is_file():

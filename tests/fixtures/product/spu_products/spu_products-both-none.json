@@ -1,0 +1,30 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.SpuProducts",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "ps_id": 10001,
+        "spu": "SPU0001",
+        "spu_name": "示例SPU",
+        "model": "",
+        "cid": 0,
+        "bid": 0,
+        "developer_uid": 0,
+        "cg_uid": 0,
+        "cg_price": "0.000000",
+        "purchase_remark": "",
+        "cg_delivery": 0,
+        "create_uid": 40000001,
+        "create_time": "2025-08-04 14:21:13",
+        "status": 1
+      }
+    ],
+    "total": 1
+  }
+}

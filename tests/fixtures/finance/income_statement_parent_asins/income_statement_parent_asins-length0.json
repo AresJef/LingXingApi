@@ -1,0 +1,21 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementParentAsins",
+  "response": {
+    "code": 0,
+    "msg": null,
+    "data": {
+      "records": [],
+      "total": 40131,
+      "size": 0,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": false,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 0
+    }
+  }
+}

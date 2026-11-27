@@ -1,0 +1,13 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentReceiptRecords",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-0000000001D3",
+    "response_time": "2001-05-07 16:37:00",
+    "data": [],
+    "total": 0
+  }
+}

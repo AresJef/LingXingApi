@@ -1,4 +1,4 @@
-"""广告操作日志专用契约；仅检查视图可忽略顶层精确 null 游标。"""
+"""广告操作日志专用契约；校验已建模的可省略分页游标。"""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -9,16 +9,13 @@ from response_contract import ContractError, contract_issues, parsed_value_issue
 
 
 def validate_operation_logs_response(
-    raw, model=schema.AdsOperationLogs, *, scenario: str | None = None
+    raw: object, model: type[schema.AdsOperationLogs]=schema.AdsOperationLogs, *, scenario: str | None = None
 ) -> schema.AdsOperationLogs:
     """保留原文和 SDK 语义，成功响应的非空错误明细作为本接口硬失败。"""
     if model is not schema.AdsOperationLogs:
         raise ContractError("input_error", ["操作日志专用契约仅允许 AdsOperationLogs Schema"])
-    if type(raw) is dict and "next_token" in raw:
-        if raw["next_token"] is not None:
-            raise ContractError("difference", ["$.next_token: 仅批准顶层精确 null 核验视图"])
-        raw = deepcopy(raw)
-        del raw["next_token"]  # 仅核验视图；caller、raw/pass 和 fixture 原键保留。
+    if type(raw) is dict and "next_token" not in raw:
+        raw = {**raw, "next_token": None}  # 仅补核验视图，raw/pass/fixture 原键保持。
     if scenario != "empty_expected":
         parsed = validate_response(raw, model)
         if parsed.errors:

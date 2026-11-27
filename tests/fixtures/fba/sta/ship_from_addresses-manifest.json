@@ -1,0 +1,166 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipFromAddresses",
+  "source_sha256": "1a0a92da1e47965d53cef6f2c7818debd013a7418fa3b90551cd3f81750677bf",
+  "checks": {
+    "unfiltered-first-page": {
+      "status": "proved"
+    },
+    "unfiltered-repeat-start": {
+      "status": "proved"
+    },
+    "observed-sid-first-page": {
+      "status": "proved"
+    },
+    "observed-alias-search": {
+      "status": "proved"
+    },
+    "observed-sender-search": {
+      "status": "proved"
+    },
+    "unfiltered-length-one": {
+      "status": "proved"
+    },
+    "unfiltered-repeat-end": {
+      "status": "proved"
+    },
+    "complete_data_repeated": {
+      "status": "proved"
+    },
+    "known-sid-first-page": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "unfiltered-first-page",
+    "repeat_start": "unfiltered-repeat-start",
+    "repeat_end": "unfiltered-repeat-end"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "other-independent-addresses",
+    "real-null-or-missing-fields",
+    "pagination-second-page"
+  ],
+  "samples": [
+    {
+      "label": "unfiltered-first-page",
+      "request": {
+        "length": 2,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-unfiltered-first-page.json",
+      "sha256": "78593444f990eb50a543cfa6a4d968adfd4668322e6762566c80954b989fe49a"
+    },
+    {
+      "label": "unfiltered-repeat-start",
+      "request": {
+        "length": 2,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-unfiltered-repeat-start.json",
+      "sha256": "327d5e9a6fc5a9edbd8c48b153b9d85918a685e00525a802cf3227b647a70aa5"
+    },
+    {
+      "label": "observed-sid-first-page",
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "sid": [
+          10041
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-observed-sid-first-page.json",
+      "sha256": "5a3a519d4da4d0f15e291ba64deb17129254155a690dbd705778689371b38746"
+    },
+    {
+      "label": "observed-alias-search",
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "search_field": "alias_name",
+        "search_value": "示例示例示名"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-observed-alias-search.json",
+      "sha256": "5fc252dad69a557f51e41846d1dfead23a8b57307ec2914791f06f2ffce46afa"
+    },
+    {
+      "label": "observed-sender-search",
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "search_field": "sender_name",
+        "search_value": "AAAL"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-observed-sender-search.json",
+      "sha256": "93be1ae0cd4964b5b24e9b6f4aeea3760b5fb7d9c858c2ae26340c415b4f5e85"
+    },
+    {
+      "label": "unfiltered-length-one",
+      "request": {
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-unfiltered-length-one.json",
+      "sha256": "31069bf37abcd73e447289f81f6f40e5f7d17592f5847dc146c73de6cd4719fb"
+    },
+    {
+      "label": "unfiltered-repeat-end",
+      "request": {
+        "length": 2,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ship_from_addresses-unfiltered-repeat-end.json",
+      "sha256": "b9ace430a329d72ee472f9425de23f08df98340a787992aa4873d82b33ce697a"
+    }
+  ],
+  "targets": [
+    {
+      "label": "address-reference",
+      "empty_sid": 10069,
+      "sid": 10041,
+      "address_id": 2045,
+      "address_alias": "示例示例示名",
+      "shipper_name": "AAAL"
+    }
+  ],
+  "coverage": {
+    "successful_responses": 7,
+    "empty_diagnostic_responses": 1,
+    "address_observations": 7,
+    "independent_addresses": 1
+  },
+  "diagnostics": [
+    {
+      "label": "known-sid-first-page",
+      "code": 0,
+      "total": 0,
+      "data_is_empty": true
+    }
+  ],
+  "source_business_attempts": 8,
+  "imported_read_count": 0
+}

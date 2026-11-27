@@ -1,0 +1,271 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditProductGlobalAttribute",
+  "source_sha256": "d335fd350d7b377606e0c48c40e80de335dc8967406fc0af9d7a9dde01ea6a76",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "private_receipts_and_readback": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "automatic-write-retry",
+    "delete-test-attribute"
+  ],
+  "samples": [
+    {
+      "label": "create",
+      "request": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01"
+          },
+          {
+            "attr_value": "示例值03"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[create]",
+      "fixture": "edit_product_global_attribute-create.json",
+      "sha256": "5ee450eef949d7149bde8f39f084639bb5a0487a8f0eb3c4dcb7358a46d6d063"
+    },
+    {
+      "label": "duplicate",
+      "request": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01"
+          },
+          {
+            "attr_value": "示例值03"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[duplicate]",
+      "fixture": "edit_product_global_attribute-duplicate.json",
+      "sha256": "c27e8bcd05874b9be0782d15d1ba246dcab5d9e14d08d6f9fa9b0ef9843da668"
+    },
+    {
+      "label": "rename-parent",
+      "request": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值01",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          }
+        ],
+        "pa_id": 8701
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[rename-parent]",
+      "fixture": "edit_product_global_attribute-rename-parent.json",
+      "sha256": "b966797bc491585c774307d65c265674b307ab5b69e652cac4e8a399ff617678"
+    },
+    {
+      "label": "rename-value",
+      "request": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值02",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          }
+        ],
+        "pa_id": 8701
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[rename-value]",
+      "fixture": "edit_product_global_attribute-rename-value.json",
+      "sha256": "b966797bc491585c774307d65c265674b307ab5b69e652cac4e8a399ff617678"
+    },
+    {
+      "label": "append",
+      "request": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值02",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          },
+          {
+            "attr_value": "示例值04"
+          }
+        ],
+        "pa_id": 8701
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[append]",
+      "fixture": "edit_product_global_attribute-append.json",
+      "sha256": "2a23509088121a5d852fe9f4fd1e9c70cde6c8df0271ef7855811920964346b2"
+    },
+    {
+      "label": "restore",
+      "request": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          },
+          {
+            "attr_value": "示例值04",
+            "pai_id": 8713
+          }
+        ],
+        "pa_id": 8701
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductGlobalAttribute[restore]",
+      "fixture": "edit_product_global_attribute-restore.json",
+      "sha256": "b966797bc491585c774307d65c265674b307ab5b69e652cac4e8a399ff617678"
+    }
+  ],
+  "targets": [
+    {
+      "label": "create",
+      "arguments": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01"
+          },
+          {
+            "attr_value": "示例值03"
+          }
+        ]
+      }
+    },
+    {
+      "label": "duplicate",
+      "arguments": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01"
+          },
+          {
+            "attr_value": "示例值03"
+          }
+        ]
+      }
+    },
+    {
+      "label": "rename-parent",
+      "arguments": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值01",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          }
+        ],
+        "pa_id": 8701
+      }
+    },
+    {
+      "label": "rename-value",
+      "arguments": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值02",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          }
+        ],
+        "pa_id": 8701
+      }
+    },
+    {
+      "label": "append",
+      "arguments": {
+        "attr_name": "示例属性02",
+        "attr_values": [
+          {
+            "attr_value": "示例值02",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          },
+          {
+            "attr_value": "示例值04"
+          }
+        ],
+        "pa_id": 8701
+      }
+    },
+    {
+      "label": "restore",
+      "arguments": {
+        "attr_name": "示例属性01",
+        "attr_values": [
+          {
+            "attr_value": "示例值01",
+            "pai_id": 8711
+          },
+          {
+            "attr_value": "示例值03",
+            "pai_id": 8712
+          },
+          {
+            "attr_value": "示例值04",
+            "pai_id": 8713
+          }
+        ],
+        "pa_id": 8701
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 5,
+    "expected_business_rejections": 1,
+    "list_successes": 2,
+    "null_successes": 3,
+    "distinct_created_values": 3
+  },
+  "diagnostics": [],
+  "source_business_attempts": 16,
+  "imported_read_count": 6
+}

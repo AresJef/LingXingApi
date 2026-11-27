@@ -1,0 +1,67 @@
+{
+  "source": "local_raw",
+  "endpoint": "purchase.PurchasePlans",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "plan_sn": "PP991126003",
+        "product_name": "SDK-DEMO-PLAN-SKU",
+        "sku": "SDK-DEMO-PLAN-SKU",
+        "fnsku": "",
+        "pic_url": "",
+        "supplier_id": 0,
+        "status": 2,
+        "is_urgent": 0,
+        "sid": 0,
+        "expect_arrive_time": "2026-12-07",
+        "remark": "SDK-TEST-PURCHASE-PLAN-R2",
+        "item_purchase_remark": "",
+        "quantity_plan": 3,
+        "product_id": 800001,
+        "group_id": 810002,
+        "cg_uid": 0,
+        "cg_box_pcs": 0,
+        "is_combo": 0,
+        "is_aux": 0,
+        "spu": "",
+        "spu_name": "",
+        "attribute": [],
+        "creator_uid": 820001,
+        "wid": 0,
+        "warehouse_name": "",
+        "purchaser_id": 0,
+        "gmt_modified": "2026-11-26 20:40:57",
+        "purchase_mark": 0,
+        "status_text": "待采购",
+        "supplier_name": "",
+        "cg_opt_username": "",
+        "creator_real_name": "示例员工01",
+        "perm_username": [],
+        "audit_uids": [],
+        "update_time": "2026-11-26 20:40:57",
+        "file": [],
+        "plan_remark": "SDK-TEST-PURCHASE-PLAN-R4",
+        "ppg_sn": "PPG991126002",
+        "create_time": "2026-11-26 20:40:48",
+        "msku": [],
+        "seller_name": "",
+        "marketplace": "",
+        "purchaser_name": "",
+        "purchase_mark_text": "",
+        "is_related_process_plan": 0,
+        "custom_fields": [],
+        "list": [
+          {
+            "custom_fields": []
+          }
+        ]
+      }
+    ],
+    "total": 1
+  }
+}

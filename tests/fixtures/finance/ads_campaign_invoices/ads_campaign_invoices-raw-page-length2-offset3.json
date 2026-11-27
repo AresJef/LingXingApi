@@ -1,0 +1,50 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsCampaignInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "items": [
+          "202-MG-676-0Z-UMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3256428P6JB49",
+        "campaign_name": "MG-676-0Z-囕遞-BZB-0v 49.7.06-",
+        "campaign_id": "00597228325307",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.5,
+        "cost_per_unit": 1.5,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5LJHY3P2R",
+          "Z5LDJ7XIW2",
+          "Z5ARUE23SG"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "3256428P6JB49",
+        "campaign_name": "MG-636 639-WZ-BWCI-0 49.7.47-",
+        "campaign_id": "002167394045018",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 2.42,
+        "cost_per_unit": 0.81,
+        "other_allocation_fee": 0.0
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 150
+  }
+}

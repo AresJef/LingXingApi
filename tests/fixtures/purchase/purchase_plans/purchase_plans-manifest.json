@@ -1,0 +1,1111 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.PurchasePlans",
+  "source_sha256": "84c8b2585399c5d4630f599e63ad6622fab040148f31547de300519bdd1e9872",
+  "checks": {
+    "source_and_wire": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-network-requests"
+  ],
+  "samples": [
+    {
+      "label": "single-c01-single-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-c01-single-read",
+      "fixture": "purchase_plans-single-c01-single-read.json",
+      "sha256": "509ed8b4881ebe26c217b5b836eec2afb93271165d31e3ba4e275a6f9752fd3f"
+    },
+    {
+      "label": "single-q-before-edits",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-before-edits",
+      "fixture": "purchase_plans-single-q-before-edits.json",
+      "sha256": "509ed8b4881ebe26c217b5b836eec2afb93271165d31e3ba4e275a6f9752fd3f"
+    },
+    {
+      "label": "single-r01-single-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-r01-single-read",
+      "fixture": "purchase_plans-single-r01-single-read.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-r05-clear-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-r05-clear-read",
+      "fixture": "purchase_plans-single-r05-clear-read.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-default",
+      "request": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-default",
+      "fixture": "purchase_plans-single-q-default.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-first",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 0,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-first",
+      "fixture": "purchase_plans-single-q-first.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-next",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-next",
+      "fixture": "purchase_plans-single-q-next.json",
+      "sha256": "beb73dca2ea26d33158ac562782d0d43a2617be2a414d18bd2bdedf1f0fbefcf"
+    },
+    {
+      "label": "single-q-tail",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-tail",
+      "fixture": "purchase_plans-single-q-tail.json",
+      "sha256": "beb73dca2ea26d33158ac562782d0d43a2617be2a414d18bd2bdedf1f0fbefcf"
+    },
+    {
+      "label": "single-q-pending",
+      "request": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          2
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-pending",
+      "fixture": "purchase_plans-single-q-pending.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-not-completed",
+      "request": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -2
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-not-completed",
+      "fixture": "purchase_plans-single-q-not-completed.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "single-q-not-cancelled",
+      "request": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3,
+          124
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-not-cancelled",
+      "fixture": "purchase_plans-single-q-not-cancelled.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "single-q-combo-no",
+      "request": {
+        "end_date": "2026-11-26",
+        "is_combo": 0,
+        "is_related_process_plan": 0,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-combo-no",
+      "fixture": "purchase_plans-single-q-combo-no.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-combo-yes",
+      "request": {
+        "end_date": "2026-11-26",
+        "is_combo": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-combo-yes",
+      "fixture": "purchase_plans-single-q-combo-yes.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "single-q-process-yes",
+      "request": {
+        "end_date": "2026-11-26",
+        "is_related_process_plan": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-process-yes",
+      "fixture": "purchase_plans-single-q-process-yes.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "single-q-sid-zero",
+      "request": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "sids": [
+          0
+        ],
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-sid-zero",
+      "fixture": "purchase_plans-single-q-sid-zero.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-update",
+      "request": {
+        "end_date": "2026-11-26 23:59:59",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "update_time",
+        "start_date": "2026-11-26 00:00:00"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-update",
+      "fixture": "purchase_plans-single-q-update.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-q-arrival",
+      "request": {
+        "end_date": "2026-12-07",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-06"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-arrival",
+      "fixture": "purchase_plans-single-q-arrival.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "single-q-501",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 501,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-501",
+      "fixture": "purchase_plans-single-q-501.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-x01-single-before",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-x01-single-before",
+      "fixture": "purchase_plans-single-x01-single-before.json",
+      "sha256": "dcf410e3674299b0a0e213fb8e115643e0bfd83443f6df458b2e160094c62bd2"
+    },
+    {
+      "label": "single-x01-single-after",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-x01-single-after",
+      "fixture": "purchase_plans-single-x01-single-after.json",
+      "sha256": "c0a0421adb31188bbde69b93e44a9536e5743cfc1a91974cc59e2e88c17649d1"
+    },
+    {
+      "label": "single-q-cancelled-negative",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-cancelled-negative",
+      "fixture": "purchase_plans-single-q-cancelled-negative.json",
+      "sha256": "c0a0421adb31188bbde69b93e44a9536e5743cfc1a91974cc59e2e88c17649d1"
+    },
+    {
+      "label": "single-q-cancelled-positive",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          124
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-q-cancelled-positive",
+      "fixture": "purchase_plans-single-q-cancelled-positive.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    },
+    {
+      "label": "batch-c02-batch-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-c02-batch-read",
+      "fixture": "purchase_plans-batch-c02-batch-read.json",
+      "sha256": "5c6e5c2700f2e39a5cd95d5b26c2614e8f8fbd35e89c25252e82656570975266"
+    },
+    {
+      "label": "batch-q-before-edits",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-before-edits",
+      "fixture": "purchase_plans-batch-q-before-edits.json",
+      "sha256": "5c6e5c2700f2e39a5cd95d5b26c2614e8f8fbd35e89c25252e82656570975266"
+    },
+    {
+      "label": "batch-r02-multi-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r02-multi-read",
+      "fixture": "purchase_plans-batch-r02-multi-read.json",
+      "sha256": "e8a9aa6603aa0682567b5792a6ecd20cf49d7fa143e6d0bde1da92e89c87746d"
+    },
+    {
+      "label": "batch-r03-batch-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r03-batch-read",
+      "fixture": "purchase_plans-batch-r03-batch-read.json",
+      "sha256": "807329e65a30ebf775e78dde83ef63c8301917072cae303a32c322d7dfe87040"
+    },
+    {
+      "label": "batch-r04-both-read",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r04-both-read",
+      "fixture": "purchase_plans-batch-r04-both-read.json",
+      "sha256": "3933901746670550297032c0fdf318c6893b9a5a6126369d566175487b8bef17"
+    },
+    {
+      "label": "batch-q-arrival-first",
+      "request": {
+        "end_date": "2026-12-06",
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-06"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-arrival-first",
+      "fixture": "purchase_plans-batch-q-arrival-first.json",
+      "sha256": "6e5c1516413a9fe8d79a23656a3bf6a436a00f95aebc202894bdadb32ec1ef6a"
+    },
+    {
+      "label": "batch-q-arrival-second",
+      "request": {
+        "end_date": "2026-12-07",
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-07"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-arrival-second",
+      "fixture": "purchase_plans-batch-q-arrival-second.json",
+      "sha256": "a7578210b3ea3bbb3f5731541566cca008cd856342b52945e2e1f5e8c0102bb9"
+    },
+    {
+      "label": "batch-q-first",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 0,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-first",
+      "fixture": "purchase_plans-batch-q-first.json",
+      "sha256": "a736759f4677deb9a40546091fde9cb337df00c6638fa71f13efa2698fbb53e7"
+    },
+    {
+      "label": "batch-q-next",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-next",
+      "fixture": "purchase_plans-batch-q-next.json",
+      "sha256": "12663f428a8d5911d9a77753a07ed3b786c0e1a301fa3299c484c7b4d8d474c4"
+    },
+    {
+      "label": "batch-x02-batch-before",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-x02-batch-before",
+      "fixture": "purchase_plans-batch-x02-batch-before.json",
+      "sha256": "3933901746670550297032c0fdf318c6893b9a5a6126369d566175487b8bef17"
+    },
+    {
+      "label": "batch-x02-batch-after",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-x02-batch-after",
+      "fixture": "purchase_plans-batch-x02-batch-after.json",
+      "sha256": "fd7bec784a00b0ed00c4dd2264359b911aea41a56064e4f9e08d1ce63d380f31"
+    },
+    {
+      "label": "batch-q-cancelled-negative",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-cancelled-negative",
+      "fixture": "purchase_plans-batch-q-cancelled-negative.json",
+      "sha256": "fd7bec784a00b0ed00c4dd2264359b911aea41a56064e4f9e08d1ce63d380f31"
+    },
+    {
+      "label": "batch-q-cancelled-positive",
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          124
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-q-cancelled-positive",
+      "fixture": "purchase_plans-batch-q-cancelled-positive.json",
+      "sha256": "9c457d18be1f17664a93f793b5427f7ba78351adde98038427d558e122033c2e"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single-c01-single-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-before-edits",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-r01-single-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-r05-clear-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-default",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-first",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 0,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-next",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-tail",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-pending",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "single-q-not-completed",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -2
+        ]
+      }
+    },
+    {
+      "label": "single-q-not-cancelled",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3,
+          124
+        ]
+      }
+    },
+    {
+      "label": "single-q-combo-no",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "is_combo": 0,
+        "is_related_process_plan": 0,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-combo-yes",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "is_combo": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-process-yes",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "is_related_process_plan": 1,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-sid-zero",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "sids": [
+          0
+        ],
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-update",
+      "arguments": {
+        "end_date": "2026-11-26 23:59:59",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "update_time",
+        "start_date": "2026-11-26 00:00:00"
+      }
+    },
+    {
+      "label": "single-q-arrival",
+      "arguments": {
+        "end_date": "2026-12-07",
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-06"
+      }
+    },
+    {
+      "label": "single-q-501",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 501,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-x01-single-before",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-x01-single-after",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "single-q-cancelled-negative",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3
+        ]
+      }
+    },
+    {
+      "label": "single-q-cancelled-positive",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126001"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          124
+        ]
+      }
+    },
+    {
+      "label": "batch-c02-batch-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-q-before-edits",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-r02-multi-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-r03-batch-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-r04-both-read",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-q-arrival-first",
+      "arguments": {
+        "end_date": "2026-12-06",
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-06"
+      }
+    },
+    {
+      "label": "batch-q-arrival-second",
+      "arguments": {
+        "end_date": "2026-12-07",
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "expect_arrive_time",
+        "start_date": "2026-12-07"
+      }
+    },
+    {
+      "label": "batch-q-first",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 0,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-q-next",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 1,
+        "offset": 1,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-x02-batch-before",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-x02-batch-after",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26"
+      }
+    },
+    {
+      "label": "batch-q-cancelled-negative",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          -3
+        ]
+      }
+    },
+    {
+      "label": "batch-q-cancelled-positive",
+      "arguments": {
+        "end_date": "2026-11-26",
+        "length": 20,
+        "plan_sns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "search_field_time": "creator_time",
+        "start_date": "2026-11-26",
+        "status": [
+          124
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "samples": 35
+  },
+  "diagnostics": [],
+  "source_business_attempts": 0,
+  "imported_read_count": 35
+}

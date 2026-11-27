@@ -1,6 +1,7 @@
 """六个 SP 实体严格契约；显式空状态仅核对外层，不豁免任何响应字段。"""
 from __future__ import annotations
 
+from response_contract import _Model
 from copy import deepcopy
 import re
 from pydantic import ValidationError
@@ -11,7 +12,7 @@ MODELS = {"ads." + name: getattr(schema, name) for name in (
     "SpAdGroups", "SpProducts", "SpKeywords", "SpTargets", "SpNegativeKeywords", "SpNegativeTargets")}
 
 
-def validate_sp_entity_response(raw, model, *, scenario: str | None = None):
+def validate_sp_entity_response(raw: object, model: type[_Model], *, scenario: str | None = None) -> _Model:
     if model not in MODELS.values():
         raise ContractError("input_error", ["未登记的 SP 实体 Schema"])
     if model in (schema.SpNegativeKeywords, schema.SpNegativeTargets):

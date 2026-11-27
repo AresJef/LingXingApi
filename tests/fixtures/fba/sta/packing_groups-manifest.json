@@ -1,0 +1,276 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.PackingGroups",
+  "source_sha256": "8344076379eee5b09d3c1adee57ccc273a3bde861e023fa410ffdd2fc01f4aa4",
+  "checks": {
+    "known-01-active": {
+      "status": "proved"
+    },
+    "known-02-active": {
+      "status": "proved"
+    },
+    "known-03-voided": {
+      "status": "proved"
+    },
+    "known-04-shipped": {
+      "status": "proved"
+    },
+    "known-05-shipped": {
+      "status": "proved"
+    },
+    "known-06-active": {
+      "status": "proved"
+    },
+    "known-07-shipped": {
+      "status": "proved"
+    },
+    "known-08-active": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "control_stability": {
+      "status": "proved"
+    },
+    "observed_empty_scope": {
+      "status": "proved"
+    },
+    "nonempty_supplement": {
+      "status": "proved"
+    },
+    "mismatched-sid": {
+      "status": "proved"
+    },
+    "sid-zero": {
+      "status": "proved"
+    },
+    "unknown-plan": {
+      "status": "proved"
+    },
+    "malformed-plan": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "known-01-active",
+    "end_reference": "control-end"
+  },
+  "planned_requests": 13,
+  "not_run": [
+    "multiple-packing-groups",
+    "multiple-group-items",
+    "nonempty-expiration"
+  ],
+  "samples": [
+    {
+      "label": "known-01-active",
+      "request": {
+        "inboundPlanId": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-01-active.json",
+      "sha256": "02b97334a238ec209ae1ed5e0ba5307c2b96c9ff4a779b826c022cc0ce0481f7"
+    },
+    {
+      "label": "known-02-active",
+      "request": {
+        "inboundPlanId": "wf000a0000-aaa0-0000-0a00-0000aa00a0bb",
+        "sid": 10077
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-02-active.json",
+      "sha256": "9d65b4bf2e4fe3f98e69e5222aca53b3a7c6e64643fdc5f00b11f546849a5ea9"
+    },
+    {
+      "label": "known-03-voided",
+      "request": {
+        "inboundPlanId": "wfaa0a00a0-aa0a-0a00-00a0-aa0a0a0a0018",
+        "sid": 10017
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-03-voided.json",
+      "sha256": "20fe5c511fee0a8accab512126c53a297c21a0103931eb2e10052658089e45b3"
+    },
+    {
+      "label": "known-04-shipped",
+      "request": {
+        "inboundPlanId": "wfa00000a0-a000-0000-0000-aaa0000aa02e",
+        "sid": 1131
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-04-shipped.json",
+      "sha256": "6e7da761e4512839582a5e4f10a374c8d14f4279e222bcaa0732fb950cac02e4"
+    },
+    {
+      "label": "known-05-shipped",
+      "request": {
+        "inboundPlanId": "wfa0000aa0-a000-00a0-a0a0-aa0aaaaa0ab3",
+        "sid": 10058
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-05-shipped.json",
+      "sha256": "d47645046ef7ab4e18ab523ccd881c269a47c0c537b6300dc28758d7d927fe87"
+    },
+    {
+      "label": "known-06-active",
+      "request": {
+        "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+        "sid": 1136
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-06-active.json",
+      "sha256": "909102dac3740d4c2e040217118db4ea243d4c5d9d90ade69bad4cdf594f9d81"
+    },
+    {
+      "label": "known-07-shipped",
+      "request": {
+        "inboundPlanId": "wfaa00000a-0aa0-00aa-a000-0a00a00aaa19",
+        "sid": 10016
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-07-shipped.json",
+      "sha256": "094d5e3fa84e9bbaab9c8fce373f349c432a56297f6f9e9b0ac47ccc5aee7ebb"
+    },
+    {
+      "label": "known-08-active",
+      "request": {
+        "inboundPlanId": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+        "sid": 1131
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-known-08-active.json",
+      "sha256": "35ad1d638c5d100f67d612f34c1a64a62bad77095ca38ab3c5ebc3b2a4e06435"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "inboundPlanId": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty-packing-groups",
+      "fixture": "packing_groups-control-end.json",
+      "sha256": "86da32071b9f82f002ad4564f97c842b4c2ad1ce5b374b59a7cf83bee74fff4c"
+    },
+    {
+      "label": "coverage-nonempty-group",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "packing_groups-coverage-nonempty-group.json",
+      "sha256": "4bdcd642cf41420e169c36180490896ccdd592879898cd29511a520ca1692f4d"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-01-active",
+      "sid": 1193,
+      "inbound_plan_id": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-02-active",
+      "sid": 10077,
+      "inbound_plan_id": "wf000a0000-aaa0-0000-0a00-0000aa00a0bb",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-03-voided",
+      "sid": 10017,
+      "inbound_plan_id": "wfaa0a00a0-aa0a-0a00-00a0-aa0a0a0a0018",
+      "status": "VOIDED"
+    },
+    {
+      "label": "known-04-shipped",
+      "sid": 1131,
+      "inbound_plan_id": "wfa00000a0-a000-0000-0000-aaa0000aa02e",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-05-shipped",
+      "sid": 10058,
+      "inbound_plan_id": "wfa0000aa0-a000-00a0-a0a0-aa0aaaaa0ab3",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-06-active",
+      "sid": 1136,
+      "inbound_plan_id": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-07-shipped",
+      "sid": 10016,
+      "inbound_plan_id": "wfaa00000a-0aa0-00aa-a000-0a00a00aaa19",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-08-active",
+      "sid": 1131,
+      "inbound_plan_id": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+      "status": "ACTIVE"
+    }
+  ],
+  "coverage": {
+    "empty_groups": true,
+    "nonempty_groups": true,
+    "multiple_groups": false,
+    "multiple_items": false,
+    "nonempty_expiration": false
+  },
+  "diagnostics": [
+    {
+      "label": "mismatched-sid",
+      "code": 0,
+      "message": "操作成功",
+      "empty_groups": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "sid-zero",
+      "code": 0,
+      "message": "操作成功",
+      "empty_groups": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "unknown-plan",
+      "code": 0,
+      "message": "操作成功",
+      "empty_groups": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "malformed-plan",
+      "code": 0,
+      "message": "操作成功",
+      "empty_groups": true,
+      "errors_is_null": true
+    }
+  ],
+  "fba_supplemental_source_sha256": "7394046e06b8e90068f5056df5b16df7e8dad309c23cff47cdf1e1c5728ea134"
+}

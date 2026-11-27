@@ -1,0 +1,39 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.ProductGlobalAttributes",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": {
+      "total": 2,
+      "list": [
+        {
+          "pa_id": 8102,
+          "attr_name": "示例属性02",
+          "attr_code": "",
+          "create_time": "2025-08-04 13:43:42",
+          "item_list": [
+            {
+              "pai_id": 8206,
+              "pa_id": 8102,
+              "attr_value": "示例属性值06",
+              "attr_val_code": "",
+              "create_time": "2025-08-04 13:43:42"
+            },
+            {
+              "pai_id": 8207,
+              "pa_id": 8102,
+              "attr_value": "示例属性值07",
+              "attr_val_code": "",
+              "create_time": "2025-08-04 13:43:42"
+            }
+          ]
+        }
+      ]
+    },
+    "total": 0
+  }
+}

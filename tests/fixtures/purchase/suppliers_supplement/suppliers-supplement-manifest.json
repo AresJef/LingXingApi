@@ -1,0 +1,105 @@
+{
+  "format": "api-fixtures-v1",
+  "endpoint": "purchase.Suppliers",
+  "samples": [
+    {
+      "label": "contact-and-address-read",
+      "fixture": "suppliers-supplement-contact-and-address-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "000136fe5ba30035a432b1778f8b6f6c37161f036f4d4d8be9522ae66345340b"
+    },
+    {
+      "label": "monthly-settlement-with-description-read",
+      "fixture": "suppliers-supplement-monthly-settlement-with-description-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "bd764c7d8d52063628f7eeb8475e8ba893e4ab18e1b21b9fc7cd4fc5920c742a"
+    },
+    {
+      "label": "prepay-percent-string-read",
+      "fixture": "suppliers-supplement-prepay-percent-string-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "3a443198537acc5e758d89a81cd11094ab384293bdff047844e80d0e5bb72430"
+    },
+    {
+      "label": "prepay-zero-credit-placeholder-read",
+      "fixture": "suppliers-supplement-prepay-zero-credit-placeholder-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "dd1e3ebfba27a2e34985c55b78e59231b11e38c8a9828eef8fdf7c9062fbe9d1"
+    },
+    {
+      "label": "associate-two-staff-read",
+      "fixture": "suppliers-supplement-associate-two-staff-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "6214333786f98681a1254143c96189ce759bc27a0a90a658f506b7265ab87b78"
+    },
+    {
+      "label": "account-add-resumed-read",
+      "fixture": "suppliers-supplement-account-add-resumed-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "9f9c717c8149dacb3d8b4d09e76ccc37a8c6288f3a06942255d019feafbb5691"
+    },
+    {
+      "label": "account-update-and-add-second-read",
+      "fixture": "suppliers-supplement-account-update-and-add-second-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "93769fa3c513b3d67b3f0112f343a1cc10780f7db455b48e445d86fb023d0555"
+    },
+    {
+      "label": "account-omitted-read",
+      "fixture": "suppliers-supplement-account-omitted-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "93769fa3c513b3d67b3f0112f343a1cc10780f7db455b48e445d86fb023d0555"
+    },
+    {
+      "label": "legacy-and-nonempty-accounts-read",
+      "fixture": "suppliers-supplement-legacy-and-nonempty-accounts-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "93769fa3c513b3d67b3f0112f343a1cc10780f7db455b48e445d86fb023d0555"
+    },
+    {
+      "label": "supplement-two-new-accounts-read",
+      "fixture": "suppliers-supplement-supplement-two-new-accounts-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "4d91eb4e6ed742bbaeb2a402bebf78e5dbd5fea429e6644c382d29ac2a7227bb"
+    },
+    {
+      "label": "supplement-switch-default-and-disable-read",
+      "fixture": "suppliers-supplement-supplement-switch-default-and-disable-read.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "972f9e034092f355f0c03c093994d29d404dd6c6ffbf855a2fe341f75cddaae8"
+    },
+    {
+      "label": "supplement-final",
+      "fixture": "suppliers-supplement-supplement-final.json",
+      "request": {
+        "length": 1000
+      },
+      "sha256": "c80f40a0d300356a3638acbd9a82eac2cfc401750a177b857c9179fd9287ae70"
+    }
+  ],
+  "source": "local_raw",
+  "source_sha256": "5342492137bfc58d795a958c425a82e61f6b944f84dc39aed9311f352306032c",
+  "survey_sha256": "96f92d5f076df01d14e78b4eeaf1380b6be508a3bdce186d8911476c3ee54c52"
+}

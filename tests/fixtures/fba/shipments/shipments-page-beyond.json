@@ -1,0 +1,15 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.Shipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-0000000000A1",
+    "response_time": "2001-05-07 16:37:00",
+    "data": {
+      "list": []
+    },
+    "total": 4
+  }
+}

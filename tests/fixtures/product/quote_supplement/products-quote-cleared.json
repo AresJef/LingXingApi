@@ -1,0 +1,74 @@
+{
+  "endpoint": "product.Products",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "id": 806841,
+        "cid": 0,
+        "bid": 0,
+        "sku": "DEMO-QUOTE-2801",
+        "sku_identifier": "",
+        "product_name": "示例报价商品2066",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "0.0000",
+        "status": 1,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1795694332,
+        "update_time": 1795694342,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "",
+        "category_name": "",
+        "status_text": "在售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "940002",
+            "name": "940002",
+            "qc_image": [],
+            "qc_attachment": [],
+            "template_item": []
+          }
+        },
+        "br_invoice_list": [],
+        "custom_fields": [],
+        "global_tags": []
+      }
+    ],
+    "total": 1
+  }
+}

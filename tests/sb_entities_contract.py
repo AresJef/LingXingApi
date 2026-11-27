@@ -1,6 +1,8 @@
 """SB 严格契约；仅在用户批准的接口与路径移除检查视图中的字段。"""
 from __future__ import annotations
 
+from pydantic import BaseModel
+from response_contract import _Model
 from copy import deepcopy
 from pydantic import ValidationError
 from lingxingapi.ads import schema
@@ -28,7 +30,7 @@ CREATIVE_DEFAULT_FIELDS = {
 }
 
 
-def validate_creatives(raw):
+def validate_creatives(raw: object) -> schema.SbCreatives:
     """直接解析原检查视图；精确豁免获准的缺键/空元素覆盖，不填充或改写原文。"""
     try:
         parsed = schema.SbCreatives.model_validate(deepcopy(raw))
@@ -41,7 +43,7 @@ def validate_creatives(raw):
         raise ContractError("difference", ["SB创意不是成功业务响应"])
     allowed = set()
 
-    def empty_list(value, input_path, output_path):
+    def empty_list(value: object, input_path: str, output_path: str) -> None:
         if type(value) is list and not value:
             for path in (input_path, output_path):
                 allowed.add(path + ": 覆盖不足，空列表无法观察元素结构")
@@ -83,7 +85,7 @@ def validate_creatives(raw):
     return parsed
 
 
-def checking_view(raw, model):
+def checking_view(raw: object, model: type[BaseModel]) -> object:
     """完整raw/pass不变；获准字段的所有值都忽略，其他结构仍交给严格契约。"""
     view = deepcopy(raw)
     if type(view) is not dict or type(view.get("data")) is not list:
@@ -93,6 +95,8 @@ def checking_view(raw, model):
             continue
         for key in IGNORED_ROW_FIELDS.get(model, ()):
             row.pop(key, None)
+        if model is schema.SbCampaigns:
+            row.setdefault("bidding", None)  # 仅旧原文缺少该可省略字段时补核验视图。
         if model is schema.SbCreatives and type(creative := row.get("creative")) is dict:
             creative.pop("brandLogoCrop", None)
             creative.pop("customImageCrop", None)
@@ -103,7 +107,7 @@ def checking_view(raw, model):
     return view
 
 
-def validate_sb_entity_response(raw, model, *, scenario: str | None = None):
+def validate_sb_entity_response(raw: object, model: type[_Model], *, scenario: str | None = None) -> _Model:
     if model not in MODELS.values():
         raise ContractError("input_error", ["未登记的 SB Schema"])
     raw = checking_view(raw, model)

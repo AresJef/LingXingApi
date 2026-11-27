@@ -1,0 +1,44 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentDeliveryAddress",
+  "source_sha256": "43cbe69e0e2758dcd55da577b1aeede6ef98e22cbebeba946b30ad8e41736251",
+  "checks": {
+    "known-shipment-address": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "other-shipment-records",
+    "real-null-or-missing-address-fields"
+  ],
+  "samples": [
+    {
+      "label": "known-shipment-address",
+      "request": {
+        "id": 200059
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_delivery_address-known-shipment-address.json",
+      "sha256": "2b294ebb1617264c502890f6da79a2d25ca0d0c103f0e331db299c5093c5e1df"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-shipment-address",
+      "id": 200059
+    }
+  ],
+  "coverage": {
+    "successful_responses": 1,
+    "address_objects": 1
+  },
+  "diagnostics": [],
+  "source_business_attempts": 1,
+  "imported_read_count": 0
+}

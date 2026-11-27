@@ -1,0 +1,56 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerValuation",
+  "response": {
+    "code": 0,
+    "msg": "操作成功",
+    "data": {
+      "current": 1,
+      "total": 1,
+      "pages": 1,
+      "size": 200,
+      "records": [
+        {
+          "business_type_desc": "订单发货-FBA亚马逊销售订单",
+          "reason": "",
+          "balance_logistics_amount": "0.00",
+          "balance_purchase_unit_price": "70.1700",
+          "cost_source": "源单成本",
+          "change_quantity": -1,
+          "data_version": "1794153688166",
+          "change_logistics_amount": "0.00",
+          "change_other_amount": "0.00",
+          "wh_name": "000-AA示例例",
+          "sales_platform": "amazon.de",
+          "change_logistics_unit_price": "0.0000",
+          "change_purchase_unit_price": "70.1700",
+          "business_type": "202",
+          "balance_purchase_amount": "842.04",
+          "change_purchase_amount": "-70.17",
+          "origin_account": "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z",
+          "sku": "AA-AA-00-0A0B",
+          "msku": "AA-AA-00-0A0B",
+          "settlement_date": "2026-10-21",
+          "disposition_type": "可用",
+          "unique_key": "0000000aaa0a00000000a0a000000aa0_1",
+          "business_number": "000-0000000-0000154",
+          "balance_other_amount": "0.00",
+          "serial_number": "00000000A0005V",
+          "shop_name": "000-AC",
+          "balance_quantity": 12,
+          "change_other_unit_price": "0.000000",
+          "stream_date": "2026-10-12",
+          "source_data_time": "2026-11-09 00:19:25",
+          "balance_logistics_unit_price": "0.0000",
+          "balance_other_unit_price": "0.0000"
+        }
+      ],
+      "orders": [],
+      "hit_count": false,
+      "optimize_count_sql": true,
+      "search_count": true
+    },
+    "traceId": "000a0000-aaa0-0a0a-a0aa-00aaa0aa00aa.0000000000001",
+    "success": true
+  }
+}

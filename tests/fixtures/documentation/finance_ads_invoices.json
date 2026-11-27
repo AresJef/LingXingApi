@@ -1,0 +1,31 @@
+{
+  "public_output": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "00000000-0000-0000-0000-000000000001",
+    "response_time": "2026-11-10 00:00:00",
+    "response_count": 200,
+    "total_count": 1523,
+    "data": [
+      {
+        "invoice_id": "1111111A1AA11",
+        "sid": 10001,
+        "seller_name": "示例店铺-001",
+        "country": "英国",
+        "invoice_status": "PAID_IN_FULL",
+        "payment_method": "UNIFIED_BILLING",
+        "invoice_date": "2026-09-30",
+        "billing_start_date": "2026-09-30",
+        "billing_end_date": "2026-09-30",
+        "currency_symbol": "￡",
+        "cost_amt": 520.1,
+        "tax_amt": 103.74,
+        "other_allocation_amt": -1.42,
+        "invoice_amt": 622.42
+      }
+    ]
+  },
+  "response_count": 200,
+  "total_count": 1523
+}

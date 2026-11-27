@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pydantic import BaseModel
 from copy import deepcopy
 from typing import get_args
 
@@ -43,7 +44,7 @@ FIELDS = (
 )
 
 
-def response(model):
+def response(model: type[BaseModel]) -> dict[str, object]:
     row = {
         "profile_id": 1,
         "campaign_id": 2,
@@ -86,8 +87,8 @@ def response(model):
 @pytest.mark.parametrize("model", MODELS)
 @pytest.mark.parametrize("wire,name,kind,description,zero", FIELDS)
 def test_approved_fields_have_exact_names_converter_alias_and_required_no_default(
-    model, wire, name, kind, description, zero
-):
+    model: type[BaseModel], wire: str, name: str, kind: type[object], description: str, zero: float | int
+) -> None:
     row_model = get_args(model.model_fields["data"].annotation)[0]
     field = row_model.model_fields[name]
     assert (
@@ -95,7 +96,8 @@ def test_approved_fields_have_exact_names_converter_alias_and_required_no_defaul
         and field.validation_alias == wire
         and field.is_required()
     )
-    assert field.description == description and field.examples == [zero]
+    assert field.description == f"{description} [原字段 '{wire}']"
+    assert field.examples == [zero]
     raw = response(model)
     parsed = validate_response(raw, model).data[0].model_dump()
     assert (
@@ -114,8 +116,8 @@ def test_approved_fields_have_exact_names_converter_alias_and_required_no_defaul
     "value", [0, 0.0, None, "", False, True, -2, 1.0, 1.5, "2", "2.5", "bad", [], {}]
 )
 def test_synthetic_inputs_follow_the_existing_shared_converter_without_raw_rewriting(
-    model, wire, name, kind, description, zero, value
-):
+    model: type[BaseModel], wire: str, name: str, kind: type[object], description: str, zero: float | int, value: object
+) -> None:
     raw = response(model)
     raw["data"][0][wire] = deepcopy(value)
     before = deepcopy(raw)
@@ -134,8 +136,8 @@ def test_synthetic_inputs_follow_the_existing_shared_converter_without_raw_rewri
 
 @pytest.mark.parametrize("model", MODELS)
 def test_strict_contract_accepts_synthetic_null_zero_conversion_but_no_unapproved_fields(
-    model,
-):
+    model: type[BaseModel],
+) -> None:
     raw = response(model)
     for wire, *_ in FIELDS:
         raw["data"][0][wire] = None

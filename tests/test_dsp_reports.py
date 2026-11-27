@@ -1,6 +1,7 @@
 """DSP 的官方文档契约与独立合成边界测试，不代表真实账号采集验收。"""
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 import asyncio
 from copy import deepcopy
 from contextlib import asynccontextmanager
@@ -229,7 +230,7 @@ DEFERRED_FIELDS = (
 )
 
 
-def test_dsp_existing_fields_parse_documentation_numeric_strings_without_changing_metrics():
+def test_dsp_existing_fields_parse_documentation_numeric_strings_without_changing_metrics() -> None:
     raw = deepcopy(DOCUMENTATION_RESPONSE)
     before = deepcopy(raw)
     parsed = schema.DspReports.model_validate(raw)
@@ -244,7 +245,11 @@ def test_dsp_existing_fields_parse_documentation_numeric_strings_without_changin
 
 @pytest.mark.parametrize("name, wire_type", EXISTING_CORE_FIELDS.items())
 @pytest.mark.parametrize("mode", ["missing", "null"])
-def test_dsp_existing_required_fields_keep_null_and_missing_rejection_separate(name, wire_type, mode):
+def test_dsp_existing_required_fields_keep_null_and_missing_rejection_separate(
+    name: str,
+    wire_type: tuple[str, type[object]],
+    mode: str,
+) -> None:
     wire, _ = wire_type
     raw = deepcopy(DOCUMENTATION_ROW)
     if mode == "missing":
@@ -255,13 +260,13 @@ def test_dsp_existing_required_fields_keep_null_and_missing_rejection_separate(n
         schema.DspReport.model_validate(raw)
 
 
-def test_dsp_existing_field_examples_are_complete_and_preserve_official_metrics():
+def test_dsp_existing_field_examples_are_complete_and_preserve_official_metrics() -> None:
     example = validate_field_examples(schema.DspReport)
     for name, (wire, output_type) in EXISTING_CORE_FIELDS.items():
         assert example[name] == output_type(DOCUMENTATION_ROW[wire])
 
 
-def test_dsp_date_validator_documents_supported_types_without_changing_parser():
+def test_dsp_date_validator_documents_supported_types_without_changing_parser() -> None:
     hints = get_type_hints(param.DspReports._validate_date)
     assert hints == {"v": str | datetime.date | datetime.datetime, "info": ValidationInfo, "return": str}
     assert param.DspReports._validate_date.__doc__
@@ -278,7 +283,10 @@ def test_dsp_date_validator_documents_supported_types_without_changing_parser():
     ("2026-09", "2026-09-01"),
     ("2026-09-31", "2026-09-30"),
 ])
-def test_dsp_advertiser_only_dates_use_existing_parser(value, expected):
+def test_dsp_advertiser_only_dates_use_existing_parser(
+    value: datetime.date | datetime.datetime | str,
+    expected: str,
+) -> None:
     raw = {"start_date": value, "end_date": value, "advertiser_id": 80000000000001}
     before = deepcopy(raw)
     parsed = param.DspReports.model_validate(raw)
@@ -295,7 +303,10 @@ def test_dsp_advertiser_only_dates_use_existing_parser(value, expected):
     ({"offset": 0, "length": 0}, {"offset": 0, "length": 0}),
     ({"offset": "2", "length": "20", "next_token": " NzI1 "}, {"offset": 2, "length": 20, "next_token": "NzI1"}),
 ])
-def test_dsp_advertiser_pagination_none_omission_zero_preservation_and_cursor(fields, expected):
+def test_dsp_advertiser_pagination_none_omission_zero_preservation_and_cursor(
+    fields: dict[str, int | str | None],
+    expected: dict[str, int | str],
+) -> None:
     args = {"start_date": "2022-10-05", "end_date": "2022-12-01", "advertiser_id": 80000000000001, **fields}
     assert param.DspReports.model_validate_params(args) == {
         "start_date": "2022-10-05", "end_date": "2022-12-01", "dsp_advertiser_id": 80000000000001, **expected,
@@ -311,7 +322,9 @@ def test_dsp_advertiser_pagination_none_omission_zero_preservation_and_cursor(fi
     {"advertiser_id": 1, "length": -1},
     {"advertiser_id": 1, "next_token": ""},
 ])
-def test_dsp_identifiers_and_pagination_reject_invalid_fields(fields):
+def test_dsp_identifiers_and_pagination_reject_invalid_fields(
+    fields: dict[str, float | int | list[object] | str | None],
+) -> None:
     with pytest.raises(ValidationError):
         param.DspReports.model_validate_params({"start_date": "2022-10-05", "end_date": "2022-12-01", **fields})
 
@@ -320,12 +333,12 @@ def test_dsp_identifiers_and_pagination_reject_invalid_fields(fields):
     ("2001-01-01", "2001-12-31"),
     ("2026-10-05", "2026-10-01"),
 ])
-def test_dsp_existing_parameter_does_not_add_local_range_or_order_restrictions(start, end):
+def test_dsp_existing_parameter_does_not_add_local_range_or_order_restrictions(start: str, end: str) -> None:
     parsed = param.DspReports.model_validate_params({"start_date": start, "end_date": end, "advertiser_id": 1})
     assert parsed["start_date"] == start and parsed["end_date"] == end
 
 
-def test_dsp_sdk_advertiser_only_and_cursor_use_public_request_path():
+def test_dsp_sdk_advertiser_only_and_cursor_use_public_request_path() -> None:
     signed = AsyncMock(return_value={"code": 0, "message": "success", "data": [], "total": 0, "next_token": ""})
     result = asyncio.run(AdsAPI.DspReports(
         SimpleNamespace(_request_with_sign=signed), "2022-10-05", "2022-12-01",
@@ -338,7 +351,7 @@ def test_dsp_sdk_advertiser_only_and_cursor_use_public_request_path():
     assert type(result) is schema.DspReports and result.data == [] and result.next_token == ""
 
 
-def test_dsp_sdk_missing_identifiers_fail_before_request():
+def test_dsp_sdk_missing_identifiers_fail_before_request() -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError) as caught:
         asyncio.run(AdsAPI.DspReports(SimpleNamespace(_request_with_sign=signed), "2022-10-05", "2022-12-01"))
@@ -348,7 +361,12 @@ def test_dsp_sdk_missing_identifiers_fail_before_request():
 
 @pytest.mark.parametrize("wire, name, output_type", NUMERIC_FIELDS)
 @pytest.mark.parametrize("mode", ["missing", "null", "blank", "number", "numeric_string"])
-def test_dsp_added_numeric_fields_parse_values_aliases_and_zero_defaults(wire, name, output_type, mode):
+def test_dsp_added_numeric_fields_parse_values_aliases_and_zero_defaults(
+    wire: str,
+    name: str,
+    output_type: type[object],
+    mode: str,
+) -> None:
     raw = deepcopy(DOCUMENTATION_ROW)
     raw.pop(wire, None)
     expected = output_type(0)
@@ -371,7 +389,12 @@ def test_dsp_added_numeric_fields_parse_values_aliases_and_zero_defaults(wire, n
 
 @pytest.mark.parametrize("wire, name, output_type", NUMERIC_FIELDS)
 @pytest.mark.parametrize("bad", ["invalid", [], {}])
-def test_dsp_added_numeric_fields_reject_invalid_values_instead_of_zeroing_errors(wire, name, output_type, bad):
+def test_dsp_added_numeric_fields_reject_invalid_values_instead_of_zeroing_errors(
+    wire: str,
+    name: str,
+    output_type: type[object],
+    bad: dict[str, object] | list[object] | str,
+) -> None:
     raw = deepcopy(DOCUMENTATION_ROW)
     raw[wire] = bad
     with pytest.raises(ValidationError) as caught:
@@ -380,13 +403,13 @@ def test_dsp_added_numeric_fields_reject_invalid_values_instead_of_zeroing_error
 
 
 @pytest.mark.parametrize("wire, name", INTEGER_FIELDS.items())
-def test_dsp_added_integer_fields_reject_fractional_values(wire, name):
+def test_dsp_added_integer_fields_reject_fractional_values(wire: str, name: str) -> None:
     with pytest.raises(ValidationError):
         schema.DspReport.model_validate({**DOCUMENTATION_ROW, wire: 1.5})
 
 
 @pytest.mark.parametrize("wire, name", COMPUTED_FIELDS.items())
-def test_dsp_computed_metrics_use_response_or_zero_without_recalculation(wire, name):
+def test_dsp_computed_metrics_use_response_or_zero_without_recalculation(wire: str, name: str) -> None:
     raw = {**DOCUMENTATION_ROW, "measurable_impressions": 1000, "purchases": 2,
            "total_purchases14d": 15, "units_sold": 3, "total_units_sold14d": 20,
            "total_sales14d": 500, "total_new_to_brand_purchases": 1,
@@ -399,7 +422,7 @@ def test_dsp_computed_metrics_use_response_or_zero_without_recalculation(wire, n
 
 
 @pytest.mark.parametrize("wire", DEFERRED_FIELDS)
-def test_dsp_deferred_fields_are_still_unmodelled_and_do_not_change_existing_fields(wire):
+def test_dsp_deferred_fields_are_still_unmodelled_and_do_not_change_existing_fields(wire: str) -> None:
     result = schema.DspReport.model_validate({**DOCUMENTATION_ROW, wire: "unconfirmed"})
     assert wire not in result.model_dump()
     assert wire not in {f.validation_alias or f.alias or key for key, f in schema.DspReport.model_fields.items()}
@@ -408,14 +431,16 @@ def test_dsp_deferred_fields_are_still_unmodelled_and_do_not_change_existing_fie
 
 @pytest.mark.parametrize("name", ["entity_id", "order_external_id"])
 @pytest.mark.parametrize("value", [None, "", " synthetic-id "])
-def test_dsp_optional_text_fields_preserve_strings_and_convert_null(name, value):
+def test_dsp_optional_text_fields_preserve_strings_and_convert_null(name: str, value: str | None) -> None:
     result = schema.DspReport.model_validate({**DOCUMENTATION_ROW, name: value})
     assert getattr(result, name) == ("" if value is None else value)
     assert getattr(schema.DspReport.model_validate(DOCUMENTATION_ROW), name) == ""
 
 
 @pytest.mark.parametrize("bad", [None, 123, [], {}])
-def test_dsp_report_date_is_a_required_response_string(bad):
+def test_dsp_report_date_is_a_required_response_string(
+    bad: dict[str, object] | int | list[object] | None,
+) -> None:
     raw = deepcopy(DOCUMENTATION_ROW)
     raw["date"] = bad
     with pytest.raises(ValidationError):
@@ -426,7 +451,7 @@ def test_dsp_report_date_is_a_required_response_string(bad):
 
 
 @pytest.mark.parametrize("value", ["", None, "NzI1", " NzI1 "])
-def test_dsp_response_cursor_is_preserved_using_project_null_to_blank_rule(value):
+def test_dsp_response_cursor_is_preserved_using_project_null_to_blank_rule(value: str | None) -> None:
     result = schema.DspReports.model_validate({**DOCUMENTATION_RESPONSE, "next_token": value})
     assert type(result.next_token) is str
     assert result.next_token == ("" if value is None else value)
@@ -434,17 +459,19 @@ def test_dsp_response_cursor_is_preserved_using_project_null_to_blank_rule(value
     assert json.loads(result.model_dump_json())["next_token"] == result.next_token
 
 
-def test_dsp_response_requires_documented_cursor_and_empty_page_has_zero_counts():
+def test_dsp_response_defaults_missing_cursor_to_empty_and_empty_page_has_zero_counts() -> None:
     raw = deepcopy(DOCUMENTATION_RESPONSE)
     del raw["next_token"]
-    with pytest.raises(ValidationError):
-        schema.DspReports.model_validate(raw)
-    result = schema.DspReports.model_validate({**DOCUMENTATION_RESPONSE, "data": [], "total": 0, "next_token": ""})
+    omitted = schema.DspReports.model_validate(raw)
+    explicit = schema.DspReports.model_validate({**raw, "next_token": ""})
+    assert omitted.next_token == ""
+    assert omitted.model_dump() == explicit.model_dump()
+    result = schema.DspReports.model_validate({**raw, "data": [], "total": 0})
     assert result.data == [] and result.response_count == result.total_count == 0 and result.next_token == ""
 
 
 @pytest.mark.parametrize("profile", [0, 90000000000001, "90000000000001", " 90000000000001 "])
-def test_dsp_profile_id_preserves_numeric_input_validation_and_serializes_as_string(profile):
+def test_dsp_profile_id_preserves_numeric_input_validation_and_serializes_as_string(profile: int | str) -> None:
     result = param.DspReports(start_date="2022-10-05", end_date="2022-12-01", profile_id=profile)
     assert type(result.profile_id) is int and result.profile_id == int(profile)
     assert result.model_dump_params()["profile_id"] == str(int(profile))
@@ -452,19 +479,21 @@ def test_dsp_profile_id_preserves_numeric_input_validation_and_serializes_as_str
 
 
 @pytest.mark.parametrize("profile", ["not-an-id", -1, 1.5, [], {}])
-def test_dsp_profile_id_does_not_accept_arbitrary_strings_after_wire_type_change(profile):
+def test_dsp_profile_id_does_not_accept_arbitrary_strings_after_wire_type_change(
+    profile: dict[str, object] | float | int | list[object] | str,
+) -> None:
     with pytest.raises(ValidationError):
         param.DspReports(start_date="2022-10-05", end_date="2022-12-01", profile_id=profile)
 
 
-def test_dsp_both_ids_validate_and_remain_in_body_with_advertiser_priority_documented():
+def test_dsp_both_ids_validate_and_remain_in_body_with_advertiser_priority_documented() -> None:
     result = param.DspReports(start_date="2022-10-05", end_date="2022-12-01", profile_id=0, advertiser_id=0)
     body = result.model_dump_params()
     assert body["profile_id"] == "0" and body["dsp_advertiser_id"] == 0
     assert "优先使用advertiser_id" in param.DspReports.model_fields["profile_id"].description
 
 
-def test_dsp_public_advertiser_field_uses_only_a_serialization_alias():
+def test_dsp_public_advertiser_field_uses_only_a_serialization_alias() -> None:
     args = {"start_date": "2022-10-05", "end_date": "2022-12-01", "advertiser_id": 80000000000001}
     result = param.DspReports.model_validate(args)
     field = param.DspReports.model_fields["advertiser_id"]
@@ -481,7 +510,7 @@ def test_dsp_public_advertiser_field_uses_only_a_serialization_alias():
         param.DspReports.model_validate({"start_date": args["start_date"], "end_date": args["end_date"], field.serialization_alias: args["advertiser_id"]})
 
 
-def test_dsp_api_exposes_advertiser_id_without_old_public_keyword_compatibility():
+def test_dsp_api_exposes_advertiser_id_without_old_public_keyword_compatibility() -> None:
     parameters = inspect.signature(AdsAPI.DspReports).parameters
     assert parameters["advertiser_id"].kind is inspect.Parameter.POSITIONAL_OR_KEYWORD
     assert tuple(parameters)[1:5] == ("start_date", "end_date", "profile_id", "advertiser_id")
@@ -498,7 +527,7 @@ def test_dsp_api_exposes_advertiser_id_without_old_public_keyword_compatibility(
     assert "X-API-VERSION" not in AdsAPI.DspReports.__doc__
 
 
-def test_dsp_preserves_existing_advertiser_positional_call_and_protocol_alias():
+def test_dsp_preserves_existing_advertiser_positional_call_and_protocol_alias() -> None:
     signed = AsyncMock(return_value={"code": 0, "message": "success", "data": [], "total": 0, "next_token": ""})
     result = asyncio.run(AdsAPI.DspReports(SimpleNamespace(_request_with_sign=signed), "2022-10-05", "2022-12-01",
                                          None, 80000000000001))
@@ -508,7 +537,7 @@ def test_dsp_preserves_existing_advertiser_positional_call_and_protocol_alias():
     assert type(result) is schema.DspReports and result.data == []
 
 
-def test_dsp_old_positional_profile_call_keeps_request_route_and_propagates_validation():
+def test_dsp_old_positional_profile_call_keeps_request_route_and_propagates_validation() -> None:
     signed = AsyncMock(return_value=deepcopy(DOCUMENTATION_RESPONSE))
     result = asyncio.run(AdsAPI.DspReports(SimpleNamespace(_request_with_sign=signed), "2022-10-05", "2022-12-01", 90000000000001))
     signed.assert_awaited_once_with("POST", route.DSP_REPORTS, body={
@@ -522,17 +551,22 @@ def test_dsp_old_positional_profile_call_keeps_request_route_and_propagates_vali
     signed.assert_awaited_once()
 
 
-def test_dsp_http_json_uses_profile_string_and_advertiser_protocol_alias_without_version_header(monkeypatch):
+def test_dsp_http_json_uses_profile_string_and_advertiser_protocol_alias_without_version_header(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = []
 
     @asynccontextmanager
-    async def request(session, verb, url, **options):
+    async def request(
+        session: ClientSession,
+        verb: str,
+        url: str,
+        **options: object,
+    ) -> AsyncIterator[SimpleNamespace]:
         calls.append((verb, url, options, session._prepare_headers(options.get("headers"))))
         yield SimpleNamespace(status=200, reason="synthetic", read=AsyncMock(return_value=json.dumps(DOCUMENTATION_RESPONSE).encode()))
 
     monkeypatch.setattr(ClientSession, "request", request)
 
-    async def run():
+    async def run() -> None:
         async with API("0" * 16, "synthetic-only-secret") as client:
             client._state.access_token = "synthetic-only-token"
             result = await client.ads.DspReports("2022-10-05", "2022-12-01", 90000000000001,
@@ -547,11 +581,12 @@ def test_dsp_http_json_uses_profile_string_and_advertiser_protocol_alias_without
         "profile_id": "90000000000001", "dsp_advertiser_id": 80000000000001,
         "next_token": "NzI1", "start_date": "2022-10-05", "end_date": "2022-12-01",
     }
-    assert options.get("headers") is None
+    assert options.get("headers") == {"Authorization": "Bearer synthetic-only-token"}
+    assert "access_token" not in options["params"]
     assert "X-API-VERSION" not in headers
 
 
-def test_dsp_public_documentation_and_field_examples_match_complete_normalized_official_example():
+def test_dsp_public_documentation_and_field_examples_match_complete_normalized_official_example() -> None:
     shown = validate_documentation(AdsAPI.DspReports, schema.DspReports)
     normalized = schema.DspReports.model_validate(deepcopy(DOCUMENTATION_RESPONSE)).model_dump()
     assert shown == normalized and shown["response_count"] == shown["total_count"] == 1

@@ -1,0 +1,27 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentTransports",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000641",
+    "responseTime": "2001-05-07T05:14:29.000",
+    "request_id": "00000000000000000000000000000000.0000000000641",
+    "response_time": "2001-05-07T05:14:29.000",
+    "data": {
+      "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+      "shipmentId": "sh000000a0-a000-0a00-a000-000aa0aa0ab2",
+      "transportVOList": [
+        {
+          "alphaCode": "Other",
+          "alphaName": "Other",
+          "alphaAliasName": "其他",
+          "transportationOptionId": "aa000a00a0-00a0-0000-a00a-a000a0aa00ab",
+          "shippingMode": "GROUND_SMALL_PARCEL",
+          "shippingSolution": "USE_YOUR_OWN_CARRIER"
+        }
+      ]
+    }
+  }
+}

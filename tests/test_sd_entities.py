@@ -28,7 +28,7 @@ COMPLETED = {'SdCampaigns': ('sd_campaigns', schema.SdCampaign),
              'SdNegativeTargets': ('sd_negative_targets', schema.SdNegativeTarget)}
 
 
-def empty_response():
+def empty_response() -> dict[str, object]:
     return {'code': 0, 'message': 'success', 'error_details': [], 'request_id': 'synthetic-only',
             'response_time': '2001-05-07 00:00:00', 'total': 0, 'next_token': None, 'data': []}
 
@@ -36,7 +36,11 @@ def empty_response():
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('ids,expected', [({'sid': 1, 'profile_id': None}, {'sid': 1}),
     ({'sid': None, 'profile_id': '2'}, {'profile_id': 2}), ({'sid': 0, 'profile_id': 2}, {'sid': 0, 'profile_id': 2})])
-def test_sdk_routes_aliases_none_omission_version_and_zero_preservation(method, ids, expected):
+def test_sdk_routes_aliases_none_omission_version_and_zero_preservation(
+    method: str,
+    ids: dict[str, int | str | None],
+    expected: dict[str, int],
+) -> None:
     signed = AsyncMock(return_value=empty_response())
     parsed = asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), **ids,
         state=' enabled ', next_token=' cursor ', offset='2', length=0))
@@ -47,7 +51,7 @@ def test_sdk_routes_aliases_none_omission_version_and_zero_preservation(method, 
 
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('patch', [{'sid': -1}, {'profile_id': 'bad'}, {'offset': -1}, {'length': 1.5}, {'next_token': ' '}])
-def test_invalid_params_fail_before_any_transport(method, patch):
+def test_invalid_params_fail_before_any_transport(method: str, patch: dict[str, float | int | str]) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError):
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), **{'sid':None,'profile_id':2,**patch}))
@@ -55,7 +59,7 @@ def test_invalid_params_fail_before_any_transport(method, patch):
 
 
 @pytest.mark.parametrize('method', METHODS)
-def test_default_body_and_missing_identifiers_fail_before_transport(method):
+def test_default_body_and_missing_identifiers_fail_before_transport(method: str) -> None:
     signed = AsyncMock(return_value=empty_response())
     parameters = inspect.signature(getattr(AdsAPI, method)).parameters
     assert list(parameters)[1:3] == ['sid', 'profile_id']
@@ -70,7 +74,7 @@ def test_default_body_and_missing_identifiers_fail_before_transport(method):
 
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('key', ['campaign_id','ad_group_id','target_type','ad_type'])
-def test_unexposed_filters_are_never_silently_accepted(method, key):
+def test_unexposed_filters_are_never_silently_accepted(method: str, key: str) -> None:
     signed = AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), None, 2, **{key: 3}))
@@ -78,7 +82,7 @@ def test_unexposed_filters_are_never_silently_accepted(method, key):
 
 
 @pytest.mark.parametrize('method', METHODS)
-def test_explicit_empty_checks_all_outer_fields_and_never_relaxes_unexpected_fields(method):
+def test_explicit_empty_checks_all_outer_fields_and_never_relaxes_unexpected_fields(method: str) -> None:
     model = MODELS['ads.'+method]
     assert validate_sd_entity_response(empty_response(), model, scenario='empty_expected').response_count == 0
     with pytest.raises(ContractError):validate_sd_entity_response(empty_response(), model)
@@ -90,7 +94,7 @@ def test_explicit_empty_checks_all_outer_fields_and_never_relaxes_unexpected_fie
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_real_fourteen_windows_preserve_fields_scalar_types_order_ids_and_pagination(method):
+def test_real_fourteen_windows_preserve_fields_scalar_types_order_ids_and_pagination(method: str) -> None:
     prefix, _ = COMPLETED[method]
     path = Path(__file__).with_name('fixtures')/'ads/basic/sd'/(prefix+'-manifest.json')
     manifest, records, responses = load_collection(path,'ads.'+method)
@@ -113,7 +117,7 @@ def test_real_fourteen_windows_preserve_fields_scalar_types_order_ids_and_pagina
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_static_public_docs_and_field_examples_are_independent_valid_output(method):
+def test_static_public_docs_and_field_examples_are_independent_valid_output(method: str) -> None:
     function = getattr(AdsAPI,method);doc = inspect.getdoc(function)
     assert doc.index('## Docs') < doc.index('Args:') < doc.index('Returns:') < doc.index('Examples:')
     assert all(word not in doc for word in ('本次','实测','采集','样本'))
@@ -124,12 +128,22 @@ def test_static_public_docs_and_field_examples_are_independent_valid_output(meth
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_documented_field_examples_are_independent_valid_output(method):
-    validate_field_examples(COMPLETED[method][1])
+def test_documented_field_examples_are_independent_valid_output(method: str) -> None:
+    model = COMPLETED[method][1]
+    if model is not schema.SdCampaign:
+        validate_field_examples(model)
+        return
+    from documentation_contract import validate_public_example
+
+    bidding = model.model_fields["bidding"]
+    assert bidding.description == "SD 广告活动的竞价配置（JSON 字符串）"
+    assert bidding.examples is None and bidding.default == ""
+    row = {name: field.examples[0] for name, field in model.model_fields.items() if name != "bidding"}
+    validate_public_example({**row, "bidding": ""}, model)
 
 
 @pytest.mark.parametrize('method', METHODS)
-def test_sd_response_data_examples_are_full_public_rows_and_match_api_example(method):
+def test_sd_response_data_examples_are_full_public_rows_and_match_api_example(method: str) -> None:
     from documentation_contract import validate_public_example
     model = MODELS['ads.'+method]
     field = model.model_fields['data']
@@ -146,7 +160,7 @@ def test_sd_response_data_examples_are_full_public_rows_and_match_api_example(me
 
 @pytest.mark.parametrize('name', ('SdCampaign', 'SdCampaigns', 'SdAdGroup', 'SdAdGroups', 'SdProduct',
     'SdProducts', 'SdTarget', 'SdTargets', 'SdNegativeTarget', 'SdNegativeTargets'))
-def test_every_sd_declared_field_has_ordered_metadata_and_original_options_after_separator(name):
+def test_every_sd_declared_field_has_ordered_metadata_and_original_options_after_separator(name: str) -> None:
     source = Path(inspect.getfile(schema)).read_text()
     lines = source.splitlines()
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.ClassDef) and n.name == name)
@@ -155,8 +169,13 @@ def test_every_sd_declared_field_has_ordered_metadata_and_original_options_after
             continue
         assert isinstance(field.value, ast.Call) and ast.unparse(field.value.func) == 'Field'
         keywords = field.value.keywords
-        assert [item.arg for item in keywords[:2]] == ['description', 'examples']
         model_field = getattr(schema, name).model_fields[field.target.id]
+        if name == "SdCampaign" and field.target.id == "bidding":
+            assert [item.arg for item in keywords] == ["description", "default"]
+            assert model_field.examples is None and model_field.default == ""
+            assert "# - - - - - - - - - -" in lines[keywords[1].value.lineno - 2].strip()
+            continue
+        assert [item.arg for item in keywords[:2]] == ['description', 'examples']
         assert ast.literal_eval(keywords[0].value) == model_field.description
         assert ast.literal_eval(keywords[1].value) == model_field.examples
         if len(keywords) > 2:
@@ -165,7 +184,7 @@ def test_every_sd_declared_field_has_ordered_metadata_and_original_options_after
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_unknown_fields_are_hard_errors_in_every_completed_sd_model(method):
+def test_unknown_fields_are_hard_errors_in_every_completed_sd_model(method: str) -> None:
     prefix,_ = COMPLETED[method]
     _,_,responses=load_collection(Path(__file__).with_name('fixtures')/'ads/basic/sd'/(prefix+'-manifest.json'),'ads.'+method)
     for key in (('future_field',) if method == 'SdCampaigns' else ('tags','lastOverBudgetAt','future_field')):
@@ -174,7 +193,7 @@ def test_unknown_fields_are_hard_errors_in_every_completed_sd_model(method):
 
 
 @pytest.mark.parametrize('label', ('account-A-profile-only', 'account-B-profile-only'))
-def test_shared_sd_accounts_keep_same_redacted_identifier_across_all_four_interfaces(label):
+def test_shared_sd_accounts_keep_same_redacted_identifier_across_all_four_interfaces(label: str) -> None:
     identifiers = set()
     for method in ('SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets'):
         prefix, _ = COMPLETED[method]
@@ -183,3 +202,27 @@ def test_shared_sd_accounts_keep_same_redacted_identifier_across_all_four_interf
         assert responses[label]['data'] and all(row['profile_id'] == profile for row in responses[label]['data'])
         identifiers.add(profile)
     assert len(identifiers) == 1
+
+
+@pytest.mark.parametrize("bidding", [None, "", ' {"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"} ', "{not required to parse}"])
+def test_campaign_bidding_preserves_wire_text_and_keeps_original_response(bidding: str | None) -> None:
+    from sample_collection import load_collection
+
+    fixture = Path(__file__).with_name("fixtures") / "ads/basic/sd/sd_campaigns-manifest.json"
+    _, _, responses = load_collection(fixture, "ads.SdCampaigns")
+    raw = deepcopy(responses["account-A-profile-only"])
+    old = deepcopy(raw)
+    old["data"][0].pop("bidding", None)
+    parsed = validate_sd_entity_response(old, schema.SdCampaigns)
+    assert parsed.data[0].bidding == ""
+    assert "bidding" not in old["data"][0]
+    raw["data"][0]["bidding"] = bidding
+    before = deepcopy(raw)
+    parsed = validate_sd_entity_response(raw, schema.SdCampaigns)
+    assert parsed.data[0].bidding == ("" if bidding is None else bidding)
+    assert parsed.model_dump()["data"][0]["bidding"] == parsed.data[0].bidding
+    assert raw == before
+    for bad_value in ({}, [], 1, True):
+        raw["data"][0]["bidding"] = bad_value
+        with pytest.raises(ContractError):
+            validate_sd_entity_response(raw, schema.SdCampaigns)

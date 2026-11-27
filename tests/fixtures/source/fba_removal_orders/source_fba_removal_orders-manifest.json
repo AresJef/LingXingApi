@@ -1,0 +1,665 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalOrders",
+  "source_sha256": "efff6c6a0e0b05f9a52d7dfff659f76a9e6d554a00178810edebf9b0b18ba7f6",
+  "checks": {
+    "date_dimensions": {
+      "status": "proved"
+    },
+    "same_owner_cross_site": {
+      "status": "observed"
+    },
+    "omitted_vs_explicit": {
+      "status": "observed"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "maximum_page_length",
+    "multipage_no_missing_or_duplicate_rows",
+    "non_return_or_in_progress_quantity_balance"
+  ],
+  "samples": [
+    {
+      "label": "01-baseline",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-01-baseline.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "02-find-nonempty",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90002,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-02-find-nonempty.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "03-find-nonempty",
+      "request": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-03-find-nonempty.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "same-owner-other-site",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90002,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-same-owner-other-site.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "04-explicit-date-type-1",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-04-explicit-date-type-1.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "05-date-type-2",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-05-date-type-2.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "06-second-page",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-06-second-page.json",
+      "sha256": "25f35f881b5e8af9ede20e890bd85ffb14ddd9fa81d045abfb9d130d603090a0"
+    },
+    {
+      "label": "07-one-row-overlap",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-07-one-row-overlap.json",
+      "sha256": "25f35f881b5e8af9ede20e890bd85ffb14ddd9fa81d045abfb9d130d603090a0"
+    },
+    {
+      "label": "08-past-end-page",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-08-past-end-page.json",
+      "sha256": "25f35f881b5e8af9ede20e890bd85ffb14ddd9fa81d045abfb9d130d603090a0"
+    },
+    {
+      "label": "09-upper-half",
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 8,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-09-upper-half.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "10-adjacent-day",
+      "request": {
+        "end_date": "2026-11-11",
+        "length": 8,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-10-adjacent-day.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "11-zero-length",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-11-zero-length.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "12-unknown-type",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "unknown",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-12-unknown-type.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "13-zero-type",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-13-zero-type.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "14-equal-window",
+      "request": {
+        "end_date": "2026-11-09",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-14-equal-window.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "15-reverse-window",
+      "request": {
+        "end_date": "2026-11-08",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-15-reverse-window.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "16-no-optional-fields",
+      "request": {
+        "end_date": "2026-11-10",
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-16-no-optional-fields.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "17-default-explicit",
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 1000,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-17-default-explicit.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "18-length-above-default",
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 1001,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-18-length-above-default.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "20-stable-repeat",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-20-stable-repeat.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    },
+    {
+      "label": "created-request-date",
+      "request": {
+        "end_date": "2026-11-03",
+        "length": 5,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-02"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-created-request-date.json",
+      "sha256": "2556e5131b2b61c82c81f8befe55272051ca7ae186b47d31696b7da320df0e5b"
+    },
+    {
+      "label": "created-update-date",
+      "request": {
+        "end_date": "2026-11-03",
+        "length": 5,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-02"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-created-update-date.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "updated-request-date",
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 5,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_orders-updated-request-date.json",
+      "sha256": "54aa6eedf2daa6d615468ab282bbdfacea95f2657b4115297ad5a317463df446"
+    },
+    {
+      "label": "updated-update-date",
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 5,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_orders-updated-update-date.json",
+      "sha256": "da3fa85078052894c0a0faa4dd94d46475d539a3e1d1821ca30557637e96dab0"
+    }
+  ],
+  "targets": [
+    {
+      "label": "01-baseline",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "02-find-nonempty",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90002,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "03-find-nonempty",
+      "arguments": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "same-owner-other-site",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90002,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "04-explicit-date-type-1",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "05-date-type-2",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "06-second-page",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "07-one-row-overlap",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "08-past-end-page",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "09-upper-half",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "length": 8,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "10-adjacent-day",
+      "arguments": {
+        "end_date": "2026-11-11",
+        "length": 8,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-10"
+      }
+    },
+    {
+      "label": "11-zero-length",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "12-unknown-type",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "unknown",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "13-zero-type",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "14-equal-window",
+      "arguments": {
+        "end_date": "2026-11-09",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "15-reverse-window",
+      "arguments": {
+        "end_date": "2026-11-08",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "16-no-optional-fields",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "17-default-explicit",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "length": 1000,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "18-length-above-default",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "length": 1001,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "19-unknown-shop",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "search_field_time": "last_updated_date",
+        "sid": 0,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "20-stable-repeat",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "created-request-date",
+      "arguments": {
+        "end_date": "2026-11-03",
+        "length": 5,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-02"
+      }
+    },
+    {
+      "label": "created-update-date",
+      "arguments": {
+        "end_date": "2026-11-03",
+        "length": 5,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-02"
+      }
+    },
+    {
+      "label": "updated-request-date",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "length": 5,
+        "search_field_time": "request_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "updated-update-date",
+      "arguments": {
+        "end_date": "2026-11-10",
+        "length": 5,
+        "search_field_time": "last_updated_date",
+        "sid": 90001,
+        "start_date": "2026-11-09"
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 24,
+    "row_occurrences": 15
+  },
+  "diagnostics": [
+    {
+      "label": "19-unknown-shop",
+      "code": 500,
+      "http_status": 200
+    }
+  ],
+  "source_business_attempts": 25,
+  "imported_read_count": 25
+}

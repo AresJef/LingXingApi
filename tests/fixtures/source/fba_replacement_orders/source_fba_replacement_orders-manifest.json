@@ -1,0 +1,569 @@
+{
+  "samples": [
+    {
+      "label": "mx-0",
+      "fixture": "source_fba_replacement_orders-mx-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91008,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91008,
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "mx-1",
+      "fixture": "source_fba_replacement_orders-mx-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91008,
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-26",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 3,
+        "offset": 0,
+        "sid": 91008,
+        "start_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "in-0",
+      "fixture": "source_fba_replacement_orders-in-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91007,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91007,
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "in-1",
+      "fixture": "source_fba_replacement_orders-in-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91007,
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-26",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-26",
+        "length": 3,
+        "offset": 0,
+        "sid": 91007,
+        "start_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "0-0",
+      "fixture": "source_fba_replacement_orders-0-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91005,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "0-1",
+      "fixture": "source_fba_replacement_orders-0-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91005,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "1-0",
+      "fixture": "source_fba_replacement_orders-1-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91006,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91006,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "1-1",
+      "fixture": "source_fba_replacement_orders-1-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91006,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91006,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "2-0",
+      "fixture": "source_fba_replacement_orders-2-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91003,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91003,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "2-1",
+      "fixture": "source_fba_replacement_orders-2-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91003,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91003,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "3-0",
+      "fixture": "source_fba_replacement_orders-3-0.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91004,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91004,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "3-1",
+      "fixture": "source_fba_replacement_orders-3-1.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91004,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 91004,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "01-baseline",
+      "fixture": "source_fba_replacement_orders-01-baseline.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "02-find-nonempty",
+      "fixture": "source_fba_replacement_orders-02-find-nonempty.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91006,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91006,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "03-find-nonempty",
+      "fixture": "source_fba_replacement_orders-03-find-nonempty.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-01",
+        "length": 2,
+        "sid": 91005,
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "04-find-nonempty",
+      "fixture": "source_fba_replacement_orders-04-find-nonempty.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91006,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-01",
+        "length": 2,
+        "sid": 91006,
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "06-second-page",
+      "fixture": "source_fba_replacement_orders-06-second-page.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "07-one-row-overlap",
+      "fixture": "source_fba_replacement_orders-07-one-row-overlap.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "08-past-end-page",
+      "fixture": "source_fba_replacement_orders-08-past-end-page.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "09-upper-half",
+      "fixture": "source_fba_replacement_orders-09-upper-half.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "length": 8
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 8,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "10-adjacent-day",
+      "fixture": "source_fba_replacement_orders-10-adjacent-day.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-11",
+        "length": 8
+      },
+      "request": {
+        "end_date": "2026-11-11",
+        "length": 8,
+        "sid": 91005,
+        "start_date": "2026-11-10"
+      }
+    },
+    {
+      "label": "11-zero-length",
+      "fixture": "source_fba_replacement_orders-11-zero-length.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 0
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 0,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "14-equal-window",
+      "fixture": "source_fba_replacement_orders-14-equal-window.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-09",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-09",
+        "length": 2,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "15-reverse-window",
+      "fixture": "source_fba_replacement_orders-15-reverse-window.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-08",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-08",
+        "length": 2,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "16-no-optional-fields",
+      "fixture": "source_fba_replacement_orders-16-no-optional-fields.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10"
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "17-default-explicit",
+      "fixture": "source_fba_replacement_orders-17-default-explicit.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "offset": 0,
+        "length": 1000
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 1000,
+        "offset": 0,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "18-length-above-default",
+      "fixture": "source_fba_replacement_orders-18-length-above-default.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "offset": 0,
+        "length": 1001
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "length": 1001,
+        "offset": 0,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "19-unknown-shop",
+      "fixture": "source_fba_replacement_orders-19-unknown-shop.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 0,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 0,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "20-stable-repeat",
+      "fixture": "source_fba_replacement_orders-20-stable-repeat.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 91005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "0001-recent-year-US",
+      "fixture": "source_fba_replacement_orders-0001-recent-year-US.json",
+      "sha256": "59ba14568ad98d71f2d185364f30f288c8548cc7e2604620bd4c0a45ecbe7c89",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2025-11-27",
+        "end_date": "2026-11-27",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-27",
+        "length": 3,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2025-11-27"
+      }
+    },
+    {
+      "label": "0002-recent-year-US",
+      "fixture": "source_fba_replacement_orders-0002-recent-year-US.json",
+      "sha256": "c2f95cf6a958b193c48b8a62825c046ba57432dc1cc233a42352fd0e80b0d853",
+      "arguments": {
+        "sid": 91002,
+        "start_date": "2025-11-27",
+        "end_date": "2026-11-27",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-11-27",
+        "length": 3,
+        "offset": 0,
+        "sid": 91002,
+        "start_date": "2025-11-27"
+      }
+    }
+  ]
+}

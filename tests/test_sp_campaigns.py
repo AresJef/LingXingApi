@@ -21,7 +21,7 @@ from sp_campaigns_contract import validate_sp_campaigns_response
 from documentation_contract import validate_documentation, validate_field_examples
 
 
-def response():
+def response() -> dict[str, object]:
     return {"code": 0, "message": "success", "error_details": [], "request_id": "synthetic-request",
             "response_time": "2001-05-07 05:14:42", "next_token": None, "total": 1,
             "data": [{"profile_id": "62609628290910", "portfolio_id": None, "campaign_id": "123456789012345678",
@@ -31,7 +31,7 @@ def response():
                       "creation_date": None, "last_updated_date": ""}]}
 
 
-def test_full_schema_aliases_null_conversions_and_exact_large_id_preserve_source():
+def test_full_schema_aliases_null_conversions_and_exact_large_id_preserve_source() -> None:
     raw = response()
     before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
@@ -46,14 +46,14 @@ def test_full_schema_aliases_null_conversions_and_exact_large_id_preserve_source
 
 
 @pytest.mark.parametrize("field", ["profile_id", "campaign_id", "name", "targeting_type", "premium_bid_adjustment", "daily_budget"])
-def test_required_scalar_nulls_remain_invalid(field):
+def test_required_scalar_nulls_remain_invalid(field: str) -> None:
     raw = response()
     raw["data"][0][field] = None
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
 
 
-def test_missing_end_date_is_sdk_default_none_but_strict_raw_difference():
+def test_missing_end_date_is_sdk_default_none_but_strict_raw_difference() -> None:
     raw = response()
     del raw["data"][0]["end_date"]
     assert schema.SpCampaigns.model_validate(raw).data[0].end_time is None
@@ -63,7 +63,9 @@ def test_missing_end_date_is_sdk_default_none_but_strict_raw_difference():
 
 
 @pytest.mark.parametrize("tags", [[], [{"parent": "synthetic-parent", "child": "synthetic-child"}], None, {"unknown": True}, "opaque"])
-def test_tags_are_explicitly_unmodelled_only_in_sp_campaign_contract(tags):
+def test_tags_are_explicitly_unmodelled_only_in_sp_campaign_contract(
+    tags: dict[str, bool] | list[dict[str, str]] | str | None,
+) -> None:
     raw = response()
     raw["data"][0]["tags"] = tags
     before = deepcopy(raw)
@@ -75,7 +77,7 @@ def test_tags_are_explicitly_unmodelled_only_in_sp_campaign_contract(tags):
 
 
 @pytest.mark.parametrize("location", ["root", "row", "nested"])
-def test_tags_exemption_never_suppresses_other_unknown_fields_or_locations(location):
+def test_tags_exemption_never_suppresses_other_unknown_fields_or_locations(location: str) -> None:
     raw = response()
     raw["data"][0]["tags"] = []
     if location == "root":
@@ -89,7 +91,7 @@ def test_tags_exemption_never_suppresses_other_unknown_fields_or_locations(locat
     assert caught.value.status == "difference"
 
 
-def test_tags_exemption_keeps_missing_fields_type_checks_and_contract_notice():
+def test_tags_exemption_keeps_missing_fields_type_checks_and_contract_notice() -> None:
     from sp_campaigns_contract import CONTRACT_NOTICE
     assert "data[*].tags" in CONTRACT_NOTICE and "SDK" in CONTRACT_NOTICE
     for patch in ({"daily_budget": None}, {"campaign_id": "invalid"}):
@@ -102,7 +104,7 @@ def test_tags_exemption_keeps_missing_fields_type_checks_and_contract_notice():
         validate_sp_campaigns_response(raw)
 
 
-def test_bidding_is_preserved_as_complete_opaque_string_without_enum_or_date_parsing():
+def test_bidding_is_preserved_as_complete_opaque_string_without_enum_or_date_parsing() -> None:
     raw = response()
     raw["data"][0].update(bidding='{ "strategy": "futureStrategy", "adjustments": [] }',
                           start_date="not-parsed-as-date", state="other", campaign_type="other", premium_bid_adjustment=5)
@@ -111,11 +113,11 @@ def test_bidding_is_preserved_as_complete_opaque_string_without_enum_or_date_par
     assert row.state == row.campaign_type == "other" and row.premium_bid_adjustment == 5
 
 
-def empty_response():
+def empty_response() -> dict[str, object]:
     return {**response(), "data": [], "total": 0}
 
 
-def test_explicit_empty_result_checks_outer_contract_without_claiming_row_coverage():
+def test_explicit_empty_result_checks_outer_contract_without_claiming_row_coverage() -> None:
     raw = empty_response()
     before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw, scenario="empty_expected")
@@ -127,13 +129,15 @@ def test_explicit_empty_result_checks_outer_contract_without_claiming_row_covera
 
 @pytest.mark.parametrize("patch", [{"extra": True}, {"data": None}, {"code": 400}, {"code": "0"},
     {"error_details": ["failure"]}, {"next_token": []}, {"total": "bad"}, {"response_count": 3}])
-def test_explicit_empty_result_does_not_hide_other_differences(patch):
+def test_explicit_empty_result_does_not_hide_other_differences(
+    patch: dict[str, bool | int | list[str] | str | None],
+) -> None:
     with pytest.raises(ContractError):
         validate_sp_campaigns_response({**empty_response(), **patch}, scenario="empty_expected")
 
 
 @pytest.mark.parametrize("key", ["code", "message", "error_details", "request_id", "response_time", "next_token", "total"])
-def test_empty_result_still_requires_all_wire_fields(key):
+def test_empty_result_still_requires_all_wire_fields(key: str) -> None:
     raw = empty_response()
     del raw[key]
     with pytest.raises(ContractError):
@@ -142,14 +146,14 @@ def test_empty_result_still_requires_all_wire_fields(key):
 
 @pytest.mark.parametrize("kwargs", [{"sid": 1, "profile_id": 2, "campaign_id": 3},
                                     {"sid": 1, "profile_id": 2, "targeting_type": "manual"}])
-def test_public_signature_rejects_unexposed_filters(kwargs):
+def test_public_signature_rejects_unexposed_filters(kwargs: dict[str, int | str]) -> None:
     signed = AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(AdsAPI.SpCampaigns(SimpleNamespace(_request_with_sign=signed), **kwargs))
     signed.assert_not_awaited()
 
 
-def test_default_sdk_request_omits_optional_fields_and_uses_version_two():
+def test_default_sdk_request_omits_optional_fields_and_uses_version_two() -> None:
     raw = empty_response()
     signed = AsyncMock(return_value=raw)
     parsed = asyncio.run(AdsAPI.SpCampaigns(SimpleNamespace(_request_with_sign=signed), None, 62609628290910))
@@ -158,7 +162,7 @@ def test_default_sdk_request_omits_optional_fields_and_uses_version_two():
 
 
 @pytest.mark.parametrize("value", [None, "2026-10-12 22:17:35", "", " 2026-10-12 22:17:35 ", "opaque-time-value"])
-def test_last_over_budget_at_preserves_string_or_null_and_output_alias_semantics(value):
+def test_last_over_budget_at_preserves_string_or_null_and_output_alias_semantics(value: str | None) -> None:
     raw = response();raw["data"][0]["lastOverBudgetAt"] = value
     before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
@@ -171,7 +175,9 @@ def test_last_over_budget_at_preserves_string_or_null_and_output_alias_semantics
 
 
 @pytest.mark.parametrize("value", [0, 1.0, False, [], {}, ["2026-10-12 22:17:35"]])
-def test_last_over_budget_at_rejects_non_string_non_null_types(value):
+def test_last_over_budget_at_rejects_non_string_non_null_types(
+    value: bool | dict[str, object] | float | int | list[str],
+) -> None:
     raw = response();raw["data"][0]["lastOverBudgetAt"] = value
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
@@ -179,14 +185,14 @@ def test_last_over_budget_at_rejects_non_string_non_null_types(value):
         validate_sp_campaigns_response(raw)
 
 
-def test_last_over_budget_at_is_required_and_immediately_follows_daily_budget():
+def test_last_over_budget_at_is_required_and_immediately_follows_daily_budget() -> None:
     field = schema.SpCampaign.model_fields["last_over_budget_at"]
     assert field.is_required() and field.validation_alias == "lastOverBudgetAt"
     fields = list(schema.SpCampaign.model_fields)
     assert fields[fields.index("daily_budget") + 1] == "last_over_budget_at"
     assert fields[fields.index("last_over_budget_at") + 1] == "bidding"
     assert field.examples == ["2026-10-12 22:17:35"]
-    assert field.description == "时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']"
+    assert field.description == "上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']"
     for mode,key in (("validation", "lastOverBudgetAt"), ("serialization", "last_over_budget_at")):
         doc = schema.SpCampaign.model_json_schema(mode=mode)
         assert key in doc["required"] and "default" not in doc["properties"][key]
@@ -197,14 +203,14 @@ def test_last_over_budget_at_is_required_and_immediately_follows_daily_budget():
         schema.SpCampaigns.model_validate(raw)
 
 
-def test_last_over_budget_at_validation_alias_does_not_enable_new_name_population():
+def test_last_over_budget_at_validation_alias_does_not_enable_new_name_population() -> None:
     raw = response();del raw["data"][0]["lastOverBudgetAt"]
     raw["data"][0]["last_over_budget_at"] = None
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
 
 
-def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relationships():
+def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relationships() -> None:
     from sample_collection import load_collection, same_data
     manifest,records,responses = load_collection(Path(__file__).with_name("fixtures") / "ads/basic/sp/sp_campaigns-manifest.json", "ads.SpCampaigns")
     assert len(records) == manifest["planned_requests"] == 16 and manifest["not_run"] == []
@@ -232,7 +238,7 @@ def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relat
     assert same_data(reference, responses[relationship["end_reference"]]["data"])
 
 
-def test_real_supplemental_fixture_preserves_null_and_five_nonnull_strings():
+def test_real_supplemental_fixture_preserves_null_and_five_nonnull_strings() -> None:
     path = Path(__file__).with_name("fixtures") / "ads/basic/sp/sp_campaigns-last-over-budget-at.json"
     fixture = json.loads(path.read_bytes())
     assert fixture["source"] == "local_raw" and fixture["endpoint"] == "ads.SpCampaigns"
@@ -247,7 +253,7 @@ def test_real_supplemental_fixture_preserves_null_and_five_nonnull_strings():
         assert row.daily_budget == wire["daily_budget"] and row.bidding == wire["bidding"]
 
 
-def test_sp_campaign_field_documentation_examples_form_a_valid_public_record():
+def test_sp_campaign_field_documentation_examples_form_a_valid_public_record() -> None:
     examples = validate_field_examples(schema.SpCampaign)
     assert examples['last_over_budget_at']
     for name, field in schema.SpCampaign.model_fields.items():
@@ -255,7 +261,7 @@ def test_sp_campaign_field_documentation_examples_form_a_valid_public_record():
         assert all(word not in field.description for word in ("本次", "实测", "采集", "样本", "推定时区"))
 
 
-def test_sp_campaigns_google_docstring_call_and_output_are_internally_consistent():
+def test_sp_campaigns_google_docstring_call_and_output_are_internally_consistent() -> None:
     path = Path(__file__).with_name("fixtures") / "ads/basic/sp/sp_campaigns-account-A-profile-only.json"
     sample = json.loads(path.read_bytes())
     assert sample["source"] == "local_raw" and sample["endpoint"] == "ads.SpCampaigns"
@@ -265,7 +271,7 @@ def test_sp_campaigns_google_docstring_call_and_output_are_internally_consistent
     assert doc.index("## Docs") < doc.index("Args:") < doc.index("Returns:") < doc.index("Examples:")
     assert "领星接口文档: 新广告 - 基础数据.[SP广告活动]" in doc
     assert "sid 与 profile_id 至少提供一项；同时提供时，以 profile_id 指定的广告账号为准。" in doc
-    assert "tags" in doc and "不包含" in doc
+    assert "tags" not in doc
     assert all(word not in doc for word in ("本次", "实测", "采集", "样本", "推定时区"))
     call_source = textwrap.dedent(doc.split(".. code-block:: python")[1]).strip()
     call = ast.parse(call_source).body[0].value.value

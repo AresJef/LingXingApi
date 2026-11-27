@@ -1,0 +1,48 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsCampaignInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "items": [
+          "202-WI-636/639-D"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3256428P6JB49",
+        "campaign_name": "BEE-WH-KUP+Lbt-5.4",
+        "campaign_id": "080749569909595",
+        "line_number": 0,
+        "ads_type": "SPONSORED DISPLAY",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.07,
+        "cost_per_unit": 0.07,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "202-MG-854-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3256428P6JB49",
+        "campaign_name": "BEE-WH-JUP-5.4",
+        "campaign_id": "463672174422149",
+        "line_number": 0,
+        "ads_type": "SPONSORED DISPLAY",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.25,
+        "cost_per_unit": 0.25,
+        "other_allocation_fee": 0.0
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 2
+  }
+}

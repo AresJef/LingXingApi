@@ -1,0 +1,35 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipFromAddresses",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-0000000000C8",
+    "response_time": "2001-05-07 16:34:00",
+    "data": [
+      {
+        "id": 2045,
+        "sid": 10041,
+        "alias_name": "示例示例示名",
+        "country_code": "AC",
+        "sender_name": "AAAL",
+        "province": "Aaaaaaaaj",
+        "city": "Aaaaav",
+        "region": "Aaaaaaaaw",
+        "street_detail1": "A0 0000, Aaaaa AI",
+        "street_detail2": "aaaaaac2",
+        "zip_code": "000001",
+        "phone": "0000000004",
+        "is_default": 0,
+        "email": "aaae@xxxx.test",
+        "company_name": "示例示名",
+        "type": 0,
+        "seller_name": "000-示例示-IJ",
+        "seller_country_name": "示角",
+        "country_name": "示例 示用"
+      }
+    ],
+    "total": 1
+  }
+}

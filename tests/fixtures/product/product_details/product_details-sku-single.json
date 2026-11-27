@@ -1,0 +1,540 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.ProductDetails",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "id": 10117,
+        "product_name": "示例商品0048",
+        "sku": "LOCAL0070",
+        "sku_identifier": "IDENT0001",
+        "pic_url": "",
+        "model": "示例型号0031",
+        "unit": "",
+        "status": 1,
+        "cid": 0,
+        "bid": 10001,
+        "product_developer": "",
+        "product_developer_uid": 0,
+        "description": "",
+        "is_combo": 0,
+        "currency": "USD",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "special_attr": [],
+        "attachment_id": [],
+        "cg_opt_username": "",
+        "cg_delivery": 0,
+        "cg_price": "0.0000",
+        "cg_product_material": "",
+        "bg_customs_export_name": "",
+        "bg_customs_import_name": "",
+        "bg_customs_import_price": "0.000000",
+        "bg_export_hs_code": "",
+        "bg_import_hs_code": "",
+        "bg_tax_rate": "0.0000",
+        "picture_list": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-0017",
+            "aux_name": "示例辅料0017"
+          },
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-0018",
+            "aux_name": "示例辅料0018"
+          }
+        ],
+        "permission_user_info": [
+          {
+            "permission_uid": 10005,
+            "permission_user_name": "示例负责人0004"
+          }
+        ],
+        "brand_name": "品牌名称0003",
+        "category_name": "",
+        "supplier_quote": [],
+        "combo_product_list": [],
+        "category_full_name": "",
+        "declaration": {
+          "customs_import_price": "0.00",
+          "customs_import_price_currency": "USD",
+          "customs_export_name": "",
+          "customs_import_name": "",
+          "customs_declaration_unit": "",
+          "customs_declaration_first_unit": "",
+          "customs_declaration_first_unit_rate": null,
+          "customs_declaration_second_unit": "",
+          "customs_declaration_second_unit_rate": null,
+          "customs_declaration_extra_quarantine_code": "",
+          "customs_declaration_spec": "",
+          "customs_declaration_origin_produce": "",
+          "customs_declaration_inlands_source": "",
+          "customs_declaration_hs_code": "",
+          "customs_declaration_exempt": "",
+          "other_declare_element": "",
+          "production_and_sales_enterprise_name": "",
+          "production_and_sales_enterprise_code": "",
+          "merchant_pid": "",
+          "ns_pid": "",
+          "s_pid": "",
+          "cps_declare_method": "",
+          "cps_certifier_id": "",
+          "cps_product_id": "",
+          "cps_version_id": ""
+        },
+        "clearance": {
+          "customs_clearance_material": "",
+          "customs_clearance_usage": "",
+          "customs_clearance_en_material": "",
+          "customs_clearance_en_usage": "",
+          "customs_clearance_internal_code": "",
+          "customs_clearance_preferential": 0,
+          "customs_clearance_brand_type": 0,
+          "customs_clearance_product_pattern": "",
+          "customs_clearance_pic_url": "",
+          "allocation_remark": "",
+          "weaving_mode": 0,
+          "customs_clearance_price": "0.0000",
+          "customs_clearance_price_currency": "CNY",
+          "customs_clearance_hs_code": "",
+          "customs_clearance_tax_rate": "0.0000",
+          "customs_clearance_remark": ""
+        },
+        "qc_standard": {
+          "custom_qc_template": {
+            "qc_image": [],
+            "qc_images": []
+          }
+        },
+        "product_logistics_relation": [
+          {
+            "US_cg_transport_costs": "0.0000",
+            "US_currency": "CNY",
+            "US_bg_import_hs_code": "",
+            "US_clearance_price_currency": "CNY",
+            "US_clearance_price": "0.00",
+            "US_bg_tax_rate": "0.0000"
+          },
+          {
+            "CA_cg_transport_costs": "0.0000",
+            "CA_currency": "CNY",
+            "CA_bg_import_hs_code": "",
+            "CA_clearance_price_currency": "CNY",
+            "CA_clearance_price": "0.00",
+            "CA_bg_tax_rate": "0.0000"
+          },
+          {
+            "MX_cg_transport_costs": "0.0000",
+            "MX_currency": "CNY",
+            "MX_bg_import_hs_code": "",
+            "MX_clearance_price_currency": "CNY",
+            "MX_clearance_price": "0.00",
+            "MX_bg_tax_rate": "0.0000"
+          },
+          {
+            "JP_cg_transport_costs": "0.0000",
+            "JP_currency": "CNY",
+            "JP_bg_import_hs_code": "",
+            "JP_clearance_price_currency": "CNY",
+            "JP_clearance_price": "0.00",
+            "JP_bg_tax_rate": "0.0000"
+          },
+          {
+            "UK_cg_transport_costs": "0.0000",
+            "UK_currency": "CNY",
+            "UK_bg_import_hs_code": "",
+            "UK_clearance_price_currency": "CNY",
+            "UK_clearance_price": "0.00",
+            "UK_bg_tax_rate": "0.0000"
+          },
+          {
+            "DE_cg_transport_costs": "0.0000",
+            "DE_currency": "CNY",
+            "DE_bg_import_hs_code": "",
+            "DE_clearance_price_currency": "CNY",
+            "DE_clearance_price": "0.00",
+            "DE_bg_tax_rate": "0.0000"
+          },
+          {
+            "FR_cg_transport_costs": "0.0000",
+            "FR_currency": "CNY",
+            "FR_bg_import_hs_code": "",
+            "FR_clearance_price_currency": "CNY",
+            "FR_clearance_price": "0.00",
+            "FR_bg_tax_rate": "0.0000"
+          },
+          {
+            "ES_cg_transport_costs": "0.0000",
+            "ES_currency": "CNY",
+            "ES_bg_import_hs_code": "",
+            "ES_clearance_price_currency": "CNY",
+            "ES_clearance_price": "0.00",
+            "ES_bg_tax_rate": "0.0000"
+          },
+          {
+            "IT_cg_transport_costs": "0.0000",
+            "IT_currency": "CNY",
+            "IT_bg_import_hs_code": "",
+            "IT_clearance_price_currency": "CNY",
+            "IT_clearance_price": "0.00",
+            "IT_bg_tax_rate": "0.0000"
+          },
+          {
+            "NL_cg_transport_costs": "0.0000",
+            "NL_currency": "CNY",
+            "NL_bg_import_hs_code": "",
+            "NL_clearance_price_currency": "CNY",
+            "NL_clearance_price": "0.00",
+            "NL_bg_tax_rate": "0.0000"
+          },
+          {
+            "AU_cg_transport_costs": "0.0000",
+            "AU_currency": "CNY",
+            "AU_bg_import_hs_code": "",
+            "AU_clearance_price_currency": "CNY",
+            "AU_clearance_price": "0.00",
+            "AU_bg_tax_rate": "0.0000"
+          },
+          {
+            "SG_cg_transport_costs": "0.0000",
+            "SG_currency": "CNY",
+            "SG_bg_import_hs_code": "",
+            "SG_clearance_price_currency": "CNY",
+            "SG_clearance_price": "0.00",
+            "SG_bg_tax_rate": "0.0000"
+          },
+          {
+            "MY_cg_transport_costs": "0.0000",
+            "MY_currency": "CNY",
+            "MY_bg_import_hs_code": "",
+            "MY_clearance_price_currency": "CNY",
+            "MY_clearance_price": "0.00",
+            "MY_bg_tax_rate": "0.0000"
+          },
+          {
+            "ID_cg_transport_costs": "0.0000",
+            "ID_currency": "CNY",
+            "ID_bg_import_hs_code": "",
+            "ID_clearance_price_currency": "CNY",
+            "ID_clearance_price": "0.00",
+            "ID_bg_tax_rate": "0.0000"
+          },
+          {
+            "TH_cg_transport_costs": "0.0000",
+            "TH_currency": "CNY",
+            "TH_bg_import_hs_code": "",
+            "TH_clearance_price_currency": "CNY",
+            "TH_clearance_price": "0.00",
+            "TH_bg_tax_rate": "0.0000"
+          },
+          {
+            "VN_cg_transport_costs": "0.0000",
+            "VN_currency": "CNY",
+            "VN_bg_import_hs_code": "",
+            "VN_clearance_price_currency": "CNY",
+            "VN_clearance_price": "0.00",
+            "VN_bg_tax_rate": "0.0000"
+          },
+          {
+            "PH_cg_transport_costs": "0.0000",
+            "PH_currency": "CNY",
+            "PH_bg_import_hs_code": "",
+            "PH_clearance_price_currency": "CNY",
+            "PH_clearance_price": "0.00",
+            "PH_bg_tax_rate": "0.0000"
+          },
+          {
+            "IN_cg_transport_costs": "0.0000",
+            "IN_currency": "CNY",
+            "IN_bg_import_hs_code": "",
+            "IN_clearance_price_currency": "CNY",
+            "IN_clearance_price": "0.00",
+            "IN_bg_tax_rate": "0.0000"
+          },
+          {
+            "AE_cg_transport_costs": "0.0000",
+            "AE_currency": "CNY",
+            "AE_bg_import_hs_code": "",
+            "AE_clearance_price_currency": "CNY",
+            "AE_clearance_price": "0.00",
+            "AE_bg_tax_rate": "0.0000"
+          },
+          {
+            "SA_cg_transport_costs": "0.0000",
+            "SA_currency": "CNY",
+            "SA_bg_import_hs_code": "",
+            "SA_clearance_price_currency": "CNY",
+            "SA_clearance_price": "0.00",
+            "SA_bg_tax_rate": "0.0000"
+          },
+          {
+            "BR_cg_transport_costs": "0.0000",
+            "BR_currency": "CNY",
+            "BR_bg_import_hs_code": "",
+            "BR_clearance_price_currency": "CNY",
+            "BR_clearance_price": "0.00",
+            "BR_bg_tax_rate": "0.0000"
+          },
+          {
+            "SE_cg_transport_costs": "0.0000",
+            "SE_currency": "CNY",
+            "SE_bg_import_hs_code": "",
+            "SE_clearance_price_currency": "CNY",
+            "SE_clearance_price": "0.00",
+            "SE_bg_tax_rate": "0.0000"
+          },
+          {
+            "PL_cg_transport_costs": "0.0000",
+            "PL_currency": "CNY",
+            "PL_bg_import_hs_code": "",
+            "PL_clearance_price_currency": "CNY",
+            "PL_clearance_price": "0.00",
+            "PL_bg_tax_rate": "0.0000"
+          },
+          {
+            "BE_cg_transport_costs": "0.0000",
+            "BE_currency": "CNY",
+            "BE_bg_import_hs_code": "",
+            "BE_clearance_price_currency": "CNY",
+            "BE_clearance_price": "0.00",
+            "BE_bg_tax_rate": "0.0000"
+          },
+          {
+            "TR_cg_transport_costs": "0.0000",
+            "TR_currency": "CNY",
+            "TR_bg_import_hs_code": "",
+            "TR_clearance_price_currency": "CNY",
+            "TR_clearance_price": "0.00",
+            "TR_bg_tax_rate": "0.0000"
+          },
+          {
+            "UA_cg_transport_costs": "0.0000",
+            "UA_currency": "CNY",
+            "UA_bg_import_hs_code": "",
+            "UA_clearance_price_currency": "CNY",
+            "UA_clearance_price": "0.00",
+            "UA_bg_tax_rate": "0.0000"
+          },
+          {
+            "HU_cg_transport_costs": "0.0000",
+            "HU_currency": "CNY",
+            "HU_bg_import_hs_code": "",
+            "HU_clearance_price_currency": "CNY",
+            "HU_clearance_price": "0.00",
+            "HU_bg_tax_rate": "0.0000"
+          },
+          {
+            "PK_cg_transport_costs": "0.0000",
+            "PK_currency": "CNY",
+            "PK_bg_import_hs_code": "",
+            "PK_clearance_price_currency": "CNY",
+            "PK_clearance_price": "0.00",
+            "PK_bg_tax_rate": "0.0000"
+          },
+          {
+            "LB_cg_transport_costs": "0.0000",
+            "LB_currency": "CNY",
+            "LB_bg_import_hs_code": "",
+            "LB_clearance_price_currency": "CNY",
+            "LB_clearance_price": "0.00",
+            "LB_bg_tax_rate": "0.0000"
+          },
+          {
+            "AT_cg_transport_costs": "0.0000",
+            "AT_currency": "CNY",
+            "AT_bg_import_hs_code": "",
+            "AT_clearance_price_currency": "CNY",
+            "AT_clearance_price": "0.00",
+            "AT_bg_tax_rate": "0.0000"
+          },
+          {
+            "CH_cg_transport_costs": "0.0000",
+            "CH_currency": "CNY",
+            "CH_bg_import_hs_code": "",
+            "CH_clearance_price_currency": "CNY",
+            "CH_clearance_price": "0.00",
+            "CH_bg_tax_rate": "0.0000"
+          },
+          {
+            "CZ_cg_transport_costs": "0.0000",
+            "CZ_currency": "CNY",
+            "CZ_bg_import_hs_code": "",
+            "CZ_clearance_price_currency": "CNY",
+            "CZ_clearance_price": "0.00",
+            "CZ_bg_tax_rate": "0.0000"
+          },
+          {
+            "DK_cg_transport_costs": "0.0000",
+            "DK_currency": "CNY",
+            "DK_bg_import_hs_code": "",
+            "DK_clearance_price_currency": "CNY",
+            "DK_clearance_price": "0.00",
+            "DK_bg_tax_rate": "0.0000"
+          },
+          {
+            "IE_cg_transport_costs": "0.0000",
+            "IE_currency": "CNY",
+            "IE_bg_import_hs_code": "",
+            "IE_clearance_price_currency": "CNY",
+            "IE_clearance_price": "0.00",
+            "IE_bg_tax_rate": "0.0000"
+          },
+          {
+            "LU_cg_transport_costs": "0.0000",
+            "LU_currency": "CNY",
+            "LU_bg_import_hs_code": "",
+            "LU_clearance_price_currency": "CNY",
+            "LU_clearance_price": "0.00",
+            "LU_bg_tax_rate": "0.0000"
+          },
+          {
+            "NO_cg_transport_costs": "0.0000",
+            "NO_currency": "CNY",
+            "NO_bg_import_hs_code": "",
+            "NO_clearance_price_currency": "CNY",
+            "NO_clearance_price": "0.00",
+            "NO_bg_tax_rate": "0.0000"
+          },
+          {
+            "PT_cg_transport_costs": "0.0000",
+            "PT_currency": "CNY",
+            "PT_bg_import_hs_code": "",
+            "PT_clearance_price_currency": "CNY",
+            "PT_clearance_price": "0.00",
+            "PT_bg_tax_rate": "0.0000"
+          },
+          {
+            "SK_cg_transport_costs": "0.0000",
+            "SK_currency": "CNY",
+            "SK_bg_import_hs_code": "",
+            "SK_clearance_price_currency": "CNY",
+            "SK_clearance_price": "0.00",
+            "SK_bg_tax_rate": "0.0000"
+          },
+          {
+            "RU_cg_transport_costs": "0.0000",
+            "RU_currency": "CNY",
+            "RU_bg_import_hs_code": "",
+            "RU_clearance_price_currency": "CNY",
+            "RU_clearance_price": "0.00",
+            "RU_bg_tax_rate": "0.0000"
+          },
+          {
+            "KZ_cg_transport_costs": "0.0000",
+            "KZ_currency": "CNY",
+            "KZ_bg_import_hs_code": "",
+            "KZ_clearance_price_currency": "CNY",
+            "KZ_clearance_price": "0.00",
+            "KZ_bg_tax_rate": "0.0000"
+          },
+          {
+            "BY_cg_transport_costs": "0.0000",
+            "BY_currency": "CNY",
+            "BY_bg_import_hs_code": "",
+            "BY_clearance_price_currency": "CNY",
+            "BY_clearance_price": "0.00",
+            "BY_bg_tax_rate": "0.0000"
+          },
+          {
+            "CL_cg_transport_costs": "0.0000",
+            "CL_currency": "CNY",
+            "CL_bg_import_hs_code": "",
+            "CL_clearance_price_currency": "CNY",
+            "CL_clearance_price": "0.00",
+            "CL_bg_tax_rate": "0.0000"
+          },
+          {
+            "KR_cg_transport_costs": "0.0000",
+            "KR_currency": "CNY",
+            "KR_bg_import_hs_code": "",
+            "KR_clearance_price_currency": "CNY",
+            "KR_clearance_price": "0.00",
+            "KR_bg_tax_rate": "0.0000"
+          }
+        ],
+        "cg_product_length": "0.00",
+        "cg_product_width": "0.00",
+        "cg_product_height": "0.00",
+        "cg_product_net_weight": "0.0000",
+        "cg_package_length": "7.00",
+        "cg_package_width": "6.00",
+        "cg_package_height": "5.0000",
+        "cg_box_length": "0.00",
+        "cg_box_width": "0.00",
+        "cg_box_height": "0.00",
+        "cg_box_pcs": 0,
+        "cg_product_gross_weight": "120.0000",
+        "cg_box_weight": "0.00",
+        "spec_pack_list": [],
+        "custom_fields": [],
+        "global_tags": [],
+        "br_invoice_list": [
+          {
+            "pbi_id": 10072,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10117,
+            "is_br_default": 1,
+            "br_account_id": "",
+            "br_company_name": "示例公司0001",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-08-09 17:07:08",
+            "gmt_create": "2026-08-09 17:07:08",
+            "v_uuid": "00000000-0000-4000-8000-000000000023"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "total": 1
+  }
+}

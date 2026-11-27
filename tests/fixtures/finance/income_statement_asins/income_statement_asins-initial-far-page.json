@@ -1,0 +1,21 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementAsins",
+  "response": {
+    "code": 0,
+    "msg": null,
+    "data": {
+      "records": [],
+      "total": 40443,
+      "size": 5,
+      "current": 2000001,
+      "orders": [],
+      "optimizeCountSql": false,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 8089
+    }
+  }
+}

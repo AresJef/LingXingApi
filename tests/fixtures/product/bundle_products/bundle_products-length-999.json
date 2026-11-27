@@ -1,0 +1,35 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.BundleProducts",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "id": 10001,
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品",
+        "cg_price": "0.0000",
+        "status_text": "在售",
+        "bundled_products": [
+          {
+            "productId": 10002,
+            "sku": "LOCAL0001",
+            "bundledQty": 1,
+            "cost_ratio": "0.4000"
+          },
+          {
+            "productId": 10003,
+            "sku": "LOCAL0002",
+            "bundledQty": 1,
+            "cost_ratio": "0.6000"
+          }
+        ]
+      }
+    ],
+    "total": 1
+  }
+}

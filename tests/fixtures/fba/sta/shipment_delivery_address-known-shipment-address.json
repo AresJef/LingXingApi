@@ -1,0 +1,20 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentDeliveryAddress",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000000000000000000000000000.0000000000717",
+    "response_time": "2001-05-07 16:31:00",
+    "data": {
+      "ship_to_address": "00000 00 Aae",
+      "ship_to_postal_code": "A0A 0B2",
+      "ship_to_country": "Aaaaad",
+      "ship_to_province_code": "AC",
+      "ship_to_city": "Aaaaaac",
+      "ship_to_name": "AAB2"
+    },
+    "total": 0
+  }
+}

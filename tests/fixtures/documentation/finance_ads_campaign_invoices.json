@@ -1,0 +1,48 @@
+{
+  "public_output": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "11111111-1111-1111-1111-111111111111",
+    "response_time": "2026-01-01 00:00:00",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "invoice_id": "4197018V7SL02",
+        "campaign_id": "599025785632010",
+        "campaign_name": "NQ-891-RA-PR-糹髖-+GS0-8.0  02.3.03/",
+        "ad_type": "SPONSORED BRANDS",
+        "source": "归因",
+        "items": [
+          "R9ITYRIMOT"
+        ],
+        "currency_symbol": "€",
+        "price_type": "CPC",
+        "event_count": 2,
+        "cost_per_event": 2.92,
+        "cost_amt": 5.83,
+        "other_allocation_amt": 0.0
+      }
+    ]
+  },
+  "parameter_examples": {
+    "sid": 10002,
+    "invoice_id": "4197018V7SL02",
+    "ads_type": [
+      "SPONSORED BRANDS"
+    ],
+    "search_field": "ads_campaign",
+    "search_value": "NQ-891-RA-PR-糹髖-+GS0-8.0  02.3.03/",
+    "offset": 0,
+    "length": 200
+  },
+  "arguments": {
+    "invoice_id": "4197018V7SL02",
+    "length": 200,
+    "offset": 0,
+    "search_field": "ads_campaign",
+    "search_value": "NQ-891-RA-PR-糹髖-+GS0-8.0  02.3.03/",
+    "sid": 10002
+  }
+}

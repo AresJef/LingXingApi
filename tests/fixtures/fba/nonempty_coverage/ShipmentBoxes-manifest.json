@@ -1,0 +1,26 @@
+{
+  "format": "fba-nonempty-fixture-v1",
+  "endpoint": "fba.ShipmentBoxes",
+  "samples": [
+    {
+      "id": "shipment-boxes-expiration-v2",
+      "endpoint": "fba.ShipmentBoxes",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "55eb501cd5691782e81ec2c4e242a92fe46c653904f37c5cc32f1ee1e0559b4b",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "0da2fcc2e0ad0fdd2a71c52c34aa3fdf1d84db9bc2b82f58410dbb06c0223184",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/shipment-boxes-expiration-v2.json",
+        "sha256": "0b3b6c1e55378ec82fdf15193351f876bf994a493610f8c48ce88a63bb7584cc"
+      }
+    }
+  ]
+}

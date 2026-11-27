@@ -1,6 +1,9 @@
 """SB报告完整真实响应契约；不依赖首次接入附注，不继承SP豁免。"""
 from __future__ import annotations
 
+from collections.abc import Sequence
+from lingxingapi.base.api import _JSONValue
+from pydantic import BaseModel
 import asyncio
 from copy import deepcopy
 import json
@@ -34,16 +37,19 @@ PREFIXES = {
 QUERIES = {"SbKeywordQueryReports", "SbTargetQueryReports"}
 
 
-def same_hour_rows(left, right):
+def same_hour_rows(left: Sequence[_JSONValue], right: Sequence[_JSONValue]) -> bool:
     """比较整行多重集，保留重复数量和行内列表顺序。"""
     from collections import Counter
     import json
-    def canonical(value):
+    def canonical(value: _JSONValue) -> str:
         return json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False)
     return Counter(map(canonical, left)) == Counter(map(canonical, right))
 
 
-def assert_targeting_identity_projection(identities, response_list):
+def assert_targeting_identity_projection(
+    identities: Sequence[dict[str, object]],
+    response_list: Sequence[dict[str, object]],
+) -> None:
     """正常集合和独立补样共用身份契约；每个位置只能被完整身份覆盖一次。"""
     assert identities
     positions, keys = set(), set()
@@ -78,7 +84,7 @@ def assert_targeting_identity_projection(identities, response_list):
 
 
 @pytest.mark.parametrize("method", tuple(row[0] for row in DAILY))
-def test_real_daily_all_fields_identifiers_dates_and_complete_pagination(method):
+def test_real_daily_all_fields_identifiers_dates_and_complete_pagination(method: str) -> None:
     manifest, records, responses = load_collection(DIRECTORY/(PREFIXES[method] + "-manifest.json"), "ads." + method)
     before = deepcopy((manifest, records, responses))
     expected = 7 if method == "SbCostAllocationReports" else 12 if method in QUERIES else 13
@@ -108,7 +114,11 @@ def test_real_daily_all_fields_identifiers_dates_and_complete_pagination(method)
 
 
 @pytest.mark.parametrize("method,url,fixed", DAILY)
-def test_real_daily_replays_existing_sdk_wire_parameters_and_actual_cursor_source(method, url, fixed):
+def test_real_daily_replays_existing_sdk_wire_parameters_and_actual_cursor_source(
+    method: str,
+    url: str,
+    fixed: dict[str, int | str],
+) -> None:
     _, records, responses = load_collection(DIRECTORY/(PREFIXES[method] + "-manifest.json"), "ads." + method)
     for label, record in records.items():
         request = deepcopy(record["request"])
@@ -129,7 +139,11 @@ def test_real_daily_replays_existing_sdk_wire_parameters_and_actual_cursor_sourc
 
 
 @pytest.mark.parametrize("method,url,fixed", HOURLY)
-def test_real_hourly_strict_fields_source_membership_full_multiset_and_raw_order(method, url, fixed):
+def test_real_hourly_strict_fields_source_membership_full_multiset_and_raw_order(
+    method: str,
+    url: str,
+    fixed: dict[str, str],
+) -> None:
     manifest, records, responses = load_collection(DIRECTORY/(PREFIXES[method] + "-manifest.json"), "ads." + method)
     before = deepcopy((manifest, records, responses))
     assert len(records) == manifest["planned_requests"] == 3 and manifest["not_run"] == []
@@ -160,15 +174,14 @@ def test_real_hourly_strict_fields_source_membership_full_multiset_and_raw_order
     assert (manifest, records, responses) == before
 
 
-def test_real_targeting_hour_producttarget_supplement_proves_single_asin_cross_interface_identity():
+def test_real_targeting_hour_producttarget_supplement_proves_single_asin_cross_interface_identity() -> None:
     fixture = json.loads((DIRECTORY/"sb_targeting_hour_data-producttarget-supplemental.json").read_bytes())
     before = deepcopy(fixture)
     assert fixture["source"] == "local_raw" and fixture["endpoint"] == "ads.SbTargetingHourData"
     assert fixture["coverage"] == "independent_single_asin_producttarget_supplement"
     assert "checks" not in fixture and "samples" not in fixture
     assert fixture["entity_projection_scope"] == "identity_fields_only"
-    assert all(re.fullmatch(r"[0-9a-f]{64}", fixture[name])
-        for name in ("source_sha256", "reference_source_sha256"))
+    assert {"source_file", "source_sha256", "reference_source_sha256"}.isdisjoint(fixture)
     raw = fixture["response"]
     parsed = validate_sb_report_response(raw, schema.SbTargetingHourData)
     assert parsed.response_count == len(raw["data"]) == 45
@@ -194,14 +207,14 @@ def test_real_targeting_hour_producttarget_supplement_proves_single_asin_cross_i
     for row, output in zip(raw["data"], parsed.data, strict=True):
         dumped = output.model_dump()
         assert dumped["ad_group_id"] == row["group_id"]
-        assert dumped["targeting_text"] == row["targeting"]
+        assert dumped["target_text"] == row["targeting"]
         assert dumped["targeting_id"] == row["targeting_id"]
         assert dumped["direct_orders"] == row["same_orders"] and dumped["direct_sales"] == row["same_sales"]
     assert fixture == before
 
 
 @pytest.mark.parametrize("method", tuple(row[0] for row in HOURLY))
-def test_sp_null_token_exception_does_not_apply_to_sb(method):
+def test_sp_null_token_exception_does_not_apply_to_sb(method: str) -> None:
     from sp_reports_contract import HOURLY_MODELS, validate_sp_report_response
     assert getattr(schema, method) not in HOURLY_MODELS
     raw = {"code": 0, "message": "success", "error_details": [], "request_id": "synthetic",
@@ -210,7 +223,7 @@ def test_sp_null_token_exception_does_not_apply_to_sb(method):
         validate_sp_report_response(raw, getattr(schema, method))
 
 
-def country_rule_response(method="SbTargetQueryReports"):
+def country_rule_response(method: str="SbTargetQueryReports") -> dict[str, object]:
     """仅用于精确忽略边界的完整合成响应，不发布为真实fixture。"""
     model = getattr(schema, method)
     row_model = get_args(model.model_fields["data"].annotation)[0]
@@ -226,7 +239,7 @@ def country_rule_response(method="SbTargetQueryReports"):
 
 
 @pytest.mark.parametrize("country", [None, "", "DE", 0, False, 1.5, [], {}, {"future": "value"}])
-def test_target_query_country_is_ignored_at_only_approved_row_path_without_mutating_raw(country):
+def test_target_query_country_is_ignored_at_only_approved_row_path_without_mutating_raw(country: object) -> None:
     raw = country_rule_response()
     raw["data"][0]["country"] = country
     before = deepcopy(raw)
@@ -241,7 +254,10 @@ def test_target_query_country_is_ignored_at_only_approved_row_path_without_mutat
 
 @pytest.mark.parametrize("location,key", [("root", "country"), ("row", "country_code"),
     ("row", "click_units"), ("row", "view_units"), ("row", "unapproved")])
-def test_target_query_country_rule_keeps_other_paths_and_unapproved_fields_strict(location, key):
+def test_target_query_country_rule_keeps_other_paths_and_unapproved_fields_strict(
+    location: str,
+    key: str,
+) -> None:
     raw = country_rule_response()
     raw["data"][0]["country"] = "DE"
     (raw if location == "root" else raw["data"][0])[key] = None
@@ -251,7 +267,7 @@ def test_target_query_country_rule_keeps_other_paths_and_unapproved_fields_stric
 
 
 @pytest.mark.parametrize("method", [method for method in PREFIXES if method != "SbTargetQueryReports"])
-def test_country_ignore_does_not_apply_to_any_other_sb_report_method(method):
+def test_country_ignore_does_not_apply_to_any_other_sb_report_method(method: str) -> None:
     raw = country_rule_response(method)
     validate_response(raw, getattr(schema, method))
     raw["data"][0]["country"] = None
@@ -265,7 +281,11 @@ def test_country_ignore_does_not_apply_to_any_other_sb_report_method(method):
     (schema.SbTargetQueryReport, "click_order_units", "units_ordered"),
     (schema.SbTargetQueryReport, "view_order_units", "view_units_ordered"),
 ])
-def test_approved_sales_units_fields_are_required_aliased_and_preserve_counts(model, public, wire):
+def test_approved_sales_units_fields_are_required_aliased_and_preserve_counts(
+    model: type[BaseModel],
+    public: str,
+    wire: str,
+) -> None:
     from lingxingapi.fields import IntOrNone2Zero
     from pydantic import ValidationError
     field = model.model_fields[public]
@@ -290,7 +310,7 @@ def test_approved_sales_units_fields_are_required_aliased_and_preserve_counts(mo
 
 
 @pytest.mark.parametrize("method", tuple(row[0] for row in HOURLY))
-def test_sb_hourly_approved_null_token_is_checking_view_only(method):
+def test_sb_hourly_approved_null_token_is_checking_view_only(method: str) -> None:
     raw = country_rule_response(method)
     raw["next_token"] = None
     before = deepcopy(raw)
@@ -303,7 +323,10 @@ def test_sb_hourly_approved_null_token_is_checking_view_only(method):
 
 @pytest.mark.parametrize("method", tuple(row[0] for row in HOURLY))
 @pytest.mark.parametrize("value", [False, 0, "", "MTAwMA==", [], {}])
-def test_sb_hourly_nonnull_tokens_still_fail(method, value):
+def test_sb_hourly_nonnull_tokens_still_fail(
+    method: str,
+    value: bool | dict[str, object] | int | list[object] | str,
+) -> None:
     raw = country_rule_response(method)
     raw["next_token"] = value
     with pytest.raises(ContractError, match="响应多字段"):
@@ -312,7 +335,7 @@ def test_sb_hourly_nonnull_tokens_still_fail(method, value):
 
 
 @pytest.mark.parametrize("method", tuple(row[0] for row in HOURLY))
-def test_sb_hourly_null_token_rule_does_not_hide_nested_or_other_unknown_fields(method):
+def test_sb_hourly_null_token_rule_does_not_hide_nested_or_other_unknown_fields(method: str) -> None:
     for location, field in (("row", "next_token"), ("root", "unapproved")):
         raw = country_rule_response(method)
         raw["next_token"] = None
@@ -322,7 +345,7 @@ def test_sb_hourly_null_token_rule_does_not_hide_nested_or_other_unknown_fields(
                 "snapshot": json.dumps(raw).encode()})
 
 
-def test_real_target_query_supplemental_keeps_country_and_wire_units_without_claiming_full_matrix():
+def test_real_target_query_supplemental_keeps_country_and_wire_units_without_claiming_full_matrix() -> None:
     fixture = json.loads((DIRECTORY/"sb_target_query_reports-fields-supplemental.json").read_bytes())
     assert fixture["endpoint"] == "ads.SbTargetQueryReports" and fixture["coverage"] == "supplemental"
     assert "checks" not in fixture and "samples" not in fixture

@@ -1,0 +1,51 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerSummary",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [
+        {
+          "sellerId": "AAAAA0AAAAAA1",
+          "date": "2026-10",
+          "fnsku": "A0000AA0AE",
+          "asin": "A0AAAAA0AH",
+          "msku": "000-AA-AA000 000-0A0A-AB",
+          "title": "Aaaaaaaaa 000 000 Aaa Aaaaaaaaaa, AA-000 AA AA-000 AA Aaaaaaaaaaa aaa Aaaaa 000 000 Aaa Aaaaaaaaaa Aaaaaaaa aaa AAAAA AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000b",
+          "disposition": "01",
+          "dispositionDesc": "SELLABLE",
+          "startingWarehouseBalance": 224,
+          "inTransitBetweenWarehouses": 0,
+          "receipts": 0,
+          "customerShipments": -57,
+          "customerReturns": 0,
+          "vendorReturns": 0,
+          "warehouseTransferInOrOut": -13,
+          "found": 0,
+          "lost": 0,
+          "damaged": 0,
+          "disposed": 0,
+          "otherEvents": 0,
+          "endingWareHouseBalance": 154,
+          "unKnownEvents": 0,
+          "location": "ES",
+          "uniqueMd5Idx": "0",
+          "uniqueMd5": "a0a0000a000a00aa0a000aa0000a0aa1"
+        }
+      ],
+      "total": 1,
+      "size": 1000,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 1
+    },
+    "traceId": "0aaa00aa-0aa0-0a0a-00a0-aa00a000000a.0000000000001",
+    "success": true
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalShipments",
+  "source_sha256": "4edd29f5be5fc0fea85a4226b45de97a659710d30a6a7bced60817c86fc20d44",
+  "checks": {
+    "sid_priority": {
+      "status": "proved"
+    },
+    "pagination_first_two": {
+      "status": "proved"
+    },
+    "repeat_page": {
+      "status": "observed"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "maximum_page_length",
+    "strict_date_boundary",
+    "nonnull_recipient_phone",
+    "null_mid_and_marketplace_live",
+    "multiple_nested_items_live"
+  ],
+  "samples": [
+    {
+      "label": "absent",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-absent.json",
+      "sha256": "667e3356a477445ece2b807953be8ffb8bb6e8e115ea28f7b3eea6f2b67cada4"
+    },
+    {
+      "label": "sid",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-sid.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "same-owner-other-site",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90004,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-same-owner-other-site.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "seller",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AAAA0AAA000AD",
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-seller.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "both-agree",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AAAA0AAA000AD",
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-both-agree.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "both-conflict",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AA00AAAA00AAC",
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-both-conflict.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "other-seller",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AA00AAAA00AAC",
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-other-seller.json",
+      "sha256": "8bcb837ea527f04335a0c4f300fbd04157f1431f44eb403dcf6a9e42d061b4ed"
+    },
+    {
+      "label": "zero-sid",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 0,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_shipments-zero-sid.json",
+      "sha256": "89b35492edfd85390fe5f4d183c7cc25113a0690dcd574fbd63a264b564de0b3"
+    },
+    {
+      "label": "empty-seller",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "",
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-empty-seller.json",
+      "sha256": "667e3356a477445ece2b807953be8ffb8bb6e8e115ea28f7b3eea6f2b67cada4"
+    },
+    {
+      "label": "past-end",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "offset": 100000,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_shipments-past-end.json",
+      "sha256": "6bfed12950389e320761f5d73bd9d03aad99f4e8f5e82454ae3a4ea07b3228b7"
+    },
+    {
+      "label": "zero-length",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 0,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-zero-length.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    },
+    {
+      "label": "first",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 1,
+        "offset": 0,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-first.json",
+      "sha256": "563ad67d4b9b79d76143afc7673f2791f3ec16c56e79d0203a522801c9deb595"
+    },
+    {
+      "label": "next",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 1,
+        "offset": 1,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-next.json",
+      "sha256": "4a643f536c331e82d83d2a6565aee6457f30e20c94bf92fb2927e08767b564b1"
+    },
+    {
+      "label": "equal",
+      "request": {
+        "end_date": "2026-11-04",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_shipments-equal.json",
+      "sha256": "89b35492edfd85390fe5f4d183c7cc25113a0690dcd574fbd63a264b564de0b3"
+    },
+    {
+      "label": "reversed",
+      "request": {
+        "end_date": "2026-11-03",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_removal_shipments-reversed.json",
+      "sha256": "89b35492edfd85390fe5f4d183c7cc25113a0690dcd574fbd63a264b564de0b3"
+    },
+    {
+      "label": "sid-repeat",
+      "request": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_removal_shipments-sid-repeat.json",
+      "sha256": "f4da1f08d7b309138d0c0f5c0892547d991d6bed61bc09cc6db98bab4e3ac8aa"
+    }
+  ],
+  "targets": [
+    {
+      "label": "absent",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "sid",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "same-owner-other-site",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90004,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "seller",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AAAA0AAA000AD",
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "both-agree",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AAAA0AAA000AD",
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "both-conflict",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AA00AAAA00AAC",
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "other-seller",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "AA00AAAA00AAC",
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "zero-sid",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 0,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "empty-seller",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "seller_id": "",
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "past-end",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "offset": 100000,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "zero-length",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 0,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "first",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 1,
+        "offset": 0,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "next",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 1,
+        "offset": 1,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "equal",
+      "arguments": {
+        "end_date": "2026-11-04",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "reversed",
+      "arguments": {
+        "end_date": "2026-11-03",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    },
+    {
+      "label": "sid-repeat",
+      "arguments": {
+        "end_date": "2026-11-14",
+        "length": 3,
+        "sid": 90003,
+        "start_date": "2026-11-04"
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 16,
+    "row_occurrences": 32
+  },
+  "diagnostics": [],
+  "source_business_attempts": 16,
+  "imported_read_count": 16
+}

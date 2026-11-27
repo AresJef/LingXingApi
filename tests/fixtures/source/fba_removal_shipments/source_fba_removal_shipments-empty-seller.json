@@ -1,0 +1,167 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalShipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "sid": 90001,
+        "uuid": "aa000a0a00a00000000000a000000007",
+        "order_id": "0aAA00AAaB",
+        "shipment_date": "2026-11-04T11:22:36-08:00",
+        "sku": "000-AAAA-AA-00AA-0A0A-AA-AAA-4",
+        "fnsku": "A00000AAA7",
+        "disposition": "Unsellable",
+        "shipped_quantity": 1,
+        "carrier": "UPS_GR_PL",
+        "tracking_number": "0AA0000A0000000002",
+        "removal_order_type": "Return",
+        "seller_id": "AAAA0AA0AAAAB",
+        "mid": 1,
+        "seller_name": [
+          {
+            "sid": 90001,
+            "name": "示例名称 003",
+            "mid": 1,
+            "marketplace": "美国"
+          }
+        ],
+        "marketplace": "美国",
+        "seller_account_name": "示例名称 003",
+        "uuid_num": 1,
+        "uuid_new": "a00a00aaa0aa00a0000000a00a0a0a0h",
+        "uuid_num_new": 1,
+        "request_date": "2026-10-21T08:10:17-07:00",
+        "shipment_date_timestamp": 1793820156,
+        "local_info": [
+          {
+            "local_sku": "000-AAAA-AA-00AA-0A0A-AA-AAA-4",
+            "local_name": "示例名称 005"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000001"
+      },
+      {
+        "sid": 90001,
+        "uuid": "000aa0aa00000a00a0aaaa000aa000a3",
+        "order_id": "0aAA00AAaB",
+        "shipment_date": "2026-11-04T11:22:36-08:00",
+        "sku": "000-AAA-AA-000AA-000AA-0A0A-AD",
+        "fnsku": "A0000AA0AG",
+        "disposition": "Unsellable",
+        "shipped_quantity": 1,
+        "carrier": "UPS_GR_PL",
+        "tracking_number": "0AA0000A0000000002",
+        "removal_order_type": "Return",
+        "seller_id": "AAAA0AA0AAAAB",
+        "mid": 1,
+        "seller_name": [
+          {
+            "sid": 90001,
+            "name": "示例名称 003",
+            "mid": 1,
+            "marketplace": "美国"
+          }
+        ],
+        "marketplace": "美国",
+        "seller_account_name": "示例名称 003",
+        "uuid_num": 1,
+        "uuid_new": "0a000000a00a000a00aa00a000aa0001",
+        "uuid_num_new": 1,
+        "request_date": "2026-10-21T08:10:17-07:00",
+        "shipment_date_timestamp": 1793820156,
+        "local_info": [
+          {
+            "local_sku": "000-AAA-AA-000AA-000AA-0A0A-AD",
+            "local_name": "示例名称 006"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000001"
+      },
+      {
+        "sid": 90001,
+        "uuid": "000aa0aa00000a00a0aaaa000aa000a3",
+        "order_id": "0aAA00AAaB",
+        "shipment_date": "2026-11-04T11:22:36-08:00",
+        "sku": "000-AAA-AA-000AA-000AA-0A0A-AD",
+        "fnsku": "A0000AA0AG",
+        "disposition": "Unsellable",
+        "shipped_quantity": 1,
+        "carrier": "UPS_GR_PL",
+        "tracking_number": "0AA0000A0000000002",
+        "removal_order_type": "Return",
+        "seller_id": "AAAA0AA0AAAAB",
+        "mid": 1,
+        "seller_name": [
+          {
+            "sid": 90001,
+            "name": "示例名称 003",
+            "mid": 1,
+            "marketplace": "美国"
+          }
+        ],
+        "marketplace": "美国",
+        "seller_account_name": "示例名称 003",
+        "uuid_num": 2,
+        "uuid_new": "0a000000a00a000a00aa00a000aa0001",
+        "uuid_num_new": 2,
+        "request_date": "2026-10-21T08:10:17-07:00",
+        "shipment_date_timestamp": 1793820156,
+        "local_info": [
+          {
+            "local_sku": "000-AAA-AA-000AA-000AA-0A0A-AD",
+            "local_name": "示例名称 006"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000001"
+      }
+    ],
+    "total": 1174
+  }
+}

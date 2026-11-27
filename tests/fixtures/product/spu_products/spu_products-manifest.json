@@ -1,0 +1,272 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.SpuProducts",
+  "source_sha256": "3a77c02cba83efe229de828db8fdb4242062ad2e2d14ce38cedeb2197aa7d718",
+  "checks": {
+    "wire_and_public_output": {
+      "status": "proved"
+    },
+    "observed_same_record_and_total": {
+      "status": "proved"
+    },
+    "offset_and_empty_page_in_single_record_scope": {
+      "status": "observed"
+    },
+    "observed_length_0_1_199_200": {
+      "status": "observed"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "multi-row-pagination",
+    "large-dataset-length-zero",
+    "server-pagination-default-size"
+  ],
+  "samples": [
+    {
+      "label": "default",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-default.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "explicit",
+      "request": {
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-explicit.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "offset-only",
+      "request": {
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-offset-only.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "length-only",
+      "request": {
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-length-only.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "both-none",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-both-none.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "length-0",
+      "request": {
+        "offset": 0,
+        "length": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-length-0.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "length-1",
+      "request": {
+        "offset": 0,
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-length-1.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "head5",
+      "request": {
+        "offset": 0,
+        "length": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-head5.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "offset1",
+      "request": {
+        "offset": 1,
+        "length": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "spu_products-offset1.json",
+      "sha256": "55b4c33714ba5904af42a819254f510cb66263f4063e657896cf05e392836e60"
+    },
+    {
+      "label": "offset5",
+      "request": {
+        "offset": 5,
+        "length": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "spu_products-offset5.json",
+      "sha256": "55b4c33714ba5904af42a819254f510cb66263f4063e657896cf05e392836e60"
+    },
+    {
+      "label": "offset6",
+      "request": {
+        "offset": 6,
+        "length": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "spu_products-offset6.json",
+      "sha256": "55b4c33714ba5904af42a819254f510cb66263f4063e657896cf05e392836e60"
+    },
+    {
+      "label": "length-199",
+      "request": {
+        "offset": 0,
+        "length": 199
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-length-199.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    },
+    {
+      "label": "length-200",
+      "request": {
+        "offset": 0,
+        "length": 200
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_products-length-200.json",
+      "sha256": "b6a04f08f5b982b3aa7f6f9cdceebc1b79650df39bcb3f0d20b102c2e81af1fb"
+    }
+  ],
+  "targets": [
+    {
+      "label": "default",
+      "arguments": {}
+    },
+    {
+      "label": "explicit",
+      "arguments": {
+        "offset": 0,
+        "length": 20
+      }
+    },
+    {
+      "label": "offset-only",
+      "arguments": {
+        "offset": 0
+      }
+    },
+    {
+      "label": "length-only",
+      "arguments": {
+        "length": 20
+      }
+    },
+    {
+      "label": "both-none",
+      "arguments": {}
+    },
+    {
+      "label": "length-0",
+      "arguments": {
+        "offset": 0,
+        "length": 0
+      }
+    },
+    {
+      "label": "length-1",
+      "arguments": {
+        "offset": 0,
+        "length": 1
+      }
+    },
+    {
+      "label": "head5",
+      "arguments": {
+        "offset": 0,
+        "length": 5
+      }
+    },
+    {
+      "label": "offset1",
+      "arguments": {
+        "offset": 1,
+        "length": 5
+      }
+    },
+    {
+      "label": "offset5",
+      "arguments": {
+        "offset": 5,
+        "length": 5
+      }
+    },
+    {
+      "label": "offset6",
+      "arguments": {
+        "offset": 6,
+        "length": 5
+      }
+    },
+    {
+      "label": "length-199",
+      "arguments": {
+        "offset": 0,
+        "length": 199
+      }
+    },
+    {
+      "label": "length-200",
+      "arguments": {
+        "offset": 0,
+        "length": 200
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 13,
+    "empty_responses": 3,
+    "row_appearances": 10,
+    "distinct_spus": 1
+  },
+  "diagnostics": [],
+  "source_business_attempts": 14,
+  "imported_read_count": 13
+}

@@ -1,0 +1,41 @@
+{
+  "public_output": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "00000000-0000-0000-0000-000000000001",
+    "response_time": "2001-05-07 05:15:00",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "sid": 10001,
+        "seller_name": "000-示例示-AB",
+        "seller_country": "示店",
+        "address_id": 2001,
+        "address_alias": "示例示例示名",
+        "country_code": "AB",
+        "country": "示例 示称",
+        "state": "Aaaaaaaab",
+        "city": "Aaaaad",
+        "district": "Aaaaaaaac",
+        "address_line1": "A0 0000, Aaaaa AB",
+        "address_line2": "aaaaaaa2",
+        "postcode": "000001",
+        "shipper_name": "AAAB",
+        "company_name": "示例示名",
+        "phone": "0000000001",
+        "email": "aaab@xxxx.test",
+        "is_default": 0
+      }
+    ]
+  },
+  "parameter_examples": {
+    "sids": [
+      10001
+    ],
+    "search_field": "alias_name",
+    "search_value": "示例示例示名"
+  },
+  "owned_fields": 22
+}

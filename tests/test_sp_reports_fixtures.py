@@ -35,7 +35,7 @@ HOURS = (
 
 
 @pytest.mark.parametrize('method,prefix',COMPLETED)
-def test_real_daily_complete_responses_dates_identifiers_and_pagination(method,prefix):
+def test_real_daily_complete_responses_dates_identifiers_and_pagination(method: str,prefix: str) -> None:
     manifest,records,responses=load_collection(DIRECTORY/(prefix+'-manifest.json'),'ads.'+method)
     before=deepcopy((manifest,records,responses))
     assert manifest['planned_requests']==13 and manifest['not_run']==[]
@@ -58,7 +58,7 @@ def test_real_daily_complete_responses_dates_identifiers_and_pagination(method,p
 
 
 @pytest.mark.parametrize('method,prefix',COMPLETED)
-def test_real_daily_fixture_replays_sdk_requests_with_published_cursor_source(method,prefix):
+def test_real_daily_fixture_replays_sdk_requests_with_published_cursor_source(method: str,prefix: str) -> None:
     _,records,responses=load_collection(DIRECTORY/(prefix+'-manifest.json'),'ads.'+method)
     _,url,discriminator=next(item for item in DAILY if item[0]==method)
     for label,record in records.items():
@@ -75,7 +75,10 @@ def test_real_daily_fixture_replays_sdk_requests_with_published_cursor_source(me
 
 
 @pytest.mark.parametrize('method,prefix',HOURS)
-def test_real_hourly_full_multisets_null_token_source_campaigns_and_original_response_order(method,prefix):
+def test_real_hourly_full_multisets_null_token_source_campaigns_and_original_response_order(
+    method: str,
+    prefix: str,
+) -> None:
     manifest,records,responses=load_collection(DIRECTORY/(prefix+'-manifest.json'),'ads.'+method)
     before=deepcopy((manifest,records,responses))
     assert len(records)==manifest['planned_requests']==3 and manifest['not_run']==[]
@@ -94,7 +97,7 @@ def test_real_hourly_full_multisets_null_token_source_campaigns_and_original_res
 
 
 @pytest.mark.parametrize('method,prefix',HOURS)
-def test_real_hourly_fixture_replays_fixed_aggregation_without_pagination(method,prefix):
+def test_real_hourly_fixture_replays_fixed_aggregation_without_pagination(method: str,prefix: str) -> None:
     _,records,responses=load_collection(DIRECTORY/(prefix+'-manifest.json'),'ads.'+method)
     _,url,aggregation=next(item for item in HOURLY if item[0]==method)
     for label,record in records.items():

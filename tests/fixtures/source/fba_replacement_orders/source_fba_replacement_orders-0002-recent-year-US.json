@@ -1,0 +1,59 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaReplacementOrders",
+  "response": {
+    "code": 0,
+    "data": [
+      {
+        "sid": 91002,
+        "asin": "A00AAAAA1N",
+        "quantity": "1",
+        "order_hash": "0aaaaaa0a0a0a000aaaaa0a00a000039",
+        "replacement_amazon_order_id": "000-0000000-0000043",
+        "shipment_date": "2025-11-30 16:00:00",
+        "seller_sku": "000-00-AAAA-AA-00AA-0A0A-AA-ABM",
+        "original_amazon_order_id": "000-0000000-0000042",
+        "fulfillment_center_id": "BTR1",
+        "original_fulfillment_center_id": "BTR1",
+        "replacement_reason_code": "0",
+        "replacement_reason_msg": "Other(其他)",
+        "sync_time": "1635023008"
+      },
+      {
+        "sid": 91002,
+        "asin": "A00AAAAA1N",
+        "quantity": "1",
+        "order_hash": "aa0a0000000a00aaaaa0a0000aaa0ae0",
+        "replacement_amazon_order_id": "000-0000000-0000041",
+        "shipment_date": "2025-12-01 16:00:00",
+        "seller_sku": "000-00-AAAA-AA-00AA-0A0A-AA-ABM",
+        "original_amazon_order_id": "000-0000000-0000038",
+        "fulfillment_center_id": "MCO1",
+        "original_fulfillment_center_id": "MCO1",
+        "replacement_reason_code": "4",
+        "replacement_reason_msg": "Shipped wrong item(商品配送错误)",
+        "sync_time": "1635022769"
+      },
+      {
+        "sid": 91002,
+        "asin": "A00AAA0AD8",
+        "quantity": "1",
+        "order_hash": "0a0a00a00aaa00aaa000a000aa00001m",
+        "replacement_amazon_order_id": "000-0000000-0000039",
+        "shipment_date": "2025-12-01 16:00:00",
+        "seller_sku": "000-00-AA-AAAA-00-0A0A-BN",
+        "original_amazon_order_id": "000-0000000-0000040",
+        "fulfillment_center_id": "TPA1",
+        "original_fulfillment_center_id": "TPA1",
+        "replacement_reason_code": "2",
+        "replacement_reason_msg": "Defective(存在缺陷)",
+        "sync_time": "1635022999"
+      }
+    ],
+    "total": 574,
+    "message": "操作成功",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "error_details": []
+  }
+}

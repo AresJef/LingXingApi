@@ -1,0 +1,7725 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "source_sha256": "bdee6157b239880a2144bba2e847ae01c6b1b45ded0d2343922593279635472f",
+  "checks": {
+    "sample-01/full-detail": {
+      "status": "proved"
+    },
+    "sample-02/full-detail": {
+      "status": "proved"
+    },
+    "sample-03/full-detail": {
+      "status": "proved"
+    },
+    "sample-04/full-detail": {
+      "status": "proved"
+    },
+    "sample-05/full-detail": {
+      "status": "proved"
+    },
+    "sample-06/full-detail": {
+      "status": "proved"
+    },
+    "sample-07/full-detail": {
+      "status": "proved"
+    },
+    "sample-08/full-detail": {
+      "status": "proved"
+    },
+    "sample-09/full-detail": {
+      "status": "proved"
+    },
+    "sample-10/full-detail": {
+      "status": "proved"
+    },
+    "sample-11/full-detail": {
+      "status": "proved"
+    },
+    "sample-12/full-detail": {
+      "status": "proved"
+    },
+    "sample-13/full-detail": {
+      "status": "proved"
+    },
+    "sample-14/full-detail": {
+      "status": "proved"
+    },
+    "sample-15/full-detail": {
+      "status": "proved"
+    },
+    "sample-16/full-detail": {
+      "status": "proved"
+    },
+    "sample-17/full-detail": {
+      "status": "proved"
+    },
+    "sample-18/full-detail": {
+      "status": "proved"
+    },
+    "sample-19/full-detail": {
+      "status": "proved"
+    },
+    "sample-20/full-detail": {
+      "status": "proved"
+    },
+    "sample-21/full-detail": {
+      "status": "proved"
+    },
+    "sample-22/full-detail": {
+      "status": "proved"
+    },
+    "sample-23/full-detail": {
+      "status": "proved"
+    },
+    "sample-24/full-detail": {
+      "status": "proved"
+    },
+    "repeat-baseline/full-detail": {
+      "status": "proved"
+    },
+    "sid-string-and-trimmed-invoice/full-detail": {
+      "status": "proved"
+    },
+    "sid-integral-float/full-detail": {
+      "status": "proved"
+    },
+    "sid-zero/full-detail": {
+      "status": "proved"
+    },
+    "mismatched-shop-a-invoice/full-detail": {
+      "status": "proved"
+    },
+    "mismatched-shop-b-invoice/full-detail": {
+      "status": "proved"
+    },
+    "invoice-prefix/full-detail": {
+      "status": "proved"
+    },
+    "invoice-suffix/full-detail": {
+      "status": "proved"
+    },
+    "invoice-case-swap/full-detail": {
+      "status": "proved"
+    },
+    "invoice-internal-space/full-detail": {
+      "status": "proved"
+    },
+    "invoice-no-match/full-detail": {
+      "status": "proved"
+    },
+    "repeat-final/full-detail": {
+      "status": "proved"
+    },
+    "sample-25/full-detail": {
+      "status": "proved"
+    },
+    "sample-26/full-detail": {
+      "status": "proved"
+    },
+    "sample-27/full-detail": {
+      "status": "proved"
+    },
+    "sample-28/full-detail": {
+      "status": "proved"
+    },
+    "sample-29/full-detail": {
+      "status": "proved"
+    },
+    "sample-30/full-detail": {
+      "status": "proved"
+    },
+    "sample-31/full-detail": {
+      "status": "proved"
+    },
+    "sample-32/full-detail": {
+      "status": "proved"
+    },
+    "sample-33/full-detail": {
+      "status": "proved"
+    },
+    "sample-34/full-detail": {
+      "status": "proved"
+    },
+    "sample-35/full-detail": {
+      "status": "proved"
+    },
+    "sample-36/full-detail": {
+      "status": "proved"
+    },
+    "sample-37/full-detail": {
+      "status": "proved"
+    },
+    "sample-38/full-detail": {
+      "status": "proved"
+    },
+    "sample-39/full-detail": {
+      "status": "proved"
+    },
+    "sample-40/full-detail": {
+      "status": "proved"
+    },
+    "sample-41/full-detail": {
+      "status": "proved"
+    },
+    "sample-42/full-detail": {
+      "status": "proved"
+    },
+    "sample-43/full-detail": {
+      "status": "proved"
+    },
+    "sample-44/full-detail": {
+      "status": "proved"
+    },
+    "sample-45/full-detail": {
+      "status": "proved"
+    },
+    "sample-46/full-detail": {
+      "status": "proved"
+    },
+    "sample-47/full-detail": {
+      "status": "proved"
+    },
+    "sample-48/full-detail": {
+      "status": "proved"
+    },
+    "detail-001/full-detail": {
+      "status": "proved"
+    },
+    "detail-002/full-detail": {
+      "status": "proved"
+    },
+    "detail-003/full-detail": {
+      "status": "proved"
+    },
+    "detail-004/full-detail": {
+      "status": "proved"
+    },
+    "detail-005/full-detail": {
+      "status": "proved"
+    },
+    "detail-006/full-detail": {
+      "status": "proved"
+    },
+    "detail-007/full-detail": {
+      "status": "proved"
+    },
+    "detail-008/full-detail": {
+      "status": "proved"
+    },
+    "detail-009/full-detail": {
+      "status": "proved"
+    },
+    "detail-010/full-detail": {
+      "status": "proved"
+    },
+    "detail-011/full-detail": {
+      "status": "proved"
+    },
+    "detail-012/full-detail": {
+      "status": "proved"
+    },
+    "detail-013/full-detail": {
+      "status": "proved"
+    },
+    "detail-014/full-detail": {
+      "status": "proved"
+    },
+    "detail-015/full-detail": {
+      "status": "proved"
+    },
+    "detail-016/full-detail": {
+      "status": "proved"
+    },
+    "detail-017/full-detail": {
+      "status": "proved"
+    },
+    "detail-018/full-detail": {
+      "status": "proved"
+    },
+    "detail-019/full-detail": {
+      "status": "proved"
+    },
+    "detail-020/full-detail": {
+      "status": "proved"
+    },
+    "detail-021/full-detail": {
+      "status": "proved"
+    },
+    "detail-022/full-detail": {
+      "status": "proved"
+    },
+    "detail-023/full-detail": {
+      "status": "proved"
+    },
+    "detail-024/full-detail": {
+      "status": "proved"
+    },
+    "detail-025/full-detail": {
+      "status": "proved"
+    },
+    "detail-026/full-detail": {
+      "status": "proved"
+    },
+    "detail-027/full-detail": {
+      "status": "proved"
+    },
+    "detail-028/full-detail": {
+      "status": "proved"
+    },
+    "detail-029/full-detail": {
+      "status": "proved"
+    },
+    "detail-030/full-detail": {
+      "status": "proved"
+    },
+    "detail-031/full-detail": {
+      "status": "proved"
+    },
+    "detail-032/full-detail": {
+      "status": "proved"
+    },
+    "detail-033/full-detail": {
+      "status": "proved"
+    },
+    "detail-034/full-detail": {
+      "status": "proved"
+    },
+    "detail-035/full-detail": {
+      "status": "proved"
+    },
+    "detail-036/full-detail": {
+      "status": "proved"
+    },
+    "detail-037/full-detail": {
+      "status": "proved"
+    },
+    "detail-038/full-detail": {
+      "status": "proved"
+    },
+    "detail-039/full-detail": {
+      "status": "proved"
+    },
+    "detail-040/full-detail": {
+      "status": "proved"
+    },
+    "detail-041/full-detail": {
+      "status": "proved"
+    },
+    "detail-042/full-detail": {
+      "status": "proved"
+    },
+    "detail-043/full-detail": {
+      "status": "proved"
+    },
+    "detail-044/full-detail": {
+      "status": "proved"
+    },
+    "detail-045/full-detail": {
+      "status": "proved"
+    },
+    "detail-046/full-detail": {
+      "status": "proved"
+    },
+    "detail-047/full-detail": {
+      "status": "proved"
+    },
+    "detail-048/full-detail": {
+      "status": "proved"
+    },
+    "detail-049/full-detail": {
+      "status": "proved"
+    },
+    "detail-050/full-detail": {
+      "status": "proved"
+    },
+    "detail-051/full-detail": {
+      "status": "proved"
+    },
+    "detail-052/full-detail": {
+      "status": "proved"
+    },
+    "detail-053/full-detail": {
+      "status": "proved"
+    },
+    "detail-054/full-detail": {
+      "status": "proved"
+    },
+    "detail-055/full-detail": {
+      "status": "proved"
+    },
+    "detail-056/full-detail": {
+      "status": "proved"
+    },
+    "detail-057/full-detail": {
+      "status": "proved"
+    },
+    "detail-058/full-detail": {
+      "status": "proved"
+    },
+    "detail-059/full-detail": {
+      "status": "proved"
+    },
+    "detail-060/full-detail": {
+      "status": "proved"
+    },
+    "detail-061/full-detail": {
+      "status": "proved"
+    },
+    "detail-062/full-detail": {
+      "status": "proved"
+    },
+    "detail-063/full-detail": {
+      "status": "proved"
+    },
+    "detail-064/full-detail": {
+      "status": "proved"
+    },
+    "detail-065/full-detail": {
+      "status": "proved"
+    },
+    "detail-066/full-detail": {
+      "status": "proved"
+    },
+    "detail-067/full-detail": {
+      "status": "proved"
+    },
+    "detail-068/full-detail": {
+      "status": "proved"
+    },
+    "detail-069/full-detail": {
+      "status": "proved"
+    },
+    "detail-070/full-detail": {
+      "status": "proved"
+    },
+    "detail-071/full-detail": {
+      "status": "proved"
+    },
+    "detail-072/full-detail": {
+      "status": "proved"
+    },
+    "detail-073/full-detail": {
+      "status": "proved"
+    },
+    "detail-074/full-detail": {
+      "status": "proved"
+    },
+    "detail-075/full-detail": {
+      "status": "proved"
+    },
+    "detail-076/full-detail": {
+      "status": "proved"
+    },
+    "detail-077/full-detail": {
+      "status": "proved"
+    },
+    "detail-078/full-detail": {
+      "status": "proved"
+    },
+    "detail-079/full-detail": {
+      "status": "proved"
+    },
+    "detail-080/full-detail": {
+      "status": "proved"
+    },
+    "detail-081/full-detail": {
+      "status": "proved"
+    },
+    "detail-082/full-detail": {
+      "status": "proved"
+    },
+    "detail-083/full-detail": {
+      "status": "proved"
+    },
+    "detail-084/full-detail": {
+      "status": "proved"
+    },
+    "detail-085/full-detail": {
+      "status": "proved"
+    },
+    "detail-086/full-detail": {
+      "status": "proved"
+    },
+    "detail-087/full-detail": {
+      "status": "proved"
+    },
+    "detail-088/full-detail": {
+      "status": "proved"
+    },
+    "detail-089/full-detail": {
+      "status": "proved"
+    },
+    "detail-090/full-detail": {
+      "status": "proved"
+    },
+    "detail-091/full-detail": {
+      "status": "proved"
+    },
+    "detail-092/full-detail": {
+      "status": "proved"
+    },
+    "detail-093/full-detail": {
+      "status": "proved"
+    },
+    "detail-094/full-detail": {
+      "status": "proved"
+    },
+    "detail-095/full-detail": {
+      "status": "proved"
+    },
+    "detail-096/full-detail": {
+      "status": "proved"
+    },
+    "detail-097/full-detail": {
+      "status": "proved"
+    },
+    "detail-098/full-detail": {
+      "status": "proved"
+    },
+    "detail-099/full-detail": {
+      "status": "proved"
+    },
+    "detail-100/full-detail": {
+      "status": "proved"
+    },
+    "detail-101/full-detail": {
+      "status": "proved"
+    },
+    "detail-102/full-detail": {
+      "status": "proved"
+    },
+    "detail-103/full-detail": {
+      "status": "proved"
+    },
+    "detail-104/full-detail": {
+      "status": "proved"
+    },
+    "detail-105/full-detail": {
+      "status": "proved"
+    },
+    "detail-106/full-detail": {
+      "status": "proved"
+    },
+    "detail-107/full-detail": {
+      "status": "proved"
+    },
+    "detail-108/full-detail": {
+      "status": "proved"
+    },
+    "detail-109/full-detail": {
+      "status": "proved"
+    },
+    "detail-110/full-detail": {
+      "status": "proved"
+    },
+    "detail-111/full-detail": {
+      "status": "proved"
+    },
+    "detail-112/full-detail": {
+      "status": "proved"
+    },
+    "detail-113/full-detail": {
+      "status": "proved"
+    },
+    "detail-114/full-detail": {
+      "status": "proved"
+    },
+    "detail-115/full-detail": {
+      "status": "proved"
+    },
+    "detail-116/full-detail": {
+      "status": "proved"
+    },
+    "detail-117/full-detail": {
+      "status": "proved"
+    },
+    "detail-118/full-detail": {
+      "status": "proved"
+    },
+    "detail-119/full-detail": {
+      "status": "proved"
+    },
+    "detail-120/full-detail": {
+      "status": "proved"
+    },
+    "detail-121/full-detail": {
+      "status": "proved"
+    },
+    "detail-122/full-detail": {
+      "status": "proved"
+    },
+    "detail-123/full-detail": {
+      "status": "proved"
+    },
+    "detail-124/full-detail": {
+      "status": "proved"
+    },
+    "detail-125/full-detail": {
+      "status": "proved"
+    },
+    "detail-126/full-detail": {
+      "status": "proved"
+    },
+    "detail-127/full-detail": {
+      "status": "proved"
+    },
+    "detail-128/full-detail": {
+      "status": "proved"
+    },
+    "detail-129/full-detail": {
+      "status": "proved"
+    },
+    "detail-130/full-detail": {
+      "status": "proved"
+    },
+    "detail-131/full-detail": {
+      "status": "proved"
+    },
+    "detail-132/full-detail": {
+      "status": "proved"
+    },
+    "detail-133/full-detail": {
+      "status": "proved"
+    },
+    "detail-134/full-detail": {
+      "status": "proved"
+    },
+    "detail-135/full-detail": {
+      "status": "proved"
+    },
+    "detail-136/full-detail": {
+      "status": "proved"
+    },
+    "detail-137/full-detail": {
+      "status": "proved"
+    },
+    "detail-138/full-detail": {
+      "status": "proved"
+    },
+    "detail-139/full-detail": {
+      "status": "proved"
+    },
+    "detail-140/full-detail": {
+      "status": "proved"
+    },
+    "detail-141/full-detail": {
+      "status": "proved"
+    },
+    "detail-142/full-detail": {
+      "status": "proved"
+    },
+    "detail-143/full-detail": {
+      "status": "proved"
+    },
+    "detail-144/full-detail": {
+      "status": "proved"
+    },
+    "detail-145/full-detail": {
+      "status": "proved"
+    },
+    "detail-146/full-detail": {
+      "status": "proved"
+    },
+    "detail-147/full-detail": {
+      "status": "proved"
+    },
+    "detail-148/full-detail": {
+      "status": "proved"
+    },
+    "detail-149/full-detail": {
+      "status": "proved"
+    },
+    "detail-150/full-detail": {
+      "status": "proved"
+    },
+    "detail-151/full-detail": {
+      "status": "proved"
+    },
+    "detail-152/full-detail": {
+      "status": "proved"
+    },
+    "detail-153/full-detail": {
+      "status": "proved"
+    },
+    "detail-154/full-detail": {
+      "status": "proved"
+    },
+    "detail-155/full-detail": {
+      "status": "proved"
+    },
+    "detail-156/full-detail": {
+      "status": "proved"
+    },
+    "detail-157/full-detail": {
+      "status": "proved"
+    },
+    "detail-158/full-detail": {
+      "status": "proved"
+    },
+    "detail-159/full-detail": {
+      "status": "proved"
+    },
+    "detail-160/full-detail": {
+      "status": "proved"
+    },
+    "detail-161/full-detail": {
+      "status": "proved"
+    },
+    "detail-162/full-detail": {
+      "status": "proved"
+    },
+    "detail-163/full-detail": {
+      "status": "proved"
+    },
+    "detail-164/full-detail": {
+      "status": "proved"
+    },
+    "detail-165/full-detail": {
+      "status": "proved"
+    },
+    "detail-166/full-detail": {
+      "status": "proved"
+    },
+    "detail-167/full-detail": {
+      "status": "proved"
+    },
+    "detail-168/full-detail": {
+      "status": "proved"
+    },
+    "detail-169/full-detail": {
+      "status": "proved"
+    },
+    "detail-170/full-detail": {
+      "status": "proved"
+    },
+    "detail-171/full-detail": {
+      "status": "proved"
+    },
+    "detail-172/full-detail": {
+      "status": "proved"
+    },
+    "detail-173/full-detail": {
+      "status": "proved"
+    },
+    "detail-174/full-detail": {
+      "status": "proved"
+    },
+    "detail-175/full-detail": {
+      "status": "proved"
+    },
+    "detail-176/full-detail": {
+      "status": "proved"
+    },
+    "detail-177/full-detail": {
+      "status": "proved"
+    },
+    "detail-178/full-detail": {
+      "status": "proved"
+    },
+    "detail-179/full-detail": {
+      "status": "proved"
+    },
+    "detail-180/full-detail": {
+      "status": "proved"
+    },
+    "detail-181/full-detail": {
+      "status": "proved"
+    },
+    "detail-182/full-detail": {
+      "status": "proved"
+    },
+    "detail-183/full-detail": {
+      "status": "proved"
+    },
+    "detail-184/full-detail": {
+      "status": "proved"
+    },
+    "detail-185/full-detail": {
+      "status": "proved"
+    },
+    "detail-186/full-detail": {
+      "status": "proved"
+    },
+    "detail-187/full-detail": {
+      "status": "proved"
+    },
+    "detail-188/full-detail": {
+      "status": "proved"
+    },
+    "detail-189/full-detail": {
+      "status": "proved"
+    },
+    "detail-190/full-detail": {
+      "status": "proved"
+    },
+    "detail-191/full-detail": {
+      "status": "proved"
+    },
+    "detail-192/full-detail": {
+      "status": "proved"
+    },
+    "detail-193/full-detail": {
+      "status": "proved"
+    },
+    "detail-194/full-detail": {
+      "status": "proved"
+    },
+    "detail-195/full-detail": {
+      "status": "proved"
+    },
+    "detail-196/full-detail": {
+      "status": "proved"
+    },
+    "detail-197/full-detail": {
+      "status": "proved"
+    },
+    "detail-198/full-detail": {
+      "status": "proved"
+    },
+    "detail-199/full-detail": {
+      "status": "proved"
+    },
+    "detail-200/full-detail": {
+      "status": "proved"
+    },
+    "detail-201/full-detail": {
+      "status": "proved"
+    },
+    "detail-202/full-detail": {
+      "status": "proved"
+    },
+    "detail-203/full-detail": {
+      "status": "proved"
+    },
+    "detail-204/full-detail": {
+      "status": "proved"
+    },
+    "detail-205/full-detail": {
+      "status": "proved"
+    },
+    "detail-206/full-detail": {
+      "status": "proved"
+    },
+    "detail-207/full-detail": {
+      "status": "proved"
+    },
+    "detail-208/full-detail": {
+      "status": "proved"
+    },
+    "detail-209/full-detail": {
+      "status": "proved"
+    },
+    "detail-210/full-detail": {
+      "status": "proved"
+    },
+    "detail-211/full-detail": {
+      "status": "proved"
+    },
+    "detail-212/full-detail": {
+      "status": "proved"
+    },
+    "detail-213/full-detail": {
+      "status": "proved"
+    },
+    "detail-214/full-detail": {
+      "status": "proved"
+    },
+    "detail-215/full-detail": {
+      "status": "proved"
+    },
+    "detail-216/full-detail": {
+      "status": "proved"
+    },
+    "detail-217/full-detail": {
+      "status": "proved"
+    },
+    "detail-218/full-detail": {
+      "status": "proved"
+    },
+    "detail-219/full-detail": {
+      "status": "proved"
+    },
+    "detail-220/full-detail": {
+      "status": "proved"
+    },
+    "detail-221/full-detail": {
+      "status": "proved"
+    },
+    "detail-222/full-detail": {
+      "status": "proved"
+    },
+    "detail-223/full-detail": {
+      "status": "proved"
+    },
+    "detail-224/full-detail": {
+      "status": "proved"
+    },
+    "detail-225/full-detail": {
+      "status": "proved"
+    },
+    "detail-226/full-detail": {
+      "status": "proved"
+    },
+    "detail-227/full-detail": {
+      "status": "proved"
+    },
+    "detail-228/full-detail": {
+      "status": "proved"
+    },
+    "detail-229/full-detail": {
+      "status": "proved"
+    },
+    "detail-230/full-detail": {
+      "status": "proved"
+    },
+    "detail-231/full-detail": {
+      "status": "proved"
+    },
+    "detail-232/full-detail": {
+      "status": "proved"
+    },
+    "detail-233/full-detail": {
+      "status": "proved"
+    },
+    "detail-234/full-detail": {
+      "status": "proved"
+    },
+    "detail-235/full-detail": {
+      "status": "proved"
+    },
+    "detail-236/full-detail": {
+      "status": "proved"
+    },
+    "detail-237/full-detail": {
+      "status": "proved"
+    },
+    "detail-238/full-detail": {
+      "status": "proved"
+    },
+    "detail-239/full-detail": {
+      "status": "proved"
+    },
+    "detail-240/full-detail": {
+      "status": "proved"
+    },
+    "detail-241/full-detail": {
+      "status": "proved"
+    },
+    "detail-242/full-detail": {
+      "status": "proved"
+    },
+    "detail-243/full-detail": {
+      "status": "proved"
+    },
+    "detail-244/full-detail": {
+      "status": "proved"
+    },
+    "detail-245/full-detail": {
+      "status": "proved"
+    },
+    "detail-246/full-detail": {
+      "status": "proved"
+    },
+    "detail-247/full-detail": {
+      "status": "proved"
+    },
+    "detail-248/full-detail": {
+      "status": "proved"
+    },
+    "detail-249/full-detail": {
+      "status": "proved"
+    },
+    "detail-250/full-detail": {
+      "status": "proved"
+    },
+    "detail-251/full-detail": {
+      "status": "proved"
+    },
+    "detail-252/full-detail": {
+      "status": "proved"
+    },
+    "detail-253/full-detail": {
+      "status": "proved"
+    },
+    "detail-254/full-detail": {
+      "status": "proved"
+    },
+    "detail-255/full-detail": {
+      "status": "proved"
+    },
+    "detail-256/full-detail": {
+      "status": "proved"
+    },
+    "detail-257/full-detail": {
+      "status": "proved"
+    },
+    "detail-258/full-detail": {
+      "status": "proved"
+    },
+    "detail-259/full-detail": {
+      "status": "proved"
+    },
+    "detail-260/full-detail": {
+      "status": "proved"
+    },
+    "detail-261/full-detail": {
+      "status": "proved"
+    },
+    "detail-262/full-detail": {
+      "status": "proved"
+    },
+    "detail-263/full-detail": {
+      "status": "proved"
+    },
+    "detail-264/full-detail": {
+      "status": "proved"
+    },
+    "detail-265/full-detail": {
+      "status": "proved"
+    },
+    "detail-266/full-detail": {
+      "status": "proved"
+    },
+    "detail-267/full-detail": {
+      "status": "proved"
+    },
+    "detail-268/full-detail": {
+      "status": "proved"
+    },
+    "detail-269/full-detail": {
+      "status": "proved"
+    },
+    "detail-270/full-detail": {
+      "status": "proved"
+    },
+    "detail-271/full-detail": {
+      "status": "proved"
+    },
+    "detail-272/full-detail": {
+      "status": "proved"
+    },
+    "detail-273/full-detail": {
+      "status": "proved"
+    },
+    "detail-274/full-detail": {
+      "status": "proved"
+    },
+    "detail-275/full-detail": {
+      "status": "proved"
+    },
+    "detail-276/full-detail": {
+      "status": "proved"
+    },
+    "detail-277/full-detail": {
+      "status": "proved"
+    },
+    "detail-278/full-detail": {
+      "status": "proved"
+    },
+    "detail-279/full-detail": {
+      "status": "proved"
+    },
+    "detail-280/full-detail": {
+      "status": "proved"
+    },
+    "detail-281/full-detail": {
+      "status": "proved"
+    },
+    "detail-282/full-detail": {
+      "status": "proved"
+    },
+    "detail-283/full-detail": {
+      "status": "proved"
+    },
+    "detail-284/full-detail": {
+      "status": "proved"
+    },
+    "detail-285/full-detail": {
+      "status": "proved"
+    },
+    "detail-286/full-detail": {
+      "status": "proved"
+    },
+    "detail-287/full-detail": {
+      "status": "proved"
+    },
+    "repeat-baseline/full-reread": {
+      "status": "proved"
+    },
+    "sid-string-and-trimmed-invoice/full-reread": {
+      "status": "proved"
+    },
+    "sid-integral-float/full-reread": {
+      "status": "proved"
+    },
+    "repeat-final/full-reread": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "historical_sdk_failures": [
+      "sid-zero",
+      "mismatched-shop-a-invoice",
+      "mismatched-shop-b-invoice",
+      "invoice-prefix",
+      "invoice-suffix",
+      "invoice-case-swap",
+      "invoice-internal-space",
+      "invoice-no-match",
+      "detail-003",
+      "detail-005",
+      "detail-022",
+      "detail-034",
+      "detail-094",
+      "detail-121",
+      "detail-123",
+      "detail-140",
+      "detail-149",
+      "detail-167",
+      "detail-220",
+      "detail-234",
+      "detail-244"
+    ]
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "nonempty-billing-address",
+    "normal-object-from-date-null",
+    "all-history-all-shops-complete-export",
+    "unobserved-future-branches"
+  ],
+  "samples": [
+    {
+      "label": "sample-01",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-01.json",
+      "sha256": "0c22c9baabe017d182f5e462db575f11599bcc2fc35442edf3a984f4e4de105e"
+    },
+    {
+      "label": "sample-02",
+      "request": {
+        "invoice_id": "3839829I0IU83",
+        "sid": 70192
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-02.json",
+      "sha256": "7c367891d308fd91fbdd60bb4d8289f6d9fe551e2b4408e6e9c58fce774f269f"
+    },
+    {
+      "label": "sample-03",
+      "request": {
+        "invoice_id": "553061117OBY28",
+        "sid": 50921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-03.json",
+      "sha256": "1c6e0c917a3a265b63c4fc21aacdc3b57ce08f3fbad4ef837e00735ccd05b2f4"
+    },
+    {
+      "label": "sample-04",
+      "request": {
+        "invoice_id": "9363014KZWR09",
+        "sid": 70400
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-04.json",
+      "sha256": "c7cedae13e8e4efe6e552e018d447e41c22e907982b21f307eace686050c6a8d"
+    },
+    {
+      "label": "sample-05",
+      "request": {
+        "invoice_id": "176743H527JN48",
+        "sid": 5149
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-05.json",
+      "sha256": "aeba642a09b89b1b155314e8f0ebaf3b6b91b83d8c3b56397b85a136aa740f51"
+    },
+    {
+      "label": "sample-06",
+      "request": {
+        "invoice_id": "477686E544HP50",
+        "sid": 3179
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-06.json",
+      "sha256": "2be3b739de8c8940f5de5badb973c41866ae5658ee7927938d26f2c41680d992"
+    },
+    {
+      "label": "sample-07",
+      "request": {
+        "invoice_id": "3001806S5TI93",
+        "sid": 5418
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-07.json",
+      "sha256": "4baddce2cf93f8ffc92854d585c8508f11238d119b0da2eb325d18b332f91d4e"
+    },
+    {
+      "label": "sample-08",
+      "request": {
+        "invoice_id": "7938360TGNJ61",
+        "sid": 78359
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-08.json",
+      "sha256": "4f8e3ca6c73c9259fe4c4f5bbeb8a4e1807e7a0c3b7e2acc3151f33b1172b8b9"
+    },
+    {
+      "label": "sample-09",
+      "request": {
+        "invoice_id": "1917849ATVW66",
+        "sid": 6597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-09.json",
+      "sha256": "0a3de822dc3299bc18059b791f7a84d40fe9cd1235f323ac35feac6aec934fa2"
+    },
+    {
+      "label": "sample-10",
+      "request": {
+        "invoice_id": "MJIMT0KY4-4329",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-10.json",
+      "sha256": "80a49e7b75963fd238522a2f83b834eda2a62d8f424f864189e3a5d63d08e678"
+    },
+    {
+      "label": "sample-11",
+      "request": {
+        "invoice_id": "UELGR7BV8-3597",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-11.json",
+      "sha256": "32a6d30d7004c64ce526f19f24a77730204aed97a9bdf74dc5cb720972f84b95"
+    },
+    {
+      "label": "sample-12",
+      "request": {
+        "invoice_id": "JJEMM4UF4-8972",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-12.json",
+      "sha256": "901395e63e01e289b44879d8b1ba4b0523a56a41d897b82d55d6c93fe4d1a774"
+    },
+    {
+      "label": "sample-13",
+      "request": {
+        "invoice_id": "PSPEA0HI7-3303",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-13.json",
+      "sha256": "1607fd0a6806373ddcc4a59b21fd4e7a043237b61a84f9a43320584aebc45ab2"
+    },
+    {
+      "label": "sample-14",
+      "request": {
+        "invoice_id": "3319746L5QJ59",
+        "sid": 7783
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-14.json",
+      "sha256": "f150f67490df3ad05697694543e237b4e17cd52fe62f469a8c4cef9fbcc5f0d4"
+    },
+    {
+      "label": "sample-15",
+      "request": {
+        "invoice_id": "6208205U1QE57",
+        "sid": 9391
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-15.json",
+      "sha256": "219c88b762980ab5d9c3993a6f58e9914c87eb61de599298b0d3a021c0efebc0"
+    },
+    {
+      "label": "sample-16",
+      "request": {
+        "invoice_id": "8654690K6SJ27",
+        "sid": 87139
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-16.json",
+      "sha256": "0377bddc1d45cac26e25dccbea7288130640a7fba508d38589f08809c3a902cb"
+    },
+    {
+      "label": "sample-17",
+      "request": {
+        "invoice_id": "5127215V8TW10",
+        "sid": 6398
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-17.json",
+      "sha256": "d8f24c64a3524e09910675ca51139a4b627fa064d7c44711b748768775b7cf65"
+    },
+    {
+      "label": "sample-18",
+      "request": {
+        "invoice_id": "4673136D0HS82",
+        "sid": 83913
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-18.json",
+      "sha256": "54d4eb93067259b0ccdc84c5dc8918577d551f935b30b597396af8bde2c132c9"
+    },
+    {
+      "label": "sample-19",
+      "request": {
+        "invoice_id": "857170965EGL23",
+        "sid": 56071
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-19.json",
+      "sha256": "19e5d0d38c293afefa8d5857f3a82cc8a74d59fc2d83d20eb4c776cd7c848c00"
+    },
+    {
+      "label": "sample-20",
+      "request": {
+        "invoice_id": "835942539ORN56",
+        "sid": 5007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-20.json",
+      "sha256": "ab71f3cd59d8dab38fcc5b07780affda5c72c5711f003155a6205fc2f612b5b0"
+    },
+    {
+      "label": "sample-21",
+      "request": {
+        "invoice_id": "057507648XFY03",
+        "sid": 2505
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-21.json",
+      "sha256": "0911528fc89dcac62ccbdab7352b76faa3b1c37243708fd4bb2af90234fa7a43"
+    },
+    {
+      "label": "sample-22",
+      "request": {
+        "invoice_id": "714572311JEG22",
+        "sid": 54603
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-22.json",
+      "sha256": "7dc5f10c3fae662918a71302cebb52f17cdef7b792573d1d89cbcfe7cdbf48d2"
+    },
+    {
+      "label": "sample-23",
+      "request": {
+        "invoice_id": "100875355QPH84",
+        "sid": 18089
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-23.json",
+      "sha256": "aa3eb3cc245aaeede43253ca1a68ffdace3708d3ee3121ba51359fb933748a72"
+    },
+    {
+      "label": "sample-24",
+      "request": {
+        "invoice_id": "819875778HOY08",
+        "sid": 89809
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-24.json",
+      "sha256": "c5eba02ee0f65ef7cd18ea6374f894e35aff8b54fc52a106b752b6041d2794be"
+    },
+    {
+      "label": "repeat-baseline",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-repeat-baseline.json",
+      "sha256": "0c22c9baabe017d182f5e462db575f11599bcc2fc35442edf3a984f4e4de105e"
+    },
+    {
+      "label": "sid-string-and-trimmed-invoice",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sid-string-and-trimmed-invoice.json",
+      "sha256": "0c22c9baabe017d182f5e462db575f11599bcc2fc35442edf3a984f4e4de105e"
+    },
+    {
+      "label": "sid-integral-float",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sid-integral-float.json",
+      "sha256": "0c22c9baabe017d182f5e462db575f11599bcc2fc35442edf3a984f4e4de105e"
+    },
+    {
+      "label": "sid-zero",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-sid-zero.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "mismatched-shop-a-invoice",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 70192
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-mismatched-shop-a-invoice.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "mismatched-shop-b-invoice",
+      "request": {
+        "invoice_id": "3839829I0IU83",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-mismatched-shop-b-invoice.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "invoice-prefix",
+      "request": {
+        "invoice_id": "8994187C6B",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-invoice-prefix.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "invoice-suffix",
+      "request": {
+        "invoice_id": "4187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-invoice-suffix.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "invoice-case-swap",
+      "request": {
+        "invoice_id": "8994187c6bk88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-invoice-case-swap.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "invoice-internal-space",
+      "request": {
+        "invoice_id": "899 4187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-invoice-internal-space.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "invoice-no-match",
+      "request": {
+        "invoice_id": "VT_SDFU_XNYFESZ_EDWPRO_13820601",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoice_detail-invoice-no-match.json",
+      "sha256": "1aae61e00af6e3b1cbdbd3e99f7d5d6c55e8193ffa189705a66d569040b01836"
+    },
+    {
+      "label": "repeat-final",
+      "request": {
+        "invoice_id": "8994187C6BK88",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-repeat-final.json",
+      "sha256": "0c22c9baabe017d182f5e462db575f11599bcc2fc35442edf3a984f4e4de105e"
+    },
+    {
+      "label": "sample-25",
+      "request": {
+        "invoice_id": "557795053LOM24",
+        "sid": 88858
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-25.json",
+      "sha256": "93633aa00b01968d9771cee1ea4bd1ae9e0455547114a23842bce56ae51a3337"
+    },
+    {
+      "label": "sample-26",
+      "request": {
+        "invoice_id": "2374120D1IM80",
+        "sid": 48000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-26.json",
+      "sha256": "a79efdabfe45f73eadd8fc3d640386ba9f015f01c78f13c24c3136c0cc480fbf"
+    },
+    {
+      "label": "sample-27",
+      "request": {
+        "invoice_id": "144962Z072SP26",
+        "sid": 27663
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-27.json",
+      "sha256": "f592070383d9cad530afc4f6167f44a2f5fb471aed1874e7952d1973d7688b39"
+    },
+    {
+      "label": "sample-28",
+      "request": {
+        "invoice_id": "1500740VOMP96",
+        "sid": 86916
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-28.json",
+      "sha256": "ef606da7eb753cbc3275c28182247fa3d6f796e018fbc7c3ab9f7746f47a0f64"
+    },
+    {
+      "label": "sample-29",
+      "request": {
+        "invoice_id": "7842018I2MF44",
+        "sid": 63227
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-29.json",
+      "sha256": "bef3cf89924b0281e7d83793ae58365486bc4cfb8648db3732f48f48940822db"
+    },
+    {
+      "label": "sample-30",
+      "request": {
+        "invoice_id": "2463748AOCA02",
+        "sid": 7656
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-30.json",
+      "sha256": "d9fc36364b0f19358525da990d897d48e2463df624047a5c7500bc6d3174d8be"
+    },
+    {
+      "label": "sample-31",
+      "request": {
+        "invoice_id": "2436562D4CO54",
+        "sid": 3335
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-31.json",
+      "sha256": "3174e270d6cde63b85bee89d16d247d0ba3230cb561872d5bc2e7670891c9230"
+    },
+    {
+      "label": "sample-32",
+      "request": {
+        "invoice_id": "6911352BDST69",
+        "sid": 2972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-32.json",
+      "sha256": "c629e122381a72fdb831946d9f84b7bc5fcbdef9b3e760b6a4646db97b842fdd"
+    },
+    {
+      "label": "sample-33",
+      "request": {
+        "invoice_id": "386018020POV99",
+        "sid": 42983
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-33.json",
+      "sha256": "cf0ca931942d14f1ffa1589ac8dc050f96673acb3ecca91e1494648388319139"
+    },
+    {
+      "label": "sample-34",
+      "request": {
+        "invoice_id": "8694063M1NC39",
+        "sid": 6510
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-34.json",
+      "sha256": "a0f7097726c60024b47c77aa53b86b0506f8106167f1355b20858a35314e5c3f"
+    },
+    {
+      "label": "sample-35",
+      "request": {
+        "invoice_id": "5879615NRRW92",
+        "sid": 3789
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-35.json",
+      "sha256": "b0ecf58d9da35c11838122f0ad65b3172dcd66373b3112dde82d145d7d94a586"
+    },
+    {
+      "label": "sample-36",
+      "request": {
+        "invoice_id": "3043935A6CS10",
+        "sid": 3660
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-36.json",
+      "sha256": "893485e763e24653cd74e91fd84d8f17501938af72b777190a2895bf76638239"
+    },
+    {
+      "label": "sample-37",
+      "request": {
+        "invoice_id": "9423600CJIY39",
+        "sid": 6573
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-37.json",
+      "sha256": "f2f6f9db3f84fb3657ca8b7303bf6e90873e9b2b566248f76bd6acbb10b492b2"
+    },
+    {
+      "label": "sample-38",
+      "request": {
+        "invoice_id": "5511279G9QD51",
+        "sid": 2524
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-38.json",
+      "sha256": "1e51c54dad281d2356c8571f403c8bf99e6e876f36e758700f9b471044c17402"
+    },
+    {
+      "label": "sample-39",
+      "request": {
+        "invoice_id": "120542B880JH63",
+        "sid": 49673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-39.json",
+      "sha256": "2424d81dfd91ffbbfebe5248c94989fc7e474212c6efde5ae18ba74d1f71decf"
+    },
+    {
+      "label": "sample-40",
+      "request": {
+        "invoice_id": "9657777YROH74",
+        "sid": 3145
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-40.json",
+      "sha256": "0b56e3cafde603ada0130f5957b83b7fdb47e47ff8aca2543d152a6e840ff350"
+    },
+    {
+      "label": "sample-41",
+      "request": {
+        "invoice_id": "801673335EQR04",
+        "sid": 81396
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-41.json",
+      "sha256": "1c948f9653d4ad7e3d6bf738ca0fb8f5b458c269129ca6ce7efb5536e745b86a"
+    },
+    {
+      "label": "sample-42",
+      "request": {
+        "invoice_id": "9316153Z9JU53",
+        "sid": 12181
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-42.json",
+      "sha256": "44c38be6577f737ccf22294e0f6f2fd7b44bd60a9224746a43a668f110c70139"
+    },
+    {
+      "label": "sample-43",
+      "request": {
+        "invoice_id": "7963353B8AF29",
+        "sid": 4767
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-43.json",
+      "sha256": "4d95a2e91edb85cd097d181624f3525bb8ba3111288c55eec2740894d544408f"
+    },
+    {
+      "label": "sample-44",
+      "request": {
+        "invoice_id": "8155832JXJY36",
+        "sid": 46033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-44.json",
+      "sha256": "34739bc9cb6595f88f139e3bb29bafebfcc2e0c0f699a71efedcb8c4bc28562b"
+    },
+    {
+      "label": "sample-45",
+      "request": {
+        "invoice_id": "9844812HPBH29",
+        "sid": 83921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-45.json",
+      "sha256": "1b7394451e3bc80a5c719b1b0f15bbe69d0c6b6a91ff02c56612a52b92b34338"
+    },
+    {
+      "label": "sample-46",
+      "request": {
+        "invoice_id": "5611019J8WW10",
+        "sid": 6220
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-46.json",
+      "sha256": "fa80ef2a6a114497ab6e9a949b30323759c8d90dad0865606ee43af4de4fd1bc"
+    },
+    {
+      "label": "sample-47",
+      "request": {
+        "invoice_id": "929783J284EZ39",
+        "sid": 3972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-47.json",
+      "sha256": "2dd050b7d503272e628b619ef0c782f307e051a305571bb4c1a3042a78641d1c"
+    },
+    {
+      "label": "sample-48",
+      "request": {
+        "invoice_id": "9291126IOAH13",
+        "sid": 96748
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-sample-48.json",
+      "sha256": "5f69c1f384ba8593d5e8082e934e80bcd3ad330de2baa1d35ce9d9fb288bf060"
+    },
+    {
+      "label": "detail-001",
+      "request": {
+        "invoice_id": "20199667TBR93",
+        "sid": 38645
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-001.json",
+      "sha256": "eb4d786aa3762195fa0db3ff078922ebcccc3cc1605d7f002452b86cd9b72360"
+    },
+    {
+      "label": "detail-002",
+      "request": {
+        "invoice_id": "5156578X0KM26",
+        "sid": 7319
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-002.json",
+      "sha256": "64b9c05a3eeb836a30056898984aea3822e3a7705332b98a86f791d2e28dc7c3"
+    },
+    {
+      "label": "detail-003",
+      "request": {
+        "invoice_id": "LICIQCXQT-16",
+        "sid": 8007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-003.json",
+      "sha256": "6b378ad8ad4fc8c8a7df08dbc021b44be0a7486278088e0645bba2b5202376fd"
+    },
+    {
+      "label": "detail-004",
+      "request": {
+        "invoice_id": "7757936P2LJ84",
+        "sid": 23669
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-004.json",
+      "sha256": "0bf84ef7549d9010da390854182c770275c87394db735ffd6236438fcdf5a888"
+    },
+    {
+      "label": "detail-005",
+      "request": {
+        "invoice_id": "GM5P4XGF9-82",
+        "sid": 1063
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-005.json",
+      "sha256": "fba87fe77ddd21f6babe22d3135a2d42d5d651bac44f46045f5e4cf5c6c2be54"
+    },
+    {
+      "label": "detail-006",
+      "request": {
+        "invoice_id": "9609793IOQI83",
+        "sid": 17666
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-006.json",
+      "sha256": "3066a6cadf568f10eaabe0bc743b57e0f0dfde42e01d37b229355fa6a042676b"
+    },
+    {
+      "label": "detail-007",
+      "request": {
+        "invoice_id": "IUDPQSE0I-751",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-007.json",
+      "sha256": "fcbd0818242a84916d20343966cbaed3d3e9c0807f76ab993470bb37a8c162e3"
+    },
+    {
+      "label": "detail-008",
+      "request": {
+        "invoice_id": "IFAV46I54-86",
+        "sid": 6937
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-008.json",
+      "sha256": "7577163aee15b7726fa4ecee310ac82353042f9bbd019829a34e04943fcba019"
+    },
+    {
+      "label": "detail-009",
+      "request": {
+        "invoice_id": "5713132G2ZO99",
+        "sid": 4402
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-009.json",
+      "sha256": "ff267abd13473dd16b219ef92d5b7a983acfe0c279fe260786f2efc5d11a47f1"
+    },
+    {
+      "label": "detail-010",
+      "request": {
+        "invoice_id": "8302776CXHG53",
+        "sid": 2830
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-010.json",
+      "sha256": "da0142a400eb533b083647ce7cf0fd9749d23b91f195c66ede8310394a022fb1"
+    },
+    {
+      "label": "detail-011",
+      "request": {
+        "invoice_id": "59569N844RL39",
+        "sid": 6884
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-011.json",
+      "sha256": "cbd89857c53b29465a151df306e48b62d31985a8ca6278b0716a52ffda4d8e46"
+    },
+    {
+      "label": "detail-012",
+      "request": {
+        "invoice_id": "8281927E5HY71",
+        "sid": 81425
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-012.json",
+      "sha256": "bf3d72d471d932cdb8426647c58e608e56e2227b15b815bdb06bd3ee47e9485b"
+    },
+    {
+      "label": "detail-013",
+      "request": {
+        "invoice_id": "149694394SPU23",
+        "sid": 17903
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-013.json",
+      "sha256": "40e2c7549dd86d4ecb6535c44fdd96318236f0f1c2b40c9f4a156f048b713071"
+    },
+    {
+      "label": "detail-014",
+      "request": {
+        "invoice_id": "5620334U9ZB26",
+        "sid": 2673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-014.json",
+      "sha256": "8f520273b68052467a6d84a8079dbea6c76c22a8320545f364946c874689e0d3"
+    },
+    {
+      "label": "detail-015",
+      "request": {
+        "invoice_id": "9735915SOOD44",
+        "sid": 44670
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-015.json",
+      "sha256": "dbc5ca2e80f69f0ca5e0410d62b66428ac02fef4eaea5033b9e446ad0dc30468"
+    },
+    {
+      "label": "detail-016",
+      "request": {
+        "invoice_id": "IL1J8K6GD-629",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-016.json",
+      "sha256": "ffa4c8ffbe2066d076b87b8296a8935268357e8e35c8404466b038ea3602a81c"
+    },
+    {
+      "label": "detail-017",
+      "request": {
+        "invoice_id": "16109CPPS00",
+        "sid": 44435
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-017.json",
+      "sha256": "c7bf00b0f7fbcd2d16e0443ece8dd4668fbb1bf7d6ebc1324e702dbd63d8b770"
+    },
+    {
+      "label": "detail-018",
+      "request": {
+        "invoice_id": "8785887NIPA25",
+        "sid": 9052
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-018.json",
+      "sha256": "64e9b494fddac328cb49fe4b69976b9a5a1fb9ab9e908c6aded736384dcf2451"
+    },
+    {
+      "label": "detail-019",
+      "request": {
+        "invoice_id": "NFKBXIQOR-24",
+        "sid": 5715
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-019.json",
+      "sha256": "069bb1720b7aa4aae5224cbb32d6c06f2bc5a0d886a2ae6f97e7f34463512499"
+    },
+    {
+      "label": "detail-020",
+      "request": {
+        "invoice_id": "DIZ6BTM61-1",
+        "sid": 9179
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-020.json",
+      "sha256": "57dc8e60d08026bac0ea9bbd23fa14a99079ba0f53b60a7f54a3d11cb457c81f"
+    },
+    {
+      "label": "detail-021",
+      "request": {
+        "invoice_id": "849587I743EE52",
+        "sid": 1922
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-021.json",
+      "sha256": "58b4e625956736f099b698d4e530d21e49b6e34e0a45c30f36ca463c52a21ca1"
+    },
+    {
+      "label": "detail-022",
+      "request": {
+        "invoice_id": "QZFE66AIT-17",
+        "sid": 7470
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-022.json",
+      "sha256": "bb6079c0f53ccf16ce6297160e8c01676c982dc11ee108e3c8bfb99b248f240f"
+    },
+    {
+      "label": "detail-023",
+      "request": {
+        "invoice_id": "46763911KNM24",
+        "sid": 6797
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-023.json",
+      "sha256": "0973d445cca9b43c79dd7ab63af21468e04135d0613f6232fa6a39e432a9876c"
+    },
+    {
+      "label": "detail-024",
+      "request": {
+        "invoice_id": "5989610I3LG93",
+        "sid": 2965
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-024.json",
+      "sha256": "5775934350d23f1731bc8daf0cd559b5645c7f8c9468eff64ca2dbc2fe1768c1"
+    },
+    {
+      "label": "detail-025",
+      "request": {
+        "invoice_id": "616935DUMQ59",
+        "sid": 4314
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-025.json",
+      "sha256": "497505d0e4772b7059f1395ba8adba2fc12bcf631918798b5fa2a5a7b8f83f54"
+    },
+    {
+      "label": "detail-026",
+      "request": {
+        "invoice_id": "986568SFFA32",
+        "sid": 7103
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-026.json",
+      "sha256": "5866ed13a04f860479139a685d7dc0773be8bdfb83387d630715752785141cab"
+    },
+    {
+      "label": "detail-027",
+      "request": {
+        "invoice_id": "843169V327RN20",
+        "sid": 6422
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-027.json",
+      "sha256": "7c32c8b9900b89e23ff9c919569ff32aaf614a66f3aba66fbb89445a7693e6fc"
+    },
+    {
+      "label": "detail-028",
+      "request": {
+        "invoice_id": "314475J886VR35",
+        "sid": 24835
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-028.json",
+      "sha256": "a131ed6f12ad41b552cb526306efa197d82cfddfe8df751c9ab3962a43dbe94c"
+    },
+    {
+      "label": "detail-029",
+      "request": {
+        "invoice_id": "TSZR2T61Y-52",
+        "sid": 7372
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-029.json",
+      "sha256": "90ae8f74ebd81176250a5fb701be11983b1ee278524b45b4f2a3d45f99468f20"
+    },
+    {
+      "label": "detail-030",
+      "request": {
+        "invoice_id": "381403462MXQ88",
+        "sid": 73978
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-030.json",
+      "sha256": "85efa19508077c69cbcdbce63fdbd2cc6375f890143859fd2ba2535f3a00a350"
+    },
+    {
+      "label": "detail-031",
+      "request": {
+        "invoice_id": "419417Y0JY79",
+        "sid": 9022
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-031.json",
+      "sha256": "2085c25155e766405a7933c64ae79d5a2038707f37eb092efbdc129dd5331e1c"
+    },
+    {
+      "label": "detail-032",
+      "request": {
+        "invoice_id": "7551395C5OT32",
+        "sid": 2560
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-032.json",
+      "sha256": "3bd1054d42358721ecb97b4b9b0350b988ca0061c385b40f5980481304d2198e"
+    },
+    {
+      "label": "detail-033",
+      "request": {
+        "invoice_id": "2019061BKGF44",
+        "sid": 93536
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-033.json",
+      "sha256": "441599fc47a4d5764a8f3b4d1426747bf5a98f760ec799d1a4e5be38d24b6d87"
+    },
+    {
+      "label": "detail-034",
+      "request": {
+        "invoice_id": "MQ8BP7E7N-72",
+        "sid": 4833
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-034.json",
+      "sha256": "38fcba357a6c3b4c87ca9a595a1170bdaec806156ac2002fd7604973fb485459"
+    },
+    {
+      "label": "detail-035",
+      "request": {
+        "invoice_id": "RU9O4NL8V-535",
+        "sid": 9403
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-035.json",
+      "sha256": "26056a4d1d56dcaef90481f97ee9a1ccc9d41b23d7d62d9796e64f3f0e8d40b0"
+    },
+    {
+      "label": "detail-036",
+      "request": {
+        "invoice_id": "XO0NKAO7H-72",
+        "sid": 1101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-036.json",
+      "sha256": "10500c5587aa30d0845476b99e7d06050e79baf7f89b22f1fb6dc5257713658b"
+    },
+    {
+      "label": "detail-037",
+      "request": {
+        "invoice_id": "766936CWGX01",
+        "sid": 1330
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-037.json",
+      "sha256": "02d510e59232b104747a1601af5f95d6c3643aacabcf098cd2365ed85a137ac0"
+    },
+    {
+      "label": "detail-038",
+      "request": {
+        "invoice_id": "424178S720RF64",
+        "sid": 7951
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-038.json",
+      "sha256": "1be02f3b10b7d6c373880dd4647f7664bc9924d551b59b760bcafac83930a18c"
+    },
+    {
+      "label": "detail-039",
+      "request": {
+        "invoice_id": "87978804ARK18",
+        "sid": 83203
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-039.json",
+      "sha256": "50b6595e7e1b620ea5a2b759174e588b9c62207025683672c5efc7ad056814c6"
+    },
+    {
+      "label": "detail-040",
+      "request": {
+        "invoice_id": "6775607F7LG53",
+        "sid": 13704
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-040.json",
+      "sha256": "b1fa7ffc430433a13cbb3e40fb4ecfd6b7ac2a5ba1562e0e39dba054715e9b7a"
+    },
+    {
+      "label": "detail-041",
+      "request": {
+        "invoice_id": "6536729NYFT70",
+        "sid": 4765
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-041.json",
+      "sha256": "3f802252dd2411edac25d923f8c224e47a62241bef2111bf7ab447f9d92586eb"
+    },
+    {
+      "label": "detail-042",
+      "request": {
+        "invoice_id": "9515407T4TE99",
+        "sid": 1548
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-042.json",
+      "sha256": "20e0db620a800a7ab3c69c2f094a922dda7dd8afb0e766bf11e61076d3fb5403"
+    },
+    {
+      "label": "detail-043",
+      "request": {
+        "invoice_id": "861226094JSK61",
+        "sid": 5033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-043.json",
+      "sha256": "e055f8296149f66a30dd1f65c4f1c9014d2d2a16e88ad7b1df274bd2d46f188b"
+    },
+    {
+      "label": "detail-044",
+      "request": {
+        "invoice_id": "248548R6AV68",
+        "sid": 1362
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-044.json",
+      "sha256": "cfe243ebb69902a3a7e984ea80349c4c3d2169c2bd7a0f2348256220075cc17b"
+    },
+    {
+      "label": "detail-045",
+      "request": {
+        "invoice_id": "AD9AR4OD4-3",
+        "sid": 3554
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-045.json",
+      "sha256": "5ab384e8ecc4975527461a90c5b9b6ec87378bc1e787a26f2c5cd59d85f4e21f"
+    },
+    {
+      "label": "detail-046",
+      "request": {
+        "invoice_id": "7995369A5GK66",
+        "sid": 6187
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-046.json",
+      "sha256": "bab4de5bc2355e6dea18927d85116ad130a3956a8dbcfb83242afdf53e172a2a"
+    },
+    {
+      "label": "detail-047",
+      "request": {
+        "invoice_id": "1432011O9GA75",
+        "sid": 6970
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-047.json",
+      "sha256": "446595f4a9b1a52160df8afb41a30f8391ece2e1767bcb9e748c4c726381856a"
+    },
+    {
+      "label": "detail-048",
+      "request": {
+        "invoice_id": "QAPHI00MK-42",
+        "sid": 6855
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-048.json",
+      "sha256": "6dfdf2fa6e3c8216dac981e1e39d105679fbf3a995dae63d52de12aba6a3317f"
+    },
+    {
+      "label": "detail-049",
+      "request": {
+        "invoice_id": "AL3GP16JA-35",
+        "sid": 5019
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-049.json",
+      "sha256": "1bd0fe6d5b7049786417d36aedd5910a4bc72401c111f8958bbfa9baf68504b7"
+    },
+    {
+      "label": "detail-050",
+      "request": {
+        "invoice_id": "462097THQK58",
+        "sid": 6541
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-050.json",
+      "sha256": "498ba3be33021ca7b8971e6b40f3dde715c7f921221c6fccaac0515dc40bd77b"
+    },
+    {
+      "label": "detail-051",
+      "request": {
+        "invoice_id": "EEYWF2JE7-652",
+        "sid": 5279
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-051.json",
+      "sha256": "f929b9fd6ae54ecb440be99954f25537547507c6da6666cf255de756baf30d8f"
+    },
+    {
+      "label": "detail-052",
+      "request": {
+        "invoice_id": "6505492C2YN39",
+        "sid": 48220
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-052.json",
+      "sha256": "ac5e1e1b83d2322aef06c00f42cfbb4359ce5b7a4a0c99eb2ed00b659e762ac6"
+    },
+    {
+      "label": "detail-053",
+      "request": {
+        "invoice_id": "YTKZ01TVY-8",
+        "sid": 2597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-053.json",
+      "sha256": "95cc9505edfa5ad0cc6951eafb0a9a5ec297cdc6b80f817dcf2bebca37dc4c13"
+    },
+    {
+      "label": "detail-054",
+      "request": {
+        "invoice_id": "529388697XEL60",
+        "sid": 6807
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-054.json",
+      "sha256": "71a32736f1b8a6baa7060e4200cbca51d59d298482f850aed69cae90b48f124f"
+    },
+    {
+      "label": "detail-055",
+      "request": {
+        "invoice_id": "1449320M5OH96",
+        "sid": 5539
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-055.json",
+      "sha256": "fd580a1dad85d18636a1543b25a4c3dd7377f3d1f138c497eb5be4a8c6dcf39c"
+    },
+    {
+      "label": "detail-056",
+      "request": {
+        "invoice_id": "VX37PU1O7-33",
+        "sid": 5633
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-056.json",
+      "sha256": "7f1c39792ee32b046d72f7e80081e9afe359edf1bbb3d7c024afeec7ebeaeac9"
+    },
+    {
+      "label": "detail-057",
+      "request": {
+        "invoice_id": "237105VDAI37",
+        "sid": 20381
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-057.json",
+      "sha256": "bc35972825a241c7671f288c3130a11acef30eaf950f2a824c7f0ad744e468ac"
+    },
+    {
+      "label": "detail-058",
+      "request": {
+        "invoice_id": "ETAYX5NBK-22",
+        "sid": 67657
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-058.json",
+      "sha256": "d823e87da17a30ec9fddd5ee5e33e82d4fd6eea8c6f53136875219fc469afa62"
+    },
+    {
+      "label": "detail-059",
+      "request": {
+        "invoice_id": "PVQ1W3XRV-57",
+        "sid": 6108
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-059.json",
+      "sha256": "568545e1791f1c8cd3ffdb2bd0ccfb9a7f25b261ea7a5edeeadf0e1d5a8a191a"
+    },
+    {
+      "label": "detail-060",
+      "request": {
+        "invoice_id": "6276449GBPM61",
+        "sid": 32755
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-060.json",
+      "sha256": "4b9a1e02a0dd05daf219e919621af8cbafd3633c65b4fa9459c99a7c8ea36320"
+    },
+    {
+      "label": "detail-061",
+      "request": {
+        "invoice_id": "HDFCCHO35-9035",
+        "sid": 2285
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-061.json",
+      "sha256": "f095085abee5b0a961bf51b5a529a83d915b2af7151d06cbcc0bc20c96700474"
+    },
+    {
+      "label": "detail-062",
+      "request": {
+        "invoice_id": "2231787F6SV44",
+        "sid": 2995
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-062.json",
+      "sha256": "21d0ad13cd3980f79dc14ec9cb84e0f8e2958b7f7e85d94dd9679a38f798c990"
+    },
+    {
+      "label": "detail-063",
+      "request": {
+        "invoice_id": "XZIVWFJFR-4",
+        "sid": 5671
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-063.json",
+      "sha256": "e06652d8d2ac789a47282bf23799f07626551265203cfb16202a05494fe6a7aa"
+    },
+    {
+      "label": "detail-064",
+      "request": {
+        "invoice_id": "MKOIQOIW1-24",
+        "sid": 39678
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-064.json",
+      "sha256": "72f59e9717fffa0a092839114c492b9e01384334ea4cabc791c2c071d6e53370"
+    },
+    {
+      "label": "detail-065",
+      "request": {
+        "invoice_id": "57931302OOH46",
+        "sid": 27690
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-065.json",
+      "sha256": "205f486d658f3d455e8eaaad2145bc93cf6bdcf41802de0b63b814b3aca90cc4"
+    },
+    {
+      "label": "detail-066",
+      "request": {
+        "invoice_id": "KC3CWL1RD-59",
+        "sid": 3737
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-066.json",
+      "sha256": "f0239e9b324ca5dd298959a77e0443c95276009addb93c6a3f11ae9b20637de3"
+    },
+    {
+      "label": "detail-067",
+      "request": {
+        "invoice_id": "487497667GJD16",
+        "sid": 50921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-067.json",
+      "sha256": "841b1b1e40de1a67fa5df70f80f5cae99199271de2da265f97c48355e1ebbc12"
+    },
+    {
+      "label": "detail-068",
+      "request": {
+        "invoice_id": "23914538VZM22",
+        "sid": 18089
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-068.json",
+      "sha256": "4c77cfe98db95b20adb5ee99231e0d3a8f1d8612893c506e74fd6fb11e22b2eb"
+    },
+    {
+      "label": "detail-069",
+      "request": {
+        "invoice_id": "26215644SZW21",
+        "sid": 81396
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-069.json",
+      "sha256": "ca536915b4ea8810504c0ec7b98fb72705b90f0ad17849f92e4ff2d3f946b0e8"
+    },
+    {
+      "label": "detail-070",
+      "request": {
+        "invoice_id": "114823L646CY16",
+        "sid": 5149
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-070.json",
+      "sha256": "05ef7ff98d6e3889b14dc002b879b6bb2ae8ba3262d68a70d583c0c787fac399"
+    },
+    {
+      "label": "detail-071",
+      "request": {
+        "invoice_id": "5036832M0DJ43",
+        "sid": 87139
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-071.json",
+      "sha256": "efbef42152f56466871f0ba1920e78328e5b506d1ce4ce372b6fb201c5b840bf"
+    },
+    {
+      "label": "detail-072",
+      "request": {
+        "invoice_id": "1840946Q6RZ24",
+        "sid": 6220
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-072.json",
+      "sha256": "f88539895f4ecab7cf3f1f6442d3ef7540a594186b0fb6adc09f5776ecb49541"
+    },
+    {
+      "label": "detail-073",
+      "request": {
+        "invoice_id": "HRGU32M90-7",
+        "sid": 6937
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-073.json",
+      "sha256": "0560cdb636ba57aad05617c60a771bb69daf7fe9af57af0c4349cb151c44535d"
+    },
+    {
+      "label": "detail-074",
+      "request": {
+        "invoice_id": "EW6Y1P5SS-358",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-074.json",
+      "sha256": "c274a291080a4afd06d3b53df63a334f6aeead98daa973c2cc043e78126479ea"
+    },
+    {
+      "label": "detail-075",
+      "request": {
+        "invoice_id": "56937929IN23",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-075.json",
+      "sha256": "98e06883f096409d57fc4a44551a46601aaf04be9b98f5c4307ae09a347d054f"
+    },
+    {
+      "label": "detail-076",
+      "request": {
+        "invoice_id": "3757521J1UJ83",
+        "sid": 7783
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-076.json",
+      "sha256": "6f482458c93d4300a8de9836e46611dc2e1a64d20d79aca09ac1cc94ff4d1136"
+    },
+    {
+      "label": "detail-077",
+      "request": {
+        "invoice_id": "93914V165ZH62",
+        "sid": 5149
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-077.json",
+      "sha256": "da04d64596a99a9fc9496b530468a5b28be146dba3a8335d52e45290b3e3f817"
+    },
+    {
+      "label": "detail-078",
+      "request": {
+        "invoice_id": "053229A107UP72",
+        "sid": 3179
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-078.json",
+      "sha256": "b65176b9e61292a2b27c8c98f3bd0a595b44e674304d1c90039e5ad99cfad57e"
+    },
+    {
+      "label": "detail-079",
+      "request": {
+        "invoice_id": "7576896N3OK27",
+        "sid": 6398
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-079.json",
+      "sha256": "ebba2387ed00f48df7e5c5c3538cfcbcba1a8a2044024675c478b6b783929c4d"
+    },
+    {
+      "label": "detail-080",
+      "request": {
+        "invoice_id": "423099P947SY15",
+        "sid": 27663
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-080.json",
+      "sha256": "94dcf33915ba7cd89a7b8a64edbfcd2561156c76c3e49d8ed11d841b0cb2d9e0"
+    },
+    {
+      "label": "detail-081",
+      "request": {
+        "invoice_id": "579513S3BT78",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-081.json",
+      "sha256": "e1734edc5833f77266d4b9d605c49ebf4ab6ba00d729be8ca9da8bb590bd24c7"
+    },
+    {
+      "label": "detail-082",
+      "request": {
+        "invoice_id": "150731MHEQ70",
+        "sid": 6597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-082.json",
+      "sha256": "d8d4b296f50e847584cedb19dafe4ce1796b94522fad451415049995a9faac28"
+    },
+    {
+      "label": "detail-083",
+      "request": {
+        "invoice_id": "717320C284RN88",
+        "sid": 49673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-083.json",
+      "sha256": "e5f0702f7354aa4b0ec322410d53d74443d766e36c601d4606192b10716ef798"
+    },
+    {
+      "label": "detail-084",
+      "request": {
+        "invoice_id": "6301887Q0BC73",
+        "sid": 83913
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-084.json",
+      "sha256": "8a6128ebae37b0749594e0b6131b8a69b2260ce62bae4ac05855d963ee865128"
+    },
+    {
+      "label": "detail-085",
+      "request": {
+        "invoice_id": "767819A414ZR92",
+        "sid": 3972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-085.json",
+      "sha256": "2b46dec177c612aa5315dccd7f8d6e1cddd2a9466d706665c35fd733a26d8504"
+    },
+    {
+      "label": "detail-086",
+      "request": {
+        "invoice_id": "8851807GYOL67",
+        "sid": 86916
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-086.json",
+      "sha256": "09d40d3f336c5dafd146124ac6db5608214c5ce12c89694d756b6d78561d10cd"
+    },
+    {
+      "label": "detail-087",
+      "request": {
+        "invoice_id": "1498192GJYO56",
+        "sid": 96748
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-087.json",
+      "sha256": "81609852c709ef97edf0426c40c4da343023246db80d6f6031d56a6d5d43c2cb"
+    },
+    {
+      "label": "detail-088",
+      "request": {
+        "invoice_id": "6385183XSRO54",
+        "sid": 7656
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-088.json",
+      "sha256": "1c191be737813899dbada027293269506d69f609ccb257f1b48ba581b1e42c8e"
+    },
+    {
+      "label": "detail-089",
+      "request": {
+        "invoice_id": "745966W7ZN30",
+        "sid": 9391
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-089.json",
+      "sha256": "d25f1f34e88676edd23ced6ad1fb1a602850b2055f01aa2b48d9c920fca2ba48"
+    },
+    {
+      "label": "detail-090",
+      "request": {
+        "invoice_id": "955177Q3ZI86",
+        "sid": 3660
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-090.json",
+      "sha256": "2caffea2bf5c08e375e2d61d84e77d0b495909f1c485a1470efbda126b195165"
+    },
+    {
+      "label": "detail-091",
+      "request": {
+        "invoice_id": "632554KENJ55",
+        "sid": 46033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-091.json",
+      "sha256": "38dacfd6fb4f4ebc81fca1c56b7436d5d9d4da9813b3695427ba4e9c22e54c7c"
+    },
+    {
+      "label": "detail-092",
+      "request": {
+        "invoice_id": "4793322BELS07",
+        "sid": 3789
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-092.json",
+      "sha256": "d07b9269101de99ab653340b314493fa6ea04a59104afbce708cda5c10c1eed7"
+    },
+    {
+      "label": "detail-093",
+      "request": {
+        "invoice_id": "73669745XDC82",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-093.json",
+      "sha256": "e7c0ddf682b135898a4f1ce5b800666f9315e25cdf3da1c17be976e9eb1e0c85"
+    },
+    {
+      "label": "detail-094",
+      "request": {
+        "invoice_id": "PLPE9F5D2-154",
+        "sid": 6510
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-094.json",
+      "sha256": "ef9d6bb12eb61fcef6197e88a662f2206da36039e025938f4e818e65a602a68f"
+    },
+    {
+      "label": "detail-095",
+      "request": {
+        "invoice_id": "ITQEQQP8G-257",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-095.json",
+      "sha256": "24d1bf5c24fb9ff3456f72e764290abcdf8ee3533ce5dda343a0ddbee0d6a863"
+    },
+    {
+      "label": "detail-096",
+      "request": {
+        "invoice_id": "IG4J3R2TU-226",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-096.json",
+      "sha256": "8c50fa4af8282d4ddab639b9545a2ae145a8bdd815bd8a0eb448a6c79ebbf2ef"
+    },
+    {
+      "label": "detail-097",
+      "request": {
+        "invoice_id": "6021247TYVR19",
+        "sid": 2972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-097.json",
+      "sha256": "a668a9ccbd51bcb0ad17810fff74ceacad5f57eae72773f9cf1b99f38863fca8"
+    },
+    {
+      "label": "detail-098",
+      "request": {
+        "invoice_id": "0494836K1TZ39",
+        "sid": 63227
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-098.json",
+      "sha256": "72444de0a1dd505418bdb6d1ed3e213d37d5dbc5236ab502cbfd1e671680357c"
+    },
+    {
+      "label": "detail-099",
+      "request": {
+        "invoice_id": "5202763VIRB11",
+        "sid": 78359
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-099.json",
+      "sha256": "29b96464c48c3959169bf1f8c781958bf9a8a99bd4aecb2a08359a890abe0a6f"
+    },
+    {
+      "label": "detail-100",
+      "request": {
+        "invoice_id": "PN0ZGX27X-032",
+        "sid": 3335
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-100.json",
+      "sha256": "16c59d36a4ada8705c25ff3680c8701d80b0521e8939d5de64e4df08760fb976"
+    },
+    {
+      "label": "detail-101",
+      "request": {
+        "invoice_id": "8116972KEEI85",
+        "sid": 6573
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-101.json",
+      "sha256": "cf7877fa932c8f6809188453e31f3be133769134db4fb9ef17b93ff30c75e5c5"
+    },
+    {
+      "label": "detail-102",
+      "request": {
+        "invoice_id": "123649TVLG17",
+        "sid": 83921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-102.json",
+      "sha256": "9525291ca7ff59a6b5acf0a55e3856cd06e601c2011426dfa736ce6627da893d"
+    },
+    {
+      "label": "detail-103",
+      "request": {
+        "invoice_id": "8370769V0SU30",
+        "sid": 2524
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-103.json",
+      "sha256": "1d745e931518452965d3ecbfe0cfff26e5e9f0c218c93c4f65061c3a2735f8e5"
+    },
+    {
+      "label": "detail-104",
+      "request": {
+        "invoice_id": "837387Z7MF72",
+        "sid": 5418
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-104.json",
+      "sha256": "2d90b6870174ef324361b487961cf11abd144d3cf26571f2694513e72c300ac6"
+    },
+    {
+      "label": "detail-105",
+      "request": {
+        "invoice_id": "4299374TMYJ87",
+        "sid": 70400
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-105.json",
+      "sha256": "7b9e01d821d96a2296e92b449d43e75580270517d87c5ca99593412d0299a433"
+    },
+    {
+      "label": "detail-106",
+      "request": {
+        "invoice_id": "52720734XCM14",
+        "sid": 2505
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-106.json",
+      "sha256": "bd6aba77386c2cf7feca8abbb3d2a89daf46c119380f6083748a0cc73cebc094"
+    },
+    {
+      "label": "detail-107",
+      "request": {
+        "invoice_id": "382650U3PE46",
+        "sid": 4767
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-107.json",
+      "sha256": "4e9315c4a64e89a9e59af0225300d9c39b0044f033ea0eb1d06138a437fc404a"
+    },
+    {
+      "label": "detail-108",
+      "request": {
+        "invoice_id": "4519371ZCMA10",
+        "sid": 3145
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-108.json",
+      "sha256": "b86c063305e2910a045579aed5224d9699afbd59cd87545e0cef391d1196fc51"
+    },
+    {
+      "label": "detail-109",
+      "request": {
+        "invoice_id": "0942285E2EB72",
+        "sid": 48000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-109.json",
+      "sha256": "af6408dec75dc8a7ba240ce78cf52b58c8e7e88fd694b3ae7e2550b5d31ee5ce"
+    },
+    {
+      "label": "detail-110",
+      "request": {
+        "invoice_id": "545527262WEF96",
+        "sid": 88858
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-110.json",
+      "sha256": "92ef397e4bb28b4220877be476f5e1d8bdf719fbca07449f728a018415a9d011"
+    },
+    {
+      "label": "detail-111",
+      "request": {
+        "invoice_id": "8557598J2OT02",
+        "sid": 12181
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-111.json",
+      "sha256": "42ef4e145224fa593c2d00c126de5c1561232997877cae19daa4eebca5f7a593"
+    },
+    {
+      "label": "detail-112",
+      "request": {
+        "invoice_id": "ZPSPXEAK0-5410",
+        "sid": 5007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-112.json",
+      "sha256": "f5037cfac5075425bc8f4b3bb53692481cbdb8327ddaf8d9ca1b07b0a47b1ba5"
+    },
+    {
+      "label": "detail-113",
+      "request": {
+        "invoice_id": "0319663Q4GY43",
+        "sid": 70192
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-113.json",
+      "sha256": "89926fc1596d08751c1765b1b1fdcfb7620b6e510f3e6476d54cd06d79c7cdcb"
+    },
+    {
+      "label": "detail-114",
+      "request": {
+        "invoice_id": "298527088BXT49",
+        "sid": 89809
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-114.json",
+      "sha256": "06c73a1474d18eaf19e831c8cd457cbd4cb1637747a33bacc45b6762fb4a920e"
+    },
+    {
+      "label": "detail-115",
+      "request": {
+        "invoice_id": "23874442BXL59",
+        "sid": 54603
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-115.json",
+      "sha256": "076f8953b96a112cc245811e58be9d51ad563ef727f364bb6f5edc2a854f6aa8"
+    },
+    {
+      "label": "detail-116",
+      "request": {
+        "invoice_id": "230769748YHA84",
+        "sid": 56071
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-116.json",
+      "sha256": "69fdca1bf73146be0aaca35814ccfe1e3cc757dc603d7f59eb82ff6b954ebaf7"
+    },
+    {
+      "label": "detail-117",
+      "request": {
+        "invoice_id": "894695914ZYW41",
+        "sid": 42983
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-117.json",
+      "sha256": "776daf58ee8ebc7eae67ecf6287696140fe6d8bf1573a74a927de1d918b9e7bc"
+    },
+    {
+      "label": "detail-118",
+      "request": {
+        "invoice_id": "UM5X5S1JX-834",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-118.json",
+      "sha256": "aa8e15fee16dd22483d6ebc769513694c8114aef00c11c9743bccfbe8e2469b4"
+    },
+    {
+      "label": "detail-119",
+      "request": {
+        "invoice_id": "GQYPPHJ8Q-648",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-119.json",
+      "sha256": "2671de58d8aad8f18e9a41402171e5c8b1369e81459e342ae23c8ba5cd058013"
+    },
+    {
+      "label": "detail-120",
+      "request": {
+        "invoice_id": "367596I410GZ96",
+        "sid": 24835
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-120.json",
+      "sha256": "13ee9b94389465459f6fd787e4e6e3a071515a77ab9c8cb8506a408f2ac1953a"
+    },
+    {
+      "label": "detail-121",
+      "request": {
+        "invoice_id": "FQJBFTNEZ-97",
+        "sid": 8007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-121.json",
+      "sha256": "6d4ad1865f3300ed50ff84b336d649ba58d4c6d0070dd7e0629088da24bccd1a"
+    },
+    {
+      "label": "detail-122",
+      "request": {
+        "invoice_id": "TVUR94LOT-3",
+        "sid": 2597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-122.json",
+      "sha256": "5db106587a89275312281eab5f72b82b55893a39ec5dcc3aea6fe72df8e3dbca"
+    },
+    {
+      "label": "detail-123",
+      "request": {
+        "invoice_id": "ZK8F6BRP8-64",
+        "sid": 1063
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-123.json",
+      "sha256": "247b793963ec633d2ff3866c6851029d1598d954ecb9545bfe301be499d1e98d"
+    },
+    {
+      "label": "detail-124",
+      "request": {
+        "invoice_id": "687939N048ZA73",
+        "sid": 49673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-124.json",
+      "sha256": "1a1162fe1bd82a4cd3f9e68c5ca0c9944cfaa7d2327a49a95466e2215d5b6b45"
+    },
+    {
+      "label": "detail-125",
+      "request": {
+        "invoice_id": "NXJILUU47-29",
+        "sid": 6597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-125.json",
+      "sha256": "808274ed702f7d8ee135ac9935d4f8db3a5fedb74aa9de22c202942ec8e2e5e5"
+    },
+    {
+      "label": "detail-126",
+      "request": {
+        "invoice_id": "590187L836PR59",
+        "sid": 7951
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-126.json",
+      "sha256": "6b47b8d623673a37da09dda376195ae2edd6f069b58035249ef8d9bf0abc8d09"
+    },
+    {
+      "label": "detail-127",
+      "request": {
+        "invoice_id": "UE2C9P5UI-383",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-127.json",
+      "sha256": "73a34b4b2143e2eb85f7ef26ecac593b9ce0585c738e6522ebe0dff063f2108a"
+    },
+    {
+      "label": "detail-128",
+      "request": {
+        "invoice_id": "442999930KSS73",
+        "sid": 50921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-128.json",
+      "sha256": "6c4afac16cf039fd4ae9e0ab1f1a5015c2520ad3f9a3db0d11fa66cac90a8c86"
+    },
+    {
+      "label": "detail-129",
+      "request": {
+        "invoice_id": "47770680JSX98",
+        "sid": 18089
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-129.json",
+      "sha256": "26f04c7f46fa77d82966a1882f7850a00dca4abd5d5361455529ce2d071c0067"
+    },
+    {
+      "label": "detail-130",
+      "request": {
+        "invoice_id": "FCNNQFA9Y-104",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-130.json",
+      "sha256": "2f23b99f87546bcfed186da5c6bd39b05d2559066b2b191996ec4f2989be30c8"
+    },
+    {
+      "label": "detail-131",
+      "request": {
+        "invoice_id": "065528A3KE61",
+        "sid": 6187
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-131.json",
+      "sha256": "486ea5bdca840f9f1109f14eaae6ad3d42743b55fbd58168ce6899621bac07aa"
+    },
+    {
+      "label": "detail-132",
+      "request": {
+        "invoice_id": "6456815C3JA96",
+        "sid": 83913
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-132.json",
+      "sha256": "c3f7765c0865dcc0fdae94449177e1dc2bf98fc1750bbe1a46bc3fb8614cac5b"
+    },
+    {
+      "label": "detail-133",
+      "request": {
+        "invoice_id": "ACAIH5MAY-337",
+        "sid": 2830
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-133.json",
+      "sha256": "49f268891f22b45131b7feb6a241b1a4950bcb5389c0cf4bed4f63ae76b3b752"
+    },
+    {
+      "label": "detail-134",
+      "request": {
+        "invoice_id": "939097MHNC56",
+        "sid": 7656
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-134.json",
+      "sha256": "53d947901ec20dcb96622681d178b6582e1cf19e3f9c0df17526929dbf9d8d49"
+    },
+    {
+      "label": "detail-135",
+      "request": {
+        "invoice_id": "235888C763DL65",
+        "sid": 3179
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-135.json",
+      "sha256": "a5e7fcda448e2a037f100d5d89b691092926b4371b9f4c0a49ffc63ff29e8c28"
+    },
+    {
+      "label": "detail-136",
+      "request": {
+        "invoice_id": "752635L3CZ06",
+        "sid": 2965
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-136.json",
+      "sha256": "2711a432c277eb753278387518e81cfb272ac047cff350b8a96db4b3954e99e9"
+    },
+    {
+      "label": "detail-137",
+      "request": {
+        "invoice_id": "3616010W5SY08",
+        "sid": 7783
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-137.json",
+      "sha256": "f5c815a31a5fabaa0af565635cd182c508699712bf420811c7771371decda8c5"
+    },
+    {
+      "label": "detail-138",
+      "request": {
+        "invoice_id": "1437030CUBB87",
+        "sid": 86916
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-138.json",
+      "sha256": "fcb117f06199e32e8c3dc4610dd246dd8c0ca0695c1b7231cc4fd93807cb6f11"
+    },
+    {
+      "label": "detail-139",
+      "request": {
+        "invoice_id": "361744MJPM66",
+        "sid": 9052
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-139.json",
+      "sha256": "ec2bf5dde3fa7ff17f724d5df8b0bc5751307d0f4c2d889083f387b34a75cf61"
+    },
+    {
+      "label": "detail-140",
+      "request": {
+        "invoice_id": "YKUH0T8B2-315",
+        "sid": 6510
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-140.json",
+      "sha256": "0971612d954e13777ce6e6a1d79364aafd6a67cf594decdcb2f586cb32216a55"
+    },
+    {
+      "label": "detail-141",
+      "request": {
+        "invoice_id": "8479440YLBT20",
+        "sid": 78359
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-141.json",
+      "sha256": "f5bd0d70ea042df4e9edcb9fb0d1111c09d6fc441619b23a89311a8e29b0ba28"
+    },
+    {
+      "label": "detail-142",
+      "request": {
+        "invoice_id": "256397J223MF94",
+        "sid": 27663
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-142.json",
+      "sha256": "62649c9b5b29a78d6da157443b5f9bf2c9c059740f20a6b5d643105ffe4e7e71"
+    },
+    {
+      "label": "detail-143",
+      "request": {
+        "invoice_id": "7482773J8OY65",
+        "sid": 87139
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-143.json",
+      "sha256": "fd8700237f8efc9643e90917d4f671c30105a810ce2363aa372b59979196e1bf"
+    },
+    {
+      "label": "detail-144",
+      "request": {
+        "invoice_id": "ZBJYK3N8O-71",
+        "sid": 2972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-144.json",
+      "sha256": "772a2bdc577db5acc038a151bdbb1c324aa5877cf0528a136dea0e9e78d5d036"
+    },
+    {
+      "label": "detail-145",
+      "request": {
+        "invoice_id": "184423P9DY51",
+        "sid": 3660
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-145.json",
+      "sha256": "63b38607754df2e27bab7220ad781739452b6dd59a98fbdb12adbbbec656bad0"
+    },
+    {
+      "label": "detail-146",
+      "request": {
+        "invoice_id": "7519734EQPF96",
+        "sid": 3789
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-146.json",
+      "sha256": "d5c8cfb332c6d23de648d83d7b986e417873c97d175bc374d699d0075a0698fa"
+    },
+    {
+      "label": "detail-147",
+      "request": {
+        "invoice_id": "4264254MKYV04",
+        "sid": 46033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-147.json",
+      "sha256": "8304085af905fe0039dae40555d66ac40df115765953a91c07e1b620cdb51c72"
+    },
+    {
+      "label": "detail-148",
+      "request": {
+        "invoice_id": "19885A861LK76",
+        "sid": 6422
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-148.json",
+      "sha256": "aae3ef541f383b7133872111b8216ace53e17938b9acb1084f164a48e0de88be"
+    },
+    {
+      "label": "detail-149",
+      "request": {
+        "invoice_id": "YBPP53DPJ-95",
+        "sid": 7470
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-149.json",
+      "sha256": "d406f1ce6d8d3f2f88ea9430eff68bdbbb131a34b4119afe00db59b1eef001dd"
+    },
+    {
+      "label": "detail-150",
+      "request": {
+        "invoice_id": "83972564SNA18",
+        "sid": 83203
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-150.json",
+      "sha256": "bc59eca0eb0e9fc8aafe918fdbcfa4c7030f37c4c6603092bba08631386e63a8"
+    },
+    {
+      "label": "detail-151",
+      "request": {
+        "invoice_id": "409411B1DC99",
+        "sid": 63227
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-151.json",
+      "sha256": "c5d20cac8dd4d56928befce3a14f5701fe691dcd2e295428ca957cd5419cfb29"
+    },
+    {
+      "label": "detail-152",
+      "request": {
+        "invoice_id": "2917848S3JO35",
+        "sid": 9391
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-152.json",
+      "sha256": "b9535b4ed7d01359612ea3e6e13a20bbc5d3f0f70206e825033aad292661c243"
+    },
+    {
+      "label": "detail-153",
+      "request": {
+        "invoice_id": "2414091NFAI78",
+        "sid": 17666
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-153.json",
+      "sha256": "42cf436ec038fbbb1955e0a12fe476a70c279f60d992de57039523dbcacae09b"
+    },
+    {
+      "label": "detail-154",
+      "request": {
+        "invoice_id": "5131389PZKU87",
+        "sid": 83921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-154.json",
+      "sha256": "83da73aff808adb47e993759145839604472494eb420315eab0315829b8cb82e"
+    },
+    {
+      "label": "detail-155",
+      "request": {
+        "invoice_id": "2763589BAHQ19",
+        "sid": 96748
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-155.json",
+      "sha256": "46569cc1089fed3471806b7c08c2b0b2bac8e25a0efb31d402ac78cdc3fd08d1"
+    },
+    {
+      "label": "detail-156",
+      "request": {
+        "invoice_id": "66253776AEF66",
+        "sid": 81396
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-156.json",
+      "sha256": "9deb83d9a3a73ec2bf8308c4183c96d1e181efbbe0c61d64f02046cbce64375d"
+    },
+    {
+      "label": "detail-157",
+      "request": {
+        "invoice_id": "0245474F4YC07",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-157.json",
+      "sha256": "cd0bcfcb924bb7993ef8644b3192b3ec3c00c487b6c700f57d3d1a59f52bf2de"
+    },
+    {
+      "label": "detail-158",
+      "request": {
+        "invoice_id": "RT2S7EW1D-967",
+        "sid": 9403
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-158.json",
+      "sha256": "32bc2f2497c6cb29dac23c183cd1103dd01bcb2f5fb4bd7c91fea4ccb278f460"
+    },
+    {
+      "label": "detail-159",
+      "request": {
+        "invoice_id": "TDH7O4K21-82",
+        "sid": 6541
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-159.json",
+      "sha256": "53e7a835177dd21bb164ce6a464d4bc039a9cc823608d6407d7fdb9352d32af2"
+    },
+    {
+      "label": "detail-160",
+      "request": {
+        "invoice_id": "SD9B9O5FY-511",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-160.json",
+      "sha256": "bb00255efe8248f30f73d88fb528087da89911a42e28bbcd9aa9b2779792e9b6"
+    },
+    {
+      "label": "detail-161",
+      "request": {
+        "invoice_id": "567242S3JQ73",
+        "sid": 2560
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-161.json",
+      "sha256": "5fcf8b6b73ac2fda07dd07d978e7f6d8085a2f353a3de1e6e1712e49a7e436cb"
+    },
+    {
+      "label": "detail-162",
+      "request": {
+        "invoice_id": "877808NGNK16",
+        "sid": 6855
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-162.json",
+      "sha256": "acf958afc1d9c83616299ca0dcad7009af9261a75bdcc58a22481c5f7666afd8"
+    },
+    {
+      "label": "detail-163",
+      "request": {
+        "invoice_id": "8880762I7DI31",
+        "sid": 2673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-163.json",
+      "sha256": "b151aa73c834e7e2bff2adb3436fe0c021d6b67c3999e76e3aa89d84e1d4476b"
+    },
+    {
+      "label": "detail-164",
+      "request": {
+        "invoice_id": "335298U7VH32",
+        "sid": 6220
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-164.json",
+      "sha256": "d02da102704ff8baaa192fbef88e68306fcbb1d640175f90936ba65825a4707d"
+    },
+    {
+      "label": "detail-165",
+      "request": {
+        "invoice_id": "9925977WZUM01",
+        "sid": 44670
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-165.json",
+      "sha256": "d90d4e1d38232f6d2dce9f0eebb3494fd24b56b69d4a934e7dce6fa7d7a4674e"
+    },
+    {
+      "label": "detail-166",
+      "request": {
+        "invoice_id": "283966UBVU74",
+        "sid": 6573
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-166.json",
+      "sha256": "7d8fc962a5936bff45e0d259aa79d2132fb32fabdd55e4c02ae15e58a6351498"
+    },
+    {
+      "label": "detail-167",
+      "request": {
+        "invoice_id": "OLNTE0XU6-0969",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-167.json",
+      "sha256": "75ba543af74aeff5f1ff3e44dd95bb57ff665ce7eef5d643a7b1839677cc7077"
+    },
+    {
+      "label": "detail-168",
+      "request": {
+        "invoice_id": "1504335K3FQ79",
+        "sid": 6398
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-168.json",
+      "sha256": "2b167ca5eef0530f24e12722224888bdd4f734c27780b78b4559f4e36ba098c5"
+    },
+    {
+      "label": "detail-169",
+      "request": {
+        "invoice_id": "80114732UAF51",
+        "sid": 2505
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-169.json",
+      "sha256": "0a4c00c9055a9d492678cf127088851630d946b3d4694dc2d172da2c7351192a"
+    },
+    {
+      "label": "detail-170",
+      "request": {
+        "invoice_id": "VQXOSDN7V-559",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-170.json",
+      "sha256": "d35a9b1573ad737d7c9ac1a4e03daf8db5218207845ff43e698b6006c1f12505"
+    },
+    {
+      "label": "detail-171",
+      "request": {
+        "invoice_id": "ZZOF3W659-268",
+        "sid": 3145
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-171.json",
+      "sha256": "9900cd9274c1e0002d7afab5d4fddae0c9a1ce012ca3b4a06cc999a9bc35716f"
+    },
+    {
+      "label": "detail-172",
+      "request": {
+        "invoice_id": "6360791A2IH04",
+        "sid": 23669
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-172.json",
+      "sha256": "1aa6d7b839f466cb9b044583558f03c19e91064dc97a1bc84bd827f916270257"
+    },
+    {
+      "label": "detail-173",
+      "request": {
+        "invoice_id": "2252566FTZO56",
+        "sid": 70400
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-173.json",
+      "sha256": "326507b2631e87ff431f8b419e4afd5fc838fc0caf542b9acc9dec76999ce952"
+    },
+    {
+      "label": "detail-174",
+      "request": {
+        "invoice_id": "IBWPBXKEK-70",
+        "sid": 5715
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-174.json",
+      "sha256": "68d7b66e76f338190e8981401b3752e767c723b6ae7ae08a2d65bf8e5886df40"
+    },
+    {
+      "label": "detail-175",
+      "request": {
+        "invoice_id": "0472890ADBX39",
+        "sid": 1330
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-175.json",
+      "sha256": "934fcd1a575e42c0d725660ca0f068cf31220b509f36e235277ae0eb0e5d157b"
+    },
+    {
+      "label": "detail-176",
+      "request": {
+        "invoice_id": "1955215B8AR11",
+        "sid": 4767
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-176.json",
+      "sha256": "34ef15d519ea42ea1117b16a7072e2d4a91b39f4cde799bd8cb1ec6c308e8067"
+    },
+    {
+      "label": "detail-177",
+      "request": {
+        "invoice_id": "3841974E6EP87",
+        "sid": 3335
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-177.json",
+      "sha256": "f71126285ee451f424fd2b81cbdba044d12466ab83bfbc8c8ec3c65bcd718b47"
+    },
+    {
+      "label": "detail-178",
+      "request": {
+        "invoice_id": "815740TTHZ66",
+        "sid": 4314
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-178.json",
+      "sha256": "af468f941a7ef30365dc8d04e3e21279a7390194f5efd40d1ea90bf4114e6dbb"
+    },
+    {
+      "label": "detail-179",
+      "request": {
+        "invoice_id": "552100FLHU16",
+        "sid": 7103
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-179.json",
+      "sha256": "8cab60e6cce795f4a5868bc535ae0c0cb090c8ed472bdb60509ab6527291b5ac"
+    },
+    {
+      "label": "detail-180",
+      "request": {
+        "invoice_id": "78633039FNM72",
+        "sid": 38645
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-180.json",
+      "sha256": "2b379afe4301b42df7d610d22c2678d3ae38ea1877d485eb56a6ec362197744a"
+    },
+    {
+      "label": "detail-181",
+      "request": {
+        "invoice_id": "675012J1RO45",
+        "sid": 2524
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-181.json",
+      "sha256": "a180e62ed63505a960845671aa69f3a1c74b1575e01d187ccf16ffa1d93df3ed"
+    },
+    {
+      "label": "detail-182",
+      "request": {
+        "invoice_id": "4430676I5TZ57",
+        "sid": 5418
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-182.json",
+      "sha256": "5cd5a8363b3a5767d0e5f8f9010b120879418aac26b872ceecbdeef32d235137"
+    },
+    {
+      "label": "detail-183",
+      "request": {
+        "invoice_id": "7190560F4EC60",
+        "sid": 9022
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-183.json",
+      "sha256": "cb8db04b971d1370d7857acbeb8f309ae7bafa305030c45b69883798198a3262"
+    },
+    {
+      "label": "detail-184",
+      "request": {
+        "invoice_id": "VP9SG98RU-57",
+        "sid": 5019
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-184.json",
+      "sha256": "634ab06ff26cafbc78cbdf5cbb74a00a7d444df5b545eab483c9b441a0fcee2b"
+    },
+    {
+      "label": "detail-185",
+      "request": {
+        "invoice_id": "QB4XVJZ7H-62",
+        "sid": 1101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-185.json",
+      "sha256": "63cd403c9847bea444a1327a3a1b344c940a5ca398cbc8255117667833c379eb"
+    },
+    {
+      "label": "detail-186",
+      "request": {
+        "invoice_id": "FGCLN12G1-40",
+        "sid": 1362
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-186.json",
+      "sha256": "59686d3ab04f7a92c77774f53c88cd61d5f05d69394d9885c4012f4fcb8c34ba"
+    },
+    {
+      "label": "detail-187",
+      "request": {
+        "invoice_id": "LWEQ7Y8A8-747",
+        "sid": 4402
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-187.json",
+      "sha256": "65ed8b1251c89f2f7f310d9bfb36e32da18530ef75e5ac52c9e53b2af09812df"
+    },
+    {
+      "label": "detail-188",
+      "request": {
+        "invoice_id": "134738WXDD12",
+        "sid": 4765
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-188.json",
+      "sha256": "3e4714902931965547ff96a8b22fa36ab87b0311f7072d5a40d06aa9e920e2e8"
+    },
+    {
+      "label": "detail-189",
+      "request": {
+        "invoice_id": "7178594C9WD74",
+        "sid": 12181
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-189.json",
+      "sha256": "84e3785ee2b766932f7af5c63bf7741fbc06aa5e561a5d276437a6b88fdb098b"
+    },
+    {
+      "label": "detail-190",
+      "request": {
+        "invoice_id": "8726275L3TL29",
+        "sid": 7319
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-190.json",
+      "sha256": "daa064b74fc74eed37049562a287a800c4564bb56e61ab0f022a9ccc1ade642c"
+    },
+    {
+      "label": "detail-191",
+      "request": {
+        "invoice_id": "8365526Y4BS02",
+        "sid": 13704
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-191.json",
+      "sha256": "5188384add7bd3954330cd4e1d719ed71dfc662a6304b5bae911336cb3690de1"
+    },
+    {
+      "label": "detail-192",
+      "request": {
+        "invoice_id": "IWN6ECGOR-78",
+        "sid": 48000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-192.json",
+      "sha256": "c38d4c2b5b134ece6299d333960b91199f21bea5cc2982909e4b1b80eb0a907c"
+    },
+    {
+      "label": "detail-193",
+      "request": {
+        "invoice_id": "DENT3S49U-73",
+        "sid": 7372
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-193.json",
+      "sha256": "983c5b159c5e05105fabede22ff5f350744f92e2b0385e0f0c3027a7f93b3440"
+    },
+    {
+      "label": "detail-194",
+      "request": {
+        "invoice_id": "3272913R6WV35",
+        "sid": 67657
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-194.json",
+      "sha256": "eec962826f2ee1f9d2491e9de94522fca659414fa5d07bfa78b07ecec92f1e87"
+    },
+    {
+      "label": "detail-195",
+      "request": {
+        "invoice_id": "7942554K6SU56",
+        "sid": 81425
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-195.json",
+      "sha256": "9eb17875e314baac4797e9c42e5832c54ed55d754b3101bc1b238f0e88db120e"
+    },
+    {
+      "label": "detail-196",
+      "request": {
+        "invoice_id": "3957027G3SZ51",
+        "sid": 70192
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-196.json",
+      "sha256": "f1d0879ac474e182c05026f2c7ecc14255cdc57059f08eae10670b229fe6cffd"
+    },
+    {
+      "label": "detail-197",
+      "request": {
+        "invoice_id": "792686310SVW67",
+        "sid": 54603
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-197.json",
+      "sha256": "3e460558700033bfb631968b0dfe0f3cdd03b36428809a29dc60de1c419ed0a7"
+    },
+    {
+      "label": "detail-198",
+      "request": {
+        "invoice_id": "5991297W8ER64",
+        "sid": 1548
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-198.json",
+      "sha256": "3c468b0ea322e55943cb45298e5444c27e7ef75ce70cdcd28c1a8c610efb31fe"
+    },
+    {
+      "label": "detail-199",
+      "request": {
+        "invoice_id": "815215OPAL54",
+        "sid": 5633
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-199.json",
+      "sha256": "9840ae605120bdf96b8fd7b5705d556864f087f5265d113f174eb01263bec2e9"
+    },
+    {
+      "label": "detail-200",
+      "request": {
+        "invoice_id": "965500811TMH41",
+        "sid": 56071
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-200.json",
+      "sha256": "c21185ea8f4e4143cb90756db5c68d806b843dd3ab9e06a612d0a6fef930c91a"
+    },
+    {
+      "label": "detail-201",
+      "request": {
+        "invoice_id": "7459634V2XR32",
+        "sid": 5539
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-201.json",
+      "sha256": "a0420f712f41b32fe94f3cce706e2d04b690b65c5f95f3bc93e8e9ae2ec4ef30"
+    },
+    {
+      "label": "detail-202",
+      "request": {
+        "invoice_id": "242600994WXE20",
+        "sid": 5007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-202.json",
+      "sha256": "8bee8c284a84660f2052ab105a58393df2214e1e145457392244081c89fd208f"
+    },
+    {
+      "label": "detail-203",
+      "request": {
+        "invoice_id": "UED18E92U-769",
+        "sid": 2995
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-203.json",
+      "sha256": "e28605dff75b71c68744546d7782368ffa704741d4b49465fc1c8d5ca84746ff"
+    },
+    {
+      "label": "detail-204",
+      "request": {
+        "invoice_id": "OZ9B7LGK7-5526",
+        "sid": 5033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-204.json",
+      "sha256": "bfeef801028b0346f1980d055d380ebbba4d5ab1ba0d1ca81f66d24f50034038"
+    },
+    {
+      "label": "detail-205",
+      "request": {
+        "invoice_id": "CIT1M1O5H-193",
+        "sid": 6970
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-205.json",
+      "sha256": "83e19ea3f025a4a70dfd83aa5a8a88efc2706a7f457b72791046913d68aad063"
+    },
+    {
+      "label": "detail-206",
+      "request": {
+        "invoice_id": "773599642TVE02",
+        "sid": 6797
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-206.json",
+      "sha256": "49e1a18deda2395e9ffec0241324f812aa0c7515cd6b74b1a9a173c0e6c8fde4"
+    },
+    {
+      "label": "detail-207",
+      "request": {
+        "invoice_id": "2693322U8DH37",
+        "sid": 3737
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-207.json",
+      "sha256": "607ce7304acb050006b75261b3333fa3922cf0bbf48faa3b20fa54f43e17eab7"
+    },
+    {
+      "label": "detail-208",
+      "request": {
+        "invoice_id": "679078167QQE87",
+        "sid": 5279
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-208.json",
+      "sha256": "b7d6cae77828adba2c123932a1cf96e4cc4a4f010fc29e66f7894206375dbcc7"
+    },
+    {
+      "label": "detail-209",
+      "request": {
+        "invoice_id": "44097519PVJ49",
+        "sid": 17903
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-209.json",
+      "sha256": "09171629a612a5d09defd028b1e00e67d4cdb52cf321b675416cb203aa47e19b"
+    },
+    {
+      "label": "detail-210",
+      "request": {
+        "invoice_id": "685116759ZOV95",
+        "sid": 89809
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-210.json",
+      "sha256": "23caa9959895468a2a2e0748bee4c0eb827f80e2d7053be20867715d61d8022c"
+    },
+    {
+      "label": "detail-211",
+      "request": {
+        "invoice_id": "283802400IKP85",
+        "sid": 88858
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-211.json",
+      "sha256": "688fe898f6db50a5110131f7ed88c2aa2740547fb6ed501774a777d22e705f20"
+    },
+    {
+      "label": "detail-212",
+      "request": {
+        "invoice_id": "616429108AVE05",
+        "sid": 73978
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-212.json",
+      "sha256": "133a8a9c6f90d465f2d5d7d920d4ff3807fc347b8e43d05f32dcb20e3979b5a9"
+    },
+    {
+      "label": "detail-213",
+      "request": {
+        "invoice_id": "PC5W8I5XI-052",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-213.json",
+      "sha256": "188417bfe4b84be014ef790f39b035a373619693d1d836bcd9d6f95a9a7ac9c8"
+    },
+    {
+      "label": "detail-214",
+      "request": {
+        "invoice_id": "KGJVBRI9N-186",
+        "sid": 2152
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-214.json",
+      "sha256": "49f497543e30cf59c1a752fd9ac0aa7524f76f1d4c5afa4d6da53afcbfeea718"
+    },
+    {
+      "label": "detail-215",
+      "request": {
+        "invoice_id": "4604912A0OV62",
+        "sid": 39678
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-215.json",
+      "sha256": "83d43a16fe6b7769111207e2476d8b2769283ee8377a4854e432ba17bd48111e"
+    },
+    {
+      "label": "detail-216",
+      "request": {
+        "invoice_id": "617443782RLH91",
+        "sid": 42983
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-216.json",
+      "sha256": "bc655677cfddce9b6df85283091491a695dbcf681252cac77f96bfcec8d02eee"
+    },
+    {
+      "label": "detail-217",
+      "request": {
+        "invoice_id": "UMNUCGC65-0810",
+        "sid": 2285
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-217.json",
+      "sha256": "7adeb1d311a103fa67a702e2803232d1f4819dea99e5d297908948a22306db8d"
+    },
+    {
+      "label": "detail-218",
+      "request": {
+        "invoice_id": "BAHLBOHR3-4209",
+        "sid": 6807
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-218.json",
+      "sha256": "af0ede3818bfdc109f299cea02079bc7fc55c0debe8401f179d66a16e3e4be0c"
+    },
+    {
+      "label": "detail-219",
+      "request": {
+        "invoice_id": "831965239HCJ38",
+        "sid": 27690
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-219.json",
+      "sha256": "6c4416710a7bd5cae8abab610451ef079bad96fc7154fbb00f6bfabfaa356b12"
+    },
+    {
+      "label": "detail-220",
+      "request": {
+        "invoice_id": "SQ4K2SBR5-15",
+        "sid": 1063
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-220.json",
+      "sha256": "30dbb611f5b51133d12066b08e030accb284c9b9f5de5d73299bfaee1d692fe6"
+    },
+    {
+      "label": "detail-221",
+      "request": {
+        "invoice_id": "196771H793HH12",
+        "sid": 8007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-221.json",
+      "sha256": "f61ecc2d31160042e49970294e46f719a593b4db01a1ea7a2fb1940fd7974d68"
+    },
+    {
+      "label": "detail-222",
+      "request": {
+        "invoice_id": "523587X156PZ71",
+        "sid": 49673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-222.json",
+      "sha256": "f2ec5c0905325eeb2b700563959a4e635ee14f6065dea3a4ea2748518a70958c"
+    },
+    {
+      "label": "detail-223",
+      "request": {
+        "invoice_id": "36765685BHR14",
+        "sid": 18089
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-223.json",
+      "sha256": "d11b7ab40bfe6d10d29b870206e8edbc988708a6c3e6ce55fa4133006ce9c378"
+    },
+    {
+      "label": "detail-224",
+      "request": {
+        "invoice_id": "ZR3R1N0ML-793",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-224.json",
+      "sha256": "4162a93ee9897f66a34ce4c428f060a79fa91d47d94ef33632933bb112bde753"
+    },
+    {
+      "label": "detail-225",
+      "request": {
+        "invoice_id": "OLLXNZ6LT-39",
+        "sid": 7951
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-225.json",
+      "sha256": "6bcaecc9615e06dcf420e2956320bd06914ffe4b4d2d8b78dc235fa5ccd0c613"
+    },
+    {
+      "label": "detail-226",
+      "request": {
+        "invoice_id": "15385490XEM68",
+        "sid": 2505
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-226.json",
+      "sha256": "0c7ede3f74050013f4daa60589ac73661fe30dfc293da5e46143afd1993c08de"
+    },
+    {
+      "label": "detail-227",
+      "request": {
+        "invoice_id": "693687E934DK49",
+        "sid": 6422
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-227.json",
+      "sha256": "49f81ea64b8fc24d04f83013e4436992453700821b31cbac2c0a3203a7df9ccb"
+    },
+    {
+      "label": "detail-228",
+      "request": {
+        "invoice_id": "8715483VZXX18",
+        "sid": 3789
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-228.json",
+      "sha256": "9a7e2eb199f0f6681cf56e2ea922c53da5be2072bea3135c1bbe90740ba287aa"
+    },
+    {
+      "label": "detail-229",
+      "request": {
+        "invoice_id": "2642933VNCU81",
+        "sid": 6597
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-229.json",
+      "sha256": "3a02689aa0e341c2a0605f24c151d6d96d3f1c5abc436f6e5d4ec96791c4a9df"
+    },
+    {
+      "label": "detail-230",
+      "request": {
+        "invoice_id": "2638967FLCE64",
+        "sid": 86916
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-230.json",
+      "sha256": "e23a029a634a4b4f982af891546bc3bc5fec777b00f42bba5815091b87556424"
+    },
+    {
+      "label": "detail-231",
+      "request": {
+        "invoice_id": "281089H923FT26",
+        "sid": 3179
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-231.json",
+      "sha256": "082187f9da112843fc0dfcd38c5ef07eb4a76188c1bacf0ffe6aa811f7b4e475"
+    },
+    {
+      "label": "detail-232",
+      "request": {
+        "invoice_id": "263594148ABL64",
+        "sid": 50921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-232.json",
+      "sha256": "65b7db27b3a296a1307a145fd3194333556d887281706d72f5735a11f0a682d8"
+    },
+    {
+      "label": "detail-233",
+      "request": {
+        "invoice_id": "294119DCPC47",
+        "sid": 7656
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-233.json",
+      "sha256": "32eda8fed369321e2d1c3aa67027f2de303a861bbc5c904888ee97b061ee7a3a"
+    },
+    {
+      "label": "detail-234",
+      "request": {
+        "invoice_id": "ZBKE8G3X7-693",
+        "sid": 6510
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-234.json",
+      "sha256": "b90691ad7bfebb3aa286caef731f11c40ce2217f98142355a8f756db357cb694"
+    },
+    {
+      "label": "detail-235",
+      "request": {
+        "invoice_id": "14886536RIB90",
+        "sid": 83203
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-235.json",
+      "sha256": "05117793c6edfa1cafede5140defeaf19b5176ecd3f0eb9febb68e5c72cce535"
+    },
+    {
+      "label": "detail-236",
+      "request": {
+        "invoice_id": "1280097H1KW47",
+        "sid": 63227
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-236.json",
+      "sha256": "321a7794f1422bbf25865200f77118141b7858a8556de949197fa46471f86881"
+    },
+    {
+      "label": "detail-237",
+      "request": {
+        "invoice_id": "4809447DNVX35",
+        "sid": 83921
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-237.json",
+      "sha256": "21e0344cf6e58e5dd5334c06aa65d86bb73e2170f335b9fbf64826b5de870c42"
+    },
+    {
+      "label": "detail-238",
+      "request": {
+        "invoice_id": "YA63MOMLX-507",
+        "sid": 2524
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-238.json",
+      "sha256": "921aef78887d0c062b294910e08a2ad29d674e5e8a5fe0cded1bffb9553f9623"
+    },
+    {
+      "label": "detail-239",
+      "request": {
+        "invoice_id": "104148Z4LA24",
+        "sid": 3660
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-239.json",
+      "sha256": "e7160c2d96c8f612406831863dd3b6eea7d3a0860f33330be91f61aacaf85319"
+    },
+    {
+      "label": "detail-240",
+      "request": {
+        "invoice_id": "4368857BQXM88",
+        "sid": 4314
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-240.json",
+      "sha256": "cd19ea90b070ed5793b8dcb06357e3efcf24a7638e1dad37e58fd3628a657c88"
+    },
+    {
+      "label": "detail-241",
+      "request": {
+        "invoice_id": "362181RFYG12",
+        "sid": 2830
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-241.json",
+      "sha256": "ecf5b3d16d520353108081ecd58fd7739e1b6ea663da10af1e3c81a4e0a14d51"
+    },
+    {
+      "label": "detail-242",
+      "request": {
+        "invoice_id": "743667DDYQ15",
+        "sid": 9052
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-242.json",
+      "sha256": "6b610549428d1e7e76668505e7fbf6e76bce9c9638091d718bf39e4b11e1f1a6"
+    },
+    {
+      "label": "detail-243",
+      "request": {
+        "invoice_id": "3020393U6AG63",
+        "sid": 7783
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-243.json",
+      "sha256": "64e2fc8416e2f47f278cb1d687e743592da586453216654cbb9f0fb3c5b48c85"
+    },
+    {
+      "label": "detail-244",
+      "request": {
+        "invoice_id": "YKKBS2MR4-3074",
+        "sid": 2901
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-244.json",
+      "sha256": "5a20d1d57cb0bb5f731e617643e2bf90ba625caf6b46f1140bf859a8225cf0f9"
+    },
+    {
+      "label": "detail-245",
+      "request": {
+        "invoice_id": "4072142D4YR38",
+        "sid": 2673
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-245.json",
+      "sha256": "8285bb94543c411e1333ff7ad2c46ab9b90492d1b6cfc6afe3520b81a6d88b6c"
+    },
+    {
+      "label": "detail-246",
+      "request": {
+        "invoice_id": "5814279JMOX71",
+        "sid": 6573
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-246.json",
+      "sha256": "019d56db6af843df7d18dcc9c4f5042fa43f9bd633b44ff39f617867187aa7d4"
+    },
+    {
+      "label": "detail-247",
+      "request": {
+        "invoice_id": "7256415TBPH04",
+        "sid": 78359
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-247.json",
+      "sha256": "6a4aa283a99f5b383efa5c7d6495971f1b77b9ae9e43699bd5eea2474314a6cb"
+    },
+    {
+      "label": "detail-248",
+      "request": {
+        "invoice_id": "ZI5W1EE0A-375",
+        "sid": 9403
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-248.json",
+      "sha256": "8de287acd200619ed2a5635dd942bf2e3663c21e1463bcbf5427cd8f442ee082"
+    },
+    {
+      "label": "detail-249",
+      "request": {
+        "invoice_id": "QU8O2A0FA-475",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-249.json",
+      "sha256": "b88d93977c77ce0730785470cde5eb47a45ecd4e4c2aad9c2842b08e7a25bea8"
+    },
+    {
+      "label": "detail-250",
+      "request": {
+        "invoice_id": "13501687MBC73",
+        "sid": 81396
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-250.json",
+      "sha256": "2e1a23c348f3ed3a60c67d4c764c19b260cce139af770d39ecb4a4c4b83bc514"
+    },
+    {
+      "label": "detail-251",
+      "request": {
+        "invoice_id": "5483480C3ND36",
+        "sid": 9391
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-251.json",
+      "sha256": "522d6d17aa809827aa0d14c9a717d3ef69f2246e01f04f5d9baf67fd31400d0a"
+    },
+    {
+      "label": "detail-252",
+      "request": {
+        "invoice_id": "918874E7BK89",
+        "sid": 2965
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-252.json",
+      "sha256": "718622b46b068bbc9ced7ca566eb9fe3fc068612765933931c007865d608b25b"
+    },
+    {
+      "label": "detail-253",
+      "request": {
+        "invoice_id": "0318991ZBGY22",
+        "sid": 2972
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-253.json",
+      "sha256": "ed2cd978f3049395381bbceaeb75328733b653a8c1f493f667b557ea7b760a2b"
+    },
+    {
+      "label": "detail-254",
+      "request": {
+        "invoice_id": "373802IXXP35",
+        "sid": 46033
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-254.json",
+      "sha256": "ab96fce2f15dc7e289cfdd1b49fca450facaa12dbc9175642c9039b1d0c83e56"
+    },
+    {
+      "label": "detail-255",
+      "request": {
+        "invoice_id": "6463460EWCC78",
+        "sid": 44670
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-255.json",
+      "sha256": "e6739802e10a38317a060dacd99945292c7947f961f6d2e7c417645c1eeda5e1"
+    },
+    {
+      "label": "detail-256",
+      "request": {
+        "invoice_id": "4908467B7CW00",
+        "sid": 2577
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-256.json",
+      "sha256": "5b563b638636426d071d634303a00a881a93be587f305dc18ffeda03b9dfe048"
+    },
+    {
+      "label": "detail-257",
+      "request": {
+        "invoice_id": "9788945T2QL54",
+        "sid": 4767
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-257.json",
+      "sha256": "75873405543dab8e9b383fdbff8792f2d61dfe7c89dc1812e50fb78e3ac513b6"
+    },
+    {
+      "label": "detail-258",
+      "request": {
+        "invoice_id": "6873844WLLX96",
+        "sid": 70400
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-258.json",
+      "sha256": "d8f19ac84441d1502d6d5562c3e4eaf5288b4fb43d7ce4f3b1f2443474fc19ce"
+    },
+    {
+      "label": "detail-259",
+      "request": {
+        "invoice_id": "4858986ZFIQ99",
+        "sid": 17666
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-259.json",
+      "sha256": "0770ef69a06d42ef692d282d0513657ee21593fd2d0dcfb061471d20a8794f7c"
+    },
+    {
+      "label": "detail-260",
+      "request": {
+        "invoice_id": "ADB7K5E04-46",
+        "sid": 6541
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-260.json",
+      "sha256": "72400dce7e09bdd2fc407389f081b6e6ac2098f4dd7d69350ed9bf709874f4b0"
+    },
+    {
+      "label": "detail-261",
+      "request": {
+        "invoice_id": "6090911G5FH49",
+        "sid": 87139
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-261.json",
+      "sha256": "8fc8a18658b59705da7547ca3e5e527ff8fcb58aebe76247baf930c512bf6e0a"
+    },
+    {
+      "label": "detail-262",
+      "request": {
+        "invoice_id": "QD0J2MJ5C-60",
+        "sid": 2560
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-262.json",
+      "sha256": "6535a5bbe216418d1ea4e92e7e6d17c1e7f05161fffd336f4c8ab6c89365768f"
+    },
+    {
+      "label": "detail-263",
+      "request": {
+        "invoice_id": "QP9QN51YG-09",
+        "sid": 5019
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-263.json",
+      "sha256": "1dadd9933935b4592c8a58ad26f1624bd86a488ddb6163c7d839f967304ec77d"
+    },
+    {
+      "label": "detail-264",
+      "request": {
+        "invoice_id": "009886XHFV47",
+        "sid": 3145
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-264.json",
+      "sha256": "2d5d9ff27c5acb25b7376860ac2fd97fd1c17e081757b2adc4b746db0ff4f645"
+    },
+    {
+      "label": "detail-265",
+      "request": {
+        "invoice_id": "COH2T54L3-513",
+        "sid": 6220
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-265.json",
+      "sha256": "a46b2872e862d9d45b901128da97503271c20eefcfd8b9b354005406c5f73d9d"
+    },
+    {
+      "label": "detail-266",
+      "request": {
+        "invoice_id": "749212GMVX93",
+        "sid": 96748
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-266.json",
+      "sha256": "1cfa4bb32e9b92086611257c77e545dedf2331b77e1ecb7a1cf287ae611a6b8e"
+    },
+    {
+      "label": "detail-267",
+      "request": {
+        "invoice_id": "1118880G8CZ10",
+        "sid": 5418
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-267.json",
+      "sha256": "e790b8cfa0b0521ea9dd21d1409adf93b333804ff03ae9a367ab3fa992b3d99e"
+    },
+    {
+      "label": "detail-268",
+      "request": {
+        "invoice_id": "943839L6YD88",
+        "sid": 23669
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-268.json",
+      "sha256": "94328f908e79162a353b41f1f1c32c041a75cc872ec3a233b514d6c58250d40c"
+    },
+    {
+      "label": "detail-269",
+      "request": {
+        "invoice_id": "0272652R4KX97",
+        "sid": 83913
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-269.json",
+      "sha256": "66f073d87de685f0af1f24d42376cc318379720e45b17364ed552fa5aaeee8b4"
+    },
+    {
+      "label": "detail-270",
+      "request": {
+        "invoice_id": "7808303LAVS20",
+        "sid": 1330
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-270.json",
+      "sha256": "87ea38b964a4edcaaa537a7e6a7a75875a5605a0a0ad64f3db8ae4869445d657"
+    },
+    {
+      "label": "detail-271",
+      "request": {
+        "invoice_id": "5169392K0OV23",
+        "sid": 3335
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-271.json",
+      "sha256": "1adf625b36480ed2947178f3fe3fbb61ed3a6aa3b375790d738ef35f1be72fd1"
+    },
+    {
+      "label": "detail-272",
+      "request": {
+        "invoice_id": "6530751M7NU84",
+        "sid": 6398
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-272.json",
+      "sha256": "5c1019a10994aacd2b74e05a325e90e91cef3e3389134f1a19b86fe7e303b553"
+    },
+    {
+      "label": "detail-273",
+      "request": {
+        "invoice_id": "YM78DJWES-39",
+        "sid": 7103
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-273.json",
+      "sha256": "8b5f38349c3d641a08e059faa0c87a77d206a788450d1b9ff51904eff5773011"
+    },
+    {
+      "label": "detail-274",
+      "request": {
+        "invoice_id": "BWAGN12HF-38",
+        "sid": 6855
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-274.json",
+      "sha256": "c3e82946c60954c15c65f779a576cfbe44e1b117e63541c241762543aa27786a"
+    },
+    {
+      "label": "detail-275",
+      "request": {
+        "invoice_id": "019999BFKY03",
+        "sid": 1101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-275.json",
+      "sha256": "8f0f77951acb85d4ed68f676d304f28a2b951a783f56a0b6d19f4c65de357799"
+    },
+    {
+      "label": "detail-276",
+      "request": {
+        "invoice_id": "OZXTP48S4-53",
+        "sid": 1362
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-276.json",
+      "sha256": "4889c5992b7efd92732d37efba6eb19223feb02a91b579f2cff8a511cbc5150c"
+    },
+    {
+      "label": "detail-277",
+      "request": {
+        "invoice_id": "285906TCHM29",
+        "sid": 5715
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-277.json",
+      "sha256": "8d111c0655f7f8b6681c97687d3edb7debaf39acf1e46eea6cfc7f1d5287c0dc"
+    },
+    {
+      "label": "detail-278",
+      "request": {
+        "invoice_id": "1808710R2VZ12",
+        "sid": 4402
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-278.json",
+      "sha256": "e42916883b0791909b290003c74e91d6a47e06c89a9c0f98f3a0413176e1994c"
+    },
+    {
+      "label": "detail-279",
+      "request": {
+        "invoice_id": "686067FCSF11",
+        "sid": 4765
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-279.json",
+      "sha256": "ef52fe658d47ee0b332739a77854d697a1433999847d5a14b16c05b767a6c294"
+    },
+    {
+      "label": "detail-280",
+      "request": {
+        "invoice_id": "3731316E9UT74",
+        "sid": 48000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-280.json",
+      "sha256": "88662028801260aa8b1cc10f1eeab3d27e562548fd38813d462b13ae9cb573aa"
+    },
+    {
+      "label": "detail-281",
+      "request": {
+        "invoice_id": "HI1J4N2OR-862",
+        "sid": 65101
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-281.json",
+      "sha256": "dde96a44557cc19c5c1caa46147911a0af39ef69f5f488a201412cdd06e1ce2d"
+    },
+    {
+      "label": "detail-282",
+      "request": {
+        "invoice_id": "4290655C7EO99",
+        "sid": 9022
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-282.json",
+      "sha256": "60e51a161ea96684f227cba4b914f9acf7783db4bce9c945f0902d2d59f4b52b"
+    },
+    {
+      "label": "detail-283",
+      "request": {
+        "invoice_id": "5509852Q8KL21",
+        "sid": 12181
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-283.json",
+      "sha256": "b07dc3092e8347f659840d7bc0d0d8832a35bfe73594a61c439f8dee3b119ddf"
+    },
+    {
+      "label": "detail-284",
+      "request": {
+        "invoice_id": "7311648F3RE36",
+        "sid": 81425
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-284.json",
+      "sha256": "95f84bff543ab7e8a3af511d00e077946266bb7fe75244b2a82eb5ed8d123f8d"
+    },
+    {
+      "label": "detail-285",
+      "request": {
+        "invoice_id": "9188134W3AT01",
+        "sid": 70192
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-285.json",
+      "sha256": "9df4f2dbfb19ef1b85b3b43f1f2e21477b41de500f19198fea031fceb82adb5a"
+    },
+    {
+      "label": "detail-286",
+      "request": {
+        "invoice_id": "8097875S6MA11",
+        "sid": 13704
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-286.json",
+      "sha256": "d482620b97361607555533595d51a2905b27aa228757a1a3805b009e09664e9f"
+    },
+    {
+      "label": "detail-287",
+      "request": {
+        "invoice_id": "281222T102FY11",
+        "sid": 8007
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoice_detail-detail-287.json",
+      "sha256": "f972141b0307474fd098d74ef752006b38bc9793ad18848c6fbd291a78b476b1"
+    }
+  ],
+  "targets": [
+    {
+      "label": "sample-01",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "sample-02",
+      "arguments": {
+        "sid": 70192,
+        "invoice_id": "3839829I0IU83"
+      }
+    },
+    {
+      "label": "sample-03",
+      "arguments": {
+        "sid": 50921,
+        "invoice_id": "553061117OBY28"
+      }
+    },
+    {
+      "label": "sample-04",
+      "arguments": {
+        "sid": 70400,
+        "invoice_id": "9363014KZWR09"
+      }
+    },
+    {
+      "label": "sample-05",
+      "arguments": {
+        "sid": 5149,
+        "invoice_id": "176743H527JN48"
+      }
+    },
+    {
+      "label": "sample-06",
+      "arguments": {
+        "sid": 3179,
+        "invoice_id": "477686E544HP50"
+      }
+    },
+    {
+      "label": "sample-07",
+      "arguments": {
+        "sid": 5418,
+        "invoice_id": "3001806S5TI93"
+      }
+    },
+    {
+      "label": "sample-08",
+      "arguments": {
+        "sid": 78359,
+        "invoice_id": "7938360TGNJ61"
+      }
+    },
+    {
+      "label": "sample-09",
+      "arguments": {
+        "sid": 6597,
+        "invoice_id": "1917849ATVW66"
+      }
+    },
+    {
+      "label": "sample-10",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "MJIMT0KY4-4329"
+      }
+    },
+    {
+      "label": "sample-11",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "UELGR7BV8-3597"
+      }
+    },
+    {
+      "label": "sample-12",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "JJEMM4UF4-8972"
+      }
+    },
+    {
+      "label": "sample-13",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "PSPEA0HI7-3303"
+      }
+    },
+    {
+      "label": "sample-14",
+      "arguments": {
+        "sid": 7783,
+        "invoice_id": "3319746L5QJ59"
+      }
+    },
+    {
+      "label": "sample-15",
+      "arguments": {
+        "sid": 9391,
+        "invoice_id": "6208205U1QE57"
+      }
+    },
+    {
+      "label": "sample-16",
+      "arguments": {
+        "sid": 87139,
+        "invoice_id": "8654690K6SJ27"
+      }
+    },
+    {
+      "label": "sample-17",
+      "arguments": {
+        "sid": 6398,
+        "invoice_id": "5127215V8TW10"
+      }
+    },
+    {
+      "label": "sample-18",
+      "arguments": {
+        "sid": 83913,
+        "invoice_id": "4673136D0HS82"
+      }
+    },
+    {
+      "label": "sample-19",
+      "arguments": {
+        "sid": 56071,
+        "invoice_id": "857170965EGL23"
+      }
+    },
+    {
+      "label": "sample-20",
+      "arguments": {
+        "sid": 5007,
+        "invoice_id": "835942539ORN56"
+      }
+    },
+    {
+      "label": "sample-21",
+      "arguments": {
+        "sid": 2505,
+        "invoice_id": "057507648XFY03"
+      }
+    },
+    {
+      "label": "sample-22",
+      "arguments": {
+        "sid": 54603,
+        "invoice_id": "714572311JEG22"
+      }
+    },
+    {
+      "label": "sample-23",
+      "arguments": {
+        "sid": 18089,
+        "invoice_id": "100875355QPH84"
+      }
+    },
+    {
+      "label": "sample-24",
+      "arguments": {
+        "sid": 89809,
+        "invoice_id": "819875778HOY08"
+      }
+    },
+    {
+      "label": "repeat-baseline",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "sid-string-and-trimmed-invoice",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "sid-integral-float",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "sid-zero",
+      "arguments": {
+        "sid": 0,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "mismatched-shop-a-invoice",
+      "arguments": {
+        "sid": 70192,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "mismatched-shop-b-invoice",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "3839829I0IU83"
+      }
+    },
+    {
+      "label": "invoice-prefix",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6B"
+      }
+    },
+    {
+      "label": "invoice-suffix",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "4187C6BK88"
+      }
+    },
+    {
+      "label": "invoice-case-swap",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187c6bk88"
+      }
+    },
+    {
+      "label": "invoice-internal-space",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "899 4187C6BK88"
+      }
+    },
+    {
+      "label": "invoice-no-match",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "VT_SDFU_XNYFESZ_EDWPRO_13820601"
+      }
+    },
+    {
+      "label": "repeat-final",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "8994187C6BK88"
+      }
+    },
+    {
+      "label": "sample-25",
+      "arguments": {
+        "sid": 88858,
+        "invoice_id": "557795053LOM24"
+      }
+    },
+    {
+      "label": "sample-26",
+      "arguments": {
+        "sid": 48000,
+        "invoice_id": "2374120D1IM80"
+      }
+    },
+    {
+      "label": "sample-27",
+      "arguments": {
+        "sid": 27663,
+        "invoice_id": "144962Z072SP26"
+      }
+    },
+    {
+      "label": "sample-28",
+      "arguments": {
+        "sid": 86916,
+        "invoice_id": "1500740VOMP96"
+      }
+    },
+    {
+      "label": "sample-29",
+      "arguments": {
+        "sid": 63227,
+        "invoice_id": "7842018I2MF44"
+      }
+    },
+    {
+      "label": "sample-30",
+      "arguments": {
+        "sid": 7656,
+        "invoice_id": "2463748AOCA02"
+      }
+    },
+    {
+      "label": "sample-31",
+      "arguments": {
+        "sid": 3335,
+        "invoice_id": "2436562D4CO54"
+      }
+    },
+    {
+      "label": "sample-32",
+      "arguments": {
+        "sid": 2972,
+        "invoice_id": "6911352BDST69"
+      }
+    },
+    {
+      "label": "sample-33",
+      "arguments": {
+        "sid": 42983,
+        "invoice_id": "386018020POV99"
+      }
+    },
+    {
+      "label": "sample-34",
+      "arguments": {
+        "sid": 6510,
+        "invoice_id": "8694063M1NC39"
+      }
+    },
+    {
+      "label": "sample-35",
+      "arguments": {
+        "sid": 3789,
+        "invoice_id": "5879615NRRW92"
+      }
+    },
+    {
+      "label": "sample-36",
+      "arguments": {
+        "sid": 3660,
+        "invoice_id": "3043935A6CS10"
+      }
+    },
+    {
+      "label": "sample-37",
+      "arguments": {
+        "sid": 6573,
+        "invoice_id": "9423600CJIY39"
+      }
+    },
+    {
+      "label": "sample-38",
+      "arguments": {
+        "sid": 2524,
+        "invoice_id": "5511279G9QD51"
+      }
+    },
+    {
+      "label": "sample-39",
+      "arguments": {
+        "sid": 49673,
+        "invoice_id": "120542B880JH63"
+      }
+    },
+    {
+      "label": "sample-40",
+      "arguments": {
+        "sid": 3145,
+        "invoice_id": "9657777YROH74"
+      }
+    },
+    {
+      "label": "sample-41",
+      "arguments": {
+        "sid": 81396,
+        "invoice_id": "801673335EQR04"
+      }
+    },
+    {
+      "label": "sample-42",
+      "arguments": {
+        "sid": 12181,
+        "invoice_id": "9316153Z9JU53"
+      }
+    },
+    {
+      "label": "sample-43",
+      "arguments": {
+        "sid": 4767,
+        "invoice_id": "7963353B8AF29"
+      }
+    },
+    {
+      "label": "sample-44",
+      "arguments": {
+        "sid": 46033,
+        "invoice_id": "8155832JXJY36"
+      }
+    },
+    {
+      "label": "sample-45",
+      "arguments": {
+        "sid": 83921,
+        "invoice_id": "9844812HPBH29"
+      }
+    },
+    {
+      "label": "sample-46",
+      "arguments": {
+        "sid": 6220,
+        "invoice_id": "5611019J8WW10"
+      }
+    },
+    {
+      "label": "sample-47",
+      "arguments": {
+        "sid": 3972,
+        "invoice_id": "929783J284EZ39"
+      }
+    },
+    {
+      "label": "sample-48",
+      "arguments": {
+        "sid": 96748,
+        "invoice_id": "9291126IOAH13"
+      }
+    },
+    {
+      "label": "detail-001",
+      "arguments": {
+        "sid": 38645,
+        "invoice_id": "20199667TBR93"
+      }
+    },
+    {
+      "label": "detail-002",
+      "arguments": {
+        "sid": 7319,
+        "invoice_id": "5156578X0KM26"
+      }
+    },
+    {
+      "label": "detail-003",
+      "arguments": {
+        "sid": 8007,
+        "invoice_id": "LICIQCXQT-16"
+      }
+    },
+    {
+      "label": "detail-004",
+      "arguments": {
+        "sid": 23669,
+        "invoice_id": "7757936P2LJ84"
+      }
+    },
+    {
+      "label": "detail-005",
+      "arguments": {
+        "sid": 1063,
+        "invoice_id": "GM5P4XGF9-82"
+      }
+    },
+    {
+      "label": "detail-006",
+      "arguments": {
+        "sid": 17666,
+        "invoice_id": "9609793IOQI83"
+      }
+    },
+    {
+      "label": "detail-007",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "IUDPQSE0I-751"
+      }
+    },
+    {
+      "label": "detail-008",
+      "arguments": {
+        "sid": 6937,
+        "invoice_id": "IFAV46I54-86"
+      }
+    },
+    {
+      "label": "detail-009",
+      "arguments": {
+        "sid": 4402,
+        "invoice_id": "5713132G2ZO99"
+      }
+    },
+    {
+      "label": "detail-010",
+      "arguments": {
+        "sid": 2830,
+        "invoice_id": "8302776CXHG53"
+      }
+    },
+    {
+      "label": "detail-011",
+      "arguments": {
+        "sid": 6884,
+        "invoice_id": "59569N844RL39"
+      }
+    },
+    {
+      "label": "detail-012",
+      "arguments": {
+        "sid": 81425,
+        "invoice_id": "8281927E5HY71"
+      }
+    },
+    {
+      "label": "detail-013",
+      "arguments": {
+        "sid": 17903,
+        "invoice_id": "149694394SPU23"
+      }
+    },
+    {
+      "label": "detail-014",
+      "arguments": {
+        "sid": 2673,
+        "invoice_id": "5620334U9ZB26"
+      }
+    },
+    {
+      "label": "detail-015",
+      "arguments": {
+        "sid": 44670,
+        "invoice_id": "9735915SOOD44"
+      }
+    },
+    {
+      "label": "detail-016",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "IL1J8K6GD-629"
+      }
+    },
+    {
+      "label": "detail-017",
+      "arguments": {
+        "sid": 44435,
+        "invoice_id": "16109CPPS00"
+      }
+    },
+    {
+      "label": "detail-018",
+      "arguments": {
+        "sid": 9052,
+        "invoice_id": "8785887NIPA25"
+      }
+    },
+    {
+      "label": "detail-019",
+      "arguments": {
+        "sid": 5715,
+        "invoice_id": "NFKBXIQOR-24"
+      }
+    },
+    {
+      "label": "detail-020",
+      "arguments": {
+        "sid": 9179,
+        "invoice_id": "DIZ6BTM61-1"
+      }
+    },
+    {
+      "label": "detail-021",
+      "arguments": {
+        "sid": 1922,
+        "invoice_id": "849587I743EE52"
+      }
+    },
+    {
+      "label": "detail-022",
+      "arguments": {
+        "sid": 7470,
+        "invoice_id": "QZFE66AIT-17"
+      }
+    },
+    {
+      "label": "detail-023",
+      "arguments": {
+        "sid": 6797,
+        "invoice_id": "46763911KNM24"
+      }
+    },
+    {
+      "label": "detail-024",
+      "arguments": {
+        "sid": 2965,
+        "invoice_id": "5989610I3LG93"
+      }
+    },
+    {
+      "label": "detail-025",
+      "arguments": {
+        "sid": 4314,
+        "invoice_id": "616935DUMQ59"
+      }
+    },
+    {
+      "label": "detail-026",
+      "arguments": {
+        "sid": 7103,
+        "invoice_id": "986568SFFA32"
+      }
+    },
+    {
+      "label": "detail-027",
+      "arguments": {
+        "sid": 6422,
+        "invoice_id": "843169V327RN20"
+      }
+    },
+    {
+      "label": "detail-028",
+      "arguments": {
+        "sid": 24835,
+        "invoice_id": "314475J886VR35"
+      }
+    },
+    {
+      "label": "detail-029",
+      "arguments": {
+        "sid": 7372,
+        "invoice_id": "TSZR2T61Y-52"
+      }
+    },
+    {
+      "label": "detail-030",
+      "arguments": {
+        "sid": 73978,
+        "invoice_id": "381403462MXQ88"
+      }
+    },
+    {
+      "label": "detail-031",
+      "arguments": {
+        "sid": 9022,
+        "invoice_id": "419417Y0JY79"
+      }
+    },
+    {
+      "label": "detail-032",
+      "arguments": {
+        "sid": 2560,
+        "invoice_id": "7551395C5OT32"
+      }
+    },
+    {
+      "label": "detail-033",
+      "arguments": {
+        "sid": 93536,
+        "invoice_id": "2019061BKGF44"
+      }
+    },
+    {
+      "label": "detail-034",
+      "arguments": {
+        "sid": 4833,
+        "invoice_id": "MQ8BP7E7N-72"
+      }
+    },
+    {
+      "label": "detail-035",
+      "arguments": {
+        "sid": 9403,
+        "invoice_id": "RU9O4NL8V-535"
+      }
+    },
+    {
+      "label": "detail-036",
+      "arguments": {
+        "sid": 1101,
+        "invoice_id": "XO0NKAO7H-72"
+      }
+    },
+    {
+      "label": "detail-037",
+      "arguments": {
+        "sid": 1330,
+        "invoice_id": "766936CWGX01"
+      }
+    },
+    {
+      "label": "detail-038",
+      "arguments": {
+        "sid": 7951,
+        "invoice_id": "424178S720RF64"
+      }
+    },
+    {
+      "label": "detail-039",
+      "arguments": {
+        "sid": 83203,
+        "invoice_id": "87978804ARK18"
+      }
+    },
+    {
+      "label": "detail-040",
+      "arguments": {
+        "sid": 13704,
+        "invoice_id": "6775607F7LG53"
+      }
+    },
+    {
+      "label": "detail-041",
+      "arguments": {
+        "sid": 4765,
+        "invoice_id": "6536729NYFT70"
+      }
+    },
+    {
+      "label": "detail-042",
+      "arguments": {
+        "sid": 1548,
+        "invoice_id": "9515407T4TE99"
+      }
+    },
+    {
+      "label": "detail-043",
+      "arguments": {
+        "sid": 5033,
+        "invoice_id": "861226094JSK61"
+      }
+    },
+    {
+      "label": "detail-044",
+      "arguments": {
+        "sid": 1362,
+        "invoice_id": "248548R6AV68"
+      }
+    },
+    {
+      "label": "detail-045",
+      "arguments": {
+        "sid": 3554,
+        "invoice_id": "AD9AR4OD4-3"
+      }
+    },
+    {
+      "label": "detail-046",
+      "arguments": {
+        "sid": 6187,
+        "invoice_id": "7995369A5GK66"
+      }
+    },
+    {
+      "label": "detail-047",
+      "arguments": {
+        "sid": 6970,
+        "invoice_id": "1432011O9GA75"
+      }
+    },
+    {
+      "label": "detail-048",
+      "arguments": {
+        "sid": 6855,
+        "invoice_id": "QAPHI00MK-42"
+      }
+    },
+    {
+      "label": "detail-049",
+      "arguments": {
+        "sid": 5019,
+        "invoice_id": "AL3GP16JA-35"
+      }
+    },
+    {
+      "label": "detail-050",
+      "arguments": {
+        "sid": 6541,
+        "invoice_id": "462097THQK58"
+      }
+    },
+    {
+      "label": "detail-051",
+      "arguments": {
+        "sid": 5279,
+        "invoice_id": "EEYWF2JE7-652"
+      }
+    },
+    {
+      "label": "detail-052",
+      "arguments": {
+        "sid": 48220,
+        "invoice_id": "6505492C2YN39"
+      }
+    },
+    {
+      "label": "detail-053",
+      "arguments": {
+        "sid": 2597,
+        "invoice_id": "YTKZ01TVY-8"
+      }
+    },
+    {
+      "label": "detail-054",
+      "arguments": {
+        "sid": 6807,
+        "invoice_id": "529388697XEL60"
+      }
+    },
+    {
+      "label": "detail-055",
+      "arguments": {
+        "sid": 5539,
+        "invoice_id": "1449320M5OH96"
+      }
+    },
+    {
+      "label": "detail-056",
+      "arguments": {
+        "sid": 5633,
+        "invoice_id": "VX37PU1O7-33"
+      }
+    },
+    {
+      "label": "detail-057",
+      "arguments": {
+        "sid": 20381,
+        "invoice_id": "237105VDAI37"
+      }
+    },
+    {
+      "label": "detail-058",
+      "arguments": {
+        "sid": 67657,
+        "invoice_id": "ETAYX5NBK-22"
+      }
+    },
+    {
+      "label": "detail-059",
+      "arguments": {
+        "sid": 6108,
+        "invoice_id": "PVQ1W3XRV-57"
+      }
+    },
+    {
+      "label": "detail-060",
+      "arguments": {
+        "sid": 32755,
+        "invoice_id": "6276449GBPM61"
+      }
+    },
+    {
+      "label": "detail-061",
+      "arguments": {
+        "sid": 2285,
+        "invoice_id": "HDFCCHO35-9035"
+      }
+    },
+    {
+      "label": "detail-062",
+      "arguments": {
+        "sid": 2995,
+        "invoice_id": "2231787F6SV44"
+      }
+    },
+    {
+      "label": "detail-063",
+      "arguments": {
+        "sid": 5671,
+        "invoice_id": "XZIVWFJFR-4"
+      }
+    },
+    {
+      "label": "detail-064",
+      "arguments": {
+        "sid": 39678,
+        "invoice_id": "MKOIQOIW1-24"
+      }
+    },
+    {
+      "label": "detail-065",
+      "arguments": {
+        "sid": 27690,
+        "invoice_id": "57931302OOH46"
+      }
+    },
+    {
+      "label": "detail-066",
+      "arguments": {
+        "sid": 3737,
+        "invoice_id": "KC3CWL1RD-59"
+      }
+    },
+    {
+      "label": "detail-067",
+      "arguments": {
+        "sid": 50921,
+        "invoice_id": "487497667GJD16"
+      }
+    },
+    {
+      "label": "detail-068",
+      "arguments": {
+        "sid": 18089,
+        "invoice_id": "23914538VZM22"
+      }
+    },
+    {
+      "label": "detail-069",
+      "arguments": {
+        "sid": 81396,
+        "invoice_id": "26215644SZW21"
+      }
+    },
+    {
+      "label": "detail-070",
+      "arguments": {
+        "sid": 5149,
+        "invoice_id": "114823L646CY16"
+      }
+    },
+    {
+      "label": "detail-071",
+      "arguments": {
+        "sid": 87139,
+        "invoice_id": "5036832M0DJ43"
+      }
+    },
+    {
+      "label": "detail-072",
+      "arguments": {
+        "sid": 6220,
+        "invoice_id": "1840946Q6RZ24"
+      }
+    },
+    {
+      "label": "detail-073",
+      "arguments": {
+        "sid": 6937,
+        "invoice_id": "HRGU32M90-7"
+      }
+    },
+    {
+      "label": "detail-074",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "EW6Y1P5SS-358"
+      }
+    },
+    {
+      "label": "detail-075",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "56937929IN23"
+      }
+    },
+    {
+      "label": "detail-076",
+      "arguments": {
+        "sid": 7783,
+        "invoice_id": "3757521J1UJ83"
+      }
+    },
+    {
+      "label": "detail-077",
+      "arguments": {
+        "sid": 5149,
+        "invoice_id": "93914V165ZH62"
+      }
+    },
+    {
+      "label": "detail-078",
+      "arguments": {
+        "sid": 3179,
+        "invoice_id": "053229A107UP72"
+      }
+    },
+    {
+      "label": "detail-079",
+      "arguments": {
+        "sid": 6398,
+        "invoice_id": "7576896N3OK27"
+      }
+    },
+    {
+      "label": "detail-080",
+      "arguments": {
+        "sid": 27663,
+        "invoice_id": "423099P947SY15"
+      }
+    },
+    {
+      "label": "detail-081",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "579513S3BT78"
+      }
+    },
+    {
+      "label": "detail-082",
+      "arguments": {
+        "sid": 6597,
+        "invoice_id": "150731MHEQ70"
+      }
+    },
+    {
+      "label": "detail-083",
+      "arguments": {
+        "sid": 49673,
+        "invoice_id": "717320C284RN88"
+      }
+    },
+    {
+      "label": "detail-084",
+      "arguments": {
+        "sid": 83913,
+        "invoice_id": "6301887Q0BC73"
+      }
+    },
+    {
+      "label": "detail-085",
+      "arguments": {
+        "sid": 3972,
+        "invoice_id": "767819A414ZR92"
+      }
+    },
+    {
+      "label": "detail-086",
+      "arguments": {
+        "sid": 86916,
+        "invoice_id": "8851807GYOL67"
+      }
+    },
+    {
+      "label": "detail-087",
+      "arguments": {
+        "sid": 96748,
+        "invoice_id": "1498192GJYO56"
+      }
+    },
+    {
+      "label": "detail-088",
+      "arguments": {
+        "sid": 7656,
+        "invoice_id": "6385183XSRO54"
+      }
+    },
+    {
+      "label": "detail-089",
+      "arguments": {
+        "sid": 9391,
+        "invoice_id": "745966W7ZN30"
+      }
+    },
+    {
+      "label": "detail-090",
+      "arguments": {
+        "sid": 3660,
+        "invoice_id": "955177Q3ZI86"
+      }
+    },
+    {
+      "label": "detail-091",
+      "arguments": {
+        "sid": 46033,
+        "invoice_id": "632554KENJ55"
+      }
+    },
+    {
+      "label": "detail-092",
+      "arguments": {
+        "sid": 3789,
+        "invoice_id": "4793322BELS07"
+      }
+    },
+    {
+      "label": "detail-093",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "73669745XDC82"
+      }
+    },
+    {
+      "label": "detail-094",
+      "arguments": {
+        "sid": 6510,
+        "invoice_id": "PLPE9F5D2-154"
+      }
+    },
+    {
+      "label": "detail-095",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "ITQEQQP8G-257"
+      }
+    },
+    {
+      "label": "detail-096",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "IG4J3R2TU-226"
+      }
+    },
+    {
+      "label": "detail-097",
+      "arguments": {
+        "sid": 2972,
+        "invoice_id": "6021247TYVR19"
+      }
+    },
+    {
+      "label": "detail-098",
+      "arguments": {
+        "sid": 63227,
+        "invoice_id": "0494836K1TZ39"
+      }
+    },
+    {
+      "label": "detail-099",
+      "arguments": {
+        "sid": 78359,
+        "invoice_id": "5202763VIRB11"
+      }
+    },
+    {
+      "label": "detail-100",
+      "arguments": {
+        "sid": 3335,
+        "invoice_id": "PN0ZGX27X-032"
+      }
+    },
+    {
+      "label": "detail-101",
+      "arguments": {
+        "sid": 6573,
+        "invoice_id": "8116972KEEI85"
+      }
+    },
+    {
+      "label": "detail-102",
+      "arguments": {
+        "sid": 83921,
+        "invoice_id": "123649TVLG17"
+      }
+    },
+    {
+      "label": "detail-103",
+      "arguments": {
+        "sid": 2524,
+        "invoice_id": "8370769V0SU30"
+      }
+    },
+    {
+      "label": "detail-104",
+      "arguments": {
+        "sid": 5418,
+        "invoice_id": "837387Z7MF72"
+      }
+    },
+    {
+      "label": "detail-105",
+      "arguments": {
+        "sid": 70400,
+        "invoice_id": "4299374TMYJ87"
+      }
+    },
+    {
+      "label": "detail-106",
+      "arguments": {
+        "sid": 2505,
+        "invoice_id": "52720734XCM14"
+      }
+    },
+    {
+      "label": "detail-107",
+      "arguments": {
+        "sid": 4767,
+        "invoice_id": "382650U3PE46"
+      }
+    },
+    {
+      "label": "detail-108",
+      "arguments": {
+        "sid": 3145,
+        "invoice_id": "4519371ZCMA10"
+      }
+    },
+    {
+      "label": "detail-109",
+      "arguments": {
+        "sid": 48000,
+        "invoice_id": "0942285E2EB72"
+      }
+    },
+    {
+      "label": "detail-110",
+      "arguments": {
+        "sid": 88858,
+        "invoice_id": "545527262WEF96"
+      }
+    },
+    {
+      "label": "detail-111",
+      "arguments": {
+        "sid": 12181,
+        "invoice_id": "8557598J2OT02"
+      }
+    },
+    {
+      "label": "detail-112",
+      "arguments": {
+        "sid": 5007,
+        "invoice_id": "ZPSPXEAK0-5410"
+      }
+    },
+    {
+      "label": "detail-113",
+      "arguments": {
+        "sid": 70192,
+        "invoice_id": "0319663Q4GY43"
+      }
+    },
+    {
+      "label": "detail-114",
+      "arguments": {
+        "sid": 89809,
+        "invoice_id": "298527088BXT49"
+      }
+    },
+    {
+      "label": "detail-115",
+      "arguments": {
+        "sid": 54603,
+        "invoice_id": "23874442BXL59"
+      }
+    },
+    {
+      "label": "detail-116",
+      "arguments": {
+        "sid": 56071,
+        "invoice_id": "230769748YHA84"
+      }
+    },
+    {
+      "label": "detail-117",
+      "arguments": {
+        "sid": 42983,
+        "invoice_id": "894695914ZYW41"
+      }
+    },
+    {
+      "label": "detail-118",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "UM5X5S1JX-834"
+      }
+    },
+    {
+      "label": "detail-119",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "GQYPPHJ8Q-648"
+      }
+    },
+    {
+      "label": "detail-120",
+      "arguments": {
+        "sid": 24835,
+        "invoice_id": "367596I410GZ96"
+      }
+    },
+    {
+      "label": "detail-121",
+      "arguments": {
+        "sid": 8007,
+        "invoice_id": "FQJBFTNEZ-97"
+      }
+    },
+    {
+      "label": "detail-122",
+      "arguments": {
+        "sid": 2597,
+        "invoice_id": "TVUR94LOT-3"
+      }
+    },
+    {
+      "label": "detail-123",
+      "arguments": {
+        "sid": 1063,
+        "invoice_id": "ZK8F6BRP8-64"
+      }
+    },
+    {
+      "label": "detail-124",
+      "arguments": {
+        "sid": 49673,
+        "invoice_id": "687939N048ZA73"
+      }
+    },
+    {
+      "label": "detail-125",
+      "arguments": {
+        "sid": 6597,
+        "invoice_id": "NXJILUU47-29"
+      }
+    },
+    {
+      "label": "detail-126",
+      "arguments": {
+        "sid": 7951,
+        "invoice_id": "590187L836PR59"
+      }
+    },
+    {
+      "label": "detail-127",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "UE2C9P5UI-383"
+      }
+    },
+    {
+      "label": "detail-128",
+      "arguments": {
+        "sid": 50921,
+        "invoice_id": "442999930KSS73"
+      }
+    },
+    {
+      "label": "detail-129",
+      "arguments": {
+        "sid": 18089,
+        "invoice_id": "47770680JSX98"
+      }
+    },
+    {
+      "label": "detail-130",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "FCNNQFA9Y-104"
+      }
+    },
+    {
+      "label": "detail-131",
+      "arguments": {
+        "sid": 6187,
+        "invoice_id": "065528A3KE61"
+      }
+    },
+    {
+      "label": "detail-132",
+      "arguments": {
+        "sid": 83913,
+        "invoice_id": "6456815C3JA96"
+      }
+    },
+    {
+      "label": "detail-133",
+      "arguments": {
+        "sid": 2830,
+        "invoice_id": "ACAIH5MAY-337"
+      }
+    },
+    {
+      "label": "detail-134",
+      "arguments": {
+        "sid": 7656,
+        "invoice_id": "939097MHNC56"
+      }
+    },
+    {
+      "label": "detail-135",
+      "arguments": {
+        "sid": 3179,
+        "invoice_id": "235888C763DL65"
+      }
+    },
+    {
+      "label": "detail-136",
+      "arguments": {
+        "sid": 2965,
+        "invoice_id": "752635L3CZ06"
+      }
+    },
+    {
+      "label": "detail-137",
+      "arguments": {
+        "sid": 7783,
+        "invoice_id": "3616010W5SY08"
+      }
+    },
+    {
+      "label": "detail-138",
+      "arguments": {
+        "sid": 86916,
+        "invoice_id": "1437030CUBB87"
+      }
+    },
+    {
+      "label": "detail-139",
+      "arguments": {
+        "sid": 9052,
+        "invoice_id": "361744MJPM66"
+      }
+    },
+    {
+      "label": "detail-140",
+      "arguments": {
+        "sid": 6510,
+        "invoice_id": "YKUH0T8B2-315"
+      }
+    },
+    {
+      "label": "detail-141",
+      "arguments": {
+        "sid": 78359,
+        "invoice_id": "8479440YLBT20"
+      }
+    },
+    {
+      "label": "detail-142",
+      "arguments": {
+        "sid": 27663,
+        "invoice_id": "256397J223MF94"
+      }
+    },
+    {
+      "label": "detail-143",
+      "arguments": {
+        "sid": 87139,
+        "invoice_id": "7482773J8OY65"
+      }
+    },
+    {
+      "label": "detail-144",
+      "arguments": {
+        "sid": 2972,
+        "invoice_id": "ZBJYK3N8O-71"
+      }
+    },
+    {
+      "label": "detail-145",
+      "arguments": {
+        "sid": 3660,
+        "invoice_id": "184423P9DY51"
+      }
+    },
+    {
+      "label": "detail-146",
+      "arguments": {
+        "sid": 3789,
+        "invoice_id": "7519734EQPF96"
+      }
+    },
+    {
+      "label": "detail-147",
+      "arguments": {
+        "sid": 46033,
+        "invoice_id": "4264254MKYV04"
+      }
+    },
+    {
+      "label": "detail-148",
+      "arguments": {
+        "sid": 6422,
+        "invoice_id": "19885A861LK76"
+      }
+    },
+    {
+      "label": "detail-149",
+      "arguments": {
+        "sid": 7470,
+        "invoice_id": "YBPP53DPJ-95"
+      }
+    },
+    {
+      "label": "detail-150",
+      "arguments": {
+        "sid": 83203,
+        "invoice_id": "83972564SNA18"
+      }
+    },
+    {
+      "label": "detail-151",
+      "arguments": {
+        "sid": 63227,
+        "invoice_id": "409411B1DC99"
+      }
+    },
+    {
+      "label": "detail-152",
+      "arguments": {
+        "sid": 9391,
+        "invoice_id": "2917848S3JO35"
+      }
+    },
+    {
+      "label": "detail-153",
+      "arguments": {
+        "sid": 17666,
+        "invoice_id": "2414091NFAI78"
+      }
+    },
+    {
+      "label": "detail-154",
+      "arguments": {
+        "sid": 83921,
+        "invoice_id": "5131389PZKU87"
+      }
+    },
+    {
+      "label": "detail-155",
+      "arguments": {
+        "sid": 96748,
+        "invoice_id": "2763589BAHQ19"
+      }
+    },
+    {
+      "label": "detail-156",
+      "arguments": {
+        "sid": 81396,
+        "invoice_id": "66253776AEF66"
+      }
+    },
+    {
+      "label": "detail-157",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "0245474F4YC07"
+      }
+    },
+    {
+      "label": "detail-158",
+      "arguments": {
+        "sid": 9403,
+        "invoice_id": "RT2S7EW1D-967"
+      }
+    },
+    {
+      "label": "detail-159",
+      "arguments": {
+        "sid": 6541,
+        "invoice_id": "TDH7O4K21-82"
+      }
+    },
+    {
+      "label": "detail-160",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "SD9B9O5FY-511"
+      }
+    },
+    {
+      "label": "detail-161",
+      "arguments": {
+        "sid": 2560,
+        "invoice_id": "567242S3JQ73"
+      }
+    },
+    {
+      "label": "detail-162",
+      "arguments": {
+        "sid": 6855,
+        "invoice_id": "877808NGNK16"
+      }
+    },
+    {
+      "label": "detail-163",
+      "arguments": {
+        "sid": 2673,
+        "invoice_id": "8880762I7DI31"
+      }
+    },
+    {
+      "label": "detail-164",
+      "arguments": {
+        "sid": 6220,
+        "invoice_id": "335298U7VH32"
+      }
+    },
+    {
+      "label": "detail-165",
+      "arguments": {
+        "sid": 44670,
+        "invoice_id": "9925977WZUM01"
+      }
+    },
+    {
+      "label": "detail-166",
+      "arguments": {
+        "sid": 6573,
+        "invoice_id": "283966UBVU74"
+      }
+    },
+    {
+      "label": "detail-167",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "OLNTE0XU6-0969"
+      }
+    },
+    {
+      "label": "detail-168",
+      "arguments": {
+        "sid": 6398,
+        "invoice_id": "1504335K3FQ79"
+      }
+    },
+    {
+      "label": "detail-169",
+      "arguments": {
+        "sid": 2505,
+        "invoice_id": "80114732UAF51"
+      }
+    },
+    {
+      "label": "detail-170",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "VQXOSDN7V-559"
+      }
+    },
+    {
+      "label": "detail-171",
+      "arguments": {
+        "sid": 3145,
+        "invoice_id": "ZZOF3W659-268"
+      }
+    },
+    {
+      "label": "detail-172",
+      "arguments": {
+        "sid": 23669,
+        "invoice_id": "6360791A2IH04"
+      }
+    },
+    {
+      "label": "detail-173",
+      "arguments": {
+        "sid": 70400,
+        "invoice_id": "2252566FTZO56"
+      }
+    },
+    {
+      "label": "detail-174",
+      "arguments": {
+        "sid": 5715,
+        "invoice_id": "IBWPBXKEK-70"
+      }
+    },
+    {
+      "label": "detail-175",
+      "arguments": {
+        "sid": 1330,
+        "invoice_id": "0472890ADBX39"
+      }
+    },
+    {
+      "label": "detail-176",
+      "arguments": {
+        "sid": 4767,
+        "invoice_id": "1955215B8AR11"
+      }
+    },
+    {
+      "label": "detail-177",
+      "arguments": {
+        "sid": 3335,
+        "invoice_id": "3841974E6EP87"
+      }
+    },
+    {
+      "label": "detail-178",
+      "arguments": {
+        "sid": 4314,
+        "invoice_id": "815740TTHZ66"
+      }
+    },
+    {
+      "label": "detail-179",
+      "arguments": {
+        "sid": 7103,
+        "invoice_id": "552100FLHU16"
+      }
+    },
+    {
+      "label": "detail-180",
+      "arguments": {
+        "sid": 38645,
+        "invoice_id": "78633039FNM72"
+      }
+    },
+    {
+      "label": "detail-181",
+      "arguments": {
+        "sid": 2524,
+        "invoice_id": "675012J1RO45"
+      }
+    },
+    {
+      "label": "detail-182",
+      "arguments": {
+        "sid": 5418,
+        "invoice_id": "4430676I5TZ57"
+      }
+    },
+    {
+      "label": "detail-183",
+      "arguments": {
+        "sid": 9022,
+        "invoice_id": "7190560F4EC60"
+      }
+    },
+    {
+      "label": "detail-184",
+      "arguments": {
+        "sid": 5019,
+        "invoice_id": "VP9SG98RU-57"
+      }
+    },
+    {
+      "label": "detail-185",
+      "arguments": {
+        "sid": 1101,
+        "invoice_id": "QB4XVJZ7H-62"
+      }
+    },
+    {
+      "label": "detail-186",
+      "arguments": {
+        "sid": 1362,
+        "invoice_id": "FGCLN12G1-40"
+      }
+    },
+    {
+      "label": "detail-187",
+      "arguments": {
+        "sid": 4402,
+        "invoice_id": "LWEQ7Y8A8-747"
+      }
+    },
+    {
+      "label": "detail-188",
+      "arguments": {
+        "sid": 4765,
+        "invoice_id": "134738WXDD12"
+      }
+    },
+    {
+      "label": "detail-189",
+      "arguments": {
+        "sid": 12181,
+        "invoice_id": "7178594C9WD74"
+      }
+    },
+    {
+      "label": "detail-190",
+      "arguments": {
+        "sid": 7319,
+        "invoice_id": "8726275L3TL29"
+      }
+    },
+    {
+      "label": "detail-191",
+      "arguments": {
+        "sid": 13704,
+        "invoice_id": "8365526Y4BS02"
+      }
+    },
+    {
+      "label": "detail-192",
+      "arguments": {
+        "sid": 48000,
+        "invoice_id": "IWN6ECGOR-78"
+      }
+    },
+    {
+      "label": "detail-193",
+      "arguments": {
+        "sid": 7372,
+        "invoice_id": "DENT3S49U-73"
+      }
+    },
+    {
+      "label": "detail-194",
+      "arguments": {
+        "sid": 67657,
+        "invoice_id": "3272913R6WV35"
+      }
+    },
+    {
+      "label": "detail-195",
+      "arguments": {
+        "sid": 81425,
+        "invoice_id": "7942554K6SU56"
+      }
+    },
+    {
+      "label": "detail-196",
+      "arguments": {
+        "sid": 70192,
+        "invoice_id": "3957027G3SZ51"
+      }
+    },
+    {
+      "label": "detail-197",
+      "arguments": {
+        "sid": 54603,
+        "invoice_id": "792686310SVW67"
+      }
+    },
+    {
+      "label": "detail-198",
+      "arguments": {
+        "sid": 1548,
+        "invoice_id": "5991297W8ER64"
+      }
+    },
+    {
+      "label": "detail-199",
+      "arguments": {
+        "sid": 5633,
+        "invoice_id": "815215OPAL54"
+      }
+    },
+    {
+      "label": "detail-200",
+      "arguments": {
+        "sid": 56071,
+        "invoice_id": "965500811TMH41"
+      }
+    },
+    {
+      "label": "detail-201",
+      "arguments": {
+        "sid": 5539,
+        "invoice_id": "7459634V2XR32"
+      }
+    },
+    {
+      "label": "detail-202",
+      "arguments": {
+        "sid": 5007,
+        "invoice_id": "242600994WXE20"
+      }
+    },
+    {
+      "label": "detail-203",
+      "arguments": {
+        "sid": 2995,
+        "invoice_id": "UED18E92U-769"
+      }
+    },
+    {
+      "label": "detail-204",
+      "arguments": {
+        "sid": 5033,
+        "invoice_id": "OZ9B7LGK7-5526"
+      }
+    },
+    {
+      "label": "detail-205",
+      "arguments": {
+        "sid": 6970,
+        "invoice_id": "CIT1M1O5H-193"
+      }
+    },
+    {
+      "label": "detail-206",
+      "arguments": {
+        "sid": 6797,
+        "invoice_id": "773599642TVE02"
+      }
+    },
+    {
+      "label": "detail-207",
+      "arguments": {
+        "sid": 3737,
+        "invoice_id": "2693322U8DH37"
+      }
+    },
+    {
+      "label": "detail-208",
+      "arguments": {
+        "sid": 5279,
+        "invoice_id": "679078167QQE87"
+      }
+    },
+    {
+      "label": "detail-209",
+      "arguments": {
+        "sid": 17903,
+        "invoice_id": "44097519PVJ49"
+      }
+    },
+    {
+      "label": "detail-210",
+      "arguments": {
+        "sid": 89809,
+        "invoice_id": "685116759ZOV95"
+      }
+    },
+    {
+      "label": "detail-211",
+      "arguments": {
+        "sid": 88858,
+        "invoice_id": "283802400IKP85"
+      }
+    },
+    {
+      "label": "detail-212",
+      "arguments": {
+        "sid": 73978,
+        "invoice_id": "616429108AVE05"
+      }
+    },
+    {
+      "label": "detail-213",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "PC5W8I5XI-052"
+      }
+    },
+    {
+      "label": "detail-214",
+      "arguments": {
+        "sid": 2152,
+        "invoice_id": "KGJVBRI9N-186"
+      }
+    },
+    {
+      "label": "detail-215",
+      "arguments": {
+        "sid": 39678,
+        "invoice_id": "4604912A0OV62"
+      }
+    },
+    {
+      "label": "detail-216",
+      "arguments": {
+        "sid": 42983,
+        "invoice_id": "617443782RLH91"
+      }
+    },
+    {
+      "label": "detail-217",
+      "arguments": {
+        "sid": 2285,
+        "invoice_id": "UMNUCGC65-0810"
+      }
+    },
+    {
+      "label": "detail-218",
+      "arguments": {
+        "sid": 6807,
+        "invoice_id": "BAHLBOHR3-4209"
+      }
+    },
+    {
+      "label": "detail-219",
+      "arguments": {
+        "sid": 27690,
+        "invoice_id": "831965239HCJ38"
+      }
+    },
+    {
+      "label": "detail-220",
+      "arguments": {
+        "sid": 1063,
+        "invoice_id": "SQ4K2SBR5-15"
+      }
+    },
+    {
+      "label": "detail-221",
+      "arguments": {
+        "sid": 8007,
+        "invoice_id": "196771H793HH12"
+      }
+    },
+    {
+      "label": "detail-222",
+      "arguments": {
+        "sid": 49673,
+        "invoice_id": "523587X156PZ71"
+      }
+    },
+    {
+      "label": "detail-223",
+      "arguments": {
+        "sid": 18089,
+        "invoice_id": "36765685BHR14"
+      }
+    },
+    {
+      "label": "detail-224",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "ZR3R1N0ML-793"
+      }
+    },
+    {
+      "label": "detail-225",
+      "arguments": {
+        "sid": 7951,
+        "invoice_id": "OLLXNZ6LT-39"
+      }
+    },
+    {
+      "label": "detail-226",
+      "arguments": {
+        "sid": 2505,
+        "invoice_id": "15385490XEM68"
+      }
+    },
+    {
+      "label": "detail-227",
+      "arguments": {
+        "sid": 6422,
+        "invoice_id": "693687E934DK49"
+      }
+    },
+    {
+      "label": "detail-228",
+      "arguments": {
+        "sid": 3789,
+        "invoice_id": "8715483VZXX18"
+      }
+    },
+    {
+      "label": "detail-229",
+      "arguments": {
+        "sid": 6597,
+        "invoice_id": "2642933VNCU81"
+      }
+    },
+    {
+      "label": "detail-230",
+      "arguments": {
+        "sid": 86916,
+        "invoice_id": "2638967FLCE64"
+      }
+    },
+    {
+      "label": "detail-231",
+      "arguments": {
+        "sid": 3179,
+        "invoice_id": "281089H923FT26"
+      }
+    },
+    {
+      "label": "detail-232",
+      "arguments": {
+        "sid": 50921,
+        "invoice_id": "263594148ABL64"
+      }
+    },
+    {
+      "label": "detail-233",
+      "arguments": {
+        "sid": 7656,
+        "invoice_id": "294119DCPC47"
+      }
+    },
+    {
+      "label": "detail-234",
+      "arguments": {
+        "sid": 6510,
+        "invoice_id": "ZBKE8G3X7-693"
+      }
+    },
+    {
+      "label": "detail-235",
+      "arguments": {
+        "sid": 83203,
+        "invoice_id": "14886536RIB90"
+      }
+    },
+    {
+      "label": "detail-236",
+      "arguments": {
+        "sid": 63227,
+        "invoice_id": "1280097H1KW47"
+      }
+    },
+    {
+      "label": "detail-237",
+      "arguments": {
+        "sid": 83921,
+        "invoice_id": "4809447DNVX35"
+      }
+    },
+    {
+      "label": "detail-238",
+      "arguments": {
+        "sid": 2524,
+        "invoice_id": "YA63MOMLX-507"
+      }
+    },
+    {
+      "label": "detail-239",
+      "arguments": {
+        "sid": 3660,
+        "invoice_id": "104148Z4LA24"
+      }
+    },
+    {
+      "label": "detail-240",
+      "arguments": {
+        "sid": 4314,
+        "invoice_id": "4368857BQXM88"
+      }
+    },
+    {
+      "label": "detail-241",
+      "arguments": {
+        "sid": 2830,
+        "invoice_id": "362181RFYG12"
+      }
+    },
+    {
+      "label": "detail-242",
+      "arguments": {
+        "sid": 9052,
+        "invoice_id": "743667DDYQ15"
+      }
+    },
+    {
+      "label": "detail-243",
+      "arguments": {
+        "sid": 7783,
+        "invoice_id": "3020393U6AG63"
+      }
+    },
+    {
+      "label": "detail-244",
+      "arguments": {
+        "sid": 2901,
+        "invoice_id": "YKKBS2MR4-3074"
+      }
+    },
+    {
+      "label": "detail-245",
+      "arguments": {
+        "sid": 2673,
+        "invoice_id": "4072142D4YR38"
+      }
+    },
+    {
+      "label": "detail-246",
+      "arguments": {
+        "sid": 6573,
+        "invoice_id": "5814279JMOX71"
+      }
+    },
+    {
+      "label": "detail-247",
+      "arguments": {
+        "sid": 78359,
+        "invoice_id": "7256415TBPH04"
+      }
+    },
+    {
+      "label": "detail-248",
+      "arguments": {
+        "sid": 9403,
+        "invoice_id": "ZI5W1EE0A-375"
+      }
+    },
+    {
+      "label": "detail-249",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "QU8O2A0FA-475"
+      }
+    },
+    {
+      "label": "detail-250",
+      "arguments": {
+        "sid": 81396,
+        "invoice_id": "13501687MBC73"
+      }
+    },
+    {
+      "label": "detail-251",
+      "arguments": {
+        "sid": 9391,
+        "invoice_id": "5483480C3ND36"
+      }
+    },
+    {
+      "label": "detail-252",
+      "arguments": {
+        "sid": 2965,
+        "invoice_id": "918874E7BK89"
+      }
+    },
+    {
+      "label": "detail-253",
+      "arguments": {
+        "sid": 2972,
+        "invoice_id": "0318991ZBGY22"
+      }
+    },
+    {
+      "label": "detail-254",
+      "arguments": {
+        "sid": 46033,
+        "invoice_id": "373802IXXP35"
+      }
+    },
+    {
+      "label": "detail-255",
+      "arguments": {
+        "sid": 44670,
+        "invoice_id": "6463460EWCC78"
+      }
+    },
+    {
+      "label": "detail-256",
+      "arguments": {
+        "sid": 2577,
+        "invoice_id": "4908467B7CW00"
+      }
+    },
+    {
+      "label": "detail-257",
+      "arguments": {
+        "sid": 4767,
+        "invoice_id": "9788945T2QL54"
+      }
+    },
+    {
+      "label": "detail-258",
+      "arguments": {
+        "sid": 70400,
+        "invoice_id": "6873844WLLX96"
+      }
+    },
+    {
+      "label": "detail-259",
+      "arguments": {
+        "sid": 17666,
+        "invoice_id": "4858986ZFIQ99"
+      }
+    },
+    {
+      "label": "detail-260",
+      "arguments": {
+        "sid": 6541,
+        "invoice_id": "ADB7K5E04-46"
+      }
+    },
+    {
+      "label": "detail-261",
+      "arguments": {
+        "sid": 87139,
+        "invoice_id": "6090911G5FH49"
+      }
+    },
+    {
+      "label": "detail-262",
+      "arguments": {
+        "sid": 2560,
+        "invoice_id": "QD0J2MJ5C-60"
+      }
+    },
+    {
+      "label": "detail-263",
+      "arguments": {
+        "sid": 5019,
+        "invoice_id": "QP9QN51YG-09"
+      }
+    },
+    {
+      "label": "detail-264",
+      "arguments": {
+        "sid": 3145,
+        "invoice_id": "009886XHFV47"
+      }
+    },
+    {
+      "label": "detail-265",
+      "arguments": {
+        "sid": 6220,
+        "invoice_id": "COH2T54L3-513"
+      }
+    },
+    {
+      "label": "detail-266",
+      "arguments": {
+        "sid": 96748,
+        "invoice_id": "749212GMVX93"
+      }
+    },
+    {
+      "label": "detail-267",
+      "arguments": {
+        "sid": 5418,
+        "invoice_id": "1118880G8CZ10"
+      }
+    },
+    {
+      "label": "detail-268",
+      "arguments": {
+        "sid": 23669,
+        "invoice_id": "943839L6YD88"
+      }
+    },
+    {
+      "label": "detail-269",
+      "arguments": {
+        "sid": 83913,
+        "invoice_id": "0272652R4KX97"
+      }
+    },
+    {
+      "label": "detail-270",
+      "arguments": {
+        "sid": 1330,
+        "invoice_id": "7808303LAVS20"
+      }
+    },
+    {
+      "label": "detail-271",
+      "arguments": {
+        "sid": 3335,
+        "invoice_id": "5169392K0OV23"
+      }
+    },
+    {
+      "label": "detail-272",
+      "arguments": {
+        "sid": 6398,
+        "invoice_id": "6530751M7NU84"
+      }
+    },
+    {
+      "label": "detail-273",
+      "arguments": {
+        "sid": 7103,
+        "invoice_id": "YM78DJWES-39"
+      }
+    },
+    {
+      "label": "detail-274",
+      "arguments": {
+        "sid": 6855,
+        "invoice_id": "BWAGN12HF-38"
+      }
+    },
+    {
+      "label": "detail-275",
+      "arguments": {
+        "sid": 1101,
+        "invoice_id": "019999BFKY03"
+      }
+    },
+    {
+      "label": "detail-276",
+      "arguments": {
+        "sid": 1362,
+        "invoice_id": "OZXTP48S4-53"
+      }
+    },
+    {
+      "label": "detail-277",
+      "arguments": {
+        "sid": 5715,
+        "invoice_id": "285906TCHM29"
+      }
+    },
+    {
+      "label": "detail-278",
+      "arguments": {
+        "sid": 4402,
+        "invoice_id": "1808710R2VZ12"
+      }
+    },
+    {
+      "label": "detail-279",
+      "arguments": {
+        "sid": 4765,
+        "invoice_id": "686067FCSF11"
+      }
+    },
+    {
+      "label": "detail-280",
+      "arguments": {
+        "sid": 48000,
+        "invoice_id": "3731316E9UT74"
+      }
+    },
+    {
+      "label": "detail-281",
+      "arguments": {
+        "sid": 65101,
+        "invoice_id": "HI1J4N2OR-862"
+      }
+    },
+    {
+      "label": "detail-282",
+      "arguments": {
+        "sid": 9022,
+        "invoice_id": "4290655C7EO99"
+      }
+    },
+    {
+      "label": "detail-283",
+      "arguments": {
+        "sid": 12181,
+        "invoice_id": "5509852Q8KL21"
+      }
+    },
+    {
+      "label": "detail-284",
+      "arguments": {
+        "sid": 81425,
+        "invoice_id": "7311648F3RE36"
+      }
+    },
+    {
+      "label": "detail-285",
+      "arguments": {
+        "sid": 70192,
+        "invoice_id": "9188134W3AT01"
+      }
+    },
+    {
+      "label": "detail-286",
+      "arguments": {
+        "sid": 13704,
+        "invoice_id": "8097875S6MA11"
+      }
+    },
+    {
+      "label": "detail-287",
+      "arguments": {
+        "sid": 8007,
+        "invoice_id": "281222T102FY11"
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 347,
+    "nonempty_responses": 339,
+    "empty_responses": 8,
+    "row_appearances": 339,
+    "distinct_invoice_keys": 335,
+    "distinct_shops": 111,
+    "record_field_count": 9,
+    "historical_sdk_failures": 21,
+    "nonempty_by_wire_field": {
+      "address": 0,
+      "amount": 339,
+      "currency_code": 339,
+      "currency_icon": 339,
+      "from_date": 339,
+      "invoice_date": 339,
+      "invoice_id": 339,
+      "payment_method": 317,
+      "to_date": 338
+    },
+    "null_by_wire_field": {
+      "address": 339,
+      "amount": 0,
+      "currency_code": 0,
+      "currency_icon": 0,
+      "from_date": 0,
+      "invoice_date": 0,
+      "invoice_id": 0,
+      "payment_method": 13,
+      "to_date": 1
+    }
+  },
+  "diagnostics": [],
+  "source_business_attempts": 347,
+  "imported_read_count": 347
+}

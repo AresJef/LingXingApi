@@ -1,0 +1,242 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.Shipments",
+  "source_sha256": "9315eb87ba8c36b127de2d981a32076764545a63004b327c3c7f3879367180b7",
+  "checks": {
+    "reference": {
+      "status": "proved"
+    },
+    "page-first": {
+      "status": "proved"
+    },
+    "page-second": {
+      "status": "proved"
+    },
+    "page-beyond": {
+      "status": "proved"
+    },
+    "shipment-id": {
+      "status": "proved"
+    },
+    "status-known": {
+      "status": "proved"
+    },
+    "updated-window": {
+      "status": "proved"
+    },
+    "account-B": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "reference_complete": {
+      "status": "proved"
+    },
+    "control_stability": {
+      "status": "proved"
+    },
+    "page_concat": {
+      "status": "proved"
+    },
+    "shipment-id-complete": {
+      "status": "proved"
+    },
+    "status-known-complete": {
+      "status": "proved"
+    },
+    "updated-complete": {
+      "status": "proved"
+    },
+    "item_coverage": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "reference",
+    "pages": [
+      "page-first",
+      "page-second"
+    ],
+    "end_reference": "control-end"
+  },
+  "planned_requests": 9,
+  "not_run": [
+    "all-accounts-history",
+    "other-statuses",
+    "live-network-failure-and-cancellation"
+  ],
+  "samples": [
+    {
+      "label": "reference",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 4,
+        "offset": 0,
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-reference.json",
+      "sha256": "1d4c7c42f6f021df32b9d6b339b46ced4c014e3042cec0411c0bddefeef5c458"
+    },
+    {
+      "label": "page-first",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 2,
+        "offset": 0,
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-page-first.json",
+      "sha256": "ab6cd9ba7c53455a53b50adde037e0b778de949e97325ef52ca539fdaff310ee"
+    },
+    {
+      "label": "page-second",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 2,
+        "offset": 2,
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-page-second.json",
+      "sha256": "817175ddb71c7f5dfa825bcb4168b6a4b53aa44576298509d46ef126baf7f059"
+    },
+    {
+      "label": "page-beyond",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 2,
+        "offset": 4,
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipments-page-beyond.json",
+      "sha256": "e4cc50f47bf4421e7459f61f7d24f6a50173f8aad37a7ab03e57982945bdd5fd"
+    },
+    {
+      "label": "shipment-id",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 4,
+        "offset": 0,
+        "shipment_id": "FBA00A0AA01G",
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-shipment-id.json",
+      "sha256": "b7eb44a43494e27a75047aec17fad4a91f6379afe17c87592a5fc9b48c16c0f7"
+    },
+    {
+      "label": "status-known",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 4,
+        "offset": 0,
+        "shipment_status": "SHIPPED",
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-status-known.json",
+      "sha256": "9360073e2ca010ec8e5e0ff7b9100d705a163c5b881be957e714dd41ca916434"
+    },
+    {
+      "label": "updated-window",
+      "request": {
+        "end_date": "2026-10-21",
+        "end_extra_date": "2026-10-21",
+        "extra_date_field": "update",
+        "length": 4,
+        "offset": 0,
+        "sid": "10069",
+        "start_date": "2026-10-01",
+        "start_extra_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-updated-window.json",
+      "sha256": "aa20749c23324bbd20626169fc3cb9126e8ffd7204a104f48437611b5fd3ea90"
+    },
+    {
+      "label": "account-B",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 4,
+        "offset": 0,
+        "sid": "1193",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-account-B.json",
+      "sha256": "81b39f9d66cc86145062f0ca50de3922cbe7fb0390d9a891dbe4b5ecd626f1e2"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "end_date": "2026-10-21",
+        "length": 4,
+        "offset": 0,
+        "sid": "10069",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipments-control-end.json",
+      "sha256": "c2195ea0cea0b9cb396bda5efd756fe754d4f37234d1f122333be144830dc563"
+    }
+  ],
+  "targets": [
+    {
+      "label": "reference",
+      "sid": 10069,
+      "shipment_id": "FBA00A0AA01G",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "account-B",
+      "sid": 1193
+    }
+  ],
+  "coverage": {
+    "shipment_rows": 8,
+    "item_rows": 10,
+    "statuses": [
+      "IN_TRANSIT",
+      "READY_TO_SHIP",
+      "SHIPPED",
+      "WORKING"
+    ],
+    "tracking_rows": 0,
+    "shipment_plan_values": 0,
+    "is_awd_null_rows": 0,
+    "remark_null_rows": 0,
+    "asin_null_rows": 0,
+    "nonempty_remark_rows": 0,
+    "zid_ignored_rows": 10
+  },
+  "diagnostics": []
+}

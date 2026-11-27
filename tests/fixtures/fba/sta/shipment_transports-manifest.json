@@ -1,0 +1,48 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentTransports",
+  "source_sha256": "979dc2b16826376bbcf4ab3893a5af115b00be45f5037f722598468be93c6543",
+  "checks": {
+    "known-sta-shipment": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "other-accounts-and-shipments",
+    "other-carriers-and-shipping-modes"
+  ],
+  "samples": [
+    {
+      "label": "known-sta-shipment",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentId": "sh000000a0-a000-0a00-a000-000aa0aa0ab2",
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_transports-known-sta-shipment.json",
+      "sha256": "dff396d3afee1a52ac29f9aea1aedfb7627669d1327c7919305752b146a22bd6"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-sta-shipment",
+      "sid": 10069,
+      "inbound_plan_id": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+      "shipment_id": "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+    }
+  ],
+  "coverage": {
+    "successful_responses": 1,
+    "transport_option_rows": 1
+  },
+  "diagnostics": [],
+  "source_business_attempts": 1,
+  "imported_read_count": 0
+}

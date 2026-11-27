@@ -1,0 +1,16 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.UserFeeTypes",
+  "response": {
+    "code": 0,
+    "msg": "操作成功",
+    "data": [
+      {
+        "id": 1000001,
+        "sort": 0,
+        "name": "示例费用类型",
+        "fpoft_id": "300000000000000001"
+      }
+    ]
+  }
+}

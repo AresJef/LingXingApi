@@ -1,0 +1,84 @@
+{
+  "output": {
+    "code": 1,
+    "message": "操作成功",
+    "errors": [],
+    "request_id": "00000000-0000-0000-0000-000000000000.0000000000012",
+    "response_time": "2026-11-09 14:53:15",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "uid_md5": "a0aa0a00a0aaa0000aa000a0a00aaa01",
+        "uid_idx": 0,
+        "reference_id": "40040360129530",
+        "seller_id": "AA0AAA0AAAA0B",
+        "asin": "A00A0A0AAB",
+        "msku": "AA-000AA 000AB",
+        "fnsku": "A00000AAA1",
+        "title": "000AA aaa 000AA Aaa Aaaaaaaaaa Aaaa Aaaa- AA-000A/AA-000AA Aaaa Aaaaa Aaaaaaa Aaaaa & Aaaaaa Aaaaaaa Aaa Aaaaaaaaa - aaa Aaaaa AA0000 AA0000 AA0000 AA0000a AA0000 AA0000 AA0000 A0000 AA0000 AA001",
+        "event_type": "Adjustments",
+        "event_type_code": "06",
+        "event_reason": "F",
+        "event_date": "2026-10-29",
+        "country_code": "FR",
+        "fulfillment_center_id": "ORY4",
+        "disposition": "SELLABLE",
+        "disposition_code": "01",
+        "quantity": 1
+      }
+    ]
+  },
+  "parameter_examples": {
+    "offset": 0,
+    "length": 1000,
+    "seller_ids": [
+      "AA0AAA0AAAA0B"
+    ],
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31",
+    "event_types": [
+      "06"
+    ],
+    "reference_id": "40040360129530",
+    "asins": [
+      "A00A0A0AAB"
+    ],
+    "mskus": [
+      "AA-000AA 000AB"
+    ],
+    "fnskus": [
+      "A00000AAA1"
+    ],
+    "country_codes": [
+      "FR"
+    ],
+    "disposition": "01"
+  },
+  "arguments": {
+    "seller_ids": [
+      "A0AA0A0AAAAA0B"
+    ],
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31",
+    "fnskus": [
+      "A000AAA004"
+    ],
+    "disposition": "UNSELLABLE",
+    "offset": 0,
+    "length": 1000
+  },
+  "wire": {
+    "disposition": "02",
+    "endDate": "2026-10-31",
+    "fnskus": [
+      "A000AAA004"
+    ],
+    "length": 1000,
+    "offset": 0,
+    "sellerIds": [
+      "A0AA0A0AAAAA0B"
+    ],
+    "startDate": "2026-10-01"
+  }
+}

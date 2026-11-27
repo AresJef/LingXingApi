@@ -1,0 +1,174 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptionBoxes",
+  "source_sha256": "aafb62647e6d1301a84f4ce3289b89b4e72e481ad80dd90b68b105d6b4e2ce30",
+  "checks": {
+    "reference": {
+      "status": "proved"
+    },
+    "known-active-2": {
+      "status": "proved"
+    },
+    "known-voided-1": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "control_stability": {
+      "status": "proved"
+    },
+    "nonempty_boxes_products": {
+      "status": "proved"
+    },
+    "mismatched-sid": {
+      "status": "proved"
+    },
+    "sid-zero": {
+      "status": "proved"
+    },
+    "unknown-plan": {
+      "status": "proved"
+    },
+    "malformed-plan": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "reference",
+    "end_reference": "control-end"
+  },
+  "planned_requests": 8,
+  "not_run": [
+    "multiple-options",
+    "multiple-shipments",
+    "OFFERED-EXPIRED-options",
+    "empty-options",
+    "empty-boxes",
+    "empty-products",
+    "other-volume-units"
+  ],
+  "samples": [
+    {
+      "label": "reference",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_option_boxes-reference.json",
+      "sha256": "88e7b0fd9df5115480ba218064c3fc1812f690d09446709af41d43311a39f739"
+    },
+    {
+      "label": "known-active-2",
+      "request": {
+        "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+        "sid": 1136
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "null-boxes",
+      "fixture": "placement_option_boxes-known-active-2.json",
+      "sha256": "b66c1f535f51a126e5147ec0066969a9aa8c070a15cbfe3d5bd09befb649aebe"
+    },
+    {
+      "label": "known-voided-1",
+      "request": {
+        "inboundPlanId": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "null-boxes",
+      "fixture": "placement_option_boxes-known-voided-1.json",
+      "sha256": "925c595e415cc8e510b4a50395d31c8c422644ad11ecd7ea90e86990717bb513"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_option_boxes-control-end.json",
+      "sha256": "f38963ef7ea36a6ee0877939d7f959682afe3307e9b0c18ef5253ca23210300f"
+    }
+  ],
+  "targets": [
+    {
+      "label": "reference",
+      "sid": 1193,
+      "inbound_plan_id": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-active-2",
+      "sid": 1136,
+      "inbound_plan_id": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-voided-1",
+      "sid": 1193,
+      "inbound_plan_id": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+      "status": "VOIDED"
+    }
+  ],
+  "coverage": {
+    "nonempty_options": true,
+    "multiple_options": false,
+    "multiple_shipments": false,
+    "multiple_boxes": true,
+    "multiple_products": false,
+    "product_rows": 5,
+    "box_rows": 5,
+    "null_box_shipments": 2,
+    "product_quantity_sum": 444,
+    "box_total_sum": 5,
+    "volume_units": [
+      "M³"
+    ],
+    "weight_units": [
+      "KG"
+    ],
+    "placement_statuses": [
+      "ACCEPTED"
+    ],
+    "source_plan_statuses": [
+      "ACTIVE",
+      "SHIPPED",
+      "VOIDED"
+    ]
+  },
+  "diagnostics": [
+    {
+      "label": "mismatched-sid",
+      "code": -1,
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "sid-zero",
+      "code": -1,
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "unknown-plan",
+      "code": -1,
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "malformed-plan",
+      "code": -1,
+      "data_is_null": true,
+      "errors_is_null": true
+    }
+  ]
+}

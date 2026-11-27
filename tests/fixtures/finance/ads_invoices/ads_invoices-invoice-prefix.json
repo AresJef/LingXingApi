@@ -1,0 +1,30 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "status": "PAID_IN_FULL",
+        "amount": 501.82,
+        "sid": 8118,
+        "country": "德国",
+        "invoice_id": "3153581U9OT52",
+        "payment_method": "UNIFIED_BILLING",
+        "from_date": "2026-10-31",
+        "to_date": "2026-10-31",
+        "currency_icon": "€",
+        "cost_amount": 503.23,
+        "tax_amount": 0.0,
+        "other_allocation_fee": -1.41,
+        "invoice_date": "2026-10-31",
+        "store_name": "966-DV"
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 1
+  }
+}

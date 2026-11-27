@@ -1,0 +1,38 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalOrders",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "seller_id": "AAAA0AAA000AB",
+        "region": "na",
+        "request_date": "2026-11-02T20:30:02-06:00",
+        "order_id": "0A0 1",
+        "order_type": "Return",
+        "order_status": "Completed",
+        "last_updated_date": "2026-11-09T13:15:13-06:00",
+        "sku": "000-00-AAAA-AA-00AA-0A0A-AA-AAC",
+        "fnsku": "A000A000A2",
+        "disposition": "Sellable",
+        "requested_quantity": 1,
+        "cancelled_quantity": 0,
+        "sid": 90002,
+        "disposed_quantity": 0,
+        "shipped_quantity": 1,
+        "in_process_quantity": 0,
+        "removal_fee": "0.3600",
+        "currency": "CAD",
+        "address_detail": "",
+        "local_sku": "000-00-AAAA-AA-00AA-0A0A-AA-AAC",
+        "local_name": "示例商品 002",
+        "country_code": "CA"
+      }
+    ],
+    "total": 1
+  }
+}

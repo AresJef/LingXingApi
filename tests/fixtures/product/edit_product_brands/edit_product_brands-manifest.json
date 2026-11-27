@@ -1,0 +1,262 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditProductBrands",
+  "source_sha256": "d947c2f9c353d54f9b12f18975706e017637a1080df3ec32560e4f5772f1837c",
+  "checks": {
+    "exact_wire_and_result": {
+      "status": "proved"
+    },
+    "independent_readback_and_restoration": {
+      "status": "proved"
+    },
+    "explicit_rejection": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "success_labels": [
+      "create-single",
+      "create-batch",
+      "rename",
+      "change-code",
+      "omit-code",
+      "restore"
+    ],
+    "failure_label": "reject-title-length"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "mixed-result-batch",
+    "explicit-blank-code-on-edit"
+  ],
+  "samples": [
+    {
+      "label": "create-single",
+      "request": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "title": "IXAMPLEEXAMPLEEXAMPLEEXAMPLE"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[create-single]",
+      "fixture": "edit_product_brands-create-single.json",
+      "sha256": "e41a091d637591e788ae0b8ad30a9b22a225103a805ec618ee3b79622d990cef"
+    },
+    {
+      "label": "create-batch",
+      "request": {
+        "data": [
+          {
+            "brand_code": "DOD000000O",
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          },
+          {
+            "title": "HXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[create-batch]",
+      "fixture": "edit_product_brands-create-batch.json",
+      "sha256": "f85ce5fd211fcc1dca97bffeab6ae11ca900a7ff48a6cba884bbf7f0e528e0b2"
+    },
+    {
+      "label": "reject-title-length",
+      "request": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "KXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[reject-title-length]",
+      "fixture": "edit_product_brands-reject-title-length.json",
+      "sha256": "2ab5e04d69829eb378179dea0a6c818b36ddee37e7eb5eb746bfc9692372c7cc"
+    },
+    {
+      "label": "rename",
+      "request": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "JXAMPLEEXAMPLEEXAMPLEEXAMPLEEX"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[rename]",
+      "fixture": "edit_product_brands-rename.json",
+      "sha256": "e88f59434416b515c7ee278100259fc394d1dc4bcbbe20ace59284b7ef312e29"
+    },
+    {
+      "label": "change-code",
+      "request": {
+        "data": [
+          {
+            "brand_code": "FOD000000O",
+            "id": 8613,
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[change-code]",
+      "fixture": "edit_product_brands-change-code.json",
+      "sha256": "e87598fd4a860ebedc06fbd1ba067f6129fe22d7d151dd697bb25d556ed33a3a"
+    },
+    {
+      "label": "omit-code",
+      "request": {
+        "data": [
+          {
+            "id": 8613,
+            "title": "GXAMPLEEXAMPLEEXAMPLEEXAMPLEEXA"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[omit-code]",
+      "fixture": "edit_product_brands-omit-code.json",
+      "sha256": "3235f9e13dc2f5a4d6818160636c433b8afa1e09fb8588e70ac43db9cc669055"
+    },
+    {
+      "label": "restore",
+      "request": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "IXAMPLEEXAMPLEEXAMPLEEXAMPLE"
+          },
+          {
+            "brand_code": "DOD000000O",
+            "id": 8613,
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProductBrands[restore]",
+      "fixture": "edit_product_brands-restore.json",
+      "sha256": "fe0b9716c4f7df103cdb891cf9508036d7d014a2739a47ac0037e146d8cd6567"
+    }
+  ],
+  "targets": [
+    {
+      "label": "create-single",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "title": "IXAMPLEEXAMPLEEXAMPLEEXAMPLE"
+          }
+        ]
+      }
+    },
+    {
+      "label": "create-batch",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "DOD000000O",
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          },
+          {
+            "title": "HXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      }
+    },
+    {
+      "label": "reject-title-length",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "KXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      }
+    },
+    {
+      "label": "rename",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "JXAMPLEEXAMPLEEXAMPLEEXAMPLEEX"
+          }
+        ]
+      }
+    },
+    {
+      "label": "change-code",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "FOD000000O",
+            "id": 8613,
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      }
+    },
+    {
+      "label": "omit-code",
+      "arguments": {
+        "data": [
+          {
+            "id": 8613,
+            "title": "GXAMPLEEXAMPLEEXAMPLEEXAMPLEEXA"
+          }
+        ]
+      }
+    },
+    {
+      "label": "restore",
+      "arguments": {
+        "data": [
+          {
+            "brand_code": "EOD000000O",
+            "id": 8612,
+            "title": "IXAMPLEEXAMPLEEXAMPLEEXAMPLE"
+          },
+          {
+            "brand_code": "DOD000000O",
+            "id": 8613,
+            "title": "FXAMPLEEXAMPLEEXAMPLEEXAMPLEE"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "write_responses": 7,
+    "successes": 6,
+    "rejections": 1,
+    "success_items": 8,
+    "distinct_brands": 3,
+    "private_readbacks": 13
+  },
+  "diagnostics": [],
+  "source_business_attempts": 7,
+  "imported_read_count": 0
+}

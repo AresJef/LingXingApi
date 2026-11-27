@@ -1,0 +1,30 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "status": "PAID_IN_FULL",
+        "amount": 501.42,
+        "sid": 25495,
+        "country": "德国",
+        "invoice_id": "4838307Z8JX41",
+        "payment_method": "UNIFIED_BILLING",
+        "from_date": "2026-10-01",
+        "to_date": "2026-10-02",
+        "currency_icon": "€",
+        "cost_amount": 501.42,
+        "tax_amount": 0.0,
+        "other_allocation_fee": 0.0,
+        "invoice_date": "2026-10-02",
+        "store_name": "283-PG"
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 1
+  }
+}

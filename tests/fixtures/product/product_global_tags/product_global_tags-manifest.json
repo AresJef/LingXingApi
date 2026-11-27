@@ -1,0 +1,60 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.ProductGlobalTags",
+  "source_sha256": "af96645563f6332e016e99ddaa0b8acadc87fb366ae9d5e1b181e2f63b79e020",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "full_list_repeat": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "empty-tag-list",
+    "tag-mutations"
+  ],
+  "samples": [
+    {
+      "label": "initial",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_tags-initial.json",
+      "sha256": "c786a44ac228d833e686192a4c8f703fed68008f3c570b39e7036ca31e2a48a2"
+    },
+    {
+      "label": "stable-read-control",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_tags-stable-read-control.json",
+      "sha256": "c786a44ac228d833e686192a4c8f703fed68008f3c570b39e7036ca31e2a48a2"
+    }
+  ],
+  "targets": [
+    {
+      "label": "initial",
+      "arguments": {}
+    },
+    {
+      "label": "stable-read-control",
+      "arguments": {}
+    }
+  ],
+  "coverage": {
+    "successes": 2,
+    "nonempty": 2,
+    "empty": 0,
+    "distinct_product_global_tags": 4
+  },
+  "diagnostics": [],
+  "source_business_attempts": 2,
+  "imported_read_count": 2
+}

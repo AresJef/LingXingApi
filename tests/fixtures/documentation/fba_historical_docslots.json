@@ -1,0 +1,146 @@
+{
+  "interfaces": {
+    "PackingGroupBoxes": {
+      "slots": [
+        {
+          "path": [
+            "data",
+            0,
+            "boxes",
+            0,
+            "items",
+            0,
+            "prep_owner"
+          ],
+          "before": "",
+          "after": "SELLER",
+          "source_kind": "git_HEAD_documentation_only"
+        },
+        {
+          "path": [
+            "data",
+            0,
+            "boxes",
+            0,
+            "items",
+            0,
+            "label_owner"
+          ],
+          "before": "",
+          "after": "SELLER",
+          "source_kind": "git_HEAD_documentation_only"
+        }
+      ],
+      "before_example_sha256": "3e6a77385ac992f413dbb91d982936edf4fe1374e5af7bce4d0d12f30d266350",
+      "after_example_sha256": "c9bab2627314bcb876e2df1e23f5eaeee60afb31c4a0c019bcd7bbdef988dd5e"
+    },
+    "PlacementOptions": {
+      "slots": [
+        {
+          "path": [
+            "data",
+            0,
+            "shipments",
+            0,
+            "inbound_region"
+          ],
+          "before": "",
+          "after": "东部",
+          "source_kind": "git_HEAD_documentation_only"
+        }
+      ],
+      "before_example_sha256": "b6dfcf78e04ae927ca72a3ffda038a31c2ced555996b7e1390aa5f9b2b5b7f8b",
+      "after_example_sha256": "dc74b9529dc46f4d332d830608cfec7792d907f46d4c00127e6fef867b9f9a11"
+    },
+    "Shipments": {
+      "slots": [
+        {
+          "path": [
+            "data",
+            0,
+            "sta_delivery_start_date"
+          ],
+          "before": "",
+          "after": "2025-08-18",
+          "source_kind": "git_HEAD_documentation_only"
+        },
+        {
+          "path": [
+            "data",
+            0,
+            "sta_delivery_end_date"
+          ],
+          "before": "",
+          "after": "2025-08-31",
+          "source_kind": "git_HEAD_documentation_only"
+        },
+        {
+          "path": [
+            "data",
+            0,
+            "ship_from_address",
+            "district"
+          ],
+          "before": "",
+          "after": "Aaaaaaaa Aaaab",
+          "source_kind": "git_HEAD_documentation_only"
+        }
+      ],
+      "before_example_sha256": "acdab5be7a7ca8dc1b122e69a1dc3272b9635a45b7830cd6169b2b34a78b388b",
+      "after_example_sha256": "d7b87580c007e837310d28f4b19634c6da31f66e5ca086449ae0ee63900ca6d8"
+    },
+    "ShipmentDetails": {
+      "slots": [
+        {
+          "path": [
+            "data",
+            0,
+            "delivery_start_date"
+          ],
+          "before": "",
+          "after": "2025-08-18",
+          "source_kind": "git_HEAD_documentation_only"
+        },
+        {
+          "path": [
+            "data",
+            0,
+            "delivery_end_date"
+          ],
+          "before": "",
+          "after": "2025-08-31",
+          "source_kind": "git_HEAD_documentation_only"
+        }
+      ],
+      "before_example_sha256": "aabf936927ba263b8f62c17cd36811c0a2a4d141732d6483d9b4013168b8a6d2",
+      "after_example_sha256": "0217ae6b887260580ea52d1b9fc55d9487b9c3692fc590155e9ef1c565e78e6f"
+    },
+    "ShipmentBoxes": {
+      "slots": [
+        {
+          "path": [
+            "data",
+            0,
+            "pallets"
+          ],
+          "before": [],
+          "after": [
+            {
+              "weight": 220.0,
+              "weight_unit": "LB",
+              "length": 160.0,
+              "width": 100.0,
+              "height": 180.0,
+              "dimension_unit": "IN",
+              "pallet_qty": 1,
+              "stackability": "STACKABLE"
+            }
+          ],
+          "source_kind": "git_HEAD_documentation_only"
+        }
+      ],
+      "before_example_sha256": "07d866a26956605381f5415185a3419a4ca189bc75906909ada8a8bef830aaad",
+      "after_example_sha256": "96df9d2e12902cf88e192696787ab930ff478b9d22bb068c842ecc4280f59514"
+    }
+  }
+}

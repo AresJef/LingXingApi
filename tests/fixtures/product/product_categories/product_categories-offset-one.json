@@ -1,0 +1,26 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.ProductCategories",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "cid": 85002,
+        "title": "示例分类03",
+        "parent_cid": 85001,
+        "category_code": "ZZZX"
+      },
+      {
+        "cid": 85003,
+        "title": "示例分类02",
+        "parent_cid": 0,
+        "category_code": ""
+      }
+    ],
+    "total": 5
+  }
+}

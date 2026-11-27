@@ -1,0 +1,204 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.PackingGroupBoxes",
+  "source_sha256": "0ddcdf3cf289daf3a8469601eed9950884f2bfda98aef131fa2412ede7c59300",
+  "checks": {
+    "request_binding": {
+      "status": "proved"
+    },
+    "quantity_consistency": {
+      "status": "proved"
+    },
+    "duplicate-group": {
+      "status": "proved"
+    },
+    "mixed-known-unknown": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "empty-groups": {
+      "status": "proved"
+    },
+    "unknown-group": {
+      "status": "proved"
+    },
+    "malformed-group": {
+      "status": "proved"
+    },
+    "mismatched-sid": {
+      "status": "proved"
+    },
+    "sid-zero": {
+      "status": "proved"
+    },
+    "unknown-plan": {
+      "status": "proved"
+    },
+    "malformed-plan": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "reference",
+    "end_reference": "control-end",
+    "same_data": [
+      "duplicate-group",
+      "mixed-known-unknown",
+      "control-end"
+    ]
+  },
+  "planned_requests": 11,
+  "not_run": [
+    "multiple-packing-groups",
+    "multiple-boxes",
+    "multiple-products",
+    "empty-groups-success",
+    "empty-boxes-success",
+    "nonempty-expiration",
+    "LB-IN-units"
+  ],
+  "samples": [
+    {
+      "label": "reference",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "packingGroupIdList": [
+          "pg000aa000-0000-0000-a0a0-00aa000aa001"
+        ],
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "packing_group_boxes-reference.json",
+      "sha256": "39fce48cb7b30ee8a97b65a348835fac0095802a3750bc01999de29d1e7d45e9"
+    },
+    {
+      "label": "duplicate-group",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "packingGroupIdList": [
+          "pg000aa000-0000-0000-a0a0-00aa000aa001",
+          "pg000aa000-0000-0000-a0a0-00aa000aa001"
+        ],
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "packing_group_boxes-duplicate-group.json",
+      "sha256": "bd91b729f1bae2854aee534fba7606c5a5308359c125112459db43cad6130ac2"
+    },
+    {
+      "label": "mixed-known-unknown",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "packingGroupIdList": [
+          "pg000aa000-0000-0000-a0a0-00aa000aa001",
+          "pg00000000-0000-0000-0000-000000000000"
+        ],
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "packing_group_boxes-mixed-known-unknown.json",
+      "sha256": "c6fc8333098b5f881cc91f15c3c60e6643f0a2aca6d44547448feee10c2dd1be"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "packingGroupIdList": [
+          "pg000aa000-0000-0000-a0a0-00aa000aa001"
+        ],
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "packing_group_boxes-control-end.json",
+      "sha256": "55b179e9234c49ac58aa0bbdcc3adc5815e7d7a4b823a5ba22e3413e16fafa70"
+    }
+  ],
+  "targets": [
+    {
+      "label": "reference",
+      "sid": 1193,
+      "inbound_plan_id": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+      "packing_group_ids": [
+        "pg000aa000-0000-0000-a0a0-00aa000aa001"
+      ],
+      "item_quantity": 44
+    }
+  ],
+  "coverage": {
+    "nonempty_groups": true,
+    "nonempty_boxes": true,
+    "nonempty_products": true,
+    "multiple_groups": false,
+    "multiple_boxes": false,
+    "multiple_products": false,
+    "nonempty_expiration": false,
+    "weight_units": [
+      "KG"
+    ],
+    "dimension_units": [
+      "CM"
+    ]
+  },
+  "diagnostics": [
+    {
+      "label": "empty-groups",
+      "code": 400,
+      "message": "包装组id 不能为空",
+      "data_is_null": true,
+      "product_metadata_absent": false
+    },
+    {
+      "label": "unknown-group",
+      "code": -1,
+      "message": "包装组不存在或包装组id与任务编号不匹配",
+      "data_is_null": true,
+      "product_metadata_absent": false
+    },
+    {
+      "label": "malformed-group",
+      "code": -1,
+      "message": "包装组不存在或包装组id与任务编号不匹配",
+      "data_is_null": true,
+      "product_metadata_absent": false
+    },
+    {
+      "label": "mismatched-sid",
+      "code": 0,
+      "message": "操作成功",
+      "data_is_null": false,
+      "product_metadata_absent": true
+    },
+    {
+      "label": "sid-zero",
+      "code": 0,
+      "message": "操作成功",
+      "data_is_null": false,
+      "product_metadata_absent": true
+    },
+    {
+      "label": "unknown-plan",
+      "code": -1,
+      "message": "包装组不存在或包装组id与任务编号不匹配",
+      "data_is_null": true,
+      "product_metadata_absent": false
+    },
+    {
+      "label": "malformed-plan",
+      "code": -1,
+      "message": "包装组不存在或包装组id与任务编号不匹配",
+      "data_is_null": true,
+      "product_metadata_absent": false
+    }
+  ]
+}

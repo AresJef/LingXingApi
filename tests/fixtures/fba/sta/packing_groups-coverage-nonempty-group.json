@@ -1,0 +1,37 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PackingGroups",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000471",
+    "responseTime": "2001-05-07T05:14:18.000",
+    "request_id": "00000000000000000000000000000000.0000000000471",
+    "response_time": "2001-05-07T05:14:18.000",
+    "data": {
+      "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+      "packingGroupList": [
+        {
+          "packingGroupId": "pg000aa000-0000-0000-a0a0-00aa000aa001",
+          "packingGroupItemList": [
+            {
+              "msku": "000-AA-000AA-0A0A-Aak",
+              "fnsku": "A000AAA0AO",
+              "asin": "A0AAAAA0JH",
+              "parentAsin": "A0AAAAAC57",
+              "productName": "000-AA-A0AAAAA0AH",
+              "sku": "000-AA-000AA-0A0A-Aag",
+              "title": "AA-000AA AA-000AA Aaaaaaaaaaa aaa Aaaaa 000 000 Aaa Aaaaaaaaaa aaa Aaaaa AA0000a AA0000a AA0000 AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a (0 Aaaaa 0 Aaaabf)",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AaAaAa+aA._AA18_.jpg",
+              "prepOwner": "SELLER",
+              "labelOwner": "SELLER",
+              "quantity": 44,
+              "expiration": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

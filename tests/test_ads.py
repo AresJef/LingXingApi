@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from pydantic import BaseModel
 import asyncio
 import ast
 from contextlib import asynccontextmanager
@@ -16,7 +18,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from aiohttp import ClientSession
-from cytimes import Pydt
+from rstimes import Pydt
 from pydantic import ValidationError
 
 from lingxingapi import API, errors
@@ -45,7 +47,10 @@ def test_ad_profiles_type_alias_and_existing_nonempty_rule(key: str, profile_typ
         ({"offset": 2, "length": None}, {"type": "seller", "offset": 2}),
     ],
 )
-def test_ad_profiles_pagination_dump_and_input_unchanged(values: dict, expected: dict) -> None:
+def test_ad_profiles_pagination_dump_and_input_unchanged(
+    values: dict[str, object],
+    expected: dict[str, object],
+) -> None:
     raw = {"profile_type": "seller", **values}
     before = deepcopy(raw)
     parsed = param.AdProfiles.model_validate(raw)
@@ -69,13 +74,13 @@ def test_ad_profiles_existing_alias_precedence_and_field_name_dump() -> None:
      {"profile_type": "seller", "offset": -1}, {"profile_type": "seller", "length": -1},
      {"profile_type": "seller", "offset": 1.5}, {"profile_type": "seller", "length": 1.5}],
 )
-def test_ad_profiles_invalid_parameters(raw: dict) -> None:
+def test_ad_profiles_invalid_parameters(raw: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
         param.AdProfiles.model_validate_params(raw)
 
 
 @pytest.fixture
-def synthetic_response() -> dict:
+def synthetic_response() -> dict[str, object]:
     return {
         "code": 0, "message": "success", "error_details": [],
         "request_id": "synthetic-ad-profiles-only", "response_time": "2001-05-07 05:14:42",
@@ -94,7 +99,11 @@ def synthetic_response() -> dict:
         ({"profile_type": "other", "offset": 0, "length": 0}, {"type": "other", "offset": 0, "length": 0}),
     ],
 )
-def test_sdk_ad_profiles_request_and_response_model(kwargs: dict, expected: dict, synthetic_response: dict) -> None:
+def test_sdk_ad_profiles_request_and_response_model(
+    kwargs: dict[str, object],
+    expected: dict[str, object],
+    synthetic_response: dict[str, object],
+) -> None:
     synthetic_response["data"][0]["type"] = expected["type"]
     before = deepcopy(synthetic_response)
     signed = AsyncMock(return_value=synthetic_response)
@@ -113,7 +122,7 @@ def test_sdk_ad_profiles_request_and_response_model(kwargs: dict, expected: dict
 
 
 @pytest.mark.parametrize("kwargs", [{"profile_type": ""}, {"profile_type": None}, {"offset": -1}, {"length": 1.5}])
-def test_sdk_ad_profiles_invalid_parameters_never_request(kwargs: dict) -> None:
+def test_sdk_ad_profiles_invalid_parameters_never_request(kwargs: dict[str, object]) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError) as caught:
         asyncio.run(AdsAPI.AdProfiles(SimpleNamespace(_request_with_sign=signed), **kwargs))
@@ -183,7 +192,13 @@ ENTITY_MODELS = [
         ({"sid": False, "profile_id": True}, {"sid": 0, "profile_id": 1}),
     ],
 )
-def test_ad_entities_identifiers_across_derived_models(model, extra, wire, identifiers, expected):
+def test_ad_entities_identifiers_across_derived_models(
+    model: type[BaseModel],
+    extra: dict[str, str],
+    wire: dict[str, str],
+    identifiers: dict[str, bool | float | int | str | None],
+    expected: dict[str, int],
+) -> None:
     raw = {**extra, **identifiers}
     untouched = deepcopy(raw)
     parsed = model.model_validate(raw)
@@ -196,7 +211,12 @@ def test_ad_entities_identifiers_across_derived_models(model, extra, wire, ident
 
 @pytest.mark.parametrize("model,extra,wire", ENTITY_MODELS)
 @pytest.mark.parametrize("identifiers", [{}, {"sid": None}, {"profile_id": None}, {"sid": None, "profile_id": None}])
-def test_ad_entities_requires_at_least_one_identifier(model, extra, wire, identifiers):
+def test_ad_entities_requires_at_least_one_identifier(
+    model: type[BaseModel],
+    extra: dict[str, str],
+    wire: dict[str, str],
+    identifiers: dict[str, None],
+) -> None:
     with pytest.raises(ValidationError, match="sid 和 profile_id 至少提供一个") as caught:
         model.model_validate_params({**extra, **identifiers})
     assert caught.value.errors()[0]["loc"] == ()
@@ -205,14 +225,20 @@ def test_ad_entities_requires_at_least_one_identifier(model, extra, wire, identi
 @pytest.mark.parametrize("model,extra,wire", ENTITY_MODELS)
 @pytest.mark.parametrize("bad_key", ["sid", "profile_id"])
 @pytest.mark.parametrize("bad_value", [-1, 1.5, "invalid", "", []])
-def test_ad_entities_does_not_discard_invalid_identifier_when_other_is_valid(model, extra, wire, bad_key, bad_value):
+def test_ad_entities_does_not_discard_invalid_identifier_when_other_is_valid(
+    model: type[BaseModel],
+    extra: dict[str, str],
+    wire: dict[str, str],
+    bad_key: str,
+    bad_value: float | int | list[object] | str,
+) -> None:
     raw = {**extra, "sid": 1, "profile_id": 2, bad_key: bad_value}
     with pytest.raises(ValidationError) as caught:
         model.model_validate(raw)
     assert [error["loc"] for error in caught.value.errors()] == [(bad_key,)]
 
 
-def test_ad_entities_preserves_pagination_state_token_and_serialization():
+def test_ad_entities_preserves_pagination_state_token_and_serialization() -> None:
     raw = {"sid": 1, "state": " other ", "next_token": " opaque-token ", "offset": "2", "length": 0}
     untouched = deepcopy(raw)
     expected = {"sid": 1, "state": "other", "next_token": "opaque-token", "offset": 2, "length": 0}
@@ -225,7 +251,7 @@ def test_ad_entities_preserves_pagination_state_token_and_serialization():
 
 
 @pytest.mark.parametrize("key,value", [("offset", -1), ("length", 1.5), ("state", " "), ("next_token", "")])
-def test_ad_entities_keeps_existing_nonidentifier_rejections(key, value):
+def test_ad_entities_keeps_existing_nonidentifier_rejections(key: str, value: float | int | str) -> None:
     with pytest.raises(ValidationError) as caught:
         param.AdEntities.model_validate({"sid": 1, key: value})
     assert [error["loc"] for error in caught.value.errors()] == [(key,)]
@@ -247,7 +273,7 @@ ENTITY_SDK_CASES = [
 ]
 
 
-def synthetic_entity_response() -> dict:
+def synthetic_entity_response() -> dict[str, object]:
     return {"code": 0, "message": "success", "error_details": [], "request_id": "synthetic-entities-only",
             "response_time": "2001-05-07 05:14:42", "total": 0, "next_token": "", "data": []}
 
@@ -261,7 +287,15 @@ def synthetic_entity_response() -> dict:
      ({"sid": 0, "profile_id": None}, {"sid": 0}),
      ({"sid": None, "profile_id": 0}, {"profile_id": 0})],
 )
-def test_ad_entities_sdk_exact_requests_for_each_parameter_branch(method, endpoint, extra, wire, headers, identifiers, expected):
+def test_ad_entities_sdk_exact_requests_for_each_parameter_branch(
+    method: str,
+    endpoint: str,
+    extra: dict[str, str],
+    wire: dict[str, int | str],
+    headers: dict[str, str],
+    identifiers: dict[str, int | None],
+    expected: dict[str, int],
+) -> None:
     # 显式 None 测试共用参数模型与发送层的省略行为。
     response = synthetic_entity_response()
     untouched = deepcopy(response)
@@ -284,7 +318,14 @@ def test_ad_entities_sdk_exact_requests_for_each_parameter_branch(method, endpoi
     {"sid": None, "profile_id": None}, {"sid": -1, "profile_id": 2},
     {"sid": 1, "profile_id": -1}, {"sid": "", "profile_id": 2}, {"sid": 1, "profile_id": []},
 ])
-def test_ad_entities_sdk_rejects_invalid_identifiers_before_request(method, endpoint, extra, wire, headers, identifiers):
+def test_ad_entities_sdk_rejects_invalid_identifiers_before_request(
+    method: str,
+    endpoint: str,
+    extra: dict[str, str],
+    wire: dict[str, int | str],
+    headers: dict[str, str],
+    identifiers: dict[str, int | list[object] | str | None],
+) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError) as caught:
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), **extra, **identifiers))
@@ -292,7 +333,7 @@ def test_ad_entities_sdk_rejects_invalid_identifiers_before_request(method, endp
     signed.assert_not_awaited()
 
 
-def test_profile_only_cost_allocation_sdk_request_remains_compatible():
+def test_profile_only_cost_allocation_sdk_request_remains_compatible() -> None:
     signed = AsyncMock(return_value=synthetic_entity_response())
     result = asyncio.run(AdsAPI.SbCostAllocationReports(
         SimpleNamespace(_request_with_sign=signed), report_date="2026-10-15", profile_id=2,
@@ -303,7 +344,7 @@ def test_profile_only_cost_allocation_sdk_request_remains_compatible():
 
 
 @pytest.mark.parametrize("identifiers", [{"sid": 1}, {"profile_id": 2}])
-def test_portfolios_public_signature_accepts_one_identifier(identifiers):
+def test_portfolios_public_signature_accepts_one_identifier(identifiers: dict[str, int]) -> None:
     signed = AsyncMock(return_value=synthetic_entity_response())
     result = asyncio.run(AdsAPI.Portfolios(SimpleNamespace(_request_with_sign=signed), **identifiers))
     signed.assert_awaited_once_with("POST", route.PORTFOLIOS, body=identifiers, headers={"X-API-VERSION": "2"})
@@ -320,7 +361,11 @@ def test_portfolios_public_signature_accepts_one_identifier(identifiers):
     ((), {"sid": 1, "next_token": " token ", "offset": 10, "length": 2},
      {"sid": 1, "next_token": "token", "offset": 10, "length": 2}),
 ])
-def test_portfolios_positional_compatibility_and_exact_request(args, kwargs, expected):
+def test_portfolios_positional_compatibility_and_exact_request(
+    args: tuple[int | None, ...],
+    kwargs: dict[str, int | str],
+    expected: dict[str, int | str],
+) -> None:
     signed = AsyncMock(return_value=synthetic_entity_response())
     result = asyncio.run(AdsAPI.Portfolios(SimpleNamespace(_request_with_sign=signed), *args, **kwargs))
     signed.assert_awaited_once_with("POST", route.PORTFOLIOS, body=expected, headers={"X-API-VERSION": "2"})
@@ -330,7 +375,9 @@ def test_portfolios_positional_compatibility_and_exact_request(args, kwargs, exp
 @pytest.mark.parametrize("identifiers", [{}, {"sid": None}, {"profile_id": None},
     {"sid": None, "profile_id": None}, {"sid": -1}, {"profile_id": -1},
     {"sid": 1, "profile_id": "bad"}, {"sid": [], "profile_id": 2}])
-def test_portfolios_missing_or_invalid_identifiers_never_request(identifiers):
+def test_portfolios_missing_or_invalid_identifiers_never_request(
+    identifiers: dict[str, int | list[object] | str | None],
+) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError) as caught:
         asyncio.run(AdsAPI.Portfolios(SimpleNamespace(_request_with_sign=signed), **identifiers))
@@ -338,7 +385,7 @@ def test_portfolios_missing_or_invalid_identifiers_never_request(identifiers):
     signed.assert_not_awaited()
 
 
-def test_ad_entities_instance_validation_is_idempotent():
+def test_ad_entities_instance_validation_is_idempotent() -> None:
     model = param.AdEntities(sid=1)
     assert param.AdEntities.model_validate(model) is model
     assert param.AdEntities.model_validate_params(model) == {"sid": 1}
@@ -372,7 +419,12 @@ def test_ad_entities_instance_validation_is_idempotent():
     ("2001-01-07", "2001-01-07"),
     ("2099-01-04", "2099-01-04"),
 ])
-def test_aba_parameters_use_sunday_start_week_preserving_aliases_parser_and_no_local_window(country_key, date_key, value, expected):
+def test_aba_parameters_use_sunday_start_week_preserving_aliases_parser_and_no_local_window(
+    country_key: str,
+    date_key: str,
+    value: object,
+    expected: str,
+) -> None:
     raw = {country_key: " US ", date_key: value}
     before = deepcopy(raw)
     wire = param.DownloadAbaReport.model_validate_params(raw)
@@ -390,7 +442,9 @@ def test_aba_parameters_use_sunday_start_week_preserving_aliases_parser_and_no_l
     {"country": "US", "start_date": []},
     {"country": "US", "start_date": {}},
 ])
-def test_aba_invalid_parameters_fail_before_request(kwargs):
+def test_aba_invalid_parameters_fail_before_request(
+    kwargs: dict[str, dict[str, object] | list[object] | str | None],
+) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError) as caught:
         asyncio.run(AdsAPI.DownloadAbaReport(SimpleNamespace(_request_with_sign=signed), **kwargs))
@@ -398,7 +452,7 @@ def test_aba_invalid_parameters_fail_before_request(kwargs):
     signed.assert_not_awaited()
 
 
-def synthetic_aba_response(start_date="2026-10-04"):
+def synthetic_aba_response(start_date: str="2026-10-04") -> dict[str, object]:
     """独立合成的传输样例；不是采集fixture，也不含真实签名链接。"""
     return {
         "code": 0,
@@ -410,7 +464,7 @@ def synthetic_aba_response(start_date="2026-10-04"):
 
 
 @pytest.mark.parametrize("start_date", ["2026-10-04", "2026-09-27"])
-def test_aba_response_aliases_required_strings_and_download_information_counts(start_date):
+def test_aba_response_aliases_required_strings_and_download_information_counts(start_date: str) -> None:
     raw = synthetic_aba_response(start_date)
     before = deepcopy(raw)
     parsed = schema.DownloadAbaReport.model_validate(raw)
@@ -423,7 +477,7 @@ def test_aba_response_aliases_required_strings_and_download_information_counts(s
 
 @pytest.mark.parametrize("key", ["country", "data_start_time", "report_period", "url"])
 @pytest.mark.parametrize("null", [False, True])
-def test_aba_success_information_remains_required(key, null):
+def test_aba_success_information_remains_required(key: str, null: bool) -> None:
     raw = synthetic_aba_response()
     if null:
         raw["data"][key] = None
@@ -433,7 +487,7 @@ def test_aba_success_information_remains_required(key, null):
         schema.DownloadAbaReport.model_validate(raw)
 
 
-def test_aba_preserves_existing_text_types_and_common_response_semantics():
+def test_aba_preserves_existing_text_types_and_common_response_semantics() -> None:
     raw = synthetic_aba_response()
     raw.update(error_details=["synthetic-detail"], total=9)
     raw["data"].update(report_period="OTHER", data_start_time="date-text", url="opaque-download-location")
@@ -452,25 +506,35 @@ def test_aba_preserves_existing_text_types_and_common_response_semantics():
     ("2026-10-01", "2026-09-27"),
     ("2026-01-01", "2025-12-28"),
 ])
-def test_aba_http_serializes_sunday_start_and_routes_success_or_business_failure(monkeypatch, missing_file, input_date, expected):
+def test_aba_http_serializes_sunday_start_and_routes_success_or_business_failure(
+    monkeypatch: pytest.MonkeyPatch,
+    missing_file: bool,
+    input_date: str,
+    expected: str,
+) -> None:
     raw = synthetic_aba_response(expected)
     if missing_file:
         raw.update(code=500, message="文件不存在", data=None)
 
-        def unexpected_schema(*args, **kwargs):
+        def unexpected_schema(*args: object, **kwargs: object) -> None:
             pytest.fail("业务错误不得进入成功Schema")
 
         monkeypatch.setattr(schema.DownloadAbaReport, "model_validate", unexpected_schema)
     calls = []
 
     @asynccontextmanager
-    async def request(session, verb, target, **options):
+    async def request(
+        session: ClientSession,
+        verb: str,
+        target: str,
+        **options: object,
+    ) -> AsyncIterator[SimpleNamespace]:
         calls.append((verb, target, options["json"], session._prepare_headers(options.get("headers"))))
         yield SimpleNamespace(status=200, reason="synthetic", read=AsyncMock(return_value=json.dumps(raw).encode()))
 
     monkeypatch.setattr(ClientSession, "request", request)
 
-    async def run():
+    async def run() -> schema.DownloadAbaReport:
         async with API("0" * 16, "synthetic-only-secret") as client:
             client._state.access_token = "synthetic-only-token"
             return await client.ads.DownloadAbaReport(country=" US ", start_date=input_date)
@@ -487,7 +551,7 @@ def test_aba_http_serializes_sunday_start_and_routes_success_or_business_failure
     assert "X-API-VERSION" not in headers
 
 
-def test_aba_documentation_and_field_examples_describe_download_information():
+def test_aba_documentation_and_field_examples_describe_download_information() -> None:
     shown = validate_documentation(AdsAPI.DownloadAbaReport, schema.DownloadAbaReport)
     call, _ = documentation_example(AdsAPI.DownloadAbaReport)
     kwargs = {item.arg: ast.literal_eval(item.value) for item in call.keywords}

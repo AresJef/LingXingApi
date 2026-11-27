@@ -1,0 +1,52 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000668",
+    "responseTime": "2001-05-07T05:14:17.000",
+    "request_id": "00000000000000000000000000000000.0000000000668",
+    "response_time": "2001-05-07T05:14:17.000",
+    "data": {
+      "inboundPlanId": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+      "planName": "",
+      "positionType": "1",
+      "gmtCreate": "2026-10-14 15:36",
+      "gmtModified": "2026-10-14 21:15",
+      "planCreateTime": "2026-10-14 15:01",
+      "planUpdateTime": "2026-10-14 15:02",
+      "status": "ACTIVE",
+      "shipmentList": [],
+      "addressVO": {
+        "addressLine1": "AaaaA示AaaaaAa000Aam",
+        "addressLine2": "0AaaAaaa0000AaaaAaaAc",
+        "city": "Aaaaav",
+        "countryCode": "CN",
+        "countryName": "CN",
+        "stateOrProvinceCode": "Aaaaaaaaj",
+        "shipperName": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaap",
+        "postalCode": "000001",
+        "email": "aaaaaa000@000.aae",
+        "phoneNumber": "00000000008"
+      },
+      "productList": [
+        {
+          "msku": "000-AA-000AA-0A0A-Aaal",
+          "fnsku": "A000AAA0AQ",
+          "asin": "A0AAAAA0JG",
+          "parentAsin": "A0AAAAA0JG",
+          "productName": "000-AA-A0AAAAA0AF",
+          "sku": "000-AA-000AA-0A0A-Aaah",
+          "title": "000AA Aaa Aaaaaaaaaa Aaaa Aaaaa Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa aaa AaaaAaa 0000a 0000a 0000a 0000a 0000a 0000a 0000a 0000a Aaaa 0000a 0000a 0000a Aaaa 0000a 0000 0000a 0 Aaai",
+          "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/000a0a0a0aa00aaa000000a00a000011.jpg",
+          "quantity": 300,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        }
+      ]
+    }
+  }
+}

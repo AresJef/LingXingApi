@@ -1,0 +1,356 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditProductCategories",
+  "source_sha256": "5c2828581bfb93362d9c8d90a9f39df48b752bbc1b0c41524433a113595c8c15",
+  "checks": {
+    "exact_wire_and_result": {
+      "status": "proved"
+    },
+    "independent_readback_and_restoration": {
+      "status": "proved"
+    },
+    "explicit_rejection": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "success_labels": [
+      "create-single",
+      "create-batch",
+      "rename",
+      "edit-code",
+      "move-parent",
+      "omit-parent",
+      "omit-code",
+      "restore"
+    ],
+    "failure_label": "code-length-rejected"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "mixed-result-batch",
+    "truly-omitted-wire-category-code"
+  ],
+  "samples": [
+    {
+      "label": "create-single",
+      "request": {
+        "data": [
+          {
+            "category_code": "FJU389648D",
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-create-single.json",
+      "sha256": "e7019435102fd5cf1b3b43217cb016c1a52ddf54a3633a7443df0e4c4a3ad6ed"
+    },
+    {
+      "label": "create-batch",
+      "request": {
+        "data": [
+          {
+            "category_code": "DFO587280J",
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          },
+          {
+            "category_code": "EHR933969T",
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-create-batch.json",
+      "sha256": "3e520bf8f7b2bc1e7e50dde90519b7e5fcadc3b32dcf5da2d3f9e4b515f52549"
+    },
+    {
+      "label": "rename",
+      "request": {
+        "data": [
+          {
+            "category_code": "FJU389648D",
+            "id": 86001,
+            "parent_cid": 0,
+            "title": "示例写入分类04"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-rename.json",
+      "sha256": "a0d1ccbf59aea2e6d1544ddd723779c39343752938b8c28e7909c0eefda0bacb"
+    },
+    {
+      "label": "edit-code",
+      "request": {
+        "data": [
+          {
+            "category_code": "GLX735F27N",
+            "id": 86002,
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-edit-code.json",
+      "sha256": "e500d1228ac174e5786d35bbf546efe2c331c2a1f33964dd385584847fbcd80f"
+    },
+    {
+      "label": "move-parent",
+      "request": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "parent_cid": 86001,
+            "title": "示例写入分类02"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-move-parent.json",
+      "sha256": "2cbc2f01ea89a8ff62a09ddba4616101c5cf4a446d1e95b640d9db43cd18cec6"
+    },
+    {
+      "label": "omit-parent",
+      "request": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "title": "示例写入分类02"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-omit-parent.json",
+      "sha256": "f3ce152e398a407f74ff2a10cc5facaf6c74e6913d1970e28a564f12a869c018"
+    },
+    {
+      "label": "omit-code",
+      "request": {
+        "data": [
+          {
+            "category_code": "",
+            "id": 86003,
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-omit-code.json",
+      "sha256": "bf34b93b21487808a66a8c42ab921096bd6a5542d13de00fa69beef75139f793"
+    },
+    {
+      "label": "restore",
+      "request": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          },
+          {
+            "category_code": "DFO587280J",
+            "id": 86002,
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          },
+          {
+            "category_code": "FJU389648D",
+            "id": 86001,
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "success",
+      "fixture": "edit_product_categories-restore.json",
+      "sha256": "a5a0b7d14ac79a49b2a5413876509a00008e5aaa83642b49cd3d42c92c2732c7"
+    },
+    {
+      "label": "code-length-rejected",
+      "request": {
+        "data": [
+          {
+            "category_code": "HNAH810063Z",
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "failure",
+      "fixture": "edit_product_categories-code-length-rejected.json",
+      "sha256": "1007eb107f06c8213ecf9808315f7aab9deb0a6bfd306a6f579221ab1d53000c"
+    }
+  ],
+  "targets": [
+    {
+      "label": "create-single",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "FJU389648D",
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      }
+    },
+    {
+      "label": "create-batch",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "DFO587280J",
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          },
+          {
+            "category_code": "EHR933969T",
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          }
+        ]
+      }
+    },
+    {
+      "label": "rename",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "FJU389648D",
+            "id": 86001,
+            "parent_cid": 0,
+            "title": "示例写入分类04"
+          }
+        ]
+      }
+    },
+    {
+      "label": "edit-code",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "GLX735F27N",
+            "id": 86002,
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          }
+        ]
+      }
+    },
+    {
+      "label": "move-parent",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "parent_cid": 86001,
+            "title": "示例写入分类02"
+          }
+        ]
+      }
+    },
+    {
+      "label": "omit-parent",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "title": "示例写入分类02"
+          }
+        ]
+      }
+    },
+    {
+      "label": "omit-code",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "",
+            "id": 86003,
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          }
+        ]
+      }
+    },
+    {
+      "label": "restore",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "EHR933969T",
+            "id": 86003,
+            "parent_cid": 0,
+            "title": "示例写入分类02"
+          },
+          {
+            "category_code": "DFO587280J",
+            "id": 86002,
+            "parent_cid": 0,
+            "title": "示例写入分类01"
+          },
+          {
+            "category_code": "FJU389648D",
+            "id": 86001,
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      }
+    },
+    {
+      "label": "code-length-rejected",
+      "arguments": {
+        "data": [
+          {
+            "category_code": "HNAH810063Z",
+            "parent_cid": 0,
+            "title": "示例写入分类03"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "write_responses": 9,
+    "successes": 8,
+    "rejections": 1,
+    "success_items": 11,
+    "distinct_categories": 3,
+    "private_readbacks": 12
+  },
+  "diagnostics": [],
+  "source_business_attempts": 9,
+  "imported_read_count": 0
+}

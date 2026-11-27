@@ -1,4 +1,8 @@
 """SB报告公开文档与真实类型一致；不将每日可覆盖值当成静态文档值。"""
+
+from __future__ import annotations
+
+from pydantic import BaseModel
 import inspect
 from typing import get_args
 
@@ -14,7 +18,7 @@ METHODS = tuple(row[0] for row in (*DAILY, *HOURLY))
 
 
 @pytest.mark.parametrize("method", METHODS)
-def test_method_docs_have_actual_arguments_typed_public_output_and_one_example_row(method):
+def test_method_docs_have_actual_arguments_typed_public_output_and_one_example_row(method: str) -> None:
     model = getattr(schema, method)
     function = getattr(AdsAPI, method)
     doc = inspect.getdoc(function)
@@ -29,7 +33,7 @@ def test_method_docs_have_actual_arguments_typed_public_output_and_one_example_r
     validate_report_metric_examples(function, model)
 
 
-def row_models():
+def row_models() -> tuple[type[BaseModel], ...]:
     result = set()
     for method in METHODS:
         row = get_args(getattr(schema, method).model_fields["data"].annotation)[0]
@@ -40,12 +44,16 @@ def row_models():
 
 
 @pytest.mark.parametrize("model", row_models(), ids=lambda model: model.__name__)
-def test_row_own_fields_have_typed_single_element_examples(model):
+def test_row_own_fields_have_typed_single_element_examples(model: type[BaseModel]) -> None:
     validate_field_examples(model)
 
 
 @pytest.mark.parametrize("method,field", [("SbTargetingHourData", "sales"), ("SbCostAllocationReports", "orders")])
-def test_known_positive_field_evidence_cannot_regress_to_zero(monkeypatch, method, field):
+def test_known_positive_field_evidence_cannot_regress_to_zero(
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+    field: str,
+) -> None:
     model = getattr(schema, method)
     row = get_args(model.model_fields["data"].annotation)[0]
     monkeypatch.setattr(row.model_fields[field], "examples", [0.0])
@@ -54,8 +62,9 @@ def test_known_positive_field_evidence_cannot_regress_to_zero(monkeypatch, metho
 
 
 @pytest.mark.parametrize("model", [param.SbTargetingReports, param.SbQueryReports])
-def test_parameter_docs_examples_and_google_validator_docs(model):
-    assert "Args:" in inspect.getdoc(model) and "Examples:" in inspect.getdoc(model)
+def test_parameter_docs_examples_and_google_validator_docs(model: type[BaseModel]) -> None:
+    doc = inspect.getdoc(model)
+    assert "Examples:" in doc and "Raises:" not in doc
     data = {}
     for name, field in model.model_fields.items():
         if field.examples:

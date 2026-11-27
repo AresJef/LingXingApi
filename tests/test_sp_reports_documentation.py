@@ -1,4 +1,8 @@
 """SP报告静态文档按公开输出验证；真实集合另验，不与每日值绑定。"""
+
+from __future__ import annotations
+
+from pydantic import BaseModel
 import inspect
 from typing import get_args
 
@@ -14,7 +18,7 @@ METHODS=tuple(row[0] for row in (*DAILY,*HOURLY))
 
 
 @pytest.mark.parametrize('method',METHODS)
-def test_report_method_documentation_has_real_public_output_and_actual_arguments(method):
+def test_report_method_documentation_has_real_public_output_and_actual_arguments(method: str) -> None:
     model=getattr(schema,method);doc=inspect.getdoc(getattr(AdsAPI,method))
     assert '## Docs' in doc and '领星接口文档: 新广告 - 报告.' in doc
     assert doc.index('## Docs')<doc.index('Args:')<doc.index('Returns:')<doc.index('Examples:')
@@ -27,7 +31,7 @@ def test_report_method_documentation_has_real_public_output_and_actual_arguments
     validate_report_metric_examples(getattr(AdsAPI, method), model)
 
 
-def row_models():
+def row_models() -> tuple[type[BaseModel], ...]:
     result=set()
     for method in METHODS:
         row=get_args(getattr(schema,method).model_fields['data'].annotation)[0]
@@ -37,12 +41,15 @@ def row_models():
 
 
 @pytest.mark.parametrize('model',row_models(),ids=lambda model:model.__name__+':'+','.join(model.__annotations__))
-def test_report_row_own_fields_have_real_typed_single_examples(model):
+def test_report_row_own_fields_have_real_typed_single_examples(model: type[BaseModel]) -> None:
     validate_field_examples(model)
 
 
 @pytest.mark.parametrize("block", [1, 2], ids=["call", "output"])
-def test_report_documentation_rejects_code_at_directive_indentation(monkeypatch, block):
+def test_report_documentation_rejects_code_at_directive_indentation(
+    monkeypatch: pytest.MonkeyPatch,
+    block: int,
+) -> None:
     method = AdsAPI.SpCampaignReports
     parts = method.__doc__.split(".. code-block:: python")
     parts[block] = "\n".join(line[4:] if line.strip() else line for line in parts[block].split("\n"))
@@ -51,7 +58,7 @@ def test_report_documentation_rejects_code_at_directive_indentation(monkeypatch,
         validate_report_metric_examples(method, schema.SpCampaignReports)
 
 
-def test_rich_real_hourly_example_cannot_regress_to_zero_cost(monkeypatch):
+def test_rich_real_hourly_example_cannot_regress_to_zero_cost(monkeypatch: pytest.MonkeyPatch) -> None:
     method = AdsAPI.SpCampaignHourData
     assert '"cost": 1.5' in method.__doc__
     monkeypatch.setattr(method, "__doc__", method.__doc__.replace('"cost": 1.5', '"cost": 0.0', 1))
@@ -60,8 +67,11 @@ def test_rich_real_hourly_example_cannot_regress_to_zero_cost(monkeypatch):
 
 
 @pytest.mark.parametrize('model',[param.AdReports,param.AdHourData,param.SpQueryReports])
-def test_report_parameter_docs_and_examples_match_existing_model(model):
-    assert 'Args:' in inspect.getdoc(model) and 'Examples:' in inspect.getdoc(model)
+def test_report_parameter_docs_and_examples_match_existing_model(model: type[BaseModel]) -> None:
+    doc = inspect.getdoc(model)
+    assert 'Examples:' in doc and 'Raises:' not in doc
+    if model is not param.SpQueryReports:
+        assert '不转换时区' in doc
     data={}
     for name,field in model.model_fields.items():
         if field.examples:data[field.alias or name]=field.examples[0]

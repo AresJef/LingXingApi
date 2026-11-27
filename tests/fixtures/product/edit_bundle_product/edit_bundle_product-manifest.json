@@ -1,0 +1,1276 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditBundleProduct",
+  "source_sha256": "3b6ec234d2be17f259cc33dba5fcff4dbe713886f4af56277be8a392179059b5",
+  "checks": {
+    "write_id_matches_two_independent_readbacks": {
+      "status": "proved"
+    },
+    "status_readback_0_1_2": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "live-status-3",
+    "live-empty-entire-group",
+    "live-invalid-identities",
+    "deletion"
+  ],
+  "samples": [
+    {
+      "label": "01-create-single",
+      "request": {
+        "group_list": [
+          {
+            "quantity": 2,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品01",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-01-create-single.json",
+      "sha256": "cba105c3bd21ccc6320cf0d63e2cc4ea62736029bd8dc2d1201eaa977c645e22"
+    },
+    {
+      "label": "02-rename-omit-group",
+      "request": {
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-02-rename-omit-group.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "03-scalars-populate",
+      "request": {
+        "description": "SDK TEST BUNDLE ONLY",
+        "model": "SDK-MODEL-A",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": "套"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-03-scalars-populate.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "04-scalars-clear",
+      "request": {
+        "description": "",
+        "model": "",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": ""
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-04-scalars-clear.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "05-quantity-three",
+      "request": {
+        "group_list": [
+          {
+            "quantity": 3,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-05-quantity-three.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "06-ratio-one",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 3,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-06-ratio-one.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "07-quantity-one",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-07-quantity-one.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "08-status-2",
+      "request": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-08-status-2.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "09-status-0",
+      "request": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-09-status-0.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "10-status-1",
+      "request": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-10-status-1.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "11-two-distinct",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 0.6,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.4,
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-11-two-distinct.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "12-three-distinct",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 0.25,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.25,
+            "quantity": 2,
+            "sku": "LOCAL0002"
+          },
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0003"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-12-three-distinct.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "13-omit-one-from-new",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0003"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-13-omit-one-from-new.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "14-restore-new-original",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-14-restore-new-original.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "15-omit-previously-nonzero-ratio",
+      "request": {
+        "group_list": [
+          {
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-15-omit-previously-nonzero-ratio.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "16-restore-new-ratio",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-16-restore-new-ratio.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "17-mixed-ratio-one-missing",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 0.6,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[mixed-ratio-one-missing]",
+      "fixture": "edit_bundle_product-17-mixed-ratio-one-missing.json",
+      "sha256": "71d9c938b858313f3c94d320404acbec91435b62151d3e36f3d66c2598c0819d"
+    },
+    {
+      "label": "18-all-explicit-sum-not-one",
+      "request": {
+        "group_list": [
+          {
+            "cost_ratio": 0.3,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.4,
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[all-explicit-sum-not-one]",
+      "fixture": "edit_bundle_product-18-all-explicit-sum-not-one.json",
+      "sha256": "a656519dd303557fed20d0a420265ab3b62b4e56f291fc7343b2653cf8b06a41"
+    },
+    {
+      "label": "19-single-image",
+      "request": {
+        "picture_list": [
+          {
+            "is_primary": 1,
+            "pic_url": "https://example.test/bundle-image-01.jpg"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-19-single-image.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "20-two-images-flip-main",
+      "request": {
+        "picture_list": [
+          {
+            "is_primary": 0,
+            "pic_url": "https://example.test/bundle-image-01.jpg"
+          },
+          {
+            "is_primary": 1,
+            "pic_url": "https://example.test/bundle-image-02.png"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-20-two-images-flip-main.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "21-omit-images",
+      "request": {
+        "model": "SDK-IMAGE-PROBE",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-21-omit-images.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "22-clear-images",
+      "request": {
+        "model": "",
+        "picture_list": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-22-clear-images.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "23-clear-only-original",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-23-clear-only-original.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "24-restore-exact-original",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-24-restore-exact-original.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "25-assign-alternate-mode0",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020002
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-25-assign-alternate-mode0.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "26-restore-mode0",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-26-restore-mode0.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "27-assign-alternate-mode1",
+      "request": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [
+          87020002
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-27-assign-alternate-mode1.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "28-restore-mode1",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-28-restore-mode1.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "29-populate-scalars",
+      "request": {
+        "description": "SDK Test Bundle scalar omission 261125",
+        "model": "SDK TEST MODEL 261125",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": "测试件"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-29-populate-scalars.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "30-rename-omitting-scalars",
+      "request": {
+        "product_name": "示例捆绑产品03",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-30-rename-omitting-scalars.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "31-restore-name-and-scalars",
+      "request": {
+        "description": "",
+        "model": "",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": ""
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-31-restore-name-and-scalars.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "32-brand-assign-id",
+      "request": {
+        "brand_id": 8701,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-32-brand-assign-id.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "33-brand-clear-id-zero-name-empty",
+      "request": {
+        "brand": "",
+        "brand_id": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-33-brand-clear-id-zero-name-empty.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "34-developer-assign-id",
+      "request": {
+        "product_developer_uid": 87020002,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-34-developer-assign-id.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "35-developer-clear-id-zero-name-empty",
+      "request": {
+        "product_developer": "",
+        "product_developer_uid": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-35-developer-clear-id-zero-name-empty.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "36-assign-category",
+      "request": {
+        "category_id": 87001,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-36-assign-category.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "37-clear-category",
+      "request": {
+        "category": "",
+        "category_id": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-37-clear-category.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "38-clear-owner-baseline",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-38-clear-owner-baseline.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "39-append-creator-empty-owner-list",
+      "request": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-39-append-creator-empty-owner-list.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "40-zero-owner-baseline",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-40-zero-owner-baseline.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "41-project-original-baseline",
+      "request": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-41-project-original-baseline.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "42-set-alternate-creator",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_creator_uid": 87020002,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-42-set-alternate-creator.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "43-project-after-alternate",
+      "request": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-43-project-after-alternate.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "44-restore-original-creator",
+      "request": {
+        "is_append_product_duty": 0,
+        "product_creator_uid": 87020001,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-44-restore-original-creator.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    },
+    {
+      "label": "45-project-restored-original",
+      "request": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditBundleProduct[success]",
+      "fixture": "edit_bundle_product-45-project-restored-original.json",
+      "sha256": "6281c2f8cbc143b03a219228731cbc5ca170fa3ac09e042e714ab1b1a46df489"
+    }
+  ],
+  "targets": [
+    {
+      "label": "01-create-single",
+      "arguments": {
+        "group_list": [
+          {
+            "quantity": 2,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品01",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "02-rename-omit-group",
+      "arguments": {
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "03-scalars-populate",
+      "arguments": {
+        "description": "SDK TEST BUNDLE ONLY",
+        "model": "SDK-MODEL-A",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": "套"
+      }
+    },
+    {
+      "label": "04-scalars-clear",
+      "arguments": {
+        "description": "",
+        "model": "",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": ""
+      }
+    },
+    {
+      "label": "05-quantity-three",
+      "arguments": {
+        "group_list": [
+          {
+            "quantity": 3,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "06-ratio-one",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 3,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "07-quantity-one",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "08-status-2",
+      "arguments": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 2
+      }
+    },
+    {
+      "label": "09-status-0",
+      "arguments": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 0
+      }
+    },
+    {
+      "label": "10-status-1",
+      "arguments": {
+        "sku": "BUNDLE-SKU001",
+        "product_name": "示例捆绑产品02",
+        "status": 1
+      }
+    },
+    {
+      "label": "11-two-distinct",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 0.6,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.4,
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "12-three-distinct",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 0.25,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.25,
+            "quantity": 2,
+            "sku": "LOCAL0002"
+          },
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0003"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "13-omit-one-from-new",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.5,
+            "quantity": 1,
+            "sku": "LOCAL0003"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "14-restore-new-original",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "15-omit-previously-nonzero-ratio",
+      "arguments": {
+        "group_list": [
+          {
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "16-restore-new-ratio",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 1.0,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "17-mixed-ratio-one-missing",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 0.6,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "18-all-explicit-sum-not-one",
+      "arguments": {
+        "group_list": [
+          {
+            "cost_ratio": 0.3,
+            "quantity": 1,
+            "sku": "LOCAL0001"
+          },
+          {
+            "cost_ratio": 0.4,
+            "quantity": 1,
+            "sku": "LOCAL0002"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "19-single-image",
+      "arguments": {
+        "picture_list": [
+          {
+            "is_primary": 1,
+            "pic_url": "https://example.test/bundle-image-01.jpg"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "20-two-images-flip-main",
+      "arguments": {
+        "picture_list": [
+          {
+            "is_primary": 0,
+            "pic_url": "https://example.test/bundle-image-01.jpg"
+          },
+          {
+            "is_primary": 1,
+            "pic_url": "https://example.test/bundle-image-02.png"
+          }
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "21-omit-images",
+      "arguments": {
+        "model": "SDK-IMAGE-PROBE",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "22-clear-images",
+      "arguments": {
+        "model": "",
+        "picture_list": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "23-clear-only-original",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "24-restore-exact-original",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "25-assign-alternate-mode0",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020002
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "26-restore-mode0",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "27-assign-alternate-mode1",
+      "arguments": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [
+          87020002
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "28-restore-mode1",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "29-populate-scalars",
+      "arguments": {
+        "description": "SDK Test Bundle scalar omission 261125",
+        "model": "SDK TEST MODEL 261125",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": "测试件"
+      }
+    },
+    {
+      "label": "30-rename-omitting-scalars",
+      "arguments": {
+        "product_name": "示例捆绑产品03",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "31-restore-name-and-scalars",
+      "arguments": {
+        "description": "",
+        "model": "",
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001",
+        "unit": ""
+      }
+    },
+    {
+      "label": "32-brand-assign-id",
+      "arguments": {
+        "brand_id": 8701,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "33-brand-clear-id-zero-name-empty",
+      "arguments": {
+        "brand": "",
+        "brand_id": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "34-developer-assign-id",
+      "arguments": {
+        "product_developer_uid": 87020002,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "35-developer-clear-id-zero-name-empty",
+      "arguments": {
+        "product_developer": "",
+        "product_developer_uid": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "36-assign-category",
+      "arguments": {
+        "category_id": 87001,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "37-clear-category",
+      "arguments": {
+        "category": "",
+        "category_id": 0,
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "38-clear-owner-baseline",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "39-append-creator-empty-owner-list",
+      "arguments": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "40-zero-owner-baseline",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "41-project-original-baseline",
+      "arguments": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "42-set-alternate-creator",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_creator_uid": 87020002,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "43-project-after-alternate",
+      "arguments": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "44-restore-original-creator",
+      "arguments": {
+        "is_append_product_duty": 0,
+        "product_creator_uid": 87020001,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    },
+    {
+      "label": "45-project-restored-original",
+      "arguments": {
+        "is_append_product_duty": 1,
+        "product_duty_uids": [],
+        "product_name": "示例捆绑产品02",
+        "sku": "BUNDLE-SKU001"
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 43,
+    "expected_business_rejections": 2,
+    "unique_bundles": 1
+  },
+  "diagnostics": [],
+  "source_business_attempts": 45,
+  "imported_read_count": 0
+}

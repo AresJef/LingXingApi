@@ -1,0 +1,66 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaInventoryAdjustments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "sid": 90002,
+        "report_date": "2026-10-09",
+        "transaction_item_id": "00000000000004",
+        "fnsku": "A00000AAAB",
+        "msku": "AAA000AAAA6",
+        "item_name": "示例商品 001",
+        "fulfillment_center_id": "MAN2",
+        "quantity": 3,
+        "reason": "F",
+        "disposition": "SELLABLE",
+        "reason_text": "Inventory found"
+      },
+      {
+        "sid": 90002,
+        "report_date": "2026-10-17",
+        "transaction_item_id": "00000000000007",
+        "fnsku": "A00000AAAB",
+        "msku": "AAA000AAAA6",
+        "item_name": "示例商品 001",
+        "fulfillment_center_id": "EDI4",
+        "quantity": 1,
+        "reason": "F",
+        "disposition": "SELLABLE",
+        "reason_text": "Inventory found"
+      },
+      {
+        "sid": 90002,
+        "report_date": "2026-10-09",
+        "transaction_item_id": "00000000000005",
+        "fnsku": "A00000AAAB",
+        "msku": "AAA000AAAA6",
+        "item_name": "示例商品 001",
+        "fulfillment_center_id": "MAN2",
+        "quantity": -3,
+        "reason": "M",
+        "disposition": "SELLABLE",
+        "reason_text": "Inventory misplaced"
+      },
+      {
+        "sid": 90002,
+        "report_date": "2026-10-15",
+        "transaction_item_id": "00000000000006",
+        "fnsku": "A00000AAAB",
+        "msku": "AAA000AAAA6",
+        "item_name": "示例商品 001",
+        "fulfillment_center_id": "EDI4",
+        "quantity": -1,
+        "reason": "M",
+        "disposition": "CUSTOMER_DAMAGED",
+        "reason_text": "Inventory misplaced"
+      }
+    ],
+    "total": 14
+  }
+}

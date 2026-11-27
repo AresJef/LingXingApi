@@ -1,0 +1,246 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.ProductGlobalAttributes",
+  "source_sha256": "501c73a7c16bdfc0a7d494fba5ffc444f948967f20cc669ec3ee0bb3da5f7a06",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "pagination_and_repeat": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "multiple-page-large-inventory",
+    "attribute-mutations"
+  ],
+  "samples": [
+    {
+      "label": "first-two",
+      "request": {
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-first-two.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "length-one",
+      "request": {
+        "offset": 0,
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-length-one.json",
+      "sha256": "8a336664379960a325aa1bbecaed07e95430a8893f463536ff2bbd9a18a4522c"
+    },
+    {
+      "label": "length-two",
+      "request": {
+        "offset": 0,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-length-two.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "offset-one",
+      "request": {
+        "offset": 1,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-offset-one.json",
+      "sha256": "de8c8bc3e1326c33cf522b84aef151fee0dea061e274f2d799c0c74e7609576b"
+    },
+    {
+      "label": "omitted",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-omitted.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "length-one-only",
+      "request": {
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-length-one-only.json",
+      "sha256": "8a336664379960a325aa1bbecaed07e95430a8893f463536ff2bbd9a18a4522c"
+    },
+    {
+      "label": "offset-zero-only",
+      "request": {
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-offset-zero-only.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "explicit-none",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-explicit-none.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "length-200",
+      "request": {
+        "offset": 0,
+        "length": 200
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-length-200.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "offset": 0,
+        "length": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-length-zero.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    },
+    {
+      "label": "tail",
+      "request": {
+        "offset": 2,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_global_attributes-tail.json",
+      "sha256": "06c3419f999138e18f06539b9c00745461b9e6213b8522f71392bb07d124ee8c"
+    },
+    {
+      "label": "first-two-repeat",
+      "request": {
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_global_attributes-first-two-repeat.json",
+      "sha256": "bd93d7c34a6b81d9262b8b7691b4cb387ba01c86d2121f78fe9c0e869e9ac5a3"
+    }
+  ],
+  "targets": [
+    {
+      "label": "first-two",
+      "arguments": {
+        "offset": 0,
+        "length": 20
+      }
+    },
+    {
+      "label": "length-one",
+      "arguments": {
+        "offset": 0,
+        "length": 1
+      }
+    },
+    {
+      "label": "length-two",
+      "arguments": {
+        "offset": 0,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-one",
+      "arguments": {
+        "offset": 1,
+        "length": 2
+      }
+    },
+    {
+      "label": "omitted",
+      "arguments": {}
+    },
+    {
+      "label": "length-one-only",
+      "arguments": {
+        "length": 1
+      }
+    },
+    {
+      "label": "offset-zero-only",
+      "arguments": {
+        "offset": 0
+      }
+    },
+    {
+      "label": "explicit-none",
+      "arguments": {}
+    },
+    {
+      "label": "length-200",
+      "arguments": {
+        "offset": 0,
+        "length": 200
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 0
+      }
+    },
+    {
+      "label": "tail",
+      "arguments": {
+        "offset": 2,
+        "length": 20
+      }
+    },
+    {
+      "label": "first-two-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 20
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 12,
+    "nonempty": 11,
+    "empty": 1,
+    "distinct_product_global_attributes": 2
+  },
+  "diagnostics": [],
+  "source_business_attempts": 13,
+  "imported_read_count": 12
+}

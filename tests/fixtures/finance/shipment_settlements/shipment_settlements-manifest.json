@@ -1,0 +1,3114 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.ShipmentSettlements",
+  "source_sha256": "bd7b98a5f64c870c8003202bf1535e6bf82a2a610a27afb566a363d745247154",
+  "checks": {
+    "complete_records_and_page_contract": {
+      "status": "proved"
+    },
+    "complete_small_query_pages_and_tail": {
+      "status": "proved"
+    },
+    "end_complete_data_reread": {
+      "status": "proved"
+    },
+    "actual_filters": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "nonempty-categoryName",
+    "nonzero-giftwrap-amounts",
+    "all-history-and-future-statuses",
+    "original-timestamp-timezone-proof"
+  ],
+  "samples": [
+    {
+      "label": "history-coverage-1",
+      "request": {
+        "amazonSellerIds": [
+          "A00AAAA0AAA0AB",
+          "A000AAA0AAAA01",
+          "A0AA0A0AAAAA0B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0A0AAAAA0AAA1",
+          "A00000AAAA0A0B",
+          "A0AA0A00AAA0AB",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAA0AAAAAAC",
+          "A0A0AA00AAAB",
+          "AAAAA0AAAAAA1",
+          "AA0A0AAA0AA0B",
+          "AA0AAAAA0A0AB",
+          "AAAAAA0AA000B",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          1127,
+          1128,
+          1133,
+          1144,
+          1146,
+          1156,
+          1158,
+          1168,
+          1170,
+          1172,
+          1183,
+          1203,
+          1212,
+          1224,
+          10016,
+          10023,
+          10033,
+          10035,
+          10052,
+          10054
+        ],
+        "timeType": "04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-1.json",
+      "sha256": "94b7ed0abd0facb065b9b8ff2ef08b20c085a56b8be7db18ed5d15ddd69bbff6"
+    },
+    {
+      "label": "history-coverage-2",
+      "request": {
+        "amazonSellerIds": [
+          "A000AAA0AAAA01",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A00A0AA0000AAB",
+          "A0000AAAAA00AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0A0AA000AAAAB",
+          "A0AA0AAAA0000B",
+          "AA0AA0A00AA0B",
+          "AA0A0AAAAAAAB"
+        ],
+        "filterBeginDate": "2026-11-01",
+        "filterEndDate": "2026-11-05",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          10058,
+          10068,
+          10070,
+          10073,
+          10074,
+          1125,
+          1126,
+          1129,
+          1130,
+          1131,
+          1132,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-2.json",
+      "sha256": "e2dda32df94fd76d83cd03473f5850b801cf667d2a98a4f6fd99068fbd4b6811"
+    },
+    {
+      "label": "history-coverage-3",
+      "request": {
+        "amazonSellerIds": [
+          "A00AAAA0AAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          1231
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-3.json",
+      "sha256": "5f60dd107f1a5afaa8a8ad53132ac604091a9372720683d1e8b7df1f25560c95"
+    },
+    {
+      "label": "history-coverage-4",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0A0AAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          10001
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-4.json",
+      "sha256": "dd007b6a75397fcc2027024b6bf9c8a536bebaab122e4c0e0abf3f94aa11ba2b"
+    },
+    {
+      "label": "history-coverage-5",
+      "request": {
+        "amazonSellerIds": [
+          "A000AAA0AAAA01",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A00A0AA0000AAB",
+          "A0000AAAAA00AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0A0AA000AAAAB",
+          "A0AA0AAAA0000B",
+          "AA0AA0A00AA0B",
+          "AA0A0AAAAAAAB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          10058,
+          10068,
+          10070,
+          10073,
+          10074,
+          1125,
+          1126,
+          1129,
+          1130,
+          1131,
+          1132,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-5.json",
+      "sha256": "66cea136adc5fc7fd7143601b4cc290a0cc6f9e40e9b475e412cb3a89cdbbd3c"
+    },
+    {
+      "label": "history-coverage-6",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA00AA0AAA0B",
+          "A0A0AAAAA0AAA1",
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1",
+          "AA0AAA0AAAA0B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          1167,
+          1169,
+          1171,
+          1173,
+          1174,
+          1175,
+          1176,
+          1177,
+          1178,
+          1179,
+          1180,
+          1181,
+          1182,
+          1184,
+          1185,
+          1186,
+          1187,
+          1188,
+          1189,
+          1190
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-6.json",
+      "sha256": "eb0dbc565e4b8cbe70d0d8690285a2863fd431ebb6c726b0e3aec6f1c6db8737"
+    },
+    {
+      "label": "history-coverage-7",
+      "request": {
+        "amazonSellerIds": [
+          "A00A0AAAAAA0AB",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AAAAA0AAAAA1",
+          "A00AA0AA00AAA1",
+          "A00AA0A0AA0AAB",
+          "A0000AAAAA00AB",
+          "A0AAAA0AAAA0AB",
+          "A0AAA0AAAAAAB",
+          "A0A0AA00A0AAAB",
+          "A0A00AA0A0AAB",
+          "AA0A0A0AAAAAB",
+          "AAAAA0AAAAAA1",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAAAAAAB",
+          "AA000AAAAA001",
+          "AAAAAAAA000AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "offset": 0,
+        "sids": [
+          10046,
+          10047,
+          10048,
+          10049,
+          10050,
+          10051,
+          10053,
+          10055,
+          10056,
+          10057,
+          10059,
+          10060,
+          10061,
+          10062,
+          10063,
+          10064,
+          10065,
+          10066,
+          10067,
+          10069
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-7.json",
+      "sha256": "59a26c175b68a121a32d4c77920a0b58c849ada8286a0191c1a501890f79af73"
+    },
+    {
+      "label": "history-coverage-8",
+      "request": {
+        "amazonSellerIds": [
+          "A000AAAA0AAAA1",
+          "A0A0AA00AAAB",
+          "AAAAA0AAAAAA1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB"
+        ],
+        "filterBeginDate": "2025-12-01",
+        "filterEndDate": "2025-12-31",
+        "length": 1000,
+        "offset": 1000,
+        "sids": [
+          1143,
+          1145,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1157,
+          1159,
+          1160,
+          1161,
+          1162,
+          1163,
+          1164,
+          1165,
+          1166
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-history-coverage-8.json",
+      "sha256": "6f97bdcef1711fc5f4a0b8bc9222a0cb0761e1a38ec6a1f596be8c21f3ab4159"
+    },
+    {
+      "label": "required-only-default-page",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-required-only-default-page.json",
+      "sha256": "ed86501b14d9714a5c87b5e9392ce6a719a7071909708d486c1fd03fdba67226"
+    },
+    {
+      "label": "explicit-none-optionals",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-explicit-none-optionals.json",
+      "sha256": "ecdadf17d60bb66a6f257de32c57752bc252ce0ad566d8b2ce7e12e3cf323f24"
+    },
+    {
+      "label": "multi-shop-seller-union",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB",
+          "A0AAAA0AA0AA01"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168,
+          10054
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-multi-shop-seller-union.json",
+      "sha256": "451d9cbf2c344c7aebce6f5646f569d4fce55d55bb4f961204d6811d9235b4b2"
+    },
+    {
+      "label": "disjoint-shop-seller",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAA0AA0AA01"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-disjoint-shop-seller.json",
+      "sha256": "b1641eb01e9a73276be15dad6ec821b9baa3f3df2ef7e21eadc6dc2b8f5c284c"
+    },
+    {
+      "label": "date-type-1",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-1.json",
+      "sha256": "0acbe09c00ab9ff464083221ef55ab3049371e1c9627510f890ed2f2dcbba203"
+    },
+    {
+      "label": "date-type-2",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "02"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-2.json",
+      "sha256": "66c52c5c51ae6286535001940b7ee8b36e6a1fdb846768471552d07ef603d8c4"
+    },
+    {
+      "label": "date-type-3",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-3.json",
+      "sha256": "879ab72179e332787d8e99ad95c27957c53feafc27f5ad757c8f08f563bb2a15"
+    },
+    {
+      "label": "date-type-4",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-4.json",
+      "sha256": "95e66d623fb692c0b4796a74e00dd9b002dd2aee25fce842a44af3235aa0a7a1"
+    },
+    {
+      "label": "date-type-5",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "05"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-5.json",
+      "sha256": "e5a476feff5818a9f87becc173a3f4b87b85e38344d99ab919042fde66092b38"
+    },
+    {
+      "label": "date-type-6",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "06"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-6.json",
+      "sha256": "7d521f2fbcb62eb1b0cf1da44d239c0504cba88ef6973492e44eedfcb712b002"
+    },
+    {
+      "label": "date-objects",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-objects.json",
+      "sha256": "b955e3b36dfde544130ad99fbf6caf86447cfe4fb8fabb1b67b2ad8b0ee17e5d"
+    },
+    {
+      "label": "aware-datetime-preserves-calendar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-aware-datetime-preserves-calendar.json",
+      "sha256": "339e807122ecc80233e570ecb259812f1fa12246d9b6cbbfc541da811fa2accf"
+    },
+    {
+      "label": "mskus-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-mskus-scalar.json",
+      "sha256": "e3a59c2567e0448a6a270efa181c523aef1a9cf88a09521c60f9510280df623c"
+    },
+    {
+      "label": "mskus-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB",
+          "000-0-AAA-AAAA-000 000AA-0A0A-AC"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-mskus-multi.json",
+      "sha256": "6953c724ba28d96bce4c0529635ba1119e447fb6aabb3060b5e56fec9765e308"
+    },
+    {
+      "label": "lskus-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "skus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-lskus-scalar.json",
+      "sha256": "b2b7453e45260997718e5e11d640a5dcc12ea0ae7550f807c7c121538341ced1"
+    },
+    {
+      "label": "lskus-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "skus": [
+          "000AA-AA-00AAAA-0000-AB",
+          "000-0-AAA-AAAA-000-000AA-0A0A-AA1"
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-lskus-multi.json",
+      "sha256": "0e3fa3a0c8c1bdf94ea7488e00d8edcd71f7a3e42e7b360fe48aba3cb692cac4"
+    },
+    {
+      "label": "product-names-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "productNames": [
+          "000-AA-A0A0AAAAAC"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-product-names-scalar.json",
+      "sha256": "7550bc1897b70d642f803f9e16a3652b00609d8159d09a9de2cd8ecf87c2691f"
+    },
+    {
+      "label": "product-names-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "productNames": [
+          "000-AA-A0A0AAAAAC",
+          "000-AA-A0AAA0A0AB"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-product-names-multi.json",
+      "sha256": "58d738ecaffc3557fc4d46318d3890e9e89cc0a3f84dfe696600dbc46f4ca872"
+    },
+    {
+      "label": "amazon-order-ids-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "orderNumbers": [
+          "000-0000000-0002047"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-amazon-order-ids-scalar.json",
+      "sha256": "50ab7173f30aef40f23d241c5f6bad892e7ffe75d50efa6624a154c9d8607992"
+    },
+    {
+      "label": "amazon-order-ids-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "orderNumbers": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-amazon-order-ids-multi.json",
+      "sha256": "e4d140cab9e47ef5e03196767fd2a1f891d1d303b6eab749817742d284fc2c13"
+    },
+    {
+      "label": "shipment-ids-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "shipmentNumbers": [
+          "Aa0aAaAaE"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-shipment-ids-scalar.json",
+      "sha256": "a1e5a51141abc484e03b322a877614518d113d027f4522fd1a7d60f1e07bfec0"
+    },
+    {
+      "label": "shipment-ids-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "shipmentNumbers": [
+          "Aa0aAaAaE",
+          "AaAAAAAAD"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-shipment-ids-multi.json",
+      "sha256": "d82e449e2eeaf03e2990f022d72f07598108da4c556314b0c81e18c7fadb4135"
+    },
+    {
+      "label": "tracking-numbers-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "timeType": "03",
+        "trackCodes": [
+          "0000000000000000000133"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-tracking-numbers-scalar.json",
+      "sha256": "e74ccbd5403e9582d40de67c7830b61c03c820273b7acab545b02efd4a66a61d"
+    },
+    {
+      "label": "tracking-numbers-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "timeType": "03",
+        "trackCodes": [
+          "0000000000000000000133",
+          "AAA000000001492"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-tracking-numbers-multi.json",
+      "sha256": "a2be6c8c95145d2c43e1e4dda52ab3b228701908564b0b36ae319e96a84e5a21"
+    },
+    {
+      "label": "country-codes-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "countryCodes": [
+          "US"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-country-codes-scalar.json",
+      "sha256": "99e0ee2890963c9bd4ed1992e9da608ae866313008382e7be8ec967ef3b39de1"
+    },
+    {
+      "label": "country-codes-multi",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "countryCodes": [
+          "US"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-country-codes-multi.json",
+      "sha256": "79493fc1cae0d06298b17164c240ffbb77b5a217e8ba5de27f62be7b61b511af"
+    },
+    {
+      "label": "matching-filter-combination",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "countryCodes": [
+          "US"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 20,
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ],
+        "orderNumbers": [
+          "000-0000000-0002047"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-matching-filter-combination.json",
+      "sha256": "8b8aff807896017e09727e98b77c3fa730879dfd94406c17dc26f2919dbef222"
+    },
+    {
+      "label": "disjoint-filter-combination",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "mskus": [
+          "000-0-AAA-AAAA-000 000AA-0A0A-AC"
+        ],
+        "orderNumbers": [
+          "000-0000000-0002047"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-disjoint-filter-combination.json",
+      "sha256": "d1945a48ab14de8d7ee34568d00df8258c0aef79d9bdd8ddcb598a491b6fed49"
+    },
+    {
+      "label": "offset-0-length-1",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 0,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-offset-0-length-1.json",
+      "sha256": "0cb69223a6fdb3fa7764034bee3cf1f1b6f5ca53e9e5382cfd8b4a2850aa9b40"
+    },
+    {
+      "label": "offset-1-length-1",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 1,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-offset-1-length-1.json",
+      "sha256": "a386ee56e65eb250ef158737b7a0e8bde7c8cbf0522f082aa16e8c1197f13182"
+    },
+    {
+      "label": "length-1000",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1000,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-length-1000.json",
+      "sha256": "62ec36e02c8816aeac23b201edb1f80d3da637b27ae76f5b29bf1ec848d2455f"
+    },
+    {
+      "label": "offset-outside",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 9999999,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-offset-outside.json",
+      "sha256": "fcbe5d14508896bacf517b15a69f9b5139868d5e358d63e90c837caba0046e6d"
+    },
+    {
+      "label": "reversed-dates",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-31",
+        "filterEndDate": "2026-10-01",
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-reversed-dates.json",
+      "sha256": "ffffe56034047aefef4d8e8534003185db253b9029c5c7a03e614a719e3aa08d"
+    },
+    {
+      "label": "same-day",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-31",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-same-day.json",
+      "sha256": "e1d0c857a8d25a5af2d7113b427f3cbbf3987b75f1431501763a0409a9c5ebd6"
+    },
+    {
+      "label": "date-type-string-03",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-date-type-string-03.json",
+      "sha256": "c82430651a2ea1db35c2fe3aef8ddf686ccf5a04b9790a4b87290b5cf1e1c54c"
+    },
+    {
+      "label": "empty-filter-list",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "mskus": [],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-empty-filter-list.json",
+      "sha256": "a4f403c4c61251b86db9e262fd3b0a0afbf0a8181e55247e8b977c80ed98a8c6"
+    },
+    {
+      "label": "none-sids",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-none-sids.json",
+      "sha256": "b796c19ebd681deafb614cfb7b22e068a3145d173163f24e02d1b3cd70c88a78"
+    },
+    {
+      "label": "offset-0-end-reread",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 0,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-offset-0-end-reread.json",
+      "sha256": "b282541e3f9219846843b23081ef369549833920b5b0550e127782b802525f0a"
+    },
+    {
+      "label": "country-union-a",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "countryCodes": [
+          "US"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-country-union-a.json",
+      "sha256": "9a5e8cf393f3a10f8ad2da44e9c3ee21b3ce791134c93c1e3c53421cd1d50970"
+    },
+    {
+      "label": "country-union-b",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "countryCodes": [
+          "UK"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-country-union-b.json",
+      "sha256": "b2491a1bca62d488c26092d5c6d9f262bf6976d734414314a1794f3f88ef0c46"
+    },
+    {
+      "label": "country-union-a-b",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "countryCodes": [
+          "US",
+          "UK"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-country-union-a-b.json",
+      "sha256": "e4fd363847c39c1c458c7385e234502d68d01a2a3334d477f57024eeda52a652"
+    },
+    {
+      "label": "country-disjoint",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "countryCodes": [
+          "UK"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-country-disjoint.json",
+      "sha256": "a455e817d4f727e6530a7a508cfbc77afda0c18aede3c4ca3a715e03856d93fe"
+    },
+    {
+      "label": "small-page-0",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 0,
+        "orderNumbers": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-small-page-0.json",
+      "sha256": "84c97685837ce5bfa65c3db4a4d01ce7a3671dd485c3353847b4ae725d92abe9"
+    },
+    {
+      "label": "small-page-1",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 1,
+        "orderNumbers": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-small-page-1.json",
+      "sha256": "517fec65f589583f8fede38e0afc626310dfb1592fdb172fdaf4601ea07553f8"
+    },
+    {
+      "label": "small-page-2-empty",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 2,
+        "orderNumbers": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-small-page-2-empty.json",
+      "sha256": "ce4d948222ca7691f39aed7b1d0e2c07b92f59a890ea21b41ca69943651d4f70"
+    },
+    {
+      "label": "small-page-0-reread",
+      "request": {
+        "amazonSellerIds": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 1,
+        "offset": 0,
+        "orderNumbers": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ],
+        "sids": [
+          1168
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-small-page-0-reread.json",
+      "sha256": "8ed38baa5d75515883b034157d365ae7f15a38b04af2f3834fd698b76768302d"
+    },
+    {
+      "label": "extra-two-order-baseline",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-two-order-baseline.json",
+      "sha256": "108f3f79d06ec3e4907fa659d00f87d7fbd31b9438e740360248df507c1dd34c"
+    },
+    {
+      "label": "extra-both-none",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-both-none.json",
+      "sha256": "356f22487cc10c40b7dbadc359aeab785dcbdf312b93423bc67c42a02f150e1e"
+    },
+    {
+      "label": "extra-fulfillment-fba",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "fulfillmentType": "01",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-fulfillment-fba.json",
+      "sha256": "162f35f962f97606ef587d4e9503e7ba9eb4d073254428ebb8e0fa18205945e4"
+    },
+    {
+      "label": "extra-custom-a-scalar",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "00-00000-00000 aaa-ab"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-custom-a-scalar.json",
+      "sha256": "b1301587107a6315ff706341c6d437a6290a527871c8e6b4df9bfc902af2d24a"
+    },
+    {
+      "label": "extra-custom-b-list",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "AA000-0000000-0000006"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-custom-b-list.json",
+      "sha256": "f39cc7e04d6862bd2ca922e9283d9082e7b7d5886873f472fa93f2468db39aa4"
+    },
+    {
+      "label": "extra-custom-ab-list",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "00-00000-00000 aaa-ab",
+          "AA000-0000000-0000006"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-custom-ab-list.json",
+      "sha256": "19a572d52ccb1e91a1ea15302df684a88dd3d539a2b219dcfd6efd6e9ad963e9"
+    },
+    {
+      "label": "extra-custom-empty-list",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-custom-empty-list.json",
+      "sha256": "a8aa877320418ce4b512643daf978c7b1c49573a3bb16f4a508fc3e6b669f163"
+    },
+    {
+      "label": "extra-custom-absent",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "AAA-AAAAAA-AAAAAA-0A00A001"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-extra-custom-absent.json",
+      "sha256": "63a2bfbcf8174c4d9cb2ae74031410e6bc7d6e709c82275a0f48961611125fbf"
+    },
+    {
+      "label": "extra-custom-with-fba",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "00-00000-00000 aaa-ab",
+          "AA000-0000000-0000006"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "fulfillmentType": "01",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-custom-with-fba.json",
+      "sha256": "9c570daba085c394440c8e8f7d3db4b3e615671f99e5bbec4ffbb1d0b2e5bd5f"
+    },
+    {
+      "label": "extra-custom-disjoint-order",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "customNumbers": [
+          "00-00000-00000 aaa-ab"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-extra-custom-disjoint-order.json",
+      "sha256": "039352022738834e1cf6fe7b6af7bc5372439d2651eb5dc7b2ccbe9ef6638107"
+    },
+    {
+      "label": "extra-baseline-end-reread",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_settlements-extra-baseline-end-reread.json",
+      "sha256": "5758982ab36d0dd3b457b47d5e6a0a840199481d617fcc18182b6d7967995544"
+    },
+    {
+      "label": "strict-fbm-two-orders",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "fulfillmentType": "02",
+        "length": 100,
+        "orderNumbers": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-strict-fbm-two-orders.json",
+      "sha256": "fdfc273238260fd87e38072d1fd7dab94ec1cf80784e2ba4c300b3f22e8477f4"
+    },
+    {
+      "label": "strict-fbm-shop-month",
+      "request": {
+        "amazonSellerIds": [
+          "A0AA0AAAA0000B"
+        ],
+        "filterBeginDate": "2026-10-01",
+        "filterEndDate": "2026-10-31",
+        "fulfillmentType": "02",
+        "length": 20,
+        "sids": [
+          1133
+        ],
+        "timeType": "03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_settlements-strict-fbm-shop-month.json",
+      "sha256": "25400a77a08b1778b237b80d8e7d2b0dc0bb6e7c97be01004f789e6f47f045e3"
+    }
+  ],
+  "targets": [
+    {
+      "label": "history-coverage-1",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          1127,
+          1128,
+          1133,
+          1144,
+          1146,
+          1156,
+          1158,
+          1168,
+          1170,
+          1172,
+          1183,
+          1203,
+          1212,
+          1224,
+          10016,
+          10023,
+          10033,
+          10035,
+          10052,
+          10054
+        ],
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A000AAA0AAAA01",
+          "A0AA0A0AAAAA0B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0A0AAAAA0AAA1",
+          "A00000AAAA0A0B",
+          "A0AA0A00AAA0AB",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAA0AAAAAAC",
+          "A0A0AA00AAAB",
+          "AAAAA0AAAAAA1",
+          "AA0A0AAA0AA0B",
+          "AA0AAAAA0A0AB",
+          "AAAAAA0AA000B",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "04"
+      }
+    },
+    {
+      "label": "history-coverage-2",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          10058,
+          10068,
+          10070,
+          10073,
+          10074,
+          1125,
+          1126,
+          1129,
+          1130,
+          1131,
+          1132,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142
+        ],
+        "seller_ids": [
+          "A000AAA0AAAA01",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A00A0AA0000AAB",
+          "A0000AAAAA00AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0A0AA000AAAAB",
+          "A0AA0AAAA0000B",
+          "AA0AA0A00AA0B",
+          "AA0A0AAAAAAAB"
+        ],
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-05",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-3",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          1231
+        ],
+        "seller_ids": [
+          "A00AAAA0AAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-4",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          10001
+        ],
+        "seller_ids": [
+          "A0AA0A0AAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-5",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          10058,
+          10068,
+          10070,
+          10073,
+          10074,
+          1125,
+          1126,
+          1129,
+          1130,
+          1131,
+          1132,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142
+        ],
+        "seller_ids": [
+          "A000AAA0AAAA01",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A00A0AA0000AAB",
+          "A0000AAAAA00AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0A0AA000AAAAB",
+          "A0AA0AAAA0000B",
+          "AA0AA0A00AA0B",
+          "AA0A0AAAAAAAB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-6",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          1167,
+          1169,
+          1171,
+          1173,
+          1174,
+          1175,
+          1176,
+          1177,
+          1178,
+          1179,
+          1180,
+          1181,
+          1182,
+          1184,
+          1185,
+          1186,
+          1187,
+          1188,
+          1189,
+          1190
+        ],
+        "seller_ids": [
+          "A0AA00AA0AAA0B",
+          "A0A0AAAAA0AAA1",
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1",
+          "AA0AAA0AAAA0B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-7",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "sids": [
+          10046,
+          10047,
+          10048,
+          10049,
+          10050,
+          10051,
+          10053,
+          10055,
+          10056,
+          10057,
+          10059,
+          10060,
+          10061,
+          10062,
+          10063,
+          10064,
+          10065,
+          10066,
+          10067,
+          10069
+        ],
+        "seller_ids": [
+          "A00A0AAAAAA0AB",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AAAAA0AAAAA1",
+          "A00AA0AA00AAA1",
+          "A00AA0A0AA0AAB",
+          "A0000AAAAA00AB",
+          "A0AAAA0AAAA0AB",
+          "A0AAA0AAAAAAB",
+          "A0A0AA00A0AAAB",
+          "A0A00AA0A0AAB",
+          "AA0A0A0AAAAAB",
+          "AAAAA0AAAAAA1",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAAAAAAB",
+          "AA000AAAAA001",
+          "AAAAAAAA000AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "history-coverage-8",
+      "arguments": {
+        "offset": 1000,
+        "length": 1000,
+        "sids": [
+          1143,
+          1145,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1157,
+          1159,
+          1160,
+          1161,
+          1162,
+          1163,
+          1164,
+          1165,
+          1166
+        ],
+        "seller_ids": [
+          "A000AAAA0AAAA1",
+          "A0A0AA00AAAB",
+          "AAAAA0AAAAAA1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB"
+        ],
+        "start_date": "2025-12-01",
+        "end_date": "2025-12-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "required-only-default-page",
+      "arguments": {
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "explicit-none-optionals",
+      "arguments": {
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "multi-shop-seller-union",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168,
+          10054
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB",
+          "A0AAAA0AA0AA01"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "disjoint-shop-seller",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAA0AA0AA01"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "date-type-1",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01"
+      }
+    },
+    {
+      "label": "date-type-2",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "02"
+      }
+    },
+    {
+      "label": "date-type-3",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "date-type-4",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "04"
+      }
+    },
+    {
+      "label": "date-type-5",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "05"
+      }
+    },
+    {
+      "label": "date-type-6",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "06"
+      }
+    },
+    {
+      "label": "date-objects",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "aware-datetime-preserves-calendar",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "mskus-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ]
+      }
+    },
+    {
+      "label": "mskus-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB",
+          "000-0-AAA-AAAA-000 000AA-0A0A-AC"
+        ]
+      }
+    },
+    {
+      "label": "lskus-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "lskus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ]
+      }
+    },
+    {
+      "label": "lskus-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "lskus": [
+          "000AA-AA-00AAAA-0000-AB",
+          "000-0-AAA-AAAA-000-000AA-0A0A-AA1"
+        ]
+      }
+    },
+    {
+      "label": "product-names-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "product_names": [
+          "000-AA-A0A0AAAAAC"
+        ]
+      }
+    },
+    {
+      "label": "product-names-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "product_names": [
+          "000-AA-A0A0AAAAAC",
+          "000-AA-A0AAA0A0AB"
+        ]
+      }
+    },
+    {
+      "label": "amazon-order-ids-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047"
+        ]
+      }
+    },
+    {
+      "label": "amazon-order-ids-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ]
+      }
+    },
+    {
+      "label": "shipment-ids-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "shipment_ids": [
+          "Aa0aAaAaE"
+        ]
+      }
+    },
+    {
+      "label": "shipment-ids-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "shipment_ids": [
+          "Aa0aAaAaE",
+          "AaAAAAAAD"
+        ]
+      }
+    },
+    {
+      "label": "tracking-numbers-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "tracking_numbers": [
+          "0000000000000000000133"
+        ]
+      }
+    },
+    {
+      "label": "tracking-numbers-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "tracking_numbers": [
+          "0000000000000000000133",
+          "AAA000000001492"
+        ]
+      }
+    },
+    {
+      "label": "country-codes-scalar",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "US"
+        ]
+      }
+    },
+    {
+      "label": "country-codes-multi",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "US"
+        ]
+      }
+    },
+    {
+      "label": "matching-filter-combination",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "mskus": [
+          "000AA-AA-00AAAA-0000-AB"
+        ],
+        "amazon_order_ids": [
+          "000-0000000-0002047"
+        ],
+        "country_codes": [
+          "US"
+        ]
+      }
+    },
+    {
+      "label": "disjoint-filter-combination",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "mskus": [
+          "000-0-AAA-AAAA-000 000AA-0A0A-AC"
+        ],
+        "amazon_order_ids": [
+          "000-0000000-0002047"
+        ]
+      }
+    },
+    {
+      "label": "offset-0-length-1",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "offset-1-length-1",
+      "arguments": {
+        "offset": 1,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "length-1000",
+      "arguments": {
+        "length": 1000,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "offset-outside",
+      "arguments": {
+        "offset": 9999999,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "reversed-dates",
+      "arguments": {
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-31",
+        "end_date": "2026-10-01",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "same-day",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-31",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "date-type-string-03",
+      "arguments": {
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "empty-filter-list",
+      "arguments": {
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "mskus": []
+      }
+    },
+    {
+      "label": "none-sids",
+      "arguments": {
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "offset-0-end-reread",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03"
+      }
+    },
+    {
+      "label": "country-union-a",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "US"
+        ]
+      }
+    },
+    {
+      "label": "country-union-b",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "UK"
+        ]
+      }
+    },
+    {
+      "label": "country-union-a-b",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168,
+          1158
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB",
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "US",
+          "UK"
+        ]
+      }
+    },
+    {
+      "label": "country-disjoint",
+      "arguments": {
+        "length": 2,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "country_codes": [
+          "UK"
+        ]
+      }
+    },
+    {
+      "label": "small-page-0",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ]
+      }
+    },
+    {
+      "label": "small-page-1",
+      "arguments": {
+        "offset": 1,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ]
+      }
+    },
+    {
+      "label": "small-page-2-empty",
+      "arguments": {
+        "offset": 2,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ]
+      }
+    },
+    {
+      "label": "small-page-0-reread",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "sids": [
+          1168
+        ],
+        "seller_ids": [
+          "A0AAAAAAAAA0AB"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "000-0000000-0002047",
+          "000-0000000-0001187"
+        ]
+      }
+    },
+    {
+      "label": "extra-two-order-baseline",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ]
+      }
+    },
+    {
+      "label": "extra-both-none",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ]
+      }
+    },
+    {
+      "label": "extra-fulfillment-fba",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "fulfillment_type": "FBA"
+      }
+    },
+    {
+      "label": "extra-custom-a-scalar",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "00-00000-00000 aaa-ab"
+        ]
+      }
+    },
+    {
+      "label": "extra-custom-b-list",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "AA000-0000000-0000006"
+        ]
+      }
+    },
+    {
+      "label": "extra-custom-ab-list",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "00-00000-00000 aaa-ab",
+          "AA000-0000000-0000006"
+        ]
+      }
+    },
+    {
+      "label": "extra-custom-empty-list",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": []
+      }
+    },
+    {
+      "label": "extra-custom-absent",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "AAA-AAAAAA-AAAAAA-0A00A001"
+        ]
+      }
+    },
+    {
+      "label": "extra-custom-with-fba",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "00-00000-00000 aaa-ab",
+          "AA000-0000000-0000006"
+        ],
+        "fulfillment_type": "FBA"
+      }
+    },
+    {
+      "label": "extra-custom-disjoint-order",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000016"
+        ],
+        "custom_numbers": [
+          "00-00000-00000 aaa-ab"
+        ]
+      }
+    },
+    {
+      "label": "extra-baseline-end-reread",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ]
+      }
+    },
+    {
+      "label": "strict-fbm-two-orders",
+      "arguments": {
+        "length": 100,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "amazon_order_ids": [
+          "A00-0000000-0000020",
+          "A00-0000000-0000016"
+        ],
+        "fulfillment_type": "FBM"
+      }
+    },
+    {
+      "label": "strict-fbm-shop-month",
+      "arguments": {
+        "length": 20,
+        "sids": [
+          1133
+        ],
+        "seller_ids": [
+          "A0AA0AAAA0000B"
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "03",
+        "fulfillment_type": "FBM"
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 67,
+    "empty_responses": 10,
+    "row_appearances": 7391,
+    "different_full_records": 7097,
+    "complete_small_query_rows": 2,
+    "complete_small_query_pages": 2,
+    "categoryName_nonempty_rows": 0,
+    "other_pages_may_be_partial_queries": true
+  },
+  "diagnostics": [],
+  "source_business_attempts": 67,
+  "imported_read_count": 0
+}

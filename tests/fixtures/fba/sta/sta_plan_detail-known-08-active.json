@@ -1,0 +1,74 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000639",
+    "responseTime": "2001-05-07T05:14:16.000",
+    "request_id": "00000000000000000000000000000000.0000000000639",
+    "response_time": "2001-05-07T05:14:16.000",
+    "data": {
+      "inboundPlanId": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+      "planName": "00000000,000aa-0示-示称",
+      "positionType": "1",
+      "gmtCreate": "2025-01-14 15:59",
+      "gmtModified": "2025-04-29 21:14",
+      "planCreateTime": "2025-01-14 15:53",
+      "planUpdateTime": "2025-01-14 16:20",
+      "status": "ACTIVE",
+      "shipmentList": [
+        {
+          "shipmentId": "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8",
+          "shipmentConfirmationId": "FBA00A0000C3",
+          "status": "READY_TO_SHIP",
+          "freightBillNumber": null,
+          "pickUpId": null
+        }
+      ],
+      "addressVO": {
+        "addressLine1": "000 Aaaaaaa Aa aaaa aa aaaaaaae",
+        "addressLine2": "",
+        "city": "Aa Aaaaan",
+        "countryCode": "US",
+        "countryName": "US",
+        "stateOrProvinceCode": "AF",
+        "shipperName": "000 Aaaaaaa Ac",
+        "postalCode": "00005",
+        "email": "",
+        "phoneNumber": "000-000-0023"
+      },
+      "productList": [
+        {
+          "msku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-C",
+          "fnsku": "A000A0AAC4",
+          "asin": "A0AAAA0AIU",
+          "parentAsin": "A0AAAA0AIU",
+          "productName": "示名名",
+          "sku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-C",
+          "title": "AAAAAAA 000aa Aaa Aaaaaaaaaa 0 Aaau",
+          "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AAaaaAa0A._AA23_.jpg",
+          "quantity": 32,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        },
+        {
+          "msku": "000-0-AAA-AA-000AA-AAAA-AA-AAA-D",
+          "fnsku": "A000A0A00X",
+          "asin": "A0AAAA0A8T",
+          "parentAsin": "A0AAAA0A8T",
+          "productName": "示名名",
+          "sku": "000-0-AAA-AA-000AA-AAAA-AA-AAA-D",
+          "title": "AAAAAAA 000at",
+          "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00aaAAAaaaA._AA29_.jpg",
+          "quantity": 17,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        }
+      ]
+    }
+  }
+}

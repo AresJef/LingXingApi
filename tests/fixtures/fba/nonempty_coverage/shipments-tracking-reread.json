@@ -1,0 +1,104 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.Shipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000000003",
+    "response_time": "2001-05-07 05:17:00",
+    "data": {
+      "list": [
+        {
+          "id": 202566,
+          "sid": 10014,
+          "uid": 0,
+          "shipment_id": "FBA00AA0A0NH",
+          "shipment_name": "0.00-AA-AGY",
+          "is_closed": 1,
+          "shipment_status": "CLOSED",
+          "gmt_modified": "2026-10-21 20:12",
+          "gmt_create": "2026-09-28 16:57",
+          "sync_time": "2026-10-21 11:03",
+          "destination_fulfillment_center_id": "LBA4",
+          "username": "",
+          "seller": "000-AA 例合",
+          "item_list": [
+            {
+              "id": 2001379,
+              "zid": 50000001,
+              "msku": "000-AA-000-AP-B",
+              "fnsku": "A0000AA0CL",
+              "quantity_shipped": 100,
+              "init_quantity_shipped": 100,
+              "quantity_received": 100,
+              "quantity_shipped_local": 0,
+              "quantity_in_case": 0,
+              "prep_details": "",
+              "prep_instruction": "Labeling",
+              "prep_owner": "SELLER",
+              "release_date": "",
+              "ware_house_storage_id": 0,
+              "shipment_plan_list": [],
+              "sku": "000-AA-000-AO-V",
+              "asin": "A0AA0A0ABU",
+              "prep_labelowner": "SELLER",
+              "expiration": ""
+            }
+          ],
+          "is_synchronous": 1,
+          "is_uploaded_box": 1,
+          "working_time": "2026-09-28 16:57",
+          "shipped_time": "",
+          "receiving_time": "2026-10-07 07:10",
+          "closed_time": "2026-10-21 11:04",
+          "reference_id": "0A0A015Q",
+          "is_sta": 1,
+          "is_awd": 0,
+          "sta_plan_name": "",
+          "sta_inbound_plan_id": "wfa0a0aa00-0aa0-000a-a000-a0000000a86a",
+          "sta_shipment_date": "2026-09-28",
+          "sta_delivery_start_date": "",
+          "sta_delivery_end_date": "",
+          "remark": "",
+          "ship_from_address": {
+            "name": "ABM",
+            "country_code": "AF",
+            "state_or_province_code": "Aaaaaaaaadq",
+            "city": "AAAAAAAAADI",
+            "region": "",
+            "address_line1": "AAAAAAA AAAA AAAAEY",
+            "address_line2": "AAAAAAA AAAAAEI",
+            "postal_code": "AA0 0DH",
+            "phone": ""
+          },
+          "ship_to_address": {
+            "name": "Aaaaaa AA Aaaaaaaa Aaa. AAA0_AA0 Aaaaav",
+            "country_code": "AF",
+            "state_or_province_code": "AAAAAAAAX",
+            "city": "Aaa Aaaaaaaadn",
+            "region": "",
+            "address_line1": "Aaaa AA0 Aaaaaaa Aex",
+            "address_line2": "",
+            "postal_code": "AA00 0CW",
+            "doorplate": ""
+          },
+          "shipping_mode": "GROUND_SMALL_PARCEL",
+          "shipping_solution": "AMAZON_PARTNERED_CARRIER",
+          "alpha_code": "DPDX",
+          "alpha_name": "DPD",
+          "tracking_number_list": [
+            {
+              "box_id": "FBA00AA0A0AAA000134",
+              "tracking_number": "00000000000000H"
+            }
+          ],
+          "bill_of_lading_number": "",
+          "freight_bill_number": "",
+          "sta_shipment_id": "sh00a0aa00-0a00-0000-a00a-000a00a0a023"
+        }
+      ]
+    },
+    "total": 1
+  }
+}

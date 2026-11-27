@@ -1,0 +1,915 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditProduct",
+  "source_sha256": "1117a11eca1872965cbae65304ee271f090d51c190f0e80543b541a5e57105a9",
+  "checks": {
+    "exact_private_request_and_write_readback": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-online-requests",
+    "publication-of-requests",
+    "publication-of-readbacks",
+    "publication-of-rejections"
+  ],
+  "samples": [
+    {
+      "label": "02-create-A",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-02-create-A.json",
+      "sha256": "b706b4589f4534441d67715a1f0754b3bd7b243a403d0ec7591c3d91273021e1"
+    },
+    {
+      "label": "05-populate-core",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-05-populate-core.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "06-omission-control",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-06-omission-control.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "07-zero-blank-core",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-07-zero-blank-core.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "08-top-customs",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-08-top-customs.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "09-nested-customs",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-09-nested-customs.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "10-partial-customs",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-10-partial-customs.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "11-empty-customs",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-11-empty-customs.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "12-customs-baseline",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-12-customs-baseline.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "13-safe-special",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-13-safe-special.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "14-clear-special",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-14-clear-special.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "28-brand-id",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-28-brand-id.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "29-brand-name",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-29-brand-name.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "30-brand-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-30-brand-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "31-supplier-quote",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-31-supplier-quote.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "32-supplier-omit",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-32-supplier-omit.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "33-supplier-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-33-supplier-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "34-images-one",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-34-images-one.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "35-images-two",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-35-images-two.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "36-images-omit",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-36-images-omit.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "37-images-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-37-images-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "38-clearance-image",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-38-clearance-image.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "39-clearance-image-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-39-clearance-image-restore.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "41-create-B",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-41-create-B.json",
+      "sha256": "f9ef2cd850af50d96efdaa892f01e0d244630d7a8caea53288f05a220bcaecf9"
+    },
+    {
+      "label": "43-combo-manual",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-43-combo-manual.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "44-combo-auto",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-44-combo-auto.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "45-combo-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-45-combo-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "50-category-id",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-50-category-id.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "51-category-clear-first",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-51-category-clear-first.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "52-category-name",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-52-category-name.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "53-category-clear-final",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-53-category-clear-final.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "54-brand-name-independent",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-54-brand-name-independent.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "55-brand-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-55-brand-restore.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "57-developer-buyer-id",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-57-developer-buyer-id.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "58-clear-developer-buyer-id",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-58-clear-developer-buyer-id.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "59-developer-buyer-name",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-59-developer-buyer-name.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "60-clear-developer-buyer-name",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-60-clear-developer-buyer-name.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "61-operator-replace-same-owner",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-61-operator-replace-same-owner.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "62-operator-append-same-owner",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-62-operator-append-same-owner.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "63-operator-append-empty",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-63-operator-append-empty.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "64-status-0",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-64-status-0.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "64-status-1",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-64-status-1.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "64-status-2",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-64-status-2.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "64-status-3",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-64-status-3.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "66-top-currency",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-66-top-currency.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "67-top-currency-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-67-top-currency-restore.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "68-nested-currency",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-68-nested-currency.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "69-nested-currency-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-69-nested-currency-restore.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "72-B-identifier-set",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-72-B-identifier-set.json",
+      "sha256": "555d55a2ce73733646dd947509b6f22fed21820922b5826223b10b85e7f23abf"
+    },
+    {
+      "label": "73-B-identifier-explicit-blank",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-73-B-identifier-explicit-blank.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "s02-disabled",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s02-disabled.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s04-restore-enabled",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s04-restore-enabled.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s09-box-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s09-box-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s10-quote-delivery",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s10-quote-delivery.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s11-quote-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s11-quote-clear.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s12-customs-extras",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s12-customs-extras.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s15-restore-non-rate-leaves",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s15-restore-non-rate-leaves.json",
+      "sha256": "255081d579a9a421ff0bf4590607e067ac9e7e799e4e8f52aa63e197896a31d5"
+    },
+    {
+      "label": "s21-qc-full",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s21-qc-full.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "s22-qc-method-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-s22-qc-method-restore.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "t01-US-set",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-t01-US-set.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "t02-US-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-t02-US-restore.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "t03-box-set",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-t03-box-set.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "t04-box-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-t04-box-clear.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "u01-qc-item",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-u01-qc-item.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "u02-qc-clear-own",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-u02-qc-clear-own.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "w04-link-aux",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-w04-link-aux.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "w06-aux-clear",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-w06-aux-clear.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    },
+    {
+      "label": "z07-B-detach-empty",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditProduct[success]",
+      "fixture": "edit_product-z07-B-detach-empty.json",
+      "sha256": "e0336cc455e34922a19bd59db28b5262f62a6160ae2e2d27458047a6e214004a"
+    }
+  ],
+  "targets": [
+    {
+      "label": "02-create-A",
+      "arguments": {}
+    },
+    {
+      "label": "05-populate-core",
+      "arguments": {}
+    },
+    {
+      "label": "06-omission-control",
+      "arguments": {}
+    },
+    {
+      "label": "07-zero-blank-core",
+      "arguments": {}
+    },
+    {
+      "label": "08-top-customs",
+      "arguments": {}
+    },
+    {
+      "label": "09-nested-customs",
+      "arguments": {}
+    },
+    {
+      "label": "10-partial-customs",
+      "arguments": {}
+    },
+    {
+      "label": "11-empty-customs",
+      "arguments": {}
+    },
+    {
+      "label": "12-customs-baseline",
+      "arguments": {}
+    },
+    {
+      "label": "13-safe-special",
+      "arguments": {}
+    },
+    {
+      "label": "14-clear-special",
+      "arguments": {}
+    },
+    {
+      "label": "28-brand-id",
+      "arguments": {}
+    },
+    {
+      "label": "29-brand-name",
+      "arguments": {}
+    },
+    {
+      "label": "30-brand-clear",
+      "arguments": {}
+    },
+    {
+      "label": "31-supplier-quote",
+      "arguments": {}
+    },
+    {
+      "label": "32-supplier-omit",
+      "arguments": {}
+    },
+    {
+      "label": "33-supplier-clear",
+      "arguments": {}
+    },
+    {
+      "label": "34-images-one",
+      "arguments": {}
+    },
+    {
+      "label": "35-images-two",
+      "arguments": {}
+    },
+    {
+      "label": "36-images-omit",
+      "arguments": {}
+    },
+    {
+      "label": "37-images-clear",
+      "arguments": {}
+    },
+    {
+      "label": "38-clearance-image",
+      "arguments": {}
+    },
+    {
+      "label": "39-clearance-image-restore",
+      "arguments": {}
+    },
+    {
+      "label": "41-create-B",
+      "arguments": {}
+    },
+    {
+      "label": "43-combo-manual",
+      "arguments": {}
+    },
+    {
+      "label": "44-combo-auto",
+      "arguments": {}
+    },
+    {
+      "label": "45-combo-clear",
+      "arguments": {}
+    },
+    {
+      "label": "50-category-id",
+      "arguments": {}
+    },
+    {
+      "label": "51-category-clear-first",
+      "arguments": {}
+    },
+    {
+      "label": "52-category-name",
+      "arguments": {}
+    },
+    {
+      "label": "53-category-clear-final",
+      "arguments": {}
+    },
+    {
+      "label": "54-brand-name-independent",
+      "arguments": {}
+    },
+    {
+      "label": "55-brand-restore",
+      "arguments": {}
+    },
+    {
+      "label": "57-developer-buyer-id",
+      "arguments": {}
+    },
+    {
+      "label": "58-clear-developer-buyer-id",
+      "arguments": {}
+    },
+    {
+      "label": "59-developer-buyer-name",
+      "arguments": {}
+    },
+    {
+      "label": "60-clear-developer-buyer-name",
+      "arguments": {}
+    },
+    {
+      "label": "61-operator-replace-same-owner",
+      "arguments": {}
+    },
+    {
+      "label": "62-operator-append-same-owner",
+      "arguments": {}
+    },
+    {
+      "label": "63-operator-append-empty",
+      "arguments": {}
+    },
+    {
+      "label": "64-status-0",
+      "arguments": {}
+    },
+    {
+      "label": "64-status-1",
+      "arguments": {}
+    },
+    {
+      "label": "64-status-2",
+      "arguments": {}
+    },
+    {
+      "label": "64-status-3",
+      "arguments": {}
+    },
+    {
+      "label": "66-top-currency",
+      "arguments": {}
+    },
+    {
+      "label": "67-top-currency-restore",
+      "arguments": {}
+    },
+    {
+      "label": "68-nested-currency",
+      "arguments": {}
+    },
+    {
+      "label": "69-nested-currency-restore",
+      "arguments": {}
+    },
+    {
+      "label": "72-B-identifier-set",
+      "arguments": {}
+    },
+    {
+      "label": "73-B-identifier-explicit-blank",
+      "arguments": {}
+    },
+    {
+      "label": "s02-disabled",
+      "arguments": {}
+    },
+    {
+      "label": "s04-restore-enabled",
+      "arguments": {}
+    },
+    {
+      "label": "s09-box-clear",
+      "arguments": {}
+    },
+    {
+      "label": "s10-quote-delivery",
+      "arguments": {}
+    },
+    {
+      "label": "s11-quote-clear",
+      "arguments": {}
+    },
+    {
+      "label": "s12-customs-extras",
+      "arguments": {}
+    },
+    {
+      "label": "s15-restore-non-rate-leaves",
+      "arguments": {}
+    },
+    {
+      "label": "s21-qc-full",
+      "arguments": {}
+    },
+    {
+      "label": "s22-qc-method-restore",
+      "arguments": {}
+    },
+    {
+      "label": "t01-US-set",
+      "arguments": {}
+    },
+    {
+      "label": "t02-US-restore",
+      "arguments": {}
+    },
+    {
+      "label": "t03-box-set",
+      "arguments": {}
+    },
+    {
+      "label": "t04-box-clear",
+      "arguments": {}
+    },
+    {
+      "label": "u01-qc-item",
+      "arguments": {}
+    },
+    {
+      "label": "u02-qc-clear-own",
+      "arguments": {}
+    },
+    {
+      "label": "w04-link-aux",
+      "arguments": {}
+    },
+    {
+      "label": "w06-aux-clear",
+      "arguments": {}
+    },
+    {
+      "label": "z07-B-detach-empty",
+      "arguments": {}
+    }
+  ],
+  "coverage": {
+    "successes": 68,
+    "unique_products": 2,
+    "response_only": true
+  },
+  "diagnostics": [],
+  "source_business_attempts": 68,
+  "imported_read_count": 0
+}

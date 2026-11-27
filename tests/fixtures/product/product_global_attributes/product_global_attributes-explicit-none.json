@@ -1,0 +1,82 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.ProductGlobalAttributes",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": {
+      "total": 2,
+      "list": [
+        {
+          "pa_id": 8102,
+          "attr_name": "示例属性02",
+          "attr_code": "",
+          "create_time": "2025-08-04 13:43:42",
+          "item_list": [
+            {
+              "pai_id": 8206,
+              "pa_id": 8102,
+              "attr_value": "示例属性值06",
+              "attr_val_code": "",
+              "create_time": "2025-08-04 13:43:42"
+            },
+            {
+              "pai_id": 8207,
+              "pa_id": 8102,
+              "attr_value": "示例属性值07",
+              "attr_val_code": "",
+              "create_time": "2025-08-04 13:43:42"
+            }
+          ]
+        },
+        {
+          "pa_id": 8101,
+          "attr_name": "示例属性01",
+          "attr_code": "",
+          "create_time": "2025-07-28 13:41:15",
+          "item_list": [
+            {
+              "pai_id": 8201,
+              "pa_id": 8101,
+              "attr_value": "示例属性值02",
+              "attr_val_code": "",
+              "create_time": "2025-07-28 14:23:41"
+            },
+            {
+              "pai_id": 8202,
+              "pa_id": 8101,
+              "attr_value": "示例属性值01",
+              "attr_val_code": "",
+              "create_time": "2025-07-28 14:23:41"
+            },
+            {
+              "pai_id": 8203,
+              "pa_id": 8101,
+              "attr_value": "示例属性值03",
+              "attr_val_code": "",
+              "create_time": "2025-07-28 14:23:41"
+            },
+            {
+              "pai_id": 8204,
+              "pa_id": 8101,
+              "attr_value": "示例属性值04",
+              "attr_val_code": "",
+              "create_time": "2025-07-28 14:23:41"
+            },
+            {
+              "pai_id": 8205,
+              "pa_id": 8101,
+              "attr_value": "示例属性值05",
+              "attr_val_code": "",
+              "create_time": "2025-07-28 14:23:41"
+            }
+          ]
+        }
+      ]
+    },
+    "total": 0
+  }
+}

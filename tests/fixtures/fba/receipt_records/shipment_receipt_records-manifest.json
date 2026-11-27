@@ -1,0 +1,124 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentReceiptRecords",
+  "source_sha256": "68ebaf5a4ae22e41ad9c43c9c80725a25cd0fd63480f32cebafdafbd5d327589",
+  "checks": {
+    "one-day-reference": {
+      "status": "proved"
+    },
+    "01-aug-a-shipment-only": {
+      "status": "proved"
+    },
+    "control-first-nonempty": {
+      "status": "proved"
+    },
+    "shipment-only-and-date-control-data": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "all-accounts-history",
+    "pagination",
+    "same-query-end-reread",
+    "multiple-independent-receipt-records",
+    "real-null-or-missing-record-fields",
+    "time-difference-root-cause"
+  ],
+  "samples": [
+    {
+      "label": "one-day-reference",
+      "request": {
+        "event_date": "2026-10-20",
+        "length": 2,
+        "offset": 0,
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "shipment_receipt_records-one-day-reference.json",
+      "sha256": "0b5096bbdef15ec30c309315c2d64c9607a6a4504d0ef259a352c46e4c40bde6"
+    },
+    {
+      "label": "01-aug-a-shipment-only",
+      "request": {
+        "sid": 10058,
+        "offset": 0,
+        "length": 100,
+        "fba_shipment_id": [
+          "FBA00A0AAAAB"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_receipt_records-01-aug-a-shipment-only.json",
+      "sha256": "27c381f25eeab8e1dfbef345d253892ed2863416d2d8d8ce28fbe84a8caa15aa"
+    },
+    {
+      "label": "control-first-nonempty",
+      "request": {
+        "sid": 10058,
+        "offset": 0,
+        "length": 100,
+        "fba_shipment_id": [
+          "FBA00A0AAAAB"
+        ],
+        "event_date": "2026-09-03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_receipt_records-control-first-nonempty.json",
+      "sha256": "9e435f6668d33f6a2ab56f64e8472865c6382b288eddbb38892b1adbbd53a4ca"
+    }
+  ],
+  "targets": [
+    {
+      "label": "one-day-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 2,
+        "sid": 10069,
+        "date": "2026-10-20"
+      }
+    },
+    {
+      "label": "01-aug-a-shipment-only",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sid": 10058,
+        "shipment_ids": [
+          "FBA00A0AAAAB"
+        ]
+      }
+    },
+    {
+      "label": "control-first-nonempty",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sid": 10058,
+        "date": "2026-09-03",
+        "shipment_ids": [
+          "FBA00A0AAAAB"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 3,
+    "empty_responses": 1,
+    "nonempty_responses": 2,
+    "receipt_rows_with_duplicates": 2,
+    "independent_receipt_records": 1
+  },
+  "diagnostics": [],
+  "source_business_attempts": 3,
+  "imported_read_count": 0
+}

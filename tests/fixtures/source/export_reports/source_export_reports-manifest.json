@@ -1,0 +1,74 @@
+{
+  "samples": [
+    {
+      "label": "create",
+      "fixture": "source_export_reports-create.json",
+      "endpoint": "source.ExportReportTask",
+      "sha256": "5e8945e8fabf5349cb061d8102a2cef1da9d34d9daa16afac1989c13dfd78fac",
+      "arguments": {
+        "marketplace_ids": [
+          "ATVPDKIKX0DER"
+        ],
+        "region": "na",
+        "report_type": "GET_RESERVED_INVENTORY_DATA",
+        "seller_id": "EXAMPLESELLER001"
+      },
+      "request": {
+        "marketplace_ids": [
+          "ATVPDKIKX0DER"
+        ],
+        "region": "na",
+        "report_type": "GET_RESERVED_INVENTORY_DATA",
+        "seller_id": "EXAMPLESELLER001"
+      }
+    },
+    {
+      "label": "unknown",
+      "fixture": "source_export_reports-unknown.json",
+      "endpoint": "source.ExportReportResult",
+      "sha256": "3db92df5ca0a31dfb51773223b1f583ac5c8083d85720f40d93261b8cd208da3",
+      "arguments": {
+        "region": "na",
+        "seller_id": "EXAMPLESELLER001",
+        "task_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "request": {
+        "region": "na",
+        "seller_id": "EXAMPLESELLER001",
+        "task_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "label": "done",
+      "fixture": "source_export_reports-done.json",
+      "endpoint": "source.ExportReportResult",
+      "sha256": "bb5c9de9dfa5c75a2140fdb02d236ab0a808451554484bb6a53b5e76c68edd1e",
+      "arguments": {
+        "region": "na",
+        "seller_id": "EXAMPLESELLER001",
+        "task_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "request": {
+        "region": "na",
+        "seller_id": "EXAMPLESELLER001",
+        "task_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "label": "renew",
+      "fixture": "source_export_reports-renew.json",
+      "endpoint": "source.ExportReportRefresh",
+      "sha256": "f6d51c551739a19f6eec48ccada36621bc12d8fbde4e6fdf56a0661122eaace9",
+      "arguments": {
+        "region": "na",
+        "report_document_id": "example-report-document-001",
+        "seller_id": "EXAMPLESELLER001"
+      },
+      "request": {
+        "region": "na",
+        "report_document_id": "example-report-document-001",
+        "seller_id": "EXAMPLESELLER001"
+      }
+    }
+  ]
+}

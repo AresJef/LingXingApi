@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerSummary",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [],
+      "total": 36,
+      "size": 10,
+      "current": 5,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 4
+    },
+    "traceId": "000a000a-aa0a-0000-000a-000aaa00aaaa.0000000000001",
+    "success": true
+  }
+}

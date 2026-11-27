@@ -1,0 +1,74 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.CancelPurchasePlans",
+  "source_sha256": "cbed52651296f1683dc9ba2983f44e334adc1b0c9eb5b1ff53cc86ce116459ee",
+  "checks": {
+    "source_and_wire": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-network-requests"
+  ],
+  "samples": [
+    {
+      "label": "single-x01-single",
+      "request": {
+        "plan_sn": [
+          "PP991126001"
+        ],
+        "reason": "SDK 测试完成，作废临时采购计划"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-x01-single",
+      "fixture": "cancel_purchase_plans-single-x01-single.json",
+      "sha256": "91aee8d5ac099105327d63e8de37c131a3fd3fa46d3b9400ec4291905bdd7980"
+    },
+    {
+      "label": "batch-x02-batch",
+      "request": {
+        "plan_sn": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "reason": "SDK 测试完成，作废临时采购计划"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-x02-batch",
+      "fixture": "cancel_purchase_plans-batch-x02-batch.json",
+      "sha256": "91aee8d5ac099105327d63e8de37c131a3fd3fa46d3b9400ec4291905bdd7980"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single-x01-single",
+      "arguments": {
+        "plan_sn": [
+          "PP991126001"
+        ],
+        "reason": "SDK 测试完成，作废临时采购计划"
+      }
+    },
+    {
+      "label": "batch-x02-batch",
+      "arguments": {
+        "plan_sn": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "reason": "SDK 测试完成，作废临时采购计划"
+      }
+    }
+  ],
+  "coverage": {
+    "samples": 2
+  },
+  "diagnostics": [],
+  "source_business_attempts": 2,
+  "imported_read_count": 0
+}

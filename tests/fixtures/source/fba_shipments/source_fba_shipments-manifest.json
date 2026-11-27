@@ -1,0 +1,437 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaShipments",
+  "source_sha256": "3df6bce1d837fca744893f360fac5534fc37b9ef03951f8f403bd6d1fc9c9c76",
+  "checks": {
+    "pagination_membership": {
+      "status": "proved"
+    },
+    "omitted_vs_explicit": {
+      "status": "proved"
+    },
+    "order_id_array_not_effective": {
+      "status": "observed"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "nonempty_recipient_phone",
+    "maximum_page_length",
+    "date_window_maximum",
+    "order_id_scalar_or_multi_value"
+  ],
+  "samples": [
+    {
+      "label": "baseline-0",
+      "request": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-baseline-0.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    },
+    {
+      "label": "page-1",
+      "request": {
+        "length": 1,
+        "offset": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-page-1.json",
+      "sha256": "53b3f90b9d723cbb9ff6ec2adf61a5e8d07487a6aa18afc8ce87f86f8022a534"
+    },
+    {
+      "label": "page-2",
+      "request": {
+        "length": 1,
+        "offset": 1,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-page-2.json",
+      "sha256": "64ff46a3cdd908cb6a433607e213ed59c5438ebc110bfc5fb3b07de064a39aa9"
+    },
+    {
+      "label": "after-end",
+      "request": {
+        "length": 2,
+        "offset": 100000,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_shipments-after-end.json",
+      "sha256": "48866b2dc48f1c56a69703771613f7608a939eed71997782caa4fd1a5cca3be7"
+    },
+    {
+      "label": "zero-length",
+      "request": {
+        "length": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_shipments-zero-length.json",
+      "sha256": "48866b2dc48f1c56a69703771613f7608a939eed71997782caa4fd1a5cca3be7"
+    },
+    {
+      "label": "unknown-sid",
+      "request": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_shipments-unknown-sid.json",
+      "sha256": "517a3b7009b21367813a5c54408db1a278e07dc1e607c25901ff54b93e136b95"
+    },
+    {
+      "label": "same-point",
+      "request": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-20 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_shipments-same-point.json",
+      "sha256": "517a3b7009b21367813a5c54408db1a278e07dc1e607c25901ff54b93e136b95"
+    },
+    {
+      "label": "over-seven",
+      "request": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:01",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-over-seven.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    },
+    {
+      "label": "first-day",
+      "request": {
+        "length": 5,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-first-day.json",
+      "sha256": "4f122094f8cab443e1b646d99030ac019dff50bd04664846539880974a61d265"
+    },
+    {
+      "label": "second-day",
+      "request": {
+        "length": 5,
+        "shipment_date_after": "2026-10-21 00:00:00",
+        "shipment_date_before": "2026-10-22 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_shipments-second-day.json",
+      "sha256": "517a3b7009b21367813a5c54408db1a278e07dc1e607c25901ff54b93e136b95"
+    },
+    {
+      "label": "optionals-omitted",
+      "request": {
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-optionals-omitted.json",
+      "sha256": "4f122094f8cab443e1b646d99030ac019dff50bd04664846539880974a61d265"
+    },
+    {
+      "label": "optionals-default",
+      "request": {
+        "length": 1000,
+        "offset": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-optionals-default.json",
+      "sha256": "4f122094f8cab443e1b646d99030ac019dff50bd04664846539880974a61d265"
+    },
+    {
+      "label": "repeat",
+      "request": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-repeat.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    },
+    {
+      "label": "unfiltered",
+      "request": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-unfiltered.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    },
+    {
+      "label": "order-a",
+      "request": {
+        "amazon_order_id": [
+          "000-0000000-0000001"
+        ],
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-order-a.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    },
+    {
+      "label": "order-b",
+      "request": {
+        "amazon_order_id": [
+          "000-0000000-0000002"
+        ],
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_shipments-order-b.json",
+      "sha256": "7d8b1bfec106ae0832234f30cf15e95bafb175b2ea676259fb2bdbe7606cb30f"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline-0",
+      "arguments": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "page-1",
+      "arguments": {
+        "length": 1,
+        "offset": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "page-2",
+      "arguments": {
+        "length": 1,
+        "offset": 1,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "after-end",
+      "arguments": {
+        "length": 2,
+        "offset": 100000,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "zero-length",
+      "arguments": {
+        "length": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "unknown-sid",
+      "arguments": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 0
+      }
+    },
+    {
+      "label": "same-point",
+      "arguments": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-20 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "reversed",
+      "arguments": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-19 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "over-seven",
+      "arguments": {
+        "length": 2,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:01",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "first-day",
+      "arguments": {
+        "length": 5,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "second-day",
+      "arguments": {
+        "length": 5,
+        "shipment_date_after": "2026-10-21 00:00:00",
+        "shipment_date_before": "2026-10-22 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "optionals-omitted",
+      "arguments": {
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "optionals-default",
+      "arguments": {
+        "length": 1000,
+        "offset": 0,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-21 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "repeat",
+      "arguments": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "unfiltered",
+      "arguments": {
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "order-a",
+      "arguments": {
+        "amazon_order_id": [
+          "000-0000000-0000001"
+        ],
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    },
+    {
+      "label": "order-b",
+      "arguments": {
+        "amazon_order_id": [
+          "000-0000000-0000002"
+        ],
+        "length": 4,
+        "shipment_date_after": "2026-10-20 00:00:00",
+        "shipment_date_before": "2026-10-27 00:00:00",
+        "sid": 90001
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 16,
+    "row_occurrences": 17
+  },
+  "diagnostics": [
+    {
+      "label": "reversed",
+      "code": 500,
+      "http_status": 200
+    }
+  ],
+  "source_business_attempts": 17,
+  "imported_read_count": 17
+}

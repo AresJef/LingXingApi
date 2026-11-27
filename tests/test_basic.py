@@ -1,5 +1,8 @@
 """Marketplace wire/SDK 派生结果与合成诊断；正式入口默认检查固定 raw。"""
 
+from __future__ import annotations
+
+from typing_extensions import Self
 import json
 import copy
 from pathlib import Path
@@ -14,7 +17,7 @@ from response_contract import (
 
 
 @pytest.fixture
-def response():
+def response() -> dict[str, object]:
     # 合成完整样本；不得当作领星真实字段完整性的证据。
     return {
         "code": 0,
@@ -38,19 +41,25 @@ def response():
 
 
 @pytest.mark.parametrize("nested", [False, True])
-def test_recursive_extra_fields_fail_even_when_pydantic_ignores_them(response, nested):
+def test_recursive_extra_fields_fail_even_when_pydantic_ignores_them(
+    response: dict[str, object],
+    nested: bool,
+) -> None:
     target = response["data"][0] if nested else response
     target["unexpected"] = "synthetic"
     assert any("响应多字段" in issue for issue in contract_issues(response, Marketplaces))
 
 
 @pytest.mark.parametrize("field", ["message", "error_details", "request_id", "response_time", "total"])
-def test_optional_and_default_model_fields_missing_from_wire_fail(response, field):
+def test_optional_and_default_model_fields_missing_from_wire_fail(
+    response: dict[str, object],
+    field: str,
+) -> None:
     del response[field]
     assert any(field in issue and "缺失" in issue for issue in contract_issues(response, Marketplaces))
 
 
-def test_alias_wire_name_is_required(response):
+def test_alias_wire_name_is_required(response: dict[str, object]) -> None:
     item = response["data"][0]
     item["country_code"] = item.pop("code")
     issues = contract_issues(response, Marketplaces)
@@ -59,25 +68,28 @@ def test_alias_wire_name_is_required(response):
 
 
 @pytest.mark.parametrize("value", ["1", True, 1.0])
-def test_schema_allowed_integer_conversion_preserves_raw(response, value):
+def test_schema_allowed_integer_conversion_preserves_raw(
+    response: dict[str, object],
+    value: bool | float | str,
+) -> None:
     response["data"][0]["mid"] = value
     before = copy.deepcopy(response)
     assert validate_response(response).data[0].mid == 1
     assert response == before
 
 
-def test_schema_rejects_invalid_integer_with_safe_field_path(response):
+def test_schema_rejects_invalid_integer_with_safe_field_path(response: dict[str, object]) -> None:
     response["data"][0]["mid"] = None
     with pytest.raises(ContractError, match=r"\.mid:.*Schema"):
         validate_response(response)
 
 
-def test_empty_nested_list_reports_insufficient_coverage(response):
+def test_empty_nested_list_reports_insufficient_coverage(response: dict[str, object]) -> None:
     response["data"] = []
     assert any("覆盖不足" in issue for issue in contract_issues(response, Marketplaces))
 
 
-def test_success_empty_error_details_is_legal_and_values_stay_equal(response):
+def test_success_empty_error_details_is_legal_and_values_stay_equal(response: dict[str, object]) -> None:
     response["error_details"] = []
     del response["response_count"]
     assert contract_issues(response, Marketplaces) == []
@@ -87,7 +99,7 @@ def test_success_empty_error_details_is_legal_and_values_stay_equal(response):
     assert parsed.total_count == response["total"]
 
 
-def test_derived_quantity_missing_only_allowed_for_sdk_input(response):
+def test_derived_quantity_missing_only_allowed_for_sdk_input(response: dict[str, object]) -> None:
     del response["response_count"]
     parsed = validate_response(response)
     output = parsed.model_dump(mode="json", by_alias=True)
@@ -100,11 +112,14 @@ def test_derived_quantity_missing_only_allowed_for_sdk_input(response):
 
 
 @pytest.mark.parametrize("wrong_count", [0, True])
-def test_missing_wire_count_still_checks_model_derived_value(response, wrong_count):
+def test_missing_wire_count_still_checks_model_derived_value(
+    response: dict[str, object],
+    wrong_count: bool | int,
+) -> None:
     del response["response_count"]
     class WrongCount(Marketplaces):
         @model_validator(mode="after")
-        def wrong_quantity(self):
+        def wrong_quantity(self) -> Self:
             self.response_count = wrong_count
             return self
     with pytest.raises(ContractError, match="response_count"):
@@ -112,19 +127,22 @@ def test_missing_wire_count_still_checks_model_derived_value(response, wrong_cou
 
 
 @pytest.mark.parametrize("value", ["", {}, False, 0])
-def test_empty_error_rule_does_not_hide_schema_type_errors(response, value):
+def test_empty_error_rule_does_not_hide_schema_type_errors(
+    response: dict[str, object],
+    value: bool | dict[str, object] | int | str,
+) -> None:
     response["error_details"] = value
     with pytest.raises(ContractError, match="error_details"):
         validate_response(response)
 
 
-def test_existing_optional_errors_validator_accepts_none(response):
+def test_existing_optional_errors_validator_accepts_none(response: dict[str, object]) -> None:
     response["error_details"] = None
     assert validate_response(response).errors == []
     assert response["error_details"] is None
 
 
-def test_empty_error_rule_is_not_global_or_for_business_failures(response):
+def test_empty_error_rule_is_not_global_or_for_business_failures(response: dict[str, object]) -> None:
     class Other(BaseModel):
         code: int
         errors: list = Field(validation_alias="error_details")
@@ -136,14 +154,17 @@ def test_empty_error_rule_is_not_global_or_for_business_failures(response):
         validate_response(response)
 
 
-def test_nonempty_untyped_error_objects_still_lack_schema_coverage(response):
+def test_nonempty_untyped_error_objects_still_lack_schema_coverage(response: dict[str, object]) -> None:
     response["error_details"] = [{"synthetic": "value"}]
     with pytest.raises(ContractError, match="模型未声明列表元素结构"):
         validate_response(response)
 
 
 @pytest.mark.parametrize("total", [-1, 0, 3, 7])
-def test_approved_total_normalization_checks_expected_value_and_preserves_wire(response, total):
+def test_approved_total_normalization_checks_expected_value_and_preserves_wire(
+    response: dict[str, object],
+    total: int,
+) -> None:
     del response["response_count"]
     response["data"] *= 3
     response["total"] = total
@@ -157,7 +178,12 @@ def test_approved_total_normalization_checks_expected_value_and_preserves_wire(r
     ([1, 2], 2, 0, 2), ([], 0, -1, -1), ({"synthetic": 1}, 1, 0, 1), ({}, 1, 3, 3),
     (None, 7, 0, 0), ("synthetic", 7, 0, 0), (0, 7, 0, 0), (False, 7, 0, 0),
 ])
-def test_sdk_count_algorithm_all_existing_branches(data, count, total, expected_total):
+def test_sdk_count_algorithm_all_existing_branches(
+    data: bool | dict[str, int] | int | list[int] | str | None,
+    count: int,
+    total: int,
+    expected_total: int,
+) -> None:
     # 非列表/字典时SDK直接返回，已有response_count不触发total归一化。
     wire = {"code": 0, "message": "success", "error_details": [], "request_id": "synthetic-id",
             "response_time": "synthetic-time", "total": total, "data": data}
@@ -170,7 +196,7 @@ def test_sdk_count_algorithm_all_existing_branches(data, count, total, expected_
     assert wire == before
 
 
-def test_sdk_basemodel_data_branch_and_total_aliases_are_checked():
+def test_sdk_basemodel_data_branch_and_total_aliases_are_checked() -> None:
     class Payload(BaseModel):
         item: int
     class Reply(ResponseV1):
@@ -187,13 +213,17 @@ def test_sdk_basemodel_data_branch_and_total_aliases_are_checked():
 
 
 @pytest.mark.parametrize("wrong_total", [0, 2, 999, True, "PRIVATE_COUNT_OUTPUT_SENTINEL"])
-def test_total_normalization_does_not_skip_wrong_computation(response, wrong_total, recwarn):
+def test_total_normalization_does_not_skip_wrong_computation(
+    response: dict[str, object],
+    wrong_total: bool | int | str,
+    recwarn: pytest.WarningsRecorder,
+) -> None:
     response["total"] = 0
     response["data"] *= 3
     del response["response_count"]
     class WrongTotal(Marketplaces):
         @model_validator(mode="after")
-        def wrong_total_value(self):
+        def wrong_total_value(self) -> Self:
             self.total_count = wrong_total
             return self
     with pytest.raises(ContractError, match="total"):
@@ -202,30 +232,33 @@ def test_total_normalization_does_not_skip_wrong_computation(response, wrong_tot
 
 
 @pytest.mark.parametrize("total", ["0", False, 0.0])
-def test_total_normalization_uses_schema_allowed_conversion(response, total):
+def test_total_normalization_uses_schema_allowed_conversion(
+    response: dict[str, object],
+    total: bool | float | str,
+) -> None:
     response["total"] = total
     assert validate_response(response).total_count == 1
     assert response["total"] is total
 
 
-def test_total_normalization_does_not_accept_none_for_plain_integer(response):
+def test_total_normalization_does_not_accept_none_for_plain_integer(response: dict[str, object]) -> None:
     response["total"] = None
     with pytest.raises(ContractError, match="total.*类型"):
         validate_response(response)
 
 
-def test_declared_model_validators_define_allowed_value_changes(response):
+def test_declared_model_validators_define_allowed_value_changes(response: dict[str, object]) -> None:
     class Other(BaseModel):
         code: int
         total_count: int = Field(validation_alias="total")
         @model_validator(mode="after")
-        def changed(self):
+        def changed(self) -> Self:
             self.total_count += 1
             return self
     assert validate_response({"code": 0, "total": 0}, Other).total_count == 1
     class ChangedCountry(Marketplaces):
         @model_validator(mode="after")
-        def changed(self):
+        def changed(self) -> Self:
             self.data[0].country = "changed-synthetic-country"
             return self
     before = copy.deepcopy(response)
@@ -233,11 +266,11 @@ def test_declared_model_validators_define_allowed_value_changes(response):
     assert response == before
 
 
-def test_null_nested_model_reports_insufficient_coverage():
+def test_null_nested_model_reports_insufficient_coverage() -> None:
     assert any("覆盖不足" in issue for issue in contract_issues(None, Marketplace | None))
 
 
-def test_real_schema_maps_exact_synthetic_values(response):
+def test_real_schema_maps_exact_synthetic_values(response: dict[str, object]) -> None:
     assert contract_issues(response, Marketplaces) == []
     parsed = Marketplaces.model_validate(response)
     assert parsed_value_issues(response, parsed) == []
@@ -250,7 +283,7 @@ def test_real_schema_maps_exact_synthetic_values(response):
 
 
 @pytest.mark.parametrize("wire", ["wire", "alternate"])
-def test_legal_input_alias_choices_and_serialization_alias(wire):
+def test_legal_input_alias_choices_and_serialization_alias(wire: str) -> None:
     from response_contract import validate_response
     class Reply(BaseModel):
         code: int
@@ -262,7 +295,7 @@ def test_legal_input_alias_choices_and_serialization_alias(wire):
     assert data == {"code": 0, wire: 7}
 
 
-def test_alias_conflicting_inputs_are_rejected_before_parsing():
+def test_alias_conflicting_inputs_are_rejected_before_parsing() -> None:
     from response_contract import validate_response
     class Reply(BaseModel):
         code: int
@@ -275,7 +308,7 @@ def test_alias_conflicting_inputs_are_rejected_before_parsing():
         validate_response({"code": 0, "wire": 7}, Reply, direction="output")
 
 
-def test_private_values_and_unknown_keys_are_not_in_contract_errors(response):
+def test_private_values_and_unknown_keys_are_not_in_contract_errors(response: dict[str, object]) -> None:
     from response_contract import validate_response
     response["sensitive-key-sentinel"] = "sensitive-value-sentinel"
     response["data"][0]["mid"] = "sensitive-value-sentinel"
@@ -285,18 +318,22 @@ def test_private_values_and_unknown_keys_are_not_in_contract_errors(response):
     assert "input_value" not in str(error.value) and "repr" not in str(error.value)
 
 
-def test_model_quantity_normalization_is_reported(response):
+def test_model_quantity_normalization_is_reported(response: dict[str, object]) -> None:
     response["response_count"] = 99
     assert contract_issues(response, Marketplaces) == []
     assert any("response_count" in issue for issue in parsed_value_issues(response, Marketplaces.model_validate(response)))
 
 
-def test_default_fixture_path_is_direct_dataset():
+def test_default_fixture_path_is_direct_dataset() -> None:
     expected = Path(__file__).resolve().parent / "fixtures" / "basic" / "marketplaces.json"
     assert select_fixture_path() == expected
 
 
-def test_explicit_dataset_selection_is_read_only(monkeypatch, tmp_path, response):
+def test_explicit_dataset_selection_is_read_only(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    response: dict[str, object],
+) -> None:
     import response_contract
 
     default = tmp_path / "default.json"
@@ -313,12 +350,12 @@ def test_explicit_dataset_selection_is_read_only(monkeypatch, tmp_path, response
     assert dataset.read_bytes() == original_dataset
 
 
-def test_explicit_missing_dataset_is_not_a_silent_pass(tmp_path):
+def test_explicit_missing_dataset_is_not_a_silent_pass(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         validate_fixture(select_fixture_path(tmp_path / "missing.json"))
 
 
-def test_local_raw_dataset_checks_schema_read_only(tmp_path, response):
+def test_local_raw_dataset_checks_schema_read_only(tmp_path: Path, response: dict[str, object]) -> None:
     # 合成文件只验证数据集检查逻辑，不声称来自真实 API。
     path = tmp_path / "dataset.json"
     path.write_text(json.dumps({"source": "local_raw", "endpoint": "basic.Marketplaces", "response": response}), encoding="utf-8")
@@ -329,7 +366,11 @@ def test_local_raw_dataset_checks_schema_read_only(tmp_path, response):
 
 
 @pytest.mark.parametrize("code", [1, False, "401"])
-def test_dataset_cannot_accept_an_error_response(tmp_path, response, code):
+def test_dataset_cannot_accept_an_error_response(
+    tmp_path: Path,
+    response: dict[str, object],
+    code: bool | int | str,
+) -> None:
     response["code"] = code
     path = tmp_path / "dataset.json"
     path.write_text(json.dumps({"source": "local_raw", "endpoint": "basic.Marketplaces", "response": response}))
@@ -338,7 +379,7 @@ def test_dataset_cannot_accept_an_error_response(tmp_path, response, code):
 
 
 @pytest.mark.parametrize("content", [b'\xff', b'{', b'{"source":"live","source":"local_raw"}', b'{"number":NaN}'])
-def test_dataset_parse_errors_are_not_silently_accepted(tmp_path, content):
+def test_dataset_parse_errors_are_not_silently_accepted(tmp_path: Path, content: bytes) -> None:
     path = tmp_path / "dataset.json"
     path.write_bytes(content)
     with pytest.raises(AssertionError):

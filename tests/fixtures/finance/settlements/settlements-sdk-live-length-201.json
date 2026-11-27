@@ -1,0 +1,3972 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.Settlements",
+  "response": {
+    "code": 0,
+    "msg": null,
+    "data": {
+      "records": [
+        {
+          "id": "0AA0AAA00A6H9",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 4020.22,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 4020.22,
+          "convertedTotalCurrencyAmountToOrigin": 4020.22,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-25T04:39:25+01:00",
+          "financialEventGroupEndLocale": "2025-12-26T05:00:35+01:00",
+          "fundTransferDate": "2025-12-26T04:00:35Z",
+          "fundTransferDateLocale": "2025-12-26T05:00:35+01:00",
+          "settlementId": "00000005551",
+          "accountTail": "047",
+          "traceId": "AAA000AAAAAA0AAAAAAAA0A0A0B8KM",
+          "financialEventGroupId": "aAAAAA0aaaAA0aaAAAa0AaaAaA0AaaaaaAaAAAAauZN",
+          "sale": {
+            "sale": 6873.88,
+            "product": 6831.24,
+            "freight": 141.25,
+            "packing": 0.0,
+            "other": -111.94,
+            "tax": 13.33
+          },
+          "refund": {
+            "refund": -136.92,
+            "saleRefund": -157.85,
+            "feeRefund": 20.93,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -2716.74,
+            "storage": 0.0,
+            "amazon": -1930.0,
+            "ad": 0.0,
+            "promotion": -786.74,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 4020.22,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 4020.22,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaaa0000-000a-0aa0-0000-0aa0a0a0a000.A000AAAA00A0A.0000.apx",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 4020.22,
+          "accountInfo": null,
+          "remittanceRate": 0.584855
+        },
+        {
+          "id": "0A0AA00A0A2EE",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 5015.39,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5681.37,
+          "convertedTotalCurrencyAmountToOrigin": 4979.57,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-25T03:24:34+00:00",
+          "financialEventGroupEndLocale": "2025-12-26T03:41:35+00:00",
+          "fundTransferDate": "2025-12-26T03:41:35Z",
+          "fundTransferDateLocale": "2025-12-26T03:41:35+00:00",
+          "settlementId": "00000005556",
+          "accountTail": "018",
+          "traceId": "0000AA00000AAA, 0000AA00000AZW",
+          "financialEventGroupId": "-aAAa0-AaaAa0AAaAAaAa0a0aa_AAAAAAAAAAaaaaBi",
+          "sale": {
+            "sale": 8656.7,
+            "product": 8815.23,
+            "freight": 266.21,
+            "packing": 0.0,
+            "other": -424.74,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -180.33,
+            "saleRefund": -216.47,
+            "feeRefund": 36.14,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -3460.98,
+            "storage": 0.0,
+            "amazon": -2639.27,
+            "ad": 0.0,
+            "promotion": -821.71,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 5015.39,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 5015.39,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaaa0a00-00a0-00aa-aa0a-0a00aaaaaa00.AAAAAA0AAAA00.0000.cbq",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 5015.39,
+          "accountInfo": null,
+          "remittanceRate": 0.575227
+        },
+        {
+          "id": "000AA0A0JP",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 16805.53,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 16805.53,
+          "convertedTotalCurrencyAmountToOrigin": 16805.53,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-22T04:19:12+01:00",
+          "financialEventGroupEndLocale": "2025-12-25T04:39:25+01:00",
+          "fundTransferDate": "2025-12-25T03:39:25Z",
+          "fundTransferDateLocale": "2025-12-25T04:39:25+01:00",
+          "settlementId": "00000005548",
+          "accountTail": "047",
+          "traceId": "AAA000AA0AA00AA0A0AAAAAAAAARXX",
+          "financialEventGroupId": "0Aa00aaAaaA0AA0a0AAAAaaAaaaaaaaAAa0AaAAa9ow",
+          "sale": {
+            "sale": 25781.69,
+            "product": 25449.41,
+            "freight": 567.57,
+            "packing": 2.51,
+            "other": -288.26,
+            "tax": 50.46
+          },
+          "refund": {
+            "refund": -529.25,
+            "saleRefund": -592.68,
+            "feeRefund": 67.46,
+            "tax": -4.03
+          },
+          "pay": {
+            "pay": -8446.91,
+            "storage": -56.3,
+            "amazon": -7377.13,
+            "ad": -1013.48,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 16805.53,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 16805.53,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a0a0000-000a-0aa0-a000-0000000a000a.AA0AAAA0AA00A.0000.ame",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 16805.53,
+          "accountInfo": null,
+          "remittanceRate": 0.65184
+        },
+        {
+          "id": "0AA0AAA0BA7P",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 17877.92,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 20232.4,
+          "convertedTotalCurrencyAmountToOrigin": 17733.17,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-22T03:56:59+00:00",
+          "financialEventGroupEndLocale": "2025-12-25T03:24:34+00:00",
+          "fundTransferDate": "2025-12-25T03:24:34Z",
+          "fundTransferDateLocale": "2025-12-25T03:24:34+00:00",
+          "settlementId": "00000005546",
+          "accountTail": "018",
+          "traceId": "000A0A00000AAA, 000A0A00000AZJ",
+          "financialEventGroupId": "aaa0-aaA0AAaaa0A_aaaAaaa0a0aaaAaAAAaAaaW-oa",
+          "sale": {
+            "sale": 29716.98,
+            "product": 29737.96,
+            "freight": 952.93,
+            "packing": 0.0,
+            "other": -973.91,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -764.58,
+            "saleRefund": -1296.76,
+            "feeRefund": 532.18,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -11074.48,
+            "storage": 0.0,
+            "amazon": -9206.72,
+            "ad": -1800.88,
+            "promotion": -30.0,
+            "other": -36.88
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 17877.92,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 17877.92,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aa0a0a0a-000a-0a00-0000-0aa0a0aaa0aa.A00AAAAAA00AAA.0000.cbo",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 17877.92,
+          "accountInfo": null,
+          "remittanceRate": 0.596735
+        },
+        {
+          "id": "A0AAAA0AB9WF",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 3134.61,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3134.61,
+          "convertedTotalCurrencyAmountToOrigin": 3134.61,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-20T13:43:26+01:00",
+          "financialEventGroupEndLocale": "2025-12-22T04:19:12+01:00",
+          "fundTransferDate": "2025-12-22T03:19:12Z",
+          "fundTransferDateLocale": "2025-12-22T04:19:12+01:00",
+          "settlementId": "00000005543",
+          "accountTail": "047",
+          "traceId": "AAA00000AAAAAA00A0AAAAAA00ARWX",
+          "financialEventGroupId": "aAAa0a0aaAAaAAaAAaA000a0aaAAAaa0A0a0aA-Ca3V",
+          "sale": {
+            "sale": 5347.97,
+            "product": 5264.47,
+            "freight": 133.15,
+            "packing": 0.0,
+            "other": -61.74,
+            "tax": 12.09
+          },
+          "refund": {
+            "refund": -151.04,
+            "saleRefund": -168.7,
+            "feeRefund": 17.66,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -2062.32,
+            "storage": 0.0,
+            "amazon": -1553.64,
+            "ad": -508.68,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3134.61,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3134.61,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00000aa0-aa00-0000-0000-0aa000000a0a.AAAAAAAA00AA0.0000.amq",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3134.61,
+          "accountInfo": null,
+          "remittanceRate": 0.586131
+        },
+        {
+          "id": "AAAAAAAAE2D1",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 17178.3,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 19428.76,
+          "convertedTotalCurrencyAmountToOrigin": 17028.81,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-19T05:33:56+00:00",
+          "financialEventGroupEndLocale": "2025-12-22T03:56:59+00:00",
+          "fundTransferDate": "2025-12-22T03:56:59Z",
+          "fundTransferDateLocale": "2025-12-22T03:56:59+00:00",
+          "settlementId": "00000005541",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000BIU",
+          "financialEventGroupId": "aaaAAaAAaaAAaAA-aAaaAAAaaa0AAaAaAAaA00aAwdu",
+          "sale": {
+            "sale": 29333.36,
+            "product": 29402.53,
+            "freight": 930.64,
+            "packing": 0.0,
+            "other": -999.81,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1254.5,
+            "saleRefund": -1483.8,
+            "feeRefund": 229.3,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -10900.56,
+            "storage": 0.0,
+            "amazon": -9093.88,
+            "ad": -1806.68,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 17178.3,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 17178.3,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaa000a0-a0a0-000a-000a-00a00a000000.A00A0AA0AAAAA0.0000.cbk",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 17178.3,
+          "accountInfo": null,
+          "remittanceRate": 0.580527
+        },
+        {
+          "id": "0AA0AAAAB2CW",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 10635.6,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 10635.6,
+          "convertedTotalCurrencyAmountToOrigin": 10635.6,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-18T04:17:32+01:00",
+          "financialEventGroupEndLocale": "2025-12-20T13:43:26+01:00",
+          "fundTransferDate": "2025-12-20T12:43:26Z",
+          "fundTransferDateLocale": "2025-12-20T13:43:26+01:00",
+          "settlementId": "00000005508",
+          "accountTail": "047",
+          "traceId": "AAA000A00AAAA0AAAA0AAA0AAA0SQQ",
+          "financialEventGroupId": "aaaAaaA0-0AaAAAAaAAaAaAAAaAAAAA0AAAAaaAAVuo",
+          "sale": {
+            "sale": 17004.92,
+            "product": 16742.09,
+            "freight": 483.17,
+            "packing": 0.0,
+            "other": -248.01,
+            "tax": 27.67
+          },
+          "refund": {
+            "refund": -301.44,
+            "saleRefund": -347.46,
+            "feeRefund": 46.02,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6067.88,
+            "storage": -5.98,
+            "amazon": -5010.28,
+            "ad": -1051.62,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 10635.6,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 10635.6,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aa000a00-0aa0-0aa0-aa00-0a0aa0a0a0a0.A0AA0AAA0A0A0A.0000.aqk",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 10635.6,
+          "accountInfo": null,
+          "remittanceRate": 0.625443
+        },
+        {
+          "id": "0AA0AAAAAADJO",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 7027.79,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 7934.67,
+          "convertedTotalCurrencyAmountToOrigin": 6954.53,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-18T03:26:40+00:00",
+          "financialEventGroupEndLocale": "2025-12-19T05:33:56+00:00",
+          "fundTransferDate": "2025-12-19T05:33:56Z",
+          "fundTransferDateLocale": "2025-12-19T05:33:56+00:00",
+          "settlementId": "00000005485",
+          "accountTail": "018",
+          "traceId": "000A0000000AAA, 000A0000000BIT",
+          "financialEventGroupId": "aAAaAaAaAaa_A0AaAAAAAAaaaa0aaaaAaAaaAaA0WBG",
+          "sale": {
+            "sale": 11923.69,
+            "product": 11868.79,
+            "freight": 434.63,
+            "packing": 0.0,
+            "other": -379.73,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -605.48,
+            "saleRefund": -706.75,
+            "feeRefund": 101.27,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4290.42,
+            "storage": 0.0,
+            "amazon": -3689.23,
+            "ad": -601.19,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7027.79,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7027.79,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaaa000a-aa00-0a0a-a000-aa00aa00aa00.A0A00AAAAAAAAA.0000.cbn",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7027.79,
+          "accountInfo": null,
+          "remittanceRate": 0.583253
+        },
+        {
+          "id": "000A0AAAJH",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 19420.08,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 19420.08,
+          "convertedTotalCurrencyAmountToOrigin": 19420.08,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-15T04:46:14+01:00",
+          "financialEventGroupEndLocale": "2025-12-18T04:17:32+01:00",
+          "fundTransferDate": "2025-12-18T03:17:32Z",
+          "fundTransferDateLocale": "2025-12-18T04:17:32+01:00",
+          "settlementId": "00000005473",
+          "accountTail": "047",
+          "traceId": "AAA000AAA00AAA0AAA0A0AA000EO95",
+          "financialEventGroupId": "A0aAAaaaAaAaAAAAAAaaAaaaaAAaaA_0A0AaA0ab9JK",
+          "sale": {
+            "sale": 30377.11,
+            "product": 30127.89,
+            "freight": 775.2,
+            "packing": 0.0,
+            "other": -566.82,
+            "tax": 40.84
+          },
+          "refund": {
+            "refund": -509.06,
+            "saleRefund": -584.02,
+            "feeRefund": 74.96,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -10447.97,
+            "storage": -29.5,
+            "amazon": -8842.57,
+            "ad": -1556.46,
+            "promotion": 0.0,
+            "other": -19.44
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 19420.08,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 19420.08,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a00aa00-00a0-000a-a00a-0aa0000a0aa0.A0AAAAAAAAAAAA.0000.alf",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 19420.08,
+          "accountInfo": null,
+          "remittanceRate": 0.6393
+        },
+        {
+          "id": "00AAAA00A0BRJ",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 20745.04,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 23384.84,
+          "convertedTotalCurrencyAmountToOrigin": 20496.21,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-15T03:06:33+00:00",
+          "financialEventGroupEndLocale": "2025-12-18T03:26:40+00:00",
+          "fundTransferDate": "2025-12-18T03:26:40Z",
+          "fundTransferDateLocale": "2025-12-18T03:26:40+00:00",
+          "settlementId": "00000005474",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000BHV",
+          "financialEventGroupId": "000aAaaAAAaaa0AA00a0aaaAa0AaA-AaAAaAAAABed4",
+          "sale": {
+            "sale": 38473.13,
+            "product": 38481.22,
+            "freight": 1399.64,
+            "packing": 0.0,
+            "other": -1407.73,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1488.14,
+            "saleRefund": -1759.25,
+            "feeRefund": 271.11,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -16239.95,
+            "storage": 0.0,
+            "amazon": -12016.08,
+            "ad": -4223.87,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 20745.04,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 20745.04,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0a0a0a0-aa0a-000a-a00a-00000000000a.A00AA0A0A0AAAA.0000.cbs",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 20745.04,
+          "accountInfo": null,
+          "remittanceRate": 0.532741
+        },
+        {
+          "id": "0AA0AAAAB0HH",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 7479.39,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 7479.39,
+          "convertedTotalCurrencyAmountToOrigin": 7479.39,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-12T06:52:42+01:00",
+          "financialEventGroupEndLocale": "2025-12-15T04:46:14+01:00",
+          "fundTransferDate": "2025-12-15T03:46:14Z",
+          "fundTransferDateLocale": "2025-12-15T04:46:14+01:00",
+          "settlementId": "00000005460",
+          "accountTail": "047",
+          "traceId": "AAA000AAAAAAAAAAAA0AAAA0AAARHX",
+          "financialEventGroupId": "aaA0aA0A0Aa0AAaa0A0AAAaaaaAA0AaAaa0-aaAaWdT",
+          "sale": {
+            "sale": 15019.87,
+            "product": 14823.03,
+            "freight": 383.33,
+            "packing": 0.0,
+            "other": -211.52,
+            "tax": 25.03
+          },
+          "refund": {
+            "refund": -496.07,
+            "saleRefund": -564.75,
+            "feeRefund": 73.35,
+            "tax": -4.67
+          },
+          "pay": {
+            "pay": -7044.41,
+            "storage": 0.0,
+            "amazon": -4434.53,
+            "ad": -2609.88,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7479.39,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7479.39,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00aa000-0000-00aa-0a0a-00000aaa00a0.A000AAA0AAA0A0.0000.aqa",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7479.39,
+          "accountInfo": null,
+          "remittanceRate": 0.497966
+        },
+        {
+          "id": "0AAAAAAAAACTQ",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 14086.29,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 15823.0,
+          "convertedTotalCurrencyAmountToOrigin": 13868.45,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-12T06:25:11+00:00",
+          "financialEventGroupEndLocale": "2025-12-15T03:06:33+00:00",
+          "fundTransferDate": "2025-12-15T03:06:33Z",
+          "fundTransferDateLocale": "2025-12-15T03:06:33+00:00",
+          "settlementId": "00000005451",
+          "accountTail": "018",
+          "traceId": "000A0A000000AA, 000A0A000001HS",
+          "financialEventGroupId": "a0AAaAaA-AAAAaaAAAAAaaAAAa0AaAAA0AAaAAAawrF",
+          "sale": {
+            "sale": 28599.69,
+            "product": 28552.02,
+            "freight": 1123.59,
+            "packing": 0.0,
+            "other": -1075.92,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1283.38,
+            "saleRefund": -1514.44,
+            "feeRefund": 231.06,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -13230.02,
+            "storage": 0.0,
+            "amazon": -8944.23,
+            "ad": -4248.43,
+            "promotion": 0.0,
+            "other": -37.36
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 14086.29,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 14086.29,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaa0aa0a-aaaa-0a00-0a00-00a0000a0000.A0AA0AAAAAA000.0000.cbh",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 14086.29,
+          "accountInfo": null,
+          "remittanceRate": 0.484916
+        },
+        {
+          "id": "00AAAA0AAA4I4",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 4179.02,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 4179.02,
+          "convertedTotalCurrencyAmountToOrigin": 4179.02,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-11T04:47:50+01:00",
+          "financialEventGroupEndLocale": "2025-12-12T06:52:42+01:00",
+          "fundTransferDate": "2025-12-12T05:52:42Z",
+          "fundTransferDateLocale": "2025-12-12T06:52:42+01:00",
+          "settlementId": "00000005422",
+          "accountTail": "047",
+          "traceId": "AAA000AAA0A0AAAAAAAA0000AABSQ8",
+          "financialEventGroupId": "aAaAaaaAAaA00AaAAa0AA_AaA0a00a0aAAaaaaa0Vlq",
+          "sale": {
+            "sale": 6901.79,
+            "product": 6634.4,
+            "freight": 190.07,
+            "packing": 0.0,
+            "other": 77.32,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -247.42,
+            "saleRefund": -291.53,
+            "feeRefund": 44.11,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -2475.35,
+            "storage": 0.0,
+            "amazon": -1960.85,
+            "ad": -514.5,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 4179.02,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 4179.02,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000aaa0a-0000-0a00-a0aa-a0aa0aa0aa00.A00AAAA00AAA0A.0000.anc",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 4179.02,
+          "accountInfo": null,
+          "remittanceRate": 0.605498
+        },
+        {
+          "id": "AAA000A0B5QG",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 3554.88,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3995.98,
+          "convertedTotalCurrencyAmountToOrigin": 3502.37,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-11T03:33:18+00:00",
+          "financialEventGroupEndLocale": "2025-12-12T06:25:11+00:00",
+          "fundTransferDate": "2025-12-12T06:25:11Z",
+          "fundTransferDateLocale": "2025-12-12T06:25:11+00:00",
+          "settlementId": "00000005420",
+          "accountTail": "018",
+          "traceId": "000A00A0000AAA, 000A00A0000AVF",
+          "financialEventGroupId": "AAa0Aaa0AA0AAA00AAAAaaaAaAA0AAAaaaAaa0a0Pub",
+          "sale": {
+            "sale": 8308.2,
+            "product": 8339.0,
+            "freight": 307.19,
+            "packing": 0.0,
+            "other": -337.99,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -292.27,
+            "saleRefund": -348.06,
+            "feeRefund": 55.79,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4461.05,
+            "storage": 0.0,
+            "amazon": -2603.99,
+            "ad": -1846.03,
+            "promotion": 0.0,
+            "other": -11.03
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3554.88,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3554.88,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0a0a0aa-0000-00a0-00aa-0000a0a0a0a0.A000AAA00AAAAA.0000.cbe",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3554.88,
+          "accountInfo": null,
+          "remittanceRate": 0.421556
+        },
+        {
+          "id": "AAA000AAB5QA",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 8363.15,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 8363.15,
+          "convertedTotalCurrencyAmountToOrigin": 8363.15,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-08T04:11:33+01:00",
+          "financialEventGroupEndLocale": "2025-12-11T04:47:50+01:00",
+          "fundTransferDate": "2025-12-11T03:47:50Z",
+          "fundTransferDateLocale": "2025-12-11T04:47:50+01:00",
+          "settlementId": "00000005382",
+          "accountTail": "047",
+          "traceId": "AAA000AA0AAAAAAAAAA0AAA0A0454K",
+          "financialEventGroupId": "aa-0AaAaA0aa0Aa00AA0AAaAAaAAaAAAAA0AAa00woe",
+          "sale": {
+            "sale": 15987.02,
+            "product": 15951.59,
+            "freight": 403.31,
+            "packing": 0.0,
+            "other": -383.96,
+            "tax": 16.08
+          },
+          "refund": {
+            "refund": -407.81,
+            "saleRefund": -471.86,
+            "feeRefund": 64.05,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -7216.06,
+            "storage": 0.0,
+            "amazon": -4591.72,
+            "ad": -2624.34,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 8363.15,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 8363.15,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0a0aa-0a00-000a-aa00-0aaa00a00000.A0AAAAAA0AAAAA.0000.anz",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 8363.15,
+          "accountInfo": null,
+          "remittanceRate": 0.523121
+        },
+        {
+          "id": "0AAAAAAAAACTK",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 4799.11,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5408.17,
+          "convertedTotalCurrencyAmountToOrigin": 4740.12,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-08T03:10:37+00:00",
+          "financialEventGroupEndLocale": "2025-12-11T03:33:18+00:00",
+          "fundTransferDate": "2025-12-11T03:33:18Z",
+          "fundTransferDateLocale": "2025-12-11T03:33:18+00:00",
+          "settlementId": "00000005390",
+          "accountTail": "018",
+          "traceId": "000A0AA00000AA, 000A0AA00001HJ",
+          "financialEventGroupId": "aAA0aAaaA0aAAAaaAA0aAAaaaaAa0A00aaAaAAAaWME",
+          "sale": {
+            "sale": 15207.74,
+            "product": 15205.1,
+            "freight": 569.79,
+            "packing": 0.0,
+            "other": -567.15,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -817.52,
+            "saleRefund": -957.05,
+            "feeRefund": 139.53,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9591.11,
+            "storage": -27.51,
+            "amazon": -4530.59,
+            "ad": -4993.79,
+            "promotion": 0.0,
+            "other": -39.22
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 4799.11,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 4799.11,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a0a00a0-a000-0aaa-aa00-000a00a00000.AA0A000AAAAA0.0000.cai",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 4799.11,
+          "accountInfo": null,
+          "remittanceRate": 0.311691
+        },
+        {
+          "id": "A000AAAAAOXT",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 7451.55,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 7451.55,
+          "convertedTotalCurrencyAmountToOrigin": 7451.55,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-04T04:07:14+01:00",
+          "financialEventGroupEndLocale": "2025-12-08T04:11:33+01:00",
+          "fundTransferDate": "2025-12-08T03:11:33Z",
+          "fundTransferDateLocale": "2025-12-08T04:11:33+01:00",
+          "settlementId": "00000005358",
+          "accountTail": "047",
+          "traceId": "AAA0000A0AAAA0AA00A0A0A0A0445G",
+          "financialEventGroupId": "00AAa0a0A_AA0aAAAaAaaAaAaa0aAa0AA0A0AAAALUl",
+          "sale": {
+            "sale": 14807.32,
+            "product": 14775.55,
+            "freight": 270.53,
+            "packing": 0.0,
+            "other": -271.11,
+            "tax": 32.35
+          },
+          "refund": {
+            "refund": -488.37,
+            "saleRefund": -572.41,
+            "feeRefund": 84.04,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6867.4,
+            "storage": -51.79,
+            "amazon": -4239.65,
+            "ad": -2575.96,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7451.55,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7451.55,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a0a00a0-a000-0aaa-00aa-000a00a00000.AAAAA0AAA0AAA.0000.alg",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7451.55,
+          "accountInfo": null,
+          "remittanceRate": 0.503234
+        },
+        {
+          "id": "0AAAAAAA0AHC8",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 4835.83,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5465.31,
+          "convertedTotalCurrencyAmountToOrigin": 4790.2,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-04T03:21:40+00:00",
+          "financialEventGroupEndLocale": "2025-12-08T03:10:37+00:00",
+          "fundTransferDate": "2025-12-08T03:10:37Z",
+          "fundTransferDateLocale": "2025-12-08T03:10:37+00:00",
+          "settlementId": "00000005370",
+          "accountTail": "018",
+          "traceId": "000A0AA00000AA, 000A0AA00001HI",
+          "financialEventGroupId": "AAAAAAAa0aAaaAA_0aaaa0AAAaaAaAaa0AAaaAAaQJw",
+          "sale": {
+            "sale": 15303.56,
+            "product": 15171.54,
+            "freight": 463.34,
+            "packing": 0.0,
+            "other": -331.32,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -411.05,
+            "saleRefund": -492.43,
+            "feeRefund": 81.38,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -10056.68,
+            "storage": -272.24,
+            "amazon": -4653.37,
+            "ad": -5121.12,
+            "promotion": 0.0,
+            "other": -9.95
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 4835.83,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 4835.83,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a00a000-a0a0-0a00-00a0-0aa00aa00000.A0A0AAA0A00AA.0000.cao",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 4835.83,
+          "accountInfo": null,
+          "remittanceRate": 0.313012
+        },
+        {
+          "id": "0AA0AAA0AKGX",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6314.34,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6314.34,
+          "convertedTotalCurrencyAmountToOrigin": 6314.34,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-01T04:06:40+01:00",
+          "financialEventGroupEndLocale": "2025-12-04T04:07:14+01:00",
+          "fundTransferDate": "2025-12-04T03:07:14Z",
+          "fundTransferDateLocale": "2025-12-04T04:07:14+01:00",
+          "settlementId": "00000005285",
+          "accountTail": "047",
+          "traceId": "AAA000AAAAA0A0AAAA0A0AAAAA0SGM",
+          "financialEventGroupId": "AAaaA0aaaAa0AaAaaaAAaaAaA0AaaAaA0AaaA0aaSzh",
+          "sale": {
+            "sale": 13306.34,
+            "product": 13310.36,
+            "freight": 242.06,
+            "packing": 0.0,
+            "other": -267.45,
+            "tax": 21.37
+          },
+          "refund": {
+            "refund": -472.17,
+            "saleRefund": -549.22,
+            "feeRefund": 77.05,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6519.83,
+            "storage": -0.74,
+            "amazon": -3810.76,
+            "ad": -2708.33,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6314.34,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6314.34,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00a0a0a-aa0a-00a0-0000-0000aaa00000.A0AA0AAAAAAAAA.0000.apc",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6314.34,
+          "accountInfo": null,
+          "remittanceRate": 0.474536
+        },
+        {
+          "id": "000A0AAAV8",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 8653.76,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 9779.59,
+          "convertedTotalCurrencyAmountToOrigin": 8571.56,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-12-01T03:30:22+00:00",
+          "financialEventGroupEndLocale": "2025-12-04T03:21:40+00:00",
+          "fundTransferDate": "2025-12-04T03:21:40Z",
+          "fundTransferDateLocale": "2025-12-04T03:21:40+00:00",
+          "settlementId": "00000005296",
+          "accountTail": "018",
+          "traceId": "000A0A00000AAA, 000A0A00000BHD",
+          "financialEventGroupId": "0a0aAAa0A0aAaaAa0Aa0a0aaaAAaAa0A-A0AaaAAAtK",
+          "sale": {
+            "sale": 19054.76,
+            "product": 18895.23,
+            "freight": 544.33,
+            "packing": 0.0,
+            "other": -384.8,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -838.69,
+            "saleRefund": -984.02,
+            "feeRefund": 145.33,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9562.31,
+            "storage": -0.88,
+            "amazon": -5897.11,
+            "ad": -3641.37,
+            "promotion": 0.0,
+            "other": -22.95
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 8653.76,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 8653.76,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000aa0aa-0a00-000a-a0a0-aa00a000a000.A0AA0AAA0A00AA.0000.cba",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 8653.76,
+          "accountInfo": null,
+          "remittanceRate": 0.449838
+        },
+        {
+          "id": "0AAAAAAAA02SR",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 7086.03,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 7086.03,
+          "convertedTotalCurrencyAmountToOrigin": 7086.03,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-27T04:12:57+01:00",
+          "financialEventGroupEndLocale": "2025-12-01T04:06:40+01:00",
+          "fundTransferDate": "2025-12-01T03:06:40Z",
+          "fundTransferDateLocale": "2025-12-01T04:06:40+01:00",
+          "settlementId": "00000005245",
+          "accountTail": "047",
+          "traceId": "AAA0000A0AA0A0AAAAAAAA000A0SCZ",
+          "financialEventGroupId": "aA0aAA00AAaaAaAAAaaaaaAAAA0AAA0A-AAAAA0AwFu",
+          "sale": {
+            "sale": 13189.39,
+            "product": 13166.25,
+            "freight": 254.04,
+            "packing": 0.0,
+            "other": -260.85,
+            "tax": 29.95
+          },
+          "refund": {
+            "refund": -394.78,
+            "saleRefund": -456.52,
+            "feeRefund": 61.74,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5708.58,
+            "storage": 0.0,
+            "amazon": -3785.28,
+            "ad": -1028.33,
+            "promotion": -894.97,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7086.03,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7086.03,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000aaa0a-0a0a-0000-aaa0-000aa0000000.A00A0A0A0AAAA.0000.ako",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7086.03,
+          "accountInfo": null,
+          "remittanceRate": 0.537252
+        },
+        {
+          "id": "0AA0AAAAA0IR2",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-12": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 11832.15,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 13298.9,
+          "convertedTotalCurrencyAmountToOrigin": 11670.62,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-27T03:30:53+00:00",
+          "financialEventGroupEndLocale": "2025-12-01T03:30:22+00:00",
+          "fundTransferDate": "2025-12-01T03:30:22Z",
+          "fundTransferDateLocale": "2025-12-01T03:30:22+00:00",
+          "settlementId": "00000005278",
+          "accountTail": "018",
+          "traceId": "000A0AA00000AA, 000A0AA00001IQ",
+          "financialEventGroupId": "AaaAAaaaAa0-aaA0AaaAAA00AAaaAA0AA00aaAaAQyJ",
+          "sale": {
+            "sale": 20240.25,
+            "product": 20157.13,
+            "freight": 453.39,
+            "packing": 0.0,
+            "other": -370.27,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -700.59,
+            "saleRefund": -830.67,
+            "feeRefund": 130.08,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -7707.51,
+            "storage": -32.85,
+            "amazon": -6253.31,
+            "ad": -1218.6,
+            "promotion": -196.11,
+            "other": -6.64
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11832.15,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11832.15,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000aaa00-0000-0000-00a0-0a00000a0a00.A0AAAA0AA0A0AA.0000.car",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11832.15,
+          "accountInfo": null,
+          "remittanceRate": 0.576605
+        },
+        {
+          "id": "0AAAA0AA0079K",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 3469.45,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3906.73,
+          "convertedTotalCurrencyAmountToOrigin": 3428.4,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-26T03:23:34+00:00",
+          "financialEventGroupEndLocale": "2025-11-27T03:30:53+00:00",
+          "fundTransferDate": "2025-11-27T03:30:53Z",
+          "fundTransferDateLocale": "2025-11-27T03:30:53+00:00",
+          "settlementId": "00000005262",
+          "accountTail": "018",
+          "traceId": "000000A0000AAA, 000000A0000BIN",
+          "financialEventGroupId": "AAaA0A-AAa0_0AaAAAaaaAaaAAA-A-aaa0aa000AqXu",
+          "sale": {
+            "sale": 6986.98,
+            "product": 6873.47,
+            "freight": 212.33,
+            "packing": 0.0,
+            "other": -98.82,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -532.75,
+            "saleRefund": -624.96,
+            "feeRefund": 92.21,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -2984.78,
+            "storage": 0.0,
+            "amazon": -2183.75,
+            "ad": -615.55,
+            "promotion": -185.48,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3469.45,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3469.45,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0aa0aaa0-0a00-00aa-0a00-aa000aa00a00.A0A00AA0AAAA0A.0000.caz",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3469.45,
+          "accountInfo": null,
+          "remittanceRate": 0.490684
+        },
+        {
+          "id": "0AA0AAAAB0GU",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 11519.68,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11519.68,
+          "convertedTotalCurrencyAmountToOrigin": 11519.68,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-24T04:11:27+01:00",
+          "financialEventGroupEndLocale": "2025-11-27T04:12:57+01:00",
+          "fundTransferDate": "2025-11-27T03:12:57Z",
+          "fundTransferDateLocale": "2025-11-27T04:12:57+01:00",
+          "settlementId": "00000005220",
+          "accountTail": "047",
+          "traceId": "AAA000AA0A000AA0AAAAAAA00AB8RM",
+          "financialEventGroupId": "A0AAaA_AAaA0a0AaAA0AaAaaAAa0aaAAaaA0aA_1q7v",
+          "sale": {
+            "sale": 18715.44,
+            "product": 18685.94,
+            "freight": 327.0,
+            "packing": 0.0,
+            "other": -320.29,
+            "tax": 22.79
+          },
+          "refund": {
+            "refund": -582.32,
+            "saleRefund": -674.89,
+            "feeRefund": 92.57,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6613.44,
+            "storage": 0.0,
+            "amazon": -5328.83,
+            "ad": -1026.48,
+            "promotion": -258.13,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11519.68,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11519.68,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aa0aa0a0-00a0-000a-a0aa-00a0a0aa0a0a.A0AAAA0AAAA0AA.0000.apf",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11519.68,
+          "accountInfo": null,
+          "remittanceRate": 0.615517
+        },
+        {
+          "id": "0AA0AAA0AA2KC",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 7410.27,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 8336.38,
+          "convertedTotalCurrencyAmountToOrigin": 7315.7,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-24T04:05:15+00:00",
+          "financialEventGroupEndLocale": "2025-11-26T03:23:34+00:00",
+          "fundTransferDate": "2025-11-26T03:23:34Z",
+          "fundTransferDateLocale": "2025-11-26T03:23:34+00:00",
+          "settlementId": "00000005210",
+          "accountTail": "018",
+          "traceId": "000000A0000AAA, 000000A0000BIM",
+          "financialEventGroupId": "AaAaAa_A0Aaaa0aaAAA_aAaa0aAa-aAaaAAAAaa0tzh",
+          "sale": {
+            "sale": 13324.29,
+            "product": 13213.1,
+            "freight": 437.0,
+            "packing": 0.0,
+            "other": -325.81,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -453.05,
+            "saleRefund": -531.58,
+            "feeRefund": 78.53,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5460.97,
+            "storage": 0.0,
+            "amazon": -4212.07,
+            "ad": -1229.72,
+            "promotion": 0.0,
+            "other": -19.18
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7410.27,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7410.27,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0000a-00aa-00aa-0aa0-0a0aa0aa000a.A0A0AAAAA0AA00.0000.cag",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7410.27,
+          "accountInfo": null,
+          "remittanceRate": 0.54905
+        },
+        {
+          "id": "A000AAAA1MR8",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 5999.5,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5999.5,
+          "convertedTotalCurrencyAmountToOrigin": 5999.5,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-20T04:35:47+01:00",
+          "financialEventGroupEndLocale": "2025-11-24T04:11:27+01:00",
+          "fundTransferDate": "2025-11-24T03:11:27Z",
+          "fundTransferDateLocale": "2025-11-24T04:11:27+01:00",
+          "settlementId": "00000005136",
+          "accountTail": "047",
+          "traceId": "AAA000A0000A0AA00A0AAAA0AAASDN",
+          "financialEventGroupId": "A0aA0AaA0aaa0A0a0A_a0aA0A0AaAA0aAAAaaaAE11y",
+          "sale": {
+            "sale": 12680.24,
+            "product": 12639.17,
+            "freight": 261.21,
+            "packing": 0.0,
+            "other": -228.9,
+            "tax": 8.76
+          },
+          "refund": {
+            "refund": -348.87,
+            "saleRefund": -397.59,
+            "feeRefund": 48.72,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6331.87,
+            "storage": -46.15,
+            "amazon": -3690.54,
+            "ad": -2589.4,
+            "promotion": 0.0,
+            "other": -5.78
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 5999.5,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 5999.5,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000a0a0a-a0aa-000a-0000-0a0a000aa000.AAA00A0AAAAAA.0000.aka",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 5999.5,
+          "accountInfo": null,
+          "remittanceRate": 0.473138
+        },
+        {
+          "id": "0AA0AAAAA03IL",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 10138.22,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11360.67,
+          "convertedTotalCurrencyAmountToOrigin": 9969.7,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-20T03:15:12+00:00",
+          "financialEventGroupEndLocale": "2025-11-24T04:05:15+00:00",
+          "fundTransferDate": "2025-11-24T04:05:15Z",
+          "fundTransferDateLocale": "2025-11-24T04:05:15+00:00",
+          "settlementId": "00000005166",
+          "accountTail": "018",
+          "traceId": "00000AA0000AAA, 00000AA0000BGW",
+          "financialEventGroupId": "AaaAAaAA00AAa0Aa0a-AaaAaAAAaA0AAAAaaA00B4Rm",
+          "sale": {
+            "sale": 20739.97,
+            "product": 20457.34,
+            "freight": 656.77,
+            "packing": 0.0,
+            "other": -374.14,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1214.27,
+            "saleRefund": -1443.37,
+            "feeRefund": 229.1,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9387.48,
+            "storage": -10.28,
+            "amazon": -6189.27,
+            "ad": -3092.87,
+            "promotion": -75.88,
+            "other": -19.18
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 10138.22,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 10138.22,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0000000-a00a-0a0a-a00a-a00aaaaa00aa.A00A0AAAAAA0A0.0000.cbf",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 10138.22,
+          "accountInfo": null,
+          "remittanceRate": 0.4807
+        },
+        {
+          "id": "0A0AA00A0ACDI",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 7237.44,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 8086.58,
+          "convertedTotalCurrencyAmountToOrigin": 7096.48,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-17T03:26:08+00:00",
+          "financialEventGroupEndLocale": "2025-11-20T03:15:12+00:00",
+          "fundTransferDate": "2025-11-20T03:15:12Z",
+          "fundTransferDateLocale": "2025-11-20T03:15:12+00:00",
+          "settlementId": "00000005097",
+          "accountTail": "018",
+          "traceId": "00000A000000AA, 00000A000000UO",
+          "financialEventGroupId": "aAa0a_AaAaaaaaaaaaaaA0AaaaAAAaa0AAaa0aAavzE",
+          "sale": {
+            "sale": 14216.51,
+            "product": 14063.17,
+            "freight": 342.79,
+            "packing": 0.0,
+            "other": -189.45,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1005.58,
+            "saleRefund": -1192.35,
+            "feeRefund": 186.77,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5973.49,
+            "storage": -45.28,
+            "amazon": -4039.11,
+            "ad": -1853.05,
+            "promotion": 0.0,
+            "other": -36.05
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7237.44,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7237.44,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00aa0a00-00a0-0a00-0aaa-00a0a0a0a0aa.A0AAA00AAAAAA0.0000.cax",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7237.44,
+          "accountInfo": null,
+          "remittanceRate": 0.499172
+        },
+        {
+          "id": "00A0AAA0A0C9D",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 15861.21,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 15861.21,
+          "convertedTotalCurrencyAmountToOrigin": 15861.21,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-13T04:15:39+01:00",
+          "financialEventGroupEndLocale": "2025-11-20T04:35:47+01:00",
+          "fundTransferDate": "2025-11-20T03:35:47Z",
+          "fundTransferDateLocale": "2025-11-20T04:35:47+01:00",
+          "settlementId": "00000005073",
+          "accountTail": "047",
+          "traceId": "AAA000AAAA00AA0AAAA0AAAAA0BT2H",
+          "financialEventGroupId": "0AaAA0aAA0aAA00aAAAAAaaaAAAaaA0aaAAAa00b0zb",
+          "sale": {
+            "sale": 27124.59,
+            "product": 26889.05,
+            "freight": 585.25,
+            "packing": 0.0,
+            "other": -402.42,
+            "tax": 52.71
+          },
+          "refund": {
+            "refund": -702.53,
+            "saleRefund": -800.67,
+            "feeRefund": 98.14,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -10560.85,
+            "storage": -20.0,
+            "amazon": -7831.13,
+            "ad": -2629.24,
+            "promotion": -64.21,
+            "other": -16.27
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 15861.21,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 15861.21,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a0a00a0-0000-0000-0000-a00a00a00aa0.AA00AAAA0A0AA.0000.akg",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 15861.21,
+          "accountInfo": null,
+          "remittanceRate": 0.584754
+        },
+        {
+          "id": "0AAAAAAA00CRM",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 7457.04,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 8334.6,
+          "convertedTotalCurrencyAmountToOrigin": 7314.13,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-13T01:24:08+00:00",
+          "financialEventGroupEndLocale": "2025-11-17T03:26:08+00:00",
+          "fundTransferDate": "2025-11-17T03:26:08Z",
+          "fundTransferDateLocale": "2025-11-17T03:26:08+00:00",
+          "settlementId": "00000005072",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000AVZ",
+          "financialEventGroupId": "aAaAaAAAaAAaAaa0Aa0AAaAAAaAA0AAaaaAAa0aawRK",
+          "sale": {
+            "sale": 17191.37,
+            "product": 17080.49,
+            "freight": 441.23,
+            "packing": 0.0,
+            "other": -330.35,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1007.51,
+            "saleRefund": -1209.53,
+            "feeRefund": 202.02,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -8726.82,
+            "storage": 0.0,
+            "amazon": -5214.86,
+            "ad": -3104.09,
+            "promotion": -247.72,
+            "other": -160.15
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7457.04,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7457.04,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aa0aaa00-a000-0000-0000-aa0a0aa00a00.A00AAA0AA0AA0A.0000.cbu",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7457.04,
+          "accountInfo": null,
+          "remittanceRate": 0.425454
+        },
+        {
+          "id": "0AA0AAA0AAI6B",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 11564.63,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11564.63,
+          "convertedTotalCurrencyAmountToOrigin": 11564.63,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-10T04:11:34+01:00",
+          "financialEventGroupEndLocale": "2025-11-13T04:15:39+01:00",
+          "fundTransferDate": "2025-11-13T03:15:39Z",
+          "fundTransferDateLocale": "2025-11-13T04:15:39+01:00",
+          "settlementId": "00000005017",
+          "accountTail": "047",
+          "traceId": "AAA000A0AA00AAA0AAA0AAAAA0EQ04",
+          "financialEventGroupId": "0aa0AaA-0aAAA0aAAAaaAaaaaaa_AA-0AAaaAAAAASK",
+          "sale": {
+            "sale": 18137.57,
+            "product": 18146.97,
+            "freight": 196.01,
+            "packing": 0.0,
+            "other": -225.29,
+            "tax": 19.88
+          },
+          "refund": {
+            "refund": -450.14,
+            "saleRefund": -513.0,
+            "feeRefund": 62.86,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -6122.8,
+            "storage": 0.0,
+            "amazon": -5025.1,
+            "ad": -1031.63,
+            "promotion": -54.45,
+            "other": -11.62
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11564.63,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11564.63,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a000a00-a0a0-0a00-a00a-aaaa00000a00.A0AA0AAAA000A.0000.ank",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11564.63,
+          "accountInfo": null,
+          "remittanceRate": 0.637606
+        },
+        {
+          "id": "000AAA0AHG",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 14119.62,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 15705.67,
+          "convertedTotalCurrencyAmountToOrigin": 13782.71,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-10T03:25:48+00:00",
+          "financialEventGroupEndLocale": "2025-11-13T01:24:08+00:00",
+          "fundTransferDate": "2025-11-13T01:24:08Z",
+          "fundTransferDateLocale": "2025-11-13T01:24:08+00:00",
+          "settlementId": "00000005047",
+          "accountTail": "018",
+          "traceId": "000A0A00000AAA, 000A0A00000AVS",
+          "financialEventGroupId": "aaAA00AaaaaaAa0aaaAaAAaAaaAA_AAaa00a0AaCG3c",
+          "sale": {
+            "sale": 24429.21,
+            "product": 24156.79,
+            "freight": 729.62,
+            "packing": 0.0,
+            "other": -457.2,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1116.17,
+            "saleRefund": -1326.55,
+            "feeRefund": 210.38,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9193.42,
+            "storage": -17.71,
+            "amazon": -7513.8,
+            "ad": -1234.2,
+            "promotion": -10.26,
+            "other": -417.45
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 14119.62,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 14119.62,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0000000-0000-000a-000a-00a0aaa00000.A00AAAAAAA00AA.0000.cbi",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 14119.62,
+          "accountInfo": null,
+          "remittanceRate": 0.56419
+        },
+        {
+          "id": "AAAAA000E19G",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 11367.95,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 12759.19,
+          "convertedTotalCurrencyAmountToOrigin": 11196.99,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-07T03:13:11+00:00",
+          "financialEventGroupEndLocale": "2025-11-10T03:25:48+00:00",
+          "fundTransferDate": "2025-11-10T03:25:48Z",
+          "fundTransferDateLocale": "2025-11-10T03:25:48+00:00",
+          "settlementId": "00000004994",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000AVN",
+          "financialEventGroupId": "AA0A0AaaAaAa0AAaA0A0a0AaA0aa00AAAaAAaAABx4O",
+          "sale": {
+            "sale": 19976.09,
+            "product": 19782.41,
+            "freight": 699.57,
+            "packing": 0.0,
+            "other": -505.89,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -985.11,
+            "saleRefund": -1152.1,
+            "feeRefund": 166.99,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -7623.03,
+            "storage": -253.49,
+            "amazon": -6044.97,
+            "ad": -1214.54,
+            "promotion": -49.53,
+            "other": -60.5
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11367.95,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11367.95,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000a0a0a-a000-0000-a000-000aa00a00a0.A000AAA00AAA0A.0000.cah",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11367.95,
+          "accountInfo": null,
+          "remittanceRate": 0.56052
+        },
+        {
+          "id": "AAAA0AAAB9DF",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 3521.79,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3521.79,
+          "convertedTotalCurrencyAmountToOrigin": 3521.79,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-06T04:27:48+01:00",
+          "financialEventGroupEndLocale": "2025-11-10T04:11:34+01:00",
+          "fundTransferDate": "2025-11-10T03:11:34Z",
+          "fundTransferDateLocale": "2025-11-10T04:11:34+01:00",
+          "settlementId": "00000004981",
+          "accountTail": "047",
+          "traceId": "AAA000AA0A0AAA0AA0AA0AA00AASMH",
+          "financialEventGroupId": "0Aa0-a0_aaAA0aaaAA0A0aA00AAA0AAAAA_0AaAd1r3",
+          "sale": {
+            "sale": 8971.11,
+            "product": 8939.79,
+            "freight": 141.71,
+            "packing": 0.0,
+            "other": -119.15,
+            "tax": 8.76
+          },
+          "refund": {
+            "refund": -319.53,
+            "saleRefund": -374.08,
+            "feeRefund": 54.55,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5129.79,
+            "storage": -130.44,
+            "amazon": -2510.74,
+            "ad": -1517.04,
+            "promotion": -956.73,
+            "other": -14.84
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3521.79,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3521.79,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.000a0a0a-0a0a-0aaa-a00a-000aaaa00a0a.A0AAAAA0AAAAAA.0000.anx",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3521.79,
+          "accountInfo": null,
+          "remittanceRate": 0.39257
+        },
+        {
+          "id": "00A0AAAA00BCO",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 11853.87,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11853.87,
+          "convertedTotalCurrencyAmountToOrigin": 11853.87,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-03T04:05:19+01:00",
+          "financialEventGroupEndLocale": "2025-11-06T04:27:48+01:00",
+          "fundTransferDate": "2025-11-06T03:27:48Z",
+          "fundTransferDateLocale": "2025-11-06T04:27:48+01:00",
+          "settlementId": "00000004935",
+          "accountTail": "047",
+          "traceId": "AAA000AAA0A000AA0AAAAAAAA0AROE",
+          "financialEventGroupId": "AA00AAAaaa0aaaa00aa0aA00-a0aAAaaaAaaAAA5C09",
+          "sale": {
+            "sale": 18128.85,
+            "product": 18113.3,
+            "freight": 357.65,
+            "packing": 0.0,
+            "other": -346.35,
+            "tax": 4.25
+          },
+          "refund": {
+            "refund": -530.97,
+            "saleRefund": -616.73,
+            "feeRefund": 85.76,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5744.01,
+            "storage": -14.5,
+            "amazon": -5185.97,
+            "ad": -524.1,
+            "promotion": 0.0,
+            "other": -19.44
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11853.87,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11853.87,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0000a0a0-aa00-0aaa-0aa0-00a00a000aa0.A00AAAAAAAAAA0.0000.ama",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11853.87,
+          "accountInfo": null,
+          "remittanceRate": 0.653868
+        },
+        {
+          "id": "0AA0AAAA0MAW",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 11771.84,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 13193.61,
+          "convertedTotalCurrencyAmountToOrigin": 11578.22,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-11-03T03:26:31+00:00",
+          "financialEventGroupEndLocale": "2025-11-07T03:13:11+00:00",
+          "fundTransferDate": "2025-11-07T03:13:11Z",
+          "fundTransferDateLocale": "2025-11-07T03:13:11+00:00",
+          "settlementId": "00000004943",
+          "accountTail": "018",
+          "traceId": "000A0A00000AAA, 000A0A00000AVG",
+          "financialEventGroupId": "aaAaAaaaA00AAAAaaaa_aa0AaAaaaaa0AAaAa0AAviy",
+          "sale": {
+            "sale": 22536.89,
+            "product": 22372.32,
+            "freight": 871.42,
+            "packing": 0.0,
+            "other": -706.85,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -922.76,
+            "saleRefund": -1086.4,
+            "feeRefund": 163.64,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9842.29,
+            "storage": -1.76,
+            "amazon": -7066.22,
+            "ad": -2607.16,
+            "promotion": 0.0,
+            "other": -167.15
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 11771.84,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 11771.84,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0000a-00a0-0aa0-0a00-a000000aa00a.AAAAAAAAAA0A0.0000.cam",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 11771.84,
+          "accountInfo": null,
+          "remittanceRate": 0.513745
+        },
+        {
+          "id": "A000AA0A1MP1",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6854.64,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6854.64,
+          "convertedTotalCurrencyAmountToOrigin": 6854.64,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-30T04:19:03+01:00",
+          "financialEventGroupEndLocale": "2025-11-03T04:05:19+01:00",
+          "fundTransferDate": "2025-11-03T03:05:19Z",
+          "fundTransferDateLocale": "2025-11-03T04:05:19+01:00",
+          "settlementId": "00000004881",
+          "accountTail": "047",
+          "traceId": "AAA00000A0AA0A00AAAAA0A0AAARBV",
+          "financialEventGroupId": "aa0AaAaaaAa0AaA0aaaaAAAa0AA00aAaaAAAAaAawBq",
+          "sale": {
+            "sale": 12596.56,
+            "product": 12569.9,
+            "freight": 273.32,
+            "packing": 0.0,
+            "other": -253.92,
+            "tax": 7.26
+          },
+          "refund": {
+            "refund": -555.65,
+            "saleRefund": -643.63,
+            "feeRefund": 87.98,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5186.27,
+            "storage": 0.0,
+            "amazon": -3659.66,
+            "ad": -1522.61,
+            "promotion": -4.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6854.64,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6854.64,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0000a00a-0a0a-0000-00aa-0a000000aa00.A0A0AAAAAA0AAA.0000.alv",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6854.64,
+          "accountInfo": null,
+          "remittanceRate": 0.544168
+        },
+        {
+          "id": "AAAA0AAA19DA",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-11": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 8437.57,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 9475.85,
+          "convertedTotalCurrencyAmountToOrigin": 8220.17,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-30T03:25:14+00:00",
+          "financialEventGroupEndLocale": "2025-11-03T03:26:31+00:00",
+          "fundTransferDate": "2025-11-03T03:26:31Z",
+          "fundTransferDateLocale": "2025-11-03T03:26:31+00:00",
+          "settlementId": "00000004863",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000BIS",
+          "financialEventGroupId": "A0aAAAAA0aAA0aa00a0aaAaaaA0A0AA__AaAAaABmz3",
+          "sale": {
+            "sale": 19313.56,
+            "product": 19182.05,
+            "freight": 734.45,
+            "packing": 0.0,
+            "other": -602.94,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -932.22,
+            "saleRefund": -1084.67,
+            "feeRefund": 152.45,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9943.77,
+            "storage": -50.21,
+            "amazon": -6002.13,
+            "ad": -3836.12,
+            "promotion": -55.31,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 8437.57,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 8437.57,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00000a0-0a00-0000-a000-a0a0aa0a0000.A0000AA0A0AA0A.0000.cbt",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 8437.57,
+          "accountInfo": null,
+          "remittanceRate": 0.425617
+        },
+        {
+          "id": "AAAA0AAA0TCT",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6899.07,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6899.07,
+          "convertedTotalCurrencyAmountToOrigin": 6899.07,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-27T04:03:42+01:00",
+          "financialEventGroupEndLocale": "2025-10-30T04:19:03+01:00",
+          "fundTransferDate": "2025-10-30T03:19:03Z",
+          "fundTransferDateLocale": "2025-10-30T04:19:03+01:00",
+          "settlementId": "00000004834",
+          "accountTail": "047",
+          "traceId": "AAA000AAA00AAA0A0AA000000AASAJ",
+          "financialEventGroupId": "Aa00AAAaAA-aAaAaAa0AAaAa_AAaaAAAaa0A0AAPe_i",
+          "sale": {
+            "sale": 11661.32,
+            "product": 11615.04,
+            "freight": 235.44,
+            "packing": 0.0,
+            "other": -189.16,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -304.51,
+            "saleRefund": -347.69,
+            "feeRefund": 43.18,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4457.74,
+            "storage": -4.98,
+            "amazon": -3419.76,
+            "ad": -1029.0,
+            "promotion": -4.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6899.07,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6899.07,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00a0a0a-0aa0-00a0-00a0-0a00a0aa000a.AA0AAA0AAAAA0.0000.apq",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6899.07,
+          "accountInfo": null,
+          "remittanceRate": 0.59162
+        },
+        {
+          "id": "000AAAA0GN",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 15094.31,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 16906.04,
+          "convertedTotalCurrencyAmountToOrigin": 14665.76,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-24T02:33:17+01:00",
+          "financialEventGroupEndLocale": "2025-10-30T03:25:14+00:00",
+          "fundTransferDate": "2025-10-30T03:25:14Z",
+          "fundTransferDateLocale": "2025-10-30T03:25:14+00:00",
+          "settlementId": "00000004750",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000BHF",
+          "financialEventGroupId": "AAaaaaaAa0aAaaaAaaAaaAAAAA0aaAAaaA0AaAAaoaV",
+          "sale": {
+            "sale": 28221.14,
+            "product": 27944.78,
+            "freight": 1097.42,
+            "packing": 0.0,
+            "other": -821.06,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -1078.66,
+            "saleRefund": -1275.43,
+            "feeRefund": 196.77,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -12048.17,
+            "storage": 0.0,
+            "amazon": -8848.34,
+            "ad": -3106.21,
+            "promotion": -20.94,
+            "other": -72.68
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 15094.31,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 15094.31,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a00a0a-0a00-0aaa-0aa0-000a0aa000aa.A0AA0AA0AAAAAA.0000.caj",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 15094.31,
+          "accountInfo": null,
+          "remittanceRate": 0.519673
+        },
+        {
+          "id": "A000AAA00OVL",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6411.81,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6411.81,
+          "convertedTotalCurrencyAmountToOrigin": 6411.81,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-23T05:03:50+02:00",
+          "financialEventGroupEndLocale": "2025-10-27T04:03:42+01:00",
+          "fundTransferDate": "2025-10-27T03:03:42Z",
+          "fundTransferDateLocale": "2025-10-27T04:03:42+01:00",
+          "settlementId": "00000004787",
+          "accountTail": "047",
+          "traceId": "AAA00000AA0AAA0AAAAAAAAAA0ARRK",
+          "financialEventGroupId": "00_0A0aA0AAAAA0aAaA0a0aAaAaaAA00AAaAA0aaBiv",
+          "sale": {
+            "sale": 11789.4,
+            "product": 11765.15,
+            "freight": 291.31,
+            "packing": 0.0,
+            "other": -279.3,
+            "tax": 12.24
+          },
+          "refund": {
+            "refund": -368.07,
+            "saleRefund": -423.68,
+            "feeRefund": 55.61,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5009.52,
+            "storage": 0.0,
+            "amazon": -3465.25,
+            "ad": -1537.3,
+            "promotion": -6.97,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6411.81,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6411.81,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00aaa00-a0aa-0000-a00a-aa00aa0a00a0.A0AAA0A0AA0AAA.0000.are",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6411.81,
+          "accountInfo": null,
+          "remittanceRate": 0.543862
+        },
+        {
+          "id": "0AA0AAAAAACIK",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 5849.31,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5849.31,
+          "convertedTotalCurrencyAmountToOrigin": 5849.31,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-20T05:16:06+02:00",
+          "financialEventGroupEndLocale": "2025-10-23T05:03:50+02:00",
+          "fundTransferDate": "2025-10-23T03:03:50Z",
+          "fundTransferDateLocale": "2025-10-23T05:03:50+02:00",
+          "settlementId": "00000004740",
+          "accountTail": "047",
+          "traceId": "AAA000AA00A00A0A0AA0AAAAAABS7F",
+          "financialEventGroupId": "AaAA0A0AAaaAaaA0aaaA0AaAaAa0aa0AaAaA-a0B5Ef",
+          "sale": {
+            "sale": 10371.79,
+            "product": 10342.05,
+            "freight": 199.76,
+            "packing": 0.0,
+            "other": -196.91,
+            "tax": 26.89
+          },
+          "refund": {
+            "refund": -193.34,
+            "saleRefund": -223.66,
+            "feeRefund": 30.32,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4329.14,
+            "storage": -335.68,
+            "amazon": -2945.37,
+            "ad": -1015.27,
+            "promotion": 0.0,
+            "other": -32.82
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 5849.31,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 5849.31,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a000a000-000a-0000-0a0a-a00a00a00000.A00A0000AAAAAA.0000.apn",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 5849.31,
+          "accountInfo": null,
+          "remittanceRate": 0.563963
+        },
+        {
+          "id": "0AA0AAAAAACIE",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6809.53,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6809.53,
+          "convertedTotalCurrencyAmountToOrigin": 6809.53,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-16T05:03:50+02:00",
+          "financialEventGroupEndLocale": "2025-10-20T05:16:06+02:00",
+          "fundTransferDate": "2025-10-20T03:16:06Z",
+          "fundTransferDateLocale": "2025-10-20T05:16:06+02:00",
+          "settlementId": "00000004691",
+          "accountTail": "047",
+          "traceId": "AAA000A0AAAAAA0A0A0A0AAAAAB8KQ",
+          "financialEventGroupId": "AA_aAA0AaA-AaaAaA0AaAaA0aAAAaaaaaaaAaAad63F",
+          "sale": {
+            "sale": 11630.49,
+            "product": 11627.92,
+            "freight": 197.76,
+            "packing": 0.0,
+            "other": -203.47,
+            "tax": 8.28
+          },
+          "refund": {
+            "refund": -367.83,
+            "saleRefund": -425.35,
+            "feeRefund": 57.52,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4453.13,
+            "storage": -17.0,
+            "amazon": -3394.59,
+            "ad": -1013.54,
+            "promotion": -28.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6809.53,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6809.53,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0aa0a0a0-0000-00a0-aa00-00aa000a0a0a.AAA0AAAA00AAA.0000.aoe",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6809.53,
+          "accountInfo": null,
+          "remittanceRate": 0.58549
+        },
+        {
+          "id": "000A00AB54",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 24302.14,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 27387.09,
+          "convertedTotalCurrencyAmountToOrigin": 23757.93,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-16T04:15:57+01:00",
+          "financialEventGroupEndLocale": "2025-10-24T02:33:17+01:00",
+          "fundTransferDate": "2025-10-24T01:33:17Z",
+          "fundTransferDateLocale": "2025-10-24T02:33:17+01:00",
+          "settlementId": "00000004688",
+          "accountTail": "018",
+          "traceId": "00000A00000AAA, 00000A00000BHA",
+          "financialEventGroupId": "a-0aAAaA0aa0AAA0A0aaaaAa00aA0AaaAAAAa-a20wj",
+          "sale": {
+            "sale": 43752.76,
+            "product": 43787.84,
+            "freight": 1267.13,
+            "packing": 0.0,
+            "other": -1302.18,
+            "tax": -0.03
+          },
+          "refund": {
+            "refund": -1616.04,
+            "saleRefund": -1900.61,
+            "feeRefund": 284.57,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -17834.58,
+            "storage": -0.88,
+            "amazon": -13425.72,
+            "ad": -4314.47,
+            "promotion": -93.51,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 24302.14,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 24302.14,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0a000-aa0a-00a0-a000-a0000aa0a00a.A0AAAA0AAAAAAA.0000.cap",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 24302.14,
+          "accountInfo": null,
+          "remittanceRate": 0.543004
+        },
+        {
+          "id": "0AA0AAAABAM6",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 7345.3,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 7345.3,
+          "convertedTotalCurrencyAmountToOrigin": 7345.3,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-13T03:44:32+02:00",
+          "financialEventGroupEndLocale": "2025-10-16T05:03:50+02:00",
+          "fundTransferDate": "2025-10-16T03:03:50Z",
+          "fundTransferDateLocale": "2025-10-16T05:03:50+02:00",
+          "settlementId": "00000004646",
+          "accountTail": "047",
+          "traceId": "AAA000AAAA0A000AA0AAAAAA0A0RFM",
+          "financialEventGroupId": "AaAa0AaaA0A0aA00AAaAaaaAA0A0A0AaaaAA0aaaPVn",
+          "sale": {
+            "sale": 13214.73,
+            "product": 13171.16,
+            "freight": 272.68,
+            "packing": 0.0,
+            "other": -229.11,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -319.75,
+            "saleRefund": -371.12,
+            "feeRefund": 51.37,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5549.68,
+            "storage": 0.0,
+            "amazon": -3869.4,
+            "ad": -1542.67,
+            "promotion": -137.61,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7345.3,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7345.3,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0aa00-000a-0000-a0a0-0a00aaa0a00a.AAAA0AAA0AA0A.0000.akf",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7345.3,
+          "accountInfo": null,
+          "remittanceRate": 0.555842
+        },
+        {
+          "id": "0AA0AAAA0AIN1",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 10113.49,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11442.77,
+          "convertedTotalCurrencyAmountToOrigin": 9926.45,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-13T02:54:43+01:00",
+          "financialEventGroupEndLocale": "2025-10-16T04:15:57+01:00",
+          "fundTransferDate": "2025-10-16T03:15:57Z",
+          "fundTransferDateLocale": "2025-10-16T04:15:57+01:00",
+          "settlementId": "00000004667",
+          "accountTail": "018",
+          "traceId": "00000A000000AA, 00000A000000ZX",
+          "financialEventGroupId": "0a0aaaaaA_AAAaAA0AAAaaa0a0AAaA0AaaAAaA0Aizi",
+          "sale": {
+            "sale": 18220.54,
+            "product": 18160.97,
+            "freight": 417.31,
+            "packing": 0.0,
+            "other": -357.74,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -749.62,
+            "saleRefund": -885.94,
+            "feeRefund": 136.32,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -7357.43,
+            "storage": -39.98,
+            "amazon": -5481.34,
+            "ad": -1832.99,
+            "promotion": -3.12,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 10113.49,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 10113.49,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0aaa00aa-00a0-0a00-0a00-a0000a0a0a0a.A0AAAA0A0AAAA.0000.cau",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 10113.49,
+          "accountInfo": null,
+          "remittanceRate": 0.544795
+        },
+        {
+          "id": "0AAAAAAAAAGU7",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 3528.21,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3528.21,
+          "convertedTotalCurrencyAmountToOrigin": 3528.21,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-09T05:10:21+02:00",
+          "financialEventGroupEndLocale": "2025-10-13T03:44:32+02:00",
+          "fundTransferDate": "2025-10-13T01:44:32Z",
+          "fundTransferDateLocale": "2025-10-13T03:44:32+02:00",
+          "settlementId": "00000004629",
+          "accountTail": "047",
+          "traceId": "AAA00000AAA0A0A00AA0AAAAAAB8IY",
+          "financialEventGroupId": "A0AaaAaAaaAA0_AaA0AAaAaaa0A0AAaa_0aAaAaaOoh",
+          "sale": {
+            "sale": 6979.85,
+            "product": 6876.35,
+            "freight": 184.98,
+            "packing": 0.0,
+            "other": -115.47,
+            "tax": 33.99
+          },
+          "refund": {
+            "refund": -338.94,
+            "saleRefund": -395.36,
+            "feeRefund": 56.42,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -3112.7,
+            "storage": -37.5,
+            "amazon": -2141.04,
+            "ad": -512.84,
+            "promotion": -421.32,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3528.21,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3528.21,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.00a0a00a-0000-00a0-aaa0-00aa0a0aaa00.A0AAAAAAAA0AAA.0000.akc",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3528.21,
+          "accountInfo": null,
+          "remittanceRate": 0.505485
+        },
+        {
+          "id": "A000AAAAAOVA",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 15759.68,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 17894.25,
+          "convertedTotalCurrencyAmountToOrigin": 15523.02,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-09T04:25:22+01:00",
+          "financialEventGroupEndLocale": "2025-10-13T02:54:43+01:00",
+          "fundTransferDate": "2025-10-13T01:54:43Z",
+          "fundTransferDateLocale": "2025-10-13T02:54:43+01:00",
+          "settlementId": "00000004607",
+          "accountTail": "018",
+          "traceId": "000A0000000AAA, 000A0000000BIC",
+          "financialEventGroupId": "AaaaAAAAAaaAAa0AaAAAAaA-0aaaAAaAaAa_Aaa0TiV",
+          "sale": {
+            "sale": 23836.59,
+            "product": 23754.3,
+            "freight": 370.1,
+            "packing": 0.0,
+            "other": -287.81,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -637.98,
+            "saleRefund": -707.39,
+            "feeRefund": 69.41,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -7438.93,
+            "storage": 0.0,
+            "amazon": -5461.09,
+            "ad": -1876.29,
+            "promotion": 0.0,
+            "other": -101.55
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 15759.68,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 15759.68,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0000a0a0-0000-0000-a00a-a0a00a00a000.A0AAAAAAAAAA00.0000.can",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 15759.68,
+          "accountInfo": null,
+          "remittanceRate": 0.651227
+        },
+        {
+          "id": "0AAAAAAA0AG7U",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6598.54,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6598.54,
+          "convertedTotalCurrencyAmountToOrigin": 6598.54,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-06T05:37:54+02:00",
+          "financialEventGroupEndLocale": "2025-10-09T05:10:21+02:00",
+          "fundTransferDate": "2025-10-09T03:10:21Z",
+          "fundTransferDateLocale": "2025-10-09T05:10:21+02:00",
+          "settlementId": "00000004560",
+          "accountTail": "047",
+          "traceId": "AAA000000AAAA00AAAA0AAA0AAASOH",
+          "financialEventGroupId": "0aaaAaaa0AAAAAAaAAa00A0AaA_AAaAAaAa_aa_ajTY",
+          "sale": {
+            "sale": 12095.62,
+            "product": 12111.4,
+            "freight": 231.99,
+            "packing": 0.0,
+            "other": -247.77,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -453.62,
+            "saleRefund": -532.21,
+            "feeRefund": 78.59,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5043.46,
+            "storage": -42.39,
+            "amazon": -3681.6,
+            "ad": -1015.32,
+            "promotion": -287.88,
+            "other": -16.27
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6598.54,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6598.54,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a00a0aa-0000-0a00-a0a0-aa0aaa0aa0aa.A0AAAAAAA0AAAA.0000.amt",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6598.54,
+          "accountInfo": null,
+          "remittanceRate": 0.545531
+        },
+        {
+          "id": "0AA0AAAAAA84U",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 8715.62,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 9876.56,
+          "convertedTotalCurrencyAmountToOrigin": 8567.78,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-06T04:33:05+01:00",
+          "financialEventGroupEndLocale": "2025-10-09T04:25:22+01:00",
+          "fundTransferDate": "2025-10-09T03:25:22Z",
+          "fundTransferDateLocale": "2025-10-09T04:25:22+01:00",
+          "settlementId": "00000004572",
+          "accountTail": "018",
+          "traceId": "000A0AA00000AA, 000A0AA00001HY",
+          "financialEventGroupId": "0Aa0AA-a-AaaaAAaAAaAaaaaaAA00a0aA0Aa00ab2lF",
+          "sale": {
+            "sale": 18680.02,
+            "product": 18693.41,
+            "freight": 342.15,
+            "packing": 0.0,
+            "other": -355.54,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -913.53,
+            "saleRefund": -1074.77,
+            "feeRefund": 161.24,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -9050.87,
+            "storage": -81.14,
+            "amazon": -5604.13,
+            "ad": -3099.97,
+            "promotion": 0.0,
+            "other": -265.63
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 8715.62,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 8715.62,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a000aaa-0a00-0a0a-000a-0a0aaa0a0a00.A0AAA0AA0AAAAA.0000.cal",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 8715.62,
+          "accountInfo": null,
+          "remittanceRate": 0.45866
+        },
+        {
+          "id": "00AAAAA0A04A3",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 5796.14,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 5796.14,
+          "convertedTotalCurrencyAmountToOrigin": 5796.14,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-02T05:24:16+02:00",
+          "financialEventGroupEndLocale": "2025-10-06T05:37:54+02:00",
+          "fundTransferDate": "2025-10-06T03:37:54Z",
+          "fundTransferDateLocale": "2025-10-06T05:37:54+02:00",
+          "settlementId": "00000004528",
+          "accountTail": "047",
+          "traceId": "AAA00000A0AAAAA00AAAAAA0AAE82Q",
+          "financialEventGroupId": "_aaaAAa0AAAaAAaAaAAAAaAA0A0aAAAaaAAAAaaCA1j",
+          "sale": {
+            "sale": 10224.82,
+            "product": 10161.62,
+            "freight": 190.4,
+            "packing": 0.0,
+            "other": -132.74,
+            "tax": 5.54
+          },
+          "refund": {
+            "refund": -531.45,
+            "saleRefund": -613.41,
+            "feeRefund": 81.96,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -3897.23,
+            "storage": -96.5,
+            "amazon": -3058.59,
+            "ad": -525.08,
+            "promotion": -217.06,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 5796.14,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 5796.14,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0000a00-0000-0a00-a000-00a00a00a00a.AAAAA00AAAAAA.0000.aqt",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 5796.14,
+          "accountInfo": null,
+          "remittanceRate": 0.56687
+        },
+        {
+          "id": "0AA0AAAAC64R",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 10085.15,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 11437.2,
+          "convertedTotalCurrencyAmountToOrigin": 9921.62,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-10-02T04:24:36+01:00",
+          "financialEventGroupEndLocale": "2025-10-06T04:33:05+01:00",
+          "fundTransferDate": "2025-10-06T03:33:05Z",
+          "fundTransferDateLocale": "2025-10-06T04:33:05+01:00",
+          "settlementId": "00000004517",
+          "accountTail": "018",
+          "traceId": "000A0AA00000AA, 000A0AA00001HT",
+          "financialEventGroupId": "AAAAA0AaaaaaAaaaaaAaaA0AaaAAaaaAa0a0aAAaQId",
+          "sale": {
+            "sale": 19537.49,
+            "product": 19550.85,
+            "freight": 328.91,
+            "packing": 0.0,
+            "other": -342.27,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -794.23,
+            "saleRefund": -931.85,
+            "feeRefund": 137.62,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -8658.11,
+            "storage": -166.71,
+            "amazon": -5927.07,
+            "ad": -2479.1,
+            "promotion": -85.23,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 10085.15,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 10085.15,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a0aa0000-0a00-0000-aa00-a0aa00a00aaa.A0AAAAAAA000AA.0000.cbm",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 10085.15,
+          "accountInfo": null,
+          "remittanceRate": 0.507825
+        },
+        {
+          "id": "0AAAAAAAAA67K",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-09": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 6790.72,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 6790.72,
+          "convertedTotalCurrencyAmountToOrigin": 6790.72,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-09-29T05:21:26+02:00",
+          "financialEventGroupEndLocale": "2025-10-02T05:24:16+02:00",
+          "fundTransferDate": "2025-10-02T03:24:16Z",
+          "fundTransferDateLocale": "2025-10-02T05:24:16+02:00",
+          "settlementId": "00000004511",
+          "accountTail": "047",
+          "traceId": "AAA0000AAAA000000AA0A00A00ARVX",
+          "financialEventGroupId": "aa0aa0A-aAaaaAA0AaAAAAaa_aaAAaA0A_0aAaaAUZX",
+          "sale": {
+            "sale": 11999.1,
+            "product": 11915.71,
+            "freight": 253.94,
+            "packing": 0.0,
+            "other": -177.63,
+            "tax": 7.08
+          },
+          "refund": {
+            "refund": -234.49,
+            "saleRefund": -279.15,
+            "feeRefund": 44.66,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -4973.89,
+            "storage": -49.0,
+            "amazon": -3517.84,
+            "ad": -1351.54,
+            "promotion": -55.51,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 6790.72,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 6790.72,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.a00a00a0-00aa-0aa0-0000-a00a0000a00a.A0AAA000AAA00A.0000.api",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 6790.72,
+          "accountInfo": null,
+          "remittanceRate": 0.565936
+        },
+        {
+          "id": "0AA0AAA0B0EO",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-09": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            },
+            "2025-10": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 7609.27,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 8593.5,
+          "convertedTotalCurrencyAmountToOrigin": 7436.62,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-09-28T04:14:52+01:00",
+          "financialEventGroupEndLocale": "2025-10-02T04:24:36+01:00",
+          "fundTransferDate": "2025-10-02T03:24:36Z",
+          "fundTransferDateLocale": "2025-10-02T04:24:36+01:00",
+          "settlementId": "00000004498",
+          "accountTail": "018",
+          "traceId": "000A0AA0000AAA, 000A0AA0000BHO",
+          "financialEventGroupId": "Aa0a-Aaaa0Aaa-AAAAA0aaAaAaAaaA0AAAaAA0Ab5Zh",
+          "sale": {
+            "sale": 16705.04,
+            "product": 16735.28,
+            "freight": 347.74,
+            "packing": 0.0,
+            "other": -377.98,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -599.6,
+            "saleRefund": -703.42,
+            "feeRefund": 103.82,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -8496.17,
+            "storage": -1.78,
+            "amazon": -5116.8,
+            "ad": -3131.96,
+            "promotion": -245.63,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 7609.27,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 7609.27,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0aa0a000-a000-00a0-a0a0-a00aa000a00a.A0A0A0AA0AA0A0.0000.cae",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 7609.27,
+          "accountInfo": null,
+          "remittanceRate": 0.445172
+        },
+        {
+          "id": "0A0AA00AAA2BJ",
+          "sid": 10025,
+          "storeName": "000-FX",
+          "countryCode": "DE",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A0AAABG9Q",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-09": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "EUR",
+          "originalTotalCurrencyAmount": 3646.44,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 3646.44,
+          "convertedTotalCurrencyAmountToOrigin": 3646.44,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-09-26T12:43:06+02:00",
+          "financialEventGroupEndLocale": "2025-09-29T05:21:26+02:00",
+          "fundTransferDate": "2025-09-29T03:21:26Z",
+          "fundTransferDateLocale": "2025-09-29T05:21:26+02:00",
+          "settlementId": "00000004474",
+          "accountTail": "047",
+          "traceId": "AAA0000A0AA0AAAAA0A0A0AAAA1V5Y",
+          "financialEventGroupId": "0aaAAaa_AaaA0AAaaaA0aAAAAaaA0aAAAA-a0AAAmHf",
+          "sale": {
+            "sale": 6162.27,
+            "product": 6112.0,
+            "freight": 133.13,
+            "packing": 0.0,
+            "other": -94.24,
+            "tax": 11.38
+          },
+          "refund": {
+            "refund": -171.49,
+            "saleRefund": -196.35,
+            "feeRefund": 24.86,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -2344.34,
+            "storage": 0.0,
+            "amazon": -1827.54,
+            "ad": -516.8,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 3646.44,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 3646.44,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A0AAAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.aaaa00aa-000a-0a00-000a-a0a0000aa000.A000A0AA0AAAA0.0000.aph",
+          "originCurrencyIcon": "€",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 3646.44,
+          "accountInfo": null,
+          "remittanceRate": 0.591736
+        },
+        {
+          "id": "0AA0AA00AACHH",
+          "sid": 10052,
+          "storeName": "000-AA-账告",
+          "countryCode": "UK",
+          "customerCountryCode": "",
+          "sellerId": "A0AA0A00AABI9J",
+          "accountType": "Standard",
+          "processingStatus": "Closed",
+          "fundTransferStatus": "Succeeded",
+          "reconciliationResult": "未对账",
+          "reconciliationResultMap": {
+            "2025-09": {
+              "checkStatus": "未对账",
+              "checkUser": null,
+              "checkDate": null
+            }
+          },
+          "originalTotalCurrencyCode": "GBP",
+          "originalTotalCurrencyAmount": 8280.44,
+          "convertedTotalCurrencyCode": "EUR",
+          "convertedTotalCurrencyAmount": 9350.61,
+          "convertedTotalCurrencyAmountToOrigin": 8091.8,
+          "comment": null,
+          "financialEventGroupStartLocale": "2025-09-26T06:38:12+01:00",
+          "financialEventGroupEndLocale": "2025-09-28T04:14:52+01:00",
+          "fundTransferDate": "2025-09-28T03:14:52Z",
+          "fundTransferDateLocale": "2025-09-28T04:14:52+01:00",
+          "settlementId": "00000004477",
+          "accountTail": "018",
+          "traceId": "000A00A0000AAA, 000A00A0000AZE",
+          "financialEventGroupId": "aA-aAAaAAAAAAaAaAAAAAA-0aaAAaAaA_0AAaaAVJ_K",
+          "sale": {
+            "sale": 14214.71,
+            "product": 14291.03,
+            "freight": 306.3,
+            "packing": 0.0,
+            "other": -382.62,
+            "tax": 0.0
+          },
+          "refund": {
+            "refund": -346.55,
+            "saleRefund": -411.65,
+            "feeRefund": 65.1,
+            "tax": 0.0
+          },
+          "pay": {
+            "pay": -5587.72,
+            "storage": 0.0,
+            "amazon": -4347.05,
+            "ad": -1240.67,
+            "promotion": 0.0,
+            "other": 0.0
+          },
+          "transfer": {
+            "convertedTotalCurrencyAmount": 8280.44,
+            "beginningBalanceCurrencyAmount": 0.0,
+            "originalTotalCurrencyAmount": 8280.44,
+            "previousReserveAmount": 0.0,
+            "currentReserveAmount": 0.0,
+            "creditCardDeduction": 0.0
+          },
+          "bucket": "aa-aaaaaaa-aaaa-aab",
+          "s3FileKey": "A0AA0A00AAAA0A/aaaa_aaaaaaaaaa_aaaaaa/aaaa0.aaaaa.0.0.aa.0a0aa00a-0a0a-0000-a000-0a0a0aaaa000.A00A0A0AA00AAA.0000.cad",
+          "originCurrencyIcon": "￡",
+          "convertCurrencyIcon": "€",
+          "financialEventsAmount": 8280.44,
+          "accountInfo": null,
+          "remittanceRate": 0.569255
+        }
+      ],
+      "total": 56,
+      "size": 56,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 1
+    }
+  }
+}

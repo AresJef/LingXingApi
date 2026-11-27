@@ -1,5 +1,8 @@
 """SD 报告静态文档与公开模型契约；不读取每日可覆盖的报告文件。"""
 
+from __future__ import annotations
+
+from pydantic import BaseModel
 import ast
 from copy import deepcopy
 import inspect
@@ -50,8 +53,8 @@ NEW_CUSTOMER_DESCRIPTIONS = {
 
 @pytest.mark.parametrize("method,slug", METHODS.items())
 def test_method_documentation_has_google_sections_actual_call_and_complete_public_row(
-    method, slug
-):
+    method: str, slug: str
+) -> None:
     model = getattr(schema, method)
     function = getattr(AdsAPI, method)
     doc = inspect.getdoc(function)
@@ -79,7 +82,7 @@ def test_method_documentation_has_google_sections_actual_call_and_complete_publi
     validate_report_metric_examples(function, model)
 
 
-def row_models():
+def row_models() -> tuple[type[BaseModel], ...]:
     return tuple(
         get_args(getattr(schema, method).model_fields["data"].annotation)[0]
         for method in METHODS
@@ -87,7 +90,7 @@ def row_models():
 
 
 @pytest.mark.parametrize("model", row_models(), ids=lambda model: model.__name__)
-def test_row_fields_have_single_typed_examples_and_single_line_descriptions(model):
+def test_row_fields_have_single_typed_examples_and_single_line_descriptions(model: type[BaseModel]) -> None:
     record = validate_field_examples(model)
     assert set(record) == set(model.__annotations__)
     for field in model.model_fields.values():
@@ -97,7 +100,7 @@ def test_row_fields_have_single_typed_examples_and_single_line_descriptions(mode
 
 
 @pytest.mark.parametrize("method", DAILY)
-def test_daily_example_respects_required_signature_and_explicit_none_identifier(method):
+def test_daily_example_respects_required_signature_and_explicit_none_identifier(method: str) -> None:
     function = getattr(AdsAPI, method)
     signature = inspect.signature(function)
     assert signature.parameters["sid"].default is inspect.Parameter.empty
@@ -113,7 +116,7 @@ def test_daily_example_respects_required_signature_and_explicit_none_identifier(
 @pytest.mark.parametrize(
     "method", [name for name in METHODS if name.endswith("HourData")]
 )
-def test_hourly_example_uses_the_same_campaign_and_date_as_its_output(method):
+def test_hourly_example_uses_the_same_campaign_and_date_as_its_output(method: str) -> None:
     call, shown = documentation_example(getattr(AdsAPI, method))
     args = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
     row = shown["data"][0]
@@ -125,16 +128,18 @@ def test_hourly_example_uses_the_same_campaign_and_date_as_its_output(method):
 
 @pytest.mark.parametrize("model", NEW_CUSTOMER_MODELS, ids=lambda model: model.__name__)
 def test_new_customer_examples_keep_real_zero_types_and_existing_required_aliases(
-    model,
-):
+    model: type[BaseModel],
+) -> None:
     for name, (alias, value) in NEW_CUSTOMER_FIELDS.items():
         field = model.model_fields[name]
         assert field.is_required() and field.validation_alias == alias
-        assert field.description == NEW_CUSTOMER_DESCRIPTIONS[name]
+        assert field.description == (
+            f"{NEW_CUSTOMER_DESCRIPTIONS[name]} [原字段 '{alias}']"
+        )
         assert type(field.examples[0]) is type(value) and field.examples == [value]
 
 
-def test_metric_projection_registers_all_38_methods_and_all_nine_sd_methods():
+def test_metric_projection_registers_all_38_methods_and_all_nine_sd_methods() -> None:
     frozen = json.loads(
         Path(__file__).with_name("report_examples_metrics.json").read_bytes()
     )
@@ -145,20 +150,23 @@ def test_metric_projection_registers_all_38_methods_and_all_nine_sd_methods():
     assert len({name for name in names if name.startswith(("Sp", "Sb"))}) == 29
 
 
-def test_public_product_hour_row_keeps_its_existing_class_name():
+def test_public_product_hour_row_keeps_its_existing_class_name() -> None:
     assert (
         get_args(schema.SdProductHourData.model_fields["data"].annotation)[0]
-        is schema.SpdProductHour
+        is schema.SdProductHour
     )
 
 
-def test_matched_target_description_keeps_the_product_detail_page_click_scope():
+def test_matched_target_description_keeps_the_product_detail_page_click_scope() -> None:
     doc = inspect.getdoc(AdsAPI.SdMatchedTargetReports)
     assert "ASIN商品详情页展示且发生点击" in doc
 
 
 @pytest.mark.parametrize("block", [1, 2], ids=["call", "output"])
-def test_documentation_rejects_code_at_the_directive_indentation(monkeypatch, block):
+def test_documentation_rejects_code_at_the_directive_indentation(
+    monkeypatch: pytest.MonkeyPatch,
+    block: int,
+) -> None:
     function = AdsAPI.SdCampaignReports
     parts = function.__doc__.split(".. code-block:: python")
     assert len(parts) == 3
@@ -170,7 +178,7 @@ def test_documentation_rejects_code_at_the_directive_indentation(monkeypatch, bl
         validate_report_metric_examples(function, schema.SdCampaignReports)
 
 
-def test_full_row_metric_projection_rejects_a_changed_business_metric(monkeypatch):
+def test_full_row_metric_projection_rejects_a_changed_business_metric(monkeypatch: pytest.MonkeyPatch) -> None:
     function = AdsAPI.SdCampaignReports
     parts = function.__doc__.split(".. code-block:: python")
     assert len(parts) == 3

@@ -1,0 +1,21 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementSellers",
+  "response": {
+    "code": 0,
+    "msg": null,
+    "data": {
+      "records": [],
+      "total": 31,
+      "size": 2,
+      "current": 50001,
+      "orders": [],
+      "optimizeCountSql": false,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 16
+    }
+  }
+}

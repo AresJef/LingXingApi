@@ -1,0 +1,249 @@
+{
+  "public_example_at_authoring": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "00000000-0000-0000-0000-000000000101",
+    "response_time": "2001-05-07 16:38:00",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "uid_md5": "000a0a00a00a0a000aa00a000aa0a001",
+        "uid_idx": 0,
+        "sid": 10058,
+        "msku": "000-000-AA-000AA-0A-AA-AA-Aex",
+        "fnsku": "A000AAAA0I",
+        "title": "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)",
+        "shipment_id": "FBA00A0AAAAB",
+        "fulfillment_center_id": "LBA4",
+        "country_code": "GB",
+        "received_qty": 300,
+        "received_date": "2026-09-03",
+        "received_time_utc": "2026-09-03T00:00:00+00:00",
+        "received_time_local": "2026-09-03T00:00:00+00:00",
+        "received_time_ts": 1788364800
+      }
+    ]
+  },
+  "request_example_at_authoring": {
+    "offset": 0,
+    "length": 100,
+    "sid": 10058,
+    "shipment_ids": [
+      "FBA00A0AAAAB"
+    ]
+  },
+  "wire_request_at_authoring": {
+    "fba_shipment_id": [
+      "FBA00A0AAAAB"
+    ],
+    "length": 100,
+    "offset": 0,
+    "sid": 10058
+  },
+  "field_sources": {
+    "schema.ShipmentReceiptRecord.uid_md5": {
+      "example": "000a0a00a00a0a000aa00a000aa0a001"
+    },
+    "schema.ShipmentReceiptRecord.uid_idx": {
+      "example": 0
+    },
+    "schema.ShipmentReceiptRecord.sid": {
+      "example": 10058
+    },
+    "schema.ShipmentReceiptRecord.msku": {
+      "example": "000-000-AA-000AA-0A-AA-AA-Aex"
+    },
+    "schema.ShipmentReceiptRecord.fnsku": {
+      "example": "A000AAAA0I"
+    },
+    "schema.ShipmentReceiptRecord.title": {
+      "example": "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)"
+    },
+    "schema.ShipmentReceiptRecord.shipment_id": {
+      "example": "FBA00A0AAAAB"
+    },
+    "schema.ShipmentReceiptRecord.fulfillment_center_id": {
+      "example": "LBA4"
+    },
+    "schema.ShipmentReceiptRecord.country_code": {
+      "example": "GB"
+    },
+    "schema.ShipmentReceiptRecord.received_qty": {
+      "example": 300
+    },
+    "schema.ShipmentReceiptRecord.received_date": {
+      "example": "2026-09-03"
+    },
+    "schema.ShipmentReceiptRecord.received_time_utc": {
+      "example": "2026-09-03T00:00:00+00:00"
+    },
+    "schema.ShipmentReceiptRecord.received_time_local": {
+      "example": "2026-09-03T00:00:00+00:00"
+    },
+    "schema.ShipmentReceiptRecord.received_time_ts": {
+      "example": 1788364800
+    },
+    "schema.ShipmentReceiptRecords.data": {
+      "example": [
+        {
+          "uid_md5": "000a0a00a00a0a000aa00a000aa0a001",
+          "uid_idx": 0,
+          "sid": 10058,
+          "msku": "000-000-AA-000AA-0A-AA-AA-Aex",
+          "fnsku": "A000AAAA0I",
+          "title": "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)",
+          "shipment_id": "FBA00A0AAAAB",
+          "fulfillment_center_id": "LBA4",
+          "country_code": "GB",
+          "received_qty": 300,
+          "received_date": "2026-09-03",
+          "received_time_utc": "2026-09-03T00:00:00+00:00",
+          "received_time_local": "2026-09-03T00:00:00+00:00",
+          "received_time_ts": 1788364800
+        }
+      ]
+    },
+    "param.ShipmentReceiptRecords.sid": {
+      "example": 10058
+    },
+    "param.ShipmentReceiptRecords.date": {
+      "example": "2026-09-03"
+    },
+    "param.ShipmentReceiptRecords.shipment_ids": {
+      "example": [
+        "FBA00A0AAAAB"
+      ]
+    }
+  },
+  "field_metadata_at_authoring": {
+    "schema.ShipmentReceiptRecord.uid_md5": {
+      "description": "接收记录MD5，与 uid_idx 共同组成唯一索引 [原字段 'unique_md5']",
+      "examples": [
+        "000a0a00a00a0a000aa00a000aa0a001"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.uid_idx": {
+      "description": "单内签收日期索引，与 uid_md5 共同组成唯一索引 [原字段 'unique_index']",
+      "examples": [
+        0
+      ]
+    },
+    "schema.ShipmentReceiptRecord.sid": {
+      "description": "领星店铺ID（接口入参回显，不代表货件实际归属）",
+      "examples": [
+        10058
+      ]
+    },
+    "schema.ShipmentReceiptRecord.msku": {
+      "description": "亚马逊MSKU [原字段 'sku']",
+      "examples": [
+        "000-000-AA-000AA-0A-AA-AA-Aex"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.fnsku": {
+      "description": "亚马逊FNSKU",
+      "examples": [
+        "A000AAAA0I"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.title": {
+      "description": "商品标题 [原字段 'product_name']",
+      "examples": [
+        "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.shipment_id": {
+      "description": "FBA货件单号 [原字段 'fba_shipment_id']",
+      "examples": [
+        "FBA00A0AAAAB"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.fulfillment_center_id": {
+      "description": "亚马逊配送中心编码",
+      "examples": [
+        "LBA4"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.country_code": {
+      "description": "配送中心国家代码 [原字段 'country']",
+      "examples": [
+        "GB"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.received_qty": {
+      "description": "货件接收数量 [原字段 'quantity']",
+      "examples": [
+        300
+      ]
+    },
+    "schema.ShipmentReceiptRecord.received_date": {
+      "description": "处理后的接收日期 [原字段 'received_date_report']",
+      "examples": [
+        "2026-09-03"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.received_time_utc": {
+      "description": "接口UTC接收时间字符串，保留原文 [原字段 'received_date']",
+      "examples": [
+        "2026-09-03T00:00:00+00:00"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.received_time_local": {
+      "description": "货件接收当地时间原文，null转为空串，不解析或调整时区 [原字段 'received_date_locale']",
+      "examples": [
+        "2026-09-03T00:00:00+00:00"
+      ]
+    },
+    "schema.ShipmentReceiptRecord.received_time_ts": {
+      "description": "接口接收时间戳数值，保留原值 [原字段 'received_date_timestamp']",
+      "examples": [
+        1788364800
+      ]
+    },
+    "schema.ShipmentReceiptRecords.data": {
+      "description": "FBA货件接收明细列表",
+      "examples": [
+        [
+          {
+            "uid_md5": "000a0a00a00a0a000aa00a000aa0a001",
+            "uid_idx": 0,
+            "sid": 10058,
+            "msku": "000-000-AA-000AA-0A-AA-AA-Aex",
+            "fnsku": "A000AAAA0I",
+            "title": "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)",
+            "shipment_id": "FBA00A0AAAAB",
+            "fulfillment_center_id": "LBA4",
+            "country_code": "GB",
+            "received_qty": 300,
+            "received_date": "2026-09-03",
+            "received_time_utc": "2026-09-03T00:00:00+00:00",
+            "received_time_local": "2026-09-03T00:00:00+00:00",
+            "received_time_ts": 1788364800
+          }
+        ]
+      ]
+    },
+    "param.ShipmentReceiptRecords.sid": {
+      "description": "领星店铺ID",
+      "examples": [
+        10058
+      ]
+    },
+    "param.ShipmentReceiptRecords.date": {
+      "description": "签收日期, 格式: YYYY-MM-DD, 与shipment_ids至少提供一种, None时省略",
+      "examples": [
+        "2026-09-03"
+      ]
+    },
+    "param.ShipmentReceiptRecords.shipment_ids": {
+      "description": "FBA货件单号列表, 未提供date时不能为空, 可同时提供, None时省略",
+      "examples": [
+        [
+          "FBA00A0AAAAB"
+        ]
+      ]
+    }
+  }
+}

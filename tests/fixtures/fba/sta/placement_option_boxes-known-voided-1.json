@@ -1,0 +1,32 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptionBoxes",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000408",
+    "responseTime": "2001-05-07T05:15:13.000",
+    "request_id": "00000000000000000000000000000000.0000000000408",
+    "response_time": "2001-05-07T05:15:13.000",
+    "data": {
+      "inboundPlanId": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+      "placementOptionList": [
+        {
+          "placementOptionId": "pla00a00a0-a000-000a-a000-000000a0a00d",
+          "placementStatus": "ACCEPTED",
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sh0a0a000a-a00a-00aa-a00a-aa000a000001",
+              "weight": null,
+              "volume": null,
+              "weightUnit": null,
+              "volumeUnit": null,
+              "shipmentPackingList": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

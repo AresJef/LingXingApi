@@ -2,9 +2,6 @@
   "source": "local_raw",
   "endpoint": "ads.SbTargetingHourData",
   "coverage": "independent_single_asin_producttarget_supplement",
-  "source_file": "tools/data_raw/ads/reports/sb/evidence/gap-probe-20261017/captures/02-hour-product-campaign-9580/response-attempt-1.json",
-  "source_sha256": "de5e458ee910b2670b85cf8d69c7e9d875ade014e584d247617aed3639c5f902",
-  "reference_source_sha256": "8abf5239dbfab95ee8151e745f472a8709f9cbbe03fade3d2e7d54c9630b87f7",
   "response": {
     "code": 0,
     "message": "操作成功",

@@ -1,0 +1,58 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaReservedInventory",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "sku": "000-AA-000AA-0A-AB",
+        "fnsku": "A000AAAA0F",
+        "asin": "A0AA000C11",
+        "product_name": "示例商品 045",
+        "reserved_qty": 0,
+        "reserved_customerorders": 0,
+        "reserved_fc_transfers": 0,
+        "reserved_fc_processing": 0,
+        "gmt_modified": "2025-05-10 11:08:10"
+      },
+      {
+        "sku": "000-AA-000AA-0A-AC",
+        "fnsku": "A000A0AA0E",
+        "asin": "A0AAAAAA8B",
+        "product_name": "示例商品 046",
+        "reserved_qty": 0,
+        "reserved_customerorders": 0,
+        "reserved_fc_transfers": 0,
+        "reserved_fc_processing": 0,
+        "gmt_modified": "2025-07-13 03:24:44"
+      },
+      {
+        "sku": "000-AA-000AA-0A-AD",
+        "fnsku": "A000A0AA0D",
+        "asin": "A0AAA0A0U8",
+        "product_name": "",
+        "reserved_qty": 0,
+        "reserved_customerorders": 0,
+        "reserved_fc_transfers": 0,
+        "reserved_fc_processing": 0,
+        "gmt_modified": "2025-05-10 11:07:13"
+      },
+      {
+        "sku": "00-AAAA-AAAE",
+        "fnsku": "A000AA0AAC",
+        "asin": "A000A0AA2P",
+        "product_name": "示例商品 088",
+        "reserved_qty": 0,
+        "reserved_customerorders": 0,
+        "reserved_fc_transfers": 0,
+        "reserved_fc_processing": 0,
+        "gmt_modified": "2026-04-22 10:24:13"
+      }
+    ],
+    "total": 122
+  }
+}

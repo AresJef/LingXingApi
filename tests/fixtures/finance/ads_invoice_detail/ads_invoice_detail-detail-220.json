@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": {
+      "amount": 514.72,
+      "address": null,
+      "invoice_id": "SQ4K2SBR5-15",
+      "payment_method": null,
+      "from_date": "2024-06-22",
+      "to_date": "2024-07-01",
+      "currency_icon": "€",
+      "currency_code": "EUR",
+      "invoice_date": "2024-06-30"
+    },
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 0
+  }
+}

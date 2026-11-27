@@ -1,0 +1,52 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PackingGroupBoxes",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000094",
+    "responseTime": "2001-05-07T05:15:06.000",
+    "request_id": "00000000000000000000000000000000.0000000000094",
+    "response_time": "2001-05-07T05:15:06.000",
+    "data": {
+      "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+      "packingGroupList": [
+        {
+          "packingGroupId": "pg000aa000-0000-0000-a0a0-00aa000aa001",
+          "shipmentPackingList": [
+            {
+              "localBoxId": "1",
+              "packageId": "pkaa0a0a00-aa0a-0000-aa00-0000a00aaa09",
+              "boxId": "FBA00AAA0AAAA000001",
+              "total": 44,
+              "weight": 15.0,
+              "weightUnit": "KG",
+              "length": 41.0,
+              "width": 30.0,
+              "height": 53.0,
+              "boxName": "P1 - B1",
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000AA-0A0A-Aak",
+                  "fnsku": "A000AAA0AO",
+                  "asin": "A0AAAAA0JH",
+                  "parentAsin": "A0AAAAAC57",
+                  "productName": "000-AA-A0AAAAA0AH",
+                  "sku": "000-AA-000AA-0A0A-Aag",
+                  "title": "AA-000AA AA-000AA Aaaaaaaaaaa aaa Aaaaa 000 000 Aaa Aaaaaaaaaa aaa Aaaaa AA0000a AA0000a AA0000 AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a (0 Aaaaa 0 Aaaabf)",
+                  "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00a-0AAaaaA._AA14_.jpg",
+                  "expiration": null,
+                  "quantityInBox": 44,
+                  "prepOwner": "",
+                  "labelOwner": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalShipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "sid": 90004,
+        "uuid": "0a0000a00aaa00000a0a0000000a0005",
+        "order_id": "AA 4",
+        "shipment_date": "2026-11-04T22:23:32-08:00",
+        "sku": "000-00-AAAA-AA-00AA-0A0A-AA-AAB",
+        "fnsku": "A000A000AE",
+        "disposition": "Sellable",
+        "shipped_quantity": 1,
+        "carrier": "AMZL_CA_PREMIUM",
+        "tracking_number": "AAA000000000003",
+        "removal_order_type": "Return",
+        "seller_id": "AAAA0AAA000AD",
+        "mid": 2,
+        "seller_name": [
+          {
+            "sid": 90004,
+            "name": "示例名称 002",
+            "mid": 2,
+            "marketplace": "加拿大"
+          }
+        ],
+        "marketplace": "加拿大",
+        "seller_account_name": "示例名称 002",
+        "uuid_num": 1,
+        "uuid_new": "aa0000a0000000aa00aaa000aa0aaa08",
+        "uuid_num_new": 1,
+        "request_date": "2026-11-02T18:29:14-08:00",
+        "shipment_date_timestamp": 1793859812,
+        "local_info": [
+          {
+            "local_sku": "000-00-AAAA-AA-00AA-0A0A-AA-AAB",
+            "local_name": "示例名称 003"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000002"
+      }
+    ],
+    "total": 3
+  }
+}

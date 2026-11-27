@@ -1,0 +1,46 @@
+{
+  "format": "fba-nonempty-fixture-v1",
+  "endpoint": "fba.PlacementOptions",
+  "samples": [
+    {
+      "id": "placement-options-offered-null",
+      "endpoint": "fba.PlacementOptions",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "da91cc1e8f41ca7a97e5f21d5938b9c3fa6082f65b7032f3610bb9097497942b",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "1961e634a63996ae08d26732e1df2ac2d39374c3f30222e083e5cc7884684514",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/placement-options-offered-null.json",
+        "sha256": "41c0a71d5207c68db291a298d44b3dea8689d294bd1278632a7b56f511d571b3"
+      }
+    },
+    {
+      "id": "placement-options-accepted-region",
+      "endpoint": "fba.PlacementOptions",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "da91cc1e8f41ca7a97e5f21d5938b9c3fa6082f65b7032f3610bb9097497942b",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "165f6fd42fdaba4e7f0f20f73dbf38ef3070029d3309972b9e17517cde90d6b5",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/placement-options-accepted-region.json",
+        "sha256": "8101e4b14da571040799d21bfefe331c5dab8344bc875c101e50593c2a5e5ddd"
+      }
+    }
+  ]
+}

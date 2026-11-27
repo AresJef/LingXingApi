@@ -1,0 +1,99 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.Shipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000000005",
+    "response_time": "2001-05-07 05:21:00",
+    "data": {
+      "list": [
+        {
+          "id": 200003,
+          "sid": 10002,
+          "uid": 0,
+          "shipment_id": "FBA00A00AAAB",
+          "shipment_name": "AAA AAA (00/00/0000 00:00)-AAA4",
+          "is_closed": 1,
+          "shipment_status": "CLOSED",
+          "gmt_modified": "2026-09-10 17:12",
+          "gmt_create": "2026-08-19 14:44",
+          "sync_time": "2026-09-08 01:45",
+          "destination_fulfillment_center_id": "LBA4",
+          "username": "",
+          "seller": "000-AA-示例 示称",
+          "item_list": [
+            {
+              "id": 2000001,
+              "zid": 50000001,
+              "msku": "000-AAA-000AA-0A0A-Aaaf",
+              "fnsku": "A000AA0A0C",
+              "quantity_shipped": 300,
+              "init_quantity_shipped": 300,
+              "quantity_received": 300,
+              "quantity_shipped_local": 0,
+              "quantity_in_case": 0,
+              "prep_details": "",
+              "prep_instruction": "Labeling",
+              "prep_owner": "SELLER",
+              "release_date": "",
+              "ware_house_storage_id": 0,
+              "shipment_plan_list": [],
+              "sku": "000-AAA-000AA-0A0A-Aaaf",
+              "asin": "A0A0A0000E",
+              "prep_labelowner": "SELLER",
+              "expiration": ""
+            }
+          ],
+          "is_synchronous": 1,
+          "is_uploaded_box": 1,
+          "working_time": "2026-08-19 14:44",
+          "shipped_time": "",
+          "receiving_time": "2026-08-24 03:18",
+          "closed_time": "2026-09-08 01:45",
+          "reference_id": "0000AAAB",
+          "is_sta": 1,
+          "is_awd": 0,
+          "sta_plan_name": "",
+          "sta_inbound_plan_id": "wfa00a000a-a000-0aaa-00a0-a0a00aa00003",
+          "sta_shipment_date": "2026-08-27",
+          "sta_delivery_start_date": "2026-08-31",
+          "sta_delivery_end_date": "2026-09-06",
+          "remark": "示例备注",
+          "ship_from_address": {
+            "name": "AAAA AAAAAA AAAAAAF",
+            "country_code": "AF",
+            "state_or_province_code": "AAAAAAF",
+            "city": "AAAAAAF",
+            "region": "",
+            "address_line1": "AAAA 000 00A AAAAAAA AAAAAA AAAAAAAAAAA AA00 0AA AAAAAAAA AH",
+            "address_line2": "",
+            "postal_code": "AA00 0AE",
+            "phone": ""
+          },
+          "ship_to_address": {
+            "name": "Aaaaaa AA Aaaaaaaa Aaa. AAA0_AA0 Aaaaav",
+            "country_code": "AF",
+            "state_or_province_code": "AAAAAAAAX",
+            "city": "Aaa Aaaaaaaadn",
+            "region": "",
+            "address_line1": "Aaaa AA0 Aaaaaaa Aex",
+            "address_line2": "",
+            "postal_code": "AA00 0CW",
+            "doorplate": ""
+          },
+          "shipping_mode": "FREIGHT_LTL",
+          "shipping_solution": "USE_YOUR_OWN_CARRIER",
+          "alpha_code": "",
+          "alpha_name": "Other",
+          "tracking_number_list": [],
+          "bill_of_lading_number": "00000000000001",
+          "freight_bill_number": "00000000000001",
+          "sta_shipment_id": "sha000aa00-a000-0000-000a-0000000aa00d"
+        }
+      ]
+    },
+    "total": 1
+  }
+}

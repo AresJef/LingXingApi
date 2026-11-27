@@ -1,0 +1,227 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentBoxes",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000013",
+    "responseTime": "2001-05-07T05:14:05.000",
+    "request_id": "00000000000000000000000000000000.0000000000013",
+    "response_time": "2001-05-07T05:14:05.000",
+    "data": {
+      "inboundPlanId": "wfaa00a00a-aaa0-0a00-aa00-00aaa00a00a5",
+      "shipmentList": [
+        {
+          "shipmentId": "sh00aa0000-a00a-0000-aa00-a000a0aa00a2",
+          "shipmentPackingList": [
+            {
+              "localBoxId": "1",
+              "packageId": "pk00a000a0-000a-00a0-00a0-0a0a000a0a03",
+              "boxId": "FBA00AAA0AAAA000001",
+              "total": 100,
+              "weight": 13.0,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.0,
+              "height": 41.0,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000 000-E",
+                  "fnsku": "A000000001",
+                  "asin": "A0AA00AAAI",
+                  "parentAsin": "A0AA00AAAI",
+                  "productName": "000-AA-A0AA00AAAI",
+                  "sku": "000-AA-000-000-E",
+                  "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+                  "expiration": "2035-09-29",
+                  "quantityInBox": 100,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "000/000-003"
+            },
+            {
+              "localBoxId": "2",
+              "packageId": "pka0aa0000-00a0-00aa-00aa-aa00a0aaaaba",
+              "boxId": "FBA00AAA0AAAA000002",
+              "total": 100,
+              "weight": 13.0,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.0,
+              "height": 41.0,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000 000-E",
+                  "fnsku": "A000000001",
+                  "asin": "A0AA00AAAI",
+                  "parentAsin": "A0AA00AAAI",
+                  "productName": "000-AA-A0AA00AAAI",
+                  "sku": "000-AA-000-000-E",
+                  "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+                  "expiration": "2035-09-29",
+                  "quantityInBox": 100,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "000/000-003"
+            },
+            {
+              "localBoxId": "3",
+              "packageId": "pk00a00aaa-a000-0a0a-aa00-a00000000a05",
+              "boxId": "FBA00AAA0AAAA000003",
+              "total": 200,
+              "weight": 14.7,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.5,
+              "height": 41.5,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000-0A-F",
+                  "fnsku": "A0000AAA0E",
+                  "asin": "A0A0A00A0F",
+                  "parentAsin": "A0A0A00A0F",
+                  "productName": "000-AA-A0A0A00A0H",
+                  "sku": "000-AA-000-0A-F",
+                  "title": "000AA Aaaa Aaaaa Aaa Aaaaaaaaa Aaaaa- 000 Aaaaa, Aaaaaaaaaaa aaa AA 000 Aaaaa Aaa Aaaaaaaaa Aaaaaaaa, Aaaaaaa Aaa 000 AA aaa AaaaAaa 0000 0000 0000 0000 0000 0000 0000, Aaaa 0000 0000 0000 0000 0001",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a0000a0000aa000aa000000a0a0a0aaf.jpg",
+                  "expiration": "",
+                  "quantityInBox": 200,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "000 0B"
+            },
+            {
+              "localBoxId": "4",
+              "packageId": "pkaa0000a0-a00a-0000-000a-aa000a000a07",
+              "boxId": "FBA00AAA0AAAA000004",
+              "total": 200,
+              "weight": 14.7,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.5,
+              "height": 41.5,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000-0A-F",
+                  "fnsku": "A0000AAA0E",
+                  "asin": "A0A0A00A0F",
+                  "parentAsin": "A0A0A00A0F",
+                  "productName": "000-AA-A0A0A00A0H",
+                  "sku": "000-AA-000-0A-F",
+                  "title": "000AA Aaaa Aaaaa Aaa Aaaaaaaaa Aaaaa- 000 Aaaaa, Aaaaaaaaaaa aaa AA 000 Aaaaa Aaa Aaaaaaaaa Aaaaaaaa, Aaaaaaa Aaa 000 AA aaa AaaaAaa 0000 0000 0000 0000 0000 0000 0000, Aaaa 0000 0000 0000 0000 0001",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a0000a0000aa000aa000000a0a0a0aaf.jpg",
+                  "expiration": "",
+                  "quantityInBox": 200,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "000 0B"
+            },
+            {
+              "localBoxId": "5",
+              "packageId": "pk00a00aa0-0000-000a-a00a-0a00a00000a2",
+              "boxId": "FBA00AAA0AAAA000005",
+              "total": 100,
+              "weight": 13.5,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.0,
+              "height": 41.0,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000-AH",
+                  "fnsku": "A000AAAA0F",
+                  "asin": "A0AA0A000G",
+                  "parentAsin": "A0AA0A000G",
+                  "productName": "000-AA-A0AA0A000D",
+                  "sku": "000-AA-000-AH",
+                  "title": "Aaaaaaaaa aaaa Aaaaaaaa Aaaa -000AA Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa -0000+Aaaaa, Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaa - aaa AaaaAaa 0000a 0000a 0000 Aaaa 0000 0000a - Aaaaa aaa Aaaa & Aaaaai",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/00a00aaa0aa00000aaa00000aa00aa03.jpg",
+                  "expiration": "",
+                  "quantityInBox": 100,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "AA000AA 004"
+            },
+            {
+              "localBoxId": "6",
+              "packageId": "pk00aa00a0-0a0a-00aa-00a0-000aa00a00ae",
+              "boxId": "FBA00AAA0AAAA000006",
+              "total": 100,
+              "weight": 13.5,
+              "weightUnit": "KG",
+              "length": 32.0,
+              "width": 52.0,
+              "height": 41.0,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000-AH",
+                  "fnsku": "A000AAAA0F",
+                  "asin": "A0AA0A000G",
+                  "parentAsin": "A0AA0A000G",
+                  "productName": "000-AA-A0AA0A000D",
+                  "sku": "000-AA-000-AH",
+                  "title": "Aaaaaaaaa aaaa Aaaaaaaa Aaaa -000AA Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa -0000+Aaaaa, Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaa - aaa AaaaAaa 0000a 0000a 0000 Aaaa 0000 0000a - Aaaaa aaa Aaaa & Aaaaai",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/00a00aaa0aa00000aaa00000aa00aa03.jpg",
+                  "expiration": "",
+                  "quantityInBox": 100,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "AA000AA 004"
+            },
+            {
+              "localBoxId": "7",
+              "packageId": "pk000a000a-a000-00a0-a000-a00a000a0001",
+              "boxId": "FBA00AAA0AAAA000007",
+              "total": 100,
+              "weight": 12.65,
+              "weightUnit": "KG",
+              "length": 35.0,
+              "width": 51.0,
+              "height": 34.0,
+              "lengthUnit": "CM",
+              "productList": [
+                {
+                  "msku": "000-AA-000/000-I",
+                  "fnsku": "A0000AAA0D",
+                  "asin": "A00AAAAAA1",
+                  "parentAsin": "A00AAAAAA1",
+                  "productName": "000-AA-A00AAAAAA5",
+                  "sku": "000-AA-000/000-I",
+                  "title": "Aaaaaaaaa 000 000 Aaa Aaaaaaaaaa AA Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000, AA-000AA + AA-000AA AA/A/A/A, Aaaaaaa Aaa 000 000 aaa AA0000 AA0000 AA0000 AA0000a AA0000 AA000 AA000 AA0000 AA0000 AA0007",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/000000a00aa00a00a0a0a0a000a0000b.jpg",
+                  "expiration": "",
+                  "quantityInBox": 100,
+                  "prepOwner": "SELLER",
+                  "labelOwner": "SELLER"
+                }
+              ],
+              "boxName": "000 002"
+            }
+          ],
+          "palletList": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.Receivables",
+  "response": {
+    "code": 0,
+    "data": [
+      {
+        "storeName": "000-AA-DX",
+        "sid": 1130,
+        "country": "加拿大",
+        "countryCode": "CA",
+        "settlementDate": "2026-10",
+        "archiveStatus": 0,
+        "archiveStatusName": "未对账",
+        "currencyCode": "CAD",
+        "currencyIcon": "CA$",
+        "beginningBalanceCurrencyAmount": 451.01,
+        "incomeAmount": 897.03,
+        "refundAmount": -105.57,
+        "spendAmount": -303.84,
+        "other": 0,
+        "card": 0,
+        "otherItem": 0,
+        "convertedSuccessAmount": 845.86,
+        "convertedFailedAmount": 0,
+        "receivedAmount": 0,
+        "endingBalance": 92.77,
+        "remark": null
+      }
+    ],
+    "response_time": "2001-05-07 05:14:42",
+    "total": 1,
+    "error_details": [],
+    "message": "操作成功",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85"
+  }
+}

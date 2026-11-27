@@ -1,0 +1,15 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.EditProductBrands",
+  "response": {
+    "code": 102,
+    "message": "参数不合法",
+    "error_details": [
+      "data[0].title => title长度不能超过 32"
+    ],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [],
+    "total": 0
+  }
+}

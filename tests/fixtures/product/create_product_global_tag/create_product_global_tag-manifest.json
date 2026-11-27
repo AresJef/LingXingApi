@@ -1,0 +1,68 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.CreateProductGlobalTag",
+  "source_sha256": "413ac54cdca73b9dff86736cd4b8802a851a635c02a946a90c4fdb2147541609",
+  "checks": {
+    "success_increases_one": {
+      "status": "proved"
+    },
+    "duplicate_preserves_all": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "tag-bindings",
+    "delete-tag",
+    "case-only-duplicate"
+  ],
+  "samples": [
+    {
+      "label": "create",
+      "request": {
+        "label": "示例创建标签"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductGlobalTag[create]",
+      "fixture": "create_product_global_tag-create.json",
+      "sha256": "ccc6a4e255b521b0d95f7d92797e656e250dfb6d374117077dd6603537981856"
+    },
+    {
+      "label": "duplicate",
+      "request": {
+        "label": "示例创建标签"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductGlobalTag[duplicate]",
+      "fixture": "create_product_global_tag-duplicate.json",
+      "sha256": "549dd2532e7b90b5c6f7836552372708f794fa6fa127175f6d1d0fcd3f31e8bf"
+    }
+  ],
+  "targets": [
+    {
+      "label": "create",
+      "arguments": {
+        "label": "示例创建标签"
+      }
+    },
+    {
+      "label": "duplicate",
+      "arguments": {
+        "label": "示例创建标签"
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 1,
+    "expected_business_rejections": 1,
+    "private_list_requests": 5
+  },
+  "diagnostics": [],
+  "source_business_attempts": 7,
+  "imported_read_count": 2
+}

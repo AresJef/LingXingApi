@@ -1,0 +1,88 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000553",
+    "responseTime": "2001-05-07T05:14:12.000",
+    "request_id": "00000000000000000000000000000000.0000000000553",
+    "response_time": "2001-05-07T05:14:12.000",
+    "data": {
+      "inboundPlanId": "wfa00000a0-a000-0000-0000-aaa0000aa02e",
+      "planName": "",
+      "positionType": "1",
+      "gmtCreate": "2024-12-17 10:36",
+      "gmtModified": "2025-04-29 21:14",
+      "planCreateTime": "2024-12-17 09:51",
+      "planUpdateTime": "2024-12-18 11:56",
+      "status": "SHIPPED",
+      "shipmentList": [
+        {
+          "shipmentId": "sh0a00aa0a-aa0a-00a0-aa0a-0a00a000a0a5",
+          "shipmentConfirmationId": "FBA00AAAAA21",
+          "status": "IN_TRANSIT",
+          "freightBillNumber": null,
+          "pickUpId": null
+        },
+        {
+          "shipmentId": "sh00000a00-a000-00a0-aa00-aa00a000a009",
+          "shipmentConfirmationId": "FBA00AAAAAAU",
+          "status": "IN_TRANSIT",
+          "freightBillNumber": null,
+          "pickUpId": null
+        },
+        {
+          "shipmentId": "sh00a0aa0a-a0aa-0a00-000a-a0a0a0a0aa18",
+          "shipmentConfirmationId": "FBA00AAAAAC2",
+          "status": "IN_TRANSIT",
+          "freightBillNumber": null,
+          "pickUpId": null
+        },
+        {
+          "shipmentId": "sh00aaa00a-0000-0000-aa00-a0000a0aaa19",
+          "shipmentConfirmationId": "FBA00AAAAAB8",
+          "status": "IN_TRANSIT",
+          "freightBillNumber": null,
+          "pickUpId": null
+        },
+        {
+          "shipmentId": "shaa00a000-a0aa-000a-0000-aa0000aaaafa",
+          "shipmentConfirmationId": "FBA00AAA0A0T",
+          "status": "IN_TRANSIT",
+          "freightBillNumber": null,
+          "pickUpId": null
+        }
+      ],
+      "addressVO": {
+        "addressLine1": "000 Aaaaaaa Aa aaaa aa aaaaaaae",
+        "addressLine2": "",
+        "city": "Aa Aaaaan",
+        "countryCode": "US",
+        "countryName": "US",
+        "stateOrProvinceCode": "AF",
+        "shipperName": "000 Aaaaaaa Ac",
+        "postalCode": "00005",
+        "email": "",
+        "phoneNumber": "000-000-0023"
+      },
+      "productList": [
+        {
+          "msku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-B",
+          "fnsku": "A000A00021",
+          "asin": "A0AAAAAAW3",
+          "parentAsin": "A0AAAAAAW3",
+          "productName": "示名名",
+          "sku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-B",
+          "title": "000aa Aaa Aaaaaaaaaa aaa AA Aaaaaaas",
+          "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00Aa0aaAA0A._AA28_.jpg",
+          "quantity": 234,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": "2025-05-30"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "public_example_at_authoring": {
+    "code": 0,
+    "message": "操作成功",
+    "errors": [],
+    "request_id": "00000000000000000000000000000000.0000000000013",
+    "response_time": "2001-05-07T05:14:05.000",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "shipment_id": "sh00aa0000-a00a-0000-aa00-a000a0aa00a2",
+        "boxes": [
+          {
+            "package_id": "pk00a000a0-000a-00a0-00a0-0a0a000a0a03",
+            "box_seq": 1,
+            "box_id": "FBA00AAA0AAAA000001",
+            "box_name": "000/000-003",
+            "box_item_qty": 100,
+            "weight": 13.0,
+            "weight_unit": "KG",
+            "length": 32.0,
+            "width": 52.0,
+            "height": 41.0,
+            "dimension_unit": "CM",
+            "items": [
+              {
+                "asin": "A0AA00AAAI",
+                "parent_asin": "A0AA00AAAI",
+                "msku": "000-AA-000 000-E",
+                "lsku": "000-AA-000-000-E",
+                "fnsku": "A000000001",
+                "product_name": "000-AA-A0AA00AAAI",
+                "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+                "thumbnail_url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+                "prep_owner": "SELLER",
+                "label_owner": "SELLER",
+                "expiration_date": "2035-09-29",
+                "item_qty": 100
+              }
+            ]
+          }
+        ],
+        "pallets": []
+      }
+    ]
+  },
+  "parameter_example_at_authoring": {
+    "sid": 10069
+  },
+  "parameter_wire_at_authoring": {
+    "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+    "shipmentIdList": [
+      "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+    ],
+    "sid": 10069
+  },
+  "confirmation_wire_request_at_authoring": {
+    "shipmentConfirmationId": "FBA00A0AA01G",
+    "sid": 10069
+  },
+  "related_detail_identity_at_authoring": {
+    "shipment_id": "sh00aa0000-a00a-0000-aa00-a000a0aa00a2"
+  },
+  "request_example_at_authoring": {
+    "sid": 10069,
+    "inbound_plan_id": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+    "shipment_ids": [
+      "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+    ]
+  },
+  "wire_request_at_authoring": {
+    "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+    "shipmentIdList": [
+      "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+    ],
+    "sid": 10069
+  },
+  "full_public_counts_at_authoring": {
+    "response_count": 1,
+    "total_count": 1,
+    "shipments": 1,
+    "boxes": 7,
+    "items": 7,
+    "pallets": 0
+  },
+  "full_public_item_quantity_at_authoring": 900,
+  "field_sources": {
+    "schema.ShipmentPallet.weight": {
+      "example": 220.0
+    },
+    "schema.ShipmentPallet.weight_unit": {
+      "example": "LB"
+    },
+    "schema.ShipmentPallet.length": {
+      "example": 160.0
+    },
+    "schema.ShipmentPallet.width": {
+      "example": 100.0
+    },
+    "schema.ShipmentPallet.height": {
+      "example": 180.0
+    },
+    "schema.ShipmentPallet.dimension_unit": {
+      "example": "IN"
+    },
+    "schema.ShipmentPallet.pallet_qty": {
+      "example": 1
+    },
+    "schema.ShipmentPallet.stackability": {
+      "example": "STACKABLE"
+    },
+    "param.ShipmentBoxes.inbound_plan_id": {
+      "example": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008"
+    },
+    "param.ShipmentBoxes.shipment_ids": {
+      "example": [
+        "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+      ]
+    },
+    "param.ShipmentBoxes.shipment_confirmation_id": {
+      "example": "FBA00A0AA01G"
+    },
+    "schema.ShipmentBoxItem.item_qty": {
+      "example": 100
+    },
+    "schema.ShipmentBox.package_id": {
+      "example": "pk00a000a0-000a-00a0-00a0-0a0a000a0a03"
+    },
+    "schema.ShipmentBox.box_seq": {
+      "example": 1
+    },
+    "schema.ShipmentBox.box_id": {
+      "example": "FBA00AAA0AAAA000001"
+    },
+    "schema.ShipmentBox.box_name": {
+      "example": "000/000-003"
+    },
+    "schema.ShipmentBox.box_item_qty": {
+      "example": 100
+    },
+    "schema.ShipmentBox.weight": {
+      "example": 13.0
+    },
+    "schema.ShipmentBox.weight_unit": {
+      "example": "KG"
+    },
+    "schema.ShipmentBox.length": {
+      "example": 32.0
+    },
+    "schema.ShipmentBox.width": {
+      "example": 52.0
+    },
+    "schema.ShipmentBox.height": {
+      "example": 41.0
+    },
+    "schema.ShipmentBox.dimension_unit": {
+      "example": "CM"
+    },
+    "schema.ShipmentBox.items": {
+      "example": [
+        {
+          "asin": "A0AA00AAAI",
+          "parent_asin": "A0AA00AAAI",
+          "msku": "000-AA-000 000-E",
+          "lsku": "000-AA-000-000-E",
+          "fnsku": "A000000001",
+          "product_name": "000-AA-A0AA00AAAI",
+          "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+          "thumbnail_url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+          "prep_owner": "SELLER",
+          "label_owner": "SELLER",
+          "expiration_date": "2035-09-29",
+          "item_qty": 100
+        }
+      ]
+    },
+    "schema.ShipmentPackings.shipment_id": {
+      "example": "sh00aa0000-a00a-0000-aa00-a000a0aa00a2"
+    },
+    "schema.ShipmentPackings.boxes": {
+      "example": [
+        {
+          "package_id": "pk00a000a0-000a-00a0-00a0-0a0a000a0a03",
+          "box_seq": 1,
+          "box_id": "FBA00AAA0AAAA000001",
+          "box_name": "000/000-003",
+          "box_item_qty": 100,
+          "weight": 13.0,
+          "weight_unit": "KG",
+          "length": 32.0,
+          "width": 52.0,
+          "height": 41.0,
+          "dimension_unit": "CM",
+          "items": [
+            {
+              "asin": "A0AA00AAAI",
+              "parent_asin": "A0AA00AAAI",
+              "msku": "000-AA-000 000-E",
+              "lsku": "000-AA-000-000-E",
+              "fnsku": "A000000001",
+              "product_name": "000-AA-A0AA00AAAI",
+              "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+              "thumbnail_url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+              "prep_owner": "SELLER",
+              "label_owner": "SELLER",
+              "expiration_date": "2035-09-29",
+              "item_qty": 100
+            }
+          ]
+        }
+      ]
+    },
+    "schema.ShipmentPackings.pallets": {
+      "example": []
+    },
+    "schema.ShipmentBoxes.data": {
+      "example": [
+        {
+          "shipment_id": "sh00aa0000-a00a-0000-aa00-a000a0aa00a2",
+          "boxes": [
+            {
+              "package_id": "pk00a000a0-000a-00a0-00a0-0a0a000a0a03",
+              "box_seq": 1,
+              "box_id": "FBA00AAA0AAAA000001",
+              "box_name": "000/000-003",
+              "box_item_qty": 100,
+              "weight": 13.0,
+              "weight_unit": "KG",
+              "length": 32.0,
+              "width": 52.0,
+              "height": 41.0,
+              "dimension_unit": "CM",
+              "items": [
+                {
+                  "asin": "A0AA00AAAI",
+                  "parent_asin": "A0AA00AAAI",
+                  "msku": "000-AA-000 000-E",
+                  "lsku": "000-AA-000-000-E",
+                  "fnsku": "A000000001",
+                  "product_name": "000-AA-A0AA00AAAI",
+                  "title": "AAAAAAA AA-000AA Aaaaa & AA-000AA Aaaaaa - Aaaaa 000+ Aaaaa, Aaaaaaaaaaa aaa Aaaaaaaa Aaaaa 000 000 Aaa Aaaaaaaaaa AA, Aaaaaaa Aaa 000 000 AA aaa Aaaaa Aaaaa AA0000a AA0000a AA0000a AA0000a AA0000f",
+                  "thumbnail_url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/a00000000a0a0000aa0a000aaaaa0a04.jpg",
+                  "prep_owner": "SELLER",
+                  "label_owner": "SELLER",
+                  "expiration_date": "2035-09-29",
+                  "item_qty": 100
+                }
+              ]
+            }
+          ],
+          "pallets": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentDetails",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000003",
+    "responseTime": "2001-05-07T05:14:02.000",
+    "request_id": "00000000000000000000000000000000.0000000000003",
+    "response_time": "2001-05-07T05:14:02.000",
+    "data": {
+      "inboundPlanId": "wf0a000a00-00aa-0000-0000-aa000a00000c",
+      "shipmentList": [
+        {
+          "shipmentId": "shaa0a00a0-0a00-0000-aaa0-aa0000a00002",
+          "shipmentConfirmationId": "FBA00AA0A0A3",
+          "sid": 10003,
+          "shipmentName": "AAA AAA (00/00/0000 00:00)-AAA2",
+          "shippingAddress": {
+            "addressLine1": "000 Aaaaaaaa Aaab",
+            "addressLine2": null,
+            "city": "AAAAA AAAI",
+            "countryCode": "AB",
+            "country": "示例账",
+            "stateOrProvinceCode": "AM",
+            "addressName": "AAA7",
+            "postalCode": "A0A 0A6",
+            "email": "",
+            "phoneNumber": null
+          },
+          "inboundRegion": "-",
+          "warehouseId": "AAA3",
+          "sendAddress": {
+            "addressLine1": "Aaaaaaa - Aaaaa - Aaaaa Aaa Aaaaaaaa - 000005",
+            "addressLine2": "Aaaaaaaaaaaa Aaaaaaaaaaaaaaa Aaaaaaa A04",
+            "city": "Aaaan",
+            "countryCode": "AC",
+            "country": "示账",
+            "stateOrProvinceCode": "Aaaaaac",
+            "addressName": "AAA-Aaaac",
+            "postalCode": "000002",
+            "email": "",
+            "phoneNumber": "+0000000000002"
+          },
+          "shipperContact": {
+            "shipperName": null,
+            "email": null,
+            "phoneNumber": null
+          },
+          "amazonReferenceId": "0A00AA0C",
+          "status": "SHIPPED",
+          "itemCount": 2,
+          "itemList": [
+            {
+              "msku": "000-00-AA-00AA-0A0A-AAAAC",
+              "fnsku": "A0000A0AAD",
+              "asin": "A00AAAAA0C",
+              "parentAsin": "A00AAAAA0C",
+              "productName": "000-AA-A00AAAAA0C",
+              "sku": "000-00-AA-00AA-0A0A-AAAAC",
+              "title": "00AA Aaa Aaaaaaaaaa Aaaaaaaaaa aaa AA 00 Aaa Aaaaaaaaaa Aaaaa Aaaa Aaaaa Aaaaa Aaa aaa Aaaaaaa 0000a 0000a 0000 0000a 0000a 0000a 0000a 0000a 0000a 0000a 0000a Aaaa 0000a 0000a 0000 Aaaaaad",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00aaaAaAaaA._AA04_.jpg",
+              "quantity": 2500,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            },
+            {
+              "msku": "000-00-AAAA-AA-00AA-0A0A-AAAAB",
+              "fnsku": "A0000000AE",
+              "asin": "A00AA0AAAB",
+              "parentAsin": "A00AA0AAAB",
+              "productName": "000-AA-A00AA0AAAB",
+              "sku": "000-00-AAAA-AA-00AA-0A0A-AAAAB",
+              "title": "00AA Aaa Aaaaaaaaaa Aaaaaaaaaa aaa AA 00 Aaa Aaaaaaaaaa Aaaaa Aaaa Aaaaa Aaaaa Aaa aaa Aaaaaaa 0000a 0000a 0000 0000a 0000a 0000a 0000a 0000a 0000a 0000a 0000 Aaaa 0000a 0000a 0000 Aaaaaac",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/000aA0AA0aA._AA03_.jpg",
+              "quantity": 2000,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "shippingMode": "GROUND_SMALL_PARCEL",
+          "shippingSolution": "USE_YOUR_OWN_CARRIER",
+          "alphaCode": "",
+          "shipingTime": "2026-09-30",
+          "startDate": "2026-11-02",
+          "endDate": "2026-11-15",
+          "pickUpId": null,
+          "trackingNumber": null,
+          "trackingNumberList": [
+            {
+              "boxId": "FBA00AA0A0A0A000040",
+              "trackingNumber": "AAAA0000000000A0043"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000044",
+              "trackingNumber": "AAAA0000000000A0047"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000015",
+              "trackingNumber": "AAAA0000000000A0018"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000037",
+              "trackingNumber": "AAAA0000000000A0040"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000032",
+              "trackingNumber": "AAAA0000000000A0035"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000012",
+              "trackingNumber": "AAAA0000000000A0015"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000008",
+              "trackingNumber": "AAAA0000000000A0011"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000030",
+              "trackingNumber": "AAAA0000000000A0033"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000034",
+              "trackingNumber": "AAAA0000000000A0037"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000018",
+              "trackingNumber": "AAAA0000000000A0021"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000028",
+              "trackingNumber": "AAAA0000000000A0031"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000022",
+              "trackingNumber": "AAAA0000000000A0025"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000013",
+              "trackingNumber": "AAAA0000000000A0016"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000035",
+              "trackingNumber": "AAAA0000000000A0038"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000020",
+              "trackingNumber": "AAAA0000000000A0023"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000027",
+              "trackingNumber": "AAAA0000000000A0030"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000005",
+              "trackingNumber": "AAAA0000000000A0008"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000042",
+              "trackingNumber": "AAAA0000000000A0045"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000045",
+              "trackingNumber": "AAAA0000000000A0048"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000003",
+              "trackingNumber": "AAAA0000000000A0006"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000025",
+              "trackingNumber": "AAAA0000000000A0028"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000010",
+              "trackingNumber": "AAAA0000000000A0013"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000004",
+              "trackingNumber": "AAAA0000000000A0007"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000033",
+              "trackingNumber": "AAAA0000000000A0036"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000029",
+              "trackingNumber": "AAAA0000000000A0032"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000026",
+              "trackingNumber": "AAAA0000000000A0029"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000019",
+              "trackingNumber": "AAAA0000000000A0022"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000023",
+              "trackingNumber": "AAAA0000000000A0026"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000043",
+              "trackingNumber": "AAAA0000000000A0046"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000021",
+              "trackingNumber": "AAAA0000000000A0024"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000007",
+              "trackingNumber": "AAAA0000000000A0010"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000017",
+              "trackingNumber": "AAAA0000000000A0020"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000011",
+              "trackingNumber": "AAAA0000000000A0014"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000039",
+              "trackingNumber": "AAAA0000000000A0042"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000024",
+              "trackingNumber": "AAAA0000000000A0027"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000009",
+              "trackingNumber": "AAAA0000000000A0012"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000006",
+              "trackingNumber": "AAAA0000000000A0009"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000038",
+              "trackingNumber": "AAAA0000000000A0041"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000002",
+              "trackingNumber": "AAAA0000000000A0005"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000031",
+              "trackingNumber": "AAAA0000000000A0034"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000016",
+              "trackingNumber": "AAAA0000000000A0019"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000014",
+              "trackingNumber": "AAAA0000000000A0017"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000041",
+              "trackingNumber": "AAAA0000000000A0044"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000046",
+              "trackingNumber": "AAAA0000000000A0049"
+            },
+            {
+              "boxId": "FBA00AA0A0A0A000036",
+              "trackingNumber": "AAAA0000000000A0039"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

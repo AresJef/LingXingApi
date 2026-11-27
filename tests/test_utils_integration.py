@@ -1,5 +1,10 @@
 """Offline callers and BaseAPI contracts for utils; all transports are synthetic."""
 
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+from collections.abc import Mapping
+from pydantic import BaseModel
 import asyncio
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -65,7 +70,7 @@ from lingxingapi.warehourse import param as warehouse
         (
             product.Products,
             {"lskus": [" a ", "a"], "sku_identifiers": ["", " b "]},
-            {"sku_list": ["a", "a"], "sku_identifier": ["", " b "]},
+            {"sku_list": ["a", "a"], "sku_identifier_list": ["", " b "]},
         ),
         (
             finance.FinanceShare,
@@ -133,7 +138,11 @@ from lingxingapi.warehourse import param as warehouse
         ),
     ],
 )
-def test_actual_parameter_models_keep_wire_values(model, value, expected):
+def test_actual_parameter_models_keep_wire_values(
+    model: type[BaseModel],
+    value: object,
+    expected: dict[str, int | list[bool | int | str] | str],
+) -> None:
     before = deepcopy(value)
     result = model.model_validate_params(value)
     assert result == expected and value == before
@@ -154,13 +163,16 @@ def test_actual_parameter_models_keep_wire_values(model, value, expected):
         (ads.AdReports, {"profile_id": 2, "report_date": "bad"}),
     ],
 )
-def test_actual_parameter_models_still_reject_invalid_values(model, value):
+def test_actual_parameter_models_still_reject_invalid_values(
+    model: type[BaseModel],
+    value: dict[str, int | list[int | str] | str | None],
+) -> None:
     with pytest.raises(ValidationError):
         model.model_validate_params(value)
 
 
 @pytest.mark.parametrize("position", [0, 1, 2])
-def test_actual_integer_array_error_keeps_nonnegative_wording(position):
+def test_actual_integer_array_error_keeps_nonnegative_wording(position: int) -> None:
     ids = [0, False, 2]
     ids[position] = -1
     before = list(ids)
@@ -172,7 +184,7 @@ def test_actual_integer_array_error_keeps_nonnegative_wording(position):
 
 
 @pytest.mark.parametrize("value", ["0", "-1"])
-def test_actual_exchange_rate_error_keeps_positive_number_wording(value):
+def test_actual_exchange_rate_error_keeps_positive_number_wording(value: str) -> None:
     with pytest.raises(ValidationError) as caught:
         basic.EditExchangeRate.model_validate_params(
             {
@@ -186,7 +198,7 @@ def test_actual_exchange_rate_error_keeps_positive_number_wording(value):
     assert original.__cause__ is None
 
 
-def make_api(request):
+def make_api(request: pytest.FixtureRequest) -> BaseAPI:
     api = BaseAPI(
         app_id="0" * 16,
         app_secret="synthetic",
@@ -213,12 +225,24 @@ def make_api(request):
 
 
 @pytest.mark.parametrize("retry", ["auth", "timeout"])
-def test_each_actual_send_rebuilds_timestamp_and_signature(monkeypatch, retry):
+def test_each_actual_send_rebuilds_timestamp_and_signature(
+    monkeypatch: pytest.MonkeyPatch,
+    retry: str,
+) -> None:
     sends = []
+    sent_headers = []
 
     @asynccontextmanager
-    async def request(method, url, *, params, json, headers):
+    async def request(
+        method: str,
+        url: str,
+        *,
+        params: dict[str, object],
+        json: dict[str, object],
+        headers: Mapping[str, str],
+    ) -> AsyncIterator[SimpleNamespace]:
         sends.append(deepcopy(params))
+        sent_headers.append(deepcopy(headers))
         if len(sends) == 1 and retry == "timeout":
             raise TimeoutError("synthetic timeout")
         response = {"code": 2001003} if len(sends) == 1 else {"code": 0, "data": []}
@@ -228,7 +252,7 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(monkeypatch, retry):
 
     api = make_api(request)
 
-    async def update(**kwargs):
+    async def update(**kwargs: object) -> None:
         api._state.access_token = "synthetic-token-1"
         api._state.token_version += 1
 
@@ -251,7 +275,9 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(monkeypatch, retry):
     assert sends[0]["sign"] != sends[1]["sign"]
     assert sign.call_count == 2
     expected_token = "synthetic-token-1" if retry == "auth" else "synthetic-token-0"
-    assert sends[1]["access_token"] == expected_token
+    assert all("access_token" not in send for send in sends)
+    assert sent_headers[0].getall("Authorization") == ["Bearer synthetic-token-0"]
+    assert sent_headers[1].getall("Authorization") == ["Bearer " + expected_token]
     assert [call.args[0] for call in sign.call_args_list] == [
         {
             "app_key": "0" * 16,
@@ -272,11 +298,18 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(monkeypatch, retry):
     assert api._UpdateToken.await_count == (1 if retry == "auth" else 0)
 
 
-def test_body_overrides_common_values_only_in_sign_input(monkeypatch):
+def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pytest.MonkeyPatch) -> None:
     sends = []
 
     @asynccontextmanager
-    async def request(method, url, *, params, json, headers):
+    async def request(
+        method: str,
+        url: str,
+        *,
+        params: dict[str, object],
+        json: dict[str, object],
+        headers: Mapping[str, str],
+    ) -> AsyncIterator[SimpleNamespace]:
         sends.append((deepcopy(params), deepcopy(json)))
         yield SimpleNamespace(
             status=200, read=AsyncMock(return_value=b'{"code":0,"data":[]}')
@@ -286,13 +319,13 @@ def test_body_overrides_common_values_only_in_sign_input(monkeypatch):
     monkeypatch.setattr(utils, "_unix_time", lambda: 100)
     sign = Mock(wraps=utils.generate_sign)
     monkeypatch.setattr(utils, "generate_sign", sign)
-    body = {"timestamp": "body-time", "access_token": "synthetic-body-token"}
+    body = {"timestamp": "body-time", "payload": [1]}
     asyncio.run(api._request_with_sign("POST", "/synthetic", body=body))
-    assert sign.call_args.args[0] == {"app_key": "0" * 16, **body}
-    assert (
-        sends[0][0]["timestamp"] == 100
-        and sends[0][0]["access_token"] == "synthetic-token-0"
-    )
+    assert sign.call_args.args[0] == {
+        "app_key": "0" * 16, **body, "access_token": "synthetic-token-0"
+    }
+    assert sends[0][0]["timestamp"] == 100
+    assert "access_token" not in sends[0][0]
     assert sends[0][1] == body
 
 
@@ -301,12 +334,12 @@ def test_body_overrides_common_values_only_in_sign_input(monkeypatch):
     [(False, errors.InternetConnectionError), (True, errors.ApiTimeoutError)],
 )
 def test_base_api_network_error_classification_uses_actual_tcp_helper(
-    monkeypatch, reachable, error_type
-):
+    monkeypatch: pytest.MonkeyPatch, reachable: bool, error_type: type[BaseException]
+) -> None:
     original = TimeoutError("synthetic request timeout")
 
     @asynccontextmanager
-    async def request(*args, **kwargs):
+    async def request(*args: object, **kwargs: object) -> AsyncIterator[None]:
         raise original
         yield
 

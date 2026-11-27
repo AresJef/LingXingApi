@@ -1,0 +1,292 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditSpuProduct",
+  "source_sha256": "afedc5c613500dbcf3d0b79badc988e631152643a91b819bc8e1573a780fd1d1",
+  "checks": {
+    "exact_private_request_and_write_readback": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-online-requests",
+    "publication-of-requests",
+    "publication-of-readbacks",
+    "publication-of-rejections"
+  ],
+  "samples": [
+    {
+      "label": "sp12-set-core",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp12-set-core.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp14-set-creator-and-operator",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp14-set-creator-and-operator.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp15-restore-creator-operator",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp15-restore-creator-operator.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp16-purchase-full",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp16-purchase-full.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp17-purchase-empty-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp17-purchase-empty-restore.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp18-customs-full",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp18-customs-full.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp19-customs-empty-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp19-customs-empty-restore.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp20-us-fee",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp20-us-fee.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp21-us-fee-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp21-us-fee-restore.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp27-reset-core-by-omission",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp27-reset-core-by-omission.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp37-parent-skc-change",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp37-parent-skc-change.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp38-parent-skc-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp38-parent-skc-restore.json",
+      "sha256": "8d4ca29069cd654ffb456ed6b2c8fbd7cf9e67df382aa742adb7bf90155929c3"
+    },
+    {
+      "label": "sp46-create-spu2-B",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp46-create-spu2-B.json",
+      "sha256": "a8c04a18def91be32232c5fad9fd1ae7301673794033616cb2b28fda5278c9f1"
+    },
+    {
+      "label": "sp49-add-C-without-template",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp49-add-C-without-template.json",
+      "sha256": "6689f6baba1f11bdf7e8bb924c8aa83b5c8482b6097cc79bb6b2276cf841c824"
+    },
+    {
+      "label": "sp53-add-D-with-template",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp53-add-D-with-template.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    },
+    {
+      "label": "sp65-fresh-status-zero",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp65-fresh-status-zero.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    },
+    {
+      "label": "sp66-fresh-status-restore",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp66-fresh-status-restore.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    },
+    {
+      "label": "sp68-spu-aux-integral",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp68-spu-aux-integral.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    },
+    {
+      "label": "sp70-spu-aux-restore-empty",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp70-spu-aux-restore-empty.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    },
+    {
+      "label": "sp72-existing-C-images",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditSpuProduct[success]",
+      "fixture": "edit_spu_product-sp72-existing-C-images.json",
+      "sha256": "383f87d15b322f595fba21682d1b2cddb76bfdff57e8c1eaba083c3a8909e805"
+    }
+  ],
+  "targets": [
+    {
+      "label": "sp12-set-core",
+      "arguments": {}
+    },
+    {
+      "label": "sp14-set-creator-and-operator",
+      "arguments": {}
+    },
+    {
+      "label": "sp15-restore-creator-operator",
+      "arguments": {}
+    },
+    {
+      "label": "sp16-purchase-full",
+      "arguments": {}
+    },
+    {
+      "label": "sp17-purchase-empty-restore",
+      "arguments": {}
+    },
+    {
+      "label": "sp18-customs-full",
+      "arguments": {}
+    },
+    {
+      "label": "sp19-customs-empty-restore",
+      "arguments": {}
+    },
+    {
+      "label": "sp20-us-fee",
+      "arguments": {}
+    },
+    {
+      "label": "sp21-us-fee-restore",
+      "arguments": {}
+    },
+    {
+      "label": "sp27-reset-core-by-omission",
+      "arguments": {}
+    },
+    {
+      "label": "sp37-parent-skc-change",
+      "arguments": {}
+    },
+    {
+      "label": "sp38-parent-skc-restore",
+      "arguments": {}
+    },
+    {
+      "label": "sp46-create-spu2-B",
+      "arguments": {}
+    },
+    {
+      "label": "sp49-add-C-without-template",
+      "arguments": {}
+    },
+    {
+      "label": "sp53-add-D-with-template",
+      "arguments": {}
+    },
+    {
+      "label": "sp65-fresh-status-zero",
+      "arguments": {}
+    },
+    {
+      "label": "sp66-fresh-status-restore",
+      "arguments": {}
+    },
+    {
+      "label": "sp68-spu-aux-integral",
+      "arguments": {}
+    },
+    {
+      "label": "sp70-spu-aux-restore-empty",
+      "arguments": {}
+    },
+    {
+      "label": "sp72-existing-C-images",
+      "arguments": {}
+    }
+  ],
+  "coverage": {
+    "successes": 20,
+    "unique_parents": 2,
+    "unique_sku_ids": 4,
+    "response_only": true
+  },
+  "diagnostics": [],
+  "source_business_attempts": 20,
+  "imported_read_count": 0
+}

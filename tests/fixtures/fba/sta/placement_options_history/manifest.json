@@ -1,0 +1,24 @@
+{
+  "format": "placement-options-history-v1",
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptions",
+  "source_control_stability": "inconclusive",
+  "redaction_sha256": {
+    "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+    "tools/redaction/fba.json": "13d685f32a197c308f07ff3dd8c376bcb83a42c327ec1e2893998fc1f105084b",
+    "tools/redaction.py": "d9f7d9b82cd62fc855a86b369e5a9e912c6f0c46090d63cf4cda4c4268ed5fdf",
+    "tools/redaction_formats.py": "0dc8adef809a6d25718a681715515c659723a23890e8477d245878ad722c66ab"
+  },
+  "samples": [
+    {
+      "label": "reference",
+      "fixture": "reference.json",
+      "sha256": "827b776afe5301324920cadea47e29945727304443f37202030710952fd45216"
+    },
+    {
+      "label": "control-end",
+      "fixture": "control-end.json",
+      "sha256": "430c94ca13b0d56a3903a15d668ff735bfdffcc99640bb6eb984d88474535788"
+    }
+  ]
+}

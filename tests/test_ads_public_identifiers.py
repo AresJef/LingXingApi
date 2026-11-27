@@ -44,7 +44,7 @@ IDENTIFIER_SCENES = ('account-A-sid-only', 'account-A-profile-only', 'account-A-
 
 
 @pytest.fixture(scope='module')
-def datasets():
+def datasets() -> dict[str, tuple[dict[str, dict[str, object]], dict[str, dict[str, object]]]]:
     folder = Path(__file__).with_name('fixtures') / 'ads/basic'
     loaded = {}
     for method, (prefix, _, _) in CASES.items():
@@ -56,12 +56,12 @@ def datasets():
 
 
 @pytest.fixture
-def client():
+def client() -> API:
     # 只使用构造值初始化实际公开客户端；传输在每项测试中替换，不读开发凭据。
     return API('0' * 16, 'offline-public-identifiers-only')
 
 
-def request_arguments(method, body):
+def request_arguments(method: str, body: dict[str, object]) -> dict[str, int | str]:
     """从冻结请求提取公开参数，分支选择仍由SDK方法完成。"""
     arguments = deepcopy(body)
     for key, value in CASES[method][2].items():
@@ -71,21 +71,27 @@ def request_arguments(method, body):
     return arguments
 
 
-def assert_request(signed, method, body):
+def assert_request(signed: AsyncMock, method: str, body: dict[str, int | str]) -> None:
     expected = {'body': body, 'headers': {'X-API-VERSION': '2'}}
     signed.assert_awaited_once_with('POST', CASES[method][1], **expected)
 
 
 @pytest.mark.parametrize('method', CASES)
 @pytest.mark.parametrize('scene', IDENTIFIER_SCENES)
-def test_public_client_replays_sid_profile_and_matching_or_mismatched_identifiers(client, monkeypatch, datasets, method, scene):
+def test_public_client_replays_sid_profile_and_matching_or_mismatched_identifiers(
+    client: API,
+    monkeypatch: pytest.MonkeyPatch,
+    datasets: dict[str, tuple[dict[str, dict[str, object]], dict[str, dict[str, object]]]],
+    method: str,
+    scene: str,
+) -> None:
     records, responses = datasets[method]
     expected_body = records[scene]['request']
     raw = deepcopy(responses[scene]);before = deepcopy(raw)
     signed = AsyncMock(return_value=raw)
     monkeypatch.setattr(client.ads, '_request_with_sign', signed)
 
-    async def invoke():
+    async def invoke() -> schema.Portfolios | schema.SdNegativeTargets:
         return await getattr(client.ads, method)(**request_arguments(method, expected_body))
 
     result = asyncio.run(invoke())  # 同步调用者与协程内await使用同一个公开入口。
@@ -99,7 +105,12 @@ def test_public_client_replays_sid_profile_and_matching_or_mismatched_identifier
 
 @pytest.mark.parametrize('method', CASES)
 @pytest.mark.parametrize('identifiers', [{}, {'sid': None}, {'profile_id': None}, {'sid': None, 'profile_id': None}])
-def test_public_client_missing_identifiers_use_existing_parameter_validation_without_transport(client, monkeypatch, method, identifiers):
+def test_public_client_missing_identifiers_use_existing_parameter_validation_without_transport(
+    client: API,
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+    identifiers: dict[str, None],
+) -> None:
     signed = AsyncMock()
     monkeypatch.setattr(client.ads, '_request_with_sign', signed)
     with pytest.raises(errors.InvalidParametersError) as caught:
@@ -111,7 +122,12 @@ def test_public_client_missing_identifiers_use_existing_parameter_validation_wit
 
 @pytest.mark.parametrize('method', CASES)
 @pytest.mark.parametrize('positional', [(1, 2), (1, None), (None, 2)])
-def test_public_client_preserves_legacy_identifier_positions(client, monkeypatch, method, positional):
+def test_public_client_preserves_legacy_identifier_positions(
+    client: API,
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+    positional: tuple[int | None, int | None],
+) -> None:
     signed = AsyncMock(return_value={'code': 0, 'message': 'success', 'error_details': [],
                                     'request_id': 'constructed-unit-only', 'response_time': '2001-05-07 00:00:00',
                                     'data': [], 'total': 0, 'next_token': None})
@@ -123,7 +139,11 @@ def test_public_client_preserves_legacy_identifier_positions(client, monkeypatch
 
 
 @pytest.mark.parametrize('method', CASES)
-def test_public_client_profile_only_preserves_zero_pagination_aliases_and_omits_none(client, monkeypatch, method):
+def test_public_client_profile_only_preserves_zero_pagination_aliases_and_omits_none(
+    client: API,
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+) -> None:
     signed = AsyncMock(return_value={'code': 0, 'message': 'success', 'error_details': [],
                                     'request_id': 'constructed-unit-only', 'response_time': '2001-05-07 00:00:00',
                                     'data': [], 'total': 0, 'next_token': None})
@@ -142,7 +162,7 @@ def test_public_client_profile_only_preserves_zero_pagination_aliases_and_omits_
 
 
 @pytest.mark.parametrize('method', CASES)
-def test_public_identifier_signature_defaults_types_and_positions_are_consistent(method):
+def test_public_identifier_signature_defaults_types_and_positions_are_consistent(method: str) -> None:
     function = getattr(AdsAPI, method)
     parameters = inspect.signature(function).parameters
     assert list(parameters)[1:3] == ['sid', 'profile_id']
@@ -154,7 +174,11 @@ def test_public_identifier_signature_defaults_types_and_positions_are_consistent
 
 
 @pytest.mark.parametrize('method', ['SbKeywords', 'SbTargets'])
-def test_sb_targeting_third_positional_ad_type_is_unchanged(client, monkeypatch, method):
+def test_sb_targeting_third_positional_ad_type_is_unchanged(
+    client: API,
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+) -> None:
     signed = AsyncMock(return_value={'code': 0, 'message': 'success', 'error_details': [],
                                     'request_id': 'constructed-unit-only', 'response_time': '2001-05-07 00:00:00',
                                     'data': [], 'total': 0, 'next_token': None})
@@ -163,7 +187,7 @@ def test_sb_targeting_third_positional_ad_type_is_unchanged(client, monkeypatch,
     assert_request(signed, method, {'sid': 1, 'profile_id': 2, **CASES[method][2], 'ads_type': 'SBV'})
 
 
-def test_public_ads_property_returns_the_async_implementation_without_another_request_wrapper(client):
+def test_public_ads_property_returns_the_async_implementation_without_another_request_wrapper(client: API) -> None:
     assert type(client.ads) is AdsAPI and client.ads._state is client._state
     assert not [name for name, value in vars(AdsAPI).items()
                 if not name.startswith('_') and inspect.isfunction(value) and not inspect.iscoroutinefunction(value)]

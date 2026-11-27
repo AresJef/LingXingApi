@@ -1,0 +1,400 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.AuxiliaryMaterials",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "product_creator_uid": 94000001,
+        "product_creator_realname": "示例人员000003",
+        "product_duty_uids": [],
+        "permission_user_info": [],
+        "aux_relation_product": [
+          {
+            "pid": 93001578,
+            "product_name": "示例商品001196",
+            "sku": "SKU-DEMO000798",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000447,
+            "product_name": "示例商品001133",
+            "sku": "SKU-DEMO002556",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001464,
+            "product_name": "示例商品001133",
+            "sku": "SKU-DEMO001783",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000501,
+            "product_name": "示例商品000207",
+            "sku": "SKU-DEMO000439",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000451,
+            "product_name": "示例商品001140",
+            "sku": "SKU-DEMO000749",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93001465,
+            "product_name": "示例商品001140",
+            "sku": "SKU-DEMO001784",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93000505,
+            "product_name": "示例商品000210",
+            "sku": "SKU-DEMO000440",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93000476,
+            "product_name": "示例商品000774",
+            "sku": "SKU-DEMO001191",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93000457,
+            "product_name": "示例商品000495",
+            "sku": "SKU-DEMO000833",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93000459,
+            "product_name": "示例商品000497",
+            "sku": "SKU-DEMO000831",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001490,
+            "product_name": "示例商品001437",
+            "sku": "SKU-DEMO001923",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000494,
+            "product_name": "示例商品000199",
+            "sku": "SKU-DEMO002357",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000444,
+            "product_name": "示例商品001130",
+            "sku": "SKU-DEMO002548",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001466,
+            "product_name": "示例商品001130",
+            "sku": "SKU-DEMO001785",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000497,
+            "product_name": "示例商品000203",
+            "sku": "SKU-DEMO000431",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000470,
+            "product_name": "示例商品000770",
+            "sku": "SKU-DEMO001139",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000461,
+            "product_name": "示例商品000499",
+            "sku": "SKU-DEMO000832",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001491,
+            "product_name": "示例商品001428",
+            "sku": "SKU-DEMO001924",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001430,
+            "product_name": "示例商品000595",
+            "sku": "SKU-DEMO000999",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001580,
+            "product_name": "示例商品001554",
+            "sku": "SKU-DEMO001959",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001419,
+            "product_name": "示例商品000619",
+            "sku": "SKU-DEMO000948",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001520,
+            "product_name": "示例商品001508",
+            "sku": "SKU-DEMO001994",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001417,
+            "product_name": "示例商品000651",
+            "sku": "SKU-DEMO000920",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001439,
+            "product_name": "示例商品000770",
+            "sku": "SKU-DEMO000908",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001590,
+            "product_name": "示例商品001554",
+            "sku": "SKU-DEMO002059",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001178,
+            "product_name": "示例商品001797",
+            "sku": "SKU-DEMO000166",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001540,
+            "product_name": "示例商品001538",
+            "sku": "SKU-DEMO002052",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001128,
+            "product_name": "示例商品001648",
+            "sku": "SKU-DEMO002559",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93000510,
+            "product_name": "示例商品001649",
+            "sku": "SKU-DEMO000991",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001665,
+            "product_name": "示例商品001148",
+            "sku": "SKU-DEMO001759",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001142,
+            "product_name": "示例商品001647",
+            "sku": "SKU-DEMO002341",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002222,
+            "product_name": "示例商品000653",
+            "sku": "SKU-DEMO001051",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002263,
+            "product_name": "示例商品000567",
+            "sku": "SKU-DEMO000992",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002325,
+            "product_name": "示例商品001459",
+            "sku": "SKU-DEMO001870",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002341,
+            "product_name": "示例商品000124",
+            "sku": "SKU-DEMO000414",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          }
+        ],
+        "purchase_supplier_quote": [],
+        "supplier_quote": [],
+        "id": 92000001,
+        "sku": "AUX-DEMO000139",
+        "product_name": "示例辅料000139",
+        "cid": 0,
+        "cg_price": "0.0000",
+        "cg_product_length": "0.00",
+        "cg_product_width": "0.00",
+        "cg_product_height": "0.00",
+        "cg_product_net_weight": "0.00",
+        "remark": "示例辅料备注000099",
+        "is_aux": 1
+      },
+      {
+        "product_creator_uid": 94000003,
+        "product_creator_realname": "示例人员000001",
+        "product_duty_uids": [],
+        "permission_user_info": [],
+        "aux_relation_product": [
+          {
+            "pid": 93001451,
+            "product_name": "示例商品000759",
+            "sku": "SKU-DEMO001189",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93000469,
+            "product_name": "示例商品000768",
+            "sku": "SKU-DEMO002475",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93001452,
+            "product_name": "示例商品000761",
+            "sku": "SKU-DEMO001190",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93001146,
+            "product_name": "示例商品001646",
+            "sku": "SKU-DEMO002472",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002248,
+            "product_name": "示例商品000555",
+            "sku": "SKU-DEMO001043",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002272,
+            "product_name": "示例商品000557",
+            "sku": "SKU-DEMO001042",
+            "quantity": 0,
+            "sku_qty": 2,
+            "aux_qty": 2
+          },
+          {
+            "pid": 93002273,
+            "product_name": "示例商品000556",
+            "sku": "SKU-DEMO001044",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          },
+          {
+            "pid": 93002275,
+            "product_name": "示例商品000554",
+            "sku": "SKU-DEMO000940",
+            "quantity": 0,
+            "sku_qty": 1,
+            "aux_qty": 1
+          }
+        ],
+        "purchase_supplier_quote": [],
+        "supplier_quote": [],
+        "id": 92000002,
+        "sku": "AUX-DEMO000137",
+        "product_name": "示例辅料000137",
+        "cid": 0,
+        "cg_price": "0.0000",
+        "cg_product_length": "0.00",
+        "cg_product_width": "0.00",
+        "cg_product_height": "0.00",
+        "cg_product_net_weight": "0.00",
+        "remark": "示例辅料备注000097",
+        "is_aux": 1
+      }
+    ],
+    "total": 269
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsCampaignInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "items": [
+          "148-QUZ-WQ-LI-436RE-4Z-LB"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ68E1EE-436RE-4Z-OD-7.05",
+        "campaign_id": "052092359818453",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "CA$",
+        "cost_amount": 0.26,
+        "cost_per_unit": 0.26,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-96RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ74LDAQ-96RE-4Z-LD-05.08",
+        "campaign_id": "008838648381846",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "CA$",
+        "cost_amount": 2.73,
+        "cost_per_unit": 0.91,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5SZ2XF7E8",
+          "Z5AF8JPO2P"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AF8JPO2P-91RE-0Z0L-OD-WZ-2.07",
+        "campaign_id": "003480556688492",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 15,
+        "currency_icon": "CA$",
+        "cost_amount": 27.81,
+        "cost_per_unit": 1.85,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QEOGQG6X",
+          "Z5QEOGJ1W7"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "109-Z5QEOGQG6X-416RE-0Z0L-WZ-LD-05.7",
+        "campaign_id": "045548401551750",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 41,
+        "currency_icon": "CA$",
+        "cost_amount": 76.59,
+        "cost_per_unit": 1.87,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QUZ-WQ-LI-436RE-4Z-LB"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ68E1EE-436RE-4Z-JT-OJ-7.1",
+        "campaign_id": "031694196542443",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "CA$",
+        "cost_amount": 6.68,
+        "cost_per_unit": 3.34,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-96RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ74LDAQ-96RE-4Z-DH",
+        "campaign_id": "066388806028024",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "CA$",
+        "cost_amount": 3.12,
+        "cost_per_unit": 1.04,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QEOGQG6X",
+          "Z5QEOGJ1W7",
+          "Z5ASPRKXQF",
+          "Z5QFIYU24T"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "109-Z5QEOGQG6X-416RE-0Z0L-WZ-OD-05.2",
+        "campaign_id": "015998133030405",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 54,
+        "currency_icon": "CA$",
+        "cost_amount": 99.07,
+        "cost_per_unit": 1.83,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QFIYU24T",
+          "Z5ASPUT194",
+          "Z5ASPRKXQF"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5ASPUT194-495RE-0Z0L-WZ-AQ-05.7",
+        "campaign_id": "021018468372201",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "CA$",
+        "cost_amount": 0.35,
+        "cost_per_unit": 0.35,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-92RE-0Z0L-LB-NMP-RP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AE4L7IRL-92RE-0Z0L-JT-4.43",
+        "campaign_id": "450673510279531",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 13,
+        "currency_icon": "CA$",
+        "cost_amount": 37.07,
+        "cost_per_unit": 2.85,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-98RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5S9F7REY1-98RE-4Z-LD-7.1",
+        "campaign_id": "456892704731886",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "CA$",
+        "cost_amount": 5.28,
+        "cost_per_unit": 2.64,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-90RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AR6I330K-90RE-4Z-RY-HL-OD-05.42",
+        "campaign_id": "459658079190563",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "CA$",
+        "cost_amount": 30.07,
+        "cost_per_unit": 3.01,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QU3KQG0F",
+          "Z5QEOQO3WT",
+          "Z5QFIYU24T"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5QEOQO3WT-91RE-0Z0L-4Z-WZ-AQ-7.1",
+        "campaign_id": "457241066010135",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 14,
+        "currency_icon": "CA$",
+        "cost_amount": 12.33,
+        "cost_per_unit": 0.88,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-90RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AR6I330K-90RE-4Z-LD-05.42",
+        "campaign_id": "481619095365378",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "CA$",
+        "cost_amount": 2.39,
+        "cost_per_unit": 2.39,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QEOQO3WT",
+          "Z5QU3KQG0F"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5QEOQO3WT-91RE-0Z0L-4Z-WZ-OD-7.1",
+        "campaign_id": "430707357837296",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 9,
+        "currency_icon": "CA$",
+        "cost_amount": 14.87,
+        "cost_per_unit": 1.65,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QFIYU24T",
+          "Z5QEOGJ1W7",
+          "Z5QEOGQG6X",
+          "Z5A9DRY7AJ",
+          "Z5ASPRKXQF",
+          "Z5ASPUT194"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "109-Z5QEOGQG6X-416RE-0Z0L-WZ-AQ-05.7",
+        "campaign_id": "461336949378645",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 13,
+        "currency_icon": "CA$",
+        "cost_amount": 11.92,
+        "cost_per_unit": 0.92,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5AF8JPO2P",
+          "Z5S9F7REY1",
+          "Z5SZ2XF7E8",
+          "Z5SZ74LDAQ"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AF8JPO2P-91RE-0Z0L-AQ-WZ-2.07",
+        "campaign_id": "495382906735714",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "CA$",
+        "cost_amount": 2.39,
+        "cost_per_unit": 0.6,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QUZ-WQ-LI-436RE-4Z-LB"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ68E1EE-436RE-4Z-LD-7.4",
+        "campaign_id": "494179599003898",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "CA$",
+        "cost_amount": 4.07,
+        "cost_per_unit": 4.07,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-91RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ2XF7E8-91RE-4Z-LD-2.8",
+        "campaign_id": "498289509049811",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "CA$",
+        "cost_amount": 8.54,
+        "cost_per_unit": 2.14,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-91RE-0Z0L-LB-imx-45495306"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AF8JPO2P-91RE-0Z0L-HL-AQ-8.01",
+        "campaign_id": "417659581878429",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "CA$",
+        "cost_amount": 2.6,
+        "cost_per_unit": 1.3,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QFIYU24T"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5QFIYU24T-436RE-0Z0L-WZ-LD-05.7",
+        "campaign_id": "83021559495342",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 7,
+        "currency_icon": "CA$",
+        "cost_amount": 16.65,
+        "cost_per_unit": 2.38,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5AE4L7IRL",
+          "Z5ATFHRT0F"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AE4L7IRL-92RE-0Z0L-WZ-OD-7.47",
+        "campaign_id": "6076267814195",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "CA$",
+        "cost_amount": 21.87,
+        "cost_per_unit": 2.73,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ATFHRT0F",
+          "Z5AE4L7IRL",
+          "Z5S36PAH7L",
+          "Z5S36G672Q"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AE4L7IRL-92RE-0Z0L-WZ-LD-7.47",
+        "campaign_id": "68634082433551",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "CA$",
+        "cost_amount": 15.16,
+        "cost_per_unit": 1.52,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-98RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5S9F7REY1-98RE-4Z-RY-HL-OD-05.42",
+        "campaign_id": "68284773862930",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "CA$",
+        "cost_amount": 13.52,
+        "cost_per_unit": 2.7,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QFIYU24T"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5QFIYU24T-436RE-0Z0L-WZ-OD-05.7",
+        "campaign_id": "62710998425370",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "CA$",
+        "cost_amount": 21.46,
+        "cost_per_unit": 2.68,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-TJUZ-LO-416419RE-0Z0L-LNP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "109-Z5QEOGQG6X-416RE-0Z0L-DH",
+        "campaign_id": "99689638206923",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "CA$",
+        "cost_amount": 2.47,
+        "cost_per_unit": 1.24,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-91RE-0Z0L-LB-imx-45495306"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AF8JPO2P-91RE-0Z0L-LHL-OD-3.2",
+        "campaign_id": "99254038412116",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "CA$",
+        "cost_amount": 5.73,
+        "cost_per_unit": 1.91,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5AE4L7IRL"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AE4L7IRL-92RE-0Z0L-WZ-AQ-7.47",
+        "campaign_id": "92382202583378",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "CA$",
+        "cost_amount": 2.14,
+        "cost_per_unit": 1.07,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-96RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ74LDAQ-96RE-4Z-OD-05.08",
+        "campaign_id": "10951043711349",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "CA$",
+        "cost_amount": 11.32,
+        "cost_per_unit": 2.26,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-96RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ74LDAQ-96RE-4Z-JT-05.42",
+        "campaign_id": "11697148986256",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 9,
+        "currency_icon": "CA$",
+        "cost_amount": 16.93,
+        "cost_per_unit": 1.88,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5SZ2XF7E8"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AF8JPO2P-91RE-0Z0L-LD-7.47",
+        "campaign_id": "20608122576736",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 6,
+        "currency_icon": "CA$",
+        "cost_amount": 6.3,
+        "cost_per_unit": 1.05,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-QWAZ-WQ-91RE-4Z-LB-NMP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5SZ2XF7E8-91RE-4Z-AQ-7.47",
+        "campaign_id": "22018828757945",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "CA$",
+        "cost_amount": 7.76,
+        "cost_per_unit": 1.94,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "148-0-QWAZ-WQ-92RE-0Z0L-LB-NMP-RP"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5AE4L7IRL-92RE-0Z0L-DH-3.45",
+        "campaign_id": "70752185831336",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 12,
+        "currency_icon": "CA$",
+        "cost_amount": 10.27,
+        "cost_per_unit": 0.86,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ASPUT194"
+        ],
+        "origin": "归因",
+        "invoice_id": "3545052LFJB49",
+        "campaign_name": "Z5ASPUT194-495RE-0Z0L-WZ-LD-05.7",
+        "campaign_id": "76349401201506",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "CA$",
+        "cost_amount": 3.87,
+        "cost_per_unit": 1.29,
+        "other_allocation_fee": 0.0
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 33
+  }
+}

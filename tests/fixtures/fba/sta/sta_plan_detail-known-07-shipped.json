@@ -1,0 +1,88 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000305",
+    "responseTime": "2001-05-07T05:14:15.000",
+    "request_id": "00000000000000000000000000000000.0000000000305",
+    "response_time": "2001-05-07T05:14:15.000",
+    "data": {
+      "inboundPlanId": "wfaa00000a-0aa0-00aa-a000-0a00a00aaa19",
+      "planName": "",
+      "positionType": "2",
+      "gmtCreate": "2026-10-16 10:57",
+      "gmtModified": "2026-10-19 12:02",
+      "planCreateTime": "2026-10-16 10:42",
+      "planUpdateTime": "2026-10-18 12:44",
+      "status": "SHIPPED",
+      "shipmentList": [
+        {
+          "shipmentId": "sh0000a0a0-a00a-0aa0-a0aa-0000a00000b4",
+          "shipmentConfirmationId": "FBA00AAA000K",
+          "status": "SHIPPED",
+          "freightBillNumber": null,
+          "pickUpId": null
+        }
+      ],
+      "addressVO": {
+        "addressLine1": "aaaaaaa000 000aaa0#aaa0aaa000aav",
+        "addressLine2": "",
+        "city": "aaaaax",
+        "countryCode": "CN",
+        "countryName": "CN",
+        "stateOrProvinceCode": "Aaaaaaaaj",
+        "shipperName": "Aaaaa Ah",
+        "postalCode": "000001",
+        "email": "",
+        "phoneNumber": "00000000021"
+      },
+      "productList": [
+        {
+          "msku": "000-AA-00-4G",
+          "fnsku": "A000AAAA12",
+          "asin": "A0A0A0AAJS",
+          "parentAsin": "A0A0A0AAJS",
+          "productName": "000-AA-A0A0A0AAAZ",
+          "sku": "000-AA-00-1A",
+          "title": "AAAAAAA Aaaaaaaaaaaaaaa 00AA Aaaaaaa - 000+ Aaaaaa, Aaaaaaaaaa aäa Aaaaaaaaa AA 00 Aaaaaaa, 00 AA aäa AA Aaaaaaaaa 000 000a 000 000A 000 0000 0000 Aaaa 0000 0000 0000 0000 0000 0000 0000 0000 0025",
+          "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/000a0AA0+aA._AA15_.jpg",
+          "quantity": 200,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        },
+        {
+          "msku": "000-AA-000-0E-K",
+          "fnsku": "A0000AAAAD",
+          "asin": "A0AAAAAAT1",
+          "parentAsin": "A0AAAAAAT1",
+          "productName": "000-AA-A0AAAAAAC2",
+          "sku": "000-AA-000-0B-B",
+          "title": "000AA Aaaaaaaaaaaaaaa Aaaaaaa- 000+ Aaaaaa, Aaaaaaaaaa aäa AA 000 Aaaaaaaaaaaaaaa Aaaaaaa Aaaaaaaa, Aaaaaaaaaaaaaa 000 AA aäa AaaaAaa 0000 0000 0000 0000, Aaaa 0000 0000 0000, AaaaaaAaa 0000 0000 0003",
+          "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000a00a0000000a0a0a000a0a00a008.jpg",
+          "quantity": 1000,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        },
+        {
+          "msku": "000-AA-00-0E-V",
+          "fnsku": "A0000AAAAE",
+          "asin": "A0AAAAAA8B",
+          "parentAsin": "A0AAAAAA8B",
+          "productName": "000-AA-A0AAAAAA0X",
+          "sku": "000-AA-00-0B-C",
+          "title": "00AA Aaaaaaaaaaaaaaa Aaaaaaa- 000+ Aaaaaa Aaaaaaaaaa aäa AA 00 Aaaaaaa Aaaaaaaa aäa AA00 Aaaaaaaaaaaaaa 00 Aaaaaaa, 00 AA aäa AaaaaaAaa 000 000 0000 0000 Aaaa 0000 0000 0000 0000 0000 0000 0013",
+          "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/00000a0aaa000a000a0a0a000aaaa00g.jpg",
+          "quantity": 200,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        }
+      ]
+    }
+  }
+}

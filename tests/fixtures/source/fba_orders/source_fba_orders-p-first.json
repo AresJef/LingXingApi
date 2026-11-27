@@ -1,0 +1,53 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaOrders",
+  "response": {
+    "code": 0,
+    "data": [
+      {
+        "sku": "000-0-AAA-AA-00AA-0A0A-AA-ABM",
+        "currency": "USD",
+        "carrier": "AMZN_US",
+        "amazon_order_id": "000-0000000-0000039",
+        "shipment_id": "Aaa0AAa1n",
+        "shipment_item_id": "AaaA0a0AA00bO",
+        "amazon_order_item_id": "000000000000038",
+        "purchase_date": "2026-10-12T17:10:28+00:00",
+        "payments_date": "2026-10-20T17:54:34+00:00",
+        "shipment_date": "2026-10-20T17:54:34+00:00",
+        "reporting_date": "2026-10-20T20:54:41+00:00",
+        "estimated_arrival_date": "2026-10-26T03:00:00+00:00",
+        "product_name": "示例亚马逊商品 1",
+        "quantity_shipped": 1,
+        "item_price": "29.98",
+        "item_tax": "1.71",
+        "shipping_price": "0.00",
+        "shipping_tax": "0.00",
+        "gift_wrap_price": "0.00",
+        "gift_wrap_tax": "0.00",
+        "ship_service_level": "Standard",
+        "item_promotion_discount": "0.00",
+        "ship_promotion_discount": "0.00",
+        "tracking_number": "AAA000000000039",
+        "fulfillment_channel": "AFN",
+        "points_granted": "",
+        "hide_time": "2001-01-01 00:00:01",
+        "buyer_email": "",
+        "buyer_name": "",
+        "buyer_phone_number": "",
+        "recipient_name": "",
+        "ship_address_1": "",
+        "ship_city": "",
+        "ship_state": "",
+        "ship_postal_code": "",
+        "ship_country": "US",
+        "ship_phone_number": ""
+      }
+    ],
+    "total": 2,
+    "message": "操作成功",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "error_details": []
+  }
+}

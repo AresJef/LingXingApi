@@ -1,0 +1,31 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsCampaignInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "items": [
+          "Z5AXYZAOQX"
+        ],
+        "origin": "归因",
+        "invoice_id": "3256428P6JB49",
+        "campaign_name": "CD-852-ZL-WZ-囕遞-+SJ4-8.4  49.7.47/",
+        "campaign_id": "055490680179424",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 5.83,
+        "cost_per_unit": 2.92,
+        "other_allocation_fee": 0.0
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 150
+  }
+}

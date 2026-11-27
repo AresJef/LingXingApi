@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": {
+      "amount": 50225.0,
+      "address": null,
+      "invoice_id": "VQXOSDN7V-559",
+      "payment_method": "UNIFIED_BILLING",
+      "from_date": "2023-12-14",
+      "to_date": "2023-12-21",
+      "currency_icon": "JP¥",
+      "currency_code": "JPY",
+      "invoice_date": "2023-12-20"
+    },
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 0
+  }
+}

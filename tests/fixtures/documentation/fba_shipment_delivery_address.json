@@ -1,0 +1,21 @@
+{
+  "public_output": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "00000000000000000000000000000000.0000000000001",
+    "response_time": "2001-05-07 05:15:00",
+    "response_count": 1,
+    "total_count": 1,
+    "data": {
+      "country": "Aaaaab",
+      "state": "AC",
+      "city": "Aaaaaac",
+      "address": "00000 00 Aab",
+      "postcode": "A0A 0A1",
+      "receiver_name": "AAA1"
+    }
+  },
+  "id_example": 200001,
+  "owned_fields": 8
+}

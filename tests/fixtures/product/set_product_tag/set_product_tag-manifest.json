@@ -1,0 +1,310 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.SetProductTag",
+  "source_sha256": "689ecac2911d1ac22980f147cd9c32ec2ed44380b35058989585c59faf366e05",
+  "checks": {
+    "all_write_pairs_and_three_sku_readbacks": {
+      "status": "proved"
+    },
+    "restoration_and_definitions": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "vendor-maximum-boundaries",
+    "invalid-live-mutations"
+  ],
+  "samples": [
+    {
+      "label": "set-1x1",
+      "request": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-1x1]",
+      "fixture": "set_product_tag-set-1x1.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    },
+    {
+      "label": "set-1x2",
+      "request": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-1x2]",
+      "fixture": "set_product_tag-set-1x2.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    },
+    {
+      "label": "set-2x1",
+      "request": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签A"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-2x1]",
+      "fixture": "set_product_tag-set-2x1.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    },
+    {
+      "label": "set-mixed",
+      "request": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-3",
+            "label_list": [
+              "示例标签C"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-mixed]",
+      "fixture": "set_product_tag-set-mixed.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    },
+    {
+      "label": "set-3x3",
+      "request": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-3",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-3x3]",
+      "fixture": "set_product_tag-set-3x3.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    },
+    {
+      "label": "set-type2-p1",
+      "request": {
+        "type": 2,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签B",
+              "示例标签C"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "SetProductTag[set-type2-p1]",
+      "fixture": "set_product_tag-set-type2-p1.json",
+      "sha256": "d83684e35a562bd08a6c0d0d0e98fc1b2f36149e4ce725c5dff645276c3a6389"
+    }
+  ],
+  "targets": [
+    {
+      "label": "set-1x1",
+      "arguments": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "set-1x2",
+      "arguments": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "set-2x1",
+      "arguments": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签A"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "set-mixed",
+      "arguments": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-3",
+            "label_list": [
+              "示例标签C"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "set-3x3",
+      "arguments": {
+        "type": 1,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-2",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          },
+          {
+            "sku": "SDK-DEMO-SKU-3",
+            "label_list": [
+              "示例标签A",
+              "示例标签B",
+              "示例标签C"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "set-type2-p1",
+      "arguments": {
+        "type": 2,
+        "detail_list": [
+          {
+            "sku": "SDK-DEMO-SKU-1",
+            "label_list": [
+              "示例标签B",
+              "示例标签C"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_cases": 6,
+    "wire_null": 6
+  },
+  "diagnostics": [],
+  "source_business_attempts": 87,
+  "imported_read_count": 6
+}

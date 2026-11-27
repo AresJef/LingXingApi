@@ -1,0 +1,55 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EnableProducts",
+  "source_sha256": "89b60f700c339ba9c569307611479f3bfc81d8bcf24e485c898763f110a803ae",
+  "checks": {
+    "independent_private_status_readback": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-online-requests",
+    "publication-of-original-request-or-readback"
+  ],
+  "samples": [
+    {
+      "label": "single",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EnableProducts[single]",
+      "fixture": "enable_products-single.json",
+      "sha256": "e2a68353eda1bf8293972f532e0a2a87b3a46bddae8cc10221a9e214ccf75952"
+    },
+    {
+      "label": "batch",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EnableProducts[batch]",
+      "fixture": "enable_products-batch.json",
+      "sha256": "e2a68353eda1bf8293972f532e0a2a87b3a46bddae8cc10221a9e214ccf75952"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single",
+      "arguments": {}
+    },
+    {
+      "label": "batch",
+      "arguments": {}
+    }
+  ],
+  "coverage": {
+    "single": 1,
+    "batch": 1,
+    "response_only": true
+  },
+  "diagnostics": [],
+  "source_business_attempts": 2,
+  "imported_read_count": 0
+}

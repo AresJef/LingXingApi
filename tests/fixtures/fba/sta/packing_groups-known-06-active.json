@@ -1,0 +1,17 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PackingGroups",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000734",
+    "responseTime": "2001-05-07T05:14:59.000",
+    "request_id": "00000000000000000000000000000000.0000000000734",
+    "response_time": "2001-05-07T05:14:59.000",
+    "data": {
+      "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "packingGroupList": []
+    }
+  }
+}

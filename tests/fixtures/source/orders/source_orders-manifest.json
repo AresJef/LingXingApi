@@ -1,0 +1,384 @@
+{
+  "samples": [
+    {
+      "label": "01-baseline",
+      "fixture": "source_orders-01-baseline.json",
+      "sha256": "f390693e926e292a0e0d377fee9c4ffb29e7c0dcdb604ca10eb9d1f91f5c5f14",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "02-find-nonempty",
+      "fixture": "source_orders-02-find-nonempty.json",
+      "sha256": "74ed570616a3486c3d902f71e6c0bfd8971127c10faafd864bf1fdb85b8744e5",
+      "arguments": {
+        "sid": 91002,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 91002,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "03-find-nonempty",
+      "fixture": "source_orders-03-find-nonempty.json",
+      "sha256": "e99c010bf97ce41805d776f386e59136958616d4d8765247495aa86f8f22b4a5",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "04-explicit-date-type-1",
+      "fixture": "source_orders-04-explicit-date-type-1.json",
+      "sha256": "e99c010bf97ce41805d776f386e59136958616d4d8765247495aa86f8f22b4a5",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "05-date-type-2",
+      "fixture": "source_orders-05-date-type-2.json",
+      "sha256": "7e0507668e57d0434a4feb8be5956413c2b47c63557a4d4e888d15beaa2c1382",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 2,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 2,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "06-second-page",
+      "fixture": "source_orders-06-second-page.json",
+      "sha256": "4dcd81f38cc83687cede221b4c637556ffb0539cf996e37443cdd750a580aba5",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 2,
+        "offset": 2
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "offset": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "07-one-row-overlap",
+      "fixture": "source_orders-07-one-row-overlap.json",
+      "sha256": "a08bc16804571a16203f7bf7a7f9d8ab65d8638646d06f9c572fb441fbd8ae24",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 1,
+        "offset": 1
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 1,
+        "offset": 1,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "08-past-end-page",
+      "fixture": "source_orders-08-past-end-page.json",
+      "sha256": "086dc4b570cd84bedb872440b0749d393a181681c5de0521541d4d3acd9c54c6",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 2,
+        "offset": 100000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "offset": 100000,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "09-upper-half",
+      "fixture": "source_orders-09-upper-half.json",
+      "sha256": "36b33ba3656ae56405476e8cdb7265feca414cd4655694c66541b55a52bfe738",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-13",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-13",
+        "length": 8,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "10-adjacent-day",
+      "fixture": "source_orders-10-adjacent-day.json",
+      "sha256": "7475fe41f5f483a646c9a97a68edfec462ca0c7e4cdb9cc6cb052598308852a3",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-13",
+        "end_date": "2026-10-14",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-14",
+        "length": 8,
+        "sid": 91001,
+        "start_date": "2026-10-13"
+      }
+    },
+    {
+      "label": "11-zero-length",
+      "fixture": "source_orders-11-zero-length.json",
+      "sha256": "086dc4b570cd84bedb872440b0749d393a181681c5de0521541d4d3acd9c54c6",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "12-unknown-type",
+      "fixture": "source_orders-12-unknown-type.json",
+      "sha256": "29bf80b5527e2ed2f95b18eff8fff0599844a97f69189c157c66fb8d6c35fff3",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 3,
+        "length": 2
+      },
+      "request": {
+        "date_type": 3,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "13-zero-type",
+      "fixture": "source_orders-13-zero-type.json",
+      "sha256": "29bf80b5527e2ed2f95b18eff8fff0599844a97f69189c157c66fb8d6c35fff3",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 0,
+        "length": 2
+      },
+      "request": {
+        "date_type": 0,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "14-equal-window",
+      "fixture": "source_orders-14-equal-window.json",
+      "sha256": "f390693e926e292a0e0d377fee9c4ffb29e7c0dcdb604ca10eb9d1f91f5c5f14",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-12",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-12",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "15-reverse-window",
+      "fixture": "source_orders-15-reverse-window.json",
+      "sha256": "f390693e926e292a0e0d377fee9c4ffb29e7c0dcdb604ca10eb9d1f91f5c5f14",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-11",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-11",
+        "length": 2,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "16-no-optional-fields",
+      "fixture": "source_orders-16-no-optional-fields.json",
+      "sha256": "36b33ba3656ae56405476e8cdb7265feca414cd4655694c66541b55a52bfe738",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-13"
+      },
+      "request": {
+        "end_date": "2026-10-13",
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "17-default-explicit",
+      "fixture": "source_orders-17-default-explicit.json",
+      "sha256": "36b33ba3656ae56405476e8cdb7265feca414cd4655694c66541b55a52bfe738",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-13",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-13",
+        "length": 1000,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "18-length-above-default",
+      "fixture": "source_orders-18-length-above-default.json",
+      "sha256": "36b33ba3656ae56405476e8cdb7265feca414cd4655694c66541b55a52bfe738",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-13",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1001
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-13",
+        "length": 1001,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "19-unknown-shop",
+      "fixture": "source_orders-19-unknown-shop.json",
+      "sha256": "f390693e926e292a0e0d377fee9c4ffb29e7c0dcdb604ca10eb9d1f91f5c5f14",
+      "arguments": {
+        "sid": 0,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 0,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "20-stable-repeat",
+      "fixture": "source_orders-20-stable-repeat.json",
+      "sha256": "e99c010bf97ce41805d776f386e59136958616d4d8765247495aa86f8f22b4a5",
+      "arguments": {
+        "sid": 91001,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "date_type": 1,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-10-19",
+        "length": 2,
+        "offset": 0,
+        "sid": 91001,
+        "start_date": "2026-10-12"
+      }
+    }
+  ]
+}

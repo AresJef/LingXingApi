@@ -1,4 +1,8 @@
 """四项只读Basic真实fixture、完整契约与当前API文档示例。"""
+
+from __future__ import annotations
+
+from pydantic import BaseModel
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -11,7 +15,7 @@ from documentation_contract import validate_documentation, validate_field_exampl
 FIXTURES = Path(__file__).with_name("fixtures") / "basic"
 
 
-def _fixture(stem, model):
+def _fixture(stem: str, model: type[BaseModel]) -> tuple[dict[str, object], schema.Sellers]:
     path = FIXTURES / (stem + ".json")
     if path.is_symlink() or not path.is_file():
         raise ContractError("input_error", [f"{model.__name__} fixture不存在或不是普通文件：{path}"])
@@ -28,7 +32,7 @@ def _fixture(stem, model):
     return raw, parsed
 
 
-def test_sellers_fixture_contract():
+def test_sellers_fixture_contract() -> None:
     raw, parsed = _fixture("sellers", schema.Sellers)
     for wire, seller in zip(raw["data"], parsed.data, strict=True):
         assert seller.seller_name == wire["name"]
@@ -37,7 +41,7 @@ def test_sellers_fixture_contract():
     validate_documentation(BasicAPI.Sellers, schema.Sellers)
 
 
-def test_concept_sellers_fixture_contract():
+def test_concept_sellers_fixture_contract() -> None:
     raw, parsed = _fixture("concept_sellers", schema.ConceptSellers)
     for wire, seller in zip(raw["data"], parsed.data, strict=True):
         assert seller.cmid == wire["mid"] and type(seller.cmid) is int
@@ -48,7 +52,7 @@ def test_concept_sellers_fixture_contract():
     validate_documentation(BasicAPI.ConceptSellers, schema.ConceptSellers)
 
 
-def test_accounts_fixture_contract():
+def test_accounts_fixture_contract() -> None:
     raw, parsed = _fixture("accounts", schema.Accounts)
     for wire, account in zip(raw["data"], parsed.data, strict=True):
         assert account.parent_id == wire["zid"] and type(account.parent_id) is int
@@ -63,13 +67,14 @@ def test_accounts_fixture_contract():
     assert shown["data"][0]["role"] == "运营" and shown["data"][0]["login_count"] == 0
 
 
-def test_exchange_rates_fixture_contract():
+def test_exchange_rates_fixture_contract() -> None:
     raw, parsed = _fixture("exchange_rates", schema.ExchangeRates)
     for wire, rate in zip(raw["data"], parsed.data, strict=True):
         expected = wire["date"] + "-01" if len(wire["date"]) == 7 else wire["date"]
         assert rate.date == date.fromisoformat(expected).isoformat()
         assert rate.currency == wire["name"] and rate.currency_code == wire["code"]
-        assert rate.currency_icon == wire["icon"]
+        assert rate.currency_symbol == wire["icon"]
+        assert "currency_icon" not in rate.model_dump()
         assert type(rate.boc_rate) is float and rate.boc_rate == float(wire["rate_org"])
         assert type(rate.user_rate) is float and rate.user_rate == float(wire["my_rate"])
         assert rate.update_time == wire["update_time"]

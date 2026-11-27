@@ -1,0 +1,5854 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.LedgerValuation",
+  "source_sha256": "add8beddf089320fbeb6e85bf4c9156f18aa5fd81d27608058ecb3655af0bfdb",
+  "checks": {
+    "october-opening/size": {
+      "status": "proved"
+    },
+    "october-opening/shop_names": {
+      "status": "proved"
+    },
+    "october-opening/wh_names": {
+      "status": "proved"
+    },
+    "october-opening/mskus": {
+      "status": "proved"
+    },
+    "october-opening/skus": {
+      "status": "proved"
+    },
+    "october-opening/business_numbers": {
+      "status": "proved"
+    },
+    "october-opening/origin_accounts": {
+      "status": "proved"
+    },
+    "october-opening/business_types": {
+      "status": "proved"
+    },
+    "october-opening/disposition_types": {
+      "status": "proved"
+    },
+    "october-opening/dates": {
+      "status": "proved"
+    },
+    "october-receipts/size": {
+      "status": "proved"
+    },
+    "october-receipts/shop_names": {
+      "status": "proved"
+    },
+    "october-receipts/wh_names": {
+      "status": "proved"
+    },
+    "october-receipts/mskus": {
+      "status": "proved"
+    },
+    "october-receipts/skus": {
+      "status": "proved"
+    },
+    "october-receipts/business_numbers": {
+      "status": "proved"
+    },
+    "october-receipts/origin_accounts": {
+      "status": "proved"
+    },
+    "october-receipts/business_types": {
+      "status": "proved"
+    },
+    "october-receipts/disposition_types": {
+      "status": "proved"
+    },
+    "october-receipts/dates": {
+      "status": "proved"
+    },
+    "october-sales-returns/size": {
+      "status": "proved"
+    },
+    "october-sales-returns/shop_names": {
+      "status": "proved"
+    },
+    "october-sales-returns/wh_names": {
+      "status": "proved"
+    },
+    "october-sales-returns/mskus": {
+      "status": "proved"
+    },
+    "october-sales-returns/skus": {
+      "status": "proved"
+    },
+    "october-sales-returns/business_numbers": {
+      "status": "proved"
+    },
+    "october-sales-returns/origin_accounts": {
+      "status": "proved"
+    },
+    "october-sales-returns/business_types": {
+      "status": "proved"
+    },
+    "october-sales-returns/disposition_types": {
+      "status": "proved"
+    },
+    "october-sales-returns/dates": {
+      "status": "proved"
+    },
+    "october-adjustments/size": {
+      "status": "proved"
+    },
+    "october-adjustments/shop_names": {
+      "status": "proved"
+    },
+    "october-adjustments/wh_names": {
+      "status": "proved"
+    },
+    "october-adjustments/mskus": {
+      "status": "proved"
+    },
+    "october-adjustments/skus": {
+      "status": "proved"
+    },
+    "october-adjustments/business_numbers": {
+      "status": "proved"
+    },
+    "october-adjustments/origin_accounts": {
+      "status": "proved"
+    },
+    "october-adjustments/business_types": {
+      "status": "proved"
+    },
+    "october-adjustments/disposition_types": {
+      "status": "proved"
+    },
+    "october-adjustments/dates": {
+      "status": "proved"
+    },
+    "october-removals/size": {
+      "status": "proved"
+    },
+    "october-removals/shop_names": {
+      "status": "proved"
+    },
+    "october-removals/wh_names": {
+      "status": "proved"
+    },
+    "october-removals/mskus": {
+      "status": "proved"
+    },
+    "october-removals/skus": {
+      "status": "proved"
+    },
+    "october-removals/business_numbers": {
+      "status": "proved"
+    },
+    "october-removals/origin_accounts": {
+      "status": "proved"
+    },
+    "october-removals/business_types": {
+      "status": "proved"
+    },
+    "october-removals/disposition_types": {
+      "status": "proved"
+    },
+    "october-removals/dates": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/size": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/shop_names": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/wh_names": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/mskus": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/skus": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/business_numbers": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/origin_accounts": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/business_types": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/disposition_types": {
+      "status": "proved"
+    },
+    "october-settlement-sales-returns/dates": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/size": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/shop_names": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/wh_names": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/mskus": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/skus": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/business_numbers": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/origin_accounts": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/business_types": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/disposition_types": {
+      "status": "proved"
+    },
+    "reference-short-alltypes/dates": {
+      "status": "proved"
+    },
+    "reference-month-sales/size": {
+      "status": "proved"
+    },
+    "reference-month-sales/shop_names": {
+      "status": "proved"
+    },
+    "reference-month-sales/wh_names": {
+      "status": "proved"
+    },
+    "reference-month-sales/mskus": {
+      "status": "proved"
+    },
+    "reference-month-sales/skus": {
+      "status": "proved"
+    },
+    "reference-month-sales/business_numbers": {
+      "status": "proved"
+    },
+    "reference-month-sales/origin_accounts": {
+      "status": "proved"
+    },
+    "reference-month-sales/business_types": {
+      "status": "proved"
+    },
+    "reference-month-sales/disposition_types": {
+      "status": "proved"
+    },
+    "reference-month-sales/dates": {
+      "status": "proved"
+    },
+    "reference-short-settlement/size": {
+      "status": "proved"
+    },
+    "reference-short-settlement/shop_names": {
+      "status": "proved"
+    },
+    "reference-short-settlement/wh_names": {
+      "status": "proved"
+    },
+    "reference-short-settlement/mskus": {
+      "status": "proved"
+    },
+    "reference-short-settlement/skus": {
+      "status": "proved"
+    },
+    "reference-short-settlement/business_numbers": {
+      "status": "proved"
+    },
+    "reference-short-settlement/origin_accounts": {
+      "status": "proved"
+    },
+    "reference-short-settlement/business_types": {
+      "status": "proved"
+    },
+    "reference-short-settlement/disposition_types": {
+      "status": "proved"
+    },
+    "reference-short-settlement/dates": {
+      "status": "proved"
+    },
+    "seller_names-scalar/size": {
+      "status": "proved"
+    },
+    "seller_names-scalar/shop_names": {
+      "status": "proved"
+    },
+    "seller_names-scalar/wh_names": {
+      "status": "proved"
+    },
+    "seller_names-scalar/mskus": {
+      "status": "proved"
+    },
+    "seller_names-scalar/skus": {
+      "status": "proved"
+    },
+    "seller_names-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "seller_names-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "seller_names-scalar/business_types": {
+      "status": "proved"
+    },
+    "seller_names-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "seller_names-scalar/dates": {
+      "status": "proved"
+    },
+    "mskus-scalar/size": {
+      "status": "proved"
+    },
+    "mskus-scalar/shop_names": {
+      "status": "proved"
+    },
+    "mskus-scalar/wh_names": {
+      "status": "proved"
+    },
+    "mskus-scalar/mskus": {
+      "status": "proved"
+    },
+    "mskus-scalar/skus": {
+      "status": "proved"
+    },
+    "mskus-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "mskus-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "mskus-scalar/business_types": {
+      "status": "proved"
+    },
+    "mskus-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "mskus-scalar/dates": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/size": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/shop_names": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/wh_names": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/mskus": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/skus": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/business_types": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/dates": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/size": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/shop_names": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/wh_names": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/mskus": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/skus": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/business_numbers": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/origin_accounts": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/business_types": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/disposition_types": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/dates": {
+      "status": "proved"
+    },
+    "lskus-scalar/size": {
+      "status": "proved"
+    },
+    "lskus-scalar/shop_names": {
+      "status": "proved"
+    },
+    "lskus-scalar/wh_names": {
+      "status": "proved"
+    },
+    "lskus-scalar/mskus": {
+      "status": "proved"
+    },
+    "lskus-scalar/skus": {
+      "status": "proved"
+    },
+    "lskus-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "lskus-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "lskus-scalar/business_types": {
+      "status": "proved"
+    },
+    "lskus-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "lskus-scalar/dates": {
+      "status": "proved"
+    },
+    "lskus-multi/size": {
+      "status": "proved"
+    },
+    "lskus-multi/shop_names": {
+      "status": "proved"
+    },
+    "lskus-multi/wh_names": {
+      "status": "proved"
+    },
+    "lskus-multi/mskus": {
+      "status": "proved"
+    },
+    "lskus-multi/skus": {
+      "status": "proved"
+    },
+    "lskus-multi/business_numbers": {
+      "status": "proved"
+    },
+    "lskus-multi/origin_accounts": {
+      "status": "proved"
+    },
+    "lskus-multi/business_types": {
+      "status": "proved"
+    },
+    "lskus-multi/disposition_types": {
+      "status": "proved"
+    },
+    "lskus-multi/dates": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/size": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/shop_names": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/wh_names": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/mskus": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/skus": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/business_types": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/dates": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/size": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/shop_names": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/wh_names": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/mskus": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/skus": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/business_numbers": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/origin_accounts": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/business_types": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/disposition_types": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/dates": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/size": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/shop_names": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/wh_names": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/mskus": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/skus": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/business_types": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/dates": {
+      "status": "proved"
+    },
+    "source_numbers-multi/size": {
+      "status": "proved"
+    },
+    "source_numbers-multi/shop_names": {
+      "status": "proved"
+    },
+    "source_numbers-multi/wh_names": {
+      "status": "proved"
+    },
+    "source_numbers-multi/mskus": {
+      "status": "proved"
+    },
+    "source_numbers-multi/skus": {
+      "status": "proved"
+    },
+    "source_numbers-multi/business_numbers": {
+      "status": "proved"
+    },
+    "source_numbers-multi/origin_accounts": {
+      "status": "proved"
+    },
+    "source_numbers-multi/business_types": {
+      "status": "proved"
+    },
+    "source_numbers-multi/disposition_types": {
+      "status": "proved"
+    },
+    "source_numbers-multi/dates": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/size": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/shop_names": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/wh_names": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/mskus": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/skus": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/business_numbers": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/origin_accounts": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/business_types": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/disposition_types": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/dates": {
+      "status": "proved"
+    },
+    "transaction-types-multi/size": {
+      "status": "proved"
+    },
+    "transaction-types-multi/shop_names": {
+      "status": "proved"
+    },
+    "transaction-types-multi/wh_names": {
+      "status": "proved"
+    },
+    "transaction-types-multi/mskus": {
+      "status": "proved"
+    },
+    "transaction-types-multi/skus": {
+      "status": "proved"
+    },
+    "transaction-types-multi/business_numbers": {
+      "status": "proved"
+    },
+    "transaction-types-multi/origin_accounts": {
+      "status": "proved"
+    },
+    "transaction-types-multi/business_types": {
+      "status": "proved"
+    },
+    "transaction-types-multi/disposition_types": {
+      "status": "proved"
+    },
+    "transaction-types-multi/dates": {
+      "status": "proved"
+    },
+    "dispositions-1/size": {
+      "status": "proved"
+    },
+    "dispositions-1/shop_names": {
+      "status": "proved"
+    },
+    "dispositions-1/wh_names": {
+      "status": "proved"
+    },
+    "dispositions-1/mskus": {
+      "status": "proved"
+    },
+    "dispositions-1/skus": {
+      "status": "proved"
+    },
+    "dispositions-1/business_numbers": {
+      "status": "proved"
+    },
+    "dispositions-1/origin_accounts": {
+      "status": "proved"
+    },
+    "dispositions-1/business_types": {
+      "status": "proved"
+    },
+    "dispositions-1/disposition_types": {
+      "status": "proved"
+    },
+    "dispositions-1/dates": {
+      "status": "proved"
+    },
+    "dispositions-2/size": {
+      "status": "proved"
+    },
+    "dispositions-2/shop_names": {
+      "status": "proved"
+    },
+    "dispositions-2/wh_names": {
+      "status": "proved"
+    },
+    "dispositions-2/mskus": {
+      "status": "proved"
+    },
+    "dispositions-2/skus": {
+      "status": "proved"
+    },
+    "dispositions-2/business_numbers": {
+      "status": "proved"
+    },
+    "dispositions-2/origin_accounts": {
+      "status": "proved"
+    },
+    "dispositions-2/business_types": {
+      "status": "proved"
+    },
+    "dispositions-2/disposition_types": {
+      "status": "proved"
+    },
+    "dispositions-2/dates": {
+      "status": "proved"
+    },
+    "dispositions-3/size": {
+      "status": "proved"
+    },
+    "dispositions-3/shop_names": {
+      "status": "proved"
+    },
+    "dispositions-3/wh_names": {
+      "status": "proved"
+    },
+    "dispositions-3/mskus": {
+      "status": "proved"
+    },
+    "dispositions-3/skus": {
+      "status": "proved"
+    },
+    "dispositions-3/business_numbers": {
+      "status": "proved"
+    },
+    "dispositions-3/origin_accounts": {
+      "status": "proved"
+    },
+    "dispositions-3/business_types": {
+      "status": "proved"
+    },
+    "dispositions-3/disposition_types": {
+      "status": "proved"
+    },
+    "dispositions-3/dates": {
+      "status": "proved"
+    },
+    "dispositions-2-3/size": {
+      "status": "proved"
+    },
+    "dispositions-2-3/shop_names": {
+      "status": "proved"
+    },
+    "dispositions-2-3/wh_names": {
+      "status": "proved"
+    },
+    "dispositions-2-3/mskus": {
+      "status": "proved"
+    },
+    "dispositions-2-3/skus": {
+      "status": "proved"
+    },
+    "dispositions-2-3/business_numbers": {
+      "status": "proved"
+    },
+    "dispositions-2-3/origin_accounts": {
+      "status": "proved"
+    },
+    "dispositions-2-3/business_types": {
+      "status": "proved"
+    },
+    "dispositions-2-3/disposition_types": {
+      "status": "proved"
+    },
+    "dispositions-2-3/dates": {
+      "status": "proved"
+    },
+    "all-filters-intersection/size": {
+      "status": "proved"
+    },
+    "all-filters-intersection/shop_names": {
+      "status": "proved"
+    },
+    "all-filters-intersection/wh_names": {
+      "status": "proved"
+    },
+    "all-filters-intersection/mskus": {
+      "status": "proved"
+    },
+    "all-filters-intersection/skus": {
+      "status": "proved"
+    },
+    "all-filters-intersection/business_numbers": {
+      "status": "proved"
+    },
+    "all-filters-intersection/origin_accounts": {
+      "status": "proved"
+    },
+    "all-filters-intersection/business_types": {
+      "status": "proved"
+    },
+    "all-filters-intersection/disposition_types": {
+      "status": "proved"
+    },
+    "all-filters-intersection/dates": {
+      "status": "proved"
+    },
+    "date-type-wire-01/size": {
+      "status": "proved"
+    },
+    "date-type-wire-01/shop_names": {
+      "status": "proved"
+    },
+    "date-type-wire-01/wh_names": {
+      "status": "proved"
+    },
+    "date-type-wire-01/mskus": {
+      "status": "proved"
+    },
+    "date-type-wire-01/skus": {
+      "status": "proved"
+    },
+    "date-type-wire-01/business_numbers": {
+      "status": "proved"
+    },
+    "date-type-wire-01/origin_accounts": {
+      "status": "proved"
+    },
+    "date-type-wire-01/business_types": {
+      "status": "proved"
+    },
+    "date-type-wire-01/disposition_types": {
+      "status": "proved"
+    },
+    "date-type-wire-01/dates": {
+      "status": "proved"
+    },
+    "single-day-12/size": {
+      "status": "proved"
+    },
+    "single-day-12/shop_names": {
+      "status": "proved"
+    },
+    "single-day-12/wh_names": {
+      "status": "proved"
+    },
+    "single-day-12/mskus": {
+      "status": "proved"
+    },
+    "single-day-12/skus": {
+      "status": "proved"
+    },
+    "single-day-12/business_numbers": {
+      "status": "proved"
+    },
+    "single-day-12/origin_accounts": {
+      "status": "proved"
+    },
+    "single-day-12/business_types": {
+      "status": "proved"
+    },
+    "single-day-12/disposition_types": {
+      "status": "proved"
+    },
+    "single-day-12/dates": {
+      "status": "proved"
+    },
+    "single-day-15/size": {
+      "status": "proved"
+    },
+    "single-day-15/shop_names": {
+      "status": "proved"
+    },
+    "single-day-15/wh_names": {
+      "status": "proved"
+    },
+    "single-day-15/mskus": {
+      "status": "proved"
+    },
+    "single-day-15/skus": {
+      "status": "proved"
+    },
+    "single-day-15/business_numbers": {
+      "status": "proved"
+    },
+    "single-day-15/origin_accounts": {
+      "status": "proved"
+    },
+    "single-day-15/business_types": {
+      "status": "proved"
+    },
+    "single-day-15/disposition_types": {
+      "status": "proved"
+    },
+    "single-day-15/dates": {
+      "status": "proved"
+    },
+    "paging-o0-n10/size": {
+      "status": "proved"
+    },
+    "paging-o0-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o0-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o0-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o0-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o0-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o0-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o0-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o0-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o0-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o10-n10/size": {
+      "status": "proved"
+    },
+    "paging-o10-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o10-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o10-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o10-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o10-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o10-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o10-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o10-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o10-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o20-n10/size": {
+      "status": "proved"
+    },
+    "paging-o20-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o20-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o20-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o20-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o20-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o20-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o20-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o20-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o20-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o30-n10/size": {
+      "status": "proved"
+    },
+    "paging-o30-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o30-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o30-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o30-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o30-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o30-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o30-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o30-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o30-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o40-n10/size": {
+      "status": "proved"
+    },
+    "paging-o40-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o40-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o40-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o40-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o40-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o40-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o40-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o40-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o40-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o50-n10/size": {
+      "status": "proved"
+    },
+    "paging-o50-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o50-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o50-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o50-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o50-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o50-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o50-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o50-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o50-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o60-n10/size": {
+      "status": "proved"
+    },
+    "paging-o60-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o60-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o60-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o60-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o60-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o60-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o60-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o60-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o60-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o1-n10/size": {
+      "status": "proved"
+    },
+    "paging-o1-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o1-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o1-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o1-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o1-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o1-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o1-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o1-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o1-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o9-n10/size": {
+      "status": "proved"
+    },
+    "paging-o9-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o9-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o9-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o9-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o9-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o9-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o9-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o9-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o9-n10/dates": {
+      "status": "proved"
+    },
+    "paging-o11-n10/size": {
+      "status": "proved"
+    },
+    "paging-o11-n10/shop_names": {
+      "status": "proved"
+    },
+    "paging-o11-n10/wh_names": {
+      "status": "proved"
+    },
+    "paging-o11-n10/mskus": {
+      "status": "proved"
+    },
+    "paging-o11-n10/skus": {
+      "status": "proved"
+    },
+    "paging-o11-n10/business_numbers": {
+      "status": "proved"
+    },
+    "paging-o11-n10/origin_accounts": {
+      "status": "proved"
+    },
+    "paging-o11-n10/business_types": {
+      "status": "proved"
+    },
+    "paging-o11-n10/disposition_types": {
+      "status": "proved"
+    },
+    "paging-o11-n10/dates": {
+      "status": "proved"
+    },
+    "default-both/size": {
+      "status": "proved"
+    },
+    "default-both/shop_names": {
+      "status": "proved"
+    },
+    "default-both/wh_names": {
+      "status": "proved"
+    },
+    "default-both/mskus": {
+      "status": "proved"
+    },
+    "default-both/skus": {
+      "status": "proved"
+    },
+    "default-both/business_numbers": {
+      "status": "proved"
+    },
+    "default-both/origin_accounts": {
+      "status": "proved"
+    },
+    "default-both/business_types": {
+      "status": "proved"
+    },
+    "default-both/disposition_types": {
+      "status": "proved"
+    },
+    "default-both/dates": {
+      "status": "proved"
+    },
+    "default-offset/size": {
+      "status": "proved"
+    },
+    "default-offset/shop_names": {
+      "status": "proved"
+    },
+    "default-offset/wh_names": {
+      "status": "proved"
+    },
+    "default-offset/mskus": {
+      "status": "proved"
+    },
+    "default-offset/skus": {
+      "status": "proved"
+    },
+    "default-offset/business_numbers": {
+      "status": "proved"
+    },
+    "default-offset/origin_accounts": {
+      "status": "proved"
+    },
+    "default-offset/business_types": {
+      "status": "proved"
+    },
+    "default-offset/disposition_types": {
+      "status": "proved"
+    },
+    "default-offset/dates": {
+      "status": "proved"
+    },
+    "default-length/size": {
+      "status": "proved"
+    },
+    "default-length/shop_names": {
+      "status": "proved"
+    },
+    "default-length/wh_names": {
+      "status": "proved"
+    },
+    "default-length/mskus": {
+      "status": "proved"
+    },
+    "default-length/skus": {
+      "status": "proved"
+    },
+    "default-length/business_numbers": {
+      "status": "proved"
+    },
+    "default-length/origin_accounts": {
+      "status": "proved"
+    },
+    "default-length/business_types": {
+      "status": "proved"
+    },
+    "default-length/disposition_types": {
+      "status": "proved"
+    },
+    "default-length/dates": {
+      "status": "proved"
+    },
+    "none-optional-filters/size": {
+      "status": "proved"
+    },
+    "none-optional-filters/shop_names": {
+      "status": "proved"
+    },
+    "none-optional-filters/wh_names": {
+      "status": "proved"
+    },
+    "none-optional-filters/mskus": {
+      "status": "proved"
+    },
+    "none-optional-filters/skus": {
+      "status": "proved"
+    },
+    "none-optional-filters/business_numbers": {
+      "status": "proved"
+    },
+    "none-optional-filters/origin_accounts": {
+      "status": "proved"
+    },
+    "none-optional-filters/business_types": {
+      "status": "proved"
+    },
+    "none-optional-filters/disposition_types": {
+      "status": "proved"
+    },
+    "none-optional-filters/dates": {
+      "status": "proved"
+    },
+    "empty-string-arrays/size": {
+      "status": "proved"
+    },
+    "empty-string-arrays/shop_names": {
+      "status": "proved"
+    },
+    "empty-string-arrays/wh_names": {
+      "status": "proved"
+    },
+    "empty-string-arrays/mskus": {
+      "status": "proved"
+    },
+    "empty-string-arrays/skus": {
+      "status": "proved"
+    },
+    "empty-string-arrays/business_numbers": {
+      "status": "proved"
+    },
+    "empty-string-arrays/origin_accounts": {
+      "status": "proved"
+    },
+    "empty-string-arrays/business_types": {
+      "status": "proved"
+    },
+    "empty-string-arrays/disposition_types": {
+      "status": "proved"
+    },
+    "empty-string-arrays/dates": {
+      "status": "proved"
+    },
+    "reference-reread/size": {
+      "status": "proved"
+    },
+    "reference-reread/shop_names": {
+      "status": "proved"
+    },
+    "reference-reread/wh_names": {
+      "status": "proved"
+    },
+    "reference-reread/mskus": {
+      "status": "proved"
+    },
+    "reference-reread/skus": {
+      "status": "proved"
+    },
+    "reference-reread/business_numbers": {
+      "status": "proved"
+    },
+    "reference-reread/origin_accounts": {
+      "status": "proved"
+    },
+    "reference-reread/business_types": {
+      "status": "proved"
+    },
+    "reference-reread/disposition_types": {
+      "status": "proved"
+    },
+    "reference-reread/dates": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/size": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/shop_names": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/wh_names": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/mskus": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/skus": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/business_numbers": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/origin_accounts": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/business_types": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/disposition_types": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/dates": {
+      "status": "proved"
+    },
+    "intransit-positive/size": {
+      "status": "proved"
+    },
+    "intransit-positive/shop_names": {
+      "status": "proved"
+    },
+    "intransit-positive/wh_names": {
+      "status": "proved"
+    },
+    "intransit-positive/mskus": {
+      "status": "proved"
+    },
+    "intransit-positive/skus": {
+      "status": "proved"
+    },
+    "intransit-positive/business_numbers": {
+      "status": "proved"
+    },
+    "intransit-positive/origin_accounts": {
+      "status": "proved"
+    },
+    "intransit-positive/business_types": {
+      "status": "proved"
+    },
+    "intransit-positive/disposition_types": {
+      "status": "proved"
+    },
+    "intransit-positive/dates": {
+      "status": "proved"
+    },
+    "defective-positive/size": {
+      "status": "proved"
+    },
+    "defective-positive/shop_names": {
+      "status": "proved"
+    },
+    "defective-positive/wh_names": {
+      "status": "proved"
+    },
+    "defective-positive/mskus": {
+      "status": "proved"
+    },
+    "defective-positive/skus": {
+      "status": "proved"
+    },
+    "defective-positive/business_numbers": {
+      "status": "proved"
+    },
+    "defective-positive/origin_accounts": {
+      "status": "proved"
+    },
+    "defective-positive/business_types": {
+      "status": "proved"
+    },
+    "defective-positive/disposition_types": {
+      "status": "proved"
+    },
+    "defective-positive/dates": {
+      "status": "proved"
+    },
+    "reference-complete": {
+      "status": "proved"
+    },
+    "paging-o0-n10/query": {
+      "status": "proved"
+    },
+    "paging-o0-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o10-n10/query": {
+      "status": "proved"
+    },
+    "paging-o10-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o20-n10/query": {
+      "status": "proved"
+    },
+    "paging-o20-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o30-n10/query": {
+      "status": "proved"
+    },
+    "paging-o30-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o40-n10/query": {
+      "status": "proved"
+    },
+    "paging-o40-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o50-n10/query": {
+      "status": "proved"
+    },
+    "paging-o50-n10/ordered-page": {
+      "status": "proved"
+    },
+    "paging-o60-n10/query": {
+      "status": "proved"
+    },
+    "paging-o60-n10/ordered-page": {
+      "status": "proved"
+    },
+    "fixed10-complete-ordered": {
+      "status": "proved"
+    },
+    "fixed10-complete-multiset": {
+      "status": "proved"
+    },
+    "terminal-empty": {
+      "status": "proved"
+    },
+    "full-data-reread": {
+      "status": "proved"
+    },
+    "date-type-wire-01/complete-data": {
+      "status": "proved"
+    },
+    "none-optional-filters/complete-data": {
+      "status": "proved"
+    },
+    "empty-string-arrays/complete-data": {
+      "status": "proved"
+    },
+    "transaction-types-omitted/complete-data": {
+      "status": "proved"
+    },
+    "default-both/same-records-default10000": {
+      "status": "proved"
+    },
+    "default-length/same-records-default10000": {
+      "status": "proved"
+    },
+    "default-offset": {
+      "status": "proved"
+    },
+    "unaligned-1": {
+      "status": "proved"
+    },
+    "unaligned-9": {
+      "status": "proved"
+    },
+    "unaligned-11": {
+      "status": "proved"
+    },
+    "seller_names-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "mskus-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "warehouse_names-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "warehouse_names-multi/exact-subset": {
+      "status": "proved"
+    },
+    "lskus-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "lskus-multi/exact-subset": {
+      "status": "proved"
+    },
+    "transaction_numbers-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "transaction_numbers-multi/exact-subset": {
+      "status": "proved"
+    },
+    "source_numbers-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "source_numbers-multi/exact-subset": {
+      "status": "proved"
+    },
+    "transaction-types-scalar/exact-subset": {
+      "status": "proved"
+    },
+    "transaction-types-multi/exact-subset": {
+      "status": "proved"
+    },
+    "dispositions-1/exact-subset": {
+      "status": "proved"
+    },
+    "dispositions-2/exact-subset": {
+      "status": "proved"
+    },
+    "dispositions-3/exact-subset": {
+      "status": "proved"
+    },
+    "dispositions-2-3/exact-subset": {
+      "status": "proved"
+    },
+    "all-filters-intersection/exact-subset": {
+      "status": "proved"
+    },
+    "single-day-12/exact-date-subset": {
+      "status": "proved"
+    },
+    "single-day-15/exact-date-subset": {
+      "status": "proved"
+    },
+    "reference-month-sales/complete": {
+      "status": "proved"
+    },
+    "reference-short-settlement/complete": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "source_sha256": {
+      "source-index.json": "2931e6c619470e5954d4fb5bb06027e66629d05708b2a3bd1d84624351349a79",
+      "plan01-private.json": "15db7c531701bcfe40b8ee653faa1813e30a9c689303423f88a416f440aca31c",
+      "plan02-private.json": "b92817c1f1515d6a6ff81dd6d66280cae93c915c562e70155a793b971df4f86a",
+      "plan03-private.json": "f9a33806dd221783c09a99381c72f6821102ea255744b56bda17254d61208f47",
+      "plan04-private.json": "3871599100b2a4dba466729f8e52ad156d68d27cab5b40b0497059791e954ef0",
+      "private/batch01/manifest.json": "ff693fdf897f0bc28cd1619826e5ca6498bf7fe3c64b29a4fe17bfb4253c2b05",
+      "private/batch02/manifest.json": "2e8ff21cdb514c90a777895c8c743b2137cf3fd29ffc7e56369698c461810752",
+      "private/batch03/manifest.json": "c09fd97e63ab2dc38a9e1bcb1573541193af07f99a93029c0060f89a9d50fa29",
+      "private/batch04/manifest.json": "dbea6aa26c0fd2462cbf55f334ab9c463acad929b777053f084afa71fa9d19fe",
+      "private/batch01/0001-october-opening-p1-attempt-1.json": "3d7beb90f0ba18c8aba44a2830750c34f0c83e83c42aaeb36b8d0507fcdbd2ec",
+      "private/batch01/0001-october-opening-p1-transport-request.json": "e7dff0f97dce9df1e1107e4a15403da8a34b58d7349e9e754ceb7ceb6f6a03c1",
+      "private/batch01/0002-october-receipts-p1-attempt-1.json": "3ae8e94a0df23d717ba777b982375a6a375c1595757c01551aa3dfc1165c109f",
+      "private/batch01/0002-october-receipts-p1-transport-request.json": "5383443232b360dc77f468c3052ba5f375508a860afe76b8d0f76f6a584da6e1",
+      "private/batch01/0003-october-sales-returns-p1-attempt-1.json": "e63e2ee681885f20f8d721ef1631a898912b9a88f8f68a720e3f4c83b372cd92",
+      "private/batch01/0003-october-sales-returns-p1-transport-request.json": "97a888763899ec7c9c7921b571e9454bba6385abf9330b1260424322ef3e397c",
+      "private/batch01/0004-october-adjustments-p1-attempt-1.json": "015866f4abb1c9ae284270b5103103c1c88fb6e15fc7d92685fd6ee06cb4af48",
+      "private/batch01/0004-october-adjustments-p1-transport-request.json": "f03dc51837ecb94c31f0716093486d3cee8a867790a404fd60e541347e128f78",
+      "private/batch01/0005-october-removals-p1-attempt-1.json": "0a37652720dbf79e3201d376d2fa65eea505546321cafb42ae5106eb333cf4e0",
+      "private/batch01/0005-october-removals-p1-transport-request.json": "7256b479b0cc245bcd6aa32d044cf7a735ad969fdd430b0119ebcd20ee5c2603",
+      "private/batch01/0006-october-settlement-sales-returns-p1-attempt-1.json": "e2302eb3477d5e8ae26e9b0995cb59a70d52f30c3412c2a12d9fd8c226dd69f7",
+      "private/batch01/0006-october-settlement-sales-returns-p1-transport-request.json": "9f0bad6f3313c055c538f71dfdf7a4a27c1527ecd336e6c061602fad9807856d",
+      "private/batch02/0007-reference-short-alltypes-p1-attempt-1.json": "99957c4dcd3c6029a99f50abc93349e9aaf5ca83c35ec4c96991c18eee7968a5",
+      "private/batch02/0007-reference-short-alltypes-p1-transport-request.json": "ee36cb9625d27598a8cf50fe0efcbf23478c290754c4966511855128972a35b3",
+      "private/batch02/0008-reference-month-sales-p1-attempt-1.json": "e7b9214c182316f254a272811eabcc741aa726783ebd5167954517293031d5a1",
+      "private/batch02/0008-reference-month-sales-p1-transport-request.json": "44fe9cd52c70adccf6e18382244dd41acaae5061c9c43898b892fb739136a3a3",
+      "private/batch02/0009-reference-short-settlement-p1-attempt-1.json": "a456b810fef2b1f9fcad6ddb0e1757cae59df671cb5b6b9daaac6b04cf682f96",
+      "private/batch02/0009-reference-short-settlement-p1-transport-request.json": "36ea8441728bff90d65912d980c22a9805be7cdb6b892db3221044059350bb0f",
+      "private/batch03/0010-seller_names-scalar-p1-attempt-1.json": "55defd95dade6294f2ab2bfafcd3969fccdfd4242f1f0c9859dbdf765e07e9bc",
+      "private/batch03/0010-seller_names-scalar-p1-transport-request.json": "420747809f99cbc23616ace5e78648eaad181035cb2c60cd972e3d79e82bf8a5",
+      "private/batch03/0011-mskus-scalar-p1-attempt-1.json": "d49b7eb9ed3096bc0ef4f97b09c4c7b2b7fa5a13228494887baaa9893df7fc4e",
+      "private/batch03/0011-mskus-scalar-p1-transport-request.json": "13c1cad8890b307a939823e3fa0ab2a8c52d7ac15e1ced68f89f6bcbf62aaa5c",
+      "private/batch03/0012-warehouse_names-scalar-p1-attempt-1.json": "ac60a7e22ba458473211577542b6fd3f274e79606df6889a958b762faf6c64eb",
+      "private/batch03/0012-warehouse_names-scalar-p1-transport-request.json": "2752c56258e1c43f195d91d62238563e65c658deaa10be3ef3a8a5fc5faa06c5",
+      "private/batch03/0013-warehouse_names-multi-p1-attempt-1.json": "ae385e173524880e87231a46962018d11a94b59cc1d05bc9e2bd6f1c6ee4ac7b",
+      "private/batch03/0013-warehouse_names-multi-p1-transport-request.json": "b59c3386278bf2f09def6ea9629f02311e5f193566ccdedd165cf279d2ad1f9f",
+      "private/batch03/0014-lskus-scalar-p1-attempt-1.json": "71da828b888a833dec831c217ad11ef1e3ce1c3d6d1369f7cea962c63cbb2e9f",
+      "private/batch03/0014-lskus-scalar-p1-transport-request.json": "b4a9331c728064dd0205a32e3810fd1c2dfe8f4a88b5dc17ddcad1a83ab4dfde",
+      "private/batch03/0015-lskus-multi-p1-attempt-1.json": "f96146769f0df0f7fe98e7765c62d090c5d2e33d0da4092b51977c876baecce3",
+      "private/batch03/0015-lskus-multi-p1-transport-request.json": "11267c8d1cc3a1cdedd944fbe30260fcec3889b6479438f95762fd6a84545943",
+      "private/batch03/0016-transaction_numbers-scalar-p1-attempt-1.json": "65d49c6a58028fdadc383099851b56ec3f6a76a9dac66724ca057f230d9b921d",
+      "private/batch03/0016-transaction_numbers-scalar-p1-transport-request.json": "5291f6dc11d58f8969888c2749e08188d66078f00b68e682c60db30b298084c3",
+      "private/batch03/0017-transaction_numbers-multi-p1-attempt-1.json": "9503fd004f1e49c08806143a3cc6718a9b26b36439ae8eeecb13852239762acc",
+      "private/batch03/0017-transaction_numbers-multi-p1-transport-request.json": "fff8d04a80db21e0bef2a1b31d3dd0881fad4cf8aeadcde28b4106d8e273b0ae",
+      "private/batch03/0018-source_numbers-scalar-p1-attempt-1.json": "30564b09b116e9a7a9c1a8d5495eff15c8faf69bd2519e53b4ac4208d2fc1d72",
+      "private/batch03/0018-source_numbers-scalar-p1-transport-request.json": "42877c88017ea85c8f70f98c56b79d0d8d3ae935ffae7189838237b4c7917d08",
+      "private/batch03/0019-source_numbers-multi-p1-attempt-1.json": "abae8171edcb2931a3463b8117ad1d0fc515ff288ce783b1a6ffed3ee15611f1",
+      "private/batch03/0019-source_numbers-multi-p1-transport-request.json": "4f7717a8cef93d57863b81d07c29f111fcb8a7bafbc6a8b04180a590a270a79f",
+      "private/batch03/0020-transaction-types-scalar-p1-attempt-1.json": "7dd4b9bf62688c422050577f9b3e020c35a3dfdfbfe37ae58884983668c2d5e7",
+      "private/batch03/0020-transaction-types-scalar-p1-transport-request.json": "2058e24c489355ce8671bb67e7b11992dc8327e38f9d940cfff5e7315488f26e",
+      "private/batch03/0021-transaction-types-multi-p1-attempt-1.json": "a8fd15e8b0418a05a872a8cf7993b3af63a501c25a65cf2b8911c344c15d9cbd",
+      "private/batch03/0021-transaction-types-multi-p1-transport-request.json": "d2f2ba114a1182e6fd75478416fe2bbe10c1176d8f949bea171f606bf591f63f",
+      "private/batch03/0022-dispositions-1-p1-attempt-1.json": "0b67f10eda2527b7959406c736725c93535795fd9104df1df42fa93e94ffef57",
+      "private/batch03/0022-dispositions-1-p1-transport-request.json": "66a61aa99cdf131c1ba80dfb776aff0630b100716ab487d79f41b3211638c9ef",
+      "private/batch03/0023-dispositions-2-p1-attempt-1.json": "75b56e2335436518028e0f837cb9d5d24f324bc15df8fcdaff0b34ba62157af2",
+      "private/batch03/0023-dispositions-2-p1-transport-request.json": "cf4bb8f7155d2bf9a0ee403150528c03eb2cafd051fe1d3a329f382b31389c22",
+      "private/batch03/0024-dispositions-3-p1-attempt-1.json": "586703512e2e3eb277fdea46566cb8424955d6367b4818842041b8f2051e489e",
+      "private/batch03/0024-dispositions-3-p1-transport-request.json": "e88e151ba7dd525bbfd097c3fd7487d79eb1755003e81a86e188da84ffae244d",
+      "private/batch03/0025-dispositions-2-3-p1-attempt-1.json": "4b79fec42e0d7318a47dc64acc00fe68cc1dfae1f7ee3656abe630eef0ec0202",
+      "private/batch03/0025-dispositions-2-3-p1-transport-request.json": "2c846c4a65abbff3f30f6f598a19cbca9374eddb241acca4d1359f3ea1176faa",
+      "private/batch03/0026-all-filters-intersection-p1-attempt-1.json": "75699bbc2e090521719ce8859e8e9075324a5aeb1b8640ec8fba5783d3edef8f",
+      "private/batch03/0026-all-filters-intersection-p1-transport-request.json": "41019575e377af9cc433666cca25fa9e9a722236dcdc930d5280e57c8a85fd49",
+      "private/batch03/0027-date-type-wire-01-p1-attempt-1.json": "e11b793e16ac1b1e773ae0fa29146ba86e575bbe5ff5e228e965a630d3ea71cd",
+      "private/batch03/0027-date-type-wire-01-p1-transport-request.json": "ee36cb9625d27598a8cf50fe0efcbf23478c290754c4966511855128972a35b3",
+      "private/batch03/0028-single-day-12-p1-attempt-1.json": "9610e23d11eb9301e07ce3377740f1769d94c9ad7cc6cdde10d94537cd6ab0be",
+      "private/batch03/0028-single-day-12-p1-transport-request.json": "6edb595c879791e938cada17687517ae8912bff04ba10a8fbfb985d6aaf62aa2",
+      "private/batch03/0029-single-day-15-p1-attempt-1.json": "ed066bfb0dc50584438bdabb761f4c05df2ce9fbf4da305d477fdb36d39461ed",
+      "private/batch03/0029-single-day-15-p1-transport-request.json": "c03cab817f38e3ed76952292f75c6c800d71c52bd96d0d74350a7d7fdafa504d",
+      "private/batch03/0030-paging-o0-n10-p1-attempt-1.json": "c0d28c903eaf0fd21a0ea9dca14480b72dd18e76a645a04be85dd4d83107df55",
+      "private/batch03/0030-paging-o0-n10-p1-transport-request.json": "15e227bf84905a327766cdbfc6b81e31ad17e2d70c32e99077673ecee8ab5c49",
+      "private/batch03/0031-paging-o10-n10-p1-attempt-1.json": "ffeba2a28515f9ee1fe26cf08d033c3736c29ee82d229f1a7fe682260b9be471",
+      "private/batch03/0031-paging-o10-n10-p1-transport-request.json": "1cc0fba3b519ec64b6e23abe96337898954cdab7c9f3f320f22e080b3e7da2ca",
+      "private/batch03/0032-paging-o20-n10-p1-attempt-1.json": "45c9952beff49c380b55096a1d271b8b3501d59d28fdddf1321190ede07b9f4b",
+      "private/batch03/0032-paging-o20-n10-p1-transport-request.json": "e84b14e25f7204b4e3db10e6bff723096cd407f9ba3dd19f38e5525b93a89eaf",
+      "private/batch03/0033-paging-o30-n10-p1-attempt-1.json": "42ad5c039ffb0d87c0f9c63f586b636ebe0739f44e5cfaac0adea55834295653",
+      "private/batch03/0033-paging-o30-n10-p1-transport-request.json": "deab5cfc3fac19b19d91d6f6cadacbd1fce1a411038955445c7e9b3a69eff95d",
+      "private/batch03/0034-paging-o40-n10-p1-attempt-1.json": "90feba968f6ca1d24a024b69cf18ddbdc29c630249a1eb81f1004b4b3f7a3afb",
+      "private/batch03/0034-paging-o40-n10-p1-transport-request.json": "835db900a68d2190c6633ac51f8f54f59a01a33116a2d2426bf850999e6a8d23",
+      "private/batch03/0035-paging-o50-n10-p1-attempt-1.json": "5c455ba978f63a5ec4f69252bd27e2f7b81198b2f5ab8f6653ac5aa702b98aa6",
+      "private/batch03/0035-paging-o50-n10-p1-transport-request.json": "bb82e6880768acab9bfdc515267baefce7fb9dac82e975840a2a8e145526b5a7",
+      "private/batch03/0036-paging-o60-n10-p1-attempt-1.json": "393a6d8d26da3a10f7ab7ea7e3177c6a6d4a61e1fe22220738c34968db098ba0",
+      "private/batch03/0036-paging-o60-n10-p1-transport-request.json": "f383a1743e30c062802a698cb23fefa275623c0798a450b5631f0b28e39f0c08",
+      "private/batch03/0037-paging-o1-n10-p1-attempt-1.json": "b5be9c8ca5e7ad04ee5c1e13749c504a06682f500684b01ee05e3ccc005b15a5",
+      "private/batch03/0037-paging-o1-n10-p1-transport-request.json": "a7d59e9677607e9b3a966b70b2bdd104cc02bd037643af48e77c1078e9493c8a",
+      "private/batch03/0038-paging-o9-n10-p1-attempt-1.json": "5e5a2192bc8ea9c08c5f9e69e2e77f4aa0ea7292aa032dd48338d4fa667fdf33",
+      "private/batch03/0038-paging-o9-n10-p1-transport-request.json": "12ce9ee3bd40735f50281aa927e025b799adab4e890068ff722304499f42d352",
+      "private/batch03/0039-paging-o11-n10-p1-attempt-1.json": "b268a68296c8c5538ef1104f8109b82165c5fc72908e43f497223c2d89cc8363",
+      "private/batch03/0039-paging-o11-n10-p1-transport-request.json": "b5ccf0bd8cd3ba7591df36c0aa290cef0934cf2d6b808e7e41d576fd85d213ae",
+      "private/batch03/0040-default-both-p1-attempt-1.json": "2952a477e2d02a008435d4f1a94261a1f0e07e1f91aa0019ffacf6ebfea3094e",
+      "private/batch03/0040-default-both-p1-transport-request.json": "a187f86540415b9a81c21dbf6139dda288af0298bb344755c3c56356e11e7c1c",
+      "private/batch03/0041-default-offset-p1-attempt-1.json": "da13151320403aca9035a1df401f71792c526e78629f28fdb45732ff2ba41c9b",
+      "private/batch03/0041-default-offset-p1-transport-request.json": "25047f05d3d8413595149c436d6e8235c83a9ab14d47dab6081f386f1a98395e",
+      "private/batch03/0042-default-length-p1-attempt-1.json": "a763334aafe5876e4a1113a26f8ed038d95a7d028b57945a098ca028543b458a",
+      "private/batch03/0042-default-length-p1-transport-request.json": "a71432e810f73fc1a76c0942c28f31e62e207e80398958b9607a5a919b6180a5",
+      "private/batch03/0043-none-optional-filters-p1-attempt-1.json": "4f5b36d02642860a5b97aa751e88b4304538e5a969d78f53c30941cc7dd1b54c",
+      "private/batch03/0043-none-optional-filters-p1-transport-request.json": "ee36cb9625d27598a8cf50fe0efcbf23478c290754c4966511855128972a35b3",
+      "private/batch03/0044-empty-string-arrays-p1-attempt-1.json": "379a811406edb6d41fbcd92cb988dcf3bb6c3f6d1a6935c2b04cd3b5e978d9ea",
+      "private/batch03/0044-empty-string-arrays-p1-transport-request.json": "79d12401074c15f8bb31934260b60b053ad5f6d372bdde77cbafb98c5f125940",
+      "private/batch03/0045-reference-reread-p1-attempt-1.json": "c28dd0c2413aed6880fce4a098541b376cd13837bdebd111a75e283b53f33f44",
+      "private/batch03/0045-reference-reread-p1-transport-request.json": "ee36cb9625d27598a8cf50fe0efcbf23478c290754c4966511855128972a35b3",
+      "private/batch03/0046-transaction-types-omitted-p1-attempt-1.json": "284f550889a7b5d0750f4943b96ff966c328ccf6a0fd427ce48335270716e84c",
+      "private/batch03/0046-transaction-types-omitted-p1-transport-request.json": "73124bcbad3b5633876c364e49b9d84fb31f3178cbb6b1c0b288536be7144243",
+      "private/batch04/0047-intransit-positive-p1-attempt-1.json": "39cfd541d6c3240fb38c88f227574576bec8704479992d614037444ddfd40c24",
+      "private/batch04/0047-intransit-positive-p1-transport-request.json": "b8594e3aea9cc11486cf3cf95967d23d8deb484c78b3b783e54d7723a605c463",
+      "private/batch04/0048-defective-positive-p1-attempt-1.json": "9806d724f0548a9e5c81799a0725436414e048371e30ffcc81bdb4378b72ae51",
+      "private/batch04/0048-defective-positive-p1-transport-request.json": "9025aba356d68a3bfe69de5b93453f16486be0d0e7f055b421995d3723018f38"
+    },
+    "source_labels": "plan-case-labels"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "all-history-all-shops-export",
+    "all-26-business-types",
+    "intransit-nonempty",
+    "wrapper-orders-nonempty",
+    "server-length-limit",
+    "invalid-date-server-behavior"
+  ],
+  "samples": [
+    {
+      "label": "october-opening",
+      "request": {
+        "business_types": [
+          1
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-opening.json",
+      "sha256": "a539a48b8c3d6a16c6e60903b87325b6132a3d4e0bcac6fb655b470ec2b3370e"
+    },
+    {
+      "label": "october-receipts",
+      "request": {
+        "business_types": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-receipts.json",
+      "sha256": "d84403e37dca2923da8f3207a262d2a1df797824050ca99836d90b14cbf7125b"
+    },
+    {
+      "label": "october-sales-returns",
+      "request": {
+        "business_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-sales-returns.json",
+      "sha256": "31398205441473588daa53f880ae8df5347efd27771614b68b012717ecce3b3d"
+    },
+    {
+      "label": "october-adjustments",
+      "request": {
+        "business_types": [
+          5,
+          25,
+          210,
+          220,
+          400,
+          405,
+          420
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-adjustments.json",
+      "sha256": "656e32f322922b27e647bc4cbf5534f288f2ed9589f981cd98f65790e213cf62"
+    },
+    {
+      "label": "october-removals",
+      "request": {
+        "business_types": [
+          15,
+          205,
+          215,
+          225,
+          226,
+          227
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-removals.json",
+      "sha256": "d8ba80181172d130be6c5ce3eef42e93dbeebd65a4199b54ea89dd12bcb9320b"
+    },
+    {
+      "label": "october-settlement-sales-returns",
+      "request": {
+        "business_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "02",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-october-settlement-sales-returns.json",
+      "sha256": "514a6426b6df099dc20b3df9a56ba9fa34888518dc6908a68e538d8973747248"
+    },
+    {
+      "label": "reference-short-alltypes",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-reference-short-alltypes.json",
+      "sha256": "ab35e25e36f83fe00cbbd35a34d0436e6bec5ce3701cd5e1206dced85d469885"
+    },
+    {
+      "label": "reference-month-sales",
+      "request": {
+        "business_types": [
+          202
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "mskus": [
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE"
+        ],
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-reference-month-sales.json",
+      "sha256": "d9c075ae2ed1022d9ecd3550e3511124e58245fe169cf7b5cec455271f13f4ce"
+    },
+    {
+      "label": "reference-short-settlement",
+      "request": {
+        "business_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "02",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-reference-short-settlement.json",
+      "sha256": "54594225e983d5a2e453b8c7a15febc199ee7006182d8922e412fa153aed9541"
+    },
+    {
+      "label": "seller_names-scalar",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-seller_names-scalar.json",
+      "sha256": "f53bebadffc12d510cd0d304dd2e6f998d56a523a959f91a525139bf6be4500e"
+    },
+    {
+      "label": "mskus-scalar",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-mskus-scalar.json",
+      "sha256": "ce229f039fd380e1e022e46e8f8a2eeeecb96b54d8013cedfcacdcfcf1695995"
+    },
+    {
+      "label": "warehouse_names-scalar",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12",
+        "wh_names": [
+          "000-AA示例例"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-warehouse_names-scalar.json",
+      "sha256": "66c294d368bc3719f6c8ebba0bf7cc79e1e7fb3f616eb24919b696e51ecec423"
+    },
+    {
+      "label": "warehouse_names-multi",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12",
+        "wh_names": [
+          "000-AA示例例",
+          "000-AA示例名"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-warehouse_names-multi.json",
+      "sha256": "def01437628da91f2ebe968a26b3950a055aa2b9de72efb33063de501790f4aa"
+    },
+    {
+      "label": "lskus-scalar",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "skus": [
+          "AA-AA-00-0A0B"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-lskus-scalar.json",
+      "sha256": "36a1c9b03a204a139a71186fd6bb9cac4fb867a43a36f10417a6bf4e019ef11f"
+    },
+    {
+      "label": "lskus-multi",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "skus": [
+          "AA-AA-00-0A0B",
+          "000-000AA000AA-0A0A-Aab"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-lskus-multi.json",
+      "sha256": "de1e9e0f4ffe473e94f772c474ff4efff9167f53ae809125f9db67552e831d60"
+    },
+    {
+      "label": "transaction_numbers-scalar",
+      "request": {
+        "business_numbers": [
+          "000-0000000-0000154"
+        ],
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-transaction_numbers-scalar.json",
+      "sha256": "6b940af5a7a930f29b63b4cd05b114398c8c62e6df790199beb257f30413cef8"
+    },
+    {
+      "label": "transaction_numbers-multi",
+      "request": {
+        "business_numbers": [
+          "000-0000000-0000154",
+          "000-0000000-0000186"
+        ],
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-transaction_numbers-multi.json",
+      "sha256": "4da7947c76924f6123f0ed87f4b3c86324ae95cfe4283521ea774aa67448cea7"
+    },
+    {
+      "label": "source_numbers-scalar",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "origin_accounts": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z"
+        ],
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-source_numbers-scalar.json",
+      "sha256": "9c92cbc959189e7b046457ce06c7db6a0405d955c3fbba82b031cd31315dc97e"
+    },
+    {
+      "label": "source_numbers-multi",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "origin_accounts": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z",
+          "2026-08无源单入库，业务编号：AAA00AAAAAAE，流水编号：00000000A0001O"
+        ],
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-source_numbers-multi.json",
+      "sha256": "3215ffcd91b3504b2bb132d38b80601da2474b1a186691fcbcde23f6cafe5e09"
+    },
+    {
+      "label": "transaction-types-scalar",
+      "request": {
+        "business_types": [
+          202
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-transaction-types-scalar.json",
+      "sha256": "11199d2620487b0dc62592dc91aaaa26d0f0a359584fa33a2eaa1ca0a26ad16a"
+    },
+    {
+      "label": "transaction-types-multi",
+      "request": {
+        "business_types": [
+          202,
+          15
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-transaction-types-multi.json",
+      "sha256": "8558df755555cc36f7ae34f13a088b17f0e8eb7bf1cf8be691d144507c369540"
+    },
+    {
+      "label": "dispositions-1",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          1
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_valuation-dispositions-1.json",
+      "sha256": "69cf550ce60df295dec628aa5028023fa460c10edcb22712a698661db73eb612"
+    },
+    {
+      "label": "dispositions-2",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          2
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-dispositions-2.json",
+      "sha256": "5ed025d49a02f73f5724a16075ec9a6ff9f56158436375ac24f234a0df7bb13a"
+    },
+    {
+      "label": "dispositions-3",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          3
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_valuation-dispositions-3.json",
+      "sha256": "844524edfe02f0a829b0071588bd8dd681ccebfd0e4c6d8c542b03819c25847f"
+    },
+    {
+      "label": "dispositions-2-3",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          2,
+          3
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-dispositions-2-3.json",
+      "sha256": "1290db6f6dc8413c2bc1fdc879f107cac74953f8da7205eb61002a4054820432"
+    },
+    {
+      "label": "all-filters-intersection",
+      "request": {
+        "business_numbers": [
+          "000-0000000-0000154"
+        ],
+        "business_types": [
+          202
+        ],
+        "disposition_types": [
+          2
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B"
+        ],
+        "offset": 0,
+        "origin_accounts": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z"
+        ],
+        "query_type": "01",
+        "shop_names": [
+          "000-AC"
+        ],
+        "skus": [
+          "AA-AA-00-0A0B"
+        ],
+        "start_date": "2026-10-12",
+        "wh_names": [
+          "000-AA示例例"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-all-filters-intersection.json",
+      "sha256": "5ad53b22aa0c6f93d91c6477c8e55e7ce94f31663ff21df79f0cf6705a983238"
+    },
+    {
+      "label": "date-type-wire-01",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-date-type-wire-01.json",
+      "sha256": "8d45af464f73c6b5d619f15025c0108a77234429c7c6c09fbacf9001c9609515"
+    },
+    {
+      "label": "single-day-12",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-12",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-single-day-12.json",
+      "sha256": "b4c4574c3adac853067351fd8da75d6dd11e046e2ab07b02b3a147f0adb36975"
+    },
+    {
+      "label": "single-day-15",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-single-day-15.json",
+      "sha256": "6d07d2b714c5cf0b3ccc746a015e68f3e034a0b66acddef3b2cd82bc43392b18"
+    },
+    {
+      "label": "paging-o0-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o0-n10.json",
+      "sha256": "7312d5c92c5beb9c723325da2972e3eece7af10dec8dbe5252099fc8e7f0ac9b"
+    },
+    {
+      "label": "paging-o10-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 10,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o10-n10.json",
+      "sha256": "260082792d659a1b38267c891dacf6551fcd82f5e9c8f417f75ee65e9639242f"
+    },
+    {
+      "label": "paging-o20-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 20,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o20-n10.json",
+      "sha256": "ca6077714bb8a43ee46b01635ce60aca1ccf6ba970e792d2f8faa741a7feca82"
+    },
+    {
+      "label": "paging-o30-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 30,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o30-n10.json",
+      "sha256": "220e8ec1d711701e6734ff3a28a441cbd7b12c036f01a2f586754828fe0ad10b"
+    },
+    {
+      "label": "paging-o40-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 40,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o40-n10.json",
+      "sha256": "0bade4d6dbbb2684e6ce83d8f21ed75e1058bae5915f015bd629f2ed08e0b317"
+    },
+    {
+      "label": "paging-o50-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 50,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o50-n10.json",
+      "sha256": "f1fa4ac69629efe4a09ae657341e54a7dbade4f3ee08f5a24ae8e6f01a6bff76"
+    },
+    {
+      "label": "paging-o60-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 60,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_valuation-paging-o60-n10.json",
+      "sha256": "c4457420fe9fabf0392a25fc70d1c5ea441fdfad954e69d74fb771aef0216726"
+    },
+    {
+      "label": "paging-o1-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 1,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o1-n10.json",
+      "sha256": "a6e820c78a4f237cb607ce2c7d8a6efdadf2f7ad3caf7d539d2dd52a3ab17205"
+    },
+    {
+      "label": "paging-o9-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 9,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o9-n10.json",
+      "sha256": "0c469943c3635267139d58020c5d512d49bbfd9d06dbe47354919fd114728f42"
+    },
+    {
+      "label": "paging-o11-n10",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 11,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-paging-o11-n10.json",
+      "sha256": "26bb6bbdb196a14e426a9ca191fa65a4b0ee1f8b774fcea3b5bd4a1b8bf4e795"
+    },
+    {
+      "label": "default-both",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-default-both.json",
+      "sha256": "145cc1d4cafd8f51595117989764520fc3077cd3db2bd72d3130cf48985b6505"
+    },
+    {
+      "label": "default-offset",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 10,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-default-offset.json",
+      "sha256": "35cac2f4daf7dd5961a884463d366f0dd684ae307faa57194f841ce886223e37"
+    },
+    {
+      "label": "default-length",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-default-length.json",
+      "sha256": "1212c14e5fc35b86f2377122c003df4fcec096c8c8c1eadc88897c9aa60c40cb"
+    },
+    {
+      "label": "none-optional-filters",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-none-optional-filters.json",
+      "sha256": "55c3378e3df9b40b867465418238462650bfbf3bf9d0672e75e66dadf9fde692"
+    },
+    {
+      "label": "empty-string-arrays",
+      "request": {
+        "business_numbers": [],
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "origin_accounts": [],
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "skus": [],
+        "start_date": "2026-10-12",
+        "wh_names": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-empty-string-arrays.json",
+      "sha256": "04ca2a842d29f7019e9add7bbff1d931616ca8b0cbb930d000667500afc525e2"
+    },
+    {
+      "label": "reference-reread",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-reference-reread.json",
+      "sha256": "6df0d011a36bf476561f5ff0e2e9b9213740a84fdf3fd28b33373821d8629e0e"
+    },
+    {
+      "label": "transaction-types-omitted",
+      "request": {
+        "end_date": "2026-10-15",
+        "length": 200,
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "offset": 0,
+        "query_type": "01",
+        "shop_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-transaction-types-omitted.json",
+      "sha256": "4b752b4a8e68bf0db121d027d09e37db3bb79fae411aaf8df620b490f961263f"
+    },
+    {
+      "label": "intransit-positive",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          1
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_valuation-intransit-positive.json",
+      "sha256": "6282a13ae8feb24949d590ddb790c353723b2fd0669ca28674d57320d50f4dd2"
+    },
+    {
+      "label": "defective-positive",
+      "request": {
+        "business_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "disposition_types": [
+          3
+        ],
+        "end_date": "2026-10-31",
+        "length": 200,
+        "offset": 0,
+        "query_type": "01",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_valuation-defective-positive.json",
+      "sha256": "46976c104b7eac99479f992fa394b0e804d11b0e9154115573792507d0b00114"
+    }
+  ],
+  "targets": [
+    {
+      "label": "october-opening",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          1
+        ]
+      }
+    },
+    {
+      "label": "october-receipts",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35
+        ]
+      }
+    },
+    {
+      "label": "october-sales-returns",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ]
+      }
+    },
+    {
+      "label": "october-adjustments",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          5,
+          25,
+          210,
+          220,
+          400,
+          405,
+          420
+        ]
+      }
+    },
+    {
+      "label": "october-removals",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          15,
+          205,
+          215,
+          225,
+          226,
+          227
+        ]
+      }
+    },
+    {
+      "label": "october-settlement-sales-returns",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "02",
+        "transaction_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ]
+      }
+    },
+    {
+      "label": "reference-short-alltypes",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "reference-month-sales",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          202
+        ],
+        "seller_names": [
+          "000-AE"
+        ],
+        "mskus": [
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "reference-short-settlement",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "02",
+        "transaction_types": [
+          30,
+          31,
+          200,
+          201,
+          202
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "seller_names-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "mskus-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B"
+        ]
+      }
+    },
+    {
+      "label": "warehouse_names-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "warehouse_names": [
+          "000-AA示例例"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "warehouse_names-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "warehouse_names": [
+          "000-AA示例例",
+          "000-AA示例名"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "lskus-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "lskus": [
+          "AA-AA-00-0A0B"
+        ]
+      }
+    },
+    {
+      "label": "lskus-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "lskus": [
+          "AA-AA-00-0A0B",
+          "000-000AA000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "transaction_numbers-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "transaction_numbers": [
+          "000-0000000-0000154"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "transaction_numbers-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "transaction_numbers": [
+          "000-0000000-0000154",
+          "000-0000000-0000186"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "source_numbers-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "source_numbers": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "source_numbers-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "source_numbers": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z",
+          "2026-08无源单入库，业务编号：AAA00AAAAAAE，流水编号：00000000A0001O"
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "transaction-types-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          202
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "transaction-types-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          202,
+          15
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "dispositions-1",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "dispositions": [
+          1
+        ]
+      }
+    },
+    {
+      "label": "dispositions-2",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "dispositions": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "dispositions-3",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "dispositions": [
+          3
+        ]
+      }
+    },
+    {
+      "label": "dispositions-2-3",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "dispositions": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "label": "all-filters-intersection",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          202
+        ],
+        "transaction_numbers": [
+          "000-0000000-0000154"
+        ],
+        "source_numbers": [
+          "2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z"
+        ],
+        "warehouse_names": [
+          "000-AA示例例"
+        ],
+        "seller_names": [
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B"
+        ],
+        "lskus": [
+          "AA-AA-00-0A0B"
+        ],
+        "dispositions": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "date-type-wire-01",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "single-day-12",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-12",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "single-day-15",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o0-n10",
+      "arguments": {
+        "offset": 0,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o10-n10",
+      "arguments": {
+        "offset": 10,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o20-n10",
+      "arguments": {
+        "offset": 20,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o30-n10",
+      "arguments": {
+        "offset": 30,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o40-n10",
+      "arguments": {
+        "offset": 40,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o50-n10",
+      "arguments": {
+        "offset": 50,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o60-n10",
+      "arguments": {
+        "offset": 60,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o1-n10",
+      "arguments": {
+        "offset": 1,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o9-n10",
+      "arguments": {
+        "offset": 9,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "paging-o11-n10",
+      "arguments": {
+        "offset": 11,
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "default-both",
+      "arguments": {
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "default-offset",
+      "arguments": {
+        "length": 10,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "default-length",
+      "arguments": {
+        "offset": 0,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "none-optional-filters",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "empty-string-arrays",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "transaction_numbers": [],
+        "source_numbers": [],
+        "warehouse_names": [],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ],
+        "lskus": []
+      }
+    },
+    {
+      "label": "reference-reread",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "transaction-types-omitted",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-15",
+        "date_type": "01",
+        "seller_names": [
+          "000-AE",
+          "000-AC"
+        ],
+        "mskus": [
+          "AA-AA-00-0A0B",
+          "000-Aaa-000AA 000AA-0A0A-Aab"
+        ]
+      }
+    },
+    {
+      "label": "intransit-positive",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "dispositions": [
+          1
+        ]
+      }
+    },
+    {
+      "label": "defective-positive",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "date_type": "01",
+        "transaction_types": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          35,
+          25,
+          30,
+          31,
+          200,
+          201,
+          202,
+          205,
+          220,
+          15,
+          215,
+          225,
+          226,
+          227,
+          5,
+          210,
+          400,
+          420,
+          405
+        ],
+        "dispositions": [
+          3
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 48,
+    "empty_responses": 4,
+    "row_appearances": 2617,
+    "unique_complete_rows": 1273,
+    "unique_keys": 1273,
+    "business_types": [
+      "1",
+      "14",
+      "15",
+      "20",
+      "202",
+      "205",
+      "210",
+      "215",
+      "220",
+      "25",
+      "30",
+      "31",
+      "420",
+      "5"
+    ],
+    "record_key_counts": [
+      23,
+      30,
+      31,
+      32
+    ],
+    "reference_complete_rows": 57,
+    "initial_six_pages_are_partial": true,
+    "public_sdk_sources": 42,
+    "unaligned_offset_is_exact_row_offset": false,
+    "nonempty_unobserved_wrapper_fields": [
+      "orders"
+    ]
+  },
+  "diagnostics": [],
+  "source_business_attempts": 48,
+  "imported_read_count": 0
+}

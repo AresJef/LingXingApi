@@ -1,0 +1,44 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.ProductCategories",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "cid": 85001,
+        "title": "示例分类04",
+        "parent_cid": 0,
+        "category_code": "ZZZX"
+      },
+      {
+        "cid": 85002,
+        "title": "示例分类03",
+        "parent_cid": 85001,
+        "category_code": "ZZZX"
+      },
+      {
+        "cid": 85003,
+        "title": "示例分类02",
+        "parent_cid": 0,
+        "category_code": ""
+      },
+      {
+        "cid": 85004,
+        "title": "示例分类05",
+        "parent_cid": 85003,
+        "category_code": ""
+      },
+      {
+        "cid": 85005,
+        "title": "示例分类01",
+        "parent_cid": 85004,
+        "category_code": ""
+      }
+    ],
+    "total": 5
+  }
+}

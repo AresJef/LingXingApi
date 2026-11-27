@@ -1,0 +1,43 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerDetail",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [
+        {
+          "sellerId": "A0000AAAAA00AB",
+          "date": "2026-10-29",
+          "fnsku": "A000A0AA0D",
+          "asin": "A0AA0A0AAF",
+          "msku": "000-0-AAAA-AA-00AA-0A0A-AA-AAI",
+          "title": "",
+          "eventType": "06",
+          "eventTypeDesc": "Adjustments",
+          "referenceId": "1362270980190089",
+          "quantity": -1,
+          "fulfillmentCenter": "YYZ4",
+          "disposition": "01",
+          "dispositionDesc": "SELLABLE",
+          "reason": "M",
+          "location": "CA",
+          "uniqueMd5Idx": "0",
+          "uniqueMd5": "0aaa0aaa0aa00a000a0a00a0000000a1"
+        }
+      ],
+      "total": 1,
+      "size": 1000,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 1
+    },
+    "traceId": "00000000-0000-0000-0000-000000000000.0000000000015",
+    "success": true
+  }
+}

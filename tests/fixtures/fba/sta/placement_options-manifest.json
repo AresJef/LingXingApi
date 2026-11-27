@@ -1,0 +1,174 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptions",
+  "source_sha256": "00de9ee314432ee451e005f5f8c0ad65856dbeedcb3198d8b4a66ae4b967615f",
+  "checks": {
+    "reference": {
+      "status": "proved"
+    },
+    "known-active-2": {
+      "status": "proved"
+    },
+    "known-voided-1": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "control_stability": {
+      "status": "proved"
+    },
+    "shipment_quantities": {
+      "status": "proved"
+    },
+    "mismatched-sid": {
+      "status": "proved"
+    },
+    "sid-zero": {
+      "status": "proved"
+    },
+    "unknown-plan": {
+      "status": "proved"
+    },
+    "malformed-plan": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "reference",
+    "end_reference": "control-end"
+  },
+  "planned_requests": 8,
+  "not_run": [
+    "multiple-options",
+    "multiple-fees",
+    "multiple-shipments",
+    "nonzero-fees",
+    "DISCOUNT-fees",
+    "OFFERED-EXPIRED-options",
+    "missing-shipmentName",
+    "empty-options",
+    "nonempty-timezone-transition-rules"
+  ],
+  "samples": [
+    {
+      "label": "reference",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_options-reference.json",
+      "sha256": "df69cf5b57774c75ec559f8f1f50048909f6ad6a54a33a0b7a5ff5db4edb3dd5"
+    },
+    {
+      "label": "known-active-2",
+      "request": {
+        "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+        "sid": 1136
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_options-known-active-2.json",
+      "sha256": "5e1e48f6e7d6a4553232e179ac32467da8272bdd9777a105d5a0b70fb16fb0cb"
+    },
+    {
+      "label": "known-voided-1",
+      "request": {
+        "inboundPlanId": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_options-known-voided-1.json",
+      "sha256": "4248af366243fc01505ff1155bb726856e3c1b084d93026ce68377e75b92b5b6"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "inboundPlanId": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "placement_options-control-end.json",
+      "sha256": "c7e1cd0e4dcf4bec1656e7f56320db358bb666c4d7cf66965dda93a106f74971"
+    }
+  ],
+  "targets": [
+    {
+      "label": "reference",
+      "sid": 1193,
+      "inbound_plan_id": "wf00aaaa0a-0a0a-0a0a-000a-0aaa0a000abd",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-active-2",
+      "sid": 1136,
+      "inbound_plan_id": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-voided-1",
+      "sid": 1193,
+      "inbound_plan_id": "wfa000a000-aa00-0a00-0aa0-aaa00000a014",
+      "status": "VOIDED"
+    }
+  ],
+  "coverage": {
+    "nonempty_options": true,
+    "multiple_options": false,
+    "multiple_fees": false,
+    "multiple_shipments": false,
+    "multiple_items": true,
+    "nonzero_fees": false,
+    "currencies": [
+      "EUR",
+      "GBP"
+    ],
+    "placement_statuses": [
+      "ACCEPTED"
+    ],
+    "source_plan_statuses": [
+      "ACTIVE",
+      "SHIPPED",
+      "VOIDED"
+    ]
+  },
+  "diagnostics": [
+    {
+      "label": "mismatched-sid",
+      "code": -1,
+      "message": "查询不到sta任务，请检查一下inboundPlanId和sid信息",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "sid-zero",
+      "code": -1,
+      "message": "找不到对应授权的亚马逊店铺",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "unknown-plan",
+      "code": -1,
+      "message": "查询不到sta任务，请检查一下inboundPlanId和sid信息",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "malformed-plan",
+      "code": -1,
+      "message": "查询不到sta任务，请检查一下inboundPlanId和sid信息",
+      "data_is_null": true,
+      "errors_is_null": true
+    }
+  ]
+}

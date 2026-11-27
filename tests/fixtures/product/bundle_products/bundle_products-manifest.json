@@ -1,0 +1,250 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.BundleProducts",
+  "source_sha256": "04800d5e41ee239fc103da70222dde47303a20cd3ca53956957e58d356197610",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "one_row_pagination_and_repeat": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "multiple-distinct-bundles",
+    "multi-page-row-order",
+    "default-size-and-zero-length-with-multiple-rows",
+    "valid-read-with-missing-or-null-cost-ratio"
+  ],
+  "samples": [
+    {
+      "label": "first-two",
+      "request": {
+        "offset": 0,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-first-two.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "offset-one-two",
+      "request": {
+        "offset": 1,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "bundle_products-offset-one-two.json",
+      "sha256": "74bcab1b61836169e6c05fe17199257ea20d18705038ddd9c48418731d61d587"
+    },
+    {
+      "label": "offset-two-two",
+      "request": {
+        "offset": 2,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "bundle_products-offset-two-two.json",
+      "sha256": "74bcab1b61836169e6c05fe17199257ea20d18705038ddd9c48418731d61d587"
+    },
+    {
+      "label": "length-one-only",
+      "request": {
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-length-one-only.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "omitted",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-omitted.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "explicit-none",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-explicit-none.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "offset-zero-only",
+      "request": {
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-offset-zero-only.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "offset": 0,
+        "length": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-length-zero.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "length-999",
+      "request": {
+        "offset": 0,
+        "length": 999
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-length-999.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "length-1000",
+      "request": {
+        "offset": 0,
+        "length": 1000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-length-1000.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    },
+    {
+      "label": "tail",
+      "request": {
+        "offset": 1000,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "bundle_products-tail.json",
+      "sha256": "74bcab1b61836169e6c05fe17199257ea20d18705038ddd9c48418731d61d587"
+    },
+    {
+      "label": "first-two-repeat",
+      "request": {
+        "offset": 0,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "bundle_products-first-two-repeat.json",
+      "sha256": "1b3a090419838d739957d63ab204559d8241e0c9f6917e737a5725958d22125f"
+    }
+  ],
+  "targets": [
+    {
+      "label": "first-two",
+      "arguments": {
+        "offset": 0,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-one-two",
+      "arguments": {
+        "offset": 1,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-two-two",
+      "arguments": {
+        "offset": 2,
+        "length": 2
+      }
+    },
+    {
+      "label": "length-one-only",
+      "arguments": {
+        "length": 1
+      }
+    },
+    {
+      "label": "omitted",
+      "arguments": {}
+    },
+    {
+      "label": "explicit-none",
+      "arguments": {}
+    },
+    {
+      "label": "offset-zero-only",
+      "arguments": {
+        "offset": 0
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 0
+      }
+    },
+    {
+      "label": "length-999",
+      "arguments": {
+        "offset": 0,
+        "length": 999
+      }
+    },
+    {
+      "label": "length-1000",
+      "arguments": {
+        "offset": 0,
+        "length": 1000
+      }
+    },
+    {
+      "label": "tail",
+      "arguments": {
+        "offset": 1000,
+        "length": 2
+      }
+    },
+    {
+      "label": "first-two-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 2
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 12,
+    "nonempty": 9,
+    "empty": 3,
+    "distinct_bundles": 1,
+    "bundled_child_occurrences": 18,
+    "distinct_bundled_children": 2
+  },
+  "diagnostics": [],
+  "source_business_attempts": 13,
+  "imported_read_count": 12
+}

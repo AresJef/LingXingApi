@@ -1,0 +1,4027 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.LedgerSummary",
+  "source_sha256": "17325839ae1453897ca17dc6e871c1a0d56b636391aa34173c4438187f88c681",
+  "checks": {
+    "october-month-default/length": {
+      "status": "proved"
+    },
+    "october-month-default/sellerIds": {
+      "status": "proved"
+    },
+    "october-month-default/asins": {
+      "status": "proved"
+    },
+    "october-month-default/mskus": {
+      "status": "proved"
+    },
+    "october-month-default/fnskus": {
+      "status": "proved"
+    },
+    "october-month-default/locations": {
+      "status": "proved"
+    },
+    "october-month-default/dimension": {
+      "status": "proved"
+    },
+    "october-month-default/date": {
+      "status": "proved"
+    },
+    "october-month-default/disposition": {
+      "status": "proved"
+    },
+    "october-month-sellable/length": {
+      "status": "proved"
+    },
+    "october-month-sellable/sellerIds": {
+      "status": "proved"
+    },
+    "october-month-sellable/asins": {
+      "status": "proved"
+    },
+    "october-month-sellable/mskus": {
+      "status": "proved"
+    },
+    "october-month-sellable/fnskus": {
+      "status": "proved"
+    },
+    "october-month-sellable/locations": {
+      "status": "proved"
+    },
+    "october-month-sellable/dimension": {
+      "status": "proved"
+    },
+    "october-month-sellable/date": {
+      "status": "proved"
+    },
+    "october-month-sellable/disposition": {
+      "status": "proved"
+    },
+    "october-month-unsellable/length": {
+      "status": "proved"
+    },
+    "october-month-unsellable/sellerIds": {
+      "status": "proved"
+    },
+    "october-month-unsellable/asins": {
+      "status": "proved"
+    },
+    "october-month-unsellable/mskus": {
+      "status": "proved"
+    },
+    "october-month-unsellable/fnskus": {
+      "status": "proved"
+    },
+    "october-month-unsellable/locations": {
+      "status": "proved"
+    },
+    "october-month-unsellable/dimension": {
+      "status": "proved"
+    },
+    "october-month-unsellable/date": {
+      "status": "proved"
+    },
+    "october-month-unsellable/disposition": {
+      "status": "proved"
+    },
+    "october-month-all/length": {
+      "status": "proved"
+    },
+    "october-month-all/sellerIds": {
+      "status": "proved"
+    },
+    "october-month-all/asins": {
+      "status": "proved"
+    },
+    "october-month-all/mskus": {
+      "status": "proved"
+    },
+    "october-month-all/fnskus": {
+      "status": "proved"
+    },
+    "october-month-all/locations": {
+      "status": "proved"
+    },
+    "october-month-all/dimension": {
+      "status": "proved"
+    },
+    "october-month-all/date": {
+      "status": "proved"
+    },
+    "october-month-all/disposition": {
+      "status": "proved"
+    },
+    "october-day/length": {
+      "status": "proved"
+    },
+    "october-day/sellerIds": {
+      "status": "proved"
+    },
+    "october-day/asins": {
+      "status": "proved"
+    },
+    "october-day/mskus": {
+      "status": "proved"
+    },
+    "october-day/fnskus": {
+      "status": "proved"
+    },
+    "october-day/locations": {
+      "status": "proved"
+    },
+    "october-day/dimension": {
+      "status": "proved"
+    },
+    "october-day/date": {
+      "status": "proved"
+    },
+    "october-day/disposition": {
+      "status": "proved"
+    },
+    "september-month/length": {
+      "status": "proved"
+    },
+    "september-month/sellerIds": {
+      "status": "proved"
+    },
+    "september-month/asins": {
+      "status": "proved"
+    },
+    "september-month/mskus": {
+      "status": "proved"
+    },
+    "september-month/fnskus": {
+      "status": "proved"
+    },
+    "september-month/locations": {
+      "status": "proved"
+    },
+    "september-month/dimension": {
+      "status": "proved"
+    },
+    "september-month/date": {
+      "status": "proved"
+    },
+    "september-month/disposition": {
+      "status": "proved"
+    },
+    "target-month-reference/length": {
+      "status": "proved"
+    },
+    "target-month-reference/sellerIds": {
+      "status": "proved"
+    },
+    "target-month-reference/asins": {
+      "status": "proved"
+    },
+    "target-month-reference/mskus": {
+      "status": "proved"
+    },
+    "target-month-reference/fnskus": {
+      "status": "proved"
+    },
+    "target-month-reference/locations": {
+      "status": "proved"
+    },
+    "target-month-reference/dimension": {
+      "status": "proved"
+    },
+    "target-month-reference/date": {
+      "status": "proved"
+    },
+    "target-month-reference/disposition": {
+      "status": "proved"
+    },
+    "target-day-reference/length": {
+      "status": "proved"
+    },
+    "target-day-reference/sellerIds": {
+      "status": "proved"
+    },
+    "target-day-reference/asins": {
+      "status": "proved"
+    },
+    "target-day-reference/mskus": {
+      "status": "proved"
+    },
+    "target-day-reference/fnskus": {
+      "status": "proved"
+    },
+    "target-day-reference/locations": {
+      "status": "proved"
+    },
+    "target-day-reference/dimension": {
+      "status": "proved"
+    },
+    "target-day-reference/date": {
+      "status": "proved"
+    },
+    "target-day-reference/disposition": {
+      "status": "proved"
+    },
+    "default-pagination/length": {
+      "status": "proved"
+    },
+    "default-pagination/sellerIds": {
+      "status": "proved"
+    },
+    "default-pagination/asins": {
+      "status": "proved"
+    },
+    "default-pagination/mskus": {
+      "status": "proved"
+    },
+    "default-pagination/fnskus": {
+      "status": "proved"
+    },
+    "default-pagination/locations": {
+      "status": "proved"
+    },
+    "default-pagination/dimension": {
+      "status": "proved"
+    },
+    "default-pagination/date": {
+      "status": "proved"
+    },
+    "default-pagination/disposition": {
+      "status": "proved"
+    },
+    "only-length/length": {
+      "status": "proved"
+    },
+    "only-length/sellerIds": {
+      "status": "proved"
+    },
+    "only-length/asins": {
+      "status": "proved"
+    },
+    "only-length/mskus": {
+      "status": "proved"
+    },
+    "only-length/fnskus": {
+      "status": "proved"
+    },
+    "only-length/locations": {
+      "status": "proved"
+    },
+    "only-length/dimension": {
+      "status": "proved"
+    },
+    "only-length/date": {
+      "status": "proved"
+    },
+    "only-length/disposition": {
+      "status": "proved"
+    },
+    "only-offset/length": {
+      "status": "proved"
+    },
+    "only-offset/sellerIds": {
+      "status": "proved"
+    },
+    "only-offset/asins": {
+      "status": "proved"
+    },
+    "only-offset/mskus": {
+      "status": "proved"
+    },
+    "only-offset/fnskus": {
+      "status": "proved"
+    },
+    "only-offset/locations": {
+      "status": "proved"
+    },
+    "only-offset/dimension": {
+      "status": "proved"
+    },
+    "only-offset/date": {
+      "status": "proved"
+    },
+    "only-offset/disposition": {
+      "status": "proved"
+    },
+    "explicit-default/length": {
+      "status": "proved"
+    },
+    "explicit-default/sellerIds": {
+      "status": "proved"
+    },
+    "explicit-default/asins": {
+      "status": "proved"
+    },
+    "explicit-default/mskus": {
+      "status": "proved"
+    },
+    "explicit-default/fnskus": {
+      "status": "proved"
+    },
+    "explicit-default/locations": {
+      "status": "proved"
+    },
+    "explicit-default/dimension": {
+      "status": "proved"
+    },
+    "explicit-default/date": {
+      "status": "proved"
+    },
+    "explicit-default/disposition": {
+      "status": "proved"
+    },
+    "month-page-0/length": {
+      "status": "proved"
+    },
+    "month-page-0/sellerIds": {
+      "status": "proved"
+    },
+    "month-page-0/asins": {
+      "status": "proved"
+    },
+    "month-page-0/mskus": {
+      "status": "proved"
+    },
+    "month-page-0/fnskus": {
+      "status": "proved"
+    },
+    "month-page-0/locations": {
+      "status": "proved"
+    },
+    "month-page-0/dimension": {
+      "status": "proved"
+    },
+    "month-page-0/date": {
+      "status": "proved"
+    },
+    "month-page-0/disposition": {
+      "status": "proved"
+    },
+    "month-page-10/length": {
+      "status": "proved"
+    },
+    "month-page-10/sellerIds": {
+      "status": "proved"
+    },
+    "month-page-10/asins": {
+      "status": "proved"
+    },
+    "month-page-10/mskus": {
+      "status": "proved"
+    },
+    "month-page-10/fnskus": {
+      "status": "proved"
+    },
+    "month-page-10/locations": {
+      "status": "proved"
+    },
+    "month-page-10/dimension": {
+      "status": "proved"
+    },
+    "month-page-10/date": {
+      "status": "proved"
+    },
+    "month-page-10/disposition": {
+      "status": "proved"
+    },
+    "month-page-20/length": {
+      "status": "proved"
+    },
+    "month-page-20/sellerIds": {
+      "status": "proved"
+    },
+    "month-page-20/asins": {
+      "status": "proved"
+    },
+    "month-page-20/mskus": {
+      "status": "proved"
+    },
+    "month-page-20/fnskus": {
+      "status": "proved"
+    },
+    "month-page-20/locations": {
+      "status": "proved"
+    },
+    "month-page-20/dimension": {
+      "status": "proved"
+    },
+    "month-page-20/date": {
+      "status": "proved"
+    },
+    "month-page-20/disposition": {
+      "status": "proved"
+    },
+    "month-page-30/length": {
+      "status": "proved"
+    },
+    "month-page-30/sellerIds": {
+      "status": "proved"
+    },
+    "month-page-30/asins": {
+      "status": "proved"
+    },
+    "month-page-30/mskus": {
+      "status": "proved"
+    },
+    "month-page-30/fnskus": {
+      "status": "proved"
+    },
+    "month-page-30/locations": {
+      "status": "proved"
+    },
+    "month-page-30/dimension": {
+      "status": "proved"
+    },
+    "month-page-30/date": {
+      "status": "proved"
+    },
+    "month-page-30/disposition": {
+      "status": "proved"
+    },
+    "month-page-40/length": {
+      "status": "proved"
+    },
+    "month-page-40/sellerIds": {
+      "status": "proved"
+    },
+    "month-page-40/asins": {
+      "status": "proved"
+    },
+    "month-page-40/mskus": {
+      "status": "proved"
+    },
+    "month-page-40/fnskus": {
+      "status": "proved"
+    },
+    "month-page-40/locations": {
+      "status": "proved"
+    },
+    "month-page-40/dimension": {
+      "status": "proved"
+    },
+    "month-page-40/date": {
+      "status": "proved"
+    },
+    "month-page-40/disposition": {
+      "status": "proved"
+    },
+    "month-unaligned-1/length": {
+      "status": "proved"
+    },
+    "month-unaligned-1/sellerIds": {
+      "status": "proved"
+    },
+    "month-unaligned-1/asins": {
+      "status": "proved"
+    },
+    "month-unaligned-1/mskus": {
+      "status": "proved"
+    },
+    "month-unaligned-1/fnskus": {
+      "status": "proved"
+    },
+    "month-unaligned-1/locations": {
+      "status": "proved"
+    },
+    "month-unaligned-1/dimension": {
+      "status": "proved"
+    },
+    "month-unaligned-1/date": {
+      "status": "proved"
+    },
+    "month-unaligned-1/disposition": {
+      "status": "proved"
+    },
+    "month-unaligned-9/length": {
+      "status": "proved"
+    },
+    "month-unaligned-9/sellerIds": {
+      "status": "proved"
+    },
+    "month-unaligned-9/asins": {
+      "status": "proved"
+    },
+    "month-unaligned-9/mskus": {
+      "status": "proved"
+    },
+    "month-unaligned-9/fnskus": {
+      "status": "proved"
+    },
+    "month-unaligned-9/locations": {
+      "status": "proved"
+    },
+    "month-unaligned-9/dimension": {
+      "status": "proved"
+    },
+    "month-unaligned-9/date": {
+      "status": "proved"
+    },
+    "month-unaligned-9/disposition": {
+      "status": "proved"
+    },
+    "month-unaligned-11/length": {
+      "status": "proved"
+    },
+    "month-unaligned-11/sellerIds": {
+      "status": "proved"
+    },
+    "month-unaligned-11/asins": {
+      "status": "proved"
+    },
+    "month-unaligned-11/mskus": {
+      "status": "proved"
+    },
+    "month-unaligned-11/fnskus": {
+      "status": "proved"
+    },
+    "month-unaligned-11/locations": {
+      "status": "proved"
+    },
+    "month-unaligned-11/dimension": {
+      "status": "proved"
+    },
+    "month-unaligned-11/date": {
+      "status": "proved"
+    },
+    "month-unaligned-11/disposition": {
+      "status": "proved"
+    },
+    "month-length-one/length": {
+      "status": "proved"
+    },
+    "month-length-one/sellerIds": {
+      "status": "proved"
+    },
+    "month-length-one/asins": {
+      "status": "proved"
+    },
+    "month-length-one/mskus": {
+      "status": "proved"
+    },
+    "month-length-one/fnskus": {
+      "status": "proved"
+    },
+    "month-length-one/locations": {
+      "status": "proved"
+    },
+    "month-length-one/dimension": {
+      "status": "proved"
+    },
+    "month-length-one/date": {
+      "status": "proved"
+    },
+    "month-length-one/disposition": {
+      "status": "proved"
+    },
+    "disposition-sellable/length": {
+      "status": "proved"
+    },
+    "disposition-sellable/sellerIds": {
+      "status": "proved"
+    },
+    "disposition-sellable/asins": {
+      "status": "proved"
+    },
+    "disposition-sellable/mskus": {
+      "status": "proved"
+    },
+    "disposition-sellable/fnskus": {
+      "status": "proved"
+    },
+    "disposition-sellable/locations": {
+      "status": "proved"
+    },
+    "disposition-sellable/dimension": {
+      "status": "proved"
+    },
+    "disposition-sellable/date": {
+      "status": "proved"
+    },
+    "disposition-sellable/disposition": {
+      "status": "proved"
+    },
+    "disposition-unsellable/length": {
+      "status": "proved"
+    },
+    "disposition-unsellable/sellerIds": {
+      "status": "proved"
+    },
+    "disposition-unsellable/asins": {
+      "status": "proved"
+    },
+    "disposition-unsellable/mskus": {
+      "status": "proved"
+    },
+    "disposition-unsellable/fnskus": {
+      "status": "proved"
+    },
+    "disposition-unsellable/locations": {
+      "status": "proved"
+    },
+    "disposition-unsellable/dimension": {
+      "status": "proved"
+    },
+    "disposition-unsellable/date": {
+      "status": "proved"
+    },
+    "disposition-unsellable/disposition": {
+      "status": "proved"
+    },
+    "disposition-all/length": {
+      "status": "proved"
+    },
+    "disposition-all/sellerIds": {
+      "status": "proved"
+    },
+    "disposition-all/asins": {
+      "status": "proved"
+    },
+    "disposition-all/mskus": {
+      "status": "proved"
+    },
+    "disposition-all/fnskus": {
+      "status": "proved"
+    },
+    "disposition-all/locations": {
+      "status": "proved"
+    },
+    "disposition-all/dimension": {
+      "status": "proved"
+    },
+    "disposition-all/date": {
+      "status": "proved"
+    },
+    "disposition-all/disposition": {
+      "status": "proved"
+    },
+    "seller-list/length": {
+      "status": "proved"
+    },
+    "seller-list/sellerIds": {
+      "status": "proved"
+    },
+    "seller-list/asins": {
+      "status": "proved"
+    },
+    "seller-list/mskus": {
+      "status": "proved"
+    },
+    "seller-list/fnskus": {
+      "status": "proved"
+    },
+    "seller-list/locations": {
+      "status": "proved"
+    },
+    "seller-list/dimension": {
+      "status": "proved"
+    },
+    "seller-list/date": {
+      "status": "proved"
+    },
+    "seller-list/disposition": {
+      "status": "proved"
+    },
+    "asin-list/length": {
+      "status": "proved"
+    },
+    "asin-list/sellerIds": {
+      "status": "proved"
+    },
+    "asin-list/asins": {
+      "status": "proved"
+    },
+    "asin-list/mskus": {
+      "status": "proved"
+    },
+    "asin-list/fnskus": {
+      "status": "proved"
+    },
+    "asin-list/locations": {
+      "status": "proved"
+    },
+    "asin-list/dimension": {
+      "status": "proved"
+    },
+    "asin-list/date": {
+      "status": "proved"
+    },
+    "asin-list/disposition": {
+      "status": "proved"
+    },
+    "mskus-single/length": {
+      "status": "proved"
+    },
+    "mskus-single/sellerIds": {
+      "status": "proved"
+    },
+    "mskus-single/asins": {
+      "status": "proved"
+    },
+    "mskus-single/mskus": {
+      "status": "proved"
+    },
+    "mskus-single/fnskus": {
+      "status": "proved"
+    },
+    "mskus-single/locations": {
+      "status": "proved"
+    },
+    "mskus-single/dimension": {
+      "status": "proved"
+    },
+    "mskus-single/date": {
+      "status": "proved"
+    },
+    "mskus-single/disposition": {
+      "status": "proved"
+    },
+    "mskus-multi/length": {
+      "status": "proved"
+    },
+    "mskus-multi/sellerIds": {
+      "status": "proved"
+    },
+    "mskus-multi/asins": {
+      "status": "proved"
+    },
+    "mskus-multi/mskus": {
+      "status": "proved"
+    },
+    "mskus-multi/fnskus": {
+      "status": "proved"
+    },
+    "mskus-multi/locations": {
+      "status": "proved"
+    },
+    "mskus-multi/dimension": {
+      "status": "proved"
+    },
+    "mskus-multi/date": {
+      "status": "proved"
+    },
+    "mskus-multi/disposition": {
+      "status": "proved"
+    },
+    "fnskus-single/length": {
+      "status": "proved"
+    },
+    "fnskus-single/sellerIds": {
+      "status": "proved"
+    },
+    "fnskus-single/asins": {
+      "status": "proved"
+    },
+    "fnskus-single/mskus": {
+      "status": "proved"
+    },
+    "fnskus-single/fnskus": {
+      "status": "proved"
+    },
+    "fnskus-single/locations": {
+      "status": "proved"
+    },
+    "fnskus-single/dimension": {
+      "status": "proved"
+    },
+    "fnskus-single/date": {
+      "status": "proved"
+    },
+    "fnskus-single/disposition": {
+      "status": "proved"
+    },
+    "fnskus-multi/length": {
+      "status": "proved"
+    },
+    "fnskus-multi/sellerIds": {
+      "status": "proved"
+    },
+    "fnskus-multi/asins": {
+      "status": "proved"
+    },
+    "fnskus-multi/mskus": {
+      "status": "proved"
+    },
+    "fnskus-multi/fnskus": {
+      "status": "proved"
+    },
+    "fnskus-multi/locations": {
+      "status": "proved"
+    },
+    "fnskus-multi/dimension": {
+      "status": "proved"
+    },
+    "fnskus-multi/date": {
+      "status": "proved"
+    },
+    "fnskus-multi/disposition": {
+      "status": "proved"
+    },
+    "country_codes-single/length": {
+      "status": "proved"
+    },
+    "country_codes-single/sellerIds": {
+      "status": "proved"
+    },
+    "country_codes-single/asins": {
+      "status": "proved"
+    },
+    "country_codes-single/mskus": {
+      "status": "proved"
+    },
+    "country_codes-single/fnskus": {
+      "status": "proved"
+    },
+    "country_codes-single/locations": {
+      "status": "proved"
+    },
+    "country_codes-single/dimension": {
+      "status": "proved"
+    },
+    "country_codes-single/date": {
+      "status": "proved"
+    },
+    "country_codes-single/disposition": {
+      "status": "proved"
+    },
+    "country_codes-multi/length": {
+      "status": "proved"
+    },
+    "country_codes-multi/sellerIds": {
+      "status": "proved"
+    },
+    "country_codes-multi/asins": {
+      "status": "proved"
+    },
+    "country_codes-multi/mskus": {
+      "status": "proved"
+    },
+    "country_codes-multi/fnskus": {
+      "status": "proved"
+    },
+    "country_codes-multi/locations": {
+      "status": "proved"
+    },
+    "country_codes-multi/dimension": {
+      "status": "proved"
+    },
+    "country_codes-multi/date": {
+      "status": "proved"
+    },
+    "country_codes-multi/disposition": {
+      "status": "proved"
+    },
+    "all-filters-intersection/length": {
+      "status": "proved"
+    },
+    "all-filters-intersection/sellerIds": {
+      "status": "proved"
+    },
+    "all-filters-intersection/asins": {
+      "status": "proved"
+    },
+    "all-filters-intersection/mskus": {
+      "status": "proved"
+    },
+    "all-filters-intersection/fnskus": {
+      "status": "proved"
+    },
+    "all-filters-intersection/locations": {
+      "status": "proved"
+    },
+    "all-filters-intersection/dimension": {
+      "status": "proved"
+    },
+    "all-filters-intersection/date": {
+      "status": "proved"
+    },
+    "all-filters-intersection/disposition": {
+      "status": "proved"
+    },
+    "month-short-date-input/length": {
+      "status": "proved"
+    },
+    "month-short-date-input/sellerIds": {
+      "status": "proved"
+    },
+    "month-short-date-input/asins": {
+      "status": "proved"
+    },
+    "month-short-date-input/mskus": {
+      "status": "proved"
+    },
+    "month-short-date-input/fnskus": {
+      "status": "proved"
+    },
+    "month-short-date-input/locations": {
+      "status": "proved"
+    },
+    "month-short-date-input/dimension": {
+      "status": "proved"
+    },
+    "month-short-date-input/date": {
+      "status": "proved"
+    },
+    "month-short-date-input/disposition": {
+      "status": "proved"
+    },
+    "two-month-window/length": {
+      "status": "proved"
+    },
+    "two-month-window/sellerIds": {
+      "status": "proved"
+    },
+    "two-month-window/asins": {
+      "status": "proved"
+    },
+    "two-month-window/mskus": {
+      "status": "proved"
+    },
+    "two-month-window/fnskus": {
+      "status": "proved"
+    },
+    "two-month-window/locations": {
+      "status": "proved"
+    },
+    "two-month-window/dimension": {
+      "status": "proved"
+    },
+    "two-month-window/date": {
+      "status": "proved"
+    },
+    "two-month-window/disposition": {
+      "status": "proved"
+    },
+    "three-day-window/length": {
+      "status": "proved"
+    },
+    "three-day-window/sellerIds": {
+      "status": "proved"
+    },
+    "three-day-window/asins": {
+      "status": "proved"
+    },
+    "three-day-window/mskus": {
+      "status": "proved"
+    },
+    "three-day-window/fnskus": {
+      "status": "proved"
+    },
+    "three-day-window/locations": {
+      "status": "proved"
+    },
+    "three-day-window/dimension": {
+      "status": "proved"
+    },
+    "three-day-window/date": {
+      "status": "proved"
+    },
+    "three-day-window/disposition": {
+      "status": "proved"
+    },
+    "day-page-0/length": {
+      "status": "proved"
+    },
+    "day-page-0/sellerIds": {
+      "status": "proved"
+    },
+    "day-page-0/asins": {
+      "status": "proved"
+    },
+    "day-page-0/mskus": {
+      "status": "proved"
+    },
+    "day-page-0/fnskus": {
+      "status": "proved"
+    },
+    "day-page-0/locations": {
+      "status": "proved"
+    },
+    "day-page-0/dimension": {
+      "status": "proved"
+    },
+    "day-page-0/date": {
+      "status": "proved"
+    },
+    "day-page-0/disposition": {
+      "status": "proved"
+    },
+    "day-page-10/length": {
+      "status": "proved"
+    },
+    "day-page-10/sellerIds": {
+      "status": "proved"
+    },
+    "day-page-10/asins": {
+      "status": "proved"
+    },
+    "day-page-10/mskus": {
+      "status": "proved"
+    },
+    "day-page-10/fnskus": {
+      "status": "proved"
+    },
+    "day-page-10/locations": {
+      "status": "proved"
+    },
+    "day-page-10/dimension": {
+      "status": "proved"
+    },
+    "day-page-10/date": {
+      "status": "proved"
+    },
+    "day-page-10/disposition": {
+      "status": "proved"
+    },
+    "day-page-20/length": {
+      "status": "proved"
+    },
+    "day-page-20/sellerIds": {
+      "status": "proved"
+    },
+    "day-page-20/asins": {
+      "status": "proved"
+    },
+    "day-page-20/mskus": {
+      "status": "proved"
+    },
+    "day-page-20/fnskus": {
+      "status": "proved"
+    },
+    "day-page-20/locations": {
+      "status": "proved"
+    },
+    "day-page-20/dimension": {
+      "status": "proved"
+    },
+    "day-page-20/date": {
+      "status": "proved"
+    },
+    "day-page-20/disposition": {
+      "status": "proved"
+    },
+    "day-page-30/length": {
+      "status": "proved"
+    },
+    "day-page-30/sellerIds": {
+      "status": "proved"
+    },
+    "day-page-30/asins": {
+      "status": "proved"
+    },
+    "day-page-30/mskus": {
+      "status": "proved"
+    },
+    "day-page-30/fnskus": {
+      "status": "proved"
+    },
+    "day-page-30/locations": {
+      "status": "proved"
+    },
+    "day-page-30/dimension": {
+      "status": "proved"
+    },
+    "day-page-30/date": {
+      "status": "proved"
+    },
+    "day-page-30/disposition": {
+      "status": "proved"
+    },
+    "day-unaligned-one/length": {
+      "status": "proved"
+    },
+    "day-unaligned-one/sellerIds": {
+      "status": "proved"
+    },
+    "day-unaligned-one/asins": {
+      "status": "proved"
+    },
+    "day-unaligned-one/mskus": {
+      "status": "proved"
+    },
+    "day-unaligned-one/fnskus": {
+      "status": "proved"
+    },
+    "day-unaligned-one/locations": {
+      "status": "proved"
+    },
+    "day-unaligned-one/dimension": {
+      "status": "proved"
+    },
+    "day-unaligned-one/date": {
+      "status": "proved"
+    },
+    "day-unaligned-one/disposition": {
+      "status": "proved"
+    },
+    "seller-multi/length": {
+      "status": "proved"
+    },
+    "seller-multi/sellerIds": {
+      "status": "proved"
+    },
+    "seller-multi/asins": {
+      "status": "proved"
+    },
+    "seller-multi/mskus": {
+      "status": "proved"
+    },
+    "seller-multi/fnskus": {
+      "status": "proved"
+    },
+    "seller-multi/locations": {
+      "status": "proved"
+    },
+    "seller-multi/dimension": {
+      "status": "proved"
+    },
+    "seller-multi/date": {
+      "status": "proved"
+    },
+    "seller-multi/disposition": {
+      "status": "proved"
+    },
+    "asin-multi/length": {
+      "status": "proved"
+    },
+    "asin-multi/sellerIds": {
+      "status": "proved"
+    },
+    "asin-multi/asins": {
+      "status": "proved"
+    },
+    "asin-multi/mskus": {
+      "status": "proved"
+    },
+    "asin-multi/fnskus": {
+      "status": "proved"
+    },
+    "asin-multi/locations": {
+      "status": "proved"
+    },
+    "asin-multi/dimension": {
+      "status": "proved"
+    },
+    "asin-multi/date": {
+      "status": "proved"
+    },
+    "asin-multi/disposition": {
+      "status": "proved"
+    },
+    "month-reference-reread/length": {
+      "status": "proved"
+    },
+    "month-reference-reread/sellerIds": {
+      "status": "proved"
+    },
+    "month-reference-reread/asins": {
+      "status": "proved"
+    },
+    "month-reference-reread/mskus": {
+      "status": "proved"
+    },
+    "month-reference-reread/fnskus": {
+      "status": "proved"
+    },
+    "month-reference-reread/locations": {
+      "status": "proved"
+    },
+    "month-reference-reread/dimension": {
+      "status": "proved"
+    },
+    "month-reference-reread/date": {
+      "status": "proved"
+    },
+    "month-reference-reread/disposition": {
+      "status": "proved"
+    },
+    "day-reference-reread/length": {
+      "status": "proved"
+    },
+    "day-reference-reread/sellerIds": {
+      "status": "proved"
+    },
+    "day-reference-reread/asins": {
+      "status": "proved"
+    },
+    "day-reference-reread/mskus": {
+      "status": "proved"
+    },
+    "day-reference-reread/fnskus": {
+      "status": "proved"
+    },
+    "day-reference-reread/locations": {
+      "status": "proved"
+    },
+    "day-reference-reread/dimension": {
+      "status": "proved"
+    },
+    "day-reference-reread/date": {
+      "status": "proved"
+    },
+    "day-reference-reread/disposition": {
+      "status": "proved"
+    },
+    "initial-all-equals-omitted": {
+      "status": "proved"
+    },
+    "month-reference-reread/complete-reference": {
+      "status": "proved"
+    },
+    "seller-list/complete-reference": {
+      "status": "proved"
+    },
+    "asin-list/complete-reference": {
+      "status": "proved"
+    },
+    "month-short-date-input/complete-reference": {
+      "status": "proved"
+    },
+    "disposition-all/complete-reference": {
+      "status": "proved"
+    },
+    "month/complete-data-reread": {
+      "status": "proved"
+    },
+    "month/complete-reference-total": {
+      "status": "proved"
+    },
+    "month-page-0/query": {
+      "status": "proved"
+    },
+    "month-page-0/total": {
+      "status": "proved"
+    },
+    "month-page-0/ordered-page": {
+      "status": "proved"
+    },
+    "month-page-10/query": {
+      "status": "proved"
+    },
+    "month-page-10/total": {
+      "status": "proved"
+    },
+    "month-page-10/ordered-page": {
+      "status": "proved"
+    },
+    "month-page-20/query": {
+      "status": "proved"
+    },
+    "month-page-20/total": {
+      "status": "proved"
+    },
+    "month-page-20/ordered-page": {
+      "status": "proved"
+    },
+    "month-page-30/query": {
+      "status": "proved"
+    },
+    "month-page-30/total": {
+      "status": "proved"
+    },
+    "month-page-30/ordered-page": {
+      "status": "proved"
+    },
+    "month-page-40/query": {
+      "status": "proved"
+    },
+    "month-page-40/total": {
+      "status": "proved"
+    },
+    "month-page-40/ordered-page": {
+      "status": "proved"
+    },
+    "month/fixed10-ordered-complete": {
+      "status": "proved"
+    },
+    "month/fixed10-complete-multiset": {
+      "status": "proved"
+    },
+    "month/terminal-empty": {
+      "status": "proved"
+    },
+    "month/unique-identities": {
+      "status": "proved"
+    },
+    "day/complete-data-reread": {
+      "status": "proved"
+    },
+    "day/complete-reference-total": {
+      "status": "proved"
+    },
+    "day-page-0/query": {
+      "status": "proved"
+    },
+    "day-page-0/total": {
+      "status": "proved"
+    },
+    "day-page-0/ordered-page": {
+      "status": "proved"
+    },
+    "day-page-10/query": {
+      "status": "proved"
+    },
+    "day-page-10/total": {
+      "status": "proved"
+    },
+    "day-page-10/ordered-page": {
+      "status": "proved"
+    },
+    "day-page-20/query": {
+      "status": "proved"
+    },
+    "day-page-20/total": {
+      "status": "proved"
+    },
+    "day-page-20/ordered-page": {
+      "status": "proved"
+    },
+    "day-page-30/query": {
+      "status": "proved"
+    },
+    "day-page-30/total": {
+      "status": "proved"
+    },
+    "day-page-30/ordered-page": {
+      "status": "proved"
+    },
+    "day/fixed10-ordered-complete": {
+      "status": "proved"
+    },
+    "day/fixed10-complete-multiset": {
+      "status": "proved"
+    },
+    "day/terminal-empty": {
+      "status": "proved"
+    },
+    "day/unique-identities": {
+      "status": "proved"
+    },
+    "default-pagination/default20": {
+      "status": "proved"
+    },
+    "only-length/default20": {
+      "status": "proved"
+    },
+    "only-offset/default20": {
+      "status": "proved"
+    },
+    "explicit-default/default20": {
+      "status": "proved"
+    },
+    "length-one-first-row": {
+      "status": "proved"
+    },
+    "month-unaligned-1/observed-page-not-row-offset": {
+      "status": "proved"
+    },
+    "month-unaligned-9/observed-page-not-row-offset": {
+      "status": "proved"
+    },
+    "month-unaligned-11/observed-page-not-row-offset": {
+      "status": "proved"
+    },
+    "day-unaligned-one/observed-page-not-row-offset": {
+      "status": "proved"
+    },
+    "disposition-sellable/exact-subset": {
+      "status": "proved"
+    },
+    "disposition-unsellable/exact-subset": {
+      "status": "proved"
+    },
+    "disposition-partition": {
+      "status": "proved"
+    },
+    "mskus-single/exact-subset": {
+      "status": "proved"
+    },
+    "mskus-multi/exact-subset": {
+      "status": "proved"
+    },
+    "fnskus-single/exact-subset": {
+      "status": "proved"
+    },
+    "fnskus-multi/exact-subset": {
+      "status": "proved"
+    },
+    "country_codes-single/exact-subset": {
+      "status": "proved"
+    },
+    "country_codes-multi/exact-subset": {
+      "status": "proved"
+    },
+    "all-filters-intersection/exact-subset": {
+      "status": "proved"
+    },
+    "two-month-includes-october": {
+      "status": "proved"
+    },
+    "three-day-includes-reference": {
+      "status": "proved"
+    },
+    "seller-multi/includes-target": {
+      "status": "proved"
+    },
+    "asin-multi/includes-target": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "source_sha256": {
+      "plan01-private.json": "6c75fb743522dfba6cf84c4884e63b5638b07ba3cbc76440a58a08d47e55b142",
+      "private/batch01/manifest.json": "a54ea19bbad7b83473b5116cfd473d3f92db4c71325817ec30504af037a6a6a6",
+      "private/batch01/0001-october-month-default-p1-attempt-1.json": "000cae236ad15d728f1762d833b169df9aec7c9dbd43b85f5e400479378131fb",
+      "private/batch01/0001-october-month-default-p1-transport-request.json": "15ce5dcc9ca62ad1fc3f40db6a59e4527915bc782d7780ab1babe3777ea3b567",
+      "private/batch01/0002-october-month-sellable-p1-attempt-1.json": "dcffe4cc7e0b29b1d96b86dc2a322de58c7dcc3972f4003330fcfc6aec465ff9",
+      "private/batch01/0002-october-month-sellable-p1-transport-request.json": "10b3cf9ab7bf643bc10b169eb429926d854f77a1ace4cb73e7ffaf1f9be2507a",
+      "private/batch01/0003-october-month-unsellable-p1-attempt-1.json": "4d22c187ea66b157e15005719988ef90120ecc64b1ee41e8b057d510a17fad47",
+      "private/batch01/0003-october-month-unsellable-p1-transport-request.json": "2906bfd6d443dbae7cd77089d9dac5f38e30dc90655729ab817f65ca3f971e26",
+      "private/batch01/0004-october-month-all-p1-attempt-1.json": "8b03788a47422e58b5f093023bbf8c4f3723e49cb110f1f6b86e67320fd752cd",
+      "private/batch01/0004-october-month-all-p1-transport-request.json": "2459e49ec5aa559931c23d7227d458cd997a56a8c18b09bd8e2bd6af50c97c4e",
+      "private/batch01/0005-october-day-p1-attempt-1.json": "11dea8c2fa0f73ef5ff34371eb93c871a86a9679c911f03589a1afad7fa06e62",
+      "private/batch01/0005-october-day-p1-transport-request.json": "e887378e0f6274cefbeb8bfe45f0dd111057503ee80910e06446bb84bf079e55",
+      "private/batch01/0006-september-month-p1-attempt-1.json": "2c294b9de91f09b9857d92fdaaebef465fb2af20d3bf8204d82eed41c729e7f4",
+      "private/batch01/0006-september-month-p1-transport-request.json": "d0572a363d1e437977d4d6176c392331f559d4707a0ebcaa346ccaceed142375",
+      "plan02-private.json": "2ba2e50557da2388fe0a571d86db73a45a2dcadef5e46fd707b07e18df783b27",
+      "private/batch02/manifest.json": "0a4be79d3e3a6ec58cbd0f1c53d6c7108ed3fa9bdba8291248c493c1aefe51ee",
+      "private/batch02/0007-target-month-reference-p1-attempt-1.json": "f0baada6355bd8ba31838185548a07cd32338b279200d5c3aad6d0a850f5deec",
+      "private/batch02/0007-target-month-reference-p1-transport-request.json": "852ba6f04cbc9fe3d662af35a01b714326b057cd022673b457cf6bb62093c141",
+      "private/batch02/0008-target-day-reference-p1-attempt-1.json": "dd225f1f0ae3462e77bef9db3398fb65d99a0cf703da0c8eb4ea8e3792428837",
+      "private/batch02/0008-target-day-reference-p1-transport-request.json": "765e716b8799ca41d075c7bd73210209e27c46ca3bc7fc7376716a33235d9e3c",
+      "plan03-private.json": "a26b651dc3067dae8e0ef0dfe0a330e8ef03802aefad371a5c6d3cf80fe7c282",
+      "private/batch03/manifest.json": "d58200829c34c9186167cb957b678c5474b2c443cbcd1c1925da085de817688e",
+      "private/batch03/0009-default-pagination-p1-attempt-1.json": "f90a12d825c71c510ceda26c8517b280b29a9f1a48b08ef11b9e4606bb7f883c",
+      "private/batch03/0009-default-pagination-p1-transport-request.json": "4097b17949ee2f300908ce80ed7aabaaa912704004dc42a7ac06e32fea5ff334",
+      "private/batch03/0010-only-length-p1-attempt-1.json": "f6d9304241444d390f28b344cc3d2defcba45ad8b858b9ebfbacb63c5dc07285",
+      "private/batch03/0010-only-length-p1-transport-request.json": "0e3cc62a98e23ed5ba8b384df4a840bb5ef23ec4f9b6271a59ac0ff8edd0a788",
+      "private/batch03/0011-only-offset-p1-attempt-1.json": "d158e716fe057f4002e641314cf30e2d8a863ae8a6cfd0e42a9048f0be29a686",
+      "private/batch03/0011-only-offset-p1-transport-request.json": "49f2641e1e51c9022c98726c74f6a916fb789fbc27bb1cfa54ec602c9943418f",
+      "private/batch03/0012-explicit-default-p1-attempt-1.json": "cb24a8a6a1930b8ed22c3b0d3e0b217945d4ca82e8a757f9d6e376eb5acd5f56",
+      "private/batch03/0012-explicit-default-p1-transport-request.json": "7413dbfd9ea00a553064273507dd4aea3472273333018dafd68c7e0dcfebb494",
+      "private/batch03/0013-month-page-0-p1-attempt-1.json": "1129d66f53e136f24f434c2083787268613abff6d79dff009cb130df39450d2a",
+      "private/batch03/0013-month-page-0-p1-transport-request.json": "d54677ce003963794cad16d51a5850d07e5491768b68180f01a004c812e45b01",
+      "private/batch03/0014-month-page-10-p1-attempt-1.json": "10abcfbe32325937e864a0beb05b1284c284133035d673b602f916ad82147ea9",
+      "private/batch03/0014-month-page-10-p1-transport-request.json": "cb0df90990647fd6be38cc1c6deef5104fb37fd0f0075ebc6eb910e2e76cdba0",
+      "private/batch03/0015-month-page-20-p1-attempt-1.json": "f1ddf536c07965ac6f1fd355acaf80eec60b9583eeb110726a924258e7405319",
+      "private/batch03/0015-month-page-20-p1-transport-request.json": "fd2540a546b215fd1f1ec7797e3c05e8713f5c69f88e978186f02dca51aaff18",
+      "private/batch03/0016-month-page-30-p1-attempt-1.json": "4f874875bed7b62e9b777144c71490431113aeca3f6e71d0ba21f4267e74f30e",
+      "private/batch03/0016-month-page-30-p1-transport-request.json": "2a78a228e9a2169abbe95c6bf4a27a7d96518467dc2b9f9f35bfd51125907cee",
+      "private/batch03/0017-month-page-40-p1-attempt-1.json": "747ffb4c6196f5cd1a4d4748d79975789757b7532341aa38fac05fb37f0c4c70",
+      "private/batch03/0017-month-page-40-p1-transport-request.json": "7248b24bba0d31e40d2982166866504b9042260825509e97233df13f0ec4d4df",
+      "private/batch03/0018-month-unaligned-1-p1-attempt-1.json": "7fec7ba0e80b70a697d0afcd60a5d9b607ffcf9ad60da51da04b9693f4f6897b",
+      "private/batch03/0018-month-unaligned-1-p1-transport-request.json": "41a39db6a1091889b875ef16a94447fe50a18962a11159a0d5760ab949716ab9",
+      "private/batch03/0019-month-unaligned-9-p1-attempt-1.json": "7a3941cb38c00969ef8d417f669a32745cf3b4ab6217a283dc8cc281bcf25cbb",
+      "private/batch03/0019-month-unaligned-9-p1-transport-request.json": "d93406dc2c459b851877c02292ee8b20e6d1c78a4c6fa351f88cb5d3bf4fa920",
+      "private/batch03/0020-month-unaligned-11-p1-attempt-1.json": "4866a1a96860735226c36255a19085e6a44b9c3f1f2b175312e25ee29f6ab00e",
+      "private/batch03/0020-month-unaligned-11-p1-transport-request.json": "02143de9b3dff836d9077f9e76b0b0754312702db7ea90c7e3ba9a4def4a627d",
+      "private/batch03/0021-month-length-one-p1-attempt-1.json": "cca5b4945d587f1882a01279ba74018eefeb914082cad3757bffaa2b5a8f995f",
+      "private/batch03/0021-month-length-one-p1-transport-request.json": "480cd357537fe716ef8185b3a29e1315ea8b1b61e128cd49861acd6d90195278",
+      "private/batch03/0022-disposition-sellable-p1-attempt-1.json": "84927fddc77336c76c60772fde155a44d06b62e96b124cdc1f4c3775212f79bb",
+      "private/batch03/0022-disposition-sellable-p1-transport-request.json": "9508da8450b4c7fcf17c7e4348b94defdcd384698522cb94d23c7c2669728619",
+      "private/batch03/0023-disposition-unsellable-p1-attempt-1.json": "fa6b748418239bc6c68e57321aea8eb8421a6011a414cf9c14740d9b4d0063e7",
+      "private/batch03/0023-disposition-unsellable-p1-transport-request.json": "347a3ada984b9137a5fc2767f1fd4b4576df5ae195e38da00ab21705d0546258",
+      "private/batch03/0024-disposition-all-p1-attempt-1.json": "919868fce694355c6a6cb659d25f01304a5d7136c6f5ced107acaf49986a53a9",
+      "private/batch03/0024-disposition-all-p1-transport-request.json": "1b42acb416224f489094e6bb590e9edac517e3041132884c62555c549fae2b0b",
+      "private/batch03/0025-seller-list-p1-attempt-1.json": "ec77a9d794a2fc59c7ba9a9488320270669d73960c0699bd2aa1bd3585c93960",
+      "private/batch03/0025-seller-list-p1-transport-request.json": "852ba6f04cbc9fe3d662af35a01b714326b057cd022673b457cf6bb62093c141",
+      "private/batch03/0026-asin-list-p1-attempt-1.json": "a7b420e9dfaff86c6e5b8d656db023900e803230b50bd9c3489a493b6a62d368",
+      "private/batch03/0026-asin-list-p1-transport-request.json": "852ba6f04cbc9fe3d662af35a01b714326b057cd022673b457cf6bb62093c141",
+      "private/batch03/0027-mskus-single-p1-attempt-1.json": "2a2996f0774fa40b94e4152f58f6a05331c64befd4f4bd3aef2b11b8e47a6bbd",
+      "private/batch03/0027-mskus-single-p1-transport-request.json": "86753a10f610f160308272cc49e0638d490ed1466fa0f4a0d6776801ec768eeb",
+      "private/batch03/0028-mskus-multi-p1-attempt-1.json": "d0455fb9f3f671a98557c49d7e346d0b37e605983144c0561f9045090ee96ae5",
+      "private/batch03/0028-mskus-multi-p1-transport-request.json": "88088d1ab933cca5b62068b052000aa325768760b4ce412c3645c711c4c062eb",
+      "private/batch03/0029-fnskus-single-p1-attempt-1.json": "8e7577f019154c1fd2e106aecc7b67f31a43ed549f490981626823e02eb40536",
+      "private/batch03/0029-fnskus-single-p1-transport-request.json": "728a273129e62e4791ad5d3cc8f9cf56d441a5dfcb2b2f3448918bbf3c16bb78",
+      "private/batch03/0030-fnskus-multi-p1-attempt-1.json": "29e2c5236c57053dbbaf76058a2203046bd32571937578d2db147f760fd28846",
+      "private/batch03/0030-fnskus-multi-p1-transport-request.json": "0d65f1162c301c13f34b6c2d465e1a18cfac0850a1e0b77282f909283dcd555c",
+      "private/batch03/0031-country_codes-single-p1-attempt-1.json": "e3cc70330269b8f44c3fc09a205037455b9583891604a14f20c6e6849a4c528d",
+      "private/batch03/0031-country_codes-single-p1-transport-request.json": "29ec643bb4ff59e599db1d2968e45e2819121b6d6484f5d6cf0c2b2800b70782",
+      "private/batch03/0032-country_codes-multi-p1-attempt-1.json": "4b26cd3efb82a38c60922826b967c8ad25709fef35067eeb344dfac6058c2d8f",
+      "private/batch03/0032-country_codes-multi-p1-transport-request.json": "4b75bf3b1f63ced2cef3913f9c00eba6067e98413f0cb4c256d7a5e900a97aca",
+      "private/batch03/0033-all-filters-intersection-p1-attempt-1.json": "7d2b97e7ee6e0817eac548721ca08b64e565304f2c322dbf286f2ac869df54aa",
+      "private/batch03/0033-all-filters-intersection-p1-transport-request.json": "6fdee2bb7eb0c9b231a97723587ae6620c60dbb25cc02f65b08ae6562058158a",
+      "private/batch03/0034-month-short-date-input-p1-attempt-1.json": "bb1c4fcedc1394816c5fec247124827b656a2a959b6cec599b20a560e4700967",
+      "private/batch03/0034-month-short-date-input-p1-transport-request.json": "852ba6f04cbc9fe3d662af35a01b714326b057cd022673b457cf6bb62093c141",
+      "private/batch03/0035-two-month-window-p1-attempt-1.json": "3efa97e150e282165a6caee5481213ee05c8a4c502e32a5d200fb5253be0f87e",
+      "private/batch03/0035-two-month-window-p1-transport-request.json": "bfb5250586dcd2ed28bc8ad6ff977268758fbdacc12d8cc15a2a002f4302cec0",
+      "private/batch03/0036-three-day-window-p1-attempt-1.json": "60d1aa5be61ecea859e245c6db2434d2bc2bbccf5e897d09e469717360467a4a",
+      "private/batch03/0036-three-day-window-p1-transport-request.json": "95fc1d66b498922c71c73e44d3f751c0a57a162c82324fab96dc8ea190d98b02",
+      "private/batch03/0037-day-page-0-p1-attempt-1.json": "60b7d185c8f9092fd68ba3f582776a62814bcae8330c2f18503da202e0bf4885",
+      "private/batch03/0037-day-page-0-p1-transport-request.json": "6ba6d44c7b08bee527cda8288b0255f7a465e270250a77e1ac32b70b24d67d3e",
+      "private/batch03/0038-day-page-10-p1-attempt-1.json": "ca91eb031ddc72487d665da63f2d41142b5a2ac00efba6e19d9429b5f06c7277",
+      "private/batch03/0038-day-page-10-p1-transport-request.json": "895bb8a926b189b753a5216cc0f1563affad43a2e2b5d16de220e9e8d7542bea",
+      "private/batch03/0039-day-page-20-p1-attempt-1.json": "fcea375de63f8939d673cd9a22a2ce536288f2bc3bbe0d829d6a8848ede8a8a4",
+      "private/batch03/0039-day-page-20-p1-transport-request.json": "e9a15a3d4babd98dc868380198c9ae7619a6b2b4a76eecf522cc4730c1c460bc",
+      "private/batch03/0040-day-page-30-p1-attempt-1.json": "e2068f63978116c36317e1391a3801595cba9a5bfb64c81628a6f62bbb6702aa",
+      "private/batch03/0040-day-page-30-p1-transport-request.json": "8a09c6ee67c94dec650bcb35401d4a571620f18d78ecf428424ca83a84051a11",
+      "private/batch03/0041-day-unaligned-one-p1-attempt-1.json": "e0304fe1a22ca31f44d23a701dcbc19f97d7783b2152996159eed15bb478ae48",
+      "private/batch03/0041-day-unaligned-one-p1-transport-request.json": "b1026d65a167f29b414f91a6b2ba2903299ba0cc13996deddffde5b54bd330a6",
+      "private/batch03/0042-seller-multi-p1-attempt-1.json": "daa0c11854b008bc97d64cdbdc805530bc9c66a5d65cebc04e209090706a7329",
+      "private/batch03/0042-seller-multi-p1-transport-request.json": "58a7d75272b913b1ad552e99afeb43512141f2d41bdd05ed5d49f22f1f50f50a",
+      "private/batch03/0043-asin-multi-p1-attempt-1.json": "89777a99a53aa600577999706b701a608658a9f76f6a32b330548ffa18eeda94",
+      "private/batch03/0043-asin-multi-p1-transport-request.json": "8ef75d7c1b14796fac689bed36859c9281f54b95acf50e85f0bf59615b478c2f",
+      "private/batch03/0044-month-reference-reread-p1-attempt-1.json": "77609d28edae320787407963e95034984cf754d63fea01820824cd27cca0c64a",
+      "private/batch03/0044-month-reference-reread-p1-transport-request.json": "852ba6f04cbc9fe3d662af35a01b714326b057cd022673b457cf6bb62093c141",
+      "private/batch03/0045-day-reference-reread-p1-attempt-1.json": "a99e6bc610b04c7fe41892420cd858ca7d642f989d4b4b90116f74b8ebed5c0a",
+      "private/batch03/0045-day-reference-reread-p1-transport-request.json": "765e716b8799ca41d075c7bd73210209e27c46ca3bc7fc7376716a33235d9e3c",
+      "source-index.json": "6171704776990e51ad34adfdea6cd292cabc69a7942130f599577d7926a17a6b"
+    },
+    "source_labels": "plan-case-labels"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "all-sellers-all-history-complete-export",
+    "all-history-and-future-coverage",
+    "wrapper-countId-maxLimit-orders-nonempty"
+  ],
+  "samples": [
+    {
+      "label": "october-month-default",
+      "request": {
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-october-month-default.json",
+      "sha256": "5f02df13762f7a3059029c00d55da5eb507c74af19f90161d9fcf238807606ab"
+    },
+    {
+      "label": "october-month-sellable",
+      "request": {
+        "disposition": "01",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-october-month-sellable.json",
+      "sha256": "5aa66c514c4b70305d7c99c6ccca1b5a7925083f313dd2d8177c1f5d9d227f21"
+    },
+    {
+      "label": "october-month-unsellable",
+      "request": {
+        "disposition": "02",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-october-month-unsellable.json",
+      "sha256": "6aee042cfef866bc58cb09c682f228496cbfbc05bcbe7e0ebe381da17f50e90b"
+    },
+    {
+      "label": "october-month-all",
+      "request": {
+        "disposition": "03",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-october-month-all.json",
+      "sha256": "2827f2ed545b930e3f18affcef086005629796531daa602617882f8582641b08"
+    },
+    {
+      "label": "october-day",
+      "request": {
+        "endDate": "2026-10-15",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 2,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-october-day.json",
+      "sha256": "d65271239cc87a315190163312e887746f408fbe2a1dd8343ae0c7f8da524333"
+    },
+    {
+      "label": "september-month",
+      "request": {
+        "endDate": "2026-09",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "startDate": "2026-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-september-month.json",
+      "sha256": "3411afe26cc3eb578bf05ba6f0ac8fdad9f51506e83cd35d9e75524b80a75de7"
+    },
+    {
+      "label": "target-month-reference",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-target-month-reference.json",
+      "sha256": "908fe159d8e67989edc63736784118c4e1224244db5b31a98b4ca75df1dde536"
+    },
+    {
+      "label": "target-day-reference",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-target-day-reference.json",
+      "sha256": "15fe0844920990ee4ad18d4c9a51247a2478955b4219af9c2d925687499af1c4"
+    },
+    {
+      "label": "default-pagination",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-default-pagination.json",
+      "sha256": "2f8dbe7d18ba737ae8646ffa379e1888ec810421bf50ba610e27fd6334f31958"
+    },
+    {
+      "label": "only-length",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 20,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-only-length.json",
+      "sha256": "0cd711478ab2b005a1b9950856493941c05fa64d617abaaac98e469aea14be9a"
+    },
+    {
+      "label": "only-offset",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-only-offset.json",
+      "sha256": "eab7599bef05200689e355617bd81d4e0ed411e5f2f67ae3fc1112088c5b261d"
+    },
+    {
+      "label": "explicit-default",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 20,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-explicit-default.json",
+      "sha256": "494ac42fae8c7d6e79290c211f867c978b63aa7ccad4faf0116bc106d4e8860d"
+    },
+    {
+      "label": "month-page-0",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-page-0.json",
+      "sha256": "528d4bd0ea831f3d807ae760994f2e434ff9f23393fab209186bb964406abb02"
+    },
+    {
+      "label": "month-page-10",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 10,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-page-10.json",
+      "sha256": "a4cb766a5ebca8f8ab1240b77da787c7ac063ee51a83c6be6f339364d995a6e9"
+    },
+    {
+      "label": "month-page-20",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 20,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-page-20.json",
+      "sha256": "a74db6e06cf48881fb84879c8b8cdfef35ef209e49094e6dd8ac5bf2f75a4b04"
+    },
+    {
+      "label": "month-page-30",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 30,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-page-30.json",
+      "sha256": "ff2e964d959e39b401d4c54e4de12d46337a72d0ce2f813fa9baa2b2569fb8a5"
+    },
+    {
+      "label": "month-page-40",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 40,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_summary-month-page-40.json",
+      "sha256": "aa57f2b8bebd96d6c40cb9347fe9183a7aafd9182657f9ba969e83ee2d9be5c7"
+    },
+    {
+      "label": "month-unaligned-1",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 1,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-unaligned-1.json",
+      "sha256": "bf2328f19225ba87219087803b26838fb80a39f006afa3ae8b9594f73c417334"
+    },
+    {
+      "label": "month-unaligned-9",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 9,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-unaligned-9.json",
+      "sha256": "58fd0ed0eff0ca238e9bff88cdd41d8509344ef1b3cf8e37cdc61343e8b172ce"
+    },
+    {
+      "label": "month-unaligned-11",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 10,
+        "offset": 11,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-unaligned-11.json",
+      "sha256": "b93528a5aa3a5e879bf48dc218713962604a217d1e8e9d5226ec90963fd9f3ed"
+    },
+    {
+      "label": "month-length-one",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-length-one.json",
+      "sha256": "9155453e0a14fde41d9e779e5ed95067028f1b3f2978da29c5a33d0aa1100a9f"
+    },
+    {
+      "label": "disposition-sellable",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "01",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-disposition-sellable.json",
+      "sha256": "85bf2491c1a9985577e7a9f8f5ceab250e86d8754af20b53899c1fa0084627ce"
+    },
+    {
+      "label": "disposition-unsellable",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "02",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-disposition-unsellable.json",
+      "sha256": "c9f0340ad498e620312c6ef8339c3a410913e366a809e49ee3aa226949e1ee41"
+    },
+    {
+      "label": "disposition-all",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "03",
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-disposition-all.json",
+      "sha256": "6b07b63c26f514be1d3d47d71adac47e5086fdb38a5236b1e612b1ab8613cd9c"
+    },
+    {
+      "label": "seller-list",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-seller-list.json",
+      "sha256": "7d29dc8877e54807d82828720c05279867bf9a4fa14e6e6684100935e6ed7ba3"
+    },
+    {
+      "label": "asin-list",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-asin-list.json",
+      "sha256": "827f55ba6df4307992cf2c44a1d0d732e8f4486fe98b2377342910c1ac48a3e6"
+    },
+    {
+      "label": "mskus-single",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB"
+        ],
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-mskus-single.json",
+      "sha256": "40b40c61ba9504401cc4fa0e21822634ae15afb496219cd6873fe8c4346c4073"
+    },
+    {
+      "label": "mskus-multi",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB",
+          "000-AA-AA000 000-0A0A-AA-Aab"
+        ],
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-mskus-multi.json",
+      "sha256": "331baab1e34266b68218f63a0a6a408203582ddbbbb0c8f2520791f3a986d076"
+    },
+    {
+      "label": "fnskus-single",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "fnskus": [
+          "A0000AA0AE"
+        ],
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-fnskus-single.json",
+      "sha256": "66f956670d036f51a4291a8547a5cd1aa27c90bf75c412fcee7a924d160a10b7"
+    },
+    {
+      "label": "fnskus-multi",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "fnskus": [
+          "A0000AA0AE",
+          "A000AAA00F"
+        ],
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-fnskus-multi.json",
+      "sha256": "c6b430aba64232a87d8bd610b4e5300e802558ee1885e2f09018f0e0878b72b9"
+    },
+    {
+      "label": "country_codes-single",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "locations": [
+          "ES"
+        ],
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-country_codes-single.json",
+      "sha256": "c44d876e8b6d83020dc20f0e686db78268c77005a6fa445c7c381c16012c8795"
+    },
+    {
+      "label": "country_codes-multi",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "locations": [
+          "ES",
+          "IT"
+        ],
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-country_codes-multi.json",
+      "sha256": "63cec0fa42e8379f5e61f72614d120bd6ca22360dc741e45dd437980d5e08d29"
+    },
+    {
+      "label": "all-filters-intersection",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "01",
+        "endDate": "2026-10",
+        "fnskus": [
+          "A0000AA0AE"
+        ],
+        "length": 1000,
+        "locations": [
+          "ES"
+        ],
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB"
+        ],
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-all-filters-intersection.json",
+      "sha256": "e0d65592746ce8ac3d5ff78c34f2b98c9be6c3fb2c0758f97c13f4d8739d3c1e"
+    },
+    {
+      "label": "month-short-date-input",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-short-date-input.json",
+      "sha256": "5a56eac75a7da520c65fd2d321c1463b105668a9b1e77f9c1233bbb66a645af4"
+    },
+    {
+      "label": "two-month-window",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-two-month-window.json",
+      "sha256": "15c3483da116dc90c1e5d4fe62825cd9159431a6d10ba475c1146e792956530d"
+    },
+    {
+      "label": "three-day-window",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-16",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-14"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-three-day-window.json",
+      "sha256": "91a1d2ff043ef3c7b26f3ef06f84315485df388a232ee8f12a1c38c33b74c755"
+    },
+    {
+      "label": "day-page-0",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 10,
+        "offset": 0,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-day-page-0.json",
+      "sha256": "a567b24cff2b69ad71bad686a48924a2094cdb3740fd4655a52b6d38562ad46d"
+    },
+    {
+      "label": "day-page-10",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 10,
+        "offset": 10,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-day-page-10.json",
+      "sha256": "1d38c625af7ac2a6e03dfcc3256e11648c6814e79a2f3c4c0d2b9c5603446155"
+    },
+    {
+      "label": "day-page-20",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 10,
+        "offset": 20,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-day-page-20.json",
+      "sha256": "c746c1138f50be49f5a3f5893683ffeb7530f80b53a8037111f40611b7b874be"
+    },
+    {
+      "label": "day-page-30",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 10,
+        "offset": 30,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ledger_summary-day-page-30.json",
+      "sha256": "5866831cd4e731a8de9b5fe631f666d7ddaa0fc55c4e8f4250230ad369ebfff3"
+    },
+    {
+      "label": "day-unaligned-one",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 10,
+        "offset": 1,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-day-unaligned-one.json",
+      "sha256": "5dad4b9db70c89a7457a62b284621fbb72252b938c46d9dc141caf712580a335"
+    },
+    {
+      "label": "seller-multi",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1",
+          "A0A00AA0AAA0AB"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-seller-multi.json",
+      "sha256": "a76bf38f5fd91744de214deb0a193e00f8e9347ce4f77bbf12d9093ad53354a8"
+    },
+    {
+      "label": "asin-multi",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH",
+          "A0AA00A00B"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-asin-multi.json",
+      "sha256": "d7a8f17f5bf47320e48507a4e512aa8d47183c346da1caf2c70a07e58786a621"
+    },
+    {
+      "label": "month-reference-reread",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 1,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-month-reference-reread.json",
+      "sha256": "9a6797aa1df0b6f2b30589a7e4068dc6f3ff9ae9ed77c1bab73b3ca938016a08"
+    },
+    {
+      "label": "day-reference-reread",
+      "request": {
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "endDate": "2026-10-15",
+        "length": 1000,
+        "offset": 0,
+        "queryType": 2,
+        "sellerIds": [
+          "AAAAA0AAAAAA1"
+        ],
+        "startDate": "2026-10-15"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ledger_summary-day-reference-reread.json",
+      "sha256": "7f6ea4c4f9b95b5b53bf61a3d0f880ced9ea4e9a83d629cfeb68ac592dc1c782"
+    }
+  ],
+  "targets": [
+    {
+      "label": "october-month-default",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "october-month-sellable",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "disposition": "01",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "october-month-unsellable",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "disposition": "02",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "october-month-all",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "disposition": "03",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "october-day",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "september-month",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "A00AAAA0AAA0AB",
+          "A00A0A0A00AAAB",
+          "A00A0AAAAAA0AB",
+          "A000A00AAA00AB",
+          "A000AAA0AAAA01",
+          "A000AA0AA0A0A1",
+          "A0AA00AAAAAA0B",
+          "A0AA0A0AAAAA0B",
+          "A0AAAAAAAAA00B",
+          "A0AAAA0AA0AA01",
+          "A0AA00AA0AAA0B",
+          "A0AAAAA00AAAA1",
+          "A0AAA0AA0AAA01",
+          "A0AA0A0AA00A01",
+          "A0AAAAA0AAAAA1",
+          "A0A0AAAAA0AAA1",
+          "A000AAAA0AAAA1",
+          "A00AA0AA00AAA1",
+          "A00A0AA0000AAB",
+          "A00AAAAAA0AAAB",
+          "A00AA0A0AA0AAB",
+          "A00000AAAA0A0B",
+          "A0000AAAAA00AB",
+          "A00AAAAAAAA0AB",
+          "A00AAA0AAAAAAB",
+          "A0A0A0AAAAA0AB",
+          "A0AA0A00AAA0AB",
+          "A0A00AA0AAA0AB",
+          "A0A00AAAAA0AA1",
+          "A0AA0A0AAA0AAB",
+          "A0AA0A0AAAA0AB",
+          "A0A0AA000AAAAB",
+          "A00AAAAAAAAAAB",
+          "A0AAAA0AAAA0AB",
+          "A0AAAAA0AA0A0B",
+          "A0AAAAAAAAA0AB",
+          "A0AA0AAAA0000B",
+          "A0AAA0AAAAAAB",
+          "A0AA0A00AAAA0B",
+          "A0AAAAAAAA00AB",
+          "A0A0AA00A0AAAB",
+          "A0AAA0AAAAAAC",
+          "A0A00AA0A0AAB",
+          "A0AA0AAAAA0AB",
+          "A0AA0AAAAAA0B",
+          "A0A0AA00AAAB",
+          "AA0A0A0AAAAAB",
+          "AAA0A0AAAAA0B",
+          "AAAAAA0A00AA1",
+          "AAAAA0AAAAAA1",
+          "AA0AA0A00AA0B",
+          "AAAA0AAAAAAAB",
+          "AA0A0AAA0AA0B",
+          "AA0A0AAAAAAAB",
+          "AA0AAAAA0A0AB",
+          "AAAA0AA0AAAAB",
+          "AAAAAA0AA000B",
+          "AA000AAAAA001",
+          "AA0AAA0AAAA0B",
+          "AAAA0A0AAAAAB",
+          "AAAAAAAAAA0A1",
+          "AA00AAAA00AAB",
+          "AAAA0AAA000AB",
+          "AAAAAAAA000AB",
+          "AA0AAAA00A0AB"
+        ],
+        "start_date": "2026-09",
+        "end_date": "2026-09",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "target-month-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "target-day-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "default-pagination",
+      "arguments": {
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "only-length",
+      "arguments": {
+        "length": 20,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "only-offset",
+      "arguments": {
+        "offset": 0,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "explicit-default",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-page-0",
+      "arguments": {
+        "offset": 0,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-page-10",
+      "arguments": {
+        "offset": 10,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-page-20",
+      "arguments": {
+        "offset": 20,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-page-30",
+      "arguments": {
+        "offset": 30,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-page-40",
+      "arguments": {
+        "offset": 40,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-unaligned-1",
+      "arguments": {
+        "offset": 1,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-unaligned-9",
+      "arguments": {
+        "offset": 9,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-unaligned-11",
+      "arguments": {
+        "offset": 11,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-length-one",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "disposition-sellable",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "01",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "disposition-unsellable",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "02",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "disposition-all",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "disposition": "03",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "seller-list",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "asin-list",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "mskus-single",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "mskus-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB",
+          "000-AA-AA000 000-0A0A-AA-Aab"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "fnskus-single",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "fnskus": [
+          "A0000AA0AE"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "fnskus-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "fnskus": [
+          "A0000AA0AE",
+          "A000AAA00F"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "country_codes-single",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "country_codes": [
+          "ES"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "country_codes-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "country_codes": [
+          "ES",
+          "IT"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "all-filters-intersection",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "mskus": [
+          "000-AA-AA000 000-0A0A-AB"
+        ],
+        "fnskus": [
+          "A0000AA0AE"
+        ],
+        "country_codes": [
+          "ES"
+        ],
+        "disposition": "01",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-short-date-input",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "two-month-window",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-09",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "three-day-window",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-14",
+        "end_date": "2026-10-16",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "day-page-0",
+      "arguments": {
+        "offset": 0,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "day-page-10",
+      "arguments": {
+        "offset": 10,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "day-page-20",
+      "arguments": {
+        "offset": 20,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "day-page-30",
+      "arguments": {
+        "offset": 30,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "day-unaligned-one",
+      "arguments": {
+        "offset": 1,
+        "length": 10,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    },
+    {
+      "label": "seller-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1",
+          "A0A00AA0AAA0AB"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "asin-multi",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH",
+          "A0AA00A00B"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-reference-reread",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "day-reference-reread",
+      "arguments": {
+        "offset": 0,
+        "length": 1000,
+        "seller_ids": [
+          "AAAAA0AAAAAA1"
+        ],
+        "start_date": "2026-10-15",
+        "end_date": "2026-10-15",
+        "asins": [
+          "A0AAAAA0AH"
+        ],
+        "query_dimension": 2
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 45,
+    "empty_responses": 2,
+    "row_appearances": 6818,
+    "unique_complete_rows": 4091,
+    "unique_md5_idx_pairs": 4091,
+    "independent_sellers": 31,
+    "month_complete_rows": 36,
+    "day_complete_rows": 27,
+    "initial_six_pages_are_partial": true,
+    "public_sdk_sources": 39,
+    "unaligned_offset_is_exact_row_offset": false,
+    "nonempty_unobserved_wrapper_fields": [
+      "countId",
+      "maxLimit",
+      "orders"
+    ]
+  },
+  "diagnostics": [],
+  "source_business_attempts": 45,
+  "imported_read_count": 0
+}

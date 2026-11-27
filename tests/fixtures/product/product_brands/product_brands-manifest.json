@@ -1,0 +1,265 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.ProductBrands",
+  "source_sha256": "a9d0c4e5f492713a383ddfa30fa9118b2bc8b505988671cdd63220a400ca9935",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "pagination_and_repeat": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "multiple-page-large-inventory",
+    "brand-mutations"
+  ],
+  "samples": [
+    {
+      "label": "first-two",
+      "request": {
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-first-two.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "length-one",
+      "request": {
+        "offset": 0,
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-one.json",
+      "sha256": "eff9d7d794288515be8ae43c8cb42712941bac001660785b2754d91dc6c84ce5"
+    },
+    {
+      "label": "length-two",
+      "request": {
+        "offset": 0,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-two.json",
+      "sha256": "a971d174c41b35f80321c7ef547f8e9f4838db6cd9186c58780e58356d33365a"
+    },
+    {
+      "label": "offset-one",
+      "request": {
+        "offset": 1,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-offset-one.json",
+      "sha256": "47d9039c5221f6f20e69e00e9a4cc2f341346bd4038eb0cd141d05ae1c168aa6"
+    },
+    {
+      "label": "omitted",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-omitted.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "length-one-only",
+      "request": {
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-one-only.json",
+      "sha256": "eff9d7d794288515be8ae43c8cb42712941bac001660785b2754d91dc6c84ce5"
+    },
+    {
+      "label": "offset-zero-only",
+      "request": {
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-offset-zero-only.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "explicit-none",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-explicit-none.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "length-1000",
+      "request": {
+        "offset": 0,
+        "length": 1000
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-1000.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "length-1001",
+      "request": {
+        "offset": 0,
+        "length": 1001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-1001.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "offset": 0,
+        "length": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-length-zero.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    },
+    {
+      "label": "tail",
+      "request": {
+        "offset": 16,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "product_brands-tail.json",
+      "sha256": "fda0efff6324b088368327c8627e75624bb3015d698a9de14a13a1640bd2a3b1"
+    },
+    {
+      "label": "first-two-repeat",
+      "request": {
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "product_brands-first-two-repeat.json",
+      "sha256": "1d51684c6c2ca278073ce8734d185a87aa494d699aa4135adc443ba6b8a6be6a"
+    }
+  ],
+  "targets": [
+    {
+      "label": "first-two",
+      "arguments": {
+        "offset": 0,
+        "length": 20
+      }
+    },
+    {
+      "label": "length-one",
+      "arguments": {
+        "offset": 0,
+        "length": 1
+      }
+    },
+    {
+      "label": "length-two",
+      "arguments": {
+        "offset": 0,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-one",
+      "arguments": {
+        "offset": 1,
+        "length": 2
+      }
+    },
+    {
+      "label": "omitted",
+      "arguments": {}
+    },
+    {
+      "label": "length-one-only",
+      "arguments": {
+        "length": 1
+      }
+    },
+    {
+      "label": "offset-zero-only",
+      "arguments": {
+        "offset": 0
+      }
+    },
+    {
+      "label": "explicit-none",
+      "arguments": {}
+    },
+    {
+      "label": "length-1000",
+      "arguments": {
+        "offset": 0,
+        "length": 1000
+      }
+    },
+    {
+      "label": "length-1001",
+      "arguments": {
+        "offset": 0,
+        "length": 1001
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 0
+      }
+    },
+    {
+      "label": "tail",
+      "arguments": {
+        "offset": 16,
+        "length": 20
+      }
+    },
+    {
+      "label": "first-two-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 20
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 13,
+    "nonempty": 12,
+    "empty": 1,
+    "distinct_product_brands": 16
+  },
+  "diagnostics": [],
+  "source_business_attempts": 13,
+  "imported_read_count": 13
+}

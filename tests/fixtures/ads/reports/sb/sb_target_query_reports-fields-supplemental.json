@@ -80,8 +80,6 @@
     "report_date": "2026-10-01",
     "target_type": "target"
   },
-  "source_file": "tools/data_raw/ads/reports/sb/evidence/sb_target_query_reports/account-B-profile-only-attempt-1.json",
-  "source_sha256": "409ed3b7cbf81f4d3cb77802ad715c2ca966f7e64075b406c09fd3b75e576756",
   "source_manifest_sha256": "e69b7bf1c7c263e90cf4001f2dbc3787d8aa46cd7b42e910defc9479a85f83b6",
   "source_sample_label": "account-B-profile-only"
 }

@@ -1,0 +1,519 @@
+{
+  "samples": [
+    {
+      "label": "empty-01",
+      "fixture": "source_fbm_return_orders-empty-01.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "empty-02",
+      "fixture": "source_fbm_return_orders-empty-02.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "empty-03",
+      "fixture": "source_fbm_return_orders-empty-03.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95006,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95006,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "empty-04",
+      "fixture": "source_fbm_return_orders-empty-04.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95006,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95006,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "empty-05",
+      "fixture": "source_fbm_return_orders-empty-05.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95003,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95003,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "empty-06",
+      "fixture": "source_fbm_return_orders-empty-06.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95003,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95003,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "empty-07",
+      "fixture": "source_fbm_return_orders-empty-07.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95004,
+        "start_date": "2026-09-01",
+        "end_date": "2026-10-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95004,
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "label": "empty-08",
+      "fixture": "source_fbm_return_orders-empty-08.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95004,
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-01",
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "end_date": "2026-09-01",
+        "length": 3,
+        "offset": 0,
+        "sid": 95004,
+        "start_date": "2026-08-01"
+      }
+    },
+    {
+      "label": "empty-09",
+      "fixture": "source_fbm_return_orders-empty-09.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-10",
+      "fixture": "source_fbm_return_orders-empty-10.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95006,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 95006,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-11",
+      "fixture": "source_fbm_return_orders-empty-11.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-10-12",
+        "end_date": "2026-10-19",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-10-19",
+        "length": 2,
+        "sid": 95005,
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "empty-12",
+      "fixture": "source_fbm_return_orders-empty-12.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-13",
+      "fixture": "source_fbm_return_orders-empty-13.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 2,
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "date_type": 2,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-14",
+      "fixture": "source_fbm_return_orders-empty-14.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 2
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 2,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-15",
+      "fixture": "source_fbm_return_orders-empty-15.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 1,
+        "offset": 1
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 1,
+        "offset": 1,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-16",
+      "fixture": "source_fbm_return_orders-empty-16.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 2,
+        "offset": 100000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 2,
+        "offset": 100000,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-17",
+      "fixture": "source_fbm_return_orders-empty-17.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 8,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-18",
+      "fixture": "source_fbm_return_orders-empty-18.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-11",
+        "date_type": 1,
+        "length": 8
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-11",
+        "length": 8,
+        "sid": 95005,
+        "start_date": "2026-11-10"
+      }
+    },
+    {
+      "label": "empty-19",
+      "fixture": "source_fbm_return_orders-empty-19.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "date_type": 1,
+        "length": 0
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-16",
+        "length": 0,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-20",
+      "fixture": "source_fbm_return_orders-empty-20.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-09",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-09",
+        "length": 2,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-21",
+      "fixture": "source_fbm_return_orders-empty-21.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-08",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-08",
+        "length": 2,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-22",
+      "fixture": "source_fbm_return_orders-empty-22.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10"
+      },
+      "request": {
+        "end_date": "2026-11-10",
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-23",
+      "fixture": "source_fbm_return_orders-empty-23.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1000
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 1000,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-24",
+      "fixture": "source_fbm_return_orders-empty-24.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95005,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-10",
+        "date_type": 1,
+        "offset": 0,
+        "length": 1001
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-10",
+        "length": 1001,
+        "offset": 0,
+        "sid": 95005,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-25",
+      "fixture": "source_fbm_return_orders-empty-25.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 0,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-16",
+        "length": 2
+      },
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 2,
+        "sid": 0,
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "empty-26",
+      "fixture": "source_fbm_return_orders-empty-26.json",
+      "sha256": "badeab2a869cca56067001d08cf53d6fd04959dfffbdc7dda64cede85464e094",
+      "arguments": {
+        "sid": 95001,
+        "start_date": "2025-11-27",
+        "end_date": "2026-11-27",
+        "date_type": 1,
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-27",
+        "length": 3,
+        "offset": 0,
+        "sid": 95001,
+        "start_date": "2025-11-27"
+      }
+    },
+    {
+      "label": "nonempty",
+      "fixture": "source_fbm_return_orders-nonempty.json",
+      "sha256": "5873988c6f5f25a8c1ac7498ccea2c87511bce34e0c3995abe6dd75c161aaec9",
+      "arguments": {
+        "sid": 95002,
+        "start_date": "2025-11-27",
+        "end_date": "2026-11-27",
+        "date_type": 1,
+        "offset": 0,
+        "length": 3
+      },
+      "request": {
+        "date_type": 1,
+        "end_date": "2026-11-27",
+        "length": 3,
+        "offset": 0,
+        "sid": 95002,
+        "start_date": "2025-11-27"
+      }
+    }
+  ]
+}

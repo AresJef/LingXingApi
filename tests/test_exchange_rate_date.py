@@ -1,4 +1,4 @@
-"""汇率日期仅按cytimes解析并格式化；月份输入补日，完整日期保留。"""
+"""汇率日期仅按 rsTimes 解析并格式化；月份输入补日，完整日期保留。"""
 from __future__ import annotations
 
 import json
@@ -22,7 +22,7 @@ def rate_values(date: str) -> dict[str, object]:
     ("2026-09-17", "2026-09-17"),
     ("2024-02-29", "2024-02-29"),
 ])
-def test_exchange_rate_date_parses_month_or_full_date_as_string(source: str, expected: str):
+def test_exchange_rate_date_parses_month_or_full_date_as_string(source: str, expected: str) -> None:
     rate = ExchangeRate.model_validate(rate_values(source))
     assert type(rate.date) is str and rate.date == expected
     assert rate.model_dump()["date"] == expected
@@ -30,7 +30,7 @@ def test_exchange_rate_date_parses_month_or_full_date_as_string(source: str, exp
 
 
 @pytest.mark.parametrize("source", ["not-a-date", ""])
-def test_exchange_rate_date_parse_failure_is_a_pydantic_validation_error(source: str):
+def test_exchange_rate_date_parse_failure_is_a_pydantic_validation_error(source: str) -> None:
     with pytest.raises(ValidationError) as error:
         ExchangeRate.model_validate(rate_values(source))
     issue, = error.value.errors()

@@ -1,0 +1,347 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.Suppliers",
+  "source_sha256": "ce1b556413eba092b74d068171b6bdd0af5c5f994b3adf76a001ad5a798ed601",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "pagination_and_repeat": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "live-nonempty-payment-accounts",
+    "multi-page-large-supplier-inventory"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "length": 2,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-baseline.json",
+      "sha256": "6ada4b65d7884acdbeffe39c106e94c75568b625d629bb173f1aaba92738bef6"
+    },
+    {
+      "label": "defaults",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-defaults.json",
+      "sha256": "54bb3238884289f4c4824cd0379e8f29428df0314e1002372051108fefabc688"
+    },
+    {
+      "label": "length-only",
+      "request": {
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-length-only.json",
+      "sha256": "338cc976714be2eb3bc5604931a4d29722d73919ad48677d9554ffac1e015b91"
+    },
+    {
+      "label": "offset-only",
+      "request": {
+        "offset": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-offset-only.json",
+      "sha256": "cf109ae3b996b46af90430cf470d11f6bb4cbd3b6860af45b12a94418a553bc8"
+    },
+    {
+      "label": "first-one",
+      "request": {
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-first-one.json",
+      "sha256": "338cc976714be2eb3bc5604931a4d29722d73919ad48677d9554ffac1e015b91"
+    },
+    {
+      "label": "second-one",
+      "request": {
+        "length": 1,
+        "offset": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-second-one.json",
+      "sha256": "008cc46723732fdb958353f642845af0dbba4a73b244cc4db3549087db9dbbda"
+    },
+    {
+      "label": "offset-1-length-2",
+      "request": {
+        "length": 2,
+        "offset": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-offset-1-length-2.json",
+      "sha256": "a65e2c0e736000b07ae921b328d57c25ab4aacb78120705db9e82310b472a15e"
+    },
+    {
+      "label": "length-0",
+      "request": {
+        "length": 0,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-length-0.json",
+      "sha256": "54bb3238884289f4c4824cd0379e8f29428df0314e1002372051108fefabc688"
+    },
+    {
+      "label": "length-1000",
+      "request": {
+        "length": 1000,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-length-1000.json",
+      "sha256": "54bb3238884289f4c4824cd0379e8f29428df0314e1002372051108fefabc688"
+    },
+    {
+      "label": "at-end",
+      "request": {
+        "length": 2,
+        "offset": 4
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "suppliers-at-end.json",
+      "sha256": "15a8f991c618da5ed0012e567c32a1ac602103f8fec2da73a3af8ebb4a7affc3"
+    },
+    {
+      "label": "beyond-end",
+      "request": {
+        "length": 2,
+        "offset": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "suppliers-beyond-end.json",
+      "sha256": "15a8f991c618da5ed0012e567c32a1ac602103f8fec2da73a3af8ebb4a7affc3"
+    },
+    {
+      "label": "max-candidate-5000-far",
+      "request": {
+        "length": 5000,
+        "offset": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "suppliers-max-candidate-5000-far.json",
+      "sha256": "15a8f991c618da5ed0012e567c32a1ac602103f8fec2da73a3af8ebb4a7affc3"
+    },
+    {
+      "label": "above-5000-far",
+      "request": {
+        "length": 5001,
+        "offset": 5
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "suppliers-above-5000-far.json",
+      "sha256": "15a8f991c618da5ed0012e567c32a1ac602103f8fec2da73a3af8ebb4a7affc3"
+    },
+    {
+      "label": "last",
+      "request": {
+        "length": 2,
+        "offset": 3
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-last.json",
+      "sha256": "e6994bf02eef94210f5edd945656a9e68766f58cc3988718ebb770e156363a61"
+    },
+    {
+      "label": "max-candidate-5000-first",
+      "request": {
+        "length": 5000,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-max-candidate-5000-first.json",
+      "sha256": "54bb3238884289f4c4824cd0379e8f29428df0314e1002372051108fefabc688"
+    },
+    {
+      "label": "above-5000-first",
+      "request": {
+        "length": 5001,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-above-5000-first.json",
+      "sha256": "54bb3238884289f4c4824cd0379e8f29428df0314e1002372051108fefabc688"
+    },
+    {
+      "label": "baseline-repeat",
+      "request": {
+        "length": 2,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "suppliers-baseline-repeat.json",
+      "sha256": "6ada4b65d7884acdbeffe39c106e94c75568b625d629bb173f1aaba92738bef6"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 2,
+        "offset": 0
+      }
+    },
+    {
+      "label": "defaults",
+      "arguments": {}
+    },
+    {
+      "label": "length-only",
+      "arguments": {
+        "length": 1
+      }
+    },
+    {
+      "label": "offset-only",
+      "arguments": {
+        "offset": 1
+      }
+    },
+    {
+      "label": "first-one",
+      "arguments": {
+        "length": 1,
+        "offset": 0
+      }
+    },
+    {
+      "label": "second-one",
+      "arguments": {
+        "length": 1,
+        "offset": 1
+      }
+    },
+    {
+      "label": "offset-1-length-2",
+      "arguments": {
+        "length": 2,
+        "offset": 1
+      }
+    },
+    {
+      "label": "length-0",
+      "arguments": {
+        "length": 0,
+        "offset": 0
+      }
+    },
+    {
+      "label": "length-1000",
+      "arguments": {
+        "length": 1000,
+        "offset": 0
+      }
+    },
+    {
+      "label": "at-end",
+      "arguments": {
+        "length": 2,
+        "offset": 4
+      }
+    },
+    {
+      "label": "beyond-end",
+      "arguments": {
+        "length": 2,
+        "offset": 5
+      }
+    },
+    {
+      "label": "max-candidate-5000-far",
+      "arguments": {
+        "length": 5000,
+        "offset": 5
+      }
+    },
+    {
+      "label": "above-5000-far",
+      "arguments": {
+        "length": 5001,
+        "offset": 5
+      }
+    },
+    {
+      "label": "last",
+      "arguments": {
+        "length": 2,
+        "offset": 3
+      }
+    },
+    {
+      "label": "max-candidate-5000-first",
+      "arguments": {
+        "length": 5000,
+        "offset": 0
+      }
+    },
+    {
+      "label": "above-5000-first",
+      "arguments": {
+        "length": 5001,
+        "offset": 0
+      }
+    },
+    {
+      "label": "baseline-repeat",
+      "arguments": {
+        "length": 2,
+        "offset": 0
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 17,
+    "nonempty": 13,
+    "empty": 4,
+    "distinct_suppliers": 4
+  },
+  "diagnostics": [],
+  "source_business_attempts": 17,
+  "imported_read_count": 17
+}

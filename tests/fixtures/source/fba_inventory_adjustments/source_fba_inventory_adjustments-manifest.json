@@ -1,0 +1,1357 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaInventoryAdjustments",
+  "source_sha256": "6d25d040bf9e5e5f403e2266087aa277a5d67d04f8aa289814888521d14f185f",
+  "checks": {
+    "pagination_first_two": {
+      "status": "proved"
+    },
+    "search_controls": {
+      "status": "proved"
+    },
+    "report_date_boundaries": {
+      "status": "proved",
+      "requests": 20
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "valid_nonmatching_asin",
+    "maximum_page_length_with_10000_rows"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "end_date": "2026-11-16",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-11-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-baseline.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "find-0",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-find-0.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "omit-all-optionals",
+      "request": {
+        "end_date": "2026-10-31",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-omit-all-optionals.json",
+      "sha256": "1d57d9a941103e09524db15e46c0337c52a5ad8fd05e0d3222ce437e1a0d0f37"
+    },
+    {
+      "label": "omit-pagination",
+      "request": {
+        "end_date": "2026-10-31",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-omit-pagination.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "one-list",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-one-list.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "multi-sid",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003,90002",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-multi-sid.json",
+      "sha256": "c47f9d64ba9765b79405db563e29999e6c8f409010c95269cb7487c3a15aa6bb"
+    },
+    {
+      "label": "duplicate-sid",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003,90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-duplicate-sid.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "zero-sid",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "0",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-zero-sid.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "offset-far",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 100000,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-offset-far.json",
+      "sha256": "9eb1d965daafa2e213b0f303b275b79fae59dd6048390990bd3ff69d2a09cdc8"
+    },
+    {
+      "label": "10000-end",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 10000,
+        "offset": 100000,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-10000-end.json",
+      "sha256": "9eb1d965daafa2e213b0f303b275b79fae59dd6048390990bd3ff69d2a09cdc8"
+    },
+    {
+      "label": "reversed",
+      "request": {
+        "end_date": "2026-10-01",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-31"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-reversed.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "first",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 2,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-first.json",
+      "sha256": "28cb2ef0013b3c48ec5091d5ec7d19e7d1125d0c3e0ad466b8f6f1a61e901f4c"
+    },
+    {
+      "label": "second",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 2,
+        "offset": 2,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-second.json",
+      "sha256": "312b8bc8c2cc792433f3a6f3641921c059a8ffe4f04e1e57638c3b0ea9bc1600"
+    },
+    {
+      "label": "repeat",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-repeat.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "asin-hit",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "asin",
+        "search_value": "A0AAAAAAAB",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-asin-hit.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "asin-miss",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "asin",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000002",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-asin-miss.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "msku-hit",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "msku",
+        "search_value": "000-0-AAA-AA-00AA-0A0A-AA-AAF",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-msku-hit.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "msku-miss",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "msku",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-msku-miss.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "fnsku-hit",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-fnsku-hit.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "fnsku-miss",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-fnsku-miss.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "title-hit",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "item_name",
+        "search_value": "示例商品 007",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-title-hit.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "title-miss",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "item_name",
+        "search_value": "示例商品 009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-title-miss.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "transaction-item-id-hit",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-transaction-item-id-hit.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "transaction-item-id-miss",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000028",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-transaction-item-id-miss.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "field-alone",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-field-alone.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "value-alone",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-value-alone.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "unsupported",
+      "request": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "not_supported",
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-unsupported.json",
+      "sha256": "19ce817b6907bad85cd9301ee4218d4add4041244b3aa97ca32b7b3c2a9a7241"
+    },
+    {
+      "label": "equal-day",
+      "request": {
+        "end_date": "2026-10-03",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-equal-day.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "date-1-same",
+      "request": {
+        "end_date": "2026-10-03",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-1-same.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "date-1-before",
+      "request": {
+        "end_date": "2026-10-02",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-02"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-1-before.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-1-after",
+      "request": {
+        "end_date": "2026-10-04",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-04"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-1-after.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-1-start-bound",
+      "request": {
+        "end_date": "2026-10-04",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-1-start-bound.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "date-1-end-bound",
+      "request": {
+        "end_date": "2026-10-03",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-02"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-1-end-bound.json",
+      "sha256": "327f020ef315ca97ae754ab54498585667be21790669084ecf23a42d7e58ad34"
+    },
+    {
+      "label": "date-2-same",
+      "request": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-2-same.json",
+      "sha256": "3f43eb02cfa02b07b0cbd4785b69ef311ca5be03a46195b8e8e58a05953be4eb"
+    },
+    {
+      "label": "date-2-before",
+      "request": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-2-before.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-2-after",
+      "request": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-2-after.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-2-start-bound",
+      "request": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-2-start-bound.json",
+      "sha256": "3f43eb02cfa02b07b0cbd4785b69ef311ca5be03a46195b8e8e58a05953be4eb"
+    },
+    {
+      "label": "date-2-end-bound",
+      "request": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-2-end-bound.json",
+      "sha256": "3f43eb02cfa02b07b0cbd4785b69ef311ca5be03a46195b8e8e58a05953be4eb"
+    },
+    {
+      "label": "date-3-same",
+      "request": {
+        "end_date": "2026-10-12",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-3-same.json",
+      "sha256": "5d2a9f50b3191ae97368ca84929739050c8f225a8de76cae066efd9be6d61466"
+    },
+    {
+      "label": "date-3-before",
+      "request": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-3-before.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-3-after",
+      "request": {
+        "end_date": "2026-10-13",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-13"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-3-after.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-3-start-bound",
+      "request": {
+        "end_date": "2026-10-13",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-12"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-3-start-bound.json",
+      "sha256": "5d2a9f50b3191ae97368ca84929739050c8f225a8de76cae066efd9be6d61466"
+    },
+    {
+      "label": "date-3-end-bound",
+      "request": {
+        "end_date": "2026-10-12",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-3-end-bound.json",
+      "sha256": "5d2a9f50b3191ae97368ca84929739050c8f225a8de76cae066efd9be6d61466"
+    },
+    {
+      "label": "date-4-same",
+      "request": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-4-same.json",
+      "sha256": "58e195189ddd4dea40407610eb7069ff1dd649e5ec7adddbe45cbc994900156f"
+    },
+    {
+      "label": "date-4-before",
+      "request": {
+        "end_date": "2026-10-08",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-08"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-4-before.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-4-after",
+      "request": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory_adjustments-date-4-after.json",
+      "sha256": "31acdc4371916a84e58f7021be935031e96920055a6d0718307f89abc3d30e4b"
+    },
+    {
+      "label": "date-4-start-bound",
+      "request": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-09"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-4-start-bound.json",
+      "sha256": "58e195189ddd4dea40407610eb7069ff1dd649e5ec7adddbe45cbc994900156f"
+    },
+    {
+      "label": "date-4-end-bound",
+      "request": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-08"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory_adjustments-date-4-end-bound.json",
+      "sha256": "58e195189ddd4dea40407610eb7069ff1dd649e5ec7adddbe45cbc994900156f"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "end_date": "2026-11-16",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-11-09"
+      }
+    },
+    {
+      "label": "find-0",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "omit-all-optionals",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "omit-pagination",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "one-list",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "multi-sid",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003,90002",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "duplicate-sid",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003,90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "zero-sid",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "0",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "offset-far",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 100000,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "10000-end",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 10000,
+        "offset": 100000,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "reversed",
+      "arguments": {
+        "end_date": "2026-10-01",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "first",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 2,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "second",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 2,
+        "offset": 2,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "repeat",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "asin-hit",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "asin",
+        "search_value": "A0AAAAAAAB",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "asin-miss",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "asin",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000002",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "msku-hit",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "msku",
+        "search_value": "000-0-AAA-AA-00AA-0A0A-AA-AAF",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "msku-miss",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "msku",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "fnsku-hit",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "fnsku-miss",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "title-hit",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "item_name",
+        "search_value": "示例商品 007",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "title-miss",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "item_name",
+        "search_value": "示例商品 009",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "transaction-item-id-hit",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "transaction-item-id-miss",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "AA-AAA-AAAA-AAAAAAA-00000028",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "field-alone",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "fnsku",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "value-alone",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "unsupported",
+      "arguments": {
+        "end_date": "2026-10-31",
+        "length": 4,
+        "offset": 0,
+        "search_field": "not_supported",
+        "search_value": "A000AAAAAG",
+        "sids": "90003",
+        "start_date": "2026-10-01"
+      }
+    },
+    {
+      "label": "equal-day",
+      "arguments": {
+        "end_date": "2026-10-03",
+        "length": 4,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      }
+    },
+    {
+      "label": "date-1-same",
+      "arguments": {
+        "end_date": "2026-10-03",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      }
+    },
+    {
+      "label": "date-1-before",
+      "arguments": {
+        "end_date": "2026-10-02",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-02"
+      }
+    },
+    {
+      "label": "date-1-after",
+      "arguments": {
+        "end_date": "2026-10-04",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-04"
+      }
+    },
+    {
+      "label": "date-1-start-bound",
+      "arguments": {
+        "end_date": "2026-10-04",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-03"
+      }
+    },
+    {
+      "label": "date-1-end-bound",
+      "arguments": {
+        "end_date": "2026-10-03",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000015",
+        "sids": "90003",
+        "start_date": "2026-10-02"
+      }
+    },
+    {
+      "label": "date-2-same",
+      "arguments": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-10"
+      }
+    },
+    {
+      "label": "date-2-before",
+      "arguments": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-09"
+      }
+    },
+    {
+      "label": "date-2-after",
+      "arguments": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      }
+    },
+    {
+      "label": "date-2-start-bound",
+      "arguments": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-10"
+      }
+    },
+    {
+      "label": "date-2-end-bound",
+      "arguments": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000020",
+        "sids": "90003",
+        "start_date": "2026-10-09"
+      }
+    },
+    {
+      "label": "date-3-same",
+      "arguments": {
+        "end_date": "2026-10-12",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "date-3-before",
+      "arguments": {
+        "end_date": "2026-10-11",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      }
+    },
+    {
+      "label": "date-3-after",
+      "arguments": {
+        "end_date": "2026-10-13",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-13"
+      }
+    },
+    {
+      "label": "date-3-start-bound",
+      "arguments": {
+        "end_date": "2026-10-13",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-12"
+      }
+    },
+    {
+      "label": "date-3-end-bound",
+      "arguments": {
+        "end_date": "2026-10-12",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000021",
+        "sids": "90003",
+        "start_date": "2026-10-11"
+      }
+    },
+    {
+      "label": "date-4-same",
+      "arguments": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-09"
+      }
+    },
+    {
+      "label": "date-4-before",
+      "arguments": {
+        "end_date": "2026-10-08",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-08"
+      }
+    },
+    {
+      "label": "date-4-after",
+      "arguments": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-10"
+      }
+    },
+    {
+      "label": "date-4-start-bound",
+      "arguments": {
+        "end_date": "2026-10-10",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-09"
+      }
+    },
+    {
+      "label": "date-4-end-bound",
+      "arguments": {
+        "end_date": "2026-10-09",
+        "length": 20,
+        "offset": 0,
+        "search_field": "transaction_item_id",
+        "search_value": "00000000000004",
+        "sids": "90002",
+        "start_date": "2026-10-08"
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 48,
+    "row_occurrences": 74
+  },
+  "diagnostics": [],
+  "source_business_attempts": 48,
+  "imported_read_count": 48
+}

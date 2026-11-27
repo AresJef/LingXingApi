@@ -1,19 +1,59 @@
 """Public utils behavior contracts: fixed synthetic inputs, no credentials or network."""
 
+from __future__ import annotations
+
+from collections.abc import Coroutine
+from typing import NoReturn
 import asyncio
 from copy import deepcopy
 import datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, ROUND_HALF_UP, localcontext
 import hashlib
 import math
-from types import SimpleNamespace
+from types import MappingProxyType, SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 from Crypto.Cipher import AES
-from cytimes import Pydt
+from rstimes import Pydt
+
+from pydantic import Field
 
 from lingxingapi import utils
+from lingxingapi.base.param import Parameter
+
+
+class _NestedParameter(Parameter):
+    sequence: list[object] = Field(serialization_alias="wire_sequence")
+    remap: object
+
+
+@pytest.mark.parametrize("by_alias,key", [(True, "wire_sequence"), (False, "sequence"), (None, "sequence")])
+def test_parameter_sort_recurses_only_into_plain_dicts_without_reordering_sequences(
+    by_alias: bool | None, key: str,
+) -> None:
+    proxy = MappingProxyType({"z": 0, "a": 1})
+    opaque = '{"z":0,"a":1}'
+    model = _NestedParameter(
+        sequence=[("first", {"z": 0, "a": {"y": False, "b": []}}), {"z": 2, "a": 3}, opaque],
+        remap=proxy,
+    )
+
+    result = model.model_dump_params(by_alias=by_alias)
+    assert list(result) == ["remap", key]
+    assert result["remap"] is proxy
+    assert list(proxy) == ["z", "a"]
+    seq = result[key]
+    assert isinstance(seq, list)
+    first, second, third = seq
+    assert type(first) is tuple and first[0] == "first"
+    assert list(first[1]) == ["a", "z"]
+    assert list(first[1]["a"]) == ["b", "y"]
+    assert first[1]["z"] == 0 and first[1]["a"]["y"] is False
+    assert list(second) == ["a", "z"] and second == {"z": 2, "a": 3}
+    assert third == opaque
+    assert list(model.sequence[0][1]) == ["z", "a"]
+    assert model.model_dump_params(by_alias=by_alias, exclude={"remap"}) == {key: seq}
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -22,7 +62,7 @@ from lingxingapi import utils
     ("中文", "A7BAC2239FCDCB3A067903D8077C4A07"),
     ("a\nb", "8CDEB44417F3C26826595D5820CF5700"),
 ])
-def test_md5_known_digests(text, expected):
+def test_md5_known_digests(text: str, expected: str) -> None:
     assert utils.md5_encrypt(text) == expected
 
 
@@ -32,7 +72,7 @@ def test_md5_known_digests(text, expected):
     ("pkc5_pad", (None,), TypeError),
     ("pkc5_pad", ("\ud800",), UnicodeEncodeError),
 ])
-def test_crypto_native_errors(name, args, error):
+def test_crypto_native_errors(name: str, args: tuple[str | None], error: type[BaseException]) -> None:
     with pytest.raises(error):
         getattr(utils, name)(*args)
 
@@ -41,7 +81,7 @@ def test_crypto_native_errors(name, args, error):
     ("", 16), ("a", 15), ("a" * 15, 1), ("a" * 16, 16),
     ("a" * 31, 1), ("a" * 32, 16), ("中", 15), ("🙂", 15),
 ])
-def test_padding_character_length_contract(text, count):
+def test_padding_character_length_contract(text: str, count: int) -> None:
     result = utils.pkc5_pad(text)
     assert type(result) is bytes
     assert result == text.encode("utf-8") + bytes([count]) * count
@@ -67,7 +107,7 @@ SIGN_CANONICAL = (
     (24, "datelUt5xwca%2B8i4bMLNegOrE1bDCdNU48qEDKlTgigBK30KCHQwW9WXfBl7Viw6"),
     (32, "Yjh%2FBVxZwJmR%2BWn9eGtYEaXRKmhrJdEyjF2oaDPB4nUDGOCE4WZuaZiRx4%2BKqYlg"),
 ])
-def test_sign_golden_order_and_no_mutation(key_size, expected):
+def test_sign_golden_order_and_no_mutation(key_size: int, expected: str) -> None:
     params = deepcopy(SIGN_PARAMS)
     before = deepcopy(params)
     cipher = AES.new(b"0" * key_size, AES.MODE_ECB)
@@ -86,7 +126,10 @@ def test_sign_golden_order_and_no_mutation(key_size, expected):
     ({"decimal": Decimal("1.20")}, "decimal=1.20"),
     ({2: "second", 1: "first"}, "1=first&2=second"),
 ])
-def test_sign_exact_cipher_input_and_call_count(params, canonical):
+def test_sign_exact_cipher_input_and_call_count(
+    params: dict[int | str, Decimal | float | list[float] | str | None],
+    canonical: str,
+) -> None:
     cipher = Mock()
     cipher.encrypt.return_value = b"\xfb\xff"
     assert utils.generate_sign(params, cipher) == "%2B%2F8%3D"
@@ -99,7 +142,10 @@ def test_sign_exact_cipher_input_and_call_count(params, canonical):
     ({"nested": {1: "x"}}, "Dict key must be str"),
     ({"a": 1, 2: "x"}, "'<' not supported between instances of 'int' and 'str'"),
 ])
-def test_sign_unsupported_serialization(params, message):
+def test_sign_unsupported_serialization(
+    params: dict[int | str, dict[int, str] | int | list[Decimal] | str],
+    message: str,
+) -> None:
     cipher = Mock()
     with pytest.raises(TypeError) as caught:
         utils.generate_sign(params, cipher)
@@ -107,7 +153,7 @@ def test_sign_unsupported_serialization(params, message):
     cipher.encrypt.assert_not_called()
 
 
-def test_sign_cipher_failure_propagates():
+def test_sign_cipher_failure_propagates() -> None:
     error = RuntimeError("synthetic cipher failure")
     cipher = Mock(encrypt=Mock(side_effect=error))
     with pytest.raises(RuntimeError) as caught:
@@ -116,7 +162,11 @@ def test_sign_cipher_failure_propagates():
 
 
 @pytest.mark.parametrize("value,expected", [(1, 1), (1.9, 1), (-1.9, -1), (0.9, 0)])
-def test_now_ts_truncates_wall_clock(monkeypatch, value, expected):
+def test_now_ts_truncates_wall_clock(
+    monkeypatch: pytest.MonkeyPatch,
+    value: float | int,
+    expected: int,
+) -> None:
     clock = Mock(return_value=value)
     monkeypatch.setattr(utils, "_unix_time", clock)
     assert utils.now_ts() == expected
@@ -142,7 +192,7 @@ class Integer(int):
     ("validate_unsigned_int", 0, 0), ("validate_unsigned_int", False, False),
     ("validate_unsigned_int", True, True), ("validate_unsigned_int", Integer(3), Integer(3)),
 ])
-def test_string_integer_scalar_success(name, value, expected):
+def test_string_integer_scalar_success(name: str, value: int | str, expected: int | str) -> None:
     result = getattr(utils, name)(value, "value")
     assert result == expected and type(result) is type(expected)
     if name != "validate_non_empty_str":
@@ -160,7 +210,11 @@ def test_string_integer_scalar_success(name, value, expected):
     ("validate_unsigned_int", -1, "value 参数必须为非负整数, 而非 -1."),
     ("validate_unsigned_int", None, "value 参数必须是 int 类型, 而非 <class 'NoneType'>."),
 ])
-def test_string_integer_scalar_errors(name, value, message):
+def test_string_integer_scalar_errors(
+    name: str,
+    value: bytes | float | int | str | None,
+    message: str,
+) -> None:
     with pytest.raises(ValueError) as caught:
         getattr(utils, name)(value, "value")
     assert str(caught.value) == message
@@ -180,7 +234,11 @@ def test_string_integer_scalar_errors(name, value, message):
     ("validate_array_of_unsigned_int", 0, [0]),
     ("validate_array_of_unsigned_int", (False, 0, 1, 0), [False, 0, 1, 0]),
 ])
-def test_array_success_preserves_input_types_order_duplicates(name, value, expected):
+def test_array_success_preserves_input_types_order_duplicates(
+    name: str,
+    value: list[int | str] | tuple[int | str, ...] | int | str,
+    expected: list[int | str],
+) -> None:
     before = deepcopy(value)
     result = getattr(utils, name)(value, "value")
     assert type(result) is list and result == expected
@@ -193,7 +251,7 @@ def test_array_success_preserves_input_types_order_duplicates(name, value, expec
     "validate_array_of_float", "validate_array_of_unsigned_float",
 ])
 @pytest.mark.parametrize("value", [[], ()])
-def test_empty_arrays_rejected(name, value):
+def test_empty_arrays_rejected(name: str, value: list[object] | tuple[()]) -> None:
     with pytest.raises(ValueError) as caught:
         getattr(utils, name)(value, "value")
     assert str(caught.value) == "value 参数不能为空."
@@ -211,7 +269,7 @@ def test_empty_arrays_rejected(name, value):
     ("validate_array_of_unsigned_float", False, "bool"),
     ("validate_array_of_unsigned_float", "0", "str"),
 ])
-def test_array_scalar_restrictions(name, value, kind):
+def test_array_scalar_restrictions(name: str, value: object, kind: str) -> None:
     with pytest.raises(ValueError) as caught:
         getattr(utils, name)(value, "value")
     assert str(caught.value) == f"value 参数必须是列表或元组类型, 而非 <class '{kind if kind != 'Decimal' else 'decimal.Decimal'}'>."
@@ -226,7 +284,13 @@ def test_array_scalar_restrictions(name, value, kind):
     ("validate_array_of_unsigned_float", 1.0, -1, "value 参数中的元素必须为非负浮点数, 而非 -1.0."),
 ])
 @pytest.mark.parametrize("position", [0, 1, 2])
-def test_array_first_error_and_no_mutation(name, valid, bad, message, position):
+def test_array_first_error_and_no_mutation(
+    name: str,
+    valid: float | int | str,
+    bad: float | int | str | None,
+    message: str,
+    position: int,
+) -> None:
     value = [valid, valid, valid]
     value[position] = bad
     before = deepcopy(value)
@@ -236,18 +300,18 @@ def test_array_first_error_and_no_mutation(name, valid, bad, message, position):
 
 
 class Floatable:
-    def __float__(self):
+    def __float__(self) -> float:
         return 1.25
 
 
 class BrokenFloat:
-    def __float__(self):
+    def __float__(self) -> NoReturn:
         raise RuntimeError("synthetic conversion failure")
 
 
 @pytest.mark.parametrize("name", ["validate_float", "validate_unsigned_float"])
 @pytest.mark.parametrize("value", [1.25, 1, True, "1.25", b"1.25", Decimal("1.25"), Floatable()])
-def test_float_conversion_success(name, value):
+def test_float_conversion_success(name: str, value: object) -> None:
     result = getattr(utils, name)(value, "value")
     assert type(result) is float
     assert result == (1.0 if value is True or type(value) is int else 1.25)
@@ -256,7 +320,7 @@ def test_float_conversion_success(name, value):
 
 
 @pytest.mark.parametrize("name", ["validate_array_of_float", "validate_array_of_unsigned_float"])
-def test_float_array_conversion_and_scalar_asymmetry(name):
+def test_float_array_conversion_and_scalar_asymmetry(name: str) -> None:
     value = [1, "1.25", True, b"1.25", Decimal("1.25"), Floatable()]
     result = getattr(utils, name)(value, "value")
     assert result == [1.0, 1.25, 1.0, 1.25, 1.25, 1.25]
@@ -270,7 +334,7 @@ def test_float_array_conversion_and_scalar_asymmetry(name):
     ("validate_array_of_float", True), ("validate_array_of_unsigned_float", True),
 ])
 @pytest.mark.parametrize("value", [None, "bad", BrokenFloat()])
-def test_float_conversion_error_chain(name, is_array, value):
+def test_float_conversion_error_chain(name: str, is_array: bool, value: object) -> None:
     with pytest.raises(ValueError) as caught:
         getattr(utils, name)([value] if is_array else value, "value")
     error = caught.value
@@ -288,7 +352,7 @@ def test_float_conversion_error_chain(name, is_array, value):
     ("validate_unsigned_float", False), ("validate_array_of_unsigned_float", True),
 ])
 @pytest.mark.parametrize("value", [float("nan"), float("inf")])
-def test_nonfinite_positive_float_contract(name, is_array, value):
+def test_nonfinite_positive_float_contract(name: str, is_array: bool, value: float) -> None:
     result = getattr(utils, name)([value] if is_array else value, "value")
     if is_array:
         result = result[0]
@@ -297,7 +361,7 @@ def test_nonfinite_positive_float_contract(name, is_array, value):
 
 @pytest.mark.parametrize("is_item", [False, True])
 @pytest.mark.parametrize("value", [-1.0, -float("inf")])
-def test_unsigned_float_rejections(value, is_item):
+def test_unsigned_float_rejections(value: float, is_item: bool) -> None:
     with pytest.raises(ValueError) as caught:
         utils.validate_unsigned_float(value, "value", is_item=is_item)
     fragment = "参数中的元素" if is_item else "参数"
@@ -310,7 +374,11 @@ def test_unsigned_float_rejections(value, is_item):
     (0, 1), (0.0, 1), (-0.0, -1), (False, 1),
     ("0", 1), ("-0", -1), (b"0", 1), (Decimal("0"), 1),
 ])
-def test_unsigned_float_scalar_accepts_zero(value, sign, is_item):
+def test_unsigned_float_scalar_accepts_zero(
+    value: Decimal | bool | bytes | float | int | str,
+    sign: int,
+    is_item: bool,
+) -> None:
     result = utils.validate_unsigned_float(value, "value", is_item=is_item)
     assert type(result) is float and result == 0.0
     assert math.copysign(1, result) == sign
@@ -322,7 +390,10 @@ def test_unsigned_float_scalar_accepts_zero(value, sign, is_item):
     (0.0, 1), (-0.0, -1), ([0], 1), ([-0.0], -1), ([False], 1),
     (["0"], 1), (["-0"], -1), ([b"0"], 1), ([Decimal("0")], 1), ((0,), 1),
 ])
-def test_unsigned_float_array_accepts_zero(value, sign):
+def test_unsigned_float_array_accepts_zero(
+    value: float | list[Decimal | bool | bytes | float | int | str] | tuple[int],
+    sign: int,
+) -> None:
     before = deepcopy(value)
     result = utils.validate_array_of_unsigned_float(value, "value")
     assert type(result) is list and result == [0.0]
@@ -331,14 +402,14 @@ def test_unsigned_float_array_accepts_zero(value, sign):
 
 
 @pytest.mark.parametrize("value", [-1, "-1", -float("inf")])
-def test_unsigned_float_array_rejects_negative(value):
+def test_unsigned_float_array_rejects_negative(value: float | int | str) -> None:
     with pytest.raises(ValueError) as caught:
         utils.validate_array_of_unsigned_float([value], "value")
     assert str(caught.value) == f"value 参数中的元素必须为非负浮点数, 而非 {float(value)}."
     assert caught.value.__cause__ is None and caught.value.__context__ is None
 
 
-def test_unsigned_float_array_zero_keeps_order_duplicates_and_input():
+def test_unsigned_float_array_zero_keeps_order_duplicates_and_input() -> None:
     value = [False, -0.0, "0", 1, 0, "0"]
     before = deepcopy(value)
     result = utils.validate_array_of_unsigned_float(value, "value")
@@ -349,7 +420,7 @@ def test_unsigned_float_array_zero_keeps_order_duplicates_and_input():
 
 
 @pytest.mark.parametrize("negative_first", [True, False])
-def test_unsigned_float_array_stops_at_first_failure(negative_first):
+def test_unsigned_float_array_stops_at_first_failure(negative_first: bool) -> None:
     broken = BrokenFloat()
     value = [-1, broken] if negative_first else [broken, -1]
     before = list(value)
@@ -366,7 +437,7 @@ def test_unsigned_float_array_stops_at_first_failure(negative_first):
     assert value == before
 
 
-def test_signed_float_negative_zero_and_negative_values():
+def test_signed_float_negative_zero_and_negative_values() -> None:
     result = utils.validate_float(-0.0, "value")
     assert math.copysign(1, result) == -1
     assert utils.validate_array_of_float([-0.0, -1, False], "value") == [-0.0, -1.0, 0.0]
@@ -376,24 +447,25 @@ def test_signed_float_negative_zero_and_negative_values():
     ("2026", datetime.datetime(2026, 1, 1)),
     ("2026-09", datetime.datetime(2026, 9, 1)),
     ("2026-02-30", datetime.datetime(2026, 2, 28)),
-    ("2026-99-99", datetime.datetime(2026, 4, 9)),
+    ("2026-99-99", datetime.datetime(2026, 12, 31)),
     ("09-15", datetime.datetime(1970, 9, 15)),
     ("2026-09-15T03:04:05+08:00", datetime.datetime(2026, 9, 15, 3, 4, 5)),
     (datetime.date(2026, 9, 15), datetime.datetime(2026, 9, 15)),
     (datetime.datetime(2026, 9, 15, 3, 4, 5), datetime.datetime(2026, 9, 15, 3, 4, 5)),
     (Pydt(2026, 9, 15), datetime.datetime(2026, 9, 15)),
+    (1, datetime.datetime(1970, 1, 1, 0, 0, 1)),
     (datetime.datetime(2026, 9, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 9, 15, tzinfo=datetime.timezone.utc)),
     (datetime.datetime(2026, 9, 15, tzinfo=datetime.timezone(datetime.timedelta(hours=8))),
      datetime.datetime(2026, 9, 15, tzinfo=datetime.timezone(datetime.timedelta(hours=8)))),
 ])
-def test_datetime_defaults_fields_and_timezone(value, expected):
+def test_datetime_defaults_fields_and_timezone(value: object, expected: datetime.datetime) -> None:
     result = utils.validate_datetime(value, False, "value")
     assert type(result) is Pydt and result == expected and result.tzinfo == expected.tzinfo
     assert utils.DEFAULT_DATE == datetime.date(1970, 1, 1)
 
 
-@pytest.mark.parametrize("value,support", [("", False), ("not-a-date", False), (None, False), (None, True)])
-def test_datetime_errors_and_none_contract(value, support):
+@pytest.mark.parametrize("value,support", [("", False), ("not-a-date", False), (True, False), (None, False), (None, True)])
+def test_datetime_errors_and_none_contract(value: str | bool | None, support: bool) -> None:
     with pytest.raises(ValueError) as caught:
         utils.validate_datetime(value, support, "value")
     if value is None and not support:
@@ -405,7 +477,7 @@ def test_datetime_errors_and_none_contract(value, support):
         assert caught.value.__cause__ is caught.value.__context__
 
 
-def test_datetime_parser_error_and_arguments(monkeypatch):
+def test_datetime_parser_error_and_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
     error = RuntimeError("synthetic parser failure")
     parse = Mock(side_effect=error)
     monkeypatch.setattr(utils, "Pydt", SimpleNamespace(parse=parse))
@@ -419,7 +491,7 @@ def test_datetime_parser_error_and_arguments(monkeypatch):
     ("1.2", "1.2000000000"), (1.2, "1.2000000000"), (2, "2.0000000000"),
     (Decimal("1.2300"), "1.2300000000"), ("1e-11", "0E-10"),
 ])
-def test_exchange_rate_exact_type_exponent(value, expected):
+def test_exchange_rate_exact_type_exponent(value: Decimal | float | int | str, expected: str) -> None:
     with localcontext() as context:
         context.clear_flags()
         result = utils.validate_exchange_rate(value, "value")
@@ -428,7 +500,7 @@ def test_exchange_rate_exact_type_exponent(value, expected):
 
 
 @pytest.mark.parametrize("rounding,expected", [(ROUND_HALF_EVEN, "1.0000000000"), (ROUND_HALF_UP, "1.0000000001")])
-def test_exchange_rate_uses_current_context_and_sets_flags(rounding, expected):
+def test_exchange_rate_uses_current_context_and_sets_flags(rounding: str, expected: str) -> None:
     with localcontext() as context:
         context.rounding = rounding
         context.clear_flags()
@@ -438,7 +510,7 @@ def test_exchange_rate_uses_current_context_and_sets_flags(rounding, expected):
 
 
 @pytest.mark.parametrize("value", [True, False, None, "bad"])
-def test_exchange_rate_conversion_error_cause(value):
+def test_exchange_rate_conversion_error_cause(value: bool | str | None) -> None:
     with localcontext():
         with pytest.raises(ValueError) as caught:
             utils.validate_exchange_rate(value, "value")
@@ -447,7 +519,7 @@ def test_exchange_rate_conversion_error_cause(value):
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "NaN", "sNaN", "Infinity", "-Infinity"])
-def test_exchange_rate_nonpositive_nonfinite_rejected(value):
+def test_exchange_rate_nonpositive_nonfinite_rejected(value: str) -> None:
     with localcontext():
         with pytest.raises(ValueError) as caught:
             utils.validate_exchange_rate(value, "value")
@@ -456,7 +528,7 @@ def test_exchange_rate_nonpositive_nonfinite_rejected(value):
 
 
 @pytest.mark.parametrize("value,precision", [("1e100", 28), ("123.456", 5)])
-def test_exchange_rate_quantize_exception_not_wrapped(value, precision):
+def test_exchange_rate_quantize_exception_not_wrapped(value: str, precision: int) -> None:
     with localcontext() as context:
         context.prec = precision
         context.clear_flags()
@@ -475,7 +547,12 @@ def test_exchange_rate_quantize_exception_not_wrapped(value, precision):
     ("wait", asyncio.CancelledError(), asyncio.CancelledError),
     ("success", None, True),
 ])
-def test_tcp_error_cleanup_and_cancellation(monkeypatch, phase, exception, expected):
+def test_tcp_error_cleanup_and_cancellation(
+    monkeypatch: pytest.MonkeyPatch,
+    phase: str,
+    exception: type[BaseException] | None,
+    expected: bool | type[BaseException],
+) -> None:
     writer = Mock(wait_closed=AsyncMock())
     connector = AsyncMock(return_value=(None, writer))
     if phase == "connect":
@@ -500,11 +577,11 @@ def test_tcp_error_cleanup_and_cancellation(monkeypatch, phase, exception, expec
         assert writer.wait_closed.await_count == (0 if phase == "close" else 1)
 
 
-def test_tcp_connection_timeout_and_unbounded_close_are_distinct(monkeypatch):
-    async def scenario():
+def test_tcp_connection_timeout_and_unbounded_close_are_distinct(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def scenario() -> None:
         wait_started = asyncio.Event()
         release = asyncio.Event()
-        async def wait_closed():
+        async def wait_closed() -> None:
             wait_started.set()
             await release.wait()
         writer = Mock(wait_closed=AsyncMock(side_effect=wait_closed))
@@ -513,7 +590,7 @@ def test_tcp_connection_timeout_and_unbounded_close_are_distinct(monkeypatch):
         # configured timeout. Event coordination avoids sleeps and timing races.
         real_wait_for = asyncio.wait_for
         connection_deadline = Mock()
-        async def deadline(coro, timeout):
+        async def deadline(coro: Coroutine[object, object, object], timeout: float) -> tuple[None, Mock]:
             connection_deadline(timeout=timeout)
             return await coro
         monkeypatch.setattr(asyncio, "wait_for", deadline)
@@ -538,7 +615,7 @@ FUNCTION_NAMES = (
 
 
 @pytest.mark.parametrize("name", FUNCTION_NAMES)
-def test_public_annotations_and_google_sections(name):
+def test_public_annotations_and_google_sections(name: str) -> None:
     import inspect
     from typing import Any, get_type_hints
 
@@ -573,7 +650,7 @@ def test_public_annotations_and_google_sections(name):
 
 
 @pytest.mark.parametrize("name", FUNCTION_NAMES)
-def test_google_examples_execute_offline(name, monkeypatch):
+def test_google_examples_execute_offline(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     import doctest
     import inspect
 
@@ -590,7 +667,7 @@ def test_google_examples_execute_offline(name, monkeypatch):
 
 
 @pytest.mark.parametrize("timeout", [0, -1])
-def test_tcp_nonpositive_timeout_cancels_connect(monkeypatch, timeout):
+def test_tcp_nonpositive_timeout_cancels_connect(monkeypatch: pytest.MonkeyPatch, timeout: int) -> None:
     connector = AsyncMock(return_value=(None, Mock()))
     monkeypatch.setattr(asyncio, "open_connection", connector)
     assert asyncio.run(utils.check_internet_tcp(timeout=timeout)) is False
@@ -598,7 +675,7 @@ def test_tcp_nonpositive_timeout_cancels_connect(monkeypatch, timeout):
     connector.assert_not_awaited()
 
 
-def test_exchange_rate_quantize_respects_disabled_trap():
+def test_exchange_rate_quantize_respects_disabled_trap() -> None:
     with localcontext() as context:
         context.traps[InvalidOperation] = False
         context.clear_flags()
@@ -611,14 +688,14 @@ def test_exchange_rate_quantize_respects_disabled_trap():
     "validate_array_of_int", "validate_array_of_unsigned_int",
     "validate_array_of_float", "validate_array_of_unsigned_float",
 ])
-def test_arrays_reject_generators_without_consuming_them(name):
+def test_arrays_reject_generators_without_consuming_them(name: str) -> None:
     value = iter([1, 2])
     with pytest.raises(ValueError):
         getattr(utils, name)(value, "value")
     assert next(value) == 1
 
 
-def test_array_stops_at_first_conversion_error():
+def test_array_stops_at_first_conversion_error() -> None:
     later = Mock()
     later.__float__ = Mock(return_value=1.0)
     with pytest.raises(ValueError) as caught:
@@ -628,14 +705,14 @@ def test_array_stops_at_first_conversion_error():
 
 
 @pytest.mark.parametrize("phase", ["connect", "wait"])
-def test_tcp_task_cancellation_preserves_cleanup(monkeypatch, phase):
-    async def scenario():
+def test_tcp_task_cancellation_preserves_cleanup(monkeypatch: pytest.MonkeyPatch, phase: str) -> None:
+    async def scenario() -> None:
         started = asyncio.Event()
-        async def pending():
+        async def pending() -> None:
             started.set()
             await asyncio.Event().wait()
         writer = Mock(wait_closed=AsyncMock(side_effect=pending if phase == "wait" else None))
-        async def connect(*args):
+        async def connect(*args: object) -> tuple[None, Mock]:
             if phase == "connect":
                 await pending()
             return None, writer

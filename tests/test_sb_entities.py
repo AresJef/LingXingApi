@@ -33,7 +33,7 @@ COMPLETED = {'SbCampaigns': ('sb_campaigns', schema.SbCampaign),
              'SbNegativeTargets': ('sb_negative_targets', schema.SbNegativeTarget)}
 
 
-def empty_response():
+def empty_response() -> dict[str, object]:
     return {'code': 0, 'message': 'success', 'error_details': [], 'request_id': 'synthetic-only',
             'response_time': '2001-05-07 00:00:00', 'total': 0, 'next_token': None, 'data': []}
 
@@ -41,7 +41,11 @@ def empty_response():
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('ids,expected', [({'sid': 1, 'profile_id': None}, {'sid': 1}),
     ({'sid': None, 'profile_id': '2'}, {'profile_id': 2}), ({'sid': 0, 'profile_id': 2}, {'sid': 0, 'profile_id': 2})])
-def test_each_sdk_route_body_aliases_optional_omission_and_version(method, ids, expected):
+def test_each_sdk_route_body_aliases_optional_omission_and_version(
+    method: str,
+    ids: dict[str, int | str | None],
+    expected: dict[str, int],
+) -> None:
     signed = AsyncMock(return_value=empty_response())
     args = {**ids, 'next_token': ' cursor ', 'offset': '2', 'length': 0}
     body = {**expected, 'next_token': 'cursor', 'offset': 2, 'length': 0}
@@ -57,7 +61,7 @@ def test_each_sdk_route_body_aliases_optional_omission_and_version(method, ids, 
 
 
 @pytest.mark.parametrize('method', METHODS)
-def test_sdk_default_body_and_missing_identifiers_fail_before_transport(method):
+def test_sdk_default_body_and_missing_identifiers_fail_before_transport(method: str) -> None:
     signed = AsyncMock(return_value=empty_response())
     asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), None, 2))
     expected = {'profile_id': 2}
@@ -72,7 +76,7 @@ def test_sdk_default_body_and_missing_identifiers_fail_before_transport(method):
 
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('patch', [{'sid': -1}, {'profile_id': 'bad'}, {'offset': -1}, {'length': 1.5}, {'next_token': ' '}])
-def test_invalid_params_do_not_send_any_request(method, patch):
+def test_invalid_params_do_not_send_any_request(method: str, patch: dict[str, float | int | str]) -> None:
     signed = AsyncMock()
     with pytest.raises(errors.InvalidParametersError):
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), **{'sid': None, 'profile_id': 2, **patch}))
@@ -81,7 +85,7 @@ def test_invalid_params_do_not_send_any_request(method, patch):
 
 @pytest.mark.parametrize('method', METHODS)
 @pytest.mark.parametrize('unexpected', ['campaign_id', 'ad_group_id', 'target_type'])
-def test_unexposed_filters_are_not_silently_added(method, unexpected):
+def test_unexposed_filters_are_not_silently_added(method: str, unexpected: str) -> None:
     signed = AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), None, 2, **{unexpected: 3}))
@@ -89,7 +93,7 @@ def test_unexposed_filters_are_not_silently_added(method, unexpected):
 
 
 @pytest.mark.parametrize('method', ('SbCreatives', *TARGET_METHODS))
-def test_only_methods_supporting_state_expose_it(method):
+def test_only_methods_supporting_state_expose_it(method: str) -> None:
     signed = AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI, method)(SimpleNamespace(_request_with_sign=signed), None, 2, state='enabled'))
@@ -98,7 +102,7 @@ def test_only_methods_supporting_state_expose_it(method):
 
 @pytest.mark.parametrize('key', ['ad_type', 'ads_type'])
 @pytest.mark.parametrize('value', ['SB', 'SBV', 'ALL', 'future-type'])
-def test_sb_targeting_aliases_keep_nonempty_string_rule_without_new_enums(key, value):
+def test_sb_targeting_aliases_keep_nonempty_string_rule_without_new_enums(key: str, value: str) -> None:
     raw = {'profile_id': 2, key: ' ' + value + ' ', 'target_type': 'product'}
     before = deepcopy(raw)
     assert param.SbTargeting.model_validate_params(raw) == {'profile_id': 2, 'ads_type': value, 'targeting_type': 'producttarget'}
@@ -106,20 +110,22 @@ def test_sb_targeting_aliases_keep_nonempty_string_rule_without_new_enums(key, v
 
 
 @pytest.mark.parametrize('raw,expected', [('product', 'producttarget'), (' product ', 'product'), ('keyword', 'keyword'), ('ALL', 'ALL')])
-def test_target_type_before_validator_keeps_existing_exact_conversion_order(raw, expected):
+def test_target_type_before_validator_keeps_existing_exact_conversion_order(raw: str, expected: str) -> None:
     assert param.SbTargeting.model_validate_params({'sid': 0, 'ads_type': 'ALL', 'targeting_type': raw}) == {
         'sid': 0, 'ads_type': 'ALL', 'targeting_type': expected}
 
 
 @pytest.mark.parametrize('value', [None, 1, False, [], {}, ' ', ''])
-def test_sb_before_validator_accepts_arbitrary_input_for_field_validation_then_rejects_invalid(value):
+def test_sb_before_validator_accepts_arbitrary_input_for_field_validation_then_rejects_invalid(
+    value: bool | dict[str, object] | int | list[object] | str | None,
+) -> None:
     assert param.SbTargeting._validate_target_type(value) is value
     with pytest.raises(ValidationError):
         param.SbTargeting.model_validate_params({'sid': 1, 'ad_type': 'ALL', 'target_type': value})
 
 
 @pytest.mark.parametrize('method', METHODS)
-def test_explicit_empty_result_checks_every_outer_field_and_count(method):
+def test_explicit_empty_result_checks_every_outer_field_and_count(method: str) -> None:
     model = MODELS['ads.' + method]
     assert validate_sb_entity_response(empty_response(), model, scenario='empty_expected').response_count == 0
     with pytest.raises(ContractError):
@@ -134,7 +140,7 @@ def test_explicit_empty_result_checks_every_outer_field_and_count(method):
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_real_completed_collections_preserve_rows_paging_and_state_relationships(method):
+def test_real_completed_collections_preserve_rows_paging_and_state_relationships(method: str) -> None:
     from sample_collection import load_collection, same_data
     prefix, _ = COMPLETED[method]
     path = Path(__file__).with_name('fixtures') / 'ads/basic/sb' / (prefix + '-manifest.json')
@@ -174,7 +180,7 @@ def test_real_completed_collections_preserve_rows_paging_and_state_relationships
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
-def test_static_sb_docs_have_their_own_output_contract_independent_of_current_fixtures(method):
+def test_static_sb_docs_have_their_own_output_contract_independent_of_current_fixtures(method: str) -> None:
     _, row_model = COMPLETED[method]
     validate_field_examples(row_model)
     function = getattr(AdsAPI, method)
@@ -184,10 +190,13 @@ def test_static_sb_docs_have_their_own_output_contract_independent_of_current_fi
     call, _ = documentation_example(function)
     args = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
     shown = validate_documentation(function, MODELS['ads.' + method])
-    assert args == {'profile_id': shown['data'][0]['profile_id'], 'offset': 0, 'length': 2}
+    if method in {"SbKeywords", "SbTargets"}:
+        assert args == {"profile_id": 90000000000009, "ad_type": "SB", "offset": 0, "length": 2}
+    else:
+        assert args == {"profile_id": shown["data"][0]["profile_id"], "offset": 0, "length": 2}
 
 
-def test_campaign_time_supplement_preserves_nonempty_strings_and_nulls():
+def test_campaign_time_supplement_preserves_nonempty_strings_and_nulls() -> None:
     path = Path(__file__).with_name('fixtures') / 'ads/basic/sb/sb_campaigns-last-over-budget-at.json'
     wrapper = json.loads(path.read_bytes())
     assert wrapper['source'] == 'local_raw' and wrapper['endpoint'] == 'ads.SbCampaigns'
@@ -196,3 +205,27 @@ def test_campaign_time_supplement_preserves_nonempty_strings_and_nulls():
     values = [r.last_over_budget_at for r in parsed.data if r.last_over_budget_at]
     assert raw == before and parsed.response_count == 40 and len(values) == 6
     assert all(r.last_over_budget_at == source['lastOverBudgetAt'] for r, source in zip(parsed.data, raw['data'], strict=True))
+
+
+@pytest.mark.parametrize("bidding", [None, "", ' {"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"} ', "{not required to parse}"])
+def test_campaign_bidding_preserves_wire_text_and_keeps_original_response(bidding: str | None) -> None:
+    from sample_collection import load_collection
+
+    fixture = Path(__file__).with_name("fixtures") / "ads/basic/sb/sb_campaigns-manifest.json"
+    _, _, responses = load_collection(fixture, "ads.SbCampaigns")
+    raw = deepcopy(responses["account-A-profile-only"])
+    old = deepcopy(raw)
+    old["data"][0].pop("bidding", None)
+    parsed = validate_sb_entity_response(old, schema.SbCampaigns)
+    assert parsed.data[0].bidding == ""
+    assert "bidding" not in old["data"][0]
+    raw["data"][0]["bidding"] = bidding
+    before = deepcopy(raw)
+    parsed = validate_sb_entity_response(raw, schema.SbCampaigns)
+    assert parsed.data[0].bidding == ("" if bidding is None else bidding)
+    assert parsed.model_dump()["data"][0]["bidding"] == parsed.data[0].bidding
+    assert raw == before
+    for bad_value in ({}, [], 1, True):
+        raw["data"][0]["bidding"] = bad_value
+        with pytest.raises(ContractError):
+            validate_sb_entity_response(raw, schema.SbCampaigns)

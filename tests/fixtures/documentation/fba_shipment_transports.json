@@ -1,0 +1,71 @@
+{
+  "public_example_at_authoring": {
+    "code": 0,
+    "message": "操作成功",
+    "errors": [],
+    "request_id": "00000000000000000000000000000000.0000000000633",
+    "response_time": "2001-05-07T05:15:14.000",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "transport_option_id": "aa000a00a0-00a0-0000-a00a-a000a0aa00ab",
+        "transport_name": "Other",
+        "transport_alias": "其他",
+        "transport_code": "Other",
+        "shipping_mode": "GROUND_SMALL_PARCEL",
+        "shipping_solution": "USE_YOUR_OWN_CARRIER"
+      }
+    ]
+  },
+  "request_example_at_authoring": {
+    "sid": 10069,
+    "inbound_plan_id": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+    "shipment_id": "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+  },
+  "wire_request_at_authoring": {
+    "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+    "shipmentId": "sh000000a0-a000-0a00-a000-000aa0aa0ab2",
+    "sid": 10069
+  },
+  "full_public_counts_at_authoring": {
+    "response_count": 1,
+    "total_count": 1,
+    "transport_options": 1
+  },
+  "field_sources": {
+    "schema.ShipmentTransport.transport_option_id": {
+      "example": "aa000a00a0-00a0-0000-a00a-a000a0aa00ab"
+    },
+    "schema.ShipmentTransport.transport_name": {
+      "example": "Other"
+    },
+    "schema.ShipmentTransport.transport_alias": {
+      "example": "其他"
+    },
+    "schema.ShipmentTransport.transport_code": {
+      "example": "Other"
+    },
+    "schema.ShipmentTransport.shipping_mode": {
+      "example": "GROUND_SMALL_PARCEL"
+    },
+    "schema.ShipmentTransport.shipping_solution": {
+      "example": "USE_YOUR_OWN_CARRIER"
+    },
+    "schema.ShipmentTransports.data": {
+      "example": [
+        {
+          "transport_option_id": "aa000a00a0-00a0-0000-a00a-a000a0aa00ab",
+          "transport_name": "Other",
+          "transport_alias": "其他",
+          "transport_code": "Other",
+          "shipping_mode": "GROUND_SMALL_PARCEL",
+          "shipping_solution": "USE_YOUR_OWN_CARRIER"
+        }
+      ]
+    },
+    "param.ShipmentTransports.shipment_id": {
+      "example": "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+    }
+  }
+}

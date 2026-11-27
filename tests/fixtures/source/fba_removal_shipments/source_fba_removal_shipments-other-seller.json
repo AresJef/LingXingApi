@@ -1,0 +1,167 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaRemovalShipments",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "sid": 90002,
+        "uuid": "000a000aa000a00a0000a00aaa000a04",
+        "order_id": "Aa/AAaaAad",
+        "shipment_date": "2026-11-12T12:42:51+00:00",
+        "sku": "AAA000AAA0-Aaf",
+        "fnsku": "A000AA0AAC",
+        "disposition": "Unsellable",
+        "shipped_quantity": 2,
+        "carrier": "UPS_SMALLPACK_UK",
+        "tracking_number": "0A00AA000000000001",
+        "removal_order_type": "Return",
+        "seller_id": "AA00AAAA00AAC",
+        "mid": 4,
+        "seller_name": [
+          {
+            "sid": 90002,
+            "name": "示例名称 001",
+            "mid": 4,
+            "marketplace": "英国"
+          }
+        ],
+        "marketplace": "英国",
+        "seller_account_name": "示例名称 001",
+        "uuid_num": 1,
+        "uuid_new": "a000aa0aaaa00000a0aa0aaa0aaa0a06",
+        "uuid_num_new": 1,
+        "request_date": "2026-11-06T11:59:02+00:00",
+        "shipment_date_timestamp": 1794487371,
+        "local_info": [
+          {
+            "local_sku": "AAA000AAA0-Aaf",
+            "local_name": "示例名称 002"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000005"
+      },
+      {
+        "sid": 90002,
+        "uuid": "aa0aa00a0aaaa0a00a000a000aa000a8",
+        "order_id": "Aa/AAaaAad",
+        "shipment_date": "2026-11-12T12:42:51+00:00",
+        "sku": "AAAA00AAA7",
+        "fnsku": "A0000AA0A1",
+        "disposition": "Unsellable",
+        "shipped_quantity": 1,
+        "carrier": "UPS_SMALLPACK_UK",
+        "tracking_number": "0A00AA000000000001",
+        "removal_order_type": "Return",
+        "seller_id": "AA00AAAA00AAC",
+        "mid": 4,
+        "seller_name": [
+          {
+            "sid": 90002,
+            "name": "示例名称 001",
+            "mid": 4,
+            "marketplace": "英国"
+          }
+        ],
+        "marketplace": "英国",
+        "seller_account_name": "示例名称 001",
+        "uuid_num": 1,
+        "uuid_new": "aa0a0aaa0000aa0000aa0aa0000000af",
+        "uuid_num_new": 1,
+        "request_date": "2026-11-06T11:59:02+00:00",
+        "shipment_date_timestamp": 1794487371,
+        "local_info": [
+          {
+            "local_sku": "AAAA00AAA7",
+            "local_name": "示例名称 001"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000005"
+      },
+      {
+        "sid": 90002,
+        "uuid": "a0a00000a00a0aaa0aaaa000000a0a06",
+        "order_id": "Aa/AAaaAad",
+        "shipment_date": "2026-11-12T12:42:51+00:00",
+        "sku": "AAA000AAA0-Aag",
+        "fnsku": "A000AA000D",
+        "disposition": "Unsellable",
+        "shipped_quantity": 1,
+        "carrier": "UPS_SMALLPACK_UK",
+        "tracking_number": "0A00AA000000000001",
+        "removal_order_type": "Return",
+        "seller_id": "AA00AAAA00AAC",
+        "mid": 4,
+        "seller_name": [
+          {
+            "sid": 90002,
+            "name": "示例名称 001",
+            "mid": 4,
+            "marketplace": "英国"
+          }
+        ],
+        "marketplace": "英国",
+        "seller_account_name": "示例名称 001",
+        "uuid_num": 1,
+        "uuid_new": "0a00aaa0a0000000aa000aa00000a0a3",
+        "uuid_num_new": 1,
+        "request_date": "2026-11-06T11:59:02+00:00",
+        "shipment_date_timestamp": 1794487371,
+        "local_info": [
+          {
+            "local_sku": "AAA000AAA0-Aag",
+            "local_name": "示例名称 002"
+          }
+        ],
+        "delivery_info": {
+          "ship_postal_code": "",
+          "ship_state": "",
+          "ship_city": "",
+          "ship_country": "",
+          "district": "",
+          "county": "",
+          "phone": "",
+          "address_line1": "",
+          "address_line2": "",
+          "address_line3": "",
+          "name": "",
+          "address": ""
+        },
+        "overseas_removal_order_no": "AAA000000000005"
+      }
+    ],
+    "total": 12
+  }
+}

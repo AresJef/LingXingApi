@@ -13,7 +13,7 @@ CONTRACT_NOTICE = (
 )
 
 
-def validate_sp_campaigns_response(raw, *, scenario: str | None = None) -> SpCampaigns:
+def validate_sp_campaigns_response(raw: object, *, scenario: str | None = None) -> SpCampaigns:
     # 仅修改本接口的深拷贝核验视图；原始快照和通用checker不变。
     raw = deepcopy(raw)
     if type(raw) is dict and type(raw.get("data")) is list:

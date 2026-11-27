@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from lingxingapi.base.api import _JSONValue
 import asyncio
 from collections import Counter
 from copy import deepcopy
@@ -35,14 +37,14 @@ PREFIXES = {
 DAILY_COMPLETE = tuple(item for item in DAILY if item[0] in PREFIXES)
 
 
-def collection(method):
+def collection(method: str) -> tuple[dict[str, object], ...]:
     return load_collection(
         DIRECTORY / (PREFIXES[method] + "-manifest.json"), "ads." + method
     )
 
 
-def same_hour_rows(left, right):
-    def canonical(row):
+def same_hour_rows(left: Sequence[_JSONValue], right: Sequence[_JSONValue]) -> bool:
+    def canonical(row: _JSONValue) -> str:
         return json.dumps(row, sort_keys=True, ensure_ascii=True, allow_nan=False)
 
     return Counter(map(canonical, left)) == Counter(map(canonical, right))
@@ -50,8 +52,8 @@ def same_hour_rows(left, right):
 
 @pytest.mark.parametrize("method,url,fixed", DAILY_COMPLETE)
 def test_complete_daily_identifiers_two_distinct_pages_cursor_priority_and_dates(
-    method, url, fixed
-):
+    method: str, url: str, fixed: dict[str, object]
+) -> None:
     manifest, records, responses = collection(method)
     before = deepcopy((manifest, records, responses))
     assert len(records) == manifest["planned_requests"] == 13
@@ -128,8 +130,8 @@ def test_complete_daily_identifiers_two_distinct_pages_cursor_priority_and_dates
 
 @pytest.mark.parametrize("method,url,fixed", DAILY_COMPLETE)
 def test_complete_daily_replays_the_existing_sdk_and_actual_cursor_source(
-    method, url, fixed
-):
+    method: str, url: str, fixed: dict[str, object]
+) -> None:
     _, records, responses = collection(method)
     for label, record in records.items():
         request = deepcopy(record["request"])
@@ -159,8 +161,8 @@ def test_complete_daily_replays_the_existing_sdk_and_actual_cursor_source(
 
 @pytest.mark.parametrize("method,url,fixed", HOURLY)
 def test_hourly_complete_rows_source_membership_multiset_and_null_token_unchanged(
-    method, url, fixed
-):
+    method: str, url: str, fixed: dict[str, str]
+) -> None:
     manifest, records, responses = collection(method)
     before = deepcopy((manifest, records, responses))
     assert (
@@ -217,7 +219,7 @@ def test_hourly_complete_rows_source_membership_multiset_and_null_token_unchange
     assert (manifest, records, responses) == before
 
 
-def test_target_text_and_double_json_share_six_audiences_and_one_category_namespace():
+def test_target_text_and_double_json_share_six_audiences_and_one_category_namespace() -> None:
     _, _, daily = collection("SdTargetReports")
     _, _, hourly = collection("SdTargetHourData")
     text_audiences, json_audiences, categories = set(), set(), set()
@@ -263,7 +265,7 @@ def test_target_text_and_double_json_share_six_audiences_and_one_category_namesp
     }
 
 
-def test_matched_target_historical_single_entity_supplement_keeps_its_original_scope():
+def test_matched_target_historical_single_entity_supplement_keeps_its_original_scope() -> None:
     path = DIRECTORY / "sd_matched_target_reports-evidence.json"
     fixture = json.loads(path.read_bytes())
     metadata = json.loads(
@@ -307,7 +309,7 @@ def test_matched_target_historical_single_entity_supplement_keeps_its_original_s
     }
 
 
-def test_matched_normal_matrix_uses_two_accounts_and_preserves_approved_control_strings():
+def test_matched_normal_matrix_uses_two_accounts_and_preserves_approved_control_strings() -> None:
     manifest, records, responses = collection("SdMatchedTargetReports")
     assert len(records) == 13 and manifest["not_run"] == []
     assert all(check["status"] == "proved" for check in manifest["checks"].values())

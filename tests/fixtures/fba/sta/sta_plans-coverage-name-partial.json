@@ -1,0 +1,75 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlans",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000181",
+    "responseTime": "2001-05-07T05:14:07.000",
+    "request_id": "00000000000000000000000000000000.0000000000181",
+    "response_time": "2001-05-07T05:14:07.000",
+    "data": {
+      "records": [
+        {
+          "sid": 1131,
+          "inboundPlanId": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+          "planName": "00000000,000aa-0示-示称",
+          "gmtCreate": "2025-01-14 15:53",
+          "gmtModified": "2025-04-29 21:14",
+          "status": "ACTIVE",
+          "positionType": "1",
+          "shipmentList": [
+            {
+              "shipmentId": "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8",
+              "shipmentConfirmationId": "FBA00A0000C3",
+              "freightBillNumber": null,
+              "pickUpId": null
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-C",
+              "fnsku": "A000A0AAC4",
+              "asin": "A0AAAA0AIU",
+              "parentAsin": "A0AAAA0AIU",
+              "productName": "示名名",
+              "sku": "000-00-AAAA-AA-000AA-AAAA-AA-AAA-C",
+              "title": "AAAAAAA 000aa Aaa Aaaaaaaaaa 0 Aaau",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AAaaaAa0A._AA23_.jpg",
+              "quantity": 32,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            },
+            {
+              "msku": "000-0-AAA-AA-000AA-AAAA-AA-AAA-D",
+              "fnsku": "A000A0A00X",
+              "asin": "A0AAAA0A8T",
+              "parentAsin": "A0AAAA0A8T",
+              "productName": "示名名",
+              "sku": "000-0-AAA-AA-000AA-AAAA-AA-AAA-D",
+              "title": "AAAAAAA 000at",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00aaAAAaaaA._AA29_.jpg",
+              "quantity": 17,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2025-01-14 15:53",
+          "planUpdateTime": "2025-01-14 16:20"
+        }
+      ],
+      "total": 1,
+      "size": 200,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "searchCount": true,
+      "countId": null,
+      "maxLimit": null,
+      "pages": 1
+    }
+  }
+}

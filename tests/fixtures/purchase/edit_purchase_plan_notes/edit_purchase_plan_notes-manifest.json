@@ -1,0 +1,149 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.EditPurchasePlanNotes",
+  "source_sha256": "91981156defb7a7494911d9923c86d3a8aa722ba49902c3a3d668505c47441a0",
+  "checks": {
+    "source_and_wire": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-network-requests"
+  ],
+  "samples": [
+    {
+      "label": "single-r01-single",
+      "request": {
+        "planSns": [
+          "PP991126001"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R1"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-r01-single",
+      "fixture": "edit_purchase_plan_notes-single-r01-single.json",
+      "sha256": "2b6fab6498c29fd789937f337f276036b437dd31e38f415be7c59138b78121d0"
+    },
+    {
+      "label": "single-r05-clear",
+      "request": {
+        "planSns": [
+          "PP991126001"
+        ],
+        "value": ""
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-r05-clear",
+      "fixture": "edit_purchase_plan_notes-single-r05-clear.json",
+      "sha256": "bca60ad58fa6d24b4f5ad0e86ebc93b4c83ed851b7a9d7d72033fa1e93a34531"
+    },
+    {
+      "label": "batch-r02-multi",
+      "request": {
+        "planSns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R2"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r02-multi",
+      "fixture": "edit_purchase_plan_notes-batch-r02-multi.json",
+      "sha256": "2b6fab6498c29fd789937f337f276036b437dd31e38f415be7c59138b78121d0"
+    },
+    {
+      "label": "batch-r03-batch",
+      "request": {
+        "ppgSns": [
+          "PPG991126002"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R3"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r03-batch",
+      "fixture": "edit_purchase_plan_notes-batch-r03-batch.json",
+      "sha256": "2b6fab6498c29fd789937f337f276036b437dd31e38f415be7c59138b78121d0"
+    },
+    {
+      "label": "batch-r04-both",
+      "request": {
+        "planSns": [
+          "PP991126002"
+        ],
+        "ppgSns": [
+          "PPG991126002"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R4"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-r04-both",
+      "fixture": "edit_purchase_plan_notes-batch-r04-both.json",
+      "sha256": "2b6fab6498c29fd789937f337f276036b437dd31e38f415be7c59138b78121d0"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single-r01-single",
+      "arguments": {
+        "planSns": [
+          "PP991126001"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R1"
+      }
+    },
+    {
+      "label": "single-r05-clear",
+      "arguments": {
+        "planSns": [
+          "PP991126001"
+        ],
+        "value": ""
+      }
+    },
+    {
+      "label": "batch-r02-multi",
+      "arguments": {
+        "planSns": [
+          "PP991126002",
+          "PP991126003"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R2"
+      }
+    },
+    {
+      "label": "batch-r03-batch",
+      "arguments": {
+        "ppgSns": [
+          "PPG991126002"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R3"
+      }
+    },
+    {
+      "label": "batch-r04-both",
+      "arguments": {
+        "planSns": [
+          "PP991126002"
+        ],
+        "ppgSns": [
+          "PPG991126002"
+        ],
+        "value": "SDK-TEST-PURCHASE-PLAN-R4"
+      }
+    }
+  ],
+  "coverage": {
+    "samples": 5
+  },
+  "diagnostics": [],
+  "source_business_attempts": 5,
+  "imported_read_count": 0
+}

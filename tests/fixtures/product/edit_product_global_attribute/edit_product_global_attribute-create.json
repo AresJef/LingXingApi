@@ -1,0 +1,22 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.EditProductGlobalAttribute",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "pa_id": 8701,
+        "pai_id": 8711
+      },
+      {
+        "pa_id": 8701,
+        "pai_id": 8712
+      }
+    ],
+    "total": 0
+  }
+}

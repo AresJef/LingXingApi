@@ -1,6 +1,7 @@
 """文档独立于可覆盖fixture；合成变化只在内存测试，不写真实来源文件。"""
 from __future__ import annotations
 
+from types import FunctionType
 import ast
 from copy import deepcopy
 import json
@@ -22,7 +23,7 @@ METHODS = [*(getattr(BasicAPI, name) for name in BASIC_METHODS), *(getattr(AdsAP
 
 
 @pytest.mark.parametrize('method', METHODS, ids=lambda method: method.__name__)
-def test_completed_response_data_metadata_and_single_element_example_match_public_docs(method):
+def test_completed_response_data_metadata_and_single_element_example_match_public_docs(method: FunctionType) -> None:
     from lingxingapi.base.schema import ResponseResult
 
     model = get_type_hints(method)['return']
@@ -35,7 +36,7 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
     assert field.description and '\n' not in field.description
     assert field.examples is not None and len(field.examples) == 1
 
-    def concrete(value):
+    def concrete(value: object) -> dict[str, int | str] | int | list[dict[str, int | str]] | str:
         if type(value) is dict:
             return {key: concrete(item) for key, item in value.items()}
         if type(value) is list:
@@ -45,7 +46,12 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
     expected = concrete(shown['data'])
     if type(expected) is list:
         expected = expected[:1]
-    assert field.examples[0] == expected
+    if method is BasicAPI.RenameSellers:
+        # The operation teaches success; the model's separate example still teaches failure.
+        assert expected == {"success": 1, "failure": 0, "failure_detail": []}
+        assert field.examples[0]["failure"] == len(field.examples[0]["failure_detail"]) == 1
+    else:
+        assert field.examples[0] == expected
     replay = deepcopy(shown)
     replay['data'] = deepcopy(expected)
     if 'response_count' in replay:
@@ -54,8 +60,8 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
 
 
 @pytest.mark.parametrize('method', ('SpCampaigns', 'SbCampaigns', 'SdCampaigns'))
-def test_campaign_budget_time_docs_share_confirmed_sp_description_and_nonempty_example(method):
-    description = "时间字符串，格式为 YYYY-MM-DD HH:MM:SS，可为 None [原字段 'lastOverBudgetAt']"
+def test_campaign_budget_time_docs_share_confirmed_sp_description_and_nonempty_example(method: str) -> None:
+    description = "上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']"
     example = '2026-10-12 22:17:35'
     model = getattr(ads_schema, method[:-1])
     field = model.model_fields['last_over_budget_at']
@@ -68,7 +74,7 @@ def test_campaign_budget_time_docs_share_confirmed_sp_description_and_nonempty_e
 
 
 @pytest.mark.parametrize('method', METHODS, ids=lambda method: method.__name__)
-def test_all_connected_documentation_has_valid_call_and_public_output(method):
+def test_all_connected_documentation_has_valid_call_and_public_output(method: FunctionType) -> None:
     shown = validate_documentation(method, get_type_hints(method)['return'])
     call, _ = documentation_example(method)
     arguments = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
@@ -79,7 +85,10 @@ def test_all_connected_documentation_has_valid_call_and_public_output(method):
 
 
 @pytest.mark.parametrize('mutation', ['metadata', 'ids', 'record_order'])
-def test_legal_fixture_changes_do_not_change_static_documentation_expectations(monkeypatch, mutation: str):
+def test_legal_fixture_changes_do_not_change_static_documentation_expectations(
+    monkeypatch: pytest.MonkeyPatch,
+    mutation: str,
+) -> None:
     def forbid_fixture_read(path: Path) -> bytes:
         raise AssertionError('documentation must not read current fixtures')
 
@@ -122,7 +131,7 @@ def test_legal_fixture_changes_do_not_change_static_documentation_expectations(m
 
 
 @pytest.mark.parametrize('change', ['wrong_type', 'input_alias', 'missing_field', 'extra_field', 'empty_role', 'invalid_count', 'invalid_ellipsis'])
-def test_documentation_still_rejects_real_public_output_errors(change: str):
+def test_documentation_still_rejects_real_public_output_errors(change: str) -> None:
     _, shown = documentation_example(BasicAPI.Accounts)
     shown = deepcopy(shown)
     row = shown['data'][0]
@@ -145,7 +154,10 @@ def test_documentation_still_rejects_real_public_output_errors(change: str):
 
 
 @pytest.mark.parametrize('change', ['parameter_alias', 'parameter_type', 'profile_relationship'])
-def test_documented_campaign_call_rejects_wrong_parameters_and_ids(monkeypatch, change: str):
+def test_documented_campaign_call_rejects_wrong_parameters_and_ids(
+    monkeypatch: pytest.MonkeyPatch,
+    change: str,
+) -> None:
     method = AdsAPI.SpCampaigns
     original = method.__doc__
     _, shown = documentation_example(method)
@@ -160,3 +172,101 @@ def test_documented_campaign_call_rejects_wrong_parameters_and_ids(monkeypatch, 
     monkeypatch.setattr(method, '__doc__', altered)
     with pytest.raises((AssertionError, ValueError, TypeError)):
         test_sp_campaigns.test_sp_campaigns_google_docstring_call_and_output_are_internally_consistent()
+
+
+def test_dynamic_dictionary_child_examples_use_public_names_and_replay_aliases() -> None:
+    from pydantic import BaseModel, Field
+    from documentation_contract import validate_public_example
+
+    class Child(BaseModel):
+        check_status: str = Field(validation_alias="checkStatus")
+
+    class Parent(BaseModel):
+        months: dict[str, Child]
+
+    shown = {"months": {"2026-11-01": {"check_status": "未对账"}}}
+    assert validate_public_example(shown, Parent) == shown
+    with pytest.raises(AssertionError):
+        validate_public_example({"months": {"2026-11-01": {"checkStatus": "未对账"}}}, Parent)
+
+
+_WRITE_EXAMPLES: tuple[tuple[str, str, str, str, dict[str, object] | None], ...] = (
+    ("product", "EditProduct", "EDIT_PRODUCT", "product/edit_product/edit_product-72-B-identifier-set.json", {
+        "sku": "DEMO-EDIT-02", "product_name": "示例本地产品", "sku_identifier": "SN-DEMO-001",
+        "picture_list": [{"pic_url": "https://example.invalid/sdk-product.jpg", "is_primary": 1}],
+    }),
+    ("product", "EditSpuProduct", "EDIT_SPU_PRODUCT", "product/edit_spu_product/edit_spu_product-sp16-purchase-full.json", {
+        "spu": "DEMO-SPU-01", "spu_name": "示例款式",
+        "sku_list": [{"sku": "DEMO-SPU-SKU-01", "product_name": "示例子款",
+                      "attribute": [{"pa_id": 20001, "pai_id": 30001}]}],
+        "purchase_info": {"cg_delivery": 7, "purchase_remark": "分批交货", "cg_product_material": "棉"},
+    }),
+    ("product", "EditAuxiliaryMaterial", "EDIT_AUXILIARY_MATERIAL",
+     "product/edit_auxiliary_material/edit_auxiliary_material-B-create-tax-two-decimals-no-urls.json", None),
+    ("product", "EditBundleProduct", "EDIT_BUNDLE_PRODUCT",
+     "product/edit_bundle_product/edit_bundle_product-06-ratio-one.json", None),
+    ("product", "EditProductGlobalAttribute", "EDIT_PRODUCT_GLOBAL_ATTRIBUTE",
+     "product/edit_product_global_attribute/edit_product_global_attribute-rename-value.json", None),
+    ("product", "EditProductCategories", "EDIT_PRODUCT_CATEGORIES",
+     "product/edit_product_categories/edit_product_categories-rename.json", None),
+    ("product", "EditProductBrands", "EDIT_PRODUCT_BRANDS",
+     "product/edit_product_brands/edit_product_brands-change-code.json", None),
+    ("product", "SetProductTag", "SET_PRODUCT_TAG", "product/set_product_tag/set_product_tag-set-type2-p1.json", None),
+    ("product", "UnsetProductTag", "UNSET_PRODUCT_TAG",
+     "product/unset_product_tag/unset_product_tag-unset-type2-single.json", None),
+    ("purchase", "EditSupplier", "EDIT_SUPPLIER", "purchase/edit_supplier/edit_supplier-account-add.json", None),
+    ("purchase", "EditPurchasePlanNotes", "EDIT_PURCHASE_PLAN_NOTES",
+     "purchase/edit_purchase_plan_notes/edit_purchase_plan_notes-batch-r03-batch.json", None),
+    ("basic", "RenameSellers", "RENAME_SELLERS", "basic/rename_sellers_success.json", {
+        "sid_name_list": [{"sid": 10001, "name": "示例店铺新名称"}],
+    }),
+)
+
+
+def _single_representative(value: object) -> object:
+    if isinstance(value, dict):
+        return {key: _single_representative(child) for key, child in value.items()}
+    if isinstance(value, list):
+        return [_single_representative(value[0])] if value else []
+    return value
+
+
+@pytest.mark.parametrize(
+    "module,name,route_name,relative,wire", _WRITE_EXAMPLES, ids=[row[1] for row in _WRITE_EXAMPLES],
+)
+def test_write_documentation_replays_with_one_representative_at_the_signing_boundary(
+    module: str, name: str, route_name: str, relative: str, wire: dict[str, object] | None,
+) -> None:
+    import asyncio
+    import hashlib
+    import inspect
+    from importlib import import_module
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from lingxingapi.product.api import ProductAPI
+    from lingxingapi.purchase.api import PurchaseAPI
+
+    api = {"product": ProductAPI, "purchase": PurchaseAPI, "basic": BasicAPI}[module]
+    method = getattr(api, name)
+    path = Path(__file__).with_name("fixtures") / relative
+    content = path.read_bytes()
+    raw = json.loads(content)["response"]
+    assert raw["code"] == 0
+    if wire is None:
+        manifest_path, = path.parent.glob("*-manifest.json")
+        source, = (row for row in json.loads(manifest_path.read_bytes())["samples"] if row["fixture"] == path.name)
+        assert source["sha256"] == hashlib.sha256(content).hexdigest()
+        wire = _single_representative(source["request"])
+    route = getattr(import_module(f"lingxingapi.{module}.route"), route_name)
+    call, _ = documentation_example(method)
+    args = [ast.literal_eval(arg) for arg in call.args]
+    kwargs = {arg.arg: ast.literal_eval(arg.value) for arg in call.keywords}
+    assert all(_single_representative(value) == value for value in args)
+    assert _single_representative(kwargs) == kwargs
+    # Bind the real public method to a stub with no transport or credentials.
+    sign = AsyncMock(return_value=raw)
+    result = asyncio.run(method(SimpleNamespace(_request_with_sign=sign), *args, **kwargs))
+    sign.assert_awaited_once_with("POST", route, body=wire)
+    assert validate_documentation(method, get_type_hints(method)["return"]) == result.model_dump()
+    if name == "EditProductGlobalAttribute":
+        assert "此例假定原属性只有一个值" in inspect.getdoc(method)

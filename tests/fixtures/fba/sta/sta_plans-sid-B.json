@@ -1,0 +1,180 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlans",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000324",
+    "responseTime": "2001-05-07T05:14:38.000",
+    "request_id": "00000000000000000000000000000000.0000000000324",
+    "response_time": "2001-05-07T05:14:38.000",
+    "data": {
+      "records": [
+        {
+          "sid": 10069,
+          "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+          "planName": "",
+          "gmtCreate": "2026-10-16 11:52",
+          "gmtModified": "2026-10-19 12:02",
+          "status": "SHIPPED",
+          "positionType": "2",
+          "shipmentList": [
+            {
+              "shipmentId": "sh000000a0-a000-0a00-a000-000aa0aa0ab2",
+              "shipmentConfirmationId": "FBA00A0AA01G",
+              "freightBillNumber": null,
+              "pickUpId": null
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-0-AAAA-AA-00AA-0A0A-AA-ADV",
+              "fnsku": "A000A0AA1A",
+              "asin": "A0AA0A0AJE",
+              "parentAsin": "A0AA0A0AJE",
+              "productName": "000-AA-A0AA0A0AAQ",
+              "sku": "000-0-AAAA-AA-00AA-0A0A-AA-AAS",
+              "title": "Aaaaaaaaa 00AA Aaa Aaaaaaaaa Aaaaa Aaaaa Aaaaa Aaaa Aaaaaaaaaa aaa AA 00 Aaa Aaaaaaaaaa aaa aaa AaaaAaa 0000 0000 0000 0000 0000 0000 0000 0000 0000 Aaaa 0000 0000 0000 0000 0000 0000 Aaaaaaa,0 Aaax",
+              "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/00a0000a00a000aaa000000a00000007.jpg",
+              "quantity": 800,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2026-10-16 11:52",
+          "planUpdateTime": "2026-10-18 13:56"
+        },
+        {
+          "sid": 10069,
+          "inboundPlanId": "wfa00000aa-a0a0-0a00-a00a-000000aaa02f",
+          "planName": "",
+          "gmtCreate": "2026-10-14 17:58",
+          "gmtModified": "2026-10-15 15:20",
+          "status": "ACTIVE",
+          "positionType": "2",
+          "shipmentList": [
+            {
+              "shipmentId": "sh0a00aa00-a000-0a00-00a0-a00a0a00001e",
+              "shipmentConfirmationId": "FBA00A0AAABA",
+              "freightBillNumber": null,
+              "pickUpId": null
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-0-AAAA-AA-AA-000AA-000AA-0A0A-DW",
+              "fnsku": "A000A0A0BB",
+              "asin": "A0A0AAA0JJ",
+              "parentAsin": "A0AAAAABA0",
+              "productName": "000-AA-A0A0AAA0AR",
+              "sku": "000-0-AAAA-AA-AA-000AA-000AA-0A0A-AT",
+              "title": "Aaaaaaaaa AA-000AA/AA-000AA Aaa Aaaaaaaaaa Aaaaaaaaaa aaa Aaaaa 000AA 000AA Aaaaa Aaaa Aaaaaaa Aaa 000 000 AA000AA AA000AA Aaa aaa AAAAA AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA000 (0 Aaay)",
+              "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/aaaa000a0a0a00aa0a000aaaa00a00ak.jpg",
+              "quantity": 200,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2026-10-14 17:58",
+          "planUpdateTime": "2026-10-15 09:36"
+        },
+        {
+          "sid": 10069,
+          "inboundPlanId": "wfa0a000aa-a0a0-0000-0aaa-a0000a0000b0",
+          "planName": "",
+          "gmtCreate": "2026-10-13 09:53",
+          "gmtModified": "2026-10-15 05:03",
+          "status": "SHIPPED",
+          "positionType": "2",
+          "shipmentList": [
+            {
+              "shipmentId": "sh00a00000-00aa-000a-0000-00000000002e",
+              "shipmentConfirmationId": "FBA00AAAA0AZ",
+              "freightBillNumber": null,
+              "pickUpId": null
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-0-AAAA-AA-00AA-0A0A-AA-ADU",
+              "fnsku": "A000AAAAAZ",
+              "asin": "A0AAAAAA9A",
+              "parentAsin": "A0AAAAAA9A",
+              "productName": "000-AA-A0AAAAAA0P",
+              "sku": "000-0-AAAA-AA-00AA-0A0A-AA-AAR",
+              "title": "Aaaaaaaaa 00AA Aaa Aaaaaaaaaa Aaaaa aaa Aaaaa Aaaaaaaaaa aaa AA Aaa 00 aaa AA 00AA Aaa Aaaaaaaaa Aaaaa Aaaa aaa AaaaaaAaa 0000 0000 0000 0000 0000 aaa Aaaa 0000 0000 aaa AaaaAaa 0000 0000 0000 Aaaaaaw",
+              "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0aa00a0a00000000a0000a0a0a00000j.jpg",
+              "quantity": 500,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2026-10-13 09:53",
+          "planUpdateTime": "2026-10-14 10:57"
+        },
+        {
+          "sid": 10069,
+          "inboundPlanId": "wfa0aa0aaa-a00a-0000-0a00-00000000a0c0",
+          "planName": "",
+          "gmtCreate": "2026-10-08 09:19",
+          "gmtModified": "2026-10-14 10:13",
+          "status": "SHIPPED",
+          "positionType": "2",
+          "shipmentList": [
+            {
+              "shipmentId": "sh000000aa-0000-00a0-0aaa-000000000a21",
+              "shipmentConfirmationId": "FBA00A0AAAC4",
+              "freightBillNumber": null,
+              "pickUpId": null
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-0-AAAA-AA-00AA-0A0A-AA-ADU",
+              "fnsku": "A000AAAAAZ",
+              "asin": "A0AAAAAA9A",
+              "parentAsin": "A0AAAAAA9A",
+              "productName": "000-AA-A0AAAAAA0P",
+              "sku": "000-0-AAAA-AA-00AA-0A0A-AA-AAR",
+              "title": "Aaaaaaaaa 00AA Aaa Aaaaaaaaaa Aaaaa aaa Aaaaa Aaaaaaaaaa aaa AA Aaa 00 aaa AA 00AA Aaa Aaaaaaaaa Aaaaa Aaaa aaa AaaaaaAaa 0000 0000 0000 0000 0000 aaa Aaaa 0000 0000 aaa AaaaAaa 0000 0000 0000 Aaaaaaw",
+              "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0aa00a0a00000000a0000a0a0a00000j.jpg",
+              "quantity": 500,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            },
+            {
+              "msku": "000-AAA-AA-AA-000AA-0A-DX",
+              "fnsku": "A0000A0AC8",
+              "asin": "A0AAAAA0X3",
+              "parentAsin": "A0AAAAA0X3",
+              "productName": "000-AA-A0AAAAA0B4",
+              "sku": "000-AAA-AA-AA-000AA-0A-AU",
+              "title": "000AA Aaaaa Aaa Aaaaaaaaaa Aaaaaaaaaa aaa Aaaaa Aaaaaaa Aaa 000 Aaaaaaaaaa aaa Aaaaa AA-000AA Aaa Aaaaaaaaaa aaa aaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa(0 Aaaac)",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00A-aaAaAAA._AA16_.jpg",
+              "quantity": 500,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2026-10-08 09:19",
+          "planUpdateTime": "2026-10-13 14:24"
+        }
+      ],
+      "total": 4,
+      "size": 4,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "searchCount": true,
+      "countId": null,
+      "maxLimit": null,
+      "pages": 1
+    }
+  }
+}

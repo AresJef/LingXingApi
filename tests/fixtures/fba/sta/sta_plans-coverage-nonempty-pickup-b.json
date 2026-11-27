@@ -1,0 +1,61 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlans",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000402",
+    "responseTime": "2001-05-07T05:14:02.000",
+    "request_id": "00000000000000000000000000000000.0000000000402",
+    "response_time": "2001-05-07T05:14:02.000",
+    "data": {
+      "records": [
+        {
+          "sid": 10052,
+          "inboundPlanId": "wfa00a000a-a000-0aaa-00a0-a0a00aa00011",
+          "planName": "",
+          "gmtCreate": "2026-08-19 14:20",
+          "gmtModified": "2026-08-21 20:50",
+          "status": "SHIPPED",
+          "positionType": "2",
+          "shipmentList": [
+            {
+              "shipmentId": "sha000aa00-a000-0000-000a-0000000aa04d",
+              "shipmentConfirmationId": "FBA00A00AAAC",
+              "freightBillNumber": "00000000000001",
+              "pickUpId": "00000000000001"
+            }
+          ],
+          "inboundPlanItemList": [
+            {
+              "msku": "000-AAA-000AA-0A0A-Aaew",
+              "fnsku": "A000AA0A0G",
+              "asin": "A0A0A0008D",
+              "parentAsin": "A0A0A0008D",
+              "productName": "000-AA-A0A0A0001A",
+              "sku": "000-AAA-000AA-0A0A-Aabd",
+              "title": "000AA Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaa, Aaaaaaa Aaa 000 Aaaaaaaaaa aaaa AA Aaaa 0000 0000a 0000a, AaaaAaa 0000 0000a 0000a 0000a 0000a 0000a 0000a (0 Aaah)",
+              "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AaAA0aAAA._AA21_.jpg",
+              "quantity": 300,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "planCreateTime": "2026-08-19 14:20",
+          "planUpdateTime": "2026-08-20 15:29"
+        }
+      ],
+      "total": 1,
+      "size": 4,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "searchCount": true,
+      "countId": null,
+      "maxLimit": null,
+      "pages": 1
+    }
+  }
+}

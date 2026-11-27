@@ -1,0 +1,426 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptions",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000015",
+    "responseTime": "2001-05-07T05:14:06.000",
+    "request_id": "00000000000000000000000000000000.0000000000015",
+    "response_time": "2001-05-07T05:14:06.000",
+    "data": {
+      "inboundPlanId": "wf0a0aa0aa-0aa0-0a0a-a0a0-0a00a000aa0b",
+      "placementOptionList": [
+        {
+          "placementOptionId": "pl000000aa-00aa-00a0-a0aa-a0a0a0a00a01",
+          "placementStatus": "OFFERED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "transitions": [],
+                "transitionRules": [],
+                "fixedOffset": true
+              }
+            },
+            "dayOfYear": 297,
+            "dayOfWeek": "SATURDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 24,
+            "year": 2026,
+            "monthValue": 10,
+            "hour": 7,
+            "minute": 2,
+            "second": 55,
+            "nano": 63000000
+          },
+          "feeCount": 0,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 0,
+              "code": "USD"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sh0aaaaa00-0000-0000-0aaa-aa0000000003",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 A Aaaaaa Ag",
+                "addressLine2": null,
+                "city": "Aaaaaay",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "AAB4",
+                "postalCode": "00000-0006",
+                "stateOrProvinceCode": "BI",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "东部",
+              "wareHouseId": "AAB2",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 300
+                }
+              ],
+              "quantity": 300
+            },
+            {
+              "shipmentId": "sh0a000000-a0a0-00a0-0000-a0aa00a0a005",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 AAAAAAAAAA AAAI",
+                "addressLine2": null,
+                "city": "AAAAAAAAAE",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "AAB5",
+                "postalCode": "00000-0004",
+                "stateOrProvinceCode": "BJ",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "东部",
+              "wareHouseId": "AAB3",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 200
+                }
+              ],
+              "quantity": 200
+            },
+            {
+              "shipmentId": "sh0aaa0aa0-00a0-0000-a00a-00a0000a00a7",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 A AAAAAAAAA AO",
+                "addressLine2": null,
+                "city": "AAAAABE",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "AAA9",
+                "postalCode": "00000-0013",
+                "stateOrProvinceCode": "AC",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "西部",
+              "wareHouseId": "AAA5",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 200
+                }
+              ],
+              "quantity": 200
+            },
+            {
+              "shipmentId": "sh0a000a0a-a000-0000-a000-000aaa000aa8",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 A AAAAAA AL",
+                "addressLine2": null,
+                "city": "AAAAAABH",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "AAB6",
+                "postalCode": "00000-0016",
+                "stateOrProvinceCode": "AD",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "西部",
+              "wareHouseId": "AAB4",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 100
+                }
+              ],
+              "quantity": 100
+            },
+            {
+              "shipmentId": "sha00a0a00-0aaa-00aa-aa00-000000aa0ab4",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 A Aaaaaaaa Aaan",
+                "addressLine2": null,
+                "city": "AAAAAB",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "Aaaaaa.aaa Aaaaaaaa AAD",
+                "postalCode": "00012",
+                "stateOrProvinceCode": "AG",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "西部",
+              "wareHouseId": "AAA6",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 200
+                }
+              ],
+              "quantity": 200
+            }
+          ]
+        },
+        {
+          "placementOptionId": "pl000000a0-a000-0aa0-00a0-00a000aaaa03",
+          "placementStatus": "OFFERED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "transitions": [],
+                "transitionRules": [],
+                "fixedOffset": true
+              }
+            },
+            "dayOfYear": 297,
+            "dayOfWeek": "SATURDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 24,
+            "year": 2026,
+            "monthValue": 10,
+            "hour": 7,
+            "minute": 2,
+            "second": 55,
+            "nano": 63000000
+          },
+          "feeCount": 300,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 300,
+              "code": "USD"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sh0000aaaa-00a0-00aa-000a-a00000a00a0e",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "0000 AAAAAAA AAH",
+                "addressLine2": null,
+                "city": "AAAAAAAAAAF",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "AAA5",
+                "postalCode": "00000-0005",
+                "stateOrProvinceCode": "BI",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "中部",
+              "wareHouseId": "AAA7",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 1000
+                }
+              ],
+              "quantity": 1000
+            }
+          ]
+        },
+        {
+          "placementOptionId": "pla0a0a0aa-a0a0-0000-a0aa-0000a000a0a4",
+          "placementStatus": "OFFERED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "transitions": [],
+                "transitionRules": [],
+                "fixedOffset": true
+              }
+            },
+            "dayOfYear": 297,
+            "dayOfWeek": "SATURDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 24,
+            "year": 2026,
+            "monthValue": 10,
+            "hour": 7,
+            "minute": 2,
+            "second": 55,
+            "nano": 63000000
+          },
+          "feeCount": 240,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 240,
+              "code": "USD"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sha0aa00a0-0000-0000-0aa0-0aa00aaaa03a",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "00 Aaaa Aaa Aaaaa Aaaaj",
+                "addressLine2": null,
+                "city": "AAAAAAAAAM",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "Aaaaaa.aaa Aaaaaaaa AAD",
+                "postalCode": "00000-0007",
+                "stateOrProvinceCode": "AV",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "东部",
+              "wareHouseId": "AAA8",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 1000
+                }
+              ],
+              "quantity": 1000
+            }
+          ]
+        },
+        {
+          "placementOptionId": "pla00a000a-0000-0a0a-00aa-a00aaa00a005",
+          "placementStatus": "OFFERED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "transitions": [],
+                "transitionRules": [],
+                "fixedOffset": true
+              }
+            },
+            "dayOfYear": 297,
+            "dayOfWeek": "SATURDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 24,
+            "year": 2026,
+            "monthValue": 10,
+            "hour": 7,
+            "minute": 2,
+            "second": 55,
+            "nano": 63000000
+          },
+          "feeCount": 360,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 360,
+              "code": "USD"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sha0aa0000-a00a-00a0-000a-aa0a0a000017",
+              "shipmentName": null,
+              "address": {
+                "addressLine1": "000 Aaaaa Aaaak",
+                "addressLine2": null,
+                "city": "AAAAAAAAN",
+                "companyName": null,
+                "countryCode": "AE",
+                "name": "Aaaaaa.aaa Aaaaaaaa AAD",
+                "postalCode": "00015",
+                "stateOrProvinceCode": "AD",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": "西部",
+              "wareHouseId": "AAA9",
+              "itemCount": 1,
+              "itemList": [
+                {
+                  "msku": "000-0-AAA-AAAA-000-0A-AD",
+                  "fnsku": "A000AA0A07",
+                  "asin": "A0A0A0AAAG",
+                  "parentAsin": "A0A0A0AAAG",
+                  "productName": "000-AA-A0A0A0AAAE",
+                  "sku": "000-0-AAA-AAAA-000-0A-AD",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000aa00a0a00a0000a0a0000a0000ab.jpg",
+                  "title": "Aaaaaaa Aaa AA-000AA Aaaaaaaaaa aaa Aaaaa AA-000 Aaaaa Aaa Aaaaaaaaa 000 AA Aaaa aaa Aaaaa Aaaaa AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 AA0000 Aaaaaaa (0 Aaah)",
+                  "quantity": 1000
+                }
+              ],
+              "quantity": 1000
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

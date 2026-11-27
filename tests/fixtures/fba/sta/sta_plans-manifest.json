@@ -1,0 +1,795 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.StaPlans",
+  "source_sha256": "f508bc4c45f8f690ace8d2e37bff33bf17f526fe2f110615e2a30adc97a92eda",
+  "checks": {
+    "reference_stability": {
+      "status": "proved"
+    },
+    "page_concat": {
+      "status": "proved"
+    },
+    "reference-direct": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "page-first": {
+      "status": "proved",
+      "rows": 2,
+      "nonempty_observed": true
+    },
+    "page-second": {
+      "status": "proved",
+      "rows": 2,
+      "nonempty_observed": true
+    },
+    "reference-end": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "page-last": {
+      "status": "proved",
+      "rows": 3,
+      "nonempty_observed": true
+    },
+    "page-beyond": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "updated-reference": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "sid-A": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "sid-B": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "sids-AB": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "status-active": {
+      "status": "proved",
+      "rows": 2,
+      "nonempty_observed": true
+    },
+    "status-voided": {
+      "status": "proved",
+      "rows": 2,
+      "nonempty_observed": true
+    },
+    "status-shipped": {
+      "status": "proved",
+      "rows": 2,
+      "nonempty_observed": true
+    },
+    "status-errored": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "status-active-shipped": {
+      "status": "proved",
+      "rows": 4,
+      "nonempty_observed": true
+    },
+    "shipment-id": {
+      "status": "proved",
+      "rows": 1,
+      "nonempty_observed": true
+    },
+    "shipment-confirmation-id": {
+      "status": "proved",
+      "rows": 1,
+      "nonempty_observed": true
+    },
+    "shipment-id-partial": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "combined-positive": {
+      "status": "proved",
+      "rows": 1,
+      "nonempty_observed": true
+    },
+    "combined-conflicting-sid": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "created-same-day": {
+      "status": "proved",
+      "rows": 1,
+      "nonempty_observed": true
+    },
+    "updated-same-day": {
+      "status": "proved",
+      "rows": 1,
+      "nonempty_observed": true
+    },
+    "updated-local-day": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "plan-name-none": {
+      "status": "observed",
+      "rows": 0,
+      "nonempty_observed": false
+    },
+    "last_page_count": {
+      "status": "proved"
+    },
+    "shipment_identifier_equivalence": {
+      "status": "proved"
+    },
+    "sid_union": {
+      "status": "proved"
+    },
+    "status_union": {
+      "status": "proved"
+    },
+    "status_partition": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "reference-direct",
+    "pages": [
+      "page-first",
+      "page-second"
+    ],
+    "end_reference": "reference-end"
+  },
+  "planned_requests": 24,
+  "not_run": [
+    "ERRORED-nonempty"
+  ],
+  "samples": [
+    {
+      "label": "reference-direct",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-reference-direct.json",
+      "sha256": "abac784ee01a0a44ba7ba97420074569261e4e6fb09e47c9fe4e8caa4bef94c8"
+    },
+    {
+      "label": "page-first",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-page-first.json",
+      "sha256": "8084886e500ffb1fcf1d06bade840f39d8989f20ca32e9f58d81213f8913c2ea"
+    },
+    {
+      "label": "page-second",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-page-second.json",
+      "sha256": "c6084ae905cffc997005409a749641e136a9ad92be3f1b198bf5006902f9d51c"
+    },
+    {
+      "label": "reference-end",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-reference-end.json",
+      "sha256": "47c2c96116e99946c3695ba8812f39e9f87aa7c41352b000122194ff5597c93c"
+    },
+    {
+      "label": "page-last",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 36
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-page-last.json",
+      "sha256": "ec420d95ca8321f0f78abf4dcb56bb6f69619bc430a81acdc0256cb8e4860491"
+    },
+    {
+      "label": "page-beyond",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 37
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-page-beyond.json",
+      "sha256": "c9a3f91f376a3b23b123f3bfccbe3c708ca2282f2d8f3ecb5ee68e25dc153537"
+    },
+    {
+      "label": "updated-reference",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 2,
+        "length": 4,
+        "page": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-updated-reference.json",
+      "sha256": "c573e28148e9016624bde363890ed3cea0c6f8b17a1b7012bd24eec5f8697275"
+    },
+    {
+      "label": "sid-A",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "sids": [
+          1193
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-sid-A.json",
+      "sha256": "91d12bc3e3c073fdc7a6eee7add57da157a9ff87e0ca7d2bdd5a0a80ce572baa"
+    },
+    {
+      "label": "sid-B",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "sids": [
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-sid-B.json",
+      "sha256": "1e1d4475300ec5d126b97cfd20a817b9276d44651d7bb89a94c0a8b88b55736a"
+    },
+    {
+      "label": "sids-AB",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "sids": [
+          1193,
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-sids-AB.json",
+      "sha256": "eaab8100f22f763b3b1202460e78c17614f1373e5774b826a5ab54160fa51287"
+    },
+    {
+      "label": "status-active",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 1,
+        "statusList": [
+          "ACTIVE"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-status-active.json",
+      "sha256": "3875b1b5a2d874cdddb22d726e9b2e4e8753e6436c4fb4de5a35f621bb132b52"
+    },
+    {
+      "label": "status-voided",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 1,
+        "statusList": [
+          "VOIDED"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-status-voided.json",
+      "sha256": "42f070a58bf719c26eb8b4b7e7871fe873ade07c0d7dd1adc195c3b30a9060b7"
+    },
+    {
+      "label": "status-shipped",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 1,
+        "statusList": [
+          "SHIPPED"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-status-shipped.json",
+      "sha256": "c45157764bd2bca18e16fd456ad249b46860e85e4e25dc083c15be392739e689"
+    },
+    {
+      "label": "status-errored",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 2,
+        "page": 1,
+        "statusList": [
+          "ERRORED"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-status-errored.json",
+      "sha256": "f0267f3b2dc260e4067062b2d20a97acd08bd4bd70fac6239f8fb052bb27548d"
+    },
+    {
+      "label": "status-active-shipped",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "statusList": [
+          "ACTIVE",
+          "SHIPPED"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-status-active-shipped.json",
+      "sha256": "e9cadc305cc247bd496d08a904750bb5ad2e3db9c62c5d8d65ffae3d76e27351"
+    },
+    {
+      "label": "shipment-id",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh0aaa0000-000a-0a00-a0a0-0aa00000002d"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-shipment-id.json",
+      "sha256": "3e9e07e3c9a5a8491cdb07f61542b94a2cbee1f2fdc8dc7b7376f2b6ef594d50"
+    },
+    {
+      "label": "shipment-confirmation-id",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "FBA00AA0A0B2"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-shipment-confirmation-id.json",
+      "sha256": "fb70798546150c7c1e41d421e487a08b2661dc8586d0c8ab2d00da6a49362529"
+    },
+    {
+      "label": "shipment-id-partial",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh0aaa0000-000a-0a00-a0a0-0aa00000002"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-shipment-id-partial.json",
+      "sha256": "92a5eac5b4e048fc82f9f96cc49f726019e832f05a3d574c504319f2a12e3f2c"
+    },
+    {
+      "label": "combined-positive",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh0aaa0000-000a-0a00-a0a0-0aa00000002d"
+        ],
+        "sids": [
+          1193
+        ],
+        "statusList": [
+          "ACTIVE"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-combined-positive.json",
+      "sha256": "f01c813617c77078ae9f298f3a69ad1715cc75303f68af3ca22a280de7d0f1ef"
+    },
+    {
+      "label": "combined-conflicting-sid",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh0aaa0000-000a-0a00-a0a0-0aa00000002d"
+        ],
+        "sids": [
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-combined-conflicting-sid.json",
+      "sha256": "752a98b87404594d960be985746469c453746c479bc7b947198a40511d53689b"
+    },
+    {
+      "label": "created-same-day",
+      "request": {
+        "dateBegin": "2026-10-16",
+        "dateEnd": "2026-10-16",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sids": [
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-created-same-day.json",
+      "sha256": "6f8f8802aa191cdfc0cf7c60259453eb3a8ea3e08f5563ef38d9fda96561ebff"
+    },
+    {
+      "label": "updated-same-day",
+      "request": {
+        "dateBegin": "2026-10-18",
+        "dateEnd": "2026-10-18",
+        "dateType": 2,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sids": [
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-updated-same-day.json",
+      "sha256": "2e5d00fdbc21906bee3b37a1f74691b656cb95bca8bc648d2c0fd1fc1cc48be3"
+    },
+    {
+      "label": "updated-local-day",
+      "request": {
+        "dateBegin": "2026-10-19",
+        "dateEnd": "2026-10-19",
+        "dateType": 2,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sids": [
+          10069
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-updated-local-day.json",
+      "sha256": "4c4b8038aa61ef847acef33b3d3051dc577fb0083322d6937ab33fccacc842d8"
+    },
+    {
+      "label": "plan-name-none",
+      "request": {
+        "dateBegin": "2026-10-01",
+        "dateEnd": "2026-10-18",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "planName": "__STA_READONLY_NO_MATCH_92CFAEEA__"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-plan-name-none.json",
+      "sha256": "45a9bd06e84f30ca9d59adb3b3e80fd92245bb730fd4fba6b4cabcf28d509c60"
+    },
+    {
+      "label": "coverage-nonempty-pickup-a",
+      "request": {
+        "dateBegin": "2026-08-01",
+        "dateEnd": "2026-08-31",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sh00000a00-a0a0-0a0a-a0a0-00aa00a00022"
+        ],
+        "sids": [
+          10058
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-nonempty-pickup-a.json",
+      "sha256": "3b2371257c85d39c822123ff91fca5a67d3afecb166925f7a113b8a37a74c096"
+    },
+    {
+      "label": "coverage-nonempty-pickup-b",
+      "request": {
+        "dateBegin": "2026-08-01",
+        "dateEnd": "2026-08-31",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "sha000aa00-a000-0000-000a-0000000aa04d"
+        ],
+        "sids": [
+          10052
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-nonempty-pickup-b.json",
+      "sha256": "2ad4e23e9097f91dc9767362ade7ba6b19aab4ea71a391b52bc56bea2d2a9ff9"
+    },
+    {
+      "label": "coverage-nonempty-expiration-a",
+      "request": {
+        "dateBegin": "2024-01-01",
+        "dateEnd": "2024-12-31",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "shaa00a000-a0aa-000a-0000-aa0000aaaafa"
+        ],
+        "sids": [
+          1131
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-nonempty-expiration-a.json",
+      "sha256": "1a32b5b4235576f516ac4c5cb52e20aca964b27aa50302a272285dc7303be60d"
+    },
+    {
+      "label": "coverage-nonempty-expiration-b",
+      "request": {
+        "dateBegin": "2024-01-01",
+        "dateEnd": "2024-12-31",
+        "dateType": 1,
+        "length": 4,
+        "page": 1,
+        "shipmentIdList": [
+          "shaa0a0000-a00a-0aa0-0aaa-00aa00a00a4b"
+        ],
+        "sids": [
+          1168
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-nonempty-expiration-b.json",
+      "sha256": "1342d392272a958308f33296c5c99e1b31f81908caf1f7cc7d32774d58fac15a"
+    },
+    {
+      "label": "coverage-name-baseline",
+      "request": {
+        "dateBegin": "2025-01-01",
+        "dateEnd": "2025-06-30",
+        "dateType": 1,
+        "length": 200,
+        "page": 1,
+        "shipmentIdList": [
+          "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8"
+        ],
+        "sids": [
+          1131
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-name-baseline.json",
+      "sha256": "672c77da09759e3b2bc49ddb69a395ae22a62a97a04e04b93abb1bee14491b4b"
+    },
+    {
+      "label": "coverage-name-full",
+      "request": {
+        "dateBegin": "2025-01-01",
+        "dateEnd": "2025-06-30",
+        "dateType": 1,
+        "length": 200,
+        "page": 1,
+        "planName": "00000000,000aa-0示-示称",
+        "shipmentIdList": [
+          "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8"
+        ],
+        "sids": [
+          1131
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-name-full.json",
+      "sha256": "4ea05f1613291ff614aa329161e397c869d1936899d1957ca8e30087626aea5b"
+    },
+    {
+      "label": "coverage-name-partial",
+      "request": {
+        "dateBegin": "2025-01-01",
+        "dateEnd": "2025-06-30",
+        "dateType": 1,
+        "length": 200,
+        "page": 1,
+        "planName": "00000000,0",
+        "shipmentIdList": [
+          "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8"
+        ],
+        "sids": [
+          1131
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plans-coverage-name-partial.json",
+      "sha256": "397c52125b5413836969c3695033099829e6b6115c4844cbc74a21534bbdedac"
+    },
+    {
+      "label": "coverage-name-negative",
+      "request": {
+        "dateBegin": "2025-01-01",
+        "dateEnd": "2025-06-30",
+        "dateType": 1,
+        "length": 200,
+        "page": 1,
+        "planName": "coverage-nonexistent-1419269b3f4583081238",
+        "shipmentIdList": [
+          "sh0a00aa0a-00a0-0a0a-0a00-000aaaa0aaa8"
+        ],
+        "sids": [
+          1131
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "sta_plans-coverage-name-negative.json",
+      "sha256": "9d4a7db21206fc2397544be785f5339dae47e1be2e438cb1bcbf2d93bdd7ceb3"
+    }
+  ],
+  "accounts": {
+    "A": 1193,
+    "B": 10069
+  },
+  "target": {
+    "sid": 1193,
+    "shipment_id": "sh0aaa0000-000a-0a00-a0a0-0aa00000002d",
+    "confirmation_id": "FBA00AA0A0B2",
+    "status": "ACTIVE"
+  },
+  "date_target": {
+    "sid": 10069,
+    "shipment_id": "sh000000a0-a000-0a00-a000-000aa0aa0ab2",
+    "created_date": "2026-10-16",
+    "plan_updated_date": "2026-10-18",
+    "local_updated_date": "2026-10-19"
+  },
+  "window": {
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-18",
+    "date_type": 1,
+    "page": 1,
+    "length": 4
+  },
+  "coverage": {
+    "name_positive": "proved",
+    "pick_up_id_nonempty": "proved",
+    "freight_bill_number_nonempty": "proved",
+    "expiration_nonempty": "proved",
+    "errored_nonempty": "not_observed_2024-01-01_to_2026-10-18"
+  },
+  "fba_supplemental_source_sha256": "643911e3d4162e9994c0934691ab2e47be4657cb7c6d12adfe37d8dff9869e61"
+}

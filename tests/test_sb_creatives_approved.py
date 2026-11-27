@@ -25,7 +25,7 @@ DEFAULTS = {
 }
 
 
-def raw_creative():
+def raw_creative() -> dict[str, object]:
     raw = response('SbCreatives')
     raw['data'][0]['video_creatives'] = []
     raw['data'][0]['creative']['customImages'] = [{'assetId': 'synthetic-only', 'url': 'https://example.test/synthetic'}]
@@ -33,7 +33,10 @@ def raw_creative():
 
 
 @pytest.mark.parametrize('wire,definition', tuple(DEFAULTS.items()))
-def test_only_approved_missing_config_fields_retain_existing_sdk_defaults(wire, definition):
+def test_only_approved_missing_config_fields_retain_existing_sdk_defaults(
+    wire: str,
+    definition: tuple[str, bool | None],
+) -> None:
     raw = raw_creative();del raw['data'][0]['creative'][wire];before = deepcopy(raw)
     parsed = validate_sb_entity_response(raw, schema.SbCreatives)
     name, expected = definition
@@ -44,7 +47,7 @@ def test_only_approved_missing_config_fields_retain_existing_sdk_defaults(wire, 
         validate_response(raw, schema.SbCreatives)  # 通用checker保持原严格覆盖。
 
 
-def test_missing_default_and_explicit_null_string_behavior_remains_distinct():
+def test_missing_default_and_explicit_null_string_behavior_remains_distinct() -> None:
     raw = raw_creative();del raw['data'][0]['creative']['brandName']
     assert validate_sb_entity_response(raw, schema.SbCreatives).data[0].creative_config.brand_name is None
     raw['data'][0]['creative']['brandName'] = None
@@ -56,7 +59,10 @@ def test_missing_default_and_explicit_null_string_behavior_remains_distinct():
     ({'pageType': 'STORE', 'url': None}, ''),
     ({'pageType': 'STORE', 'url': 'https://example.test/store'}, 'https://example.test/store'),
 ])
-def test_exact_landing_url_missing_null_and_value_keep_existing_sdk_semantics(landing_page, expected):
+def test_exact_landing_url_missing_null_and_value_keep_existing_sdk_semantics(
+    landing_page: dict[str, str | None],
+    expected: str | None,
+) -> None:
     raw = raw_creative();raw['data'][0]['landing_page'] = landing_page;before = deepcopy(raw)
     parsed = validate_sb_entity_response(raw, schema.SbCreatives)
     sdk = schema.SbCreatives.model_validate(raw)
@@ -70,7 +76,7 @@ def test_exact_landing_url_missing_null_and_value_keep_existing_sdk_semantics(la
 
 
 @pytest.mark.parametrize('change', ['outer_missing', 'page_type_missing', 'unknown', 'subpage_url_missing', 'bad_url_object', 'bad_url_array', 'bad_url_number', 'bad_url_bool'])
-def test_landing_url_missing_exception_does_not_extend_to_other_fields_paths_or_bad_values(change):
+def test_landing_url_missing_exception_does_not_extend_to_other_fields_paths_or_bad_values(change: str) -> None:
     raw = raw_creative();del raw['data'][0]['landing_page']['url']
     if change == 'outer_missing':del raw['data'][0]['landing_page']
     elif change == 'page_type_missing':del raw['data'][0]['landing_page']['pageType']
@@ -80,7 +86,7 @@ def test_landing_url_missing_exception_does_not_extend_to_other_fields_paths_or_
     with pytest.raises(ContractError):validate_sb_entity_response(raw, schema.SbCreatives)
 
 
-def test_documentation_roundtrip_retains_landing_url_missing_default_without_relaxing_public_structure():
+def test_documentation_roundtrip_retains_landing_url_missing_default_without_relaxing_public_structure() -> None:
     from documentation_contract import validate_public_example
     shown = schema.SbCreativeLandingPage.model_validate({'pageType': 'STORE'}).model_dump()
     assert shown == {'page_type': 'STORE', 'page_url': None}
@@ -90,7 +96,7 @@ def test_documentation_roundtrip_retains_landing_url_missing_default_without_rel
 
 
 @pytest.mark.parametrize('wire,public', [('customImages', 'custom_images'), ('creativePropertiesToOptimize', 'optimize_properties'), ('asins', 'asins')])
-def test_three_exact_config_arrays_accept_empty_and_keep_empty(wire, public):
+def test_three_exact_config_arrays_accept_empty_and_keep_empty(wire: str, public: str) -> None:
     raw = raw_creative();raw['data'][0]['creative'][wire] = [];before = deepcopy(raw)
     assert getattr(validate_sb_entity_response(raw, schema.SbCreatives).data[0].creative_config, public) == []
     assert raw == before
@@ -98,7 +104,7 @@ def test_three_exact_config_arrays_accept_empty_and_keep_empty(wire, public):
 
 
 @pytest.mark.parametrize('change', ['required', 'unknown', 'bad_bool', 'bad_image', 'other_empty_array', 'missing_outer'])
-def test_creative_exemptions_do_not_weaken_other_required_types_fields_or_paths(change):
+def test_creative_exemptions_do_not_weaken_other_required_types_fields_or_paths(change: str) -> None:
     raw = raw_creative();config = raw['data'][0]['creative']
     if change == 'required':del config['type']
     elif change == 'unknown':config['unapproved'] = None
@@ -110,7 +116,7 @@ def test_creative_exemptions_do_not_weaken_other_required_types_fields_or_paths(
 
 
 @pytest.mark.parametrize('value', [[], None])
-def test_video_creatives_required_empty_and_null_to_empty(value):
+def test_video_creatives_required_empty_and_null_to_empty(value: list[object] | None) -> None:
     raw = raw_creative();raw['data'][0]['video_creatives'] = value;before = deepcopy(raw)
     parsed = validate_sb_entity_response(raw, schema.SbCreatives)
     assert parsed.data[0].video_creatives == [] and raw == before
@@ -126,7 +132,7 @@ def test_video_creatives_required_empty_and_null_to_empty(value):
     [{'creative_version': {'untyped': True}, 'videos': None, 'future': ['01', '02']},
      {'creative_version': {'untyped': True}, 'videos': None, 'future': ['01', '02']}],
 ])
-def test_nonempty_video_lists_keep_arbitrary_json_content_types_order_and_duplicates(videos):
+def test_nonempty_video_lists_keep_arbitrary_json_content_types_order_and_duplicates(videos: list[object]) -> None:
     import json
     raw = raw_creative();raw['data'][0]['video_creatives'] = deepcopy(videos);before = deepcopy(raw)
     parsed = validate_sb_entity_response(raw, schema.SbCreatives)
@@ -138,13 +144,15 @@ def test_nonempty_video_lists_keep_arbitrary_json_content_types_order_and_duplic
 
 
 @pytest.mark.parametrize('value', ['', 'not-a-list', {}, {'videos': []}, 123, False, 0.25])
-def test_video_outer_non_list_values_remain_invalid(value):
+def test_video_outer_non_list_values_remain_invalid(
+    value: bool | dict[str, list[object]] | float | int | str,
+) -> None:
     raw = raw_creative();raw['data'][0]['video_creatives'] = value
     with pytest.raises(ValidationError):schema.SbCreatives.model_validate(raw)
     with pytest.raises(ContractError):validate_sb_entity_response(raw, schema.SbCreatives)
 
 
-def test_documentation_roundtrip_keeps_missing_string_defaults_as_none_and_required_types_strict():
+def test_documentation_roundtrip_keeps_missing_string_defaults_as_none_and_required_types_strict() -> None:
     from documentation_contract import validate_public_example
     model = schema.SbCreativeConfig
     shown = model.model_validate({'type': 'VIDEO', 'creativeStatus': 'PUBLISHED', 'creativeVersion': '1', 'asins': ['SYNTHETIC-ONLY']}).model_dump()
@@ -153,7 +161,7 @@ def test_documentation_roundtrip_keeps_missing_string_defaults_as_none_and_requi
     with pytest.raises((AssertionError, TypeError, ValueError)):validate_public_example(shown, model)
 
 
-def test_both_exact_asins_paths_accept_empty_lists_and_keep_nonempty_types_strict():
+def test_both_exact_asins_paths_accept_empty_lists_and_keep_nonempty_types_strict() -> None:
     raw = raw_creative();raw['data'][0]['asin'] = [];raw['data'][0]['creative']['asins'] = []
     parsed = validate_sb_entity_response(raw, schema.SbCreatives).data[0]
     assert parsed.asins == parsed.creative_config.asins == []
@@ -161,7 +169,7 @@ def test_both_exact_asins_paths_accept_empty_lists_and_keep_nonempty_types_stric
     with pytest.raises(ContractError):validate_sb_entity_response(raw, schema.SbCreatives)
 
 
-def test_real_primary_creative_collection_keeps_failed_paging_and_has_legal_responses(request):
+def test_real_primary_creative_collection_keeps_failed_paging_and_has_legal_responses(request: pytest.FixtureRequest) -> None:
     from pathlib import Path
     from sample_collection import load_collection
     from sb_creatives_collection import validate_creative_collection
@@ -170,14 +178,14 @@ def test_real_primary_creative_collection_keeps_failed_paging_and_has_legal_resp
     validate_creative_collection(*load_collection(path, 'ads.SbCreatives'))
 
 
-def test_creative_static_documentation_uses_public_fields_and_retains_pagination_limit():
+def test_creative_static_documentation_uses_public_fields_and_retains_pagination_limit() -> None:
     import inspect
     from lingxingapi.ads.api import AdsAPI
     from documentation_contract import validate_documentation, validate_field_examples
     for model in (schema.SbCreative, schema.SbCreativeConfig, schema.SbCreativeCustomImage, schema.SbCreativeLandingPage, schema.SbCreativeSubpage):
         validate_field_examples(model)
     doc = inspect.getdoc(AdsAPI.SbCreatives)
-    assert all(text in doc for text in ('offset/length', 'next_token', '重复或遗漏', '不保证与单次查询一致', '去重也不能保证恢复完整数据'))
+    assert all(text in doc for text in ('offset/length', 'next_token', '重复或遗漏', '去重不能补回遗漏项'))
     assert all(text not in doc for text in ('本次', '实测', '样本', '采集'))
     validate_documentation(AdsAPI.SbCreatives, schema.SbCreatives)
     videos = schema.SbCreative.model_fields["video_creatives"].examples[0]
@@ -192,7 +200,7 @@ SUPPLEMENT_FIXTURES = sorted((Path(__file__).with_name('fixtures')/'ads/basic/sb
 
 
 @pytest.mark.parametrize('path', SUPPLEMENT_FIXTURES, ids=lambda p: str(p.relative_to(Path(__file__).with_name('fixtures'))))
-def test_real_verified_creative_supplemental_fixtures_are_independently_valid(path):
+def test_real_verified_creative_supplemental_fixtures_are_independently_valid(path: Path) -> None:
     import json
     wrapper = json.loads(path.read_bytes())
     assert wrapper['source'] == 'local_raw' and wrapper['endpoint'] == 'ads.SbCreatives'
@@ -204,7 +212,7 @@ def test_real_verified_creative_supplemental_fixtures_are_independently_valid(pa
     )
 
 
-def test_real_subpages_and_incidental_nonempty_evidence_cover_existing_fields():
+def test_real_subpages_and_incidental_nonempty_evidence_cover_existing_fields() -> None:
     import json
 
     directory = Path(__file__).with_name("fixtures") / "ads/basic/sb/evidence/sb_creatives/subpages-probe"

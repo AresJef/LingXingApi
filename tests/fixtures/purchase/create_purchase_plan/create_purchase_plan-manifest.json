@@ -1,0 +1,181 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "purchase.CreatePurchasePlan",
+  "source_sha256": "8a75d84ca314757827f78de548f42b65590c069dfeb2cb6b117da5d00a609c4a",
+  "checks": {
+    "source_and_wire": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-network-requests"
+  ],
+  "samples": [
+    {
+      "label": "single-c01-single",
+      "request": {
+        "data": [
+          {
+            "quantity_plan": 1,
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-A"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-c01-single",
+      "fixture": "create_purchase_plan-single-c01-single.json",
+      "sha256": "dc58d7c9e325509b670ae9af45eaea62f495fed2a1573520358d9467fcd5734a"
+    },
+    {
+      "label": "single-c02-batch",
+      "request": {
+        "data": [
+          {
+            "expect_arrive_time": "2026-12-06",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "purchaser_id": 830001,
+            "quantity_plan": 2,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B1",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          },
+          {
+            "expect_arrive_time": "2026-12-07",
+            "options": {
+              "is_auto_fill_fnsku": 1,
+              "is_auto_fill_store": 1
+            },
+            "quantity_plan": 3,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B2",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-B"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "single-c02-batch",
+      "fixture": "create_purchase_plan-single-c02-batch.json",
+      "sha256": "e5b751fd7b6bb20fa4d2e439bd94f3f8891024cdad1088034237901bc64f4359"
+    },
+    {
+      "label": "batch-c02-batch",
+      "request": {
+        "data": [
+          {
+            "expect_arrive_time": "2026-12-06",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "purchaser_id": 830001,
+            "quantity_plan": 2,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B1",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          },
+          {
+            "expect_arrive_time": "2026-12-07",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "quantity_plan": 3,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B2",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-B"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "batch-c02-batch",
+      "fixture": "create_purchase_plan-batch-c02-batch.json",
+      "sha256": "ffa65f34461482a49c5c47852e62bd04b2d33b6bbbfb2ee0102e9026a8f8259a"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single-c01-single",
+      "arguments": {
+        "data": [
+          {
+            "quantity_plan": 1,
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-A"
+      }
+    },
+    {
+      "label": "single-c02-batch",
+      "arguments": {
+        "data": [
+          {
+            "expect_arrive_time": "2026-12-06",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "purchaser_id": 830001,
+            "quantity_plan": 2,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B1",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          },
+          {
+            "expect_arrive_time": "2026-12-07",
+            "options": {
+              "is_auto_fill_fnsku": 1,
+              "is_auto_fill_store": 1
+            },
+            "quantity_plan": 3,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B2",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-B"
+      }
+    },
+    {
+      "label": "batch-c02-batch",
+      "arguments": {
+        "data": [
+          {
+            "expect_arrive_time": "2026-12-06",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "purchaser_id": 830001,
+            "quantity_plan": 2,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B1",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          },
+          {
+            "expect_arrive_time": "2026-12-07",
+            "options": {
+              "is_auto_fill_fnsku": 0,
+              "is_auto_fill_store": 0
+            },
+            "quantity_plan": 3,
+            "remark": "SDK-TEST-PURCHASE-PLAN-ITEM-B2",
+            "sku": "SDK-DEMO-PLAN-SKU"
+          }
+        ],
+        "remark": "SDK-TEST-PURCHASE-PLAN-B"
+      }
+    }
+  ],
+  "coverage": {
+    "samples": 3
+  },
+  "diagnostics": [],
+  "source_business_attempts": 3,
+  "imported_read_count": 0
+}

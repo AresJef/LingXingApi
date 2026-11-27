@@ -1,0 +1,110 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentBoxes",
+  "source_sha256": "e9901c5abb470cc430aae5ca4fe5e9bd9bdff642902464238aac8779d38d44c3",
+  "checks": {
+    "known-sta-shipment": {
+      "status": "proved"
+    },
+    "confirmation-only": {
+      "status": "proved"
+    },
+    "complete_confirmation_lookup": {
+      "status": "proved"
+    },
+    "mixed-same-shipment": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "known-sta-shipment",
+    "confirmation_lookup": "confirmation-only"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "multiple-requested-shipments",
+    "nonempty-pallet-list",
+    "other-accounts-and-statuses"
+  ],
+  "samples": [
+    {
+      "label": "known-sta-shipment",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIdList": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_boxes-known-sta-shipment.json",
+      "sha256": "a61ddf286ebc116db772024731e9403bd3d77d7baf0f4a8e473ca712ff0dc7c9"
+    },
+    {
+      "label": "confirmation-only",
+      "request": {
+        "sid": 10069,
+        "shipmentConfirmationId": "FBA00A0AA01G"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_boxes-confirmation-only.json",
+      "sha256": "e333cfd257730b5c7fec0437a13bc86b70219507249814c165c37e912989f7ee"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-sta-shipment",
+      "sid": 10069,
+      "inbound_plan_id": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+      "shipment_ids": [
+        "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+      ],
+      "shipment_confirmation_id": "FBA00A0AA01G"
+    }
+  ],
+  "coverage": {
+    "successful_responses": 2,
+    "rejected_responses": 1,
+    "shipment_rows": 2,
+    "box_rows": 16,
+    "item_rows": 16,
+    "box_total_values": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "box_total_sum": 1600,
+    "item_quantity_sum": 1600,
+    "pallet_rows": 0
+  },
+  "diagnostics": [
+    {
+      "label": "mixed-same-shipment",
+      "code": -1,
+      "message": "shipmentConfirmationId与inboundPlanId、货件id不支持同时传入",
+      "data_is_null": true,
+      "errors_is_null": true
+    }
+  ],
+  "source_business_attempts": 3,
+  "imported_read_count": 0
+}

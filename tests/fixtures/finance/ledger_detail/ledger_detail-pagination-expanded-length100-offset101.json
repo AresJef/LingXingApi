@@ -1,0 +1,43 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerDetail",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [
+        {
+          "sellerId": "A00AAAA0AAA0AB",
+          "date": "2026-10-23",
+          "fnsku": "A000AAAAB7",
+          "asin": "A0AAAAAAA6",
+          "msku": "000-AA-000AA-0A0A-AA-Aaab",
+          "title": "000AA Aaaaa & Aaaaaa Aaaaaaaaaa (0-Aaaa) - Aaaaaaaaaaa aaa AA AaaaAaa 0000a 0000a 0000a 0000 0000a, Aaaa 0000 0000, AaaaAaa Aaaa 0000 0000 0000a - Aaaaaaaaaa Aaa aaa AA 000AA - Aaaa Aaaaa Aaaaaaab",
+          "eventType": "01",
+          "eventTypeDesc": "Shipments",
+          "referenceId": "",
+          "quantity": -1,
+          "fulfillmentCenter": "BCN4",
+          "disposition": "01",
+          "dispositionDesc": "SELLABLE",
+          "reason": "",
+          "location": "ES",
+          "uniqueMd5Idx": "1",
+          "uniqueMd5": "000000a0000a0aaa00a000aa00aaa0a1"
+        }
+      ],
+      "total": 101,
+      "size": 100,
+      "current": 2,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 2
+    },
+    "traceId": "00000000-0000-0000-0000-000000000000.0000000000100",
+    "success": true
+  }
+}

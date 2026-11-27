@@ -1,0 +1,1796 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementMskus",
+  "source_sha256": "d960b5f06b3e8ca828236c32ce40d349631e8ccddcb8814dc20767a5074d0072",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "cross-record-identity-and-substring-search-preservation-in-public-fixtures"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-baseline.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "msku-discovery-offset1000",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 1000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-msku-discovery-offset1000.json",
+      "sha256": "40885596d2d390849c23f3b7e28128abaa28e20db7ac854304284db0bbb2ebe3"
+    },
+    {
+      "label": "defaults",
+      "request": {
+        "endDate": "2026-10-31",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-defaults.json",
+      "sha256": "060a8052b1b6427eac7ab31a91c25cab181a0d80d0d8c2cba92d0ada9efc1961"
+    },
+    {
+      "label": "all-explicit",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "monthlyQuery": 0,
+        "offset": 0,
+        "orderStatus": "Disbursed",
+        "startDate": "2026-10-01",
+        "summaryEnabled": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-all-explicit.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "page0",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-page0.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "page-offset1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-page-offset1.json",
+      "sha256": "9eea36cbc1cff821fabae62b62efd8c198bcbc24508814ef2abbec97b6705539"
+    },
+    {
+      "label": "page-offset5",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-page-offset5.json",
+      "sha256": "8fe76027a490c47d9b3f773af5db9cac6193290533c08e0e9f2881f54afaf70b"
+    },
+    {
+      "label": "page0-repeat",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-page0-repeat.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "length1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-length1.json",
+      "sha256": "f96a89f0b2626cf8b77c24f9f7633d0cfe3c56b93f362896ef38a262b6a14248"
+    },
+    {
+      "label": "length20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-length20.json",
+      "sha256": "00432f4059074695bd71ffd648c0e84ca11bb9bf971d3fbc05ab2d3bf45ef96c"
+    },
+    {
+      "label": "far-page",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 10000000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-far-page.json",
+      "sha256": "8e0c6156514a27948b84535614ccf5ebc4e2152d04b4fd3617665a5fd9f31844"
+    },
+    {
+      "label": "day-single",
+      "request": {
+        "endDate": "2026-10-20",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-day-single.json",
+      "sha256": "42c6ed11b396bd28e97af93304f398d828b6190ba779c4027f2dce7c382d50be"
+    },
+    {
+      "label": "day-two",
+      "request": {
+        "endDate": "2026-10-21",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-day-two.json",
+      "sha256": "c776f740f64a4595b9808e5211d2b161e43be76d9fc6231081ff2ddf7748293b"
+    },
+    {
+      "label": "day-span31",
+      "request": {
+        "endDate": "2026-11-01",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-day-span31.json",
+      "sha256": "762e3dc51965bdffcd487b8920a085050d7140ed13eca40747bb03277a278c1a"
+    },
+    {
+      "label": "day-leap",
+      "request": {
+        "endDate": "2024-02-29",
+        "length": 5,
+        "startDate": "2024-02-29"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-day-leap.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "day-future",
+      "request": {
+        "endDate": "2027-01-02",
+        "length": 5,
+        "startDate": "2027-01-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-day-future.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "datetime-input",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-datetime-input.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "month",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-month.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "month-partial",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-month-partial.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "month-literal",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-month-literal.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "summary1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-summary1.json",
+      "sha256": "92149e75d8f572034e31236ba3f57d09459e3de108a98ca5993bb831f2d3901a"
+    },
+    {
+      "label": "summary2",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-summary2.json",
+      "sha256": "40ee955dd02b93d6b17ac3e2a05d46ea13d001cfd8913ff1c32846bb57ad2154"
+    },
+    {
+      "label": "month-summary",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-month-summary.json",
+      "sha256": "69dfbc025a867a94279dbf4d2318a9c35fb038af23febb86a6f14dc057a68eb7"
+    },
+    {
+      "label": "status-deferred",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "Deferred",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-deferred.json",
+      "sha256": "c2f2fe46e2235303a3fb9b648b84538655539dff36cb7110577aa75b35d64025"
+    },
+    {
+      "label": "status-all",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "All",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-all.json",
+      "sha256": "6339dbab542591d06f6c1f8b00927e098db4900d01f302b3a7f7a899c922876d"
+    },
+    {
+      "label": "status-presettled",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-presettled.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "status-alias",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-alias.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "status-unknown",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "UNKNOWN",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-unknown.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "status-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "disbursed",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-status-lower.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "currency-usd",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-currency-usd.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "currency-lower",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-currency-lower.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "currency-cny",
+      "request": {
+        "currencyCode": "CNY",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-currency-cny.json",
+      "sha256": "2015345d5d16cb8ec80df6915a8ef0749c93522e62dd98a8a0e19b8234e4c088"
+    },
+    {
+      "label": "search-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-single.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-list.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例",
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-duplicate.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-whitespace",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-whitespace.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-empty.json",
+      "sha256": "ec3f234279ea33245da84767d4b586b4b64d6d444bb05891eb7fcc429258ce2c"
+    },
+    {
+      "label": "search-no-match",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-search-no-match.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "search-upper",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-upper.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-search-lower.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "search-summary",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-summary.json",
+      "sha256": "b3531f06894864b2633e29d218cfd17c6fb4d7e82b8af69fb69bd2b96e8e3dfa"
+    },
+    {
+      "label": "search-page20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 0,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-page20.json",
+      "sha256": "bc51604c3153f8a72137159b8494e181dc762d1dc94727f5c94096a9d47363ba"
+    },
+    {
+      "label": "sids-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-sids-zero.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "mid-us",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-mid-us.json",
+      "sha256": "0ce07b5e915dda619529530297fce01ac164668fa8345bd7a1e942e808b38ea2"
+    },
+    {
+      "label": "mid-us-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-mid-us-list.json",
+      "sha256": "0ce07b5e915dda619529530297fce01ac164668fa8345bd7a1e942e808b38ea2"
+    },
+    {
+      "label": "mid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-mid-duplicate.json",
+      "sha256": "0ce07b5e915dda619529530297fce01ac164668fa8345bd7a1e942e808b38ea2"
+    },
+    {
+      "label": "mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-mid-zero.json",
+      "sha256": "c00b506cdf30a67103f0333a3cf683aae99e712d59d6afb90fdda3a910200798"
+    },
+    {
+      "label": "sid-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-single.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-list.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-duplicate.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-mid1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-mid1.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-mid-other",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-mid-other.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-mid-zero.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "sid-search",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-sid-search.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-two",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例",
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-two.json",
+      "sha256": "7bc5017249b3233b4ccc7e96694735074687de437476e8aa82464d602283341c"
+    },
+    {
+      "label": "search-comma",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例,示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-search-comma.json",
+      "sha256": "5aa9f42f1e6de5bdf25b6f29616c4d56b107447806a27eac6e15297597faaf0d"
+    },
+    {
+      "label": "search-second",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-second.json",
+      "sha256": "4da806151978c1826328589df4963994946f5844af49b913701ba8168eb67d2c"
+    },
+    {
+      "label": "search-mixed",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例",
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-mixed.json",
+      "sha256": "345d6c510254b2818e8ef30ac5cd33c9aa1166b1644f6afe33847df7d240849f"
+    },
+    {
+      "label": "search-page20-second",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 20,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_mskus-search-page20-second.json",
+      "sha256": "0c0d4239eaf4171f77521fa98046fd9ceee51cd4e1b1b8e62f6cb9336a8e3f9b"
+    },
+    {
+      "label": "length10000-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 10000,
+        "searchField": "seller_sku",
+        "searchValue": [
+          "示例"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_mskus-length10000-empty.json",
+      "sha256": "96494acd8da9321dfb4c2cab4c46a54b731b10923f514e66b4d00f95256be104"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "msku-discovery-offset1000",
+      "arguments": {
+        "offset": 1000,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "defaults",
+      "arguments": {
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "all-explicit",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "query_dimension": 0,
+        "transaction_status": "Disbursed",
+        "summarize": 0
+      }
+    },
+    {
+      "label": "page0",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset1",
+      "arguments": {
+        "offset": 1,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset5",
+      "arguments": {
+        "offset": 5,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page0-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length1",
+      "arguments": {
+        "length": 1,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length20",
+      "arguments": {
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "far-page",
+      "arguments": {
+        "offset": 10000000,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "day-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-20"
+      }
+    },
+    {
+      "label": "day-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-21"
+      }
+    },
+    {
+      "label": "day-span31",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "day-leap",
+      "arguments": {
+        "length": 5,
+        "start_date": "2024-02-29",
+        "end_date": "2024-02-29"
+      }
+    },
+    {
+      "label": "day-future",
+      "arguments": {
+        "length": 5,
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-02"
+      }
+    },
+    {
+      "label": "datetime-input",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "month",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-partial",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-literal",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "summary1",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1
+      }
+    },
+    {
+      "label": "summary2",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 2
+      }
+    },
+    {
+      "label": "month-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1,
+        "summarize": 1
+      }
+    },
+    {
+      "label": "status-deferred",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "Deferred"
+      }
+    },
+    {
+      "label": "status-all",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "All"
+      }
+    },
+    {
+      "label": "status-presettled",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-alias",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-unknown",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "UNKNOWN"
+      }
+    },
+    {
+      "label": "status-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "disbursed"
+      }
+    },
+    {
+      "label": "currency-usd",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-cny",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "CNY"
+      }
+    },
+    {
+      "label": "search-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-list",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-duplicate",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例",
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-whitespace",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-empty",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": []
+      }
+    },
+    {
+      "label": "search-no-match",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-upper",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1,
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-page20",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "sids-zero",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us-list",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-duplicate",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-single",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-list",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-duplicate",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid1",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-other",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-search",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例",
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-comma",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例,示例"
+        ]
+      }
+    },
+    {
+      "label": "search-second",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-mixed",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例",
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "search-page20-second",
+      "arguments": {
+        "offset": 20,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    },
+    {
+      "label": "length10000-empty",
+      "arguments": {
+        "length": 10000,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "seller_sku",
+        "search_value": [
+          "示例"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 60,
+    "empty_responses": 9,
+    "row_appearances": 308,
+    "record_field_count": 216,
+    "nonempty_by_wire_field": {
+      "adjustments": 308,
+      "adsSbCost": 308,
+      "adsSbvCost": 308,
+      "adsSdCost": 308,
+      "adsSdSales": 308,
+      "adsSdSalesQuantity": 308,
+      "adsSpCost": 308,
+      "adsSpSales": 308,
+      "adsSpSalesQuantity": 308,
+      "amazonShippingReimbursement": 308,
+      "asin": 308,
+      "brandName": 294,
+      "cashOnDelivery": 308,
+      "categoryName": 0,
+      "cgAbsQuantity": 308,
+      "cgOtherCostsDetails": 303,
+      "cgOtherCostsTotal": 308,
+      "cgOtherUnitCosts": 308,
+      "cgPriceAbsTotal": 308,
+      "cgPriceDetails": 308,
+      "cgPriceTotal": 308,
+      "cgQuantity": 308,
+      "cgTransportCostsDetails": 308,
+      "cgTransportCostsTotal": 308,
+      "cgTransportUnitCosts": 308,
+      "cgUnitPrice": 308,
+      "chargebacks": 308,
+      "clawbacks": 308,
+      "costOfPoIntegersGranted": 308,
+      "costOfPoIntegersReturned": 308,
+      "country": 308,
+      "countryCode": 308,
+      "currencyCode": 308,
+      "currencyIcon": 308,
+      "customOrderFee": 308,
+      "customOrderFeeCommission": 308,
+      "customOrderFeePrincipal": 308,
+      "deferredSubStatus": 0,
+      "deferredSubStatusCode": 308,
+      "disposalQuantity": 308,
+      "exchangeRate": 308,
+      "fbaDeliveryFee": 308,
+      "fbaInventoryCredit": 308,
+      "fbaInventoryCreditQuantity": 308,
+      "fbaLiquidationProceeds": 308,
+      "fbaLiquidationProceedsAdjustments": 308,
+      "fbaReturnsQuantity": 308,
+      "fbaReturnsQuantityRate": 308,
+      "fbaReturnsSaleableQuantity": 308,
+      "fbaReturnsUnsaleableQuantity": 308,
+      "fbaSaleAmount": 308,
+      "fbaSalesQuantity": 308,
+      "fbaSalesRefunds": 308,
+      "fbaStorageFee": 308,
+      "fbaStorageFeeAccrual": 308,
+      "fbaStorageFeeAccrualDifference": 308,
+      "fbaTransactionFeeRefunds": 308,
+      "fbmSaleAmount": 308,
+      "fbmSalesQuantity": 308,
+      "fbmSalesRefunds": 308,
+      "giftWrapCreditRefunds": 308,
+      "giftWrapCredits": 308,
+      "grossProfit": 308,
+      "grossProfitIncome": 308,
+      "grossProfitTax": 308,
+      "grossRate": 308,
+      "guaranteeClaims": 308,
+      "hasCgOtherCostsDetail": 308,
+      "hasCgPriceDetail": 308,
+      "hasCgTransportCostsDetail": 308,
+      "id": 308,
+      "isDisplayDetail": 0,
+      "itemName": 308,
+      "listingTagIds": 49,
+      "localName": 308,
+      "localSku": 308,
+      "longTermStorageFee": 308,
+      "longTermStorageFeeAccrual": 308,
+      "longTermStorageFeeAccrualDifference": 308,
+      "maxPostedDateDayLocale": 0,
+      "mcFbaDeliveryFee": 308,
+      "mcFbaFulfillmentFeesQuantity": 308,
+      "minPostedDateDayLocale": 0,
+      "model": 308,
+      "msku": 308,
+      "netcoTransaction": 308,
+      "otherFeeStr": 0,
+      "otherInAmount": 308,
+      "otherTransactionFeeRefunds": 308,
+      "otherTransactionFees": 308,
+      "others": 308,
+      "parentAsin": 308,
+      "platformExpense": 308,
+      "platformFee": 308,
+      "platformIncome": 308,
+      "pointsAdjusted": 308,
+      "postedDateDayLocale": 0,
+      "postedDateLocale": 308,
+      "principalRealname": 303,
+      "productDeveloperRealname": 0,
+      "promotionFee": 308,
+      "promotionalRebateRefunds": 308,
+      "promotionalRebates": 308,
+      "proportionOfCg": 308,
+      "proportionOfCgOtherCosts": 308,
+      "proportionOfCgTransport": 308,
+      "proportionOfTotalCost": 308,
+      "refundAdministrationFees": 308,
+      "refundForAdvertiser": 308,
+      "refundTaxWithheld": 308,
+      "refundsQuantity": 308,
+      "refundsRate": 308,
+      "reimbursements": 308,
+      "removalQuantity": 308,
+      "reportDateMonth": 308,
+      "reshipFbaProductSaleRefundsQuantity": 308,
+      "reshipFbaProductSalesQuantity": 308,
+      "reshipFbmProductSaleRefundsQuantity": 308,
+      "reshipFbmProductSalesQuantity": 308,
+      "roi": 308,
+      "safeTReimbursement": 308,
+      "salesTaxRefund": 308,
+      "salesTaxWithheld": 308,
+      "sellingFeeRefunds": 308,
+      "sharedAdsAlCost": 303,
+      "sharedAdsCcCost": 303,
+      "sharedAdsSarCost": 303,
+      "sharedAdsSbSales": 308,
+      "sharedAdsSbSalesQuantity": 308,
+      "sharedAdsSbvSales": 308,
+      "sharedAdsSbvSalesQuantity": 308,
+      "sharedAdsSspaotCost": 303,
+      "sharedAglInboundFee": 308,
+      "sharedAmazonPartneredCarrierShipmentFee": 308,
+      "sharedAmazonShippingChargeAdjustments": 308,
+      "sharedAwdProcessingFee": 308,
+      "sharedAwdStorageFee": 308,
+      "sharedAwdTransportationFee": 308,
+      "sharedBubblewrapFee": 308,
+      "sharedCarrierShippingLabelAdjustments": 308,
+      "sharedComminglingVatExpenses": 308,
+      "sharedComminglingVatIncome": 308,
+      "sharedCostOfAdvertising": 308,
+      "sharedCouponFee": 308,
+      "sharedEarlyReviewerProgramFee": 308,
+      "sharedFbaCustomerReturnFee": 308,
+      "sharedFbaDisposalFee": 308,
+      "sharedFbaInboundConvenienceFee": 308,
+      "sharedFbaInboundDefectFee": 308,
+      "sharedFbaInboundTransportationProgramFee": 308,
+      "sharedFbaIntegerernationalInboundFee": 308,
+      "sharedFbaOverageFee": 308,
+      "sharedFbaRemovalFee": 308,
+      "sharedFbaSendFee": 308,
+      "sharedFbaStorageFee": 308,
+      "sharedFbaTransactionCustomerReturnFee": 308,
+      "sharedItemFeeAdjustment": 308,
+      "sharedLabelingFee": 308,
+      "sharedLdFee": 308,
+      "sharedLiquidationsFees": 308,
+      "sharedLongTermStorageFee": 308,
+      "sharedManualProcessingFee": 308,
+      "sharedMcfPreferredFee": 308,
+      "sharedMfnPostageFee": 308,
+      "sharedOtherFbaInventoryFees": 308,
+      "sharedOtherServiceFees": 308,
+      "sharedPolybaggingFee": 308,
+      "sharedReceivablesDeductions": 308,
+      "sharedStarStorageFee": 308,
+      "sharedStorageRenewalBilling": 308,
+      "sharedStorageReservationFee": 308,
+      "sharedSubscriptionFee": 308,
+      "sharedTapingFee": 308,
+      "sharedTaxAdjustment": 308,
+      "sharedVineFee": 308,
+      "shippingCreditRefunds": 308,
+      "shippingCredits": 308,
+      "shippingLabelPurchases": 308,
+      "shippingLabelRefunds": 308,
+      "sid": 308,
+      "smallImageUrl": 308,
+      "storeName": 308,
+      "taxCollected": 308,
+      "taxCollectedDiscount": 308,
+      "taxCollectedGiftWrap": 308,
+      "taxCollectedProduct": 308,
+      "taxCollectedShipping": 308,
+      "taxRefunded": 308,
+      "taxRefundedDiscount": 308,
+      "taxRefundedGiftWrap": 308,
+      "taxRefundedProduct": 308,
+      "taxRefundedShipping": 308,
+      "tcsCgstCollected": 308,
+      "tcsCgstRefunded": 308,
+      "tcsIgstCollected": 308,
+      "tcsIgstRefunded": 308,
+      "tcsSgstCollected": 308,
+      "tcsSgstRefunded": 308,
+      "tdsSection194ONet": 308,
+      "totalAdsCost": 308,
+      "totalAdsSales": 308,
+      "totalAdsSalesQuantity": 308,
+      "totalCost": 308,
+      "totalFbaAndFbmAmount": 308,
+      "totalFbaAndFbmQuantity": 308,
+      "totalFbaDeliveryFee": 308,
+      "totalFeeRefunds": 308,
+      "totalPlatformOtherFee": 308,
+      "totalReshipQuantity": 308,
+      "totalSalesAmount": 308,
+      "totalSalesQuantity": 308,
+      "totalSalesRefunds": 308,
+      "totalSalesTax": 308,
+      "totalStorageFee": 308,
+      "transactionStatus": 308,
+      "transactionStatusCode": 308
+    }
+  },
+  "diagnostics": [],
+  "source_business_attempts": 60,
+  "imported_read_count": 0
+}

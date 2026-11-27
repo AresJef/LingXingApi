@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": {
+      "amount": 2361.95,
+      "address": null,
+      "invoice_id": "UE2C9P5UI-383",
+      "payment_method": "UNIFIED_BILLING",
+      "from_date": "2024-06-26",
+      "to_date": "2024-06-29",
+      "currency_icon": "₹",
+      "currency_code": "INR",
+      "invoice_date": "2024-06-28"
+    },
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 0
+  }
+}

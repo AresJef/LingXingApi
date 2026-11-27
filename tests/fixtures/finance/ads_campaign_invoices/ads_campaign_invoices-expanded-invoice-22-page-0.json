@@ -1,0 +1,2020 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsCampaignInvoices",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": [
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40/44RE-囕遞-4X",
+        "campaign_id": "050053163262948",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 7,
+        "currency_icon": "€",
+        "cost_amount": 6.61,
+        "cost_per_unit": 0.92,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-850-0L",
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG",
+          "092-LX-SU40RE-0Z-MV",
+          "092-LX-856RE-0L-MV-Ini",
+          "854RE-4ZG-IMX",
+          "092-LX-856RE 0Z0L-MV-Ini",
+          "092-858RE-0Z0L-IMX",
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "SJ-囕遞-鸚鳗馊矢",
+        "campaign_id": "058245601068825",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 28,
+        "currency_icon": "€",
+        "cost_amount": 18.95,
+        "cost_per_unit": 0.66,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-婐骔-瀙饆0Z0L",
+        "campaign_id": "053043711675079",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 4.82,
+        "cost_per_unit": 0.94,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-苳窋-緊榐虨诔矢-虻罜矢-VH",
+        "campaign_id": "056550765128560",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.75,
+        "cost_per_unit": 1.7,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-軟悴-VH",
+        "campaign_id": "056554239395869",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.28,
+        "cost_per_unit": 0.27,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini",
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "SJ-矢栓-鸚鳗馊矢",
+        "campaign_id": "056806346246679",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 2.37,
+        "cost_per_unit": 0.46,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-矢栓-淽閠鈱",
+        "campaign_id": "000979058643210",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.24,
+        "cost_per_unit": 1.2,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-636RE/639RE-0Z0L-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-苳窋-淽閠鈱",
+        "campaign_id": "006664836506631",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.65,
+        "cost_per_unit": 1.6,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858-矢栓-淽閠鈱",
+        "campaign_id": "002090882806831",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 6,
+        "currency_icon": "€",
+        "cost_amount": 7.47,
+        "cost_per_unit": 1.21,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "854RE-4ZG-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-4ZG-婐骔-瀙饆0Z0L",
+        "campaign_id": "007906990941145",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.29,
+        "cost_per_unit": 1.11,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-苳窋-淽閠鈱",
+        "campaign_id": "040018668261355",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.7,
+        "cost_per_unit": 1.65,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-囕遞-僤虻罜",
+        "campaign_id": "040687203527555",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 14,
+        "currency_icon": "€",
+        "cost_amount": 28.25,
+        "cost_per_unit": 1.96,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52PDZKFDJ",
+          "Z52T9I2FYS",
+          "Z5ZKDL079R",
+          "Z5LIYT7ZQ4",
+          "Z5H44EQAKP",
+          "Z5H2SUPKKG",
+          "Z5AA2TKRPY",
+          "Z5S9HTOYX0",
+          "Z5S23887FH",
+          "Z5S236Q2WJ"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "SJ-WZ-囕遞-渖臃",
+        "campaign_id": "046994884959241",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 14,
+        "currency_icon": "€",
+        "cost_amount": 2.18,
+        "cost_per_unit": 0.15,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-94RE-ZL"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "94RE-ZL-婐骔-瀙饆0Z",
+        "campaign_id": "084198098297492",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.35,
+        "cost_per_unit": 1.31,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-漍閠鈱",
+        "campaign_id": "088908736635912",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.04,
+        "cost_per_unit": 0.99,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-矢栓-漍閠鈱",
+        "campaign_id": "088158570492079",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 6,
+        "currency_icon": "€",
+        "cost_amount": 9.05,
+        "cost_per_unit": 1.47,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858-苳窋-挚閠鈱",
+        "campaign_id": "083079442468410",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 4.24,
+        "cost_per_unit": 1.37,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-矢栓-淽閠鈱-0",
+        "campaign_id": "083769148400127",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.33,
+        "cost_per_unit": 1.29,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-636RE/639RE-0Z0L-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-苳窋-挚閠鈱",
+        "campaign_id": "089871714435040",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.24,
+        "cost_per_unit": 1.2,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635RE/630RE-婐骔-雟軟竚",
+        "campaign_id": "08294614274236",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.96,
+        "cost_per_unit": 0.93,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52T9I2FYS",
+          "Z5LIYT7ZQ4",
+          "Z5S9HTOYX0"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-WZ-囕遞-淽閠鈱",
+        "campaign_id": "030736460222976",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 5.94,
+        "cost_per_unit": 1.44,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-矢栓-僤虻罜",
+        "campaign_id": "038767735426500",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.47,
+        "cost_per_unit": 1.43,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5LIYT7ZQ4",
+          "Z5H2SUPKKG",
+          "Z5HQPGDUZQ"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-4ZG-WZ-苳窋-淽閠鈱",
+        "campaign_id": "039213787624162",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.71,
+        "cost_per_unit": 1.66,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-bwci-瀙饆4Z",
+        "campaign_id": "031555451133869",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 26,
+        "currency_icon": "€",
+        "cost_amount": 21.13,
+        "cost_per_unit": 0.79,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-苳窋-漍閠鈱-鮖0",
+        "campaign_id": "037843204894172",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 6,
+        "currency_icon": "€",
+        "cost_amount": 8.09,
+        "cost_per_unit": 1.31,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z51U9GTLO3",
+          "Z52HXKYLUW",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82",
+          "Z52HRWR726"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-苳窋-緊榐矢-0",
+        "campaign_id": "037205769482282",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.19,
+        "cost_per_unit": 1.16,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z51U9GTLO3",
+          "Z52HXKYLUW",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-苳窋-挚閠鈱",
+        "campaign_id": "06865194711255",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 5.55,
+        "cost_per_unit": 1.36,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-囕遞-淽閠鈱",
+        "campaign_id": "066005415175336",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 22,
+        "currency_icon": "€",
+        "cost_amount": 30.1,
+        "cost_per_unit": 1.33,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-囕遞-漍閠鈱",
+        "campaign_id": "061062553557365",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.4,
+        "cost_per_unit": 1.36,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-囕遞-挚閠鈱",
+        "campaign_id": "094291168048604",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 6,
+        "currency_icon": "€",
+        "cost_amount": 7.13,
+        "cost_per_unit": 1.16,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-616/619RE"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "616 619-囕遞-漍閠鈱",
+        "campaign_id": "093800402486347",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.29,
+        "cost_per_unit": 1.25,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-94RE-ZL"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "94RE-ZL-矢栓-淽閠鈱",
+        "campaign_id": "093765857681134",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.43,
+        "cost_per_unit": 1.39,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-616/619RE"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "616 619-矢栓-淽閠鈱",
+        "campaign_id": "096891059549537",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.67,
+        "cost_per_unit": 1.62,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52T9I2FYS",
+          "Z5LIYT7ZQ4",
+          "Z5S9HTOYX0"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-WZ-婐骔-瀙饆0Z",
+        "campaign_id": "012477892526181",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 4.53,
+        "cost_per_unit": 1.11,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858RE-軟悴",
+        "campaign_id": "017561227424188",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 1.55,
+        "cost_per_unit": 0.5,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52T9I2FYS"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-WZ-婐骔-瀙饆0Z0L",
+        "campaign_id": "017831281295921",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 3.34,
+        "cost_per_unit": 0.65,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858-囕遞-淽閠鈱",
+        "campaign_id": "020097545304435",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 6.52,
+        "cost_per_unit": 1.58,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-婐骔-WVIJUCITD-Z5HWL7WFDL",
+        "campaign_id": "028479973393110",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 3.91,
+        "cost_per_unit": 1.27,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-筰骔bwci",
+        "campaign_id": "029652933309555",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 3.48,
+        "cost_per_unit": 0.85,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52T9I2FYS",
+          "Z5LIYT7ZQ4",
+          "Z5S9HTOYX0"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-WZ-婐骔-釗篘bwci",
+        "campaign_id": "029216795561554",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 3.14,
+        "cost_per_unit": 1.53,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-94RE-0Z"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "94RE-0ZG-矢栓-漍閠鈱",
+        "campaign_id": "027744090760927",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.33,
+        "cost_per_unit": 1.31,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-616/619RE",
+          "092-LX-636RE/639RE-0Z0L-VG",
+          "092-LX-639RE-0L-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "Lbini--鸚鳗馊矢",
+        "campaign_id": "07348268942296",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 2.76,
+        "cost_per_unit": 0.54,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SU40RE-0Z-MV",
+          "092-852RE-0Z0L",
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG",
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "BEE-軟悴-墸濲",
+        "campaign_id": "07323042166403",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 2.38,
+        "cost_per_unit": 0.58,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-矢栓-淽閠鈱-VH",
+        "campaign_id": "079990170996562",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.23,
+        "cost_per_unit": 1.19,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856-矢栓-淽閠鈱-虻罜矢＞8",
+        "campaign_id": "07273372458076",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 6.37,
+        "cost_per_unit": 1.24,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-矢栓-Lbini+虻罜",
+        "campaign_id": "453018806399301",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 4.16,
+        "cost_per_unit": 1.37,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "854RE-4ZG-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-4ZG-婐骔-4Z-MP-Z5LHUXZ1FR",
+        "campaign_id": "453784713730167",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.33,
+        "cost_per_unit": 1.29,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858-婐骔-筰骔bwci",
+        "campaign_id": "451855571138967",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.23,
+        "cost_per_unit": 0.23,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858-矢栓-漍閠鈱",
+        "campaign_id": "403503568340839",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.76,
+        "cost_per_unit": 1.71,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG",
+          "092-LX-856RE-0L-MV-Ini",
+          "092-616/619RE",
+          "092-LX-639RE-0L-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "BEE-軟悴-甅鸚",
+        "campaign_id": "406286695089964",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "€",
+        "cost_amount": 4.78,
+        "cost_per_unit": 0.58,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z52HXKYLUW",
+          "Z52HRWR726",
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-淽閠鈱",
+        "campaign_id": "402813871613907",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 4.19,
+        "cost_per_unit": 1.03,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-苳窋-淽閠鈱",
+        "campaign_id": "444600943551847",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 16,
+        "currency_icon": "€",
+        "cost_amount": 18.62,
+        "cost_per_unit": 1.13,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-矢栓-漍閠鈱-0",
+        "campaign_id": "443019067857936",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 11,
+        "currency_icon": "€",
+        "cost_amount": 12.97,
+        "cost_per_unit": 1.15,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-囕遞-gmyxnuhw aunvj",
+        "campaign_id": "442013313233635",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.11,
+        "cost_per_unit": 1.03,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-矢栓-淽漍閠鈱",
+        "campaign_id": "447822854591229",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.58,
+        "cost_per_unit": 1.53,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-苳窋-淽閠鈱-阍龸",
+        "campaign_id": "44712017855837",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 4.71,
+        "cost_per_unit": 1.14,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-婐骔-【雟軟竚】-495801",
+        "campaign_id": "480959372279199",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.01,
+        "cost_per_unit": 0.98,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5AA2TKRPY"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-苳窋-淽閠鈱",
+        "campaign_id": "486339647517894",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 3.06,
+        "cost_per_unit": 1.49,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5QDW92IQR"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-釗篘bwci",
+        "campaign_id": "481126495935745",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.02,
+        "cost_per_unit": 0.98,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52T9I2FYS",
+          "Z5LIYT7ZQ4",
+          "Z5S9HTOYX0"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-WZ-苳窋-淽閠鈱",
+        "campaign_id": "481786307801253",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.68,
+        "cost_per_unit": 1.63,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-矢栓-僤虻罜",
+        "campaign_id": "48247918751408",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.26,
+        "cost_per_unit": 1.1,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z52HXKYLUW",
+          "Z52HRWR726",
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-Lbini+虻罜",
+        "campaign_id": "436471930479395",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "€",
+        "cost_amount": 8.31,
+        "cost_per_unit": 1.01,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z52HXKYLUW",
+          "Z52HRWR726",
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-挚閠鈱",
+        "campaign_id": "4366516937104",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 4.8,
+        "cost_per_unit": 1.17,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L",
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG",
+          "092-LX-856RE-0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "BEE-骔鸚",
+        "campaign_id": "432882942233429",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 0.75,
+        "cost_per_unit": 0.24,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52HXKYLUW",
+          "Z51F0A0ZZW"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-僤虻罜",
+        "campaign_id": "46514615994360",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 4.76,
+        "cost_per_unit": 0.92,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-636RE/639RE-0Z0L-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-矢栓-漍閠鈱",
+        "campaign_id": "460734125220946",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.24,
+        "cost_per_unit": 1.2,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "854RE-4ZG-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-4ZG-苳窋-漍閠鈱",
+        "campaign_id": "463642394623351",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.55,
+        "cost_per_unit": 1.5,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-苳窋-gmyxnuh aunvj",
+        "campaign_id": "461013917515647",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 4.95,
+        "cost_per_unit": 1.6,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-囕遞-挚閠鈱",
+        "campaign_id": "461703075040851",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.75,
+        "cost_per_unit": 1.34,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z52PDZKFDJ",
+          "Z52T9I2FYS",
+          "Z5ZKDL079R",
+          "Z5LIYT7ZQ4",
+          "Z5H44EQAKP",
+          "Z5H2SUPKKG",
+          "Z5AA2TKRPY",
+          "Z5S9HTOYX0",
+          "Z5S23887FH",
+          "Z5S236Q2WJ"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "SJ-WZ-矢栓-渖臃",
+        "campaign_id": "494375918518974",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "€",
+        "cost_amount": 1.48,
+        "cost_per_unit": 0.18,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z52HXKYLUW",
+          "Z52HRWR726",
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-苳窋-禎閠鈱",
+        "campaign_id": "410991216569337",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 1.88,
+        "cost_per_unit": 0.93,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-616/619RE"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "BEE-軟悴-踐遞",
+        "campaign_id": "416507370590846",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 0.82,
+        "cost_per_unit": 0.4,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-矢栓-漍閠鈱-0栓-VH",
+        "campaign_id": "416063352078583",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.47,
+        "cost_per_unit": 1.2,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5S23HOD82"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "Lbini-WZ-矢栓-渖臃",
+        "campaign_id": "411005693437015",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "€",
+        "cost_amount": 1.66,
+        "cost_per_unit": 0.16,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-636RE/639RE-0Z0L-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636RE639RE-軟悴",
+        "campaign_id": "412838632824798",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 9,
+        "currency_icon": "€",
+        "cost_amount": 8.82,
+        "cost_per_unit": 0.95,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-636RE/639RE-0Z0L-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-矢栓-淽閠鈱-阍龸",
+        "campaign_id": "417391503163351",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 6.4,
+        "cost_per_unit": 1.24,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-695 690-ZL-Ump"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "695 690-囕遞-僤虻罜",
+        "campaign_id": "425466933289547",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.6,
+        "cost_per_unit": 1.55,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-婐骔-Z5ZD8E1Y9I  Z522U6AA4S",
+        "campaign_id": "421271299515277",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.95,
+        "cost_per_unit": 0.92,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-695 690-ZL-Ump"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "695 690-矢栓-淽閠鈱",
+        "campaign_id": "85041813062721",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.64,
+        "cost_per_unit": 1.59,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-616/619RE"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "616 619-矢栓-JCRPB+虻罜",
+        "campaign_id": "85994999347071",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 5,
+        "currency_icon": "€",
+        "cost_amount": 8.3,
+        "cost_per_unit": 1.61,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z51U9GTLO3",
+          "Z52HXKYLUW",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82",
+          "Z52HRWR726"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-矢栓-禎閠鈱",
+        "campaign_id": "80095600037963",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "€",
+        "cost_amount": 10.68,
+        "cost_per_unit": 1.04,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-囕遞-淽漍閠鈱",
+        "campaign_id": "84890448386368",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.43,
+        "cost_per_unit": 1.39,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-bwci-釗篘",
+        "campaign_id": "8412475128500",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 1.35,
+        "cost_per_unit": 0.67,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-囕遞-閠鈱矢-4栓",
+        "campaign_id": "836612036089384",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 3.51,
+        "cost_per_unit": 1.14,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-苳窋-閠鈱矢-0栓",
+        "campaign_id": "819479380372284",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 4,
+        "currency_icon": "€",
+        "cost_amount": 3.52,
+        "cost_per_unit": 0.86,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-矢栓-禎閠鈱",
+        "campaign_id": "82990258715131",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 2.59,
+        "cost_per_unit": 0.84,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40/44RE-囕遞-4X-鮖榔0栓",
+        "campaign_id": "351398063563800",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 1.61,
+        "cost_per_unit": 0.78,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3"
+        ],
+        "origin": "归因",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-囕遞-漍閠鈱",
+        "campaign_id": "34912135878333",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 19,
+        "currency_icon": "€",
+        "cost_amount": 26.47,
+        "cost_per_unit": 1.35,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-858RE-0Z0L-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "858RE-0Z0L-囕遞-【僤虻罜】-495859",
+        "campaign_id": "38297388390034",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 1.93,
+        "cost_per_unit": 0.94,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5ZKDL079R",
+          "Z5QDW92IQR",
+          "Z5AA2TKRPY"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-WZ-苳窋-淽閠鈱-0",
+        "campaign_id": "39802291930711",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.35,
+        "cost_per_unit": 1.35,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-695 690-ZL-Ump"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "Lbini-囕遞-鸚鳗馊矢",
+        "campaign_id": "39723236323702",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.03,
+        "cost_per_unit": 0.03,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-囕遞-閠鈱矢-0栓",
+        "campaign_id": "377494295848488",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "€",
+        "cost_amount": 11.15,
+        "cost_per_unit": 1.08,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-囕遞-【tcitb sj+緊財+虻罜】-VH-495405",
+        "campaign_id": "64721894430712",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 1.65,
+        "cost_per_unit": 0.8,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-695 690-ZL-Ump"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "695 690-囕遞-漍閠鈱",
+        "campaign_id": "63086014180445",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.5,
+        "cost_per_unit": 1.46,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "854RE-4ZG-IMX"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-4ZG-囕遞-淽閠鈱",
+        "campaign_id": "61137857916472",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 4.18,
+        "cost_per_unit": 1.37,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40 44-婐骔-釗篘bwci",
+        "campaign_id": "95412880620832",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.65,
+        "cost_per_unit": 1.29,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-婐骔-瀙饆ZL",
+        "campaign_id": "99425191849793",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 13,
+        "currency_icon": "€",
+        "cost_amount": 17.67,
+        "cost_per_unit": 1.32,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-SZ40RE/44RE-0Z0L-W-VG"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "40RE/44RE-囕遞-【sj+緊財+虻罜】-495404",
+        "campaign_id": "15489201262404",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 9,
+        "currency_icon": "€",
+        "cost_amount": 8.67,
+        "cost_per_unit": 0.94,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-苳窋-淽漍閠鈱",
+        "campaign_id": "12317651042572",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.26,
+        "cost_per_unit": 1.11,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z5LIYT7ZQ4",
+          "Z5H2SUPKKG",
+          "Z5HQPGDUZQ"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "854RE-WZ-婐骔-瀙饆4Z",
+        "campaign_id": "20588772120635",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.12,
+        "cost_per_unit": 1.09,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z51U9GTLO3",
+          "Z52HXKYLUW",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-苳窋-禎閠鈱",
+        "campaign_id": "24233556061048",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 2,
+        "currency_icon": "€",
+        "cost_amount": 2.88,
+        "cost_per_unit": 1.42,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-婐骔-釗篘bwci",
+        "campaign_id": "23045350283874",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 0.67,
+        "cost_per_unit": 0.65,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-852RE-0Z0L"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "852RE-矢栓-sj+虻罜",
+        "campaign_id": "29288902796356",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 4.17,
+        "cost_per_unit": 1.35,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51F0A0ZZW",
+          "Z52HXKYLUW",
+          "Z52HRWR726",
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-WZ-苳窋-漍閠鈱-4栓",
+        "campaign_id": "22393152992447",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.09,
+        "cost_per_unit": 1.06,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-囕遞-淽閠鈱-阍龸",
+        "campaign_id": "22205569554446",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.3,
+        "cost_per_unit": 1.26,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-bwci-瀙饆ZL",
+        "campaign_id": "70560621621480",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 10,
+        "currency_icon": "€",
+        "cost_amount": 8.36,
+        "cost_per_unit": 0.81,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-635 630-ZL-Lnp"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "635 630-婐骔-筰骔-VH",
+        "campaign_id": "70476222725492",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 1,
+        "currency_icon": "€",
+        "cost_amount": 1.06,
+        "cost_per_unit": 1.03,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z5A2L9T87W",
+          "Z5AXL9AP41",
+          "Z5S23HOD82"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-矢栓-挚閠鈱",
+        "campaign_id": "70240429277882",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 3.29,
+        "cost_per_unit": 1.06,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "Z51U9GTLO3",
+          "Z52HRW317W",
+          "Z5AXL9AP41"
+        ],
+        "origin": "创意ASIN",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "636 639-WZ-矢栓-漍閠鈱",
+        "campaign_id": "7430378869167",
+        "line_number": 0,
+        "ads_type": "SPONSORED BRANDS",
+        "price_type": "CPC",
+        "cost_event_count": 8,
+        "currency_icon": "€",
+        "cost_amount": 10.45,
+        "cost_per_unit": 1.27,
+        "other_allocation_fee": 0.0
+      },
+      {
+        "items": [
+          "092-LX-856RE 0Z0L-MV-Ini"
+        ],
+        "origin": "业务报告",
+        "invoice_id": "0315534PVJB49",
+        "campaign_name": "856RE-ZL-囕遞-【僤虻罜】-495801",
+        "campaign_id": "78564109418644",
+        "line_number": 0,
+        "ads_type": "SPONSORED PRODUCTS",
+        "price_type": "CPC",
+        "cost_event_count": 3,
+        "currency_icon": "€",
+        "cost_amount": 3.69,
+        "cost_per_unit": 1.19,
+        "other_allocation_fee": 0.0
+      }
+    ],
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 110
+  }
+}

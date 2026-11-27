@@ -1,0 +1,31 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentReceiptRecords",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000000102",
+    "response_time": "2001-05-07 16:39:00",
+    "data": [
+      {
+        "sid": 10058,
+        "received_date": "2026-09-03T00:00:00+00:00",
+        "received_date_locale": "2026-09-03T00:00:00+00:00",
+        "received_date_timestamp": 1788364800,
+        "fnsku": "A000AAAA0I",
+        "sku": "000-000-AA-000AA-0A-AA-AA-Aex",
+        "product_name": "000AA Aaa Aaaaaaaaaa, 000AA aaa AA 000 Aaa Aaaaaaaaaa Aaaaaaaaaaa aaa AA 000 aaa AaaaAaa 0000 0000 0000a 0000a Aaaaaaa Aaaa 0000 0000a Aaaa 0000 0000a 0000a 0000a Aaaa Aaa 0000(0 Aaaaj)",
+        "quantity": 300,
+        "fba_shipment_id": "FBA00A0AAAAB",
+        "fulfillment_center_id": "LBA4",
+        "country": "GB",
+        "unique_index": 0,
+        "unique_md5": "000a0a00a00a0a000aa00a000aa0a001",
+        "received_date_report": "2026-09-03",
+        "new_source": 1
+      }
+    ],
+    "total": 1
+  }
+}

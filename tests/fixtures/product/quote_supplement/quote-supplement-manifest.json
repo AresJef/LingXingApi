@@ -1,0 +1,91 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "source_sha256": "ceab32d4b921cf891752152af02883221f55a3ffdb23ac6c9ccece27cf31959b",
+  "samples": [
+    {
+      "label": "products-quote",
+      "endpoint": "product.Products",
+      "fixture": "products-quote.json",
+      "http_status": 200,
+      "request": {
+        "length": 10,
+        "sku_list": [
+          "DEMO-QUOTE-2801"
+        ]
+      },
+      "sha256": "b3ebcc577acd116e5617e1795b52d8c9d6fa8fc79c3f4d04220722e88c4a059e"
+    },
+    {
+      "label": "products-quote-cleared",
+      "endpoint": "product.Products",
+      "fixture": "products-quote-cleared.json",
+      "http_status": 200,
+      "request": {
+        "length": 10,
+        "sku_list": [
+          "DEMO-QUOTE-2801"
+        ]
+      },
+      "sha256": "8c3403d5b997aae4834417ed6e4a48553e4a3771e215e3d4e1ad41ea228ff86e"
+    },
+    {
+      "label": "details-quote",
+      "endpoint": "product.ProductDetails",
+      "fixture": "details-quote.json",
+      "http_status": 200,
+      "request": {
+        "skus": [
+          "DEMO-QUOTE-2800"
+        ]
+      },
+      "sha256": "ddc15d3e572b53e828564c679c60a036a7fbfc92948d76876dabe75c69f1bc38"
+    },
+    {
+      "label": "details-quote-omission",
+      "endpoint": "product.ProductDetails",
+      "fixture": "details-quote-omission.json",
+      "http_status": 200,
+      "request": {
+        "skus": [
+          "DEMO-QUOTE-2800"
+        ]
+      },
+      "sha256": "ddc15d3e572b53e828564c679c60a036a7fbfc92948d76876dabe75c69f1bc38"
+    },
+    {
+      "label": "details-quote-delivery",
+      "endpoint": "product.ProductDetails",
+      "fixture": "details-quote-delivery.json",
+      "http_status": 200,
+      "request": {
+        "skus": [
+          "DEMO-QUOTE-2800"
+        ]
+      },
+      "sha256": "60baf03d313ecff509bcc694275159406fa753f9f97d2d744c51ef7f173cb445"
+    },
+    {
+      "label": "auxiliary-quote-two-currencies",
+      "endpoint": "product.AuxiliaryMaterials",
+      "fixture": "auxiliary-quote-two-currencies.json",
+      "http_status": 200,
+      "request": {
+        "length": 1000,
+        "offset": 0
+      },
+      "sha256": "b996b20a82cc3230249e8429c3d7059b4b39ac0a3c2b29a2b6dbfcf756194bf1"
+    },
+    {
+      "label": "auxiliary-quote-one-currency",
+      "endpoint": "product.AuxiliaryMaterials",
+      "fixture": "auxiliary-quote-one-currency.json",
+      "http_status": 200,
+      "request": {
+        "length": 1000,
+        "offset": 0
+      },
+      "sha256": "fc3df4cf5f0f9f3fbf9902effd18abbddb11284aff2d81d63c35761a6b0e94f6"
+    }
+  ]
+}

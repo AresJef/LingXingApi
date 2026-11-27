@@ -1,0 +1,3336 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoices",
+  "source_sha256": "0c8bb010ab71e9cf4d5930d72f60114289849e704db5e4b399c8894e5361115a",
+  "checks": {
+    "october-all/length": {
+      "status": "proved"
+    },
+    "october-all/issue-date": {
+      "status": "proved"
+    },
+    "october-all/sids": {
+      "status": "proved"
+    },
+    "october-sp/length": {
+      "status": "proved"
+    },
+    "october-sp/issue-date": {
+      "status": "proved"
+    },
+    "october-sp/sids": {
+      "status": "proved"
+    },
+    "october-sb/length": {
+      "status": "proved"
+    },
+    "october-sb/issue-date": {
+      "status": "proved"
+    },
+    "october-sb/sids": {
+      "status": "proved"
+    },
+    "october-sbv/length": {
+      "status": "proved"
+    },
+    "october-sbv/issue-date": {
+      "status": "proved"
+    },
+    "october-sbv/sids": {
+      "status": "proved"
+    },
+    "october-sd/length": {
+      "status": "proved"
+    },
+    "october-sd/issue-date": {
+      "status": "proved"
+    },
+    "october-sd/sids": {
+      "status": "proved"
+    },
+    "september-all/length": {
+      "status": "proved"
+    },
+    "september-all/issue-date": {
+      "status": "proved"
+    },
+    "september-all/sids": {
+      "status": "proved"
+    },
+    "short-complete-reference/length": {
+      "status": "proved"
+    },
+    "short-complete-reference/issue-date": {
+      "status": "proved"
+    },
+    "short-complete-reference/sids": {
+      "status": "proved"
+    },
+    "recent-status-coverage/length": {
+      "status": "proved"
+    },
+    "recent-status-coverage/issue-date": {
+      "status": "proved"
+    },
+    "recent-status-coverage/sids": {
+      "status": "proved"
+    },
+    "cross-month-reference/length": {
+      "status": "proved"
+    },
+    "cross-month-reference/issue-date": {
+      "status": "proved"
+    },
+    "cross-month-reference/sids": {
+      "status": "proved"
+    },
+    "september-sbv/length": {
+      "status": "proved"
+    },
+    "september-sbv/issue-date": {
+      "status": "proved"
+    },
+    "september-sbv/sids": {
+      "status": "proved"
+    },
+    "page-0/length": {
+      "status": "proved"
+    },
+    "page-0/issue-date": {
+      "status": "proved"
+    },
+    "page-0/sids": {
+      "status": "proved"
+    },
+    "page-20/length": {
+      "status": "proved"
+    },
+    "page-20/issue-date": {
+      "status": "proved"
+    },
+    "page-20/sids": {
+      "status": "proved"
+    },
+    "page-40/length": {
+      "status": "proved"
+    },
+    "page-40/issue-date": {
+      "status": "proved"
+    },
+    "page-40/sids": {
+      "status": "proved"
+    },
+    "page-60/length": {
+      "status": "proved"
+    },
+    "page-60/issue-date": {
+      "status": "proved"
+    },
+    "page-60/sids": {
+      "status": "proved"
+    },
+    "page-80/length": {
+      "status": "proved"
+    },
+    "page-80/issue-date": {
+      "status": "proved"
+    },
+    "page-80/sids": {
+      "status": "proved"
+    },
+    "page-100/length": {
+      "status": "proved"
+    },
+    "page-100/issue-date": {
+      "status": "proved"
+    },
+    "page-100/sids": {
+      "status": "proved"
+    },
+    "page-120/length": {
+      "status": "proved"
+    },
+    "page-120/issue-date": {
+      "status": "proved"
+    },
+    "page-120/sids": {
+      "status": "proved"
+    },
+    "unaligned-1/length": {
+      "status": "proved"
+    },
+    "unaligned-1/issue-date": {
+      "status": "proved"
+    },
+    "unaligned-1/sids": {
+      "status": "proved"
+    },
+    "unaligned-19/length": {
+      "status": "proved"
+    },
+    "unaligned-19/issue-date": {
+      "status": "proved"
+    },
+    "unaligned-19/sids": {
+      "status": "proved"
+    },
+    "unaligned-21/length": {
+      "status": "proved"
+    },
+    "unaligned-21/issue-date": {
+      "status": "proved"
+    },
+    "unaligned-21/sids": {
+      "status": "proved"
+    },
+    "default-both/length": {
+      "status": "proved"
+    },
+    "default-both/issue-date": {
+      "status": "proved"
+    },
+    "default-both/sids": {
+      "status": "proved"
+    },
+    "default-offset/length": {
+      "status": "proved"
+    },
+    "default-offset/issue-date": {
+      "status": "proved"
+    },
+    "default-offset/sids": {
+      "status": "proved"
+    },
+    "default-length/length": {
+      "status": "proved"
+    },
+    "default-length/issue-date": {
+      "status": "proved"
+    },
+    "default-length/sids": {
+      "status": "proved"
+    },
+    "short-sp/length": {
+      "status": "proved"
+    },
+    "short-sp/issue-date": {
+      "status": "proved"
+    },
+    "short-sp/sids": {
+      "status": "proved"
+    },
+    "short-sb/length": {
+      "status": "proved"
+    },
+    "short-sb/issue-date": {
+      "status": "proved"
+    },
+    "short-sb/sids": {
+      "status": "proved"
+    },
+    "short-sd/length": {
+      "status": "proved"
+    },
+    "short-sd/issue-date": {
+      "status": "proved"
+    },
+    "short-sd/sids": {
+      "status": "proved"
+    },
+    "short-sbv/length": {
+      "status": "proved"
+    },
+    "short-sbv/issue-date": {
+      "status": "proved"
+    },
+    "short-sbv/sids": {
+      "status": "proved"
+    },
+    "types-sp-sb/length": {
+      "status": "proved"
+    },
+    "types-sp-sb/issue-date": {
+      "status": "proved"
+    },
+    "types-sp-sb/sids": {
+      "status": "proved"
+    },
+    "types-empty/length": {
+      "status": "proved"
+    },
+    "types-empty/issue-date": {
+      "status": "proved"
+    },
+    "types-empty/sids": {
+      "status": "proved"
+    },
+    "types-all/length": {
+      "status": "proved"
+    },
+    "types-all/issue-date": {
+      "status": "proved"
+    },
+    "types-all/sids": {
+      "status": "proved"
+    },
+    "sid-scalar/length": {
+      "status": "proved"
+    },
+    "sid-scalar/issue-date": {
+      "status": "proved"
+    },
+    "sid-scalar/sids": {
+      "status": "proved"
+    },
+    "sids-two/length": {
+      "status": "proved"
+    },
+    "sids-two/issue-date": {
+      "status": "proved"
+    },
+    "sids-two/sids": {
+      "status": "proved"
+    },
+    "mid-scalar/length": {
+      "status": "proved"
+    },
+    "mid-scalar/issue-date": {
+      "status": "proved"
+    },
+    "mid-scalar/sids": {
+      "status": "proved"
+    },
+    "mids-two/length": {
+      "status": "proved"
+    },
+    "mids-two/issue-date": {
+      "status": "proved"
+    },
+    "mids-two/sids": {
+      "status": "proved"
+    },
+    "sid-mid-intersection/length": {
+      "status": "proved"
+    },
+    "sid-mid-intersection/issue-date": {
+      "status": "proved"
+    },
+    "sid-mid-intersection/sids": {
+      "status": "proved"
+    },
+    "date-day-first/length": {
+      "status": "proved"
+    },
+    "date-day-first/issue-date": {
+      "status": "proved"
+    },
+    "date-day-first/sids": {
+      "status": "proved"
+    },
+    "date-day-last/length": {
+      "status": "proved"
+    },
+    "date-day-last/issue-date": {
+      "status": "proved"
+    },
+    "date-day-last/sids": {
+      "status": "proved"
+    },
+    "invoice-exact/length": {
+      "status": "proved"
+    },
+    "invoice-exact/issue-date": {
+      "status": "proved"
+    },
+    "invoice-exact/sids": {
+      "status": "proved"
+    },
+    "invoice-prefix/length": {
+      "status": "proved"
+    },
+    "invoice-prefix/issue-date": {
+      "status": "proved"
+    },
+    "invoice-prefix/sids": {
+      "status": "proved"
+    },
+    "invoice-no-match/length": {
+      "status": "proved"
+    },
+    "invoice-no-match/issue-date": {
+      "status": "proved"
+    },
+    "invoice-no-match/sids": {
+      "status": "proved"
+    },
+    "all-intersection/length": {
+      "status": "proved"
+    },
+    "all-intersection/issue-date": {
+      "status": "proved"
+    },
+    "all-intersection/sids": {
+      "status": "proved"
+    },
+    "reference-repeat/length": {
+      "status": "proved"
+    },
+    "reference-repeat/issue-date": {
+      "status": "proved"
+    },
+    "reference-repeat/sids": {
+      "status": "proved"
+    },
+    "search-account-reference/length": {
+      "status": "proved"
+    },
+    "search-account-reference/issue-date": {
+      "status": "proved"
+    },
+    "search-account-reference/sids": {
+      "status": "proved"
+    },
+    "search-msku/length": {
+      "status": "proved"
+    },
+    "search-msku/issue-date": {
+      "status": "proved"
+    },
+    "search-msku/sids": {
+      "status": "proved"
+    },
+    "search-asin/length": {
+      "status": "proved"
+    },
+    "search-asin/issue-date": {
+      "status": "proved"
+    },
+    "search-asin/sids": {
+      "status": "proved"
+    },
+    "search-campaign/length": {
+      "status": "proved"
+    },
+    "search-campaign/issue-date": {
+      "status": "proved"
+    },
+    "search-campaign/sids": {
+      "status": "proved"
+    },
+    "search-campaign-wire/length": {
+      "status": "proved"
+    },
+    "search-campaign-wire/issue-date": {
+      "status": "proved"
+    },
+    "search-campaign-wire/sids": {
+      "status": "proved"
+    },
+    "search-campaign-prefix/length": {
+      "status": "proved"
+    },
+    "search-campaign-prefix/issue-date": {
+      "status": "proved"
+    },
+    "search-campaign-prefix/sids": {
+      "status": "proved"
+    },
+    "length-one/length": {
+      "status": "proved"
+    },
+    "length-one/issue-date": {
+      "status": "proved"
+    },
+    "length-one/sids": {
+      "status": "proved"
+    },
+    "length-zero/length": {
+      "status": "proved"
+    },
+    "length-zero/issue-date": {
+      "status": "proved"
+    },
+    "length-zero/sids": {
+      "status": "proved"
+    },
+    "length-201/length": {
+      "status": "proved"
+    },
+    "length-201/issue-date": {
+      "status": "proved"
+    },
+    "length-201/sids": {
+      "status": "proved"
+    },
+    "offset-at-total/length": {
+      "status": "proved"
+    },
+    "offset-at-total/issue-date": {
+      "status": "proved"
+    },
+    "offset-at-total/sids": {
+      "status": "proved"
+    },
+    "search-field-alone/length": {
+      "status": "proved"
+    },
+    "search-field-alone/issue-date": {
+      "status": "proved"
+    },
+    "search-field-alone/sids": {
+      "status": "proved"
+    },
+    "search-value-alone/length": {
+      "status": "proved"
+    },
+    "search-value-alone/issue-date": {
+      "status": "proved"
+    },
+    "search-value-alone/sids": {
+      "status": "proved"
+    },
+    "sid-zero/length": {
+      "status": "proved"
+    },
+    "sid-zero/issue-date": {
+      "status": "proved"
+    },
+    "sid-zero/sids": {
+      "status": "proved"
+    },
+    "mid-zero/length": {
+      "status": "proved"
+    },
+    "mid-zero/issue-date": {
+      "status": "proved"
+    },
+    "mid-zero/sids": {
+      "status": "proved"
+    },
+    "sid-mid-positive-intersection/length": {
+      "status": "proved"
+    },
+    "sid-mid-positive-intersection/issue-date": {
+      "status": "proved"
+    },
+    "sid-mid-positive-intersection/sids": {
+      "status": "proved"
+    },
+    "sid-duplicate/length": {
+      "status": "proved"
+    },
+    "sid-duplicate/issue-date": {
+      "status": "proved"
+    },
+    "sid-duplicate/sids": {
+      "status": "proved"
+    },
+    "invoice-day-reference/length": {
+      "status": "proved"
+    },
+    "invoice-day-reference/issue-date": {
+      "status": "proved"
+    },
+    "invoice-day-reference/sids": {
+      "status": "proved"
+    },
+    "video-campaign-exact/length": {
+      "status": "proved"
+    },
+    "video-campaign-exact/issue-date": {
+      "status": "proved"
+    },
+    "video-campaign-exact/sids": {
+      "status": "proved"
+    },
+    "video-campaign-substring/length": {
+      "status": "proved"
+    },
+    "video-campaign-substring/issue-date": {
+      "status": "proved"
+    },
+    "video-campaign-substring/sids": {
+      "status": "proved"
+    },
+    "video-asin-exact/length": {
+      "status": "proved"
+    },
+    "video-asin-exact/issue-date": {
+      "status": "proved"
+    },
+    "video-asin-exact/sids": {
+      "status": "proved"
+    },
+    "video-asin-substring/length": {
+      "status": "proved"
+    },
+    "video-asin-substring/issue-date": {
+      "status": "proved"
+    },
+    "video-asin-substring/sids": {
+      "status": "proved"
+    },
+    "sp-msku-exact/length": {
+      "status": "proved"
+    },
+    "sp-msku-exact/issue-date": {
+      "status": "proved"
+    },
+    "sp-msku-exact/sids": {
+      "status": "proved"
+    },
+    "sp-msku-substring/length": {
+      "status": "proved"
+    },
+    "sp-msku-substring/issue-date": {
+      "status": "proved"
+    },
+    "sp-msku-substring/sids": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/length": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/issue-date": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/sids": {
+      "status": "proved"
+    },
+    "video-campaign-with-sbv/length": {
+      "status": "proved"
+    },
+    "video-campaign-with-sbv/issue-date": {
+      "status": "proved"
+    },
+    "video-campaign-with-sbv/sids": {
+      "status": "proved"
+    },
+    "invoice-campaign-no-match/length": {
+      "status": "proved"
+    },
+    "invoice-campaign-no-match/issue-date": {
+      "status": "proved"
+    },
+    "invoice-campaign-no-match/sids": {
+      "status": "proved"
+    },
+    "invoice-day-reference-repeat/length": {
+      "status": "proved"
+    },
+    "invoice-day-reference-repeat/issue-date": {
+      "status": "proved"
+    },
+    "invoice-day-reference-repeat/sids": {
+      "status": "proved"
+    },
+    "legacy-2022-11-reference/length": {
+      "status": "proved"
+    },
+    "legacy-2022-11-reference/issue-date": {
+      "status": "proved"
+    },
+    "legacy-2022-11-reference/sids": {
+      "status": "proved"
+    },
+    "legacy-2022-12-reference/length": {
+      "status": "proved"
+    },
+    "legacy-2022-12-reference/issue-date": {
+      "status": "proved"
+    },
+    "legacy-2022-12-reference/sids": {
+      "status": "proved"
+    },
+    "legacy-2023-01-reference/length": {
+      "status": "proved"
+    },
+    "legacy-2023-01-reference/issue-date": {
+      "status": "proved"
+    },
+    "legacy-2023-01-reference/sids": {
+      "status": "proved"
+    },
+    "legacy-2023-06-reference/length": {
+      "status": "proved"
+    },
+    "legacy-2023-06-reference/issue-date": {
+      "status": "proved"
+    },
+    "legacy-2023-06-reference/sids": {
+      "status": "proved"
+    },
+    "currency-extra-complete/length": {
+      "status": "proved"
+    },
+    "currency-extra-complete/issue-date": {
+      "status": "proved"
+    },
+    "currency-extra-complete/sids": {
+      "status": "proved"
+    },
+    "short-reference-complete": {
+      "status": "proved"
+    },
+    "fixed-pages-complete-order": {
+      "status": "proved"
+    },
+    "page-0/fixed-request": {
+      "status": "proved"
+    },
+    "page-20/fixed-request": {
+      "status": "proved"
+    },
+    "page-40/fixed-request": {
+      "status": "proved"
+    },
+    "page-60/fixed-request": {
+      "status": "proved"
+    },
+    "page-80/fixed-request": {
+      "status": "proved"
+    },
+    "page-100/fixed-request": {
+      "status": "proved"
+    },
+    "page-120/fixed-request": {
+      "status": "proved"
+    },
+    "unaligned-1/full-data": {
+      "status": "proved"
+    },
+    "unaligned-19/full-data": {
+      "status": "proved"
+    },
+    "unaligned-21/full-data": {
+      "status": "proved"
+    },
+    "length-one/full-data": {
+      "status": "proved"
+    },
+    "length-zero/full-data": {
+      "status": "proved"
+    },
+    "length-201/full-data": {
+      "status": "proved"
+    },
+    "offset-at-total/full-data": {
+      "status": "proved"
+    },
+    "search-field-alone/full-data": {
+      "status": "proved"
+    },
+    "search-value-alone/full-data": {
+      "status": "proved"
+    },
+    "reference-repeat/full-data": {
+      "status": "proved"
+    },
+    "default-both/default-page": {
+      "status": "proved"
+    },
+    "default-length/default-page": {
+      "status": "proved"
+    },
+    "default-offset/default-page": {
+      "status": "proved"
+    },
+    "sid-scalar/complete-filter": {
+      "status": "proved"
+    },
+    "sids-two/complete-filter": {
+      "status": "proved"
+    },
+    "sid-duplicate/complete-filter": {
+      "status": "proved"
+    },
+    "date-day-first/complete-date": {
+      "status": "proved"
+    },
+    "date-day-last/complete-date": {
+      "status": "proved"
+    },
+    "daily-partitions": {
+      "status": "proved"
+    },
+    "short-sp/complete-subset": {
+      "status": "proved"
+    },
+    "short-sb/complete-subset": {
+      "status": "proved"
+    },
+    "short-sd/complete-subset": {
+      "status": "proved"
+    },
+    "short-sbv/complete-subset": {
+      "status": "proved"
+    },
+    "observed-sp-sb-union": {
+      "status": "proved"
+    },
+    "types-all/unfiltered": {
+      "status": "proved"
+    },
+    "types-empty/unfiltered": {
+      "status": "proved"
+    },
+    "invoice-exact/complete-search": {
+      "status": "proved"
+    },
+    "invoice-prefix/complete-search": {
+      "status": "proved"
+    },
+    "invoice-no-match/complete-search": {
+      "status": "proved"
+    },
+    "campaign-wire-equivalence": {
+      "status": "proved"
+    },
+    "search-msku/account-subset": {
+      "status": "proved"
+    },
+    "search-asin/account-subset": {
+      "status": "proved"
+    },
+    "search-campaign/account-subset": {
+      "status": "proved"
+    },
+    "search-campaign-wire/account-subset": {
+      "status": "proved"
+    },
+    "search-campaign-prefix/account-subset": {
+      "status": "proved"
+    },
+    "linked-full-reread": {
+      "status": "proved"
+    },
+    "video-campaign-exact/linked-complete-subset": {
+      "status": "proved"
+    },
+    "video-campaign-substring/linked-complete-subset": {
+      "status": "proved"
+    },
+    "video-asin-exact/linked-complete-subset": {
+      "status": "proved"
+    },
+    "video-asin-substring/linked-complete-subset": {
+      "status": "proved"
+    },
+    "sp-msku-exact/linked-complete-subset": {
+      "status": "proved"
+    },
+    "sp-msku-substring/linked-complete-subset": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/linked-complete-subset": {
+      "status": "proved"
+    },
+    "video-campaign-substring/search-result-equality": {
+      "status": "proved"
+    },
+    "video-asin-substring/search-result-equality": {
+      "status": "proved"
+    },
+    "sp-msku-substring/search-result-equality": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/search-result-equality": {
+      "status": "proved"
+    },
+    "sid-zero/observed-empty": {
+      "status": "proved"
+    },
+    "mid-zero/observed-empty": {
+      "status": "proved"
+    },
+    "sid-mid-intersection/observed-empty": {
+      "status": "proved"
+    },
+    "invoice-campaign-no-match/observed-empty": {
+      "status": "proved"
+    },
+    "video-campaign-with-sbv/observed-empty": {
+      "status": "proved"
+    },
+    "invoice-prefix/query-dependency": {
+      "status": "proved"
+    },
+    "all-intersection/query-dependency": {
+      "status": "proved"
+    },
+    "search-value-alone/query-dependency": {
+      "status": "proved"
+    },
+    "search-campaign-wire/query-dependency": {
+      "status": "proved"
+    },
+    "search-campaign-prefix/query-dependency": {
+      "status": "proved"
+    },
+    "video-campaign-with-sb/query-dependency": {
+      "status": "proved"
+    },
+    "video-campaign-with-sbv/query-dependency": {
+      "status": "proved"
+    },
+    "video-campaign-substring/query-dependency": {
+      "status": "proved"
+    },
+    "video-asin-substring/query-dependency": {
+      "status": "proved"
+    },
+    "sp-msku-substring/query-dependency": {
+      "status": "proved"
+    },
+    "supplement-complete": {
+      "status": "proved"
+    },
+    "legacy-2022-11-reference/partial-history": {
+      "status": "proved"
+    },
+    "legacy-2022-12-reference/partial-history": {
+      "status": "proved"
+    },
+    "legacy-2023-01-reference/partial-history": {
+      "status": "proved"
+    },
+    "legacy-2023-06-reference/partial-history": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "seller_markets": [
+      {
+        "sid": 6450,
+        "mid": 1
+      },
+      {
+        "sid": 5346,
+        "mid": 4
+      },
+      {
+        "sid": 2660,
+        "mid": 7
+      },
+      {
+        "sid": 7926,
+        "mid": 5
+      },
+      {
+        "sid": 3584,
+        "mid": 6
+      },
+      {
+        "sid": 4545,
+        "mid": 8
+      },
+      {
+        "sid": 1870,
+        "mid": 1
+      },
+      {
+        "sid": 7591,
+        "mid": 2
+      },
+      {
+        "sid": 5689,
+        "mid": 4
+      },
+      {
+        "sid": 5560,
+        "mid": 5
+      },
+      {
+        "sid": 3036,
+        "mid": 4
+      },
+      {
+        "sid": 4060,
+        "mid": 7
+      },
+      {
+        "sid": 6497,
+        "mid": 5
+      },
+      {
+        "sid": 7843,
+        "mid": 6
+      },
+      {
+        "sid": 8519,
+        "mid": 8
+      },
+      {
+        "sid": 3222,
+        "mid": 15
+      },
+      {
+        "sid": 8043,
+        "mid": 18
+      },
+      {
+        "sid": 1209,
+        "mid": 20
+      },
+      {
+        "sid": 6267,
+        "mid": 19
+      },
+      {
+        "sid": 2297,
+        "mid": 21
+      },
+      {
+        "sid": 9631,
+        "mid": 1
+      },
+      {
+        "sid": 9615,
+        "mid": 2
+      },
+      {
+        "sid": 6875,
+        "mid": 1
+      },
+      {
+        "sid": 2903,
+        "mid": 2
+      },
+      {
+        "sid": 8147,
+        "mid": 1
+      },
+      {
+        "sid": 3492,
+        "mid": 4
+      },
+      {
+        "sid": 1997,
+        "mid": 7
+      },
+      {
+        "sid": 5562,
+        "mid": 5
+      },
+      {
+        "sid": 5783,
+        "mid": 6
+      },
+      {
+        "sid": 2145,
+        "mid": 8
+      },
+      {
+        "sid": 5297,
+        "mid": 21
+      },
+      {
+        "sid": 9392,
+        "mid": 4
+      },
+      {
+        "sid": 5177,
+        "mid": 4
+      },
+      {
+        "sid": 8118,
+        "mid": 5
+      },
+      {
+        "sid": 8928,
+        "mid": 6
+      },
+      {
+        "sid": 8947,
+        "mid": 8
+      },
+      {
+        "sid": 8506,
+        "mid": 4
+      },
+      {
+        "sid": 7640,
+        "mid": 5
+      },
+      {
+        "sid": 2050,
+        "mid": 6
+      },
+      {
+        "sid": 5191,
+        "mid": 4
+      },
+      {
+        "sid": 7282,
+        "mid": 5
+      },
+      {
+        "sid": 2134,
+        "mid": 6
+      },
+      {
+        "sid": 4427,
+        "mid": 8
+      },
+      {
+        "sid": 9628,
+        "mid": 21
+      },
+      {
+        "sid": 84399,
+        "mid": 4
+      },
+      {
+        "sid": 15403,
+        "mid": 7
+      },
+      {
+        "sid": 25495,
+        "mid": 5
+      },
+      {
+        "sid": 91950,
+        "mid": 6
+      },
+      {
+        "sid": 38758,
+        "mid": 8
+      },
+      {
+        "sid": 79259,
+        "mid": 21
+      },
+      {
+        "sid": 10258,
+        "mid": 4
+      },
+      {
+        "sid": 81656,
+        "mid": 7
+      },
+      {
+        "sid": 97748,
+        "mid": 5
+      },
+      {
+        "sid": 30615,
+        "mid": 6
+      },
+      {
+        "sid": 88805,
+        "mid": 8
+      },
+      {
+        "sid": 69360,
+        "mid": 21
+      },
+      {
+        "sid": 20973,
+        "mid": 1
+      },
+      {
+        "sid": 15475,
+        "mid": 2
+      },
+      {
+        "sid": 76403,
+        "mid": 4
+      },
+      {
+        "sid": 75015,
+        "mid": 1
+      },
+      {
+        "sid": 55806,
+        "mid": 2
+      },
+      {
+        "sid": 99109,
+        "mid": 4
+      },
+      {
+        "sid": 81117,
+        "mid": 2
+      },
+      {
+        "sid": 36605,
+        "mid": 1
+      },
+      {
+        "sid": 75337,
+        "mid": 2
+      },
+      {
+        "sid": 89218,
+        "mid": 1
+      },
+      {
+        "sid": 57353,
+        "mid": 4
+      },
+      {
+        "sid": 28920,
+        "mid": 1
+      },
+      {
+        "sid": 29340,
+        "mid": 1
+      },
+      {
+        "sid": 38606,
+        "mid": 1
+      },
+      {
+        "sid": 97620,
+        "mid": 2
+      },
+      {
+        "sid": 33840,
+        "mid": 1
+      },
+      {
+        "sid": 97662,
+        "mid": 1
+      },
+      {
+        "sid": 32589,
+        "mid": 1
+      }
+    ],
+    "historical_sdk_failures": [
+      "sid-mid-intersection",
+      "mid-zero"
+    ]
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "all-history-all-shops-complete-export",
+    "nonempty-SBV-filter",
+    "unobserved-future-branches",
+    "four-legacy-months-complete-pagination"
+  ],
+  "samples": [
+    {
+      "label": "october-all",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-october-all.json",
+      "sha256": "55366033cd49f9ec003008336684204ec4f00ce0b107e3a6f7b0d6cc1ee249ba"
+    },
+    {
+      "label": "october-sp",
+      "request": {
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 100,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-october-sp.json",
+      "sha256": "8f40bae6525834a27a4e22fc2edcc3ace1e5e32dcf6e5163c519892e2012421f"
+    },
+    {
+      "label": "october-sb",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 100,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-october-sb.json",
+      "sha256": "c1ef74d85cb97b9def37b6891955c62c78b333191008b4fd21d047f41eac9cb5"
+    },
+    {
+      "label": "october-sbv",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 100,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-october-sbv.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "october-sd",
+      "request": {
+        "ads_type": [
+          "SPONSORED DISPLAY"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 100,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-october-sd.json",
+      "sha256": "4526b52556d395d37db3b944fb0308c90bb18ac8907a2cf0f7c25d4176ddf267"
+    },
+    {
+      "label": "september-all",
+      "request": {
+        "invoice_end_time": "2026-09-30",
+        "invoice_start_time": "2026-09-01",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-september-all.json",
+      "sha256": "e3adfe2df00791494323cd2f1c11ce863e4a7e88d22dd307bda3fb2bc80f8ea7"
+    },
+    {
+      "label": "short-complete-reference",
+      "request": {
+        "invoice_start_time": "2026-10-30",
+        "invoice_end_time": "2026-10-31",
+        "offset": 0,
+        "length": 200
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-short-complete-reference.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "recent-status-coverage",
+      "request": {
+        "invoice_start_time": "2026-11-01",
+        "invoice_end_time": "2026-11-08",
+        "offset": 0,
+        "length": 200
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-recent-status-coverage.json",
+      "sha256": "9649b456a09ec83b42c14c1b6cecf44b2d5a36f772422cb72b27ff2fd9eb5632"
+    },
+    {
+      "label": "cross-month-reference",
+      "request": {
+        "invoice_start_time": "2026-10-31",
+        "invoice_end_time": "2026-11-01",
+        "offset": 0,
+        "length": 200
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-cross-month-reference.json",
+      "sha256": "212f833feb6986fd0b54c702171fb9f1fba8b16dd1db674f70dde81e24a4ec74"
+    },
+    {
+      "label": "september-sbv",
+      "request": {
+        "invoice_start_time": "2026-09-01",
+        "invoice_end_time": "2026-09-30",
+        "offset": 0,
+        "length": 200,
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-september-sbv.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "page-0",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-0.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "page-20",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-20.json",
+      "sha256": "97e2cf0ad31b3f62b6829d8b5ed2b9f906ecbe08dfe915cdde71475c68d47723"
+    },
+    {
+      "label": "page-40",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 40
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-40.json",
+      "sha256": "bb47c44743d2d33f98d5b3bb21181dc2c1549ba901a3a683ab6e7d424e032ab0"
+    },
+    {
+      "label": "page-60",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 60
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-60.json",
+      "sha256": "404bbf179c66ca5575ff7e6a18898881646517ab7d47801e981c0980a39fddf7"
+    },
+    {
+      "label": "page-80",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 80
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-80.json",
+      "sha256": "d48c024df88869f79e33c2bb1e9b2ce2a9f85939febd65ad021d7c6d3b43b49b"
+    },
+    {
+      "label": "page-100",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 100
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-page-100.json",
+      "sha256": "ab4b3b4e7d258eedb1631756bf40f342308d3fcd1db573641cf5863786238274"
+    },
+    {
+      "label": "page-120",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 120
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-page-120.json",
+      "sha256": "79f9bb98f7c6d3cc015c7e282bc0caf384ded83a0f69963269d0203e1eb3a115"
+    },
+    {
+      "label": "unaligned-1",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-unaligned-1.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "unaligned-19",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 19
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-unaligned-19.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "unaligned-21",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 21
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-unaligned-21.json",
+      "sha256": "97e2cf0ad31b3f62b6829d8b5ed2b9f906ecbe08dfe915cdde71475c68d47723"
+    },
+    {
+      "label": "default-both",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-default-both.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "default-offset",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-default-offset.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "default-length",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-default-length.json",
+      "sha256": "a5824c6078c40bbc62e1b9439a890bb8c824d8d339fd8fddae2b6b508e1ef7d8"
+    },
+    {
+      "label": "short-sp",
+      "request": {
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-short-sp.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "short-sb",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-short-sb.json",
+      "sha256": "779fee35bc50e717984a467888e9a2bd1eb5934c5feccacb2fead7403a91d798"
+    },
+    {
+      "label": "short-sd",
+      "request": {
+        "ads_type": [
+          "SPONSORED DISPLAY"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-short-sd.json",
+      "sha256": "4be9a6e580b61620497567ed9164876bf9c203e1820c299d11f9a7f9998a7f91"
+    },
+    {
+      "label": "short-sbv",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-short-sbv.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "types-sp-sb",
+      "request": {
+        "ads_type": [
+          "SPONSORED PRODUCTS",
+          "SPONSORED BRANDS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-types-sp-sb.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "types-empty",
+      "request": {
+        "ads_type": [],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-types-empty.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "types-all",
+      "request": {
+        "ads_type": [
+          "SPONSORED PRODUCTS",
+          "SPONSORED BRANDS",
+          "SPONSORED DISPLAY",
+          "SPONSORED BRANDS VIDEO"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-types-all.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "sid-scalar",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "sids": [
+          9631
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sid-scalar.json",
+      "sha256": "6ca8de57d93dea071291bc9264cbd2710861adb87372753adeb203a3f27ecbe2"
+    },
+    {
+      "label": "sids-two",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "sids": [
+          9631,
+          6875
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sids-two.json",
+      "sha256": "ccbc814bfd1c0f17c404ae7d0d52422c878506ccd4248fc53c0ebddd19a27705"
+    },
+    {
+      "label": "mid-scalar",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-mid-scalar.json",
+      "sha256": "d6a92a5b57a7960ebec47fc4db3008fc8977b20c9e300740da4d9f7466e791ad"
+    },
+    {
+      "label": "mids-two",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          5,
+          1
+        ],
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-mids-two.json",
+      "sha256": "8f97da248a16248a516f2d39093a810957f0e9f1dd0fc12431095ab4a47e5ef4"
+    },
+    {
+      "label": "sid-mid-intersection",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "offset": 0,
+        "sids": [
+          9631,
+          6875
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-sid-mid-intersection.json",
+      "sha256": "81e286afbfc69680d27ad6cfcbe654de44f291e94135fecdc713bdc5f3aad4f8"
+    },
+    {
+      "label": "date-day-first",
+      "request": {
+        "invoice_end_time": "2026-10-30",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-date-day-first.json",
+      "sha256": "d9a6495e00dd3fb62008d01bd8b2b64ee255ee73e4ae0f619ad9d99d786ae89b"
+    },
+    {
+      "label": "date-day-last",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-31",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-date-day-last.json",
+      "sha256": "86cae2df8fb39a3e5711877eabbdafdff6179f2b9fa6d833f332dbd1955c73ec"
+    },
+    {
+      "label": "invoice-exact",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "search_type": "invoice_id",
+        "search_value": "3153581U9OT52"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-invoice-exact.json",
+      "sha256": "498641e4308bbbd189027341876e6646dc0213e3d6e4665611a8269edb467d4a"
+    },
+    {
+      "label": "invoice-prefix",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "search_type": "invoice_id",
+        "search_value": "31535"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-invoice-prefix.json",
+      "sha256": "498641e4308bbbd189027341876e6646dc0213e3d6e4665611a8269edb467d4a"
+    },
+    {
+      "label": "invoice-no-match",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "search_type": "invoice_id",
+        "search_value": "__UO_GHUXD_SOD_PGWOCLP_64365250__"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-invoice-no-match.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "all-intersection",
+      "request": {
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "offset": 0,
+        "search_type": "invoice_id",
+        "search_value": "3153581U9OT52",
+        "sids": [
+          8118
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-all-intersection.json",
+      "sha256": "498641e4308bbbd189027341876e6646dc0213e3d6e4665611a8269edb467d4a"
+    },
+    {
+      "label": "reference-repeat",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-reference-repeat.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "search-account-reference",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-search-account-reference.json",
+      "sha256": "74a3b3aec57df3ddb944567795403b7e91e3320e47bdedde0c7658d30711b9cd"
+    },
+    {
+      "label": "search-msku",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "search_type": "msku",
+        "search_value": "815hrDZ 456PN",
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-search-msku.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "search-asin",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "search_type": "asin",
+        "search_value": "G67U8DVEH0",
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-search-asin.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "search-campaign",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "CV-053TGG-ABIG",
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-search-campaign.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "search-campaign-wire",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "CV-053TGG-ABIG",
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-search-campaign-wire.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "search-campaign-prefix",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 200,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "CV-05",
+        "sids": [
+          8506
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-search-campaign-prefix.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "length-one",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-length-one.json",
+      "sha256": "092be46292cf2f76eeba26976170106cda0c2fb20a41f7234932789466b66761"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 0,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-length-zero.json",
+      "sha256": "79f9bb98f7c6d3cc015c7e282bc0caf384ded83a0f69963269d0203e1eb3a115"
+    },
+    {
+      "label": "length-201",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 201,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-length-201.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "offset-at-total",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 20,
+        "offset": 112
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-offset-at-total.json",
+      "sha256": "ab4b3b4e7d258eedb1631756bf40f342308d3fcd1db573641cf5863786238274"
+    },
+    {
+      "label": "search-field-alone",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "search_type": "invoice_id"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-search-field-alone.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "search-value-alone",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "search_value": "3153581U9OT52"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-search-value-alone.json",
+      "sha256": "bee59052ac5eac3fb9f003ba35fa2c311891053123b9b247edabe8686a546580"
+    },
+    {
+      "label": "sid-zero",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "sids": [
+          0
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-sid-zero.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "mid-zero",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          0
+        ],
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-mid-zero.json",
+      "sha256": "81e286afbfc69680d27ad6cfcbe654de44f291e94135fecdc713bdc5f3aad4f8"
+    },
+    {
+      "label": "sid-mid-positive-intersection",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "offset": 0,
+        "sids": [
+          8118
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sid-mid-positive-intersection.json",
+      "sha256": "81b3728a814e3642ad2a7cb5822c6ba91bf28bdb14f39b9e06c785571ca8d33b"
+    },
+    {
+      "label": "sid-duplicate",
+      "request": {
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-30",
+        "length": 200,
+        "offset": 0,
+        "sids": [
+          8118,
+          8118
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sid-duplicate.json",
+      "sha256": "81b3728a814e3642ad2a7cb5822c6ba91bf28bdb14f39b9e06c785571ca8d33b"
+    },
+    {
+      "label": "invoice-day-reference",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-invoice-day-reference.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-campaign-exact",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-video-campaign-exact.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-campaign-substring",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "-167 001-NDW-虚构-8",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-video-campaign-substring.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-asin-exact",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "asin",
+        "search_value": "M04FYJKOL8",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-video-asin-exact.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-asin-substring",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "asin",
+        "search_value": "4FYJKO",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-video-asin-substring.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "sp-msku-exact",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "msku",
+        "search_value": "718-JN-075-0U",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sp-msku-exact.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "sp-msku-substring",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "msku",
+        "search_value": "18-JN-075-0",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-sp-msku-substring.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-campaign-with-sb",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ],
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-video-campaign-with-sb.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "video-campaign-with-sbv",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ],
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-video-campaign-with-sbv.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "invoice-campaign-no-match",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "search_type": "ads_campaign",
+        "search_value": "VE_SBGZZ_HXO_YWFITM_74307982_8u37k6",
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "ads_invoices-invoice-campaign-no-match.json",
+      "sha256": "92fb16c1fcd999d8577fea1e435473f844535f1c0c8a16b85138b775acfac167"
+    },
+    {
+      "label": "invoice-day-reference-repeat",
+      "request": {
+        "invoice_end_time": "2026-10-02",
+        "invoice_start_time": "2026-10-02",
+        "length": 100,
+        "offset": 0,
+        "sids": [
+          25495
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-invoice-day-reference-repeat.json",
+      "sha256": "7c20569420d03276e25bc5f02b0a7e84b7663761f86927bbf0f97d979c9ef11b"
+    },
+    {
+      "label": "legacy-2022-11-reference",
+      "request": {
+        "invoice_end_time": "2022-11-30",
+        "invoice_start_time": "2022-11-01",
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-legacy-2022-11-reference.json",
+      "sha256": "f0d40e542066d33023682187b4bb0fda7b63ac8ea7d4b7cfb000684bf744410f"
+    },
+    {
+      "label": "legacy-2022-12-reference",
+      "request": {
+        "invoice_end_time": "2022-12-31",
+        "invoice_start_time": "2022-12-01",
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-legacy-2022-12-reference.json",
+      "sha256": "f86a6f22989f3d0ece441361a87b7ac9c8f53a10d683dc1689cc8bb3e9f99ae8"
+    },
+    {
+      "label": "legacy-2023-01-reference",
+      "request": {
+        "invoice_end_time": "2023-01-31",
+        "invoice_start_time": "2023-01-01",
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-legacy-2023-01-reference.json",
+      "sha256": "f0dec176a077f87b039ad849ddb36ead933294c21b8e22f223303901fc551ebe"
+    },
+    {
+      "label": "legacy-2023-06-reference",
+      "request": {
+        "invoice_end_time": "2023-06-30",
+        "invoice_start_time": "2023-06-01",
+        "length": 1,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-legacy-2023-06-reference.json",
+      "sha256": "74757bba647195cbd59b408f7847205a978632ceb59a28141b13018fc7a79a4c"
+    },
+    {
+      "label": "currency-extra-complete",
+      "request": {
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ],
+        "invoice_end_time": "2026-10-31",
+        "invoice_start_time": "2026-10-01",
+        "length": 100,
+        "offset": 0,
+        "sids": [
+          8519,
+          3222,
+          8043,
+          1209,
+          6267,
+          2297,
+          9615,
+          6875,
+          2903,
+          8147
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "ads_invoices-currency-extra-complete.json",
+      "sha256": "d130219f4b34807463b9e1757d9eb4c8c49a2de70978add73a199604f17ec36f"
+    }
+  ],
+  "targets": [
+    {
+      "label": "october-all",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "october-sp",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ]
+      }
+    },
+    {
+      "label": "october-sb",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ]
+      }
+    },
+    {
+      "label": "october-sbv",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ]
+      }
+    },
+    {
+      "label": "october-sd",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED DISPLAY"
+        ]
+      }
+    },
+    {
+      "label": "september-all",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30"
+      }
+    },
+    {
+      "label": "short-complete-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "recent-status-coverage",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-08"
+      }
+    },
+    {
+      "label": "cross-month-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-31",
+        "end_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "september-sbv",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30",
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ]
+      }
+    },
+    {
+      "label": "page-0",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-20",
+      "arguments": {
+        "offset": 20,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-40",
+      "arguments": {
+        "offset": 40,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-60",
+      "arguments": {
+        "offset": 60,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-80",
+      "arguments": {
+        "offset": 80,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-100",
+      "arguments": {
+        "offset": 100,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-120",
+      "arguments": {
+        "offset": 120,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "unaligned-1",
+      "arguments": {
+        "offset": 1,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "unaligned-19",
+      "arguments": {
+        "offset": 19,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "unaligned-21",
+      "arguments": {
+        "offset": 21,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "default-both",
+      "arguments": {
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "default-offset",
+      "arguments": {
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "default-length",
+      "arguments": {
+        "offset": 0,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "short-sp",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ]
+      }
+    },
+    {
+      "label": "short-sb",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ]
+      }
+    },
+    {
+      "label": "short-sd",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED DISPLAY"
+        ]
+      }
+    },
+    {
+      "label": "short-sbv",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ]
+      }
+    },
+    {
+      "label": "types-sp-sb",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED PRODUCTS",
+          "SPONSORED BRANDS"
+        ]
+      }
+    },
+    {
+      "label": "types-empty",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": []
+      }
+    },
+    {
+      "label": "types-all",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED PRODUCTS",
+          "SPONSORED BRANDS",
+          "SPONSORED DISPLAY",
+          "SPONSORED BRANDS VIDEO"
+        ]
+      }
+    },
+    {
+      "label": "sid-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          9631
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sids-two",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          9631,
+          6875
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-scalar",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mids-two",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          5,
+          1
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-intersection",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "sids": [
+          9631,
+          6875
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "date-day-first",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-30"
+      }
+    },
+    {
+      "label": "date-day-last",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-31",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "invoice-exact",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "search_field": "invoice_id",
+        "search_value": "3153581U9OT52"
+      }
+    },
+    {
+      "label": "invoice-prefix",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "search_field": "invoice_id",
+        "search_value": "31535"
+      }
+    },
+    {
+      "label": "invoice-no-match",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "search_field": "invoice_id",
+        "search_value": "__UO_GHUXD_SOD_PGWOCLP_64365250__"
+      }
+    },
+    {
+      "label": "all-intersection",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "sids": [
+          8118
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED PRODUCTS"
+        ],
+        "search_field": "invoice_id",
+        "search_value": "3153581U9OT52"
+      }
+    },
+    {
+      "label": "reference-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "search-account-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "search-msku",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "msku",
+        "search_value": "815hrDZ 456PN"
+      }
+    },
+    {
+      "label": "search-asin",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "asin",
+        "search_value": "G67U8DVEH0"
+      }
+    },
+    {
+      "label": "search-campaign",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "ads_campaign",
+        "search_value": "CV-053TGG-ABIG"
+      }
+    },
+    {
+      "label": "search-campaign-wire",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "ads_campaign",
+        "search_value": "CV-053TGG-ABIG"
+      }
+    },
+    {
+      "label": "search-campaign-prefix",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8506
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "ads_campaign",
+        "search_value": "CV-05"
+      }
+    },
+    {
+      "label": "length-one",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 0,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length-201",
+      "arguments": {
+        "offset": 0,
+        "length": 201,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "offset-at-total",
+      "arguments": {
+        "offset": 112,
+        "length": 20,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "search-field-alone",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "search_field": "invoice_id"
+      }
+    },
+    {
+      "label": "search-value-alone",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31",
+        "search_value": "3153581U9OT52"
+      }
+    },
+    {
+      "label": "sid-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          0
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-zero",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          0
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-positive-intersection",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "mids": [
+          5
+        ],
+        "sids": [
+          8118
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-duplicate",
+      "arguments": {
+        "offset": 0,
+        "length": 200,
+        "sids": [
+          8118,
+          8118
+        ],
+        "start_date": "2026-10-30",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "invoice-day-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02"
+      }
+    },
+    {
+      "label": "video-campaign-exact",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3"
+      }
+    },
+    {
+      "label": "video-campaign-substring",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "ads_campaign",
+        "search_value": "-167 001-NDW-虚构-8"
+      }
+    },
+    {
+      "label": "video-asin-exact",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "asin",
+        "search_value": "M04FYJKOL8"
+      }
+    },
+    {
+      "label": "video-asin-substring",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "asin",
+        "search_value": "4FYJKO"
+      }
+    },
+    {
+      "label": "sp-msku-exact",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "msku",
+        "search_value": "718-JN-075-0U"
+      }
+    },
+    {
+      "label": "sp-msku-substring",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "msku",
+        "search_value": "18-JN-075-0"
+      }
+    },
+    {
+      "label": "video-campaign-with-sb",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ],
+        "search_field": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3"
+      }
+    },
+    {
+      "label": "video-campaign-with-sbv",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "ads_type": [
+          "SPONSORED BRANDS VIDEO"
+        ],
+        "search_field": "ads_campaign",
+        "search_value": "HQ-167 001-NDW-虚构-8.3"
+      }
+    },
+    {
+      "label": "invoice-campaign-no-match",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02",
+        "search_field": "ads_campaign",
+        "search_value": "VE_SBGZZ_HXO_YWFITM_74307982_8u37k6"
+      }
+    },
+    {
+      "label": "invoice-day-reference-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          25495
+        ],
+        "start_date": "2026-10-02",
+        "end_date": "2026-10-02"
+      }
+    },
+    {
+      "label": "legacy-2022-11-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "start_date": "2022-11-01",
+        "end_date": "2022-11-30"
+      }
+    },
+    {
+      "label": "legacy-2022-12-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "start_date": "2022-12-01",
+        "end_date": "2022-12-31"
+      }
+    },
+    {
+      "label": "legacy-2023-01-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "start_date": "2023-01-01",
+        "end_date": "2023-01-31"
+      }
+    },
+    {
+      "label": "legacy-2023-06-reference",
+      "arguments": {
+        "offset": 0,
+        "length": 1,
+        "start_date": "2023-06-01",
+        "end_date": "2023-06-30"
+      }
+    },
+    {
+      "label": "currency-extra-complete",
+      "arguments": {
+        "offset": 0,
+        "length": 100,
+        "sids": [
+          8519,
+          3222,
+          8043,
+          1209,
+          6267,
+          2297,
+          9615,
+          6875,
+          2903,
+          8147
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "ads_type": [
+          "SPONSORED BRANDS"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 74,
+    "nonempty_responses": 58,
+    "empty_responses": 16,
+    "empty_lists": 14,
+    "null_responses": 2,
+    "row_appearances": 2685,
+    "distinct_invoice_keys": 781,
+    "record_field_count": 14,
+    "currency_symbols": [
+      "$",
+      "CA$",
+      "kr",
+      "€",
+      "￡"
+    ],
+    "nonempty_by_wire_field": {
+      "amount": 2685,
+      "cost_amount": 2685,
+      "country": 2685,
+      "currency_icon": 2685,
+      "from_date": 2685,
+      "invoice_date": 2685,
+      "invoice_id": 2685,
+      "other_allocation_fee": 2685,
+      "payment_method": 2685,
+      "sid": 2685,
+      "status": 2685,
+      "store_name": 2685,
+      "tax_amount": 2685,
+      "to_date": 2685
+    },
+    "historical_sdk_failures": 2
+  },
+  "diagnostics": [],
+  "source_business_attempts": 74,
+  "imported_read_count": 74
+}

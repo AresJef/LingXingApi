@@ -1,0 +1,158 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.CreateProductCode",
+  "source_sha256": "27576d8454e64313edc0a483bb44de9001209d9c383443114a2e1b178d3aa7aa",
+  "checks": {
+    "single_then_bulk": {
+      "status": "proved"
+    },
+    "duplicates_and_validation_preserve_pool": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "repeat_single": "duplicate"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "EAN",
+    "ISBN",
+    "leading-zero-UPC",
+    "JSON-integer-input",
+    "limits",
+    "delete"
+  ],
+  "samples": [
+    {
+      "label": "single",
+      "request": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000008"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductCode[single]",
+      "fixture": "create_product_code-single.json",
+      "sha256": "3d8e172f2ee5159afade83e4cb18b6c7ff3261eaacbde225338814ff342a3320"
+    },
+    {
+      "label": "batch",
+      "request": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000015",
+          "400000000022"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductCode[batch]",
+      "fixture": "create_product_code-batch.json",
+      "sha256": "f0449f9aa754e24317a459c59688769a05a0505f26c1e262740cc86b3737ccc5"
+    },
+    {
+      "label": "duplicate",
+      "request": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000008"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductCode[duplicate]",
+      "fixture": "create_product_code-duplicate.json",
+      "sha256": "de08c7d9339f1bfaedb5c6faea0de2399399213e3013a6ee93ce46f29ae4ad42"
+    },
+    {
+      "label": "invalid-single",
+      "request": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "040000000006TEST"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductCode[invalid-single]",
+      "fixture": "create_product_code-invalid-single.json",
+      "sha256": "5cc25fbd6d2c92bb1d4e290bd50661340557e18f58abd45ff88b61e96e0e4dce"
+    },
+    {
+      "label": "invalid-batch",
+      "request": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "060000000004TEST",
+          "080000000002TEST"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "CreateProductCode[invalid-batch]",
+      "fixture": "create_product_code-invalid-batch.json",
+      "sha256": "5cc25fbd6d2c92bb1d4e290bd50661340557e18f58abd45ff88b61e96e0e4dce"
+    }
+  ],
+  "targets": [
+    {
+      "label": "single",
+      "arguments": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000008"
+        ]
+      }
+    },
+    {
+      "label": "batch",
+      "arguments": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000015",
+          "400000000022"
+        ]
+      }
+    },
+    {
+      "label": "duplicate",
+      "arguments": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "400000000008"
+        ]
+      }
+    },
+    {
+      "label": "invalid-single",
+      "arguments": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "040000000006TEST"
+        ]
+      }
+    },
+    {
+      "label": "invalid-batch",
+      "arguments": {
+        "code_type": "UPC",
+        "commodity_codes": [
+          "060000000004TEST",
+          "080000000002TEST"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 2,
+    "expected_business_rejections": 3,
+    "confirmed_code_count": 3
+  },
+  "diagnostics": [],
+  "source_business_attempts": 13,
+  "imported_read_count": 0
+}

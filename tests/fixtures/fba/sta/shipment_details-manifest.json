@@ -1,0 +1,258 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentDetails",
+  "source_sha256": "4842f59fde4aebae5999618c090a5568e6c446edd1ae9938cf446cf0ebfa3785",
+  "checks": {
+    "known-sta-shipment": {
+      "status": "proved"
+    },
+    "repeat-original-1": {
+      "status": "proved"
+    },
+    "repeat-original-2": {
+      "status": "proved"
+    },
+    "repeat-original-3": {
+      "status": "proved"
+    },
+    "repeat-original-4": {
+      "status": "proved"
+    },
+    "repeat-original-5": {
+      "status": "proved"
+    },
+    "confirmation-a": {
+      "status": "proved"
+    },
+    "original-b-control": {
+      "status": "proved"
+    },
+    "complete_repeat": {
+      "status": "proved"
+    },
+    "confirmation_lookup": {
+      "status": "proved"
+    },
+    "different_shipment_control": {
+      "status": "proved"
+    },
+    "mixed-consistent-a": {
+      "status": "proved"
+    },
+    "mixed-conflict-b-a": {
+      "status": "proved"
+    },
+    "mixed-conflict-a-b": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "known-sta-shipment",
+    "complete_repeats": [
+      "repeat-original-1",
+      "repeat-original-2",
+      "repeat-original-3",
+      "repeat-original-4",
+      "repeat-original-5"
+    ],
+    "confirmation_lookup": "confirmation-a",
+    "different_shipment": "original-b-control"
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-business-requests",
+    "multiple-requested-shipments",
+    "nonempty-tracking-number-list",
+    "nonempty-shipper-contact",
+    "other-accounts-and-statuses"
+  ],
+  "samples": [
+    {
+      "label": "known-sta-shipment",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-known-sta-shipment.json",
+      "sha256": "e26de2e7040c9c9e02fea78769955d0ff6888457b824e6088245300a5f6631c3"
+    },
+    {
+      "label": "repeat-original-1",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-repeat-original-1.json",
+      "sha256": "f62decbecca2e7d2e6424737fef3fe5019cab41c8709b89e0625096364cb56e3"
+    },
+    {
+      "label": "repeat-original-2",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-repeat-original-2.json",
+      "sha256": "5ffcce191920341fb401fcfb651d2ea40adcd0776948a4cc809e4840ef5816da"
+    },
+    {
+      "label": "repeat-original-3",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-repeat-original-3.json",
+      "sha256": "0d66e94356edfa92b012d2a5b2cc1814d7101f06bbc9f1e1151335fd8fc19606"
+    },
+    {
+      "label": "repeat-original-4",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-repeat-original-4.json",
+      "sha256": "7f12e8263ea281cc8a3a631bd9849350d640bff94e35ef138ef6ecafa306435b"
+    },
+    {
+      "label": "repeat-original-5",
+      "request": {
+        "inboundPlanId": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+        "shipmentIds": [
+          "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+        ],
+        "sid": 10069
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-repeat-original-5.json",
+      "sha256": "ac929e8dbd2f77b94a164267c440575a0141aa09f70a050dc675254210a56b76"
+    },
+    {
+      "label": "confirmation-a",
+      "request": {
+        "sid": 10069,
+        "shipmentConfirmationId": "FBA00A0AA01G"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-confirmation-a.json",
+      "sha256": "c23c30b568f790fcf5eabf1e42864703c34984366295b3df9e7681985e68d683"
+    },
+    {
+      "label": "original-b-control",
+      "request": {
+        "sid": 10069,
+        "inboundPlanId": "wfa00000aa-a0a0-0a00-a00a-000000aaa02f",
+        "shipmentIds": [
+          "sh0a00aa00-a000-0a00-00a0-a00a0a00001e"
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "shipment_details-original-b-control.json",
+      "sha256": "a8fab8b7aad29ad1b5936ee9cd77a54bf5ee5dc559ce974892be06a2d675b579"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-sta-shipment",
+      "sid": 10069,
+      "inbound_plan_id": "wf0000a00a-aa0a-00a0-0a00-a00a0a00a008",
+      "shipment_ids": [
+        "sh000000a0-a000-0a00-a000-000aa0aa0ab2"
+      ],
+      "shipment_confirmation_id": "FBA00A0AA01G"
+    },
+    {
+      "label": "original-b-control",
+      "sid": 10069,
+      "inbound_plan_id": "wfa00000aa-a0a0-0a00-a00a-000000aaa02f",
+      "shipment_ids": [
+        "sh0a00aa00-a000-0a00-00a0-a00a0a00001e"
+      ],
+      "shipment_confirmation_id": "FBA00A0AAABA"
+    }
+  ],
+  "coverage": {
+    "successful_responses": 8,
+    "rejected_responses": 3,
+    "shipment_rows": 8,
+    "item_rows": 8,
+    "item_count_values": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "item_count_sum": 8,
+    "item_quantity_sum": 5800,
+    "tracking_rows": 0,
+    "statuses": [
+      "READY_TO_SHIP",
+      "SHIPPED"
+    ],
+    "nonempty_contact_leaves": 0
+  },
+  "diagnostics": [
+    {
+      "label": "mixed-consistent-a",
+      "code": -1,
+      "message": "shipmentConfirmationId与inboundPlanId、货件id不支持同时传入",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "mixed-conflict-b-a",
+      "code": -1,
+      "message": "shipmentConfirmationId与inboundPlanId、货件id不支持同时传入",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "mixed-conflict-a-b",
+      "code": -1,
+      "message": "shipmentConfirmationId与inboundPlanId、货件id不支持同时传入",
+      "data_is_null": true,
+      "errors_is_null": true
+    }
+  ],
+  "source_business_attempts": 11,
+  "imported_read_count": 0
+}

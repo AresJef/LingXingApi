@@ -1,0 +1,152 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.SpuProductDetail",
+  "source_sha256": "9a84545e76e65384f85e503330a811112ade5e61ff42e894bb429bbbb11dd282",
+  "checks": {
+    "wire_and_complete_public_output": {
+      "status": "proved"
+    },
+    "same_spu_on_all_successful_selectors": {
+      "status": "proved"
+    },
+    "selector_case_and_precedence_on_frozen_spu": {
+      "status": "observed"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "multiple-distinct-spus",
+    "two-valid-conflicting-selectors",
+    "nonempty-operator-ids",
+    "nonempty-operator-users",
+    "nonempty-auxiliary-materials",
+    "nonempty-attachments",
+    "nonempty-special-attributes",
+    "nonempty-sku-images"
+  ],
+  "samples": [
+    {
+      "label": "known-id",
+      "request": {
+        "ps_id": 10001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-known-id.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    },
+    {
+      "label": "known-code",
+      "request": {
+        "spu": "SPU0001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-known-code.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    },
+    {
+      "label": "both-match",
+      "request": {
+        "ps_id": 10001,
+        "spu": "SPU0001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-both-match.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    },
+    {
+      "label": "padded-known-code",
+      "request": {
+        "spu": "SPU0001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-padded-known-code.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    },
+    {
+      "label": "code-case",
+      "request": {
+        "spu": "spu0001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-code-case.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    },
+    {
+      "label": "unknown-id-valid-code",
+      "request": {
+        "ps_id": 9223372036854775807,
+        "spu": "SPU0001"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "spu_product_detail-unknown-id-valid-code.json",
+      "sha256": "27afc5b4042d4a7270e5f968836c9fdb02f96ae15064c3912a29716dcc5aa1a0"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-id",
+      "arguments": {
+        "ps_id": 10001
+      }
+    },
+    {
+      "label": "known-code",
+      "arguments": {
+        "spu": "SPU0001"
+      }
+    },
+    {
+      "label": "both-match",
+      "arguments": {
+        "ps_id": 10001,
+        "spu": "SPU0001"
+      }
+    },
+    {
+      "label": "padded-known-code",
+      "arguments": {
+        "spu": "SPU0001"
+      }
+    },
+    {
+      "label": "code-case",
+      "arguments": {
+        "spu": "spu0001"
+      }
+    },
+    {
+      "label": "unknown-id-valid-code",
+      "arguments": {
+        "ps_id": 9223372036854775807,
+        "spu": "SPU0001"
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 6,
+    "distinct_spus": 1,
+    "sku_occurrences": 12,
+    "distinct_skus": 2,
+    "regional_occurrences": 258,
+    "distinct_regions": 43,
+    "skc_occurrences": 6
+  },
+  "diagnostics": [],
+  "source_business_attempts": 10,
+  "imported_read_count": 6
+}

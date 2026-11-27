@@ -1,0 +1,109 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.PlacementOptions",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000267",
+    "responseTime": "2001-05-07T05:15:08.000",
+    "request_id": "00000000000000000000000000000000.0000000000267",
+    "response_time": "2001-05-07T05:15:08.000",
+    "data": {
+      "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "placementOptionList": [
+        {
+          "placementOptionId": "pla000a000-aaa0-0a00-a000-0a0aa0a00002",
+          "placementStatus": "ACCEPTED",
+          "expiration": {
+            "offset": {
+              "totalSeconds": 0,
+              "id": "Z",
+              "rules": {
+                "fixedOffset": true,
+                "transitions": [],
+                "transitionRules": []
+              }
+            },
+            "dayOfYear": 292,
+            "dayOfWeek": "MONDAY",
+            "month": "OCTOBER",
+            "dayOfMonth": 19,
+            "year": 2026,
+            "monthValue": 10,
+            "hour": 3,
+            "minute": 18,
+            "second": 57,
+            "nano": 843000000
+          },
+          "feeCount": 0,
+          "fees": [
+            {
+              "target": "Placement Services",
+              "type": "FEE",
+              "amount": 0,
+              "code": "EUR"
+            }
+          ],
+          "shipmentInformationList": [
+            {
+              "shipmentId": "sh0aa0aa0a-0000-0000-a0a0-00000000a011",
+              "shipmentName": "AAA AAA (00/00/0000 00:00)-AAA4",
+              "address": {
+                "addressLine1": "Aaaa aAaaaaaaaa aaa Aaaaaaa Aaaaaaak",
+                "addressLine2": null,
+                "city": "Aaaaai",
+                "companyName": null,
+                "countryCode": "AD",
+                "name": "AAAA 0A AAA (Aaaaaa, AD)",
+                "postalCode": "00004",
+                "stateOrProvinceCode": "Aaaaa-aa-Aaaaal",
+                "phoneNumber": null,
+                "email": null
+              },
+              "postalCodeMark": null,
+              "wareHouseId": "AAA3",
+              "itemCount": 3,
+              "itemList": [
+                {
+                  "msku": "AA-000-0A0A-HW",
+                  "fnsku": "A000A00AA2",
+                  "asin": "A0AA0AA0U5",
+                  "parentAsin": "A0AA0AA0U5",
+                  "productName": "000-AA-A0AA0AA0B2",
+                  "sku": "AA-000-0A0A-BF",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/000aaa0aaa0a0a0aa00a000000a000ab.jpg",
+                  "title": "Aaaaaaaaa Aaaaaaaaa Aaaaa 000 Aaaaaaaaaaaaáaa aaaa Aaaaaaaaa AA 000, Aaaaa 000 aaa AaaaAaa 0000 0000 0000 0000 0000 Aaaa 0000 0000 0000 0000 (Aaaa, Aaa-Aaaaaa 0-Aabb)",
+                  "quantity": 500
+                },
+                {
+                  "msku": "000-AA-00AA-0A-AA-DT",
+                  "fnsku": "A000AA00AK",
+                  "asin": "A0A0AAAAJR",
+                  "parentAsin": "A0A0AAAAJR",
+                  "productName": "000-AA-A0A0AAAAAN",
+                  "sku": "000-AA-00AA-0A-AA-AQ",
+                  "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AAaAAAa0A._AA27_.jpg",
+                  "title": "00 AA Aaaaaaaaa a'aaaaa Aaaaaaaaaaaa aaaa Aaaaaaaaa AA 00 Aaaa AA aaaa Aaaaa AA 00 aaaa Aaaa 0000 0000 0000 0000 0000 0000 0000 AaaaaaAaa 000 000 0000 0012",
+                  "quantity": 400
+                },
+                {
+                  "msku": "AA-AA00-0C45",
+                  "fnsku": "A000AA0AA1",
+                  "asin": "A0AAAAAAHK",
+                  "parentAsin": "A0AAAAAAHK",
+                  "productName": "000-AA-A0AAAAAAAL",
+                  "sku": "AA-AA00-0A32",
+                  "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/0000a00aaaa0000000000aaaaa000aa2.jpg",
+                  "title": "Aaaaaaaaa 000AA Aaaaaaaaa a'aaaaa Aaaaaaaaaaaaáaa aaaa AA 000 AA Aaaa aaaa AaaaaAaaaa A0000 A0000 AaaaAaa A0000 A0000 A0000 A0000 A0000 A0000 Aaaa 000 000 000 000 Aaaaaaaaaa (0-Aaba)",
+                  "quantity": 200
+                }
+              ],
+              "quantity": 1100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

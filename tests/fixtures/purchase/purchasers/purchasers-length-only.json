@@ -1,0 +1,25 @@
+{
+  "source": "local_raw",
+  "endpoint": "purchase.Purchasers",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": {
+      "total": 3,
+      "list": [
+        {
+          "purchaser_id": 9003,
+          "name": "示例采购方03",
+          "address": "",
+          "contact_phone": "",
+          "contacter": "",
+          "email": ""
+        }
+      ]
+    },
+    "total": 3
+  }
+}

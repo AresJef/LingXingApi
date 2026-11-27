@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.AdsInvoiceDetail",
+  "response": {
+    "code": 0,
+    "message": null,
+    "data": {
+      "amount": 500.04,
+      "address": null,
+      "invoice_id": "4809447DNVX35",
+      "payment_method": "UNIFIED_BILLING",
+      "from_date": "2026-11-05",
+      "to_date": "2026-11-07",
+      "currency_icon": "CA$",
+      "currency_code": "CAD",
+      "invoice_date": "2026-11-07"
+    },
+    "error_details": null,
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "total": 0
+  }
+}

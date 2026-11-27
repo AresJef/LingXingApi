@@ -1,4 +1,7 @@
 """仅 EditExchangeRate 的获准契约；不改变 SDK 或通用业务成功门禁。"""
+
+from __future__ import annotations
+
 from copy import deepcopy
 from pathlib import Path
 
@@ -14,7 +17,7 @@ CONTRACT_NOTICE = (
 )
 
 
-def validate_edit_exchange_rate_response(raw, *, scenario: str) -> ResponseResult:
+def validate_edit_exchange_rate_response(raw: object, *, scenario: str) -> ResponseResult:
     """成功复用通用核验；固定失败保留 code100，直接核对完整原有 Schema。"""
     if scenario not in {"success", "failure"}:
         raise ContractError("input_error", ["EditExchangeRate 必须指定 success 或 failure 场景"])

@@ -1,6 +1,7 @@
 """六个 SP 实体契约的离线边界；合成输入不作为真实采集证据。"""
 from __future__ import annotations
 
+from pydantic import BaseModel
 from copy import deepcopy
 import asyncio
 import ast
@@ -20,7 +21,7 @@ from lingxingapi import errors
 from documentation_contract import validate_documentation, validate_field_examples
 
 
-def synthetic_response(method):
+def synthetic_response(method: str) -> dict[str, object]:
     row={"profile_id":62609628290910,"campaign_id":10001,"ad_group_id":20001,
          "state":"enabled","serving_status":"enabled","creation_date":1,"last_updated_date":2}
     row.update({
@@ -36,7 +37,10 @@ def synthetic_response(method):
 
 
 @pytest.mark.parametrize("endpoint,model",tuple(MODELS.items()))
-def test_nonempty_contract_keeps_full_original_response_and_required_fields(endpoint,model):
+def test_nonempty_contract_keeps_full_original_response_and_required_fields(
+    endpoint: str,
+    model: type[BaseModel],
+) -> None:
     raw=synthetic_response(endpoint.split('.')[1]);before=deepcopy(raw)
     parsed=validate_sp_entity_response(raw,model)
     assert raw==before and parsed.response_count==1 and parsed.total_count==1
@@ -49,7 +53,7 @@ def test_nonempty_contract_keeps_full_original_response_and_required_fields(endp
 
 @pytest.mark.parametrize("extra",["tags","bid_optimization","video_details","other"])
 @pytest.mark.parametrize("endpoint,model",tuple(MODELS.items()))
-def test_no_sp_campaigns_field_exemption_is_applied(endpoint,model,extra):
+def test_no_sp_campaigns_field_exemption_is_applied(endpoint: str,model: type[BaseModel],extra: str) -> None:
     raw=synthetic_response(endpoint.split('.')[1]);raw['data'][0][extra]=[]
     if model is schema.SpProducts and extra=='video_details':
         raw['data'][0][extra]=[{'asset_id':'synthetic','asset_version':'version_v1','headline':'Synthetic',
@@ -59,7 +63,7 @@ def test_no_sp_campaigns_field_exemption_is_applied(endpoint,model,extra):
 
 
 @pytest.mark.parametrize("endpoint,model",tuple(MODELS.items()))
-def test_explicit_empty_case_only_waives_element_coverage(endpoint,model):
+def test_explicit_empty_case_only_waives_element_coverage(endpoint: str,model: type[BaseModel]) -> None:
     raw=synthetic_response(endpoint.split('.')[1]);raw.update(data=[],total=0)
     assert validate_sp_entity_response(raw,model,scenario='empty_expected').response_count==0
     with pytest.raises(ContractError):validate_response(raw,model)
@@ -70,13 +74,17 @@ def test_explicit_empty_case_only_waives_element_coverage(endpoint,model):
         with pytest.raises(ContractError):validate_sp_entity_response(bad,model,scenario='empty_expected')
 
 
-def test_unregistered_schema_is_rejected():
+def test_unregistered_schema_is_rejected() -> None:
     with pytest.raises(ContractError):validate_sp_entity_response({},schema.SpCampaigns)
 
 
 @pytest.mark.parametrize('method,key', [('SpNegativeKeywords','negative_type'),('SpNegativeTargets','negative_match_type')])
 @pytest.mark.parametrize('invalid',[None,False,0,[],{},'other','negativeExact'])
-def test_negative_branch_exemption_keeps_missing_invalid_and_independent_semantics_strict(method,key,invalid):
+def test_negative_branch_exemption_keeps_missing_invalid_and_independent_semantics_strict(
+    method: str,
+    key: str,
+    invalid: bool | dict[str, object] | int | list[object] | str | None,
+) -> None:
     raw=synthetic_response(method);before=deepcopy(raw);model=MODELS['ads.'+method]
     parsed=validate_sp_entity_response(raw,model)
     assert raw==before and key not in parsed.data[0].model_dump()
@@ -86,7 +94,11 @@ def test_negative_branch_exemption_keeps_missing_invalid_and_independent_semanti
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
 @pytest.mark.parametrize("campaign,expected",[(None,None),(0,0),(123,123),("123",123),(123.0,123),(True,1)])
-def test_negative_campaign_id_correct_name_preserves_parameter_rules(method,campaign,expected):
+def test_negative_campaign_id_correct_name_preserves_parameter_rules(
+    method: str,
+    campaign: bool | float | int | str | None,
+    expected: int | None,
+) -> None:
     target_type='keyword' if method=='SpNegativeKeywords' else 'target'
     signed=AsyncMock(return_value=synthetic_response(method))
     asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,62609628290910,campaign_id=campaign))
@@ -96,7 +108,7 @@ def test_negative_campaign_id_correct_name_preserves_parameter_rules(method,camp
 
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
-def test_negative_campaign_old_spelling_is_rejected_without_request(method):
+def test_negative_campaign_old_spelling_is_rejected_without_request(method: str) -> None:
     signed=AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,62609628290910,champaign_id=123))
@@ -105,7 +117,10 @@ def test_negative_campaign_old_spelling_is_rejected_without_request(method):
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
 @pytest.mark.parametrize("campaign",[-1,1.5,"bad",[],{}])
-def test_negative_campaign_invalid_values_fail_before_request(method,campaign):
+def test_negative_campaign_invalid_values_fail_before_request(
+    method: str,
+    campaign: dict[str, object] | float | int | list[object] | str,
+) -> None:
     signed=AsyncMock()
     with pytest.raises(errors.InvalidParametersError):
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,62609628290910,campaign_id=campaign))
@@ -114,7 +129,11 @@ def test_negative_campaign_invalid_values_fail_before_request(method,campaign):
 
 @pytest.mark.parametrize("method",[endpoint.split('.')[1] for endpoint in MODELS])
 @pytest.mark.parametrize("identifiers,expected",[({'sid':1,'profile_id':None},{'sid':1}),({'sid':None,'profile_id':2},{'profile_id':2}),({'sid':0,'profile_id':2},{'sid':0,'profile_id':2})])
-def test_six_sdk_methods_exact_identifiers_pagination_and_optional_key_omission(method,identifiers,expected):
+def test_six_sdk_methods_exact_identifiers_pagination_and_optional_key_omission(
+    method: str,
+    identifiers: dict[str, int | None],
+    expected: dict[str, int],
+) -> None:
     signed=AsyncMock(return_value=synthetic_response(method))
     extra={'next_token':' cursor ','offset':'2','length':0}
     if 'Negative' not in method:extra['state']=' enabled '
@@ -128,7 +147,7 @@ def test_six_sdk_methods_exact_identifiers_pagination_and_optional_key_omission(
 
 @pytest.mark.parametrize("method",[endpoint.split('.')[1] for endpoint in MODELS])
 @pytest.mark.parametrize("unexpected",['match_type','ad_group_id','target_type'])
-def test_unexposed_entity_filters_are_rejected_without_network(method,unexpected):
+def test_unexposed_entity_filters_are_rejected_without_network(method: str,unexpected: str) -> None:
     signed=AsyncMock()
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,2,**{unexpected:'synthetic'}))
@@ -136,7 +155,7 @@ def test_unexposed_entity_filters_are_rejected_without_network(method,unexpected
 
 
 @pytest.mark.parametrize("method",[endpoint.split('.')[1] for endpoint in MODELS])
-def test_six_sdk_methods_omit_none_options_and_reject_missing_both_identifiers(method):
+def test_six_sdk_methods_omit_none_options_and_reject_missing_both_identifiers(method: str) -> None:
     signed=AsyncMock(return_value=synthetic_response(method))
     asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,2))
     expected={'profile_id':2}
@@ -149,19 +168,19 @@ def test_six_sdk_methods_omit_none_options_and_reject_missing_both_identifiers(m
 
 
 @pytest.mark.parametrize("method",['SpAdGroups','SpProducts','SpKeywords','SpTargets'])
-def test_standard_entities_do_not_expose_campaign_filter(method):
+def test_standard_entities_do_not_expose_campaign_filter(method: str) -> None:
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=AsyncMock()),None,2,campaign_id=1))
 
 
 @pytest.mark.parametrize("method",['SpNegativeKeywords','SpNegativeTargets'])
-def test_negative_entities_do_not_expose_state_filter(method):
+def test_negative_entities_do_not_expose_state_filter(method: str) -> None:
     with pytest.raises(TypeError):
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=AsyncMock()),None,2,state='enabled'))
 
 
 @pytest.mark.parametrize("method,prefix",[("SpAdGroups","sp_ad_groups"),("SpProducts","sp_products"),("SpKeywords","sp_keywords"),("SpTargets","sp_targets"),("SpNegativeKeywords","sp_negative_keywords"),("SpNegativeTargets","sp_negative_targets")])
-def test_real_completed_entity_fixtures_keep_full_data_relations(method,prefix):
+def test_real_completed_entity_fixtures_keep_full_data_relations(method: str,prefix: str) -> None:
     from sample_collection import load_collection,same_data
     manifest,records,responses=load_collection(Path(__file__).with_name('fixtures')/'ads/basic/sp'/f'{prefix}-manifest.json','ads.'+method)
     assert manifest['planned_requests']==(11 if 'Negative' in method else 14) and manifest['not_run']==[]
@@ -187,7 +206,11 @@ def test_real_completed_entity_fixtures_keep_full_data_relations(method,prefix):
 
 
 @pytest.mark.parametrize("method,prefix,row_model",[("SpAdGroups","sp_ad_groups",schema.SpAdGroup),("SpProducts","sp_products",schema.SpProduct),("SpKeywords","sp_keywords",schema.SpKeyword),("SpTargets","sp_targets",schema.SpTarget),("SpNegativeKeywords","sp_negative_keywords",schema.SpNegativeKeyword),("SpNegativeTargets","sp_negative_targets",schema.SpNegativeTarget)])
-def test_completed_entity_public_documentation_and_current_fixture_have_separate_contracts(method,prefix,row_model):
+def test_completed_entity_public_documentation_and_current_fixture_have_separate_contracts(
+    method: str,
+    prefix: str,
+    row_model: type[BaseModel],
+) -> None:
     path=Path(__file__).with_name('fixtures')/'ads/basic/sp'/f'{prefix}-account-A-profile-only.json'
     wrapper=json.loads(path.read_bytes());parsed=validate_sp_entity_response(wrapper['response'],MODELS['ads.'+method])
     assert wrapper['source']=='local_raw' and wrapper['endpoint']=='ads.'+method
@@ -205,8 +228,12 @@ def test_completed_entity_public_documentation_and_current_fixture_have_separate
     assert ast.unparse(call.func)=='client.ads.'+method
     args={item.arg:ast.literal_eval(item.value) for item in call.keywords}
     shown = validate_documentation(getattr(AdsAPI,method), MODELS['ads.'+method])
-    assert args=={'profile_id':shown['data'][0]['profile_id'],'offset':0,'length':2}
-    assert all(row['profile_id']==args['profile_id'] for row in shown['data'] if row is not Ellipsis)
+    if method in {"SpNegativeKeywords", "SpNegativeTargets"}:
+        assert set(args) == {"profile_id", "campaign_id", "offset", "length"}
+        assert isinstance(args["campaign_id"], int) and args["campaign_id"] > 0
+    else:
+        assert args == {"profile_id": shown["data"][0]["profile_id"], "offset": 0, "length": 2}
+        assert all(row["profile_id"] == args["profile_id"] for row in shown["data"] if row is not Ellipsis)
     if method == 'SpProducts':
         assert shown['data'][0]['video_details'] and shown['data'][0]['video_details'][0]['asset_id']
     signed=AsyncMock(return_value=wrapper['response'])

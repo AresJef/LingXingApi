@@ -1,0 +1,782 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.EditAuxiliaryMaterial",
+  "source_sha256": "b9ac8afa872a9d1d5c37fc442b8b9ceacc621e2eb581d940e0192b779ba0e9ed",
+  "checks": {
+    "write_id_matches_readback": {
+      "status": "proved"
+    },
+    "rejected_writes_create_no_aux": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "same_title_distinct_sku": [
+      "A-create-full",
+      "C-minimal-same-name"
+    ]
+  },
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "mapped-external-supplier-id",
+    "accepted-nonempty-procurement-urls",
+    "official-id-only-success",
+    "deletion"
+  ],
+  "samples": [
+    {
+      "label": "A-create-full",
+      "request": {
+        "cg_price": 5.4,
+        "cg_product_height": 4.3,
+        "cg_product_length": 2.1,
+        "cg_product_net_weight": 12.5,
+        "cg_product_width": 3.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注01",
+        "sku": "AUX-EDIT-A"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-create-full]",
+      "fixture": "edit_auxiliary_material-A-create-full.json",
+      "sha256": "040f83f0039733d0303febafdee0c4a91dfef3fc61c8fc243d065ac3542db11f"
+    },
+    {
+      "label": "A-omit-optionals",
+      "request": {
+        "product_name": "示例辅料01",
+        "sku": "AUX-EDIT-A"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-omit-optionals]",
+      "fixture": "edit_auxiliary_material-A-omit-optionals.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "A-restore-nonzero",
+      "request": {
+        "cg_price": 5.4,
+        "cg_product_height": 4.3,
+        "cg_product_length": 2.1,
+        "cg_product_net_weight": 12.5,
+        "cg_product_width": 3.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注01",
+        "sku": "AUX-EDIT-A"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-restore-nonzero]",
+      "fixture": "edit_auxiliary_material-A-restore-nonzero.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "A-explicit-zero-empty",
+      "request": {
+        "cg_price": 0.0,
+        "cg_product_height": 0.0,
+        "cg_product_length": 0.0,
+        "cg_product_net_weight": 0.0,
+        "cg_product_width": 0.0,
+        "product_name": "示例辅料01",
+        "remark": "",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-explicit-zero-empty]",
+      "fixture": "edit_auxiliary_material-A-explicit-zero-empty.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "B-create-full-quote",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.125
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ],
+            "supplier_product_url": [
+              "https://example.invalid/sdk-aux-a",
+              "https://example.invalid/sdk-aux-b"
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-create-full-quote]",
+      "fixture": "edit_auxiliary_material-B-create-full-quote.json",
+      "sha256": "0c35ddc4b2613e1c9a54630144238d4f8f41b5971b7d3c0269c6ea0508daaa73"
+    },
+    {
+      "label": "B-create-without-product-urls",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.125
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-create-without-product-urls]",
+      "fixture": "edit_auxiliary_material-B-create-without-product-urls.json",
+      "sha256": "5e538939471c956ee1e0ec479c8d59fc5c749873698a0a9226cbc34063b5aa95"
+    },
+    {
+      "label": "B-create-tax-two-decimals-no-urls",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.12
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-create-tax-two-decimals-no-urls]",
+      "fixture": "edit_auxiliary_material-B-create-tax-two-decimals-no-urls.json",
+      "sha256": "30c468fbc6f554f84ad7ef8dd787197d1cfca3363da48a2837ae237d858e2b3e"
+    },
+    {
+      "label": "B-nested-omit-url-note-tax",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-nested-omit-url-note-tax]",
+      "fixture": "edit_auxiliary_material-B-nested-omit-url-note-tax.json",
+      "sha256": "d3d3cccc80d4715b5ef0e9ffefe486187f6dd62623b1bc146a66fafe97f109a5"
+    },
+    {
+      "label": "B-omit-all-quotes",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-omit-all-quotes]",
+      "fixture": "edit_auxiliary_material-B-omit-all-quotes.json",
+      "sha256": "d3d3cccc80d4715b5ef0e9ffefe486187f6dd62623b1bc146a66fafe97f109a5"
+    },
+    {
+      "label": "B-restore-known-quote",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.12
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-restore-known-quote]",
+      "fixture": "edit_auxiliary_material-B-restore-known-quote.json",
+      "sha256": "d3d3cccc80d4715b5ef0e9ffefe486187f6dd62623b1bc146a66fafe97f109a5"
+    },
+    {
+      "label": "B-explicit-clear-quotes",
+      "request": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[B-explicit-clear-quotes]",
+      "fixture": "edit_auxiliary_material-B-explicit-clear-quotes.json",
+      "sha256": "d3d3cccc80d4715b5ef0e9ffefe486187f6dd62623b1bc146a66fafe97f109a5"
+    },
+    {
+      "label": "A-positive-edit",
+      "request": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-positive-edit]",
+      "fixture": "edit_auxiliary_material-A-positive-edit.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "A-raw-one-duty",
+      "request": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-raw-one-duty]",
+      "fixture": "edit_auxiliary_material-A-raw-one-duty.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "A-public-omits-duty",
+      "request": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-public-omits-duty]",
+      "fixture": "edit_auxiliary_material-A-public-omits-duty.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    },
+    {
+      "label": "C-minimal-same-name",
+      "request": {
+        "product_name": "示例辅料01",
+        "sku": "AUX-EDIT-C"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[C-minimal-same-name]",
+      "fixture": "edit_auxiliary_material-C-minimal-same-name.json",
+      "sha256": "a6be88f11904a82afb5c77d1e957adb3b5131ab0cdb6be4f6952c85de71d2be1"
+    },
+    {
+      "label": "A-raw-clear-duty",
+      "request": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_duty_uids": [],
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "EditAuxiliaryMaterial[A-raw-clear-duty]",
+      "fixture": "edit_auxiliary_material-A-raw-clear-duty.json",
+      "sha256": "51fe9d025e7f4eae311fa3843cc82416251adc99c6a9297fe618ff7f379aa2c5"
+    }
+  ],
+  "targets": [
+    {
+      "label": "A-create-full",
+      "arguments": {
+        "cg_price": 5.4,
+        "cg_product_height": 4.3,
+        "cg_product_length": 2.1,
+        "cg_product_net_weight": 12.5,
+        "cg_product_width": 3.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注01",
+        "sku": "AUX-EDIT-A"
+      }
+    },
+    {
+      "label": "A-omit-optionals",
+      "arguments": {
+        "product_name": "示例辅料01",
+        "sku": "AUX-EDIT-A"
+      }
+    },
+    {
+      "label": "A-restore-nonzero",
+      "arguments": {
+        "cg_price": 5.4,
+        "cg_product_height": 4.3,
+        "cg_product_length": 2.1,
+        "cg_product_net_weight": 12.5,
+        "cg_product_width": 3.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注01",
+        "sku": "AUX-EDIT-A"
+      }
+    },
+    {
+      "label": "A-explicit-zero-empty",
+      "arguments": {
+        "cg_price": 0.0,
+        "cg_product_height": 0.0,
+        "cg_product_length": 0.0,
+        "cg_product_net_weight": 0.0,
+        "cg_product_width": 0.0,
+        "product_name": "示例辅料01",
+        "remark": "",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      }
+    },
+    {
+      "label": "B-create-full-quote",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.125
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ],
+            "supplier_product_url": [
+              "https://example.invalid/sdk-aux-a",
+              "https://example.invalid/sdk-aux-b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "B-create-without-product-urls",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.125
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "B-create-tax-two-decimals-no-urls",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.12
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "B-nested-omit-url-note-tax",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "B-omit-all-quotes",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B"
+      }
+    },
+    {
+      "label": "B-restore-known-quote",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": [
+          {
+            "erp_supplier_id": 8701,
+            "is_primary": 1,
+            "quote_remark": "示例报价备注01",
+            "quotes": [
+              {
+                "currency": "CNY",
+                "is_tax": 1,
+                "step_prices": [
+                  {
+                    "moq": 1,
+                    "price_with_tax": 1.23
+                  },
+                  {
+                    "moq": 10,
+                    "price_with_tax": 0.97
+                  }
+                ],
+                "tax_rate": 5.12
+              },
+              {
+                "currency": "USD",
+                "is_tax": 0,
+                "step_prices": [
+                  {
+                    "moq": 2,
+                    "price_with_tax": 2.7
+                  }
+                ],
+                "tax_rate": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "B-explicit-clear-quotes",
+      "arguments": {
+        "product_name": "示例辅料02",
+        "sku": "AUX-EDIT-B",
+        "supplier_quote": []
+      }
+    },
+    {
+      "label": "A-positive-edit",
+      "arguments": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      }
+    },
+    {
+      "label": "A-raw-one-duty",
+      "arguments": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_duty_uids": [
+          87020001
+        ],
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      }
+    },
+    {
+      "label": "A-public-omits-duty",
+      "arguments": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      }
+    },
+    {
+      "label": "C-minimal-same-name",
+      "arguments": {
+        "product_name": "示例辅料01",
+        "sku": "AUX-EDIT-C"
+      }
+    },
+    {
+      "label": "A-raw-clear-duty",
+      "arguments": {
+        "cg_price": 9.6,
+        "cg_product_height": 8.3,
+        "cg_product_length": 6.1,
+        "cg_product_net_weight": 21.75,
+        "cg_product_width": 7.2,
+        "product_duty_uids": [],
+        "product_name": "示例辅料01",
+        "remark": "示例备注02",
+        "sku": "AUX-EDIT-A",
+        "supplier_quote": []
+      }
+    }
+  ],
+  "coverage": {
+    "successes": 14,
+    "expected_business_rejections": 2,
+    "unique_auxiliaries": 3
+  },
+  "diagnostics": [],
+  "source_business_attempts": 48,
+  "imported_read_count": 0
+}

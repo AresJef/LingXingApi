@@ -1,0 +1,113 @@
+{
+  "output": {
+    "code": 1,
+    "message": "操作成功",
+    "errors": [],
+    "request_id": "0aaa00aa-0aa0-0a0a-00a0-aa00a000000a.0000000000001",
+    "response_time": "2026-11-09 19:42:30",
+    "response_count": 1,
+    "total_count": 1,
+    "data": [
+      {
+        "uid_md5": "a0a0000a000a00aa0a000aa0000a0aa1",
+        "uid_idx": 0,
+        "seller_id": "AAAAA0AAAAAA1",
+        "country_code": "ES",
+        "asin": "A0AAAAA0AH",
+        "msku": "000-AA-AA000 000-0A0A-AB",
+        "fnsku": "A0000AA0AE",
+        "title": "Aaaaaaaaa 000 000 Aaa Aaaaaaaaaa, AA-000 AA AA-000 AA Aaaaaaaaaaa aaa Aaaaa 000 000 Aaa Aaaaaaaaaa Aaaaaaaa aaa AAAAA AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000a AA0000b",
+        "disposition_code": "01",
+        "disposition": "SELLABLE",
+        "opening_balance": 224,
+        "received_qty": 0,
+        "customer_shipment_qty": -57,
+        "customer_returned_qty": 0,
+        "seller_removal_qty": 0,
+        "transfer_net_qty": -13,
+        "transfer_in_transit_qty": 0,
+        "lost_qty": 0,
+        "found_qty": 0,
+        "damaged_qty": 0,
+        "disposed_qty": 0,
+        "other_event_qty": 0,
+        "unknown_event_qty": 0,
+        "closing_balance": 154,
+        "summary_date": "2026-10-01"
+      }
+    ]
+  },
+  "parameter_examples": {
+    "offset": 0,
+    "length": 1000,
+    "seller_ids": [
+      "AA0AAA0AAAA0B"
+    ],
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31",
+    "asins": [
+      "A00A0A0AAB"
+    ],
+    "mskus": [
+      "AA-000AA 000AB"
+    ],
+    "fnskus": [
+      "A00000AAA1"
+    ],
+    "country_codes": [
+      "FR"
+    ],
+    "event_types": [
+      "06"
+    ],
+    "reference_id": null,
+    "disposition": "01",
+    "query_dimension": 1
+  },
+  "arguments": {
+    "seller_ids": [
+      "AAAAA0AAAAAA1"
+    ],
+    "query_dimension": 1,
+    "start_date": "2026-10",
+    "end_date": "2026-10",
+    "asins": [
+      "A0AAAAA0AH"
+    ],
+    "mskus": [
+      "000-AA-AA000 000-0A0A-AB"
+    ],
+    "fnskus": [
+      "A0000AA0AE"
+    ],
+    "country_codes": [
+      "ES"
+    ],
+    "disposition": "01",
+    "offset": 0,
+    "length": 1000
+  },
+  "wire": {
+    "asins": [
+      "A0AAAAA0AH"
+    ],
+    "disposition": "01",
+    "endDate": "2026-10",
+    "fnskus": [
+      "A0000AA0AE"
+    ],
+    "length": 1000,
+    "locations": [
+      "ES"
+    ],
+    "mskus": [
+      "000-AA-AA000 000-0A0A-AB"
+    ],
+    "offset": 0,
+    "queryType": 1,
+    "sellerIds": [
+      "AAAAA0AAAAAA1"
+    ],
+    "startDate": "2026-10"
+  }
+}

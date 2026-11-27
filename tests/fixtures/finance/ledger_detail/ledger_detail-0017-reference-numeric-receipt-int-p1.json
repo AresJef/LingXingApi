@@ -1,0 +1,43 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerDetail",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [
+        {
+          "sellerId": "AA0AAAAA0A0AB",
+          "date": "2026-10-30",
+          "fnsku": "A000AAAAAT",
+          "asin": "A0AAA0AA0B",
+          "msku": "000-AA-000-0N",
+          "title": "Aaaaaaaaa 000AA Aaa Aaaaaaaaaa Aaaaa - 0A 000+ Aaaaa, Aaaaaaaaaaa aaa AA 000 Aaaaa Aaa Aaaaaaaaaa Aaaaaaaa, Aaaaaaa Aaa 000 aaa AA AaaaAaa 0000a 0000a 0000a 0000 0000a Aaaa 0000 0000 Aaaa 0000 0000b",
+          "eventType": "04",
+          "eventTypeDesc": "Receipts",
+          "referenceId": "239240581044885",
+          "quantity": 5,
+          "fulfillmentCenter": "PRG2",
+          "disposition": "01",
+          "dispositionDesc": "SELLABLE",
+          "reason": "",
+          "location": "CZ",
+          "uniqueMd5Idx": "0",
+          "uniqueMd5": "a0000a0a0a0aaa00aa00a0000000000b"
+        }
+      ],
+      "total": 1,
+      "size": 1000,
+      "current": 1,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 1
+    },
+    "traceId": "00000000-0000-0000-0000-000000000000.0000000000017",
+    "success": true
+  }
+}

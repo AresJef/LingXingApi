@@ -1,0 +1,53 @@
+{
+  "source": "local_raw",
+  "endpoint": "source.FbaOrders",
+  "response": {
+    "code": 0,
+    "data": [
+      {
+        "sku": "000-0-AAA-AA-000AA-0A-BN",
+        "currency": "CAD",
+        "carrier": "AMZN_CA",
+        "amazon_order_id": "000-0000000-0000040",
+        "shipment_id": "AA0AAAABm",
+        "shipment_item_id": "AaaaAA000A01N",
+        "amazon_order_item_id": "000000000000040",
+        "purchase_date": "2026-11-15T05:22:35+00:00",
+        "payments_date": "2026-11-15T13:27:40+00:00",
+        "shipment_date": "2026-11-15T12:48:30+00:00",
+        "reporting_date": "2026-11-15T13:48:35+00:00",
+        "estimated_arrival_date": "2026-11-16T04:00:00+00:00",
+        "product_name": "示例亚马逊商品 2",
+        "quantity_shipped": 1,
+        "item_price": "29.98",
+        "item_tax": "3.60",
+        "shipping_price": "0.00",
+        "shipping_tax": "0.00",
+        "gift_wrap_price": "0.00",
+        "gift_wrap_tax": "0.00",
+        "ship_service_level": "Expedited",
+        "item_promotion_discount": "0.00",
+        "ship_promotion_discount": "0.00",
+        "tracking_number": "AAA000000000040",
+        "fulfillment_channel": "AFN",
+        "points_granted": "",
+        "hide_time": "2001-01-01 00:00:03",
+        "buyer_email": "",
+        "buyer_name": "",
+        "buyer_phone_number": "",
+        "recipient_name": "",
+        "ship_address_1": "",
+        "ship_city": "",
+        "ship_state": "",
+        "ship_postal_code": "",
+        "ship_country": "CA",
+        "ship_phone_number": ""
+      }
+    ],
+    "total": 1,
+    "message": "操作成功",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "error_details": []
+  }
+}

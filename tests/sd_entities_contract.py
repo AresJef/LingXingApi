@@ -1,6 +1,7 @@
 """SD基础数据严格契约；仅明确空结果豁免根data的元素覆盖。"""
 from __future__ import annotations
 
+from response_contract import _Model
 from copy import deepcopy
 from pydantic import ValidationError
 from lingxingapi.ads import schema
@@ -10,7 +11,7 @@ MODELS = {'ads.' + name: getattr(schema, name) for name in (
     'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets')}
 
 
-def validate_sd_entity_response(raw, model, *, scenario: str | None = None):
+def validate_sd_entity_response(raw: object, model: type[_Model], *, scenario: str | None = None) -> _Model:
     """核对原文、解析值及默认序列化结果，不静默丢弃未知字段。"""
     if model not in MODELS.values():
         raise ContractError('input_error', ['未登记的SD基础Schema'])
@@ -19,6 +20,7 @@ def validate_sd_entity_response(raw, model, *, scenario: str | None = None):
         for row in raw['data']:
             if type(row) is dict:
                 row.pop('tags', None)  # 仅获准的活动检查视图；raw/pass完整原文不变。
+                row.setdefault('bidding', None)  # 旧原文的可省略字段只补核验视图。
     if scenario != 'empty_expected':
         return validate_response(raw, model)
     if not (type(raw) is dict and type(raw.get('code')) is int and raw['code'] == 0

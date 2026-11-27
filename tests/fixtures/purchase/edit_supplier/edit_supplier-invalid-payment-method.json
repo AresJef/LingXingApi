@@ -1,0 +1,13 @@
+{
+  "source": "local_raw",
+  "endpoint": "purchase.EditSupplier",
+  "response": {
+    "code": 500,
+    "message": "内部错误",
+    "error_details": "错误：支付方式不存在 [请求码:000000]",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [],
+    "total": 0
+  }
+}

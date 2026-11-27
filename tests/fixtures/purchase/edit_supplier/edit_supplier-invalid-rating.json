@@ -1,0 +1,13 @@
+{
+  "source": "local_raw",
+  "endpoint": "purchase.EditSupplier",
+  "response": {
+    "code": 500,
+    "message": "内部错误",
+    "error_details": "level的取值必须包含在[1, 2, 3, 4, 5]里面, 字段说明1:★, 2:★★, 3:★★★, 4:★★★★, 5:★★★★★",
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": null,
+    "total": 0
+  }
+}

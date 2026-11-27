@@ -1,0 +1,494 @@
+{
+  "source": "local_raw",
+  "endpoint": "product.Products",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "id": 10001,
+        "cid": 0,
+        "bid": 10001,
+        "sku": "LOCAL0001",
+        "sku_identifier": "",
+        "product_name": "示例商品",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "77.4000",
+        "status": 0,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1721317407,
+        "update_time": 1779439379,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "品牌名称",
+        "category_name": "",
+        "status_text": "停售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-001",
+            "aux_name": "示例辅料"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        },
+        "br_invoice_list": [
+          {
+            "pbi_id": 10001,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10001,
+            "is_br_default": 1,
+            "br_account_id": "1",
+            "br_company_name": "示例",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-04-13 14:51:55",
+            "gmt_create": "2026-04-13 14:51:55",
+            "v_uuid": "00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "custom_fields": [],
+        "global_tags": []
+      },
+      {
+        "id": 10001,
+        "cid": 0,
+        "bid": 10001,
+        "sku": "LOCAL0001",
+        "sku_identifier": "",
+        "product_name": "示例商品",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "66.1600",
+        "status": 0,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1721317407,
+        "update_time": 1779439378,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "品牌名称",
+        "category_name": "",
+        "status_text": "停售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-001",
+            "aux_name": "示例辅料"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        },
+        "br_invoice_list": [
+          {
+            "pbi_id": 10001,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10001,
+            "is_br_default": 1,
+            "br_account_id": "1",
+            "br_company_name": "示例",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-04-13 14:44:01",
+            "gmt_create": "2026-04-13 14:44:01",
+            "v_uuid": "00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "custom_fields": [],
+        "global_tags": []
+      },
+      {
+        "id": 10001,
+        "cid": 0,
+        "bid": 10001,
+        "sku": "LOCAL0001",
+        "sku_identifier": "",
+        "product_name": "示例商品",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "154.8000",
+        "status": 0,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1721317407,
+        "update_time": 1779439379,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "品牌名称",
+        "category_name": "",
+        "status_text": "停售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 2,
+            "aux_sku": "AUX-001",
+            "aux_name": "示例辅料"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        },
+        "br_invoice_list": [
+          {
+            "pbi_id": 10001,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10001,
+            "is_br_default": 1,
+            "br_account_id": "1",
+            "br_company_name": "示例",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-04-13 14:52:23",
+            "gmt_create": "2026-04-13 14:52:23",
+            "v_uuid": "00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "custom_fields": [],
+        "global_tags": []
+      },
+      {
+        "id": 10001,
+        "cid": 0,
+        "bid": 10001,
+        "sku": "LOCAL0001",
+        "sku_identifier": "",
+        "product_name": "示例商品",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "77.4000",
+        "status": 0,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1721317407,
+        "update_time": 1779439379,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "品牌名称",
+        "category_name": "",
+        "status_text": "停售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-001",
+            "aux_name": "示例辅料"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        },
+        "br_invoice_list": [
+          {
+            "pbi_id": 10001,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10001,
+            "is_br_default": 1,
+            "br_account_id": "1",
+            "br_company_name": "示例",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-04-13 14:52:47",
+            "gmt_create": "2026-04-13 14:52:47",
+            "v_uuid": "00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "custom_fields": [],
+        "global_tags": []
+      },
+      {
+        "id": 10001,
+        "cid": 0,
+        "bid": 10001,
+        "sku": "LOCAL0001",
+        "sku_identifier": "",
+        "product_name": "示例商品",
+        "pic_url": "",
+        "cg_delivery": 0,
+        "cg_transport_costs": "0.00",
+        "purchase_remark": "",
+        "product_remark": "",
+        "purchase_1688_remark": "",
+        "cg_price": "66.9500",
+        "status": 1,
+        "open_status": 1,
+        "is_combo": 0,
+        "create_time": 1721317407,
+        "update_time": 1779439382,
+        "product_developer_uid": 0,
+        "cg_opt_uid": 0,
+        "cg_opt_username": "",
+        "spu": "",
+        "ps_id": 0,
+        "attribute": [],
+        "brand_name": "品牌名称",
+        "category_name": "",
+        "status_text": "在售",
+        "product_developer": "",
+        "supplier_quote": [],
+        "aux_relation_list": [
+          {
+            "sku_qty": 1,
+            "aux_qty": 1,
+            "aux_sku": "AUX-001",
+            "aux_name": "示例辅料"
+          }
+        ],
+        "new_qc_standard": {
+          "qc_method": 1,
+          "qc_method_text": "抽检",
+          "pqt_id": "",
+          "system_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          },
+          "custom_qc_template": {
+            "pqt_id": "",
+            "name": "",
+            "qc_image": [],
+            "template_item": [
+              {
+                "pqti_id": "",
+                "qc_item": "",
+                "sort": "",
+                "qc_content": [],
+                "create_time": ""
+              }
+            ]
+          }
+        },
+        "br_invoice_list": [
+          {
+            "pbi_id": 10001,
+            "vid": 10001,
+            "zid": 10001,
+            "company_id": 10001,
+            "product_id": 10001,
+            "is_br_default": 1,
+            "br_account_id": "1",
+            "br_company_name": "示例",
+            "br_cnpj_sn": "",
+            "br_ncm_sn": "",
+            "br_cfop": "",
+            "br_unit": "",
+            "br_origin_area": 0,
+            "is_tax_default": 1,
+            "br_tax_sn": "",
+            "gmt_modified": "2026-04-13 14:44:29",
+            "gmt_create": "2026-04-13 14:44:29",
+            "v_uuid": "00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "custom_fields": [],
+        "global_tags": []
+      }
+    ],
+    "total": 5849
+  }
+}

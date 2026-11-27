@@ -1,0 +1,1780 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementLskus",
+  "source_sha256": "008d1499ad32eadf6574322848288211fceab52434f179d5bf6a5a0d82509d58",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "cross-record-identity-and-substring-search-preservation-in-public-fixtures"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-baseline.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "lsku-discovery-offset1000",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 1000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-lsku-discovery-offset1000.json",
+      "sha256": "6c91e04e9838f533676346f7812ae5195f318fb2943815828ca773f594d6dbcc"
+    },
+    {
+      "label": "defaults",
+      "request": {
+        "endDate": "2026-10-31",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-defaults.json",
+      "sha256": "d627940d7c2bb463148e63d0a28a34e4693735369a547580247604b3aaf5f55f"
+    },
+    {
+      "label": "all-explicit",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "monthlyQuery": 0,
+        "offset": 0,
+        "orderStatus": "Disbursed",
+        "startDate": "2026-10-01",
+        "summaryEnabled": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-all-explicit.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "page0",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-page0.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "page-offset1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-page-offset1.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "page-offset5",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-page-offset5.json",
+      "sha256": "a226e59e4d4ec191f7bb68ec7332283263e0864896b1db34dd55e6107ad6e854"
+    },
+    {
+      "label": "page0-repeat",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-page0-repeat.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "length1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-length1.json",
+      "sha256": "898ce8a3c9cac709b6e5492970daeafafd97e94e7fefdf306085ce429f5266a4"
+    },
+    {
+      "label": "length20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-length20.json",
+      "sha256": "91e8f9740c63642e04c39b702e68ddd5f0d8cd182015e19f3669c43186c309ff"
+    },
+    {
+      "label": "length0",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-length0.json",
+      "sha256": "9bfd550831e9d048774725b06d15894cdf975f5fe61349025c520cbe50a101a7"
+    },
+    {
+      "label": "far-page",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 10000000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-far-page.json",
+      "sha256": "671733116de885d199553bcb43c851f4c0e3e5ef1ab0e0f69cb246ca69407596"
+    },
+    {
+      "label": "day-single",
+      "request": {
+        "endDate": "2026-10-20",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-day-single.json",
+      "sha256": "59f99a577fc00603d13bbe55dc13af4a77de9613194c7ec806e1d4598c30079d"
+    },
+    {
+      "label": "day-two",
+      "request": {
+        "endDate": "2026-10-21",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-day-two.json",
+      "sha256": "3a48dfc0817d99782be13073fe453e5861058562b6c8f44f7117101cc91dbb3c"
+    },
+    {
+      "label": "day-span31",
+      "request": {
+        "endDate": "2026-11-01",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-day-span31.json",
+      "sha256": "f81915b97882fa5946d36e881bcf13956d6faed08f12b2b97e9febef5a30dfb5"
+    },
+    {
+      "label": "day-leap",
+      "request": {
+        "endDate": "2024-02-29",
+        "length": 5,
+        "startDate": "2024-02-29"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-day-leap.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "day-future",
+      "request": {
+        "endDate": "2027-01-02",
+        "length": 5,
+        "startDate": "2027-01-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-day-future.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "datetime-input",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-datetime-input.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "month",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-month.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "month-partial",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-month-partial.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "month-literal",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-month-literal.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "summary1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-summary1.json",
+      "sha256": "ac33112076ab16de21296e1447f26adc923b57374f040bbf1ba3498808461f9d"
+    },
+    {
+      "label": "summary2",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-summary2.json",
+      "sha256": "8e4e2c27c2b2fe4da528f27d3720ff8e1223932a393a29b8d84c6cd05c667302"
+    },
+    {
+      "label": "month-summary",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-month-summary.json",
+      "sha256": "413cc5582bf12aea70df5e33931e61f1cdc3f1933504009a9801cc15bb78ca0c"
+    },
+    {
+      "label": "status-deferred",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "Deferred",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-deferred.json",
+      "sha256": "b1c2cb9eb3c249209fb108dbc244102280b4225dc46bcbe313bbf556c6e03627"
+    },
+    {
+      "label": "status-all",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "All",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-all.json",
+      "sha256": "bea5a7956d818dd6bf0fa3488949c6dd895cb2a3314fc078c4a4a6e0e5d32a61"
+    },
+    {
+      "label": "status-presettled",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-presettled.json",
+      "sha256": "3a433309b3e90c0cef6a41b857fe52eeaf313e56587487e8c0ed01f20e444fda"
+    },
+    {
+      "label": "status-alias",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-alias.json",
+      "sha256": "3a433309b3e90c0cef6a41b857fe52eeaf313e56587487e8c0ed01f20e444fda"
+    },
+    {
+      "label": "status-unknown",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "UNKNOWN",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-unknown.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "status-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "disbursed",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-status-lower.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "currency-usd",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-currency-usd.json",
+      "sha256": "45037739c776bd66365b0e636f243d94f17991ce9b165d3aa69575c3fad8f96c"
+    },
+    {
+      "label": "currency-lower",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-currency-lower.json",
+      "sha256": "3b8b5c458e8992ec32e20ab7a946dec550a51ea4f6df68257128fa98d5ba7b55"
+    },
+    {
+      "label": "currency-cny",
+      "request": {
+        "currencyCode": "CNY",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-currency-cny.json",
+      "sha256": "42ad5d0123b6aa2d6a0fef10ab260671695b4b701d53070cb5a916460f619eaa"
+    },
+    {
+      "label": "search-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-single.json",
+      "sha256": "b4cac0866dc16cb6474e0025c167142b074767440cb073409aecff641d50c979"
+    },
+    {
+      "label": "search-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-list.json",
+      "sha256": "b4cac0866dc16cb6474e0025c167142b074767440cb073409aecff641d50c979"
+    },
+    {
+      "label": "search-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-duplicate.json",
+      "sha256": "eac1949897727ac5713c010ba6c6be21327fb767800d8749dbdc45e12852acb3"
+    },
+    {
+      "label": "search-whitespace",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-whitespace.json",
+      "sha256": "f8908c1f497734cc0c73f1abb656992159cf2d1ee539cd39c72ec3d89828230d"
+    },
+    {
+      "label": "search-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-empty.json",
+      "sha256": "76a5aa2389d3038533d5e933acf5465fe926a9375788a865f83a94bb641724d4"
+    },
+    {
+      "label": "search-no-match",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-search-no-match.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "search-upper",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-upper.json",
+      "sha256": "dad314a194776ee2421a7c28cb4a9a94687603fbaedcff84d1d0a6d48a929e52"
+    },
+    {
+      "label": "search-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-search-lower.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "search-summary",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-summary.json",
+      "sha256": "58ac2aac9dc48acf434145c298374053b9cbd0ab03b0b39271f4f64185089c6c"
+    },
+    {
+      "label": "search-page20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 0,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-page20.json",
+      "sha256": "37769e8996d9d1832ed567b9a819adfad135fbd9f518ff507559da25511e77a7"
+    },
+    {
+      "label": "sids-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-sids-zero.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "mid-us",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-mid-us.json",
+      "sha256": "322454d383196b94560974028eaf057aa224d82b4a1b81ffe7e9fb6d7a46634c"
+    },
+    {
+      "label": "mid-us-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-mid-us-list.json",
+      "sha256": "142060219b59b7e01a6d49636a4016df3867d644be095e4b09cbec2086930db8"
+    },
+    {
+      "label": "mid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-mid-duplicate.json",
+      "sha256": "322454d383196b94560974028eaf057aa224d82b4a1b81ffe7e9fb6d7a46634c"
+    },
+    {
+      "label": "mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-mid-zero.json",
+      "sha256": "54310971de7b0c1896d002e36baacb52d765dd1aeda953e92580faeac6b3251e"
+    },
+    {
+      "label": "sid-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-single.json",
+      "sha256": "61c4165b9f5c9d8891fe638e0464dafe25b64242439be92738e416dc2cd6fa58"
+    },
+    {
+      "label": "sid-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-list.json",
+      "sha256": "61c4165b9f5c9d8891fe638e0464dafe25b64242439be92738e416dc2cd6fa58"
+    },
+    {
+      "label": "sid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-duplicate.json",
+      "sha256": "61c4165b9f5c9d8891fe638e0464dafe25b64242439be92738e416dc2cd6fa58"
+    },
+    {
+      "label": "sid-mid1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-mid1.json",
+      "sha256": "e61e888929b8e21666c735440e5f4f4425a3be363c3c17967ca1a370b80064e7"
+    },
+    {
+      "label": "sid-mid-other",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-mid-other.json",
+      "sha256": "e61e888929b8e21666c735440e5f4f4425a3be363c3c17967ca1a370b80064e7"
+    },
+    {
+      "label": "sid-mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-mid-zero.json",
+      "sha256": "e61e888929b8e21666c735440e5f4f4425a3be363c3c17967ca1a370b80064e7"
+    },
+    {
+      "label": "sid-search",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-sid-search.json",
+      "sha256": "8394480c4cdb39c343dc672346b56d23d13a39a830cc5bf8991e598ba6bba073"
+    },
+    {
+      "label": "search-two",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-two.json",
+      "sha256": "5707bcfdb3407db7c4fbcd488200c536b6ba3f1b304b826fe4d16317b6aadb4d"
+    },
+    {
+      "label": "search-comma",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-search-comma.json",
+      "sha256": "2f4dac62d33cea18ddb17445f6eaa034649998ceddae787f18dfd13e1d5c4e07"
+    },
+    {
+      "label": "search-second",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-second.json",
+      "sha256": "9ec8f6a2a19e6c7c0ad1ad137f35cf644243e9edb2ca80c0eb8305dc09c12aa4"
+    },
+    {
+      "label": "search-mixed",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_lskus-search-mixed.json",
+      "sha256": "f675c5cd7e10f800c2850512be03dfeeb7d580b1c4b9b5aed313a1f779870eea"
+    },
+    {
+      "label": "length10000-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 10000,
+        "searchField": "local_sku",
+        "searchValue": [
+          "LOCAL0001"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_lskus-length10000-empty.json",
+      "sha256": "2d95bc4fb8c5018334bb7d13304054b2411674d9afe1e876e21477385d16f7eb"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "lsku-discovery-offset1000",
+      "arguments": {
+        "offset": 1000,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "defaults",
+      "arguments": {
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "all-explicit",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "query_dimension": 0,
+        "transaction_status": "Disbursed",
+        "summarize": 0
+      }
+    },
+    {
+      "label": "page0",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset1",
+      "arguments": {
+        "offset": 1,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset5",
+      "arguments": {
+        "offset": 5,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page0-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length1",
+      "arguments": {
+        "length": 1,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length20",
+      "arguments": {
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length0",
+      "arguments": {
+        "length": 0,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "far-page",
+      "arguments": {
+        "offset": 10000000,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "day-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-20"
+      }
+    },
+    {
+      "label": "day-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-21"
+      }
+    },
+    {
+      "label": "day-span31",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "day-leap",
+      "arguments": {
+        "length": 5,
+        "start_date": "2024-02-29",
+        "end_date": "2024-02-29"
+      }
+    },
+    {
+      "label": "day-future",
+      "arguments": {
+        "length": 5,
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-02"
+      }
+    },
+    {
+      "label": "datetime-input",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "month",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-partial",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-literal",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "summary1",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1
+      }
+    },
+    {
+      "label": "summary2",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 2
+      }
+    },
+    {
+      "label": "month-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1,
+        "summarize": 1
+      }
+    },
+    {
+      "label": "status-deferred",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "Deferred"
+      }
+    },
+    {
+      "label": "status-all",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "All"
+      }
+    },
+    {
+      "label": "status-presettled",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-alias",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-unknown",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "UNKNOWN"
+      }
+    },
+    {
+      "label": "status-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "disbursed"
+      }
+    },
+    {
+      "label": "currency-usd",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-cny",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "CNY"
+      }
+    },
+    {
+      "label": "search-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-list",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-duplicate",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-whitespace",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-empty",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": []
+      }
+    },
+    {
+      "label": "search-no-match",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-upper",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1,
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-page20",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "sids-zero",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us-list",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-duplicate",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-single",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-list",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-duplicate",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid1",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-other",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-search",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-comma",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-second",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "search-mixed",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001",
+          "LOCAL0001"
+        ]
+      }
+    },
+    {
+      "label": "length10000-empty",
+      "arguments": {
+        "length": 10000,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "local_sku",
+        "search_value": [
+          "LOCAL0001"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 60,
+    "empty_responses": 10,
+    "row_appearances": 300,
+    "record_field_count": 210,
+    "nonempty_by_wire_field": {
+      "adjustments": 300,
+      "adsSbCost": 300,
+      "adsSbvCost": 300,
+      "adsSdCost": 300,
+      "adsSdSales": 300,
+      "adsSdSalesQuantity": 300,
+      "adsSpCost": 300,
+      "adsSpSales": 300,
+      "adsSpSalesQuantity": 300,
+      "amazonShippingReimbursement": 300,
+      "asins": 300,
+      "brandName": 108,
+      "cashOnDelivery": 300,
+      "categoryName": 0,
+      "cgAbsQuantity": 0,
+      "cgOtherCostsTotal": 300,
+      "cgOtherUnitCosts": 300,
+      "cgPriceAbsTotal": 0,
+      "cgPriceTotal": 300,
+      "cgQuantity": 0,
+      "cgTransportCostsTotal": 300,
+      "cgTransportUnitCosts": 300,
+      "cgUnitPrice": 300,
+      "chargebacks": 300,
+      "clawbacks": 300,
+      "costOfPoIntegersGranted": 300,
+      "costOfPoIntegersReturned": 300,
+      "country": 300,
+      "countryCode": 300,
+      "currencyCode": 300,
+      "currencyIcon": 300,
+      "customOrderFee": 300,
+      "customOrderFeeCommission": 300,
+      "customOrderFeePrincipal": 300,
+      "deferredSubStatus": 0,
+      "deferredSubStatusCode": 300,
+      "disposalQuantity": 300,
+      "fbaDeliveryFee": 300,
+      "fbaInventoryCredit": 300,
+      "fbaInventoryCreditQuantity": 300,
+      "fbaLiquidationProceeds": 300,
+      "fbaLiquidationProceedsAdjustments": 300,
+      "fbaReturnsQuantity": 300,
+      "fbaReturnsQuantityRate": 300,
+      "fbaReturnsSaleableQuantity": 300,
+      "fbaReturnsUnsaleableQuantity": 300,
+      "fbaSaleAmount": 300,
+      "fbaSalesQuantity": 300,
+      "fbaSalesRefunds": 300,
+      "fbaStorageFee": 300,
+      "fbaStorageFeeAccrual": 300,
+      "fbaStorageFeeAccrualDifference": 300,
+      "fbaTransactionFeeRefunds": 300,
+      "fbmSaleAmount": 300,
+      "fbmSalesQuantity": 300,
+      "fbmSalesRefunds": 300,
+      "giftWrapCreditRefunds": 300,
+      "giftWrapCredits": 300,
+      "grossProfit": 300,
+      "grossProfitIncome": 0,
+      "grossProfitTax": 300,
+      "grossRate": 300,
+      "guaranteeClaims": 300,
+      "hasCgOtherCostsDetail": 300,
+      "hasCgPriceDetail": 300,
+      "hasCgTransportCostsDetail": 300,
+      "id": 300,
+      "isDisplayDetail": 300,
+      "itemName": 295,
+      "listingTagIds": 41,
+      "localName": 108,
+      "localSku": 108,
+      "longTermStorageFee": 300,
+      "longTermStorageFeeAccrual": 300,
+      "longTermStorageFeeAccrualDifference": 300,
+      "maxPostedDateDayLocale": 0,
+      "mcFbaDeliveryFee": 300,
+      "mcFbaFulfillmentFeesQuantity": 300,
+      "minPostedDateDayLocale": 0,
+      "model": 108,
+      "netcoTransaction": 300,
+      "otherFeeStr": 0,
+      "otherInAmount": 300,
+      "otherTransactionFeeRefunds": 300,
+      "otherTransactionFees": 300,
+      "others": 300,
+      "pid": 300,
+      "platformExpense": 300,
+      "platformFee": 300,
+      "platformIncome": 300,
+      "pointsAdjusted": 300,
+      "postedDateDayLocale": 0,
+      "postedDateLocale": 300,
+      "principalRealname": 295,
+      "productDeveloperRealname": 0,
+      "promotionFee": 300,
+      "promotionalRebateRefunds": 300,
+      "promotionalRebates": 300,
+      "proportionOfCg": 300,
+      "proportionOfCgOtherCosts": 300,
+      "proportionOfCgTransport": 300,
+      "proportionOfTotalCost": 300,
+      "refundAdministrationFees": 300,
+      "refundForAdvertiser": 300,
+      "refundTaxWithheld": 300,
+      "refundsQuantity": 300,
+      "refundsRate": 300,
+      "reimbursements": 300,
+      "removalQuantity": 300,
+      "reshipFbaProductSaleRefundsQuantity": 300,
+      "reshipFbaProductSalesQuantity": 300,
+      "reshipFbmProductSaleRefundsQuantity": 300,
+      "reshipFbmProductSalesQuantity": 300,
+      "roi": 300,
+      "safeTReimbursement": 300,
+      "salesTaxRefund": 300,
+      "salesTaxWithheld": 300,
+      "sellingFeeRefunds": 300,
+      "sharedAdsAlCost": 300,
+      "sharedAdsCcCost": 300,
+      "sharedAdsSarCost": 300,
+      "sharedAdsSbSales": 300,
+      "sharedAdsSbSalesQuantity": 300,
+      "sharedAdsSbvSales": 300,
+      "sharedAdsSbvSalesQuantity": 300,
+      "sharedAdsSspaotCost": 300,
+      "sharedAglInboundFee": 300,
+      "sharedAmazonPartneredCarrierShipmentFee": 300,
+      "sharedAmazonShippingChargeAdjustments": 300,
+      "sharedAwdProcessingFee": 300,
+      "sharedAwdStorageFee": 300,
+      "sharedAwdTransportationFee": 300,
+      "sharedBubblewrapFee": 300,
+      "sharedCarrierShippingLabelAdjustments": 300,
+      "sharedComminglingVatExpenses": 300,
+      "sharedComminglingVatIncome": 300,
+      "sharedCostOfAdvertising": 300,
+      "sharedCouponFee": 300,
+      "sharedEarlyReviewerProgramFee": 300,
+      "sharedFbaCustomerReturnFee": 300,
+      "sharedFbaDisposalFee": 300,
+      "sharedFbaInboundConvenienceFee": 300,
+      "sharedFbaInboundDefectFee": 300,
+      "sharedFbaInboundTransportationProgramFee": 300,
+      "sharedFbaIntegerernationalInboundFee": 300,
+      "sharedFbaOverageFee": 300,
+      "sharedFbaRemovalFee": 300,
+      "sharedFbaSendFee": 300,
+      "sharedFbaStorageFee": 300,
+      "sharedFbaTransactionCustomerReturnFee": 300,
+      "sharedItemFeeAdjustment": 300,
+      "sharedLabelingFee": 300,
+      "sharedLdFee": 300,
+      "sharedLiquidationsFees": 300,
+      "sharedLongTermStorageFee": 300,
+      "sharedManualProcessingFee": 300,
+      "sharedMcfPreferredFee": 300,
+      "sharedMfnPostageFee": 300,
+      "sharedOtherFbaInventoryFees": 300,
+      "sharedOtherServiceFees": 300,
+      "sharedPolybaggingFee": 300,
+      "sharedReceivablesDeductions": 300,
+      "sharedStarStorageFee": 300,
+      "sharedStorageRenewalBilling": 300,
+      "sharedStorageReservationFee": 300,
+      "sharedSubscriptionFee": 300,
+      "sharedTapingFee": 300,
+      "sharedTaxAdjustment": 300,
+      "sharedVineFee": 300,
+      "shippingCreditRefunds": 300,
+      "shippingCredits": 300,
+      "shippingLabelPurchases": 300,
+      "shippingLabelRefunds": 300,
+      "sids": 300,
+      "smallImageUrl": 294,
+      "storeName": 300,
+      "taxCollected": 300,
+      "taxCollectedDiscount": 300,
+      "taxCollectedGiftWrap": 300,
+      "taxCollectedProduct": 300,
+      "taxCollectedShipping": 300,
+      "taxRefunded": 300,
+      "taxRefundedDiscount": 300,
+      "taxRefundedGiftWrap": 300,
+      "taxRefundedProduct": 300,
+      "taxRefundedShipping": 300,
+      "tcsCgstCollected": 300,
+      "tcsCgstRefunded": 300,
+      "tcsIgstCollected": 300,
+      "tcsIgstRefunded": 300,
+      "tcsSgstCollected": 300,
+      "tcsSgstRefunded": 300,
+      "tdsSection194ONet": 300,
+      "totalAdsCost": 300,
+      "totalAdsSales": 300,
+      "totalAdsSalesQuantity": 300,
+      "totalCost": 300,
+      "totalFbaAndFbmAmount": 300,
+      "totalFbaAndFbmQuantity": 300,
+      "totalFbaDeliveryFee": 300,
+      "totalFeeRefunds": 300,
+      "totalPlatformOtherFee": 300,
+      "totalReshipQuantity": 300,
+      "totalSalesAmount": 300,
+      "totalSalesQuantity": 300,
+      "totalSalesRefunds": 300,
+      "totalSalesTax": 300,
+      "totalStorageFee": 300,
+      "transactionStatus": 300,
+      "transactionStatusCode": 300
+    }
+  },
+  "diagnostics": [],
+  "source_business_attempts": 60,
+  "imported_read_count": 0
+}

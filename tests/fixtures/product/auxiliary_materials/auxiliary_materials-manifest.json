@@ -1,0 +1,145 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "product.AuxiliaryMaterials",
+  "source_sha256": "bf98d94d50e3cb8f60d657b656906b06a923241ad12ae785cec5dddd94181140",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    },
+    "ordered_parent_row_offsets_and_child_multisets": {
+      "status": "proved"
+    },
+    "omitted_and_none_wire_and_response_match": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "only-offset-success",
+    "zero-length",
+    "explicit-999-1000-1001",
+    "out-of-range-empty",
+    "real-nonempty-legacy-quote",
+    "real-nonempty-purchase-quote-detail"
+  ],
+  "samples": [
+    {
+      "label": "first-two",
+      "request": {
+        "offset": 0,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-first-two.json",
+      "sha256": "561679dace4af0b085bb458d46aef561b5a72f944800b8ab195b973126984ac7"
+    },
+    {
+      "label": "offset-one-two",
+      "request": {
+        "offset": 1,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-offset-one-two.json",
+      "sha256": "9b80e4179bbedae702136edba9a95eedaec8db7ff8ff371322aadd04ffd96d36"
+    },
+    {
+      "label": "offset-two-two",
+      "request": {
+        "offset": 2,
+        "length": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-offset-two-two.json",
+      "sha256": "f9735ca33a63538b3fccecdc890be92d66f0cdc1b5bcee66accc210b2c23ceae"
+    },
+    {
+      "label": "length-one-only",
+      "request": {
+        "length": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-length-one-only.json",
+      "sha256": "66a9ca1309ad34cd5f218892b0b7b338a36fd6a6e2f6c48fcbe2ae846fdc0faa"
+    },
+    {
+      "label": "omitted",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-omitted.json",
+      "sha256": "d75a88271b086fdf074306b029c3381eea6f52c11c04b5d1a04deb5ec7cacfd5"
+    },
+    {
+      "label": "explicit-none",
+      "request": {},
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "auxiliary_materials-explicit-none.json",
+      "sha256": "d75a88271b086fdf074306b029c3381eea6f52c11c04b5d1a04deb5ec7cacfd5"
+    }
+  ],
+  "targets": [
+    {
+      "label": "first-two",
+      "arguments": {
+        "offset": 0,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-one-two",
+      "arguments": {
+        "offset": 1,
+        "length": 2
+      }
+    },
+    {
+      "label": "offset-two-two",
+      "arguments": {
+        "offset": 2,
+        "length": 2
+      }
+    },
+    {
+      "label": "length-one-only",
+      "arguments": {
+        "length": 1
+      }
+    },
+    {
+      "label": "omitted",
+      "arguments": {}
+    },
+    {
+      "label": "explicit-none",
+      "arguments": {}
+    }
+  ],
+  "coverage": {
+    "successes": 6,
+    "nonempty": 6,
+    "row_occurrences": 545,
+    "distinct_auxiliary_materials": 269,
+    "associated_product_occurrences": 7799,
+    "distinct_associated_products": 2562,
+    "affected_parent_count": 220,
+    "live_nonempty_quote_branches": 0
+  },
+  "diagnostics": [],
+  "source_business_attempts": 7,
+  "imported_read_count": 6
+}

@@ -13,7 +13,7 @@ from sample_collection import load_collection
 from sb_creatives_collection import SbCreativePaginationWarning, validate_creative_collection
 
 
-def current_collection():
+def current_collection() -> tuple[dict[str, object], ...]:
     path = Path(__file__).with_name('fixtures')/'ads/basic/sb/sb_creatives-manifest.json'
     return load_collection(path, 'ads.SbCreatives')
 
@@ -21,7 +21,7 @@ def current_collection():
 @pytest.mark.parametrize('change', ['endpoint', 'schema_extra', 'schema_type', 'code_type', 'parameter',
     'unknown_check', 'identifier_failure', 'unknown_paging_state', 'unapproved_inconclusive',
     'false_equality_claim', 'validation_claim', 'missing_page', 'reference_drift'])
-def test_non_paging_errors_and_inconsistent_evidence_remain_hard_failures_without_warning(change):
+def test_non_paging_errors_and_inconsistent_evidence_remain_hard_failures_without_warning(change: str) -> None:
     manifest, records, responses = current_collection()
     label = next(iter(records))
     if change == 'endpoint':manifest['endpoint'] = 'ads.SbAdGroups'
@@ -46,7 +46,7 @@ def test_non_paging_errors_and_inconsistent_evidence_remain_hard_failures_withou
     assert not [item for item in emitted if issubclass(item.category, SbCreativePaginationWarning)]
 
 
-def test_fixture_byte_tampering_fails_before_any_pagination_warning(tmp_path):
+def test_fixture_byte_tampering_fails_before_any_pagination_warning(tmp_path: Path) -> None:
     source = Path(__file__).with_name('fixtures')/'ads/basic/sb/sb_creatives-manifest.json'
     manifest, _, _ = current_collection()
     shutil.copyfile(source, tmp_path/source.name)
@@ -60,7 +60,7 @@ def test_fixture_byte_tampering_fails_before_any_pagination_warning(tmp_path):
     assert not [item for item in emitted if issubclass(item.category, SbCreativePaginationWarning)]
 
 
-def test_historical_observed_failed_format_warns_only_when_complete_data_and_real_reference_support_it():
+def test_historical_observed_failed_format_warns_only_when_complete_data_and_real_reference_support_it() -> None:
     manifest, records, responses = current_collection()
     rel = manifest['relationships']
     reference = responses[rel['reference']]['data']

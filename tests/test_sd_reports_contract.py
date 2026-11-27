@@ -1,6 +1,7 @@
 """已批准的 SD 小时 null 游标例外；合成响应只在测试内存中。"""
 from __future__ import annotations
 
+from pydantic import BaseModel
 from copy import deepcopy
 from typing import get_args
 
@@ -11,7 +12,7 @@ from response_contract import ContractError, field_keys, validate_response
 from sd_reports_contract import HOURLY_MODELS, validate_sd_report_response
 
 
-def hour(model):
+def hour(model: type[BaseModel]) -> dict[str, object]:
     row_model = get_args(model.model_fields["data"].annotation)[0]
     values = {"profile_id": 1, "campaign_id": 2, "group_id": 3, "ad_id": 4,
         "targeting_id": 5, "targeting": "synthetic", "asin": "B0AAAA1234", "msku": "synthetic",
@@ -25,7 +26,7 @@ def hour(model):
 
 
 @pytest.mark.parametrize("model", HOURLY_MODELS)
-def test_only_top_level_null_is_removed_from_check_view_and_wire_sdk_stay_same(model):
+def test_only_top_level_null_is_removed_from_check_view_and_wire_sdk_stay_same(model: type[BaseModel]) -> None:
     raw = hour(model)
     before = deepcopy(raw)
     with pytest.raises(ContractError):
@@ -40,14 +41,20 @@ def test_only_top_level_null_is_removed_from_check_view_and_wire_sdk_stay_same(m
 
 @pytest.mark.parametrize("model", HOURLY_MODELS)
 @pytest.mark.parametrize("value", ["", "cursor", 0, False, [], {}])
-def test_every_non_null_token_stays_an_unexpected_field(model, value):
+def test_every_non_null_token_stays_an_unexpected_field(
+    model: type[BaseModel],
+    value: bool | dict[str, object] | int | list[object] | str,
+) -> None:
     with pytest.raises(ContractError):
         validate_sd_report_response(hour(model) | {"next_token": value}, model)
 
 
 @pytest.mark.parametrize("model", HOURLY_MODELS)
 @pytest.mark.parametrize("location", ["other_root", "nested_token", "nested_other", "missing_required"])
-def test_null_exception_never_hides_another_field_or_missing_required_key(model, location):
+def test_null_exception_never_hides_another_field_or_missing_required_key(
+    model: type[BaseModel],
+    location: str,
+) -> None:
     raw = hour(model)
     if location == "other_root":
         raw["unknown"] = None
@@ -61,7 +68,7 @@ def test_null_exception_never_hides_another_field_or_missing_required_key(model,
         validate_sd_report_response(raw, model)
 
 
-def test_allowlist_is_four_exact_models_and_never_expands_to_other_endpoints(monkeypatch):
+def test_allowlist_is_four_exact_models_and_never_expands_to_other_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
     import sd_reports_contract
     assert HOURLY_MODELS == (schema.SdCampaignHourData, schema.SdAdGroupHourData,
         schema.SdProductHourData, schema.SdTargetHourData)

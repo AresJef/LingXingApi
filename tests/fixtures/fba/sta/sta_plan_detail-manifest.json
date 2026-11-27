@@ -1,0 +1,270 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "source_sha256": "e93591526b6bd25a0960467bff5aabce1822989576b8daaa603471e0178d43d0",
+  "checks": {
+    "known-01-active": {
+      "status": "proved"
+    },
+    "known-02-active": {
+      "status": "proved"
+    },
+    "known-03-voided": {
+      "status": "proved"
+    },
+    "known-04-shipped": {
+      "status": "proved"
+    },
+    "known-05-shipped": {
+      "status": "proved"
+    },
+    "known-06-active": {
+      "status": "proved"
+    },
+    "known-07-shipped": {
+      "status": "proved"
+    },
+    "known-08-active": {
+      "status": "proved"
+    },
+    "control-end": {
+      "status": "proved"
+    },
+    "control_stability": {
+      "status": "proved"
+    },
+    "representative_structures": {
+      "status": "proved"
+    },
+    "mismatched-sid": {
+      "status": "proved"
+    },
+    "sid-zero": {
+      "status": "proved"
+    },
+    "unknown-plan": {
+      "status": "proved"
+    },
+    "malformed-plan": {
+      "status": "proved"
+    }
+  },
+  "relationships": {
+    "reference": "known-01-active",
+    "end_reference": "control-end"
+  },
+  "planned_requests": 13,
+  "not_run": [
+    "ERRORED-nonempty"
+  ],
+  "samples": [
+    {
+      "label": "known-01-active",
+      "request": {
+        "inboundPlanId": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-01-active.json",
+      "sha256": "56e75f0fd64f2126ce7a6208c2c41eb83f194cadfa93556769d185f8c6de4c43"
+    },
+    {
+      "label": "known-02-active",
+      "request": {
+        "inboundPlanId": "wf000a0000-aaa0-0000-0a00-0000aa00a0bb",
+        "sid": 10077
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-02-active.json",
+      "sha256": "9e25391353db570d34c5da2abd308a1c51742ea4970a3e9f3d13b5257509d8bc"
+    },
+    {
+      "label": "known-03-voided",
+      "request": {
+        "inboundPlanId": "wfaa0a00a0-aa0a-0a00-00a0-aa0a0a0a0018",
+        "sid": 10017
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-03-voided.json",
+      "sha256": "7dcd44e7a67ca6e2098697f95ffd100188c6716aacb9fb86968a6df3134af9e8"
+    },
+    {
+      "label": "known-04-shipped",
+      "request": {
+        "inboundPlanId": "wfa00000a0-a000-0000-0000-aaa0000aa02e",
+        "sid": 1131
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-04-shipped.json",
+      "sha256": "4dc6f5e39354eb74a1beabc517a327883d17162819c4c0ca2e429e9a4d6341e3"
+    },
+    {
+      "label": "known-05-shipped",
+      "request": {
+        "inboundPlanId": "wfa0000aa0-a000-00a0-a0a0-aa0aaaaa0ab3",
+        "sid": 10058
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-05-shipped.json",
+      "sha256": "68c88f5e81556163e1c6e9c3f7a4400f3ab537a26874b45fcce9ea4cb886847e"
+    },
+    {
+      "label": "known-06-active",
+      "request": {
+        "inboundPlanId": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+        "sid": 1136
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-06-active.json",
+      "sha256": "5dee4e032e9dcea50c208eefe031bc3bba69bc51669d69b0e378653030fd8d0e"
+    },
+    {
+      "label": "known-07-shipped",
+      "request": {
+        "inboundPlanId": "wfaa00000a-0aa0-00aa-a000-0a00a00aaa19",
+        "sid": 10016
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-07-shipped.json",
+      "sha256": "0eb31b5f20f5c9b37c43fb109876b8ee7ab6d1a76bda15731eb314d32e5bbb4b"
+    },
+    {
+      "label": "known-08-active",
+      "request": {
+        "inboundPlanId": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+        "sid": 1131
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-known-08-active.json",
+      "sha256": "df4134d8ff415a99f50f54154f0b29360a6632bb1864b4bd19d0f6c5e48b5c64"
+    },
+    {
+      "label": "control-end",
+      "request": {
+        "inboundPlanId": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+        "sid": 1193
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "sta_plan_detail-control-end.json",
+      "sha256": "625dc59fb6a234f8dffdccdc651563b3444ee4b8f54c567bd03f94da03f38717"
+    }
+  ],
+  "targets": [
+    {
+      "label": "known-01-active",
+      "sid": 1193,
+      "inbound_plan_id": "wf0a0000a0-0000-00a0-a00a-00aaa000aa04",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-02-active",
+      "sid": 10077,
+      "inbound_plan_id": "wf000a0000-aaa0-0000-0a00-0000aa00a0bb",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-03-voided",
+      "sid": 10017,
+      "inbound_plan_id": "wfaa0a00a0-aa0a-0a00-00a0-aa0a0a0a0018",
+      "status": "VOIDED"
+    },
+    {
+      "label": "known-04-shipped",
+      "sid": 1131,
+      "inbound_plan_id": "wfa00000a0-a000-0000-0000-aaa0000aa02e",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-05-shipped",
+      "sid": 10058,
+      "inbound_plan_id": "wfa0000aa0-a000-00a0-a0a0-aa0aaaaa0ab3",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-06-active",
+      "sid": 1136,
+      "inbound_plan_id": "wfa0aa00a0-000a-0000-a000-000a00a0a03d",
+      "status": "ACTIVE"
+    },
+    {
+      "label": "known-07-shipped",
+      "sid": 10016,
+      "inbound_plan_id": "wfaa00000a-0aa0-00aa-a000-0a00a00aaa19",
+      "status": "SHIPPED"
+    },
+    {
+      "label": "known-08-active",
+      "sid": 1131,
+      "inbound_plan_id": "wf0aaa000a-0000-0000-0aaa-000aaaa0aaad",
+      "status": "ACTIVE"
+    }
+  ],
+  "coverage": {
+    "states": [
+      "ACTIVE",
+      "SHIPPED",
+      "VOIDED"
+    ],
+    "position_types": [
+      "1",
+      "2"
+    ],
+    "empty_shipments": true,
+    "multiple_shipments": true,
+    "multiple_items": true,
+    "nonempty_name": true,
+    "nonempty_address_line2": true,
+    "nonempty_pickup": true,
+    "nonempty_freight": true,
+    "nonempty_expiration": true
+  },
+  "diagnostics": [
+    {
+      "label": "mismatched-sid",
+      "code": -1,
+      "message": "该STA任务不存在",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "sid-zero",
+      "code": -1,
+      "message": "该STA任务不存在",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "unknown-plan",
+      "code": -1,
+      "message": "该STA任务不存在",
+      "data_is_null": true,
+      "errors_is_null": true
+    },
+    {
+      "label": "malformed-plan",
+      "code": -1,
+      "message": "该STA任务不存在",
+      "data_is_null": true,
+      "errors_is_null": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.ShipmentDetails",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000001",
+    "responseTime": "2001-05-07T05:14:01.000",
+    "request_id": "00000000000000000000000000000000.0000000000001",
+    "response_time": "2001-05-07T05:14:01.000",
+    "data": {
+      "inboundPlanId": "wfa0a0aa00-0aa0-000a-a000-a0000000a86a",
+      "shipmentList": [
+        {
+          "shipmentId": "sh00a0aa00-0a00-0000-a00a-000a00a0a023",
+          "shipmentConfirmationId": "FBA00AA0A0NH",
+          "sid": 10014,
+          "shipmentName": "0.00-AA-AGY",
+          "shippingAddress": {
+            "addressLine1": "Aaaa AA0 Aaaaaaa Aex",
+            "addressLine2": null,
+            "city": "Aaa Aaaaaaaadn",
+            "countryCode": "AF",
+            "country": "示户",
+            "stateOrProvinceCode": "AAAAAAAAX",
+            "addressName": "Aaaaaa AA Aaaaaaaa Aaa. AAA0_AA0 Aaaaav",
+            "postalCode": "AA00 0CW",
+            "email": "",
+            "phoneNumber": null
+          },
+          "inboundRegion": "-",
+          "warehouseId": "AAA1",
+          "sendAddress": {
+            "addressLine1": "AAAAAAA AAAA AAAAEY",
+            "addressLine2": "AAAAAAA AAAAAEI",
+            "city": "AAAAAAAAADI",
+            "countryCode": "AF",
+            "country": "示户",
+            "stateOrProvinceCode": "Aaaaaaaaadq",
+            "addressName": "ABM",
+            "postalCode": "AA0 0DH",
+            "email": "Aaaaaa@aaaa.aa.ab",
+            "phoneNumber": "+00 00000000001"
+          },
+          "shipperContact": {
+            "shipperName": null,
+            "email": null,
+            "phoneNumber": null
+          },
+          "amazonReferenceId": "0A0A015Q",
+          "status": "IN_TRANSIT",
+          "itemCount": 1,
+          "itemList": [
+            {
+              "msku": "000-AA-000-AP-B",
+              "fnsku": "A0000AA0CL",
+              "asin": "A0AA0A0ABU",
+              "parentAsin": "A0AA0A0ABU",
+              "productName": "000-AA-A0AA0A0AAE",
+              "sku": "000-AA-000-AO-V",
+              "title": "Aaaaaaaaa 000AA Aaaa Aaaaa Aaa Aaaaaaaaaa Aaaaa Aaaa Aaaaaaaaaaa aaa AA 000 Aaa Aaaaaaaaaa Aaaaa aaa Aaaaaa Aaaaaaaa, Aaaaaaa Aaa 000 AA aaa Aaaa 0000 0000 AaaaAaa 0000 0000 0000 0000 0004",
+              "url": "https://aaaaa.aaaaaaaaaaaaa.aaa/aaaaaaaa-aaa/000000000000000000/00000000/000a00a000000a0a000a0a0a0aa00001.jpg",
+              "quantity": 100,
+              "labelOwner": "SELLER",
+              "prepOwner": "SELLER",
+              "expiration": null
+            }
+          ],
+          "shippingMode": "GROUND_SMALL_PARCEL",
+          "shippingSolution": "AMAZON_PARTNERED_CARRIER",
+          "alphaCode": "DPDX",
+          "shipingTime": "2026-09-28",
+          "startDate": null,
+          "endDate": null,
+          "pickUpId": null,
+          "trackingNumber": null,
+          "trackingNumberList": [
+            {
+              "boxId": "FBA00AA0A0AAA000134",
+              "trackingNumber": "00000000000000H"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

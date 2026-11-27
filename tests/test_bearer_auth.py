@@ -1,0 +1,880 @@
+"""Bearer business authentication at the real SDK/HTTP boundary, using synthetic data."""
+
+from __future__ import annotations
+
+from aiohttp.payload import Payload
+from collections.abc import AsyncIterator
+from collections.abc import Awaitable
+from collections.abc import Callable
+from collections.abc import Mapping
+from lingxingapi.base.api import _JSONValue
+from lingxingapi.base.schema import Token as TokenResponse
+from typing import NoReturn
+import asyncio
+from collections import defaultdict
+from contextlib import asynccontextmanager
+from copy import deepcopy
+from inspect import isawaitable
+from itertools import count
+from json import dumps
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+from aiohttp import ClientSession, ClientTimeout
+from Crypto.Cipher import AES
+from multidict import CIMultiDict
+
+from lingxingapi import API, errors, utils
+from lingxingapi.ads import route as ads_route
+from lingxingapi.base import route
+from lingxingapi.base.api import BaseAPI
+from lingxingapi.basic import route as basic_route
+from lingxingapi.product import route as product_route
+
+APP_ID = "0" * 16
+TOKEN = "synthetic-bearer-token-0"
+NEXT_TOKEN = "synthetic-bearer-token-1"
+BUSINESS_URL = "/synthetic/business"
+SUCCESS = {"code": 0, "data": []}
+
+
+def make_api() -> BaseAPI:
+    api = BaseAPI(
+        app_id=APP_ID,
+        app_secret="synthetic-bearer-secret",
+        app_cipher=AES.new(APP_ID.encode(), AES.MODE_ECB),
+        timeout=ClientTimeout(total=1),
+        ignore_timeout=False,
+        ignore_timeout_wait=0,
+        ignore_timeout_retry=1,
+        ignore_api_limit=False,
+        ignore_api_limit_wait=0,
+        ignore_api_limit_retry=1,
+        ignore_internal_server_error=False,
+        ignore_internal_server_error_wait=0,
+        ignore_internal_server_error_retry=1,
+        ignore_internet_connection=False,
+        ignore_internet_connection_wait=0,
+        ignore_internet_connection_retry=1,
+        max_tcp_connections=2,
+        proxy_connector=None,
+    )
+    api._state.access_token = TOKEN
+    api._state.refresh_token = "synthetic-bearer-refresh"
+    return api
+
+
+def capture_transport(
+    monkeypatch: pytest.MonkeyPatch,
+    reply: Callable[[dict[str, object]], _JSONValue | BaseException | Awaitable[_JSONValue | BaseException]],
+) -> list[dict[str, object]]:
+    """Intercept only ClientSession.request; all SDK preparation remains real."""
+    sends = []
+
+    @asynccontextmanager
+    async def request(
+        session: ClientSession,
+        method: str,
+        url: str,
+        *,
+        params: dict[str, object] | None=None,
+        json: dict[str, object] | None=None,
+        headers: Mapping[str, str] | None=None,
+        data: Payload | None=None,
+        **options: object,
+    ) -> AsyncIterator[SimpleNamespace]:
+        send = {
+            "method": method,
+            "url": url,
+            "query": deepcopy(params),
+            "body": deepcopy(json),
+            "headers": CIMultiDict(headers or {}),
+            "header_object": headers,
+            "session_headers": CIMultiDict(session.headers),
+            "options": options,
+        }
+        if data is not None:
+            from email.parser import BytesParser
+            from email.policy import default
+
+            chunks = []
+
+            class Writer:
+                async def write(self, chunk: bytes) -> None:
+                    chunks.append(chunk)
+
+            await data.write(Writer())
+            wire = b"".join(chunks)
+            message = BytesParser(policy=default).parsebytes(
+                ("Content-Type: " + headers["Content-Type"] + "\r\n\r\n").encode() + wire
+            )
+            assert message.is_multipart()
+            send["form"] = {
+                part.get_param("name", header="content-disposition"): part.get_payload(decode=True).decode()
+                for part in message.iter_parts()
+            }
+            send["multipart_payload"] = data
+        sends.append(send)
+        result = reply(send)
+        if isawaitable(result):
+            result = await result
+        if isinstance(result, BaseException):
+            raise result
+        yield SimpleNamespace(
+            status=200,
+            reason="synthetic",
+            read=AsyncMock(return_value=dumps(result).encode()),
+        )
+
+    monkeypatch.setattr(ClientSession, "request", request)
+    return sends
+
+
+async def send_business(
+    api: BaseAPI,
+    method: str="POST",
+    *,
+    params: dict[str, object] | None=None,
+    body: dict[str, object] | None=None,
+    headers: Mapping[str, str] | None=None,
+) -> dict[str, object]:
+    async with api:
+        return await api._request_with_sign(
+            method,
+            BUSINESS_URL,
+            params=params,
+            body=body,
+            headers=headers,
+        )
+
+
+def token_response(token: str=NEXT_TOKEN) -> dict[str, object]:
+    return {
+        "code": 0,
+        "data": {
+            "access_token": token,
+            "refresh_token": "synthetic-bearer-refresh-next",
+            "expires_in": 3600,
+        },
+    }
+
+
+def assert_signed_send(api: BaseAPI, send: dict[str, object], token: str) -> None:
+    assert "access_token" not in send["query"]
+    assert send["headers"].getall("Authorization", []) == ["Bearer " + token]
+    sign_input = {key: value for key, value in send["query"].items() if key != "sign"}
+    if isinstance(send["body"], dict):
+        sign_input.update(send["body"])
+    sign_input["access_token"] = token
+    assert send["query"]["sign"] == utils.generate_sign(sign_input, api._app_cipher)
+    assert "Authorization" not in send["query"]
+    assert "Authorization" not in send["session_headers"]
+
+
+@pytest.mark.parametrize("method", ["GET", "POST"])
+def test_business_token_moves_only_to_bearer_and_keeps_legacy_signature(
+    monkeypatch: pytest.MonkeyPatch, method: str
+) -> None:
+    sends = capture_transport(monkeypatch, lambda send: SUCCESS)
+    api = make_api()
+    monkeypatch.setattr(utils, "_unix_time", lambda: 100)
+    legacy_sign = utils.generate_sign
+    sign = Mock(wraps=legacy_sign)
+    monkeypatch.setattr(utils, "generate_sign", sign)
+    params = {"filter": 0, "shared": "query", "omitted": None}
+    body = (
+        None
+        if method == "GET"
+        else {
+            "shared": "body",
+            "values": [0, False, 2],
+            "nested": {"z": [1, None, True]},
+        }
+    )
+    original_params, original_body = deepcopy(params), deepcopy(body)
+    assert asyncio.run(send_business(api, method, params=params, body=body)) == SUCCESS
+
+    legacy_input = {
+        "app_key": APP_ID,
+        "access_token": TOKEN,
+        "timestamp": 100,
+        **params,
+    }
+    if body is not None:
+        legacy_input.update(body)
+    expected_signature = legacy_sign(legacy_input, api._app_cipher)
+    assert sign.call_count == 1
+    assert sign.call_args.args[0] == legacy_input
+    assert "Authorization" not in sign.call_args.args[0]
+    assert list(sign.call_args.args[0].values()).count(TOKEN) == 1
+    assert all("Bearer " not in str(value) for value in sign.call_args.args[0].values())
+    assert sends[0]["query"] == {
+        "app_key": APP_ID,
+        "timestamp": 100,
+        **params,
+        "sign": expected_signature,
+    }
+    assert sends[0]["body"] == original_body
+    assert params == original_params and body == original_body
+    assert_signed_send(api, sends[0], TOKEN)
+
+
+@pytest.mark.parametrize("multidict", [False, True])
+def test_caller_headers_are_copied_and_authorization_is_unique_case_insensitively(
+    monkeypatch: pytest.MonkeyPatch, multidict: bool
+) -> None:
+    sends = capture_transport(monkeypatch, lambda send: SUCCESS)
+    api = make_api()
+    pairs = [
+        ("authorization", "synthetic-stale-authorization"),
+        ("AUTHORIZATION", "synthetic-second-authorization"),
+        ("X-API-VERSION", "2"),
+        ("X-Trace", "synthetic-trace"),
+    ]
+    headers = CIMultiDict(pairs) if multidict else dict(pairs)
+    before = list(headers.items())
+    asyncio.run(send_business(api, headers=headers))
+
+    assert list(headers.items()) == before
+    assert sends[0]["header_object"] is not headers
+    assert sends[0]["headers"]["X-API-VERSION"] == "2"
+    assert sends[0]["headers"]["X-Trace"] == "synthetic-trace"
+    assert sends[0]["session_headers"] == {"Content-Type": "application/json"}
+    assert_signed_send(api, sends[0], TOKEN)
+
+
+def test_public_ads_v2_request_keeps_version_body_and_bearer(monkeypatch: pytest.MonkeyPatch) -> None:
+    response = {
+        **SUCCESS,
+        "message": "success",
+        "error_details": [],
+        "request_id": "synthetic-bearer-request",
+        "response_time": "2001-05-07 12:35:00",
+        "total": 0,
+    }
+    sends = capture_transport(monkeypatch, lambda send: response)
+
+    async def run() -> None:
+        async with API(APP_ID, "synthetic-bearer-secret") as client:
+            client._state.access_token = TOKEN
+            result = await client.ads.AdsOperationLogs(
+                sid=10105,
+                start_date="2026-10-01",
+                end_date="2026-10-02",
+                ad_type="SP",
+                operation_target="campaigns",
+                offset=0,
+                length=0,
+            )
+            assert result.data == []
+            assert_signed_send(client, sends[0], TOKEN)
+
+    asyncio.run(run())
+    assert (
+        sends[0]["method"] == "POST" and sends[0]["url"] == ads_route.ADS_OPERATION_LOGS
+    )
+    assert sends[0]["headers"]["X-API-VERSION"] == "2"
+    assert sends[0]["body"] == {
+        "sid": 10105,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-02",
+        "sponsored_type": "sp",
+        "operate_type": "campaigns",
+        "log_source": "all",
+        "offset": 0,
+        "length": 0,
+    }
+
+
+@pytest.mark.parametrize("retry", ["auth", "signature", "timeout", "limit", "internal"])
+def test_retries_rebuild_bearer_query_and_signature_for_each_send(
+    monkeypatch: pytest.MonkeyPatch,
+    retry: str,
+) -> None:
+    attempts = 0
+
+    def reply(send: dict[str, object]) -> dict[str, object]:
+        nonlocal attempts
+        if send["url"] == route.AUTH_REFRESH_TOKEN:
+            return token_response()
+        attempts += 1
+        if attempts > 1:
+            return SUCCESS
+        return {
+            "auth": {"code": 2001003},
+            "signature": {"code": 2001007},
+            "timeout": TimeoutError("synthetic timeout"),
+            "limit": {"code": 103},
+            "internal": {"code": 500},
+        }[retry]
+
+    sends = capture_transport(monkeypatch, reply)
+    api = make_api()
+    api._ignore_timeout = retry == "timeout"
+    api._ignore_api_limit = retry == "limit"
+    api._ignore_internal_server_error = retry == "internal"
+    monkeypatch.setattr(utils, "check_internet_tcp", AsyncMock(return_value=True))
+    times = count(100)
+    monkeypatch.setattr(utils, "_unix_time", lambda: next(times))
+    headers = {"X-API-VERSION": "2"}
+    body, params = {"payload": [1]}, {"filter": 0}
+    assert (
+        asyncio.run(send_business(api, params=params, body=body, headers=headers))
+        == SUCCESS
+    )
+
+    business = [send for send in sends if send["url"] == BUSINESS_URL]
+    assert len(business) == 2
+    assert [send["query"]["timestamp"] for send in business] == [100, 101]
+    assert business[0]["query"]["sign"] != business[1]["query"]["sign"]
+    assert business[0]["header_object"] is not business[1]["header_object"]
+    assert_signed_send(api, business[0], TOKEN)
+    assert_signed_send(
+        api, business[1], NEXT_TOKEN if retry in {"auth", "signature"} else TOKEN
+    )
+    assert all(
+        send["body"] == body and send["headers"]["X-API-VERSION"] == "2"
+        for send in business
+    )
+    assert (
+        body == {"payload": [1]}
+        and params == {"filter": 0}
+        and headers == {"X-API-VERSION": "2"}
+    )
+
+
+@pytest.mark.parametrize("retry", ["timeout", "limit"])
+def test_inner_retry_uses_latest_shared_token_for_both_header_and_sign(
+    monkeypatch: pytest.MonkeyPatch, retry: str
+) -> None:
+    api = make_api()
+    attempts = 0
+
+    def reply(send: dict[str, object]) -> TimeoutError | dict[str, object]:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            api._state.access_token = NEXT_TOKEN
+            api._state.token_version += 1
+            return (
+                TimeoutError("synthetic timeout")
+                if retry == "timeout"
+                else {"code": 103}
+            )
+        return SUCCESS
+
+    sends = capture_transport(monkeypatch, reply)
+    api._ignore_timeout = retry == "timeout"
+    api._ignore_api_limit = retry == "limit"
+    monkeypatch.setattr(utils, "check_internet_tcp", AsyncMock(return_value=True))
+    assert asyncio.run(send_business(api)) == SUCCESS
+    assert len(sends) == 2
+    assert_signed_send(api, sends[0], TOKEN)
+    assert_signed_send(api, sends[1], NEXT_TOKEN)
+
+
+def test_auth_refresh_uses_version_of_actual_send_after_inner_retry(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = make_api()
+    attempts = 0
+    final_token = "synthetic-bearer-token-2"
+
+    def reply(send: dict[str, object]) -> dict[str, object]:
+        nonlocal attempts
+        if send["url"] == route.AUTH_REFRESH_TOKEN:
+            return token_response(final_token)
+        attempts += 1
+        if attempts == 1:
+            api._state.access_token = NEXT_TOKEN
+            api._state.token_version += 1
+            return {"code": 103}
+        return {"code": 2001003} if attempts == 2 else SUCCESS
+
+    sends = capture_transport(monkeypatch, reply)
+    api._ignore_api_limit = True
+    assert asyncio.run(send_business(api)) == SUCCESS
+    business = [send for send in sends if send["url"] == BUSINESS_URL]
+    assert len(business) == 3
+    assert len([send for send in sends if send["url"] == route.AUTH_REFRESH_TOKEN]) == 1
+    for send, token in zip(business, [TOKEN, NEXT_TOKEN, final_token]):
+        assert_signed_send(api, send, token)
+
+
+def test_concurrent_module_requests_share_one_refresh_and_matching_bearer_sign(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    attempts = defaultdict(int)
+    both_started = None
+
+    async def reply(send: dict[str, object]) -> dict[str, object]:
+        if send["url"] == route.AUTH_REFRESH_TOKEN:
+            return token_response()
+        attempts[send["url"]] += 1
+        if attempts[send["url"]] == 1:
+            if sum(attempts.values()) == 2:
+                both_started.set()
+            await both_started.wait()
+            return {"code": 2001003}
+        return SUCCESS
+
+    sends = capture_transport(monkeypatch, reply)
+
+    async def run() -> None:
+        nonlocal both_started
+        both_started = asyncio.Event()
+        async with API(APP_ID, "synthetic-bearer-secret") as client:
+            client._state.access_token = TOKEN
+            client._state.refresh_token = "synthetic-bearer-refresh"
+            results = await asyncio.wait_for(
+                asyncio.gather(
+                    client.basic._request_with_sign("GET", "/synthetic/basic"),
+                    client.ads._request_with_sign(
+                        "POST", "/synthetic/ads", body={"filter": 0}
+                    ),
+                ),
+                timeout=2,
+            )
+            assert results == [SUCCESS, SUCCESS]
+            assert client._state.token_version == 1
+            for url in ["/synthetic/basic", "/synthetic/ads"]:
+                business = [send for send in sends if send["url"] == url]
+                assert len(business) == 2
+                assert_signed_send(client, business[0], TOKEN)
+                assert_signed_send(client, business[1], NEXT_TOKEN)
+
+    asyncio.run(run())
+    assert len([send for send in sends if send["url"] == route.AUTH_REFRESH_TOKEN]) == 1
+
+
+@pytest.mark.parametrize("initial", [True, False])
+def test_token_acquisition_and_refresh_keep_independent_unsigned_transport(
+    monkeypatch: pytest.MonkeyPatch, initial: bool
+) -> None:
+    attempts = 0
+
+    def reply(send: dict[str, object]) -> dict[str, object]:
+        nonlocal attempts
+        if send["url"] in {route.AUTH_GET_TOKEN, route.AUTH_REFRESH_TOKEN}:
+            return token_response()
+        attempts += 1
+        return {"code": 2001003} if not initial and attempts == 1 else SUCCESS
+
+    sends = capture_transport(monkeypatch, reply)
+    api = make_api()
+    if initial:
+        api._state.access_token = None
+        api._state.refresh_token = None
+    assert asyncio.run(send_business(api)) == SUCCESS
+    auth = [send for send in sends if send["url"] != BUSINESS_URL]
+    assert len(auth) == 1
+    expected_url = route.AUTH_GET_TOKEN if initial else route.AUTH_REFRESH_TOKEN
+    expected_query = (
+        {"appId": APP_ID, "appSecret": "synthetic-bearer-secret"}
+        if initial
+        else {
+            "appId": APP_ID,
+            "refreshToken": "synthetic-bearer-refresh",
+        }
+    )
+    assert auth[0]["url"] == expected_url and auth[0]["method"] == "POST"
+    assert auth[0]["body"] is None
+    assert auth[0]["query"] is None
+    assert auth[0]["form"] == expected_query
+    assert auth[0]["headers"]["Content-Type"].startswith("multipart/form-data; boundary=")
+    assert "Authorization" not in auth[0]["headers"]
+    assert "Authorization" not in auth[0]["session_headers"]
+    assert_signed_send(api, sends[-1], NEXT_TOKEN)
+
+
+@pytest.mark.parametrize("code", [3001022, "3001022", 3001025, "3001025"])
+def test_bearer_request_errors_never_refresh_retry_fallback_or_expose_token(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, code: int | str
+) -> None:
+    sends = capture_transport(
+        monkeypatch, lambda send: {"code": code, "message": "synthetic rejection"}
+    )
+    api = make_api()
+    update = AsyncMock(side_effect=AssertionError("request rejection must not refresh"))
+    monkeypatch.setattr(api, "_UpdateToken", update)
+    with pytest.raises(errors.RequestError) as caught:
+        asyncio.run(send_business(api))
+
+    assert isinstance(caught.value, errors.InvalidParametersError)
+    assert not isinstance(caught.value, errors.TokenError)
+    update.assert_not_awaited()
+    assert len(sends) == 1
+    assert_signed_send(api, sends[0], TOKEN)
+    diagnostics = (
+        str(caught.value) + repr(getattr(caught.value, "__notes__", [])) + caplog.text
+    )
+    assert TOKEN not in diagnostics
+    assert "synthetic-bearer-refresh" not in diagnostics
+
+
+@pytest.mark.parametrize("code", [3001001, "3001001"])
+def test_missing_common_parameter_description_does_not_require_query_token(
+    monkeypatch: pytest.MonkeyPatch, code: int | str
+) -> None:
+    sends = capture_transport(monkeypatch, lambda send: {"code": code})
+    api = make_api()
+    with pytest.raises(errors.InvalidParametersError) as caught:
+        asyncio.run(send_business(api))
+    message = str(caught.value).splitlines()[0]
+    assert all(key in message for key in ["app_key", "timestamp", "sign"])
+    assert "(access_token, app_key, timestamp, sign)" not in message
+    assert_signed_send(api, sends[0], TOKEN)
+
+
+@pytest.mark.parametrize("fetch", ["fetch_marketplaces", "fetch_states"])
+def test_formal_basic_collection_passes_through_sdk_bearer(
+    monkeypatch: pytest.MonkeyPatch,
+    fetch: str,
+) -> None:
+    from pathlib import Path
+
+    from response_contract import load_json_bytes
+
+    name = fetch.removeprefix("fetch_")
+    fixture = Path(__file__).parent / "fixtures/basic" / f"{name}.json"
+    response = load_json_bytes(fixture.read_bytes())["response"]
+    sends = capture_transport(monkeypatch, lambda send: response)
+
+    async def run() -> None:
+        async with API(APP_ID, "synthetic-bearer-secret") as client:
+            client._state.access_token = TOKEN
+            result = await client.basic.Marketplaces() if name == "marketplaces" else await client.basic.States("US")
+            assert result.response_count == len(response["data"])
+            assert_signed_send(client, sends[0], TOKEN)
+
+    asyncio.run(run())
+    expected = (
+        ("GET", basic_route.MARKETPLACES, None)
+        if fetch == "fetch_marketplaces"
+        else (
+            "POST",
+            basic_route.STATES,
+            {"country_code": "US"},
+        )
+    )
+    assert (sends[0]["method"], sends[0]["url"], sends[0]["body"]) == expected
+
+
+
+
+@pytest.mark.parametrize("method", ["RenameSellers", "EditExchangeRate"])
+def test_accepted_write_methods_prepare_bearer_packets_without_real_writes(
+    monkeypatch: pytest.MonkeyPatch, method: str
+) -> None:
+    class PacketObserved(Exception):
+        pass
+
+    sends = capture_transport(monkeypatch, lambda send: PacketObserved())
+
+    async def run() -> None:
+        async with API(APP_ID, "synthetic-bearer-secret") as client:
+            client._state.access_token = TOKEN
+            with pytest.raises(PacketObserved):
+                if method == "RenameSellers":
+                    await client.basic.RenameSellers(
+                        {"sid": 12345, "name": "synthetic-store"}
+                    )
+                else:
+                    await client.basic.EditExchangeRate("2026-09", "USD", "7.25")
+            assert_signed_send(client, sends[0], TOKEN)
+
+    asyncio.run(run())
+    target = (
+        basic_route.RENAME_SELLERS
+        if method == "RenameSellers"
+        else basic_route.EDIT_EXCHANGE_RATE
+    )
+    assert len(sends) == 1
+    assert (sends[0]["method"], sends[0]["url"]) == ("POST", target)
+    assert isinstance(sends[0]["body"], dict) and sends[0]["body"]
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+@pytest.mark.parametrize("branch", ["limit", "internal", "offline", "timeout", "generic"])
+def test_token_failures_omit_params_notes_on_every_exit(
+    monkeypatch: pytest.MonkeyPatch,
+    refresh: bool,
+    branch: str,
+) -> None:
+    import traceback
+
+    reply = {
+        "limit": {"code": 103},
+        "internal": {"code": 500},
+        "offline": TimeoutError("synthetic network failure"),
+        "timeout": TimeoutError("synthetic network failure"),
+        "generic": {"code": 2001013 if not refresh else 2001009},
+    }[branch]
+    sends = capture_transport(monkeypatch, lambda send: reply)
+    monkeypatch.setattr(utils, "check_internet_tcp", AsyncMock(return_value=branch != "offline"))
+    api = make_api()
+    observed = []
+    original = api._add_request_notes
+
+    def note_spy(*args: object, **kwargs: object) -> errors.ApiLimitError:
+        observed.append(kwargs)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(api, "_add_request_notes", note_spy)
+
+    async def run() -> TokenResponse:
+        async with api:
+            return await api._RefreshToken(api._state.refresh_token) if refresh else await api._AccessToken()
+
+    with pytest.raises(errors.BaseApiError) as caught:
+        asyncio.run(run())
+    assert len(sends) == 1
+    expected = {"appId": APP_ID, "refreshToken": "synthetic-bearer-refresh"} if refresh else {"appId": APP_ID, "appSecret": "synthetic-bearer-secret"}
+    assert sends[0]["body"] is None
+    assert sends[0]["form"] == expected
+    assert sends[0]["query"] is None
+    assert observed == [{"include_params_in_notes": False}]
+    rendered = "".join(traceback.format_exception(caught.value))
+    for value in expected.values():
+        assert value not in rendered + repr(getattr(caught.value, "__notes__", []))
+    assert not any("请求参数:" in note for note in getattr(caught.value, "__notes__", []))
+
+
+def test_ordinary_business_failure_keeps_params_notes(monkeypatch: pytest.MonkeyPatch) -> None:
+    capture_transport(monkeypatch, lambda send: {"code": 3001022})
+    api = make_api()
+    with pytest.raises(errors.RequestError) as caught:
+        asyncio.run(send_business(api, params={"ordinary": "visible-value"}))
+    assert any("visible-value" in note for note in caught.value.__notes__)
+
+
+def test_params_note_opt_out_skips_repr_and_preserves_other_notes() -> None:
+    class ExplosiveRepr:
+        def __repr__(self) -> NoReturn:
+            raise AssertionError("params must not be formatted")
+
+    exc = RuntimeError("synthetic")
+    result = BaseAPI._add_request_notes(exc, ExplosiveRepr(), {"body": "unchanged"}, 2, include_params_in_notes=False)
+    assert result is exc
+    assert exc.__notes__ == ["请求实体: {'body': 'unchanged'}", "重试次数: 2"]
+    default = BaseAPI._add_request_notes(RuntimeError("synthetic"), {"x": 1}, None, 0)
+    assert default.__notes__ == ["请求参数: {'x': 1}"]
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+def test_successful_token_request_does_not_build_error_notes(
+    monkeypatch: pytest.MonkeyPatch,
+    refresh: bool,
+) -> None:
+    capture_transport(monkeypatch, lambda send: token_response())
+    api = make_api()
+    monkeypatch.setattr(api, "_add_request_notes", Mock(side_effect=AssertionError("success must not build notes")))
+
+    async def run() -> TokenResponse:
+        async with api:
+            return await api._RefreshToken(api._state.refresh_token) if refresh else await api._AccessToken()
+
+    assert asyncio.run(run()).access_token == NEXT_TOKEN
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+@pytest.mark.parametrize("branch", ["limit", "internal", "offline", "timeout"])
+def test_token_retry_rebuilds_multipart_without_query_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    branch: str,
+    refresh: bool,
+) -> None:
+    count = 0
+
+    def reply(send: dict[str, object]) -> dict[str, object]:
+        nonlocal count
+        count += 1
+        if count == 1:
+            return {"code": 103 if branch == "limit" else 500} if branch in {"limit", "internal"} else TimeoutError("synthetic")
+        return token_response()
+
+    sends = capture_transport(monkeypatch, reply)
+    monkeypatch.setattr(utils, "check_internet_tcp", AsyncMock(return_value=branch != "offline"))
+    api = make_api()
+    setattr(api, {"limit": "_ignore_api_limit", "internal": "_ignore_internal_server_error", "offline": "_ignore_internet_connection", "timeout": "_ignore_timeout"}[branch], True)
+
+    async def run() -> TokenResponse:
+        async with api:
+            return await api._RefreshToken(api._state.refresh_token) if refresh else await api._AccessToken()
+
+    assert asyncio.run(run()).access_token == NEXT_TOKEN
+    assert len(sends) == 2
+    for send in sends:
+        assert send["query"] is None and send["body"] is None
+        expected = {"appId": APP_ID, "refreshToken": "synthetic-bearer-refresh"} if refresh else {"appId": APP_ID, "appSecret": "synthetic-bearer-secret"}
+        assert send["form"] == expected
+        assert send["url"] == (route.AUTH_REFRESH_TOKEN if refresh else route.AUTH_GET_TOKEN)
+    assert sends[0]["multipart_payload"] is not sends[1]["multipart_payload"]
+    assert sends[0]["headers"]["Content-Type"] != sends[1]["headers"]["Content-Type"]
+
+
+def test_gettoken_aiohttp_request_headers_override_session_json(monkeypatch: pytest.MonkeyPatch) -> None:
+    from aiohttp import ClientRequest
+    from yarl import URL
+
+    sends = capture_transport(monkeypatch, lambda send: token_response())
+    api = make_api()
+
+    async def run() -> None:
+        async with api:
+            await api._AccessToken()
+            send = sends[0]
+            headers = CIMultiDict(send["session_headers"])
+            headers.update(send["headers"])
+            request = ClientRequest(
+                "POST", URL("https://example.invalid" + route.AUTH_GET_TOKEN),
+                headers=headers, data=send["multipart_payload"],
+            )
+            assert not request.url.query_string
+            assert request.headers["Content-Type"] == send["headers"]["Content-Type"]
+            assert request.headers["Content-Type"].startswith("multipart/form-data; boundary=")
+            assert "Authorization" not in request.headers
+            assert send["form"] == {"appId": APP_ID, "appSecret": "synthetic-bearer-secret"}
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("code", [2001013, "2001013", 2001002, "2001002"])
+@pytest.mark.parametrize("url", [route.AUTH_GET_TOKEN, BUSINESS_URL])
+def test_app_credential_error_mapping_preserves_original_arguments(
+    monkeypatch: pytest.MonkeyPatch,
+    code: int | str,
+    url: str,
+) -> None:
+    payload = {"code": code, "msg": "synthetic app rejection", "data": {"safe": "dummy"}}
+    observed = []
+    original = errors.AppIdOrSecretError.__init__
+
+    def capture(self, *args: object) -> None:
+        observed.append(args)
+        original(self, *args)
+
+    monkeypatch.setattr(errors.AppIdOrSecretError, "__init__", capture)
+    with pytest.raises(errors.AppIdOrSecretError):
+        make_api()._handle_response_data(url, dumps(payload).encode(), False)
+    message = (
+        "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。"
+        if int(code) == 2001013 else "appSecret 不正确, 请检查值有效性"
+    )
+    assert observed == [(message, url, payload, code)]
+    assert type(observed[0][3]) is type(code)
+
+
+@pytest.mark.parametrize("code", [2001013, "2001013"])
+def test_app_credential_failure_on_business_route_does_not_refresh(
+    monkeypatch: pytest.MonkeyPatch,
+    code: int | str,
+) -> None:
+    sends = capture_transport(monkeypatch, lambda send: {"code": code})
+    api = make_api()
+    update = AsyncMock(side_effect=AssertionError("app rejection must not refresh"))
+    monkeypatch.setattr(api, "_UpdateToken", update)
+    with pytest.raises(errors.AppIdOrSecretError):
+        asyncio.run(send_business(api))
+    update.assert_not_awaited()
+    assert len(sends) == 1
+    assert_signed_send(api, sends[0], TOKEN)
+
+
+
+@pytest.mark.parametrize("code", [1000, "1000"])
+def test_business_operation_error_from_public_category_request(
+    monkeypatch: pytest.MonkeyPatch, code: int | str,
+) -> None:
+    raw = {
+        "code": code,
+        "message": "领星的原始业务错误提示",
+        "error_details": [
+            {"params": {"id": "77777"}, "message": "错误：未找到对应的分类"},
+            "分类简码无效",
+            {"params": {"id": "77778"}},
+        ],
+        "request_id": "synthetic-business-request",
+        "data": [],
+        "total": 0,
+    }
+    sends = capture_transport(monkeypatch, lambda _: raw)
+    client = API(APP_ID, "synthetic-bearer-secret")
+    client._state.access_token = TOKEN
+
+    async def call() -> None:
+        async with client:
+            await client.product.EditProductCategories(
+                {"category_id": 77777, "category_name": "示例分类"},
+            )
+
+    with pytest.raises(errors.BusinessOperationError) as caught:
+        asyncio.run(call())
+    error = caught.value
+    assert isinstance(error, errors.RequestError)
+    assert type(error).__init__ is errors.RequestError.__init__
+    assert set(vars(error)) == {"__notes__"}
+    assert str(error).splitlines() == [
+        "业务处理失败",
+        f"请求路径: {sends[0]['url']}",
+        f"数据信息: {raw!r}",
+        f"错误代码: {code!r}",
+    ]
+    assert len(sends) == 1
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"msg": "UPC 错误示例"},
+        {"message": "", "error_details": []},
+        {"message": "", "error_details": {"unexpected": "keep raw"}},
+    ],
+)
+def test_business_operation_error_preserves_original_response(
+    extra: dict[str, object],
+) -> None:
+    raw = {"code": 1000, "request_id": 17, **extra}
+    with pytest.raises(errors.BusinessOperationError) as caught:
+        make_api()._handle_response_data(
+            product_route.EDIT_PRODUCT_CATEGORIES, dumps(raw).encode(), False,
+        )
+    error = caught.value
+    assert str(error).splitlines() == [
+        "业务处理失败",
+        f"请求路径: {product_route.EDIT_PRODUCT_CATEGORIES}",
+        f"数据信息: {raw!r}",
+        "错误代码: 1000",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("code", "message", "error_class"),
+    [
+        (1000, "请求listing服务失败：示例", errors.InternalServerError),
+        (102, "参数不合法", errors.InvalidParametersError),
+        (654321, "其他错误", errors.UnknownRequestError),
+    ],
+)
+def test_business_operation_mapping_preserves_other_error_types(
+    code: int, message: str, error_class: type[errors.RequestError],
+) -> None:
+    raw = {"code": code, "message": message}
+    with pytest.raises(error_class) as caught:
+        make_api()._handle_response_data(BUSINESS_URL, dumps(raw).encode(), False)
+    assert type(caught.value) is error_class
+
+
+@pytest.mark.parametrize(
+    "url", [product_route.PRODUCT_CATEGORIES, product_route.PRODUCT_CODES, BUSINESS_URL],
+)
+def test_business_code_1000_remains_unknown_on_other_routes(url: str) -> None:
+    raw = {"code": 1000, "message": "业务处理失败", "error_details": ["上游原始详情"]}
+    with pytest.raises(errors.UnknownRequestError) as caught:
+        make_api()._handle_response_data(url, dumps(raw).encode(), False)
+    assert type(caught.value) is errors.UnknownRequestError
+    assert str(caught.value).splitlines() == [
+        "未知的 api 错误",
+        f"请求路径: {url}",
+        f"数据信息: {raw!r}",
+        "错误代码: 1000",
+    ]

@@ -1,0 +1,23 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.ShipmentSettlements",
+  "response": {
+    "code": 1,
+    "msg": "操作成功",
+    "data": {
+      "records": [],
+      "total": 2,
+      "size": 1,
+      "current": 3,
+      "orders": [],
+      "optimizeCountSql": true,
+      "hitCount": false,
+      "countId": null,
+      "maxLimit": null,
+      "searchCount": true,
+      "pages": 2
+    },
+    "traceId": "00000000-0000-0000-0000-000000000000.0000000000284",
+    "success": true
+  }
+}

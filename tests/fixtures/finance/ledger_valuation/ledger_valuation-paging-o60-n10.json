@@ -1,0 +1,21 @@
+{
+  "source": "local_raw",
+  "endpoint": "finance.LedgerValuation",
+  "response": {
+    "code": 0,
+    "msg": "操作成功",
+    "data": {
+      "current": 7,
+      "total": 57,
+      "pages": 6,
+      "size": 10,
+      "records": [],
+      "orders": [],
+      "hit_count": false,
+      "optimize_count_sql": true,
+      "search_count": true
+    },
+    "traceId": "00a0aa00-0aa0-0aa0-a000-aaa0aa000000.0000000000001",
+    "success": true
+  }
+}

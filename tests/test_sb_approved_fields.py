@@ -11,7 +11,7 @@ from response_contract import ContractError
 from sb_entities_contract import validate_sb_entity_response
 
 
-def response(method):
+def response(method: str) -> dict[str, object]:
     row = {'profile_id': 123456789012345, 'campaign_id': 234567890123456,
            'ad_group_id': 345678901234567}
     if method == 'SbCampaigns':
@@ -48,7 +48,11 @@ IGNORED = {
 
 @pytest.mark.parametrize('method,fields', tuple(IGNORED.items()))
 @pytest.mark.parametrize('value', [None, '', 0, False, 'nonempty', ['nonempty'], {'future': 'nonempty'}])
-def test_approved_row_fields_are_ignored_without_a_null_only_constraint(method, fields, value):
+def test_approved_row_fields_are_ignored_without_a_null_only_constraint(
+    method: str,
+    fields: tuple[str, ...],
+    value: bool | dict[str, str] | int | list[str] | str | None,
+) -> None:
     """包括活动creative/landing_page的明确忽略；非空值仍通过，原文仍完整。"""
     raw = response(method)
     raw['data'][0].update({field: deepcopy(value) for field in fields})
@@ -60,7 +64,7 @@ def test_approved_row_fields_are_ignored_without_a_null_only_constraint(method, 
 
 @pytest.mark.parametrize('method', tuple(IGNORED))
 @pytest.mark.parametrize('where', ['root', 'other_row_field'])
-def test_ignore_rules_do_not_hide_other_paths_or_unlisted_fields(method, where):
+def test_ignore_rules_do_not_hide_other_paths_or_unlisted_fields(method: str, where: str) -> None:
     raw = response(method)
     if where == 'root':
         raw[next(iter(IGNORED[method]))] = {'unexpected': True}
@@ -71,7 +75,7 @@ def test_ignore_rules_do_not_hide_other_paths_or_unlisted_fields(method, where):
 
 
 @pytest.mark.parametrize('value', [None, '', '2026-10-03 01:06:43', ' opaque time '])
-def test_last_over_budget_at_is_required_and_preserves_exact_string_or_null(value):
+def test_last_over_budget_at_is_required_and_preserves_exact_string_or_null(value: str | None) -> None:
     raw = response('SbCampaigns');raw['data'][0]['lastOverBudgetAt'] = value
     parsed = validate_sb_entity_response(raw, schema.SbCampaigns).data[0]
     assert parsed.last_over_budget_at == value and type(parsed.last_over_budget_at) is type(value)
@@ -84,13 +88,15 @@ def test_last_over_budget_at_is_required_and_preserves_exact_string_or_null(valu
 
 
 @pytest.mark.parametrize('value', [0, False, 1.5, [], {}])
-def test_new_time_field_does_not_accept_non_string_values(value):
+def test_new_time_field_does_not_accept_non_string_values(
+    value: bool | dict[str, object] | float | int | list[object],
+) -> None:
     raw = response('SbCampaigns');raw['data'][0]['lastOverBudgetAt'] = value
     with pytest.raises(ValidationError):
         schema.SbCampaigns.model_validate(raw)
 
 
-def test_creative_type_is_required_without_new_enum_and_has_semantic_field_order():
+def test_creative_type_is_required_without_new_enum_and_has_semantic_field_order() -> None:
     raw = response('SbCampaigns');raw['data'][0]['creative_type'] = 'FUTURE_TYPE'
     assert validate_sb_entity_response(raw, schema.SbCampaigns).data[0].creative_type == 'FUTURE_TYPE'
     fields = list(schema.SbCampaign.model_fields)
@@ -102,7 +108,7 @@ def test_creative_type_is_required_without_new_enum_and_has_semantic_field_order
 
 
 @pytest.mark.parametrize('value', [None, {}, {'unknown': 'nonempty'}, [1], 'opaque'])
-def test_creative_crop_and_deprecated_wire_id_are_ignored_at_only_the_approved_paths(value):
+def test_creative_crop_and_deprecated_wire_id_are_ignored_at_only_the_approved_paths(value: dict[str, str] | list[int] | str | None) -> None:
     raw = response('SbCreatives');row = raw['data'][0]
     row['creative_id'] = deepcopy(value)
     row['creative'].update(brandLogoCrop=deepcopy(value), customImageCrop=deepcopy(value),
@@ -118,7 +124,7 @@ def test_creative_crop_and_deprecated_wire_id_are_ignored_at_only_the_approved_p
             validate_sb_entity_response(bad, schema.SbCreatives)
 
 
-def test_approved_crops_keep_video_list_and_required_configuration_strict():
+def test_approved_crops_keep_video_list_and_required_configuration_strict() -> None:
     raw = response('SbCreatives');raw['data'][0]['creative']['customImages'] = []
     validate_sb_entity_response(raw, schema.SbCreatives)
     raw['data'][0]['video_creatives'] = {'unapproved': 'not a list'}

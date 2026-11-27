@@ -1,0 +1,258 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaInventory",
+  "source_sha256": "4674b6c43f5d01ef3d01f2c9b60c3ab08ef9deee0923ea9ddb7c5b341307b7b9",
+  "checks": {
+    "pagination_first_two": {
+      "status": "proved"
+    },
+    "repeat_page": {
+      "status": "observed"
+    },
+    "warehouse_samples": {
+      "status": "observed",
+      "rows": 394
+    },
+    "total_samples": {
+      "status": "observed",
+      "rows": 394
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "maximum_page_length",
+    "nonnull_inbound_quantities_live"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "length": 4,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-baseline.json",
+      "sha256": "722236ebc2b887ee18c55c8616330cf56490ec924819baf44b200655dabf9138"
+    },
+    {
+      "label": "first",
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-first.json",
+      "sha256": "c47af21bcc649ed4e3a9ff17d3bcfdddb65b242e3a12b52d8521a7e108711f27"
+    },
+    {
+      "label": "next",
+      "request": {
+        "length": 2,
+        "offset": 2,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-next.json",
+      "sha256": "ea7fb208e4734bb9f7656db78649fcd932ecad1a35f8e0d0c1026e9ddd101ce5"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "length": 0,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-length-zero.json",
+      "sha256": "cd342dd57ff40fc4ae1f7c8a07b2ed955fce4a1f2b3bee29d34106df63cce558"
+    },
+    {
+      "label": "unknown-sid",
+      "request": {
+        "length": 2,
+        "sid": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory-unknown-sid.json",
+      "sha256": "137fa004fc1c89e5a11b00164a6789b84dfcfd257e26eec4d6fc435dfc561049"
+    },
+    {
+      "label": "past-end",
+      "request": {
+        "length": 3,
+        "offset": 100000,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "source_fba_inventory-past-end.json",
+      "sha256": "5f88ee27e7755713b4fa0a70bad14db544439233ea430504fe9fbc6b7947ef6d"
+    },
+    {
+      "label": "another-shop",
+      "request": {
+        "length": 4,
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-another-shop.json",
+      "sha256": "ab537b13feab8fcfb4d2c741348c4bd6abf2c003219233893176a374088a3ad7"
+    },
+    {
+      "label": "repeat",
+      "request": {
+        "length": 4,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-repeat.json",
+      "sha256": "722236ebc2b887ee18c55c8616330cf56490ec924819baf44b200655dabf9138"
+    },
+    {
+      "label": "omitted-length",
+      "request": {
+        "offset": 386,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-omitted-length.json",
+      "sha256": "2bde3cd52d04c35596e29ef93ec21383f391ba6f318eeecbf6d0e008b1db6306"
+    },
+    {
+      "label": "default-length",
+      "request": {
+        "length": 1000,
+        "offset": 386,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-default-length.json",
+      "sha256": "2bde3cd52d04c35596e29ef93ec21383f391ba6f318eeecbf6d0e008b1db6306"
+    },
+    {
+      "label": "above-default",
+      "request": {
+        "length": 1001,
+        "offset": 386,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "source_fba_inventory-above-default.json",
+      "sha256": "2bde3cd52d04c35596e29ef93ec21383f391ba6f318eeecbf6d0e008b1db6306"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 4,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "first",
+      "arguments": {
+        "length": 2,
+        "offset": 0,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "next",
+      "arguments": {
+        "length": 2,
+        "offset": 2,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "length": 0,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "unknown-sid",
+      "arguments": {
+        "length": 2,
+        "sid": 0
+      }
+    },
+    {
+      "label": "past-end",
+      "arguments": {
+        "length": 3,
+        "offset": 100000,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "another-shop",
+      "arguments": {
+        "length": 4,
+        "sid": 90001
+      }
+    },
+    {
+      "label": "repeat",
+      "arguments": {
+        "length": 4,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "omitted-length",
+      "arguments": {
+        "offset": 386,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "default-length",
+      "arguments": {
+        "length": 1000,
+        "offset": 386,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "above-default",
+      "arguments": {
+        "length": 1001,
+        "offset": 386,
+        "sid": 90002
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 11,
+    "row_occurrences": 418
+  },
+  "diagnostics": [],
+  "source_business_attempts": 11,
+  "imported_read_count": 11
+}

@@ -1,0 +1,60 @@
+{
+  "source": "local_raw",
+  "endpoint": "fba.StaPlanDetail",
+  "response": {
+    "code": 0,
+    "message": "操作成功",
+    "errorDetails": null,
+    "requestId": "00000000000000000000000000000000.0000000000323",
+    "responseTime": "2001-05-07T05:14:11.000",
+    "request_id": "00000000000000000000000000000000.0000000000323",
+    "response_time": "2001-05-07T05:14:11.000",
+    "data": {
+      "inboundPlanId": "wfaa0a00a0-aa0a-0a00-00a0-aa0a0a0a0018",
+      "planName": "",
+      "positionType": "2",
+      "gmtCreate": "2026-10-13 15:32",
+      "gmtModified": "2026-10-17 02:22",
+      "planCreateTime": "2026-10-13 15:29",
+      "planUpdateTime": "2026-10-15 13:51",
+      "status": "VOIDED",
+      "shipmentList": [
+        {
+          "shipmentId": "sh000aa00a-0a00-00a0-aa00-00a000000a03",
+          "shipmentConfirmationId": "FBA00AAAA0AH",
+          "status": "CANCELLED",
+          "freightBillNumber": null,
+          "pickUpId": null
+        }
+      ],
+      "addressVO": {
+        "addressLine1": "AA. AA. A. AAAAAAAAAAA 00 AAAA AA000-000 AAAA AAAAAAAAAAP",
+        "addressLine2": "Aaaa a. 00-13",
+        "city": "A示aa Aaaa例aaaaam",
+        "countryCode": "PL",
+        "countryName": "PL",
+        "stateOrProvinceCode": "AAAAAAAAAAR",
+        "shipperName": "AAAA AAAAAAJ",
+        "postalCode": "00-002",
+        "email": "aaaa.aaaaaa@aaa-aaaaaaa.aad",
+        "phoneNumber": "+00 0000 000 00 02"
+      },
+      "productList": [
+        {
+          "msku": "000-AA-000-AA-AA-Aaed",
+          "fnsku": "A000AAA0AH",
+          "asin": "A0AAA0AAII",
+          "parentAsin": "A0AAA0AAII",
+          "productName": "000-AA-A0AAA0AAAY",
+          "sku": "000-AA-000-AA-AA-Aaaz",
+          "title": "Aaaaaaaaa 000 AA Aaaa & Aaaaaaa Aaaaa Aaaaaaaá - 0000+ Aaaaa, Aaaaaaa̧aaa AA 000 Aaaaaaaa, Aaaaa 000 Aaaaaaaaaa aaaa AA Aaaaaaa 0000a 0000a 0000a 0000a 0000a 0000 Aaaa 0000a 0000a 0000a 0000 0021",
+          "url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/00AaaAAaaAA._AA20_.jpg",
+          "quantity": 200,
+          "labelOwner": "SELLER",
+          "prepOwner": "SELLER",
+          "expiration": null
+        }
+      ]
+    }
+  }
+}

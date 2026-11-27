@@ -8,7 +8,7 @@ from lingxingapi.ads.schema import Portfolios
 from response_contract import ContractError, contract_issues, parsed_value_issues, validate_response
 
 
-def validate_portfolios_response(raw, *, scenario: str | None = None) -> Portfolios:
+def validate_portfolios_response(raw: object, *, scenario: str | None = None) -> Portfolios:
     """非空复用完整契约；已约定空状态/终止页只确认外层及空结果，元素覆盖仍缺失。"""
     if scenario != "empty_expected":
         return validate_response(raw, Portfolios)

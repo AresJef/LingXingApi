@@ -1,6 +1,7 @@
 """SbCreatives发布集合契约；只将已确认且证据相符的分页失败报告为警告。"""
 from __future__ import annotations
 
+from collections.abc import Mapping
 import inspect
 import warnings
 
@@ -14,7 +15,11 @@ class SbCreativePaginationWarning(UserWarning):
     """仅SbCreatives已确认的上游分页异常；不代替其他契约错误。"""
 
 
-def validate_creative_collection(manifest, records, responses):
+def validate_creative_collection(
+    manifest: dict[str, object],
+    records: Mapping[str, dict[str, object]],
+    responses: Mapping[str, dict[str, object]],
+) -> None:
     """核对本轮完整数据与清单状态；通过不报警，其他错误保持硬失败。"""
     assert manifest['endpoint'] == 'ads.SbCreatives'
     assert len(records) == manifest['planned_requests'] == 11 and manifest['not_run'] == []

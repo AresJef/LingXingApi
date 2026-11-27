@@ -1,0 +1,1753 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "finance.IncomeStatementParentAsins",
+  "source_sha256": "54738cf3d3ffb1b5099a65d330b04e12f0249711a0cb78a314b2bf505a6da0bf",
+  "checks": {
+    "complete_wire_and_output": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "new-live-requests",
+    "cross-record-identity-and-substring-search-preservation-in-public-fixtures"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-baseline.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "parent-discovery-offset1000",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 1000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-parent-discovery-offset1000.json",
+      "sha256": "43cd9d949cb9c20f5bad9439ebbbddf54fb5d365b2e4ee629550765fc3eb7de7"
+    },
+    {
+      "label": "defaults",
+      "request": {
+        "endDate": "2026-10-31",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-defaults.json",
+      "sha256": "54cfa33e911012840827cb7b03d7f93b66d877f78e644d523e059cd054e53435"
+    },
+    {
+      "label": "all-explicit",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "monthlyQuery": 0,
+        "offset": 0,
+        "orderStatus": "Disbursed",
+        "startDate": "2026-10-01",
+        "summaryEnabled": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-all-explicit.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "page0",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-page0.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "page-offset1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-page-offset1.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "page-offset5",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-page-offset5.json",
+      "sha256": "93339706837fc8031654b4bf7862fba2bfda987bc6c72f926283a8632fc4c540"
+    },
+    {
+      "label": "page0-repeat",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-page0-repeat.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "length1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 1,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-length1.json",
+      "sha256": "b356d0e58a3551c4979c16e9b06d16fcc8d618828ac25f3a136df9d0ce41d822"
+    },
+    {
+      "label": "length20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-length20.json",
+      "sha256": "7f4621cc8e638216d1cf5198a7ba711cab3922809945c50a15324af9d9a3cb4e"
+    },
+    {
+      "label": "length0",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 0,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-length0.json",
+      "sha256": "e5f89066b074118769188dfda857c59b40453bc3e96720bb06646ddbb8472fd6"
+    },
+    {
+      "label": "far-page",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "offset": 10000000,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-far-page.json",
+      "sha256": "034e15ad8fea036ef35d2f8f38557ac2d2c78ca7b6d0e02981f1be788abbd88a"
+    },
+    {
+      "label": "day-single",
+      "request": {
+        "endDate": "2026-10-20",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-day-single.json",
+      "sha256": "e97957bee1c412f35c0322012ddda32d0ee83cb9b5d62a0c138d0463f3780d85"
+    },
+    {
+      "label": "day-two",
+      "request": {
+        "endDate": "2026-10-21",
+        "length": 5,
+        "startDate": "2026-10-20"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-day-two.json",
+      "sha256": "640144c60162a9fde79d57843cdcd3456e40ab77b229817bad014a3f0aff3477"
+    },
+    {
+      "label": "day-span31",
+      "request": {
+        "endDate": "2026-11-01",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-day-span31.json",
+      "sha256": "28a21e885d80b4fe41a8ba9d7e33c2a8bc803b493b378b373a20510d0aca6af2"
+    },
+    {
+      "label": "day-leap",
+      "request": {
+        "endDate": "2024-02-29",
+        "length": 5,
+        "startDate": "2024-02-29"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-day-leap.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "day-future",
+      "request": {
+        "endDate": "2027-01-02",
+        "length": 5,
+        "startDate": "2027-01-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-day-future.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "datetime-input",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-datetime-input.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "month",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-month.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "month-partial",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-month-partial.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "month-literal",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-month-literal.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "summary1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-summary1.json",
+      "sha256": "b451eea83a3b78103d2365e3670c8c2d1d67db908dc84121962253f45c63b1b5"
+    },
+    {
+      "label": "summary2",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01",
+        "summaryEnabled": 2
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-summary2.json",
+      "sha256": "b451eea83a3b78103d2365e3670c8c2d1d67db908dc84121962253f45c63b1b5"
+    },
+    {
+      "label": "month-summary",
+      "request": {
+        "endDate": "2026-10",
+        "length": 5,
+        "monthlyQuery": 1,
+        "startDate": "2026-10",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-month-summary.json",
+      "sha256": "b451eea83a3b78103d2365e3670c8c2d1d67db908dc84121962253f45c63b1b5"
+    },
+    {
+      "label": "status-deferred",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "Deferred",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-deferred.json",
+      "sha256": "e6397d823fbcdbce61c60d4ca6f3b2b4f79602517c0ad589f2f0e425420a4674"
+    },
+    {
+      "label": "status-all",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "All",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-all.json",
+      "sha256": "be1398c04b7fdadfe3e30e743481889fbacb169aaa497e772a7f38351251a3c8"
+    },
+    {
+      "label": "status-presettled",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-presettled.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "status-alias",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "DisbursedAndPreSettled",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-alias.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "status-unknown",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "UNKNOWN",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-unknown.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "status-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "orderStatus": "disbursed",
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-status-lower.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "currency-usd",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-currency-usd.json",
+      "sha256": "ba8d1d69ac4d08be1475ae8da01d759f9affd67ff9316028038e4b3d7a4f2284"
+    },
+    {
+      "label": "currency-lower",
+      "request": {
+        "currencyCode": "USD",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-currency-lower.json",
+      "sha256": "ba8d1d69ac4d08be1475ae8da01d759f9affd67ff9316028038e4b3d7a4f2284"
+    },
+    {
+      "label": "currency-cny",
+      "request": {
+        "currencyCode": "CNY",
+        "endDate": "2026-10-31",
+        "length": 5,
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-currency-cny.json",
+      "sha256": "d0ce3e95a8c1cfa843af0658e7e7adfe530cbd4e440e9e9a2a1f0bf6f9b73faf"
+    },
+    {
+      "label": "search-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-single.json",
+      "sha256": "8f61c7bc56f654767af97ecb11d5f63632de2b65da0b6103c0aacd371bdbab13"
+    },
+    {
+      "label": "search-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-list.json",
+      "sha256": "8f61c7bc56f654767af97ecb11d5f63632de2b65da0b6103c0aacd371bdbab13"
+    },
+    {
+      "label": "search-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-duplicate.json",
+      "sha256": "8f61c7bc56f654767af97ecb11d5f63632de2b65da0b6103c0aacd371bdbab13"
+    },
+    {
+      "label": "search-whitespace",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-whitespace.json",
+      "sha256": "8f61c7bc56f654767af97ecb11d5f63632de2b65da0b6103c0aacd371bdbab13"
+    },
+    {
+      "label": "search-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-empty.json",
+      "sha256": "0efe2faee88f41b5d0e885a93ba8c3bc82ee5558c5d4c73ab7f7c3c74aeaceb3"
+    },
+    {
+      "label": "search-no-match",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-search-no-match.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "search-lower",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-search-lower.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "search-summary",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01",
+        "summaryEnabled": 1
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-summary.json",
+      "sha256": "cc334692afc76279756d7656077ac34fb69888617ddafaaabf6be33bbbd630d0"
+    },
+    {
+      "label": "search-page20",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 20,
+        "offset": 0,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-page20.json",
+      "sha256": "87601af76690631532fb273ada1eb9f84cf237510c1e0ad19cd52b1f8c46bb03"
+    },
+    {
+      "label": "sids-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-sids-zero.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "mid-us",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-mid-us.json",
+      "sha256": "15bcaa3733e6baf9d122a6cd61e6f1c439fd5f7add34bff701db1e2780ade3e3"
+    },
+    {
+      "label": "mid-us-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-mid-us-list.json",
+      "sha256": "15bcaa3733e6baf9d122a6cd61e6f1c439fd5f7add34bff701db1e2780ade3e3"
+    },
+    {
+      "label": "mid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-mid-duplicate.json",
+      "sha256": "15bcaa3733e6baf9d122a6cd61e6f1c439fd5f7add34bff701db1e2780ade3e3"
+    },
+    {
+      "label": "mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-mid-zero.json",
+      "sha256": "4c8c1510288c95a8bbbf0ea9b1635bad0b0b80af9925d72d7af64e9fc18c016c"
+    },
+    {
+      "label": "sid-single",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-single.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-list",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-list.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-duplicate",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-duplicate.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-mid1",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-mid1.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-mid-other",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-mid-other.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-mid-zero",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-mid-zero.json",
+      "sha256": "2351f32bf8f17eef0251384140d04e4701b42218541afb311f7d56333f547682"
+    },
+    {
+      "label": "sid-search",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "sids": [
+          10001
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-sid-search.json",
+      "sha256": "a24920355597baa27433f1653862a0b444b70e553e25fca9f03fe460134d04b5"
+    },
+    {
+      "label": "search-two",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-two.json",
+      "sha256": "0a0572728bb51a1390441730387e662e5f9b300fb3eaa4fed7d09b42fb5b1871"
+    },
+    {
+      "label": "search-comma",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA,A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-search-comma.json",
+      "sha256": "ada1f14b764fb4ad1bcfbd7d65c94743fd1587c55c654452188f61e6774bc2ef"
+    },
+    {
+      "label": "search-second",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-second.json",
+      "sha256": "0ef2a54e820b169f6212776006e1681371fa99c835f6b76f22bace5241b67098"
+    },
+    {
+      "label": "search-mixed",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 5,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "income_statement_parent_asins-search-mixed.json",
+      "sha256": "8f61c7bc56f654767af97ecb11d5f63632de2b65da0b6103c0aacd371bdbab13"
+    },
+    {
+      "label": "length10000-empty",
+      "request": {
+        "endDate": "2026-10-31",
+        "length": 10000,
+        "searchField": "parent_asin",
+        "searchValue": [
+          "A0AAA0AAAA"
+        ],
+        "startDate": "2026-10-01"
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "income_statement_parent_asins-length10000-empty.json",
+      "sha256": "3ec7972f15293403d0f2d3659f3b107a215ac7e59769656f33336b838653f64c"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "parent-discovery-offset1000",
+      "arguments": {
+        "offset": 1000,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "defaults",
+      "arguments": {
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "all-explicit",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "query_dimension": 0,
+        "transaction_status": "Disbursed",
+        "summarize": 0
+      }
+    },
+    {
+      "label": "page0",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset1",
+      "arguments": {
+        "offset": 1,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page-offset5",
+      "arguments": {
+        "offset": 5,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "page0-repeat",
+      "arguments": {
+        "offset": 0,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length1",
+      "arguments": {
+        "length": 1,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length20",
+      "arguments": {
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "length0",
+      "arguments": {
+        "length": 0,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "far-page",
+      "arguments": {
+        "offset": 10000000,
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "day-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-20"
+      }
+    },
+    {
+      "label": "day-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-21"
+      }
+    },
+    {
+      "label": "day-span31",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-11-01"
+      }
+    },
+    {
+      "label": "day-leap",
+      "arguments": {
+        "length": 5,
+        "start_date": "2024-02-29",
+        "end_date": "2024-02-29"
+      }
+    },
+    {
+      "label": "day-future",
+      "arguments": {
+        "length": 5,
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-02"
+      }
+    },
+    {
+      "label": "datetime-input",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "month",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-partial",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "month-literal",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1
+      }
+    },
+    {
+      "label": "summary1",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1
+      }
+    },
+    {
+      "label": "summary2",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 2
+      }
+    },
+    {
+      "label": "month-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10",
+        "end_date": "2026-10",
+        "query_dimension": 1,
+        "summarize": 1
+      }
+    },
+    {
+      "label": "status-deferred",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "Deferred"
+      }
+    },
+    {
+      "label": "status-all",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "All"
+      }
+    },
+    {
+      "label": "status-presettled",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-alias",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "DisbursedAndPreSettled"
+      }
+    },
+    {
+      "label": "status-unknown",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "UNKNOWN"
+      }
+    },
+    {
+      "label": "status-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "transaction_status": "disbursed"
+      }
+    },
+    {
+      "label": "currency-usd",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "USD"
+      }
+    },
+    {
+      "label": "currency-cny",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "currency_code": "CNY"
+      }
+    },
+    {
+      "label": "search-single",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-list",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-duplicate",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-whitespace",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-empty",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": []
+      }
+    },
+    {
+      "label": "search-no-match",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-lower",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-summary",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "summarize": 1,
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-page20",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "sids-zero",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-us-list",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-duplicate",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1,
+          1
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-single",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-list",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-duplicate",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001,
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid1",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          1
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-other",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          2
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-mid-zero",
+      "arguments": {
+        "length": 5,
+        "mids": [
+          0
+        ],
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31"
+      }
+    },
+    {
+      "label": "sid-search",
+      "arguments": {
+        "length": 5,
+        "sids": [
+          10001
+        ],
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-two",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-comma",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA,A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-second",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "search-mixed",
+      "arguments": {
+        "length": 5,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA",
+          "A0AAA0AAAA"
+        ]
+      }
+    },
+    {
+      "label": "length10000-empty",
+      "arguments": {
+        "length": 10000,
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "search_field": "parent_asin",
+        "search_value": [
+          "A0AAA0AAAA"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "successful_responses": 59,
+    "empty_responses": 10,
+    "row_appearances": 295,
+    "record_field_count": 212,
+    "nonempty_by_wire_field": {
+      "adjustments": 295,
+      "adsSbCost": 295,
+      "adsSbvCost": 295,
+      "adsSdCost": 295,
+      "adsSdSales": 295,
+      "adsSdSalesQuantity": 295,
+      "adsSpCost": 295,
+      "adsSpSales": 295,
+      "adsSpSalesQuantity": 295,
+      "amazonShippingReimbursement": 295,
+      "asin": 142,
+      "asins": 142,
+      "brandName": 115,
+      "cashOnDelivery": 295,
+      "categoryName": 0,
+      "cgAbsQuantity": 295,
+      "cgOtherCostsTotal": 295,
+      "cgOtherUnitCosts": 295,
+      "cgPriceAbsTotal": 295,
+      "cgPriceTotal": 295,
+      "cgQuantity": 295,
+      "cgTransportCostsTotal": 295,
+      "cgTransportUnitCosts": 295,
+      "cgUnitPrice": 295,
+      "chargebacks": 295,
+      "clawbacks": 295,
+      "costOfPoIntegersGranted": 295,
+      "costOfPoIntegersReturned": 295,
+      "country": 295,
+      "countryCode": 295,
+      "currencyCode": 295,
+      "currencyIcon": 295,
+      "customOrderFee": 295,
+      "customOrderFeeCommission": 295,
+      "customOrderFeePrincipal": 295,
+      "deferredSubStatus": 0,
+      "deferredSubStatusCode": 295,
+      "disposalQuantity": 295,
+      "fbaDeliveryFee": 295,
+      "fbaInventoryCredit": 295,
+      "fbaInventoryCreditQuantity": 295,
+      "fbaLiquidationProceeds": 295,
+      "fbaLiquidationProceedsAdjustments": 295,
+      "fbaReturnsQuantity": 295,
+      "fbaReturnsQuantityRate": 295,
+      "fbaReturnsSaleableQuantity": 295,
+      "fbaReturnsUnsaleableQuantity": 295,
+      "fbaSaleAmount": 295,
+      "fbaSalesQuantity": 295,
+      "fbaSalesRefunds": 295,
+      "fbaStorageFee": 295,
+      "fbaStorageFeeAccrual": 295,
+      "fbaStorageFeeAccrualDifference": 295,
+      "fbaTransactionFeeRefunds": 295,
+      "fbmSaleAmount": 295,
+      "fbmSalesQuantity": 295,
+      "fbmSalesRefunds": 295,
+      "giftWrapCreditRefunds": 295,
+      "giftWrapCredits": 295,
+      "grossProfit": 295,
+      "grossProfitIncome": 295,
+      "grossProfitTax": 295,
+      "grossRate": 295,
+      "guaranteeClaims": 295,
+      "hasCgOtherCostsDetail": 295,
+      "hasCgPriceDetail": 295,
+      "hasCgTransportCostsDetail": 295,
+      "id": 295,
+      "isDisplayDetail": 295,
+      "itemName": 109,
+      "listingTagIds": 3,
+      "localName": 115,
+      "localSku": 115,
+      "longTermStorageFee": 295,
+      "longTermStorageFeeAccrual": 295,
+      "longTermStorageFeeAccrualDifference": 295,
+      "maxPostedDateDayLocale": 0,
+      "mcFbaDeliveryFee": 295,
+      "mcFbaFulfillmentFeesQuantity": 295,
+      "minPostedDateDayLocale": 0,
+      "model": 115,
+      "netcoTransaction": 295,
+      "otherFeeStr": 0,
+      "otherInAmount": 295,
+      "otherTransactionFeeRefunds": 295,
+      "otherTransactionFees": 295,
+      "others": 295,
+      "parentAsin": 136,
+      "platformExpense": 295,
+      "platformFee": 295,
+      "platformIncome": 295,
+      "pointsAdjusted": 295,
+      "postedDateDayLocale": 0,
+      "postedDateLocale": 295,
+      "principalRealname": 115,
+      "productDeveloperRealname": 0,
+      "promotionFee": 295,
+      "promotionalRebateRefunds": 295,
+      "promotionalRebates": 295,
+      "proportionOfCg": 295,
+      "proportionOfCgOtherCosts": 295,
+      "proportionOfCgTransport": 295,
+      "proportionOfTotalCost": 295,
+      "refundAdministrationFees": 295,
+      "refundForAdvertiser": 295,
+      "refundTaxWithheld": 295,
+      "refundsQuantity": 295,
+      "refundsRate": 295,
+      "reimbursements": 295,
+      "removalQuantity": 295,
+      "reshipFbaProductSaleRefundsQuantity": 295,
+      "reshipFbaProductSalesQuantity": 295,
+      "reshipFbmProductSaleRefundsQuantity": 295,
+      "reshipFbmProductSalesQuantity": 295,
+      "roi": 295,
+      "safeTReimbursement": 295,
+      "salesTaxRefund": 295,
+      "salesTaxWithheld": 295,
+      "sellingFeeRefunds": 295,
+      "sharedAdsAlCost": 295,
+      "sharedAdsCcCost": 295,
+      "sharedAdsSarCost": 295,
+      "sharedAdsSbSales": 295,
+      "sharedAdsSbSalesQuantity": 295,
+      "sharedAdsSbvSales": 295,
+      "sharedAdsSbvSalesQuantity": 295,
+      "sharedAdsSspaotCost": 295,
+      "sharedAglInboundFee": 295,
+      "sharedAmazonPartneredCarrierShipmentFee": 295,
+      "sharedAmazonShippingChargeAdjustments": 295,
+      "sharedAwdProcessingFee": 295,
+      "sharedAwdStorageFee": 295,
+      "sharedAwdTransportationFee": 295,
+      "sharedBubblewrapFee": 295,
+      "sharedCarrierShippingLabelAdjustments": 295,
+      "sharedComminglingVatExpenses": 295,
+      "sharedComminglingVatIncome": 295,
+      "sharedCostOfAdvertising": 295,
+      "sharedCouponFee": 295,
+      "sharedEarlyReviewerProgramFee": 295,
+      "sharedFbaCustomerReturnFee": 295,
+      "sharedFbaDisposalFee": 295,
+      "sharedFbaInboundConvenienceFee": 295,
+      "sharedFbaInboundDefectFee": 295,
+      "sharedFbaInboundTransportationProgramFee": 295,
+      "sharedFbaIntegerernationalInboundFee": 295,
+      "sharedFbaOverageFee": 295,
+      "sharedFbaRemovalFee": 295,
+      "sharedFbaSendFee": 295,
+      "sharedFbaStorageFee": 295,
+      "sharedFbaTransactionCustomerReturnFee": 295,
+      "sharedItemFeeAdjustment": 295,
+      "sharedLabelingFee": 295,
+      "sharedLdFee": 295,
+      "sharedLiquidationsFees": 295,
+      "sharedLongTermStorageFee": 295,
+      "sharedManualProcessingFee": 295,
+      "sharedMcfPreferredFee": 295,
+      "sharedMfnPostageFee": 295,
+      "sharedOtherFbaInventoryFees": 295,
+      "sharedOtherServiceFees": 295,
+      "sharedPolybaggingFee": 295,
+      "sharedReceivablesDeductions": 295,
+      "sharedStarStorageFee": 295,
+      "sharedStorageRenewalBilling": 295,
+      "sharedStorageReservationFee": 295,
+      "sharedSubscriptionFee": 295,
+      "sharedTapingFee": 295,
+      "sharedTaxAdjustment": 295,
+      "sharedVineFee": 295,
+      "shippingCreditRefunds": 295,
+      "shippingCredits": 295,
+      "shippingLabelPurchases": 295,
+      "shippingLabelRefunds": 295,
+      "sid": 295,
+      "sids": 295,
+      "smallImageUrl": 109,
+      "storeName": 295,
+      "taxCollected": 295,
+      "taxCollectedDiscount": 295,
+      "taxCollectedGiftWrap": 295,
+      "taxCollectedProduct": 295,
+      "taxCollectedShipping": 295,
+      "taxRefunded": 295,
+      "taxRefundedDiscount": 295,
+      "taxRefundedGiftWrap": 295,
+      "taxRefundedProduct": 295,
+      "taxRefundedShipping": 295,
+      "tcsCgstCollected": 295,
+      "tcsCgstRefunded": 295,
+      "tcsIgstCollected": 295,
+      "tcsIgstRefunded": 295,
+      "tcsSgstCollected": 295,
+      "tcsSgstRefunded": 295,
+      "tdsSection194ONet": 295,
+      "totalAdsCost": 295,
+      "totalAdsSales": 295,
+      "totalAdsSalesQuantity": 295,
+      "totalCost": 295,
+      "totalFbaAndFbmAmount": 295,
+      "totalFbaAndFbmQuantity": 295,
+      "totalFbaDeliveryFee": 295,
+      "totalFeeRefunds": 295,
+      "totalPlatformOtherFee": 295,
+      "totalReshipQuantity": 295,
+      "totalSalesAmount": 295,
+      "totalSalesQuantity": 295,
+      "totalSalesRefunds": 295,
+      "totalSalesTax": 295,
+      "totalStorageFee": 295,
+      "transactionStatus": 295,
+      "transactionStatusCode": 295
+    }
+  },
+  "diagnostics": [],
+  "source_business_attempts": 59,
+  "imported_read_count": 0
+}

@@ -6,7 +6,7 @@ from response_contract import validate_response
 from sample_collection import load_collection, same_data
 
 
-def test_current_seller_reference_segments_and_stability():
+def test_current_seller_reference_segments_and_stability() -> None:
     manifest, records, responses = load_collection(Path(__file__).with_name("fixtures") / "ads/basic/common/ad_profiles-manifest.json", "ads.AdProfiles")
     assert len(records) == manifest["planned_requests"] == 4
     assert set(records) == {"reference-direct", "offset-first", "offset-second", "reference-end"}

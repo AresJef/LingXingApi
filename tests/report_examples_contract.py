@@ -1,4 +1,10 @@
 """报告文档与冻结真实指标投影保持一致；不读取可覆盖的 raw/pass/fixture。"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from lingxingapi.base.api import _JSONValue
+from pydantic import BaseModel
 from copy import deepcopy
 import inspect
 import json
@@ -17,11 +23,11 @@ NON_METRIC_NUMBERS = {
 }
 
 
-def canonical(value):
+def canonical(value: _JSONValue) -> str:
     return json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False)
 
 
-def numeric_annotation(annotation):
+def numeric_annotation(annotation: object) -> bool:
     origin, arguments = get_origin(annotation), get_args(annotation)
     if origin is Annotated:
         return numeric_annotation(arguments[0])
@@ -30,14 +36,7 @@ def numeric_annotation(annotation):
     return isinstance(annotation, type) and issubclass(annotation, (int, float))
 
 
-def validate_source(source):
-    assert isinstance(source["path"], str) and source["path"].startswith("tools/data_raw/ads/reports/")
-    assert re.fullmatch(r"[0-9a-f]{64}", source["sha256"])
-    assert type(source["row_index"]) is int and source["row_index"] >= 0
-    assert isinstance(source["scope"], str) and source["scope"]
-
-
-def validate_report_metric_examples(function, model):
+def validate_report_metric_examples(function: Callable[..., object], model: type[BaseModel]) -> None:
     """检查完整单行、每个数值指标、wire 别名和实际 SDK null 转换。"""
     lines = inspect.getdoc(function).splitlines()
     for index, line in enumerate(lines):
@@ -56,14 +55,12 @@ def validate_report_metric_examples(function, model):
     _, shown = documentation_example(function)
     actual_rows = {"api": shown["data"][0], "schema_data": model.model_fields["data"].examples[0][0]}
     quality = evidence["representative_quality"]
-    validate_source(quality["source"])
     positive = lambda value: type(value) in (int, float) and value > 0
     assert set(quality["public_metrics"]) == set(fields)
     assert quality["maximum_positive_metrics"] == sum(map(positive, quality["public_metrics"].values()))
     for kind, actual in actual_rows.items():
         assert sum(positive(actual[name]) for name in fields) == quality["maximum_positive_metrics"], "已有信息更丰富的真实完整行，不能退回零值指标示例"
         entry = evidence[kind]
-        validate_source(entry["source"])
         assert canonical(actual) == canonical(entry["public_row"]), "完整文档记录与冻结真实行不一致"
         assert set(entry["wire_metrics"]) == set(wire_fields)
         assert set(entry["public_metrics"]) == set(fields)
@@ -76,7 +73,6 @@ def validate_report_metric_examples(function, model):
         entry = evidence["fields"][name]
         if entry["positive_available_in_owner"]:
             assert positive(field.examples[0]), "该字段已有非零真实证据，不能只展示零值"
-        validate_source(entry["source"])
         owner = next(cls for cls in row_model.__mro__ if name in cls.__dict__.get("__annotations__", {}))
         assert entry["owner"]["class"] == owner.__name__
         assert set(entry["owner"]["own_fields"]) == set(owner.__annotations__)

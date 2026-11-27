@@ -1,0 +1,337 @@
+{
+  "format": "api-fixtures-v1",
+  "source": "local_raw",
+  "endpoint": "source.FbaInventoryHealth",
+  "source_sha256": "95eda07ba29d769a7c4a2f2eccbf5aa5191db4916fde3cf84fdd82d41e1cad57",
+  "checks": {
+    "wire": {
+      "status": "proved"
+    },
+    "default_page": {
+      "status": "proved"
+    },
+    "multi_shop": {
+      "status": "proved"
+    }
+  },
+  "relationships": {},
+  "planned_requests": 0,
+  "not_run": [
+    "maximum_length",
+    "nonempty_licc_and_ltsf"
+  ],
+  "samples": [
+    {
+      "label": "baseline",
+      "request": {
+        "length": 4,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-baseline.json",
+      "sha256": "f15ddd5419b716a20eb1cf4ec704e78ad8d3eb976123abfab8e2b4192f4c56e0"
+    },
+    {
+      "label": "first",
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-first.json",
+      "sha256": "0ec9c421587503e32a8ab52a00d59317694328beadd4ec4ec4ebfed8b28ae754"
+    },
+    {
+      "label": "next",
+      "request": {
+        "length": 2,
+        "offset": 2,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-next.json",
+      "sha256": "6d94b4f5963f8f8180b709470f84ded2d6f6745b99b7ae1357519b3be03fd1a1"
+    },
+    {
+      "label": "length-zero",
+      "request": {
+        "length": 0,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-length-zero.json",
+      "sha256": "9caa4a39f8534be1e8953d0985e88a3afa5dfe819d6ad60bef8518a225d233f3"
+    },
+    {
+      "label": "past-end",
+      "request": {
+        "length": 3,
+        "offset": 100000,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": "empty_expected",
+      "fixture": "fba_inventory_health-past-end.json",
+      "sha256": "c5b231c6f905bd5b9fd63a9852679993f1d2d78900f73bd4b624f4cb3014c22c"
+    },
+    {
+      "label": "another-shop",
+      "request": {
+        "length": 4,
+        "sid": 90001
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-another-shop.json",
+      "sha256": "1431e5ec001fc07aaec51203881a734eecb4b4cdfa51908af2ce2b003c4fe076"
+    },
+    {
+      "label": "repeat",
+      "request": {
+        "length": 4,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-repeat.json",
+      "sha256": "f15ddd5419b716a20eb1cf4ec704e78ad8d3eb976123abfab8e2b4192f4c56e0"
+    },
+    {
+      "label": "omitted-length",
+      "request": {
+        "offset": 1,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-omitted-length.json",
+      "sha256": "706aa25edd3dcd905914db4ab246f8ae4a689f520b73282bcc9fedae75e6bcf0"
+    },
+    {
+      "label": "default-length",
+      "request": {
+        "length": 20,
+        "offset": 1,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-default-length.json",
+      "sha256": "706aa25edd3dcd905914db4ab246f8ae4a689f520b73282bcc9fedae75e6bcf0"
+    },
+    {
+      "label": "above-default",
+      "request": {
+        "length": 21,
+        "offset": 1,
+        "sid": 90002
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-above-default.json",
+      "sha256": "706aa25edd3dcd905914db4ab246f8ae4a689f520b73282bcc9fedae75e6bcf0"
+    },
+    {
+      "label": "single-a",
+      "request": {
+        "sid": 90002,
+        "offset": 0,
+        "length": 30
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-single-a.json",
+      "sha256": "3a32d8592fc8bb8b7e13bf9a2b0df3ca6873afd3ab2b3d61823530cc52870ee8"
+    },
+    {
+      "label": "single-b-default",
+      "request": {
+        "sid": 90001,
+        "offset": 0
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-single-b-default.json",
+      "sha256": "8240a1fa9c1216ed18959960ea78227a2f3e253039f7d8d5329a34e905926ec5"
+    },
+    {
+      "label": "single-b-20",
+      "request": {
+        "sid": 90001,
+        "offset": 0,
+        "length": 20
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-single-b-20.json",
+      "sha256": "8240a1fa9c1216ed18959960ea78227a2f3e253039f7d8d5329a34e905926ec5"
+    },
+    {
+      "label": "single-b-30",
+      "request": {
+        "sid": 90001,
+        "offset": 0,
+        "length": 30
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-single-b-30.json",
+      "sha256": "9d231666884840cfb37fac5d2f955e40290eaa7e7a910e241a01503d892e35a5"
+    },
+    {
+      "label": "both",
+      "request": {
+        "sid": "90002,90001",
+        "offset": 0,
+        "length": 150
+      },
+      "next_token_from": null,
+      "http_status": 200,
+      "scenario": null,
+      "fixture": "fba_inventory_health-both.json",
+      "sha256": "568c6ce7bb200fb2d69fac6da791242e50311728c067aee4238875f40f5ffeb2"
+    }
+  ],
+  "targets": [
+    {
+      "label": "baseline",
+      "arguments": {
+        "length": 4,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "first",
+      "arguments": {
+        "length": 2,
+        "offset": 0,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "next",
+      "arguments": {
+        "length": 2,
+        "offset": 2,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "length-zero",
+      "arguments": {
+        "length": 0,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "past-end",
+      "arguments": {
+        "length": 3,
+        "offset": 100000,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "another-shop",
+      "arguments": {
+        "length": 4,
+        "sid": 90001
+      }
+    },
+    {
+      "label": "repeat",
+      "arguments": {
+        "length": 4,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "omitted-length",
+      "arguments": {
+        "offset": 1,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "default-length",
+      "arguments": {
+        "length": 20,
+        "offset": 1,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "above-default",
+      "arguments": {
+        "length": 21,
+        "offset": 1,
+        "sid": 90002
+      }
+    },
+    {
+      "label": "single-a",
+      "arguments": {
+        "sid": 90002,
+        "offset": 0,
+        "length": 30
+      }
+    },
+    {
+      "label": "single-b-default",
+      "arguments": {
+        "sid": 90001,
+        "offset": 0
+      }
+    },
+    {
+      "label": "single-b-20",
+      "arguments": {
+        "sid": 90001,
+        "offset": 0,
+        "length": 20
+      }
+    },
+    {
+      "label": "single-b-30",
+      "arguments": {
+        "sid": 90001,
+        "offset": 0,
+        "length": 30
+      }
+    },
+    {
+      "label": "both",
+      "arguments": {
+        "sid": "90002,90001",
+        "offset": 0,
+        "length": 150
+      }
+    }
+  ],
+  "coverage": {
+    "responses": 15,
+    "row_occurrences": 218
+  },
+  "diagnostics": [],
+  "source_business_attempts": 15,
+  "imported_read_count": 15
+}

@@ -1,0 +1,26 @@
+{
+  "public_output": {
+    "code": 0,
+    "message": "success",
+    "errors": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "response_count": 1,
+    "total_count": 1,
+    "data": {
+      "invoice_id": "1111111A1AA11",
+      "payment_method": "UNIFIED_BILLING",
+      "invoice_amt": 501.82,
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "billing_address": "",
+      "billing_start_date": "2026-10-31",
+      "billing_end_date": "2026-10-31",
+      "invoice_date": "2026-10-31"
+    }
+  },
+  "arguments": {
+    "sid": 10001,
+    "invoice_id": "1111111A1AA11"
+  }
+}

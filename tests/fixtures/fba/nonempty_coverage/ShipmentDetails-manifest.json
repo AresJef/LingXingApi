@@ -1,0 +1,86 @@
+{
+  "format": "fba-nonempty-fixture-v1",
+  "endpoint": "fba.ShipmentDetails",
+  "samples": [
+    {
+      "id": "shipment-details-tracking-one",
+      "endpoint": "fba.ShipmentDetails",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "f9c13db2adf91cee97694138faa5db92c52134c74cca91519c623c08fd0408ed",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "d25a72a4130c97cedf58a9802eeea3360125aa5c769894c901c64890150a3b4d",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/shipment-details-tracking-one.json",
+        "sha256": "463778474747714eee0199130adce7983a2fbc9856a989b3f809c1aa6e6c3855"
+      }
+    },
+    {
+      "id": "shipment-details-tracking-45",
+      "endpoint": "fba.ShipmentDetails",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "f9c13db2adf91cee97694138faa5db92c52134c74cca91519c623c08fd0408ed",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "4b5e542935c801e0fb13d78879cc4836cd203a5412a9c1e55d7c69410d5a3004",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/shipment-details-tracking-45.json",
+        "sha256": "dae59a3ad267f4f5064570253399728c5a58b9da6b927a7ffa82be2409fb7164"
+      }
+    },
+    {
+      "id": "shipment-details-tracking-three",
+      "endpoint": "fba.ShipmentDetails",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "f9c13db2adf91cee97694138faa5db92c52134c74cca91519c623c08fd0408ed",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "0e8cde9e9c41d923f990386bb104a9a6eba9528d2bef6f8208bcf6a2533a7534",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/shipment-details-tracking-three.json",
+        "sha256": "20544e1c014e3cf8ba72545528f9645d29b0d0885f831002b082bd25f89ba429"
+      }
+    },
+    {
+      "id": "shipment-details-expiration-v2",
+      "endpoint": "fba.ShipmentDetails",
+      "source_kind": "saved_real_response",
+      "schema_sha256": "55eb501cd5691782e81ec2c4e242a92fe46c653904f37c5cc32f1ee1e0559b4b",
+      "config_sha256": {
+        "tools/redaction/global.json": "0c457578157e0c1343a82f462c42b1e19a23fed777bfd1b59b11ce67f84834a1",
+        "tools/redaction/fba.json": "5cda9e0d2dac0812fc4d7c6cb9c90abf75257c14754709d4871c36e63599da35"
+      },
+      "rules_sha256": "06068103081dd76c311889bf0178682963771abeed85511fd9a51fbcc41555fc",
+      "contract": {
+        "kind": "PASS",
+        "executed": 1,
+        "exit_code": 0
+      },
+      "fixture": {
+        "path": "tests/fixtures/fba/nonempty_coverage/shipment-details-expiration-v2.json",
+        "sha256": "49885891558349a12ac26d7fd0a28b9d5d50d47763aaf131ee02dcc67c486fc4"
+      }
+    }
+  ]
+}

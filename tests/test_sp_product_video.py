@@ -11,12 +11,12 @@ from lingxingapi.fields import StrOrNone2Blank
 from sp_entities_contract import validate_sp_entity_response
 
 
-def synthetic_video():
+def synthetic_video() -> dict[str, object]:
     return {'asset_id':'amzn1.assetlibrary.asset1.a001','asset_version':'version_v1',
             'headline':'Synthetic title','description':'Synthetic description','name':None,'url':None}
 
 
-def test_independent_video_model_uses_existing_blank_converter_and_required_fields():
+def test_independent_video_model_uses_existing_blank_converter_and_required_fields() -> None:
     assert not hasattr(schema,'SpProductVideo')
     for name in ('name','url'):
         assert schema.SpProductVideoDetail.model_fields[name].annotation is StrOrNone2Blank
@@ -29,17 +29,17 @@ def test_independent_video_model_uses_existing_blank_converter_and_required_fiel
 
 
 @pytest.mark.parametrize('name,url',[('synthetic.mp4','https://example.test/synthetic.mp4'),('',''),('  name  ','  url  ')])
-def test_synthetic_nonnull_name_and_url_are_preserved_by_existing_type(name,url):
+def test_synthetic_nonnull_name_and_url_are_preserved_by_existing_type(name: str,url: str) -> None:
     row=schema.SpProductVideoDetail.model_validate(synthetic_video()|{'name':name,'url':url})
     assert row.name==name and row.url==url
 
 
 @pytest.mark.parametrize('key',['asset_id','asset_version','headline','description'])
-def test_four_video_strings_do_not_accept_null(key):
+def test_four_video_strings_do_not_accept_null(key: str) -> None:
     with pytest.raises(ValidationError):schema.SpProductVideoDetail.model_validate(synthetic_video()|{key:None})
 
 
-def test_real_complete_frozen_video_page_checks_all_five_hundred_rows_and_twelve_elements():
+def test_real_complete_frozen_video_page_checks_all_five_hundred_rows_and_twelve_elements() -> None:
     p=Path(__file__).with_name('fixtures')/'ads/basic/sp/sp_products-video-evidence.json'
     wrapper=json.loads(p.read_bytes());raw=wrapper['response'];before=deepcopy(raw)
     assert wrapper['source']=='local_raw' and wrapper['endpoint']=='ads.SpProducts'
