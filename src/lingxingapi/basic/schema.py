@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from cytimes import parse as _parse
+from rstimes import parse_str as _parse_str
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi import utils
 from lingxingapi.fields import IntOrNone2Zero
@@ -294,7 +294,7 @@ class RenameSellers(BaseModel):
         validation_alias="failure_num",
     )
     failure_detail: list[RenameSellersFailureDetail] = Field(
-        description="修改失败详情",
+        description="逐店修改失败详情；为空列表时没有逐店失败详情。",
         examples=[
             [
                 {
@@ -309,19 +309,7 @@ class RenameSellers(BaseModel):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("failure_detail", mode="before")
     def _validate_failure_detail(cls, v: object) -> list[RenameSellersFailureDetail]:
-        """将原始失败详情逐项解析为模型列表。
-
-        Args:
-            v: 未经字段校验的原始值；None 转为空列表，其余值按迭代协议处理。
-
-        Returns:
-            list[RenameSellersFailureDetail]: 保持原迭代顺序的失败详情列表；
-                空可迭代值返回空列表。
-
-        Raises:
-            TypeError: 原始值不支持迭代。
-            pydantic.ValidationError: 任一元素无法解析为失败详情模型。
-        """
+        """解析逐店失败详情。"""
         if v is None:
             return []
         return [RenameSellersFailureDetail.model_validate(i) for i in v]
@@ -397,7 +385,7 @@ class Account(BaseModel):
         examples=["2001-05-07 05:15"],
     )
     last_login_time: str = Field(
-        description="领星帐号最后登录时间 (北京时间)",
+        description="领星账号最后登录时间（北京时间），也可能返回 '-' 占位",
         examples=["-"],
     )
     last_login_ip: str = Field(
@@ -479,13 +467,13 @@ class ExchangeRate(BaseModel):
         validation_alias="icon",
     )
     boc_rate: float = Field(
-        description="中国银行官方汇率 (对比人民币, 如: 7.1541) [原字段 'rate_org']",
+        description="中国银行官方汇率，表示 1 单位该币种可折合的人民币金额 [原字段 'rate_org']",
         examples=[1.0],
         # - - - - - - - - - -
         validation_alias="rate_org",
     )
     user_rate: float = Field(
-        description="用户汇率 (对比人民币, 如: 7.2008000000) [原字段 'my_rate']",
+        description="用户汇率，表示 1 单位该币种可折合的人民币金额 [原字段 'my_rate']",
         examples=[1.0],
         # - - - - - - - - - -
         validation_alias="my_rate",
@@ -499,21 +487,8 @@ class ExchangeRate(BaseModel):
     @field_validator("date", mode="after")
     @classmethod
     def _validate_date(cls, v: str) -> str:
-        """解析汇率日期并输出 YYYY-MM-DD 字符串。
-
-        缺省分量使用 DEFAULT_DATE（1970-01-01）；月份输入补1日，完整日期
-        保留实际日。沿用cytimes的宽松解析，不另加严格日历校验。
-
-        Args:
-            v: 已通过字段字符串校验的日期文本。
-
-        Returns:
-            str: 解析结果格式化得到的日期，仍为字符串。
-
-        Raises:
-            ValueError: 解析失败；模型校验时由Pydantic转换为ValidationError。
-        """
-        return _parse(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        """格式化为 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
+        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
 
 
 class ExchangeRates(ResponseV1):
