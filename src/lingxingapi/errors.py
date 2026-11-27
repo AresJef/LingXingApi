@@ -140,6 +140,11 @@ class TooManyRequestsError(ApiLimitError):
     """Raised when too many requests have been made to the API."""
 
 
+# Business operation
+class BusinessOperationError(RequestError):
+    """Raised when LingXing rejects a business operation with code 1000."""
+
+
 # Unknown
 class UnknownRequestError(RequestError):
     """Raised when an unknown error occurs during the request."""
