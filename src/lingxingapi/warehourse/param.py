@@ -1,40 +1,124 @@
 # -*- coding: utf-8 -*-
-from typing import Optional
-from pydantic import ValidationInfo, Field, field_validator
+from __future__ import annotations
+
+from typing import Annotated, Literal, Optional
+from orjson import dumps as _orjson_dumps
+from pydantic import ValidationInfo, Field, field_serializer, field_validator
 from lingxingapi import utils
 from lingxingapi.base.param import PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 
 
+INVENTORY_SEARCH_FIELD = Literal[
+    "msku",
+    "lsku",
+    "fnsku",
+    "product_name",
+    "asin",
+    "parent_asin",
+    "spu",
+    "spu_name",
+]
+_INVENTORY_ADVANCED_SEARCH_FIELDS: dict[INVENTORY_SEARCH_FIELD, tuple[str, str]] = {
+    "msku": ("MSKU", "seller_sku"),
+    "lsku": ("SKU", "sku"),
+    "fnsku": ("FNSKU", "fnsku"),
+    "product_name": ("品名", "product_name"),
+    "asin": ("ASIN", "asin"),
+    "parent_asin": ("父ASIN", "parent_asin"),
+    "spu": ("SPU", "spu"),
+    "spu_name": ("款名", "spu_name"),
+}
+
+
+SELLER_INVENTORY_DATE_TYPE = Literal["transaction_time", "update_time"]
+
 # 仓库 - 仓库设置 ----------------------------------------------------------------------------------------------------------------
-# . Warehouses
+# . Warehouses -----------------------------------------------------------------------------------------------------------------
 class Warehouses(PageOffsetAndLength):
     """查询仓库参数"""
 
-    # 仓库类型 (1: 本地仓, 3: 海外仓, 4: 亚马逊平台仓, 6: AWD仓 | 默认: 1)
-    warehouse_type: Optional[NonNegativeInt] = Field(alias="type")
-    # 海外仓库类型 (1: 无API海外仓, 2: 有API海外仓 | 此参数只在warehouse_type=3时生效)
-    overseas_warehouse_type: Optional[NonNegativeInt] = Field(alias="sub_type")
-    # 是否已删除 (0: 未删除, 1: 已删除 | 默认: 0)
-    deleted: Optional[NonNegativeInt] = Field(alias="is_deleted")
+    offset: Optional[NonNegativeInt] = Field(
+        description="分页偏移量，省略时领星默认使用 0。",
+        examples=[0],
+        # - - - - - - - - - -
+        default=None,
+    )
+    length: Optional[NonNegativeInt] = Field(
+        description="每页请求的记录数，省略时领星默认使用 1000。",
+        examples=[50],
+        # - - - - - - - - - -
+        default=None,
+    )
+    warehouse_type: Optional[NonNegativeInt] = Field(
+        description="仓库类型：1 本地仓，3 海外仓，4 亚马逊平台仓，6 AWD 仓。省略时领星默认查询本地仓。 [原参数 'type']",
+        examples=[3],
+        # - - - - - - - - - -
+        alias="type",
+    )
+    overseas_warehouse_subtype: Optional[NonNegativeInt] = Field(
+        description="海外仓库子类型：1 无 API，2 有 API；仅 warehouse_type=3 时生效，省略则不按子类型筛选。 [原参数 'sub_type']",
+        examples=[2],
+        # - - - - - - - - - -
+        alias="sub_type",
+    )
+    is_deleted: NonNegativeInt | Annotated[list[NonNegativeInt], Field(min_length=1)] | None = Field(
+        description="删除状态：0 查未删除，1 查已删除，传 [0, 1] 同时查询两种状态；省略时领星默认查未删除。 [原参数 'is_delete']",
+        examples=[0],
+        # - - - - - - - - - -
+        alias="is_delete",
+    )
+
+    @field_serializer("is_deleted", when_used="unless-none")
+    def _serialize_is_deleted(self, value: int | list[int]) -> str:
+        return ",".join(map(str, value)) if isinstance(value, list) else str(value)
 
 
-# . Warehouse Bins
+# . Warehouse Bins -------------------------------------------------------------------------------------------------------------
 class WarehouseBins(PageOffsetAndLength):
-    """查询仓库货架(仓位)参数"""
+    """查询本地仓位的参数。仓库和仓位 ID 示例仅用于说明格式。"""
 
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wid")
-    # 仓库货架(仓位)IDs (多个ID用逗号分隔)
-    bin_ids: Optional[str] = Field(None, alias="bin_id")
-    # 仓库货架(仓位)状态 (1: 启用, 0: 停用)
-    bin_status: Optional[NonNegativeInt] = Field(None, alias="status")
-    # 仓库货架(仓位)类型 (5: 可用, 6: 次品)
-    bin_type: Optional[NonNegativeInt] = Field(None, alias="type")
-    # 分页偏移量
-    offset: Optional[NonNegativeInt] = None
-    # 分页长度
-    length: Optional[NonNegativeInt] = Field(None, alias="limit")
+    warehouse_ids: Optional[str] = Field(
+        description="按仓库 ID 筛选，接受一个 ID 或非空 ID 列表；省略时不按仓库筛选。 [原参数 'wid']",
+        examples=[990101],
+        # - - - - - - - - - -
+        default=None,
+        alias="wid",
+    )
+    bin_ids: Optional[str] = Field(
+        description="按仓位 ID 筛选，接受一个 ID 或非空 ID 列表；省略时不按仓位筛选。 [原参数 'id']",
+        examples=[990201],
+        # - - - - - - - - - -
+        default=None,
+        alias="id",
+    )
+    bin_status: Optional[NonNegativeInt] = Field(
+        description="仓位状态筛选：1 禁用，2 启用；省略或传 None 时使用接口默认行为。 [原参数 'status']",
+        examples=[2],
+        # - - - - - - - - - -
+        default=None,
+        alias="status",
+    )
+    bin_type: Optional[NonNegativeInt] = Field(
+        description="仓位类型筛选：5 可用，6 次品；省略时不按类型筛选。 [原参数 'type']",
+        examples=[5],
+        # - - - - - - - - - -
+        default=None,
+        alias="type",
+    )
+    offset: Optional[NonNegativeInt] = Field(
+        description="分页偏移量。",
+        examples=[0],
+        # - - - - - - - - - -
+        default=None,
+    )
+    length: Optional[NonNegativeInt] = Field(
+        description="每页请求的记录数。 [原参数 'limit']",
+        examples=[50],
+        # - - - - - - - - - -
+        default=None,
+        alias="limit",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("warehouse_ids", mode="before")
@@ -55,12 +139,28 @@ class WarehouseBins(PageOffsetAndLength):
 
 
 # 仓库 - 库存&流水 ---------------------------------------------------------------------------------------------------------------
-# . FBA Inventory
+# . FBA Inventory --------------------------------------------------------------------------------------------------------------
 class FbaInventory(PageOffsetAndLength):
     """查询FBA库存参数"""
 
-    # 领星店铺ID (多个ID用逗号分隔)
-    sids: str = Field(alias="sid")
+    offset: Optional[NonNegativeInt] = Field(
+        description="分页偏移量，省略时使用 0。",
+        examples=[0],
+        # - - - - - - - - - -
+        default=None,
+    )
+    length: Optional[NonNegativeInt] = Field(
+        description="每页请求的记录数，省略时使用 15。",
+        examples=[4],
+        # - - - - - - - - - -
+        default=None,
+    )
+    sids: str = Field(
+        description="领星店铺 ID，接受单个 ID 或非空 ID 列表。 [原参数 'sid']",
+        examples=[9001],
+        # - - - - - - - - - -
+        alias="sid",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("sids", mode="before")
@@ -70,36 +170,103 @@ class FbaInventory(PageOffsetAndLength):
         return ",".join(map(str, ids))
 
 
-# . FBA Inventory Detail
+# . FBA Inventory Detail -------------------------------------------------------------------------------------------------------
 class FbaInventoryDetails(PageOffsetAndLength):
     """查询FBA库存详情参数"""
 
-    # fmt: off
-    # 搜索字段 ('msku', 'lsku', 'fnsku', 'product_name', 'asin', 'parent_asin', 'spu', 'spu_name')
-    search_field: Optional[NonEmptyStr] = None
-    # 搜索内容
-    search_value: Optional[NonEmptyStr] = None
-    # 产品分类ID (多个ID用逗号分隔)
-    category_ids: Optional[str] = Field(None, alias="cid")
-    # 产品品牌ID (多个ID用逗号分隔)
-    brand_ids: Optional[str] = Field(None, alias="bid")
-    # 产品负责人
-    operator_ids: Optional[str] = Field(None, alias="asin_principal")
-    # 产品属性
-    attr_value_id: Optional[NonNegativeInt] = Field(None, alias="attribute")
-    # 配送方式 ('FBA', 'FBM')
-    fulfillment_channel: Optional[NonEmptyStr] = Field(None, alias="fulfillment_channel_type")
-    # 产品状态 (0: 停售, 1: 在售)
-    status: Optional[NonNegativeInt] = None
+    search_field: Optional[NonEmptyStr] = Field(
+        description="普通搜索字段，与 search_value 一起传入；可选 msku、lsku、fnsku、product_name、asin、parent_asin、spu 或 spu_name。",
+        examples=["msku"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    search_value: Optional[NonEmptyStr] = Field(
+        description="普通搜索的值，按 search_field 指定的字段匹配。",
+        examples=["EXAMPLE-SKU-001"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    advanced_search: dict[INVENTORY_SEARCH_FIELD, str | list[str]] | None = Field(
+        description=(
+            "高级搜索条件：字典的键是搜索字段，值是单个字符串或字符串列表。同一字段匹配任一值，不同字段同时满足。"
+            "与不同字段的普通搜索可叠加；同字段混用时领星可能采用高级条件或返回空结果。 [原参数 'senior_search_list']"
+        ),
+        examples=[{"lsku": ["EXAMPLE-SKU-006"]}],
+        # - - - - - - - - - -
+        default=None,
+        alias="senior_search_list",
+    )
+    sids: str | None = Field(
+        description="领星店铺 ID，可传单个 ID 或列表；匹配的共享仓汇总行可以保留所属共享店铺的其他明细。 [原参数 'sid']",
+        examples=[9501],
+        # - - - - - - - - - -
+        default=None,
+        alias="sid",
+    )
+    category_ids: Optional[str] = Field(
+        description="商品分类 ID，可传单个 ID 或列表。 [原参数 'cid']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="cid",
+    )
+    brand_ids: Optional[str] = Field(
+        description="商品品牌 ID，可传单个 ID 或列表。 [原参数 'bid']",
+        examples=[9701],
+        # - - - - - - - - - -
+        default=None,
+        alias="bid",
+    )
+    operator_ids: Optional[str] = Field(
+        description="Listing 负责人 UID，可传单个 UID 或列表。 [原参数 'asin_principal']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="asin_principal",
+    )
+    attr_value_id: Optional[NonNegativeInt] = Field(
+        description="SPU 产品属性值 ID。 [原参数 'attribute']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="attribute",
+    )
+    fulfillment_channel: Optional[NonEmptyStr] = Field(
+        description="配送方式，可传 FBA 或 FBM。 [原参数 'fulfillment_channel_type']",
+        examples=["FBA"],
+        # - - - - - - - - - -
+        default=None,
+        alias="fulfillment_channel_type",
+    )
+    status: Optional[NonNegativeInt] = Field(
+        description="Listing 在售状态，0 为停售，1 为在售。",
+        examples=[1],
+        # - - - - - - - - - -
+        default=None,
+    )
     # 是否合并父ASIN (0: 不合并, 1: 合并 | 默认: 0) [暂时不支持]
     # merge_parent_asin: Optional[NonNegativeInt] = Field(0, alias="is_parant_asin_merge")
-    # 是否去除零库存 (0: 保留, 1: 去除 | 默认: 0)
-    exclude_zero_stock: Optional[NonNegativeInt] = Field(0, alias="is_hide_zero_stock")
-    # 是否去除已删除产品 (0: 保留, 1: 去除 | 默认: 0)
-    exclude_deleted: Optional[NonNegativeInt] = Field(0, alias="is_contain_del_ls")
-    # 是否返回多国店铺本地可售库存信息列表数据
-    include_afn_fulfillable_local: NonNegativeInt = Field(1, alias="query_fba_storage_quantity_list")
-    # fmt: on
+    exclude_zero_stock: Optional[NonNegativeInt] = Field(
+        description="是否隐藏零库存记录，0 为不隐藏，1 为隐藏。 [原参数 'is_hide_zero_stock']",
+        examples=[1],
+        # - - - - - - - - - -
+        default=0,
+        alias="is_hide_zero_stock",
+    )
+    include_deleted: Optional[NonNegativeInt] = Field(
+        description="是否包含已删除的 Listing，0 为不显示，1 为显示；传 None 时使用接口默认行为。 [原参数 'is_contain_del_ls']",
+        examples=[1],
+        # - - - - - - - - - -
+        default=0,
+        alias="is_contain_del_ls",
+    )
+    include_afn_fulfillable_local: NonNegativeInt = Field(
+        description="是否查询各共享店铺用于本地履约的 FBA 可售库存明细。 [原参数 'query_fba_storage_quantity_list']",
+        examples=[1],
+        # - - - - - - - - - -
+        default=1,
+        alias="query_fba_storage_quantity_list",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
@@ -112,6 +279,32 @@ class FbaInventoryDetails(PageOffsetAndLength):
         if v == "lsku":
             return "sku"
         return v
+
+    @field_validator("sids", mode="before")
+    @classmethod
+    def _validate_sids(cls, v: object) -> str | None:
+        if v is None:
+            return None
+        ids = utils.validate_array_of_unsigned_int(v, "领星店铺 ID sids")
+        return ",".join(map(str, ids))
+
+    @field_serializer("advanced_search")
+    def _serialize_advanced_search(
+        self, value: dict[INVENTORY_SEARCH_FIELD, str | list[str]] | None
+    ) -> str | None:
+        if value is None:
+            return None
+        conditions: list[dict[str, str | list[str]]] = []
+        for field, terms in value.items():
+            label, wire_field = _INVENTORY_ADVANCED_SEARCH_FIELDS[field]
+            conditions.append(
+                {
+                    "name": label,
+                    "search_field": wire_field,
+                    "search_value": [terms] if isinstance(terms, str) else terms,
+                }
+            )
+        return _orjson_dumps(conditions).decode("utf-8")
 
     @field_validator("category_ids", mode="before")
     @classmethod
@@ -138,28 +331,78 @@ class FbaInventoryDetails(PageOffsetAndLength):
         return ",".join(map(str, ids)) if ids else None
 
 
-# . AWD Inventory
+
+# . AWD Inventory --------------------------------------------------------------------------------------------------------------
 class AwdInventory(PageOffsetAndLength):
     """查询AWD仓库库存参数"""
 
-    # 搜索字段 ('msku', 'lsku', 'fnsku', 'product_name', 'asin', 'parent_asin', 'spu', 'spu_name')
-    search_field: Optional[NonEmptyStr] = None
-    # 搜索内容
-    search_value: Optional[NonEmptyStr] = None
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wids")
-    # 产品分类IDs (多个ID用逗号分隔)
-    category_ids: Optional[str] = Field(None, alias="cid")
-    # 产品品牌IDs (多个ID用逗号分隔)
-    brand_ids: Optional[str] = Field(None, alias="bid")
-    # 产品负责人IDs (多个ID用逗号分隔)
-    operator_ids: Optional[str] = Field(None, alias="asin_principal")
-    # 产品属性ID
-    attr_value_id: Optional[NonNegativeInt] = Field(None, alias="attribute")
-    # 产品状态 (0: 停售, 1: 在售)
-    status: Optional[NonNegativeInt] = None
-    # 是否去除零库存 (0: 保留, 1: 去除 | 默认: 0)
-    exclude_zero_stock: Optional[NonNegativeInt] = Field(0, alias="is_hide_zero_stock")
+    length: Optional[NonNegativeInt] = Field(
+        description="每页请求的记录数，领星上限为 200。",
+        examples=[20],
+        # - - - - - - - - - -
+        default=None,
+    )
+
+    search_field: Optional[NonEmptyStr] = Field(
+        description="普通搜索字段，可选 msku、lsku、fnsku、product_name、asin、parent_asin、spu 或 spu_name；按字段搜索时同时传 search_value，不搜索时可省略。",
+        examples=["msku"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    search_value: Optional[NonEmptyStr] = Field(
+        description="普通搜索值，按 search_field 指定的字段匹配；不搜索时可省略。",
+        examples=["AWD-SKU-001"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    warehouse_ids: Optional[str] = Field(
+        description="领星 AWD 仓库 ID，可传单个 ID 或列表；不是店铺 ID。 [原参数 'wids']",
+        examples=[9901],
+        # - - - - - - - - - -
+        default=None,
+        alias="wids",
+    )
+    category_ids: Optional[str] = Field(
+        description="商品分类 ID，可传单个 ID 或列表。 [原参数 'cid']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="cid",
+    )
+    brand_ids: Optional[str] = Field(
+        description="商品品牌 ID，可传单个 ID 或列表。 [原参数 'bid']",
+        examples=[7701],
+        # - - - - - - - - - -
+        default=None,
+        alias="bid",
+    )
+    operator_ids: Optional[str] = Field(
+        description="ASIN 负责人 UID，可传单个 UID 或列表。 [原参数 'asin_principal']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="asin_principal",
+    )
+    attr_value_id: Optional[NonNegativeInt] = Field(
+        description="SPU 商品属性值 ID。 [原参数 'attribute']",
+        examples=[None],
+        # - - - - - - - - - -
+        default=None,
+        alias="attribute",
+    )
+    status: Optional[NonNegativeInt] = Field(
+        description="单个在售状态，0 为停售，1 为在售。",
+        examples=[1],
+        # - - - - - - - - - -
+        default=None,
+    )
+    exclude_zero_stock: Optional[NonNegativeInt] = Field(
+        description="是否隐藏零库存行，0 为不隐藏，1 为隐藏；传 None 时使用接口默认行为。 [原参数 'is_hide_zero_stock']",
+        examples=[1],
+        # - - - - - - - - - -
+        default=0,
+        alias="is_hide_zero_stock",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
@@ -206,14 +449,24 @@ class AwdInventory(PageOffsetAndLength):
         return ",".join(map(str, ids))
 
 
-# . Seller Inventory
+# . Seller Inventory -----------------------------------------------------------------------------------------------------------
 class SellerInventory(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存参数"""
 
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wid")
-    # 领星本地SKU
-    lsku: Optional[NonEmptyStr] = Field(None, alias="sku")
+    warehouse_ids: Optional[str] = Field(
+        description="领星仓库 ID，可传单个 ID 或非空列表；传 None 不筛选。 [原参数 'wid']",
+        examples=[880002],
+        # - - - - - - - - - -
+        default=None,
+        alias="wid",
+    )
+    lsku: Optional[NonEmptyStr] = Field(
+        description="单个领星本地 SKU，由领星做模糊搜索；传 None 不筛选，不接受空字符串或纯空白。 [原参数 'sku']",
+        examples=['DEMO-LX-SKU-0001'],
+        # - - - - - - - - - -
+        default=None,
+        alias="sku",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("warehouse_ids", mode="before")
@@ -225,15 +478,24 @@ class SellerInventory(PageOffsetAndLength):
         return ",".join(map(str, ids))
 
 
-# . Seller Inventory Bin
+# . Seller Inventory Bin -------------------------------------------------------------------------------------------------------
 class SellerInventoryBins(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存货架(仓位)参数"""
 
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wid")
-    # 仓库货架(仓位)类型 (多个类型用逗号分隔)
-    # (1: 待检暂存, 2: 可用暂存, 3: 次品暂存, 4: 拣货暂存, 5: 可用, 6: 次品)
-    bin_types: Optional[str] = Field(None, alias="bin_type_list")
+    warehouse_ids: Optional[str] = Field(
+        description="领星仓库 ID，可传单个 ID 或非空列表；传 None 不按仓库筛选。 [原参数 'wid']",
+        examples=[881001],
+        # - - - - - - - - - -
+        default=None,
+        alias="wid",
+    )
+    bin_types: Optional[str] = Field(
+        description="仓位类型，可传单个值或非空列表；1 待检暂存、2 可用暂存、3 次品暂存、4 拣货暂存、5 可用、6 次品；传 None 不按类型筛选。 [原参数 'bin_type_list']",
+        examples=[[1]],
+        # - - - - - - - - - -
+        default=None,
+        alias="bin_type_list",
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("warehouse_ids", mode="before")
@@ -253,26 +515,45 @@ class SellerInventoryBins(PageOffsetAndLength):
         return ",".join(map(str, types)) if types else None
 
 
-# . Seller Inventory Batch
+# . Seller Inventory Batch -----------------------------------------------------------------------------------------------------
 class SellerInventoryBatches(PageOffsetAndLength):
-    """查询卖家(本地/海外)仓库出入库批次参数"""
+    """卖家仓库批次明细的查询条件。"""
 
-    # fmt: off
-    # 搜索字段 
-    # ('msku', 'lsku', 'fnsku', 'product_name', 'transaction_number', 'batch_number') 
-    # ('source_batch_number', 'purchase_plan_number', 'purchase_number', 'receiving_number')
-    search_field: Optional[NonEmptyStr] = None
-    # 搜索内容
-    search_value: Optional[NonEmptyStr] = None
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wids")
-    # 出入库类型 (多个类型用逗号分隔)
-    # (19: 其他入库, 22: 采购入库, 24: 调拨入库, 23: 委外入库, 25: 盘盈入库)
-    # (16: 换标入库, 17: 加工入库, 18: 拆分入库, 26: 退货入库, 27: 移除入库, 45: 赠品入库)
-    transaction_types: Optional[str] = Field(None, alias="stock_in_type_list")
-    # 去除零库存 (0: 保留, 1: 去除 | 默认: 0)
-    exclude_zero_stock: Optional[NonNegativeInt] = Field(0, alias="show_zero_stock", ge=0, le=1)
-    # fmt: on
+    warehouse_ids: Optional[str] = Field(
+        description="按领星仓库 ID 筛选，可传单个 ID 或非空列表；多个仓库取并集。 [原参数 'wids']",
+        examples=[885002],
+        # - - - - - - - - - -
+        default=None,
+        alias="wids",
+    )
+    search_field: Optional[NonEmptyStr] = Field(
+        description="搜索字段，与 search_value 一起传入；可选 msku（亚马逊卖家 SKU）、lsku（领星本地 SKU）、fnsku（FNSKU）、product_name（商品名称）、transaction_number（单据号）、batch_number（批次号）、source_batch_number（源头批次号）、purchase_plan_number（采购计划单号）、purchase_number（采购单号）、receiving_number（收货单号）。",
+        examples=["purchase_number"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    search_value: Optional[NonEmptyStr] = Field(
+        description="与 search_field 对应的搜索值；首尾空白不影响搜索，不接受空字符串或纯空白。",
+        examples=["PO25010100001"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    transaction_types: Optional[str] = Field(
+        description="按入库主类型筛选，可传单个编号或非空列表；多个类型取并集。16 换标入库、17 加工入库、18 拆分入库、19 其他入库、22 采购入库、23 委外入库、24 调拨入库、25 盘盈入库、26 退货入库、27 移除入库、45 赠品入库。 [原参数 'stock_in_type_list']",
+        examples=[25],
+        # - - - - - - - - - -
+        default=None,
+        alias="stock_in_type_list",
+    )
+    exclude_zero_stock: Optional[NonNegativeInt] = Field(
+        description="是否排除零库存批次：0 保留，1 排除；省略时按领星默认筛选。 [原参数 'show_zero_stock']",
+        examples=[0],
+        # - - - - - - - - - -
+        default=0,
+        alias="show_zero_stock",
+        ge=0,
+        le=1,
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
@@ -316,27 +597,55 @@ class SellerInventoryBatches(PageOffsetAndLength):
         return None if v is None else 0 if v else 1
 
 
-# . Seller Inventory Records
+# . Seller Inventory Records ---------------------------------------------------------------------------------------------------
 class SellerInventoryRecords(PageOffsetAndLength):
     """查询卖家(本地/海外)仓库出入库批次记录参数"""
 
-    # 搜索字段
-    # ('msku', 'lsku', 'fnsku', 'product_name', 'transaction_number', 'batch_number')
-    # ('source_batch_number', 'purchase_plan_number', 'purchase_number', 'receiving_number')
-    search_field: Optional[NonEmptyStr] = None
-    # 搜索内容
-    search_value: Optional[NonEmptyStr] = None
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wid_list")
-    # 出入库类型 (多个类型用逗号分隔)
-    # (19: 其他入库, 22: 采购入库, 24: 调拨入库, 23: 委外入库, 25: 盘盈入库)
-    # (16: 换标入库, 17: 加工入库, 18: 拆分入库, 47: VC-PO出库, 48: VC-DF出库)
-    # (42: 其他出库, 41: 调拨出库, 32: 委外出库, 33: 盘亏出库, 34: 换标出库)
-    # (35: 加工出库, 36: 拆分出库, 37: FBA出库, 38: FBM出库, 39: 退货出库)
-    # (26: 退货入库, 27: 移除入库, 28: 采购质检, 29: 委外质检, 71: 采购上架)
-    # (72: 委外上架, 65: WFS出库, 45: 赠品入库, 46: 赠品质检入库, 73: 赠品上架)
-    # (201: 期初成本调整, 202: 尾差成本调整)
-    transaction_types: Optional[str] = Field(None, alias="statement_type_list")
+    warehouse_ids: Optional[str] = Field(
+        description="按领星仓库 ID 筛选，可传单个 ID 或非空列表；多个仓库取并集。 [原参数 'wid_list']",
+        examples=[8101],
+        # - - - - - - - - - -
+        default=None,
+        alias="wid_list",
+    )
+    search_field: Optional[NonEmptyStr] = Field(
+        description="搜索字段，与 search_value 一起传入；可选 msku（亚马逊卖家 SKU）、lsku（领星本地 SKU）、fnsku（FNSKU）、product_name（商品名称）、transaction_number（单据号）、batch_number（批次号）、source_batch_number（源头批次号）、purchase_plan_number（采购计划单号）、purchase_number（采购单号）、receiving_number（收货单号）。",
+        examples=["purchase_number"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    search_value: Optional[NonEmptyStr] = Field(
+        description="与 search_field 对应的搜索值；首尾空白不影响搜索，不接受空字符串或纯空白。",
+        examples=["PO800000004"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    transaction_types: Optional[str] = Field(
+        description="按流水主类型筛选，可传单个编号或非空列表；多个类型取并集。16 换标入库、17 加工入库、18 拆分入库、19 其他入库、22 采购入库、23 委外入库、24 调拨入库、25 盘盈入库、26 退货入库、27 移除入库、28 采购质检、29 委外质检、32 委外出库、33 盘亏出库、34 换标出库、35 加工出库、36 拆分出库、37 FBA 出库、38 FBM 出库、39 退货出库、41 调拨出库、42 其他出库、45 赠品入库、46 赠品质检入库、47 VC-PO 出库、48 VC-DF 出库、49 Temu 出库、65 WFS 出库、71 采购上架、72 委外上架、73 赠品上架、201 期初成本调整、202 尾差成本调整。 [原参数 'statement_type_list']",
+        examples=[22],
+        # - - - - - - - - - -
+        default=None,
+        alias="statement_type_list",
+    )
+    date_type: SELLER_INVENTORY_DATE_TYPE | None = Field(
+        description="日期筛选依据：transaction_time 为流水操作时间，update_time 为流水更新时间。建议与起止日期一起传。 [原参数 'time_filter_field']",
+        examples=["transaction_time"],
+        # - - - - - - - - - -
+        default=None,
+        serialization_alias="time_filter_field",
+    )
+    start_date: Optional[NonEmptyStr] = Field(
+        description="筛选起始日期；可传日期字符串、date 或 datetime，发送格式为 YYYY-MM-DD。",
+        examples=["2026-11-27"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    end_date: Optional[NonEmptyStr] = Field(
+        description="筛选结束日期；可传日期字符串、date 或 datetime，发送格式为 YYYY-MM-DD。",
+        examples=["2026-11-27"],
+        # - - - - - - - - - -
+        default=None,
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
@@ -374,46 +683,56 @@ class SellerInventoryRecords(PageOffsetAndLength):
         types = utils.validate_array_of_unsigned_int(v, "出入库类型 transaction_types")
         return ",".join(map(str, types)) if types else None
 
+    @field_serializer("date_type", when_used="unless-none")
+    def _serialize_date_type(self, value: SELLER_INVENTORY_DATE_TYPE) -> str:
+        return "operate_time" if value == "transaction_time" else value
 
-# . Seller Inventory Operations
+    @field_validator("start_date", "end_date", mode="before")
+    @classmethod
+    def _validate_date(cls, v: object, info: ValidationInfo) -> str | None:
+        if v is None:
+            return None
+        dt = utils.validate_datetime(v, False, "筛选日期 %s" % info.field_name)
+        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
+
+
+# . Seller Inventory Operations ------------------------------------------------------------------------------------------------
 class SellerInventoryOperations(PageOffsetAndLength):
     """卖家(本地/海外)仓库库存操作流水参数"""
 
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wids")
-    # 出入库操作类型 (多个类型用逗号分隔)
-    # (19: 其他入库, 22: 采购入库, 24: 调拨入库, 23: 委外入库, 25: 盘盈入库)
-    # (16: 换标入库, 17: 加工入库, 18: 拆分入库, 47: VC-PO出库, 48: VC-DF出库)
-    # (42: 其他出库, 41: 调拨出库, 32: 委外出库, 33: 盘亏出库, 34: 换标出库)
-    # (35: 加工出库, 36: 拆分出库, 37: FBA出库, 38: FBM出库, 39: 退货出库)
-    # (26: 退货入库, 27: 移除入库, 28: 采购质检, 29: 委外质检, 71: 采购上架)
-    # (72: 委外上架, 65: WFS出库, 45: 赠品入库, 46: 赠品质检入库, 73: 赠品上架)
-    # (201: 期初成本调整, 202: 尾差成本调整)
-    transaction_types: Optional[str] = Field(None, alias="types")
-    # 出入库操作子类型 (多个类型用逗号分隔)
-    # (1901: 其他入库 手工其他入库, 1902: 其他入库 用户初始化, 1903: 其他入库 系统初始化)
-    # (2201: 采购入库 手工采购入库, 2202: 采购入库 采购单创建入库单, 2801: 采购质检 质检)
-    # (7101: 采购上架 PDA上架入库, 7201: 委外上架 PDA委外上架, 2401: 调拨入库 调拨单入在途)
-    # (2402: 调拨入库 调拨单收货, 2403: 调拨入库 备货单入在途, 2404: 调拨入库 备货单收货)
-    # (2405: 调拨入库 备货单入库结束到货, 2301: 委外入库 委外订单完成加工后入库)
-    # (2901: 委外质检 委外订单质检, 2501: 盘盈入库 盘点单入库, 2502: 盘盈入库 数量调整单正向)
-    # (1501: FBM退货 退货入库, 1502: FBM退货 退货入库质检, 1601: 换标入库 换标调整入库)
-    # (1701: 加工入库 加工单入库, 1702: 加工入库 委外订单加工入库, 1801: 拆分入库 拆分单入库)
-    # (2601: 自动退货入库, 2602: 手动退货入库, 2701: 移除入库, 4201: 其他出库 手工其他出库)
-    # (4101: 调拨出库 调拨单出库, 4102: 调拨出库 备货单出库, 3201: 委外出库 委外订单完成加工后出库)
-    # (3301: 盘亏出库 盘点单出库, 3302: 盘亏出库 数量调整单负向, 3401: 换标出库 换标调整出库)
-    # (3501: 加工出库 加工单出库, 3502: 加工出库 委外订单加工出库, 3601: 拆分出库 拆分单出库)
-    # (3701: FBA出库 发货单出库, 3702: FBA出库 手工FBA出库, 3801: FBM出库 销售出库单)
-    # (3901: 退货出库 手工退货出库, 3902: 退货出库 采购单生成的退货出库单, 10001: 库存锁定-出库)
-    # (10002: 库存锁定-调拨, 10003: 库存锁定-调整, 10004: 库存锁定-加工, 10005: 库存锁定-加工计划)
-    # (10006: 库存锁定-拆分, 10007: 库存锁定-海外备货, 10008: 库存锁定-发货, 10009: 库存锁定-自发货)
-    # (10010: 库存锁定-主动释放, 10012: 库存锁定-发货拣货, 10013: 库存锁定-发货计划)
-    # (10014: 库存锁定-WFS库存调整, 10011: 仓位转移和一键上架)
-    transaction_sub_types: Optional[str] = Field(None, alias="sub_types")
-    # 操作开始日期, 闭合区间
-    start_date: Optional[NonEmptyStr] = None
-    # 操作结束日期, 闭合区间
-    end_date: Optional[NonEmptyStr] = None
+    warehouse_ids: Optional[str] = Field(
+        description="按仓库 ID 筛选，可传一个 ID 或非空列表；同一维度内多个仓库取并集。 [原参数 'wids']",
+        examples=[8101],
+        # - - - - - - - - - -
+        default=None,
+        alias="wids",
+    )
+    transaction_types: Optional[str] = Field(
+        description="按流水主类型筛选，可传一个编号或非空列表；多个主类型取并集，与子类型或仓库筛选同时使用时取交集。常用编号包括 22 采购入库、28 采购质检、33 盘亏出库、38 FBM 出库、100 锁定流水。 [原参数 'types']",
+        examples=[22],
+        # - - - - - - - - - -
+        default=None,
+        alias="types",
+    )
+    transaction_subtypes: Optional[str] = Field(
+        description="按流水子类型筛选，可传一个编号或非空列表；多个子类型取并集，同时传主类型时须满足两者，例如主类型 38 和子类型 3801；不匹配时没有结果。 [原参数 'sub_types']",
+        examples=[10009],
+        # - - - - - - - - - -
+        default=None,
+        alias="sub_types",
+    )
+    start_date: Optional[NonEmptyStr] = Field(
+        description="操作起始日期，接受日期字符串、date 或 datetime，按输入的日历日发送为 YYYY-MM-DD；与结束日期一起传才可可靠筛选。",
+        examples=["2026-11-27"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    end_date: Optional[NonEmptyStr] = Field(
+        description="操作结束日期，接受日期字符串、date 或 datetime，按输入的日历日发送为 YYYY-MM-DD；与起始日期一起传。领星文档写结束日不包含，若需要严格截止，请复核返回的操作时间。",
+        examples=["2026-11-28"],
+        # - - - - - - - - - -
+        default=None,
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("warehouse_ids", mode="before")
@@ -432,15 +751,15 @@ class SellerInventoryOperations(PageOffsetAndLength):
         types = utils.validate_array_of_unsigned_int(v, "出入库类型 transaction_types")
         return ",".join(map(str, types)) if types else None
 
-    @field_validator("transaction_sub_types", mode="before")
+    @field_validator("transaction_subtypes", mode="before")
     @classmethod
-    def _validate_transaction_sub_types(cls, v) -> str | None:
+    def _validate_transaction_subtypes(cls, v: object) -> str | None:
         if v is None:
             return None
-        sub_types = utils.validate_array_of_unsigned_int(
-            v, "出入库子类型 transaction_sub_types"
+        subtypes = utils.validate_array_of_unsigned_int(
+            v, "出入库子类型 transaction_subtypes"
         )
-        return ",".join(map(str, sub_types)) if sub_types else None
+        return ",".join(map(str, subtypes)) if subtypes else None
 
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
@@ -451,26 +770,43 @@ class SellerInventoryOperations(PageOffsetAndLength):
         return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
 
-# . Seller Inventory Bin Records
+# . Seller Inventory Bin Records -----------------------------------------------------------------------------------------------
 class SellerInventoryBinRecords(PageOffsetAndLength):
     """查询卖家(本地/海外)仓库货架(仓位)出入流水参数"""
 
-    # 仓库IDs (多个ID用逗号分隔)
-    warehouse_ids: Optional[str] = Field(None, alias="wid")
-    # 出入库类型 (多个类型用逗号分隔)
-    # (16: 换标入库, 17: 加工入库, 18: 拆分入库, 19: 其他入库, 22: 采购入库, 23: 委外入库)
-    # (24: 调拨入库, 25: 盘盈入库, 26: 退货入库, 27: 移除入库, 28: 采购质检, 29: 委外质检)
-    # (32: 委外出库, 33: 盘亏出库, 34: 换标出库, 35: 加工出库, 36: 拆分出库, 37: FBA出库)
-    # (38: FBM出库, 39: 退货出库, 41: 调拨出库, 42: 其他出库, 65: WFS出库, 71: 采购上架)
-    # (72: 委外上架, 100: 库存调整, 200: 成本补录, 30001: 已撤销)
-    transaction_types: Optional[str] = Field(None, alias="type")
-    # 仓库货架(仓位)类型 (多个类型用逗号分隔)
-    # (1: 待检暂存, 2: 可用暂存, 3: 次品暂存, 4: 拣货暂存, 5: 可用, 6: 次品)
-    bin_types: Optional[str] = Field(None, alias="bin_type_list")
-    # 操作开始日期, 闭合区间
-    start_date: Optional[NonEmptyStr] = None
-    # 操作结束日期, 闭合区间
-    end_date: Optional[NonEmptyStr] = None
+    warehouse_ids: Optional[str] = Field(
+        description="按仓库 ID 筛选，可传一个 ID 或非空列表；多个 ID 取并集。 [原参数 'wid']",
+        examples=[890101],
+        # - - - - - - - - - -
+        default=None,
+        alias="wid",
+    )
+    transaction_types: Optional[str] = Field(
+        description="按流水类型筛选，可传一个编号或非空列表；多个编号取并集，与仓库和仓位类型筛选取交集。 [原参数 'type']",
+        examples=[22],
+        # - - - - - - - - - -
+        default=None,
+        alias="type",
+    )
+    bin_types: Optional[str] = Field(
+        description="按仓位类型筛选，可传一个类型编号或非空列表；多个编号取并集，不填写具体仓位 ID。1 待检暂存、2 可用暂存、3 次品暂存、4 拣货暂存、5 可用、6 次品。 [原参数 'bin_type_list']",
+        examples=[1],
+        # - - - - - - - - - -
+        default=None,
+        alias="bin_type_list",
+    )
+    start_date: Optional[NonEmptyStr] = Field(
+        description="操作起始日期，接受日期字符串、date 或 datetime，按输入的日历日发送为 YYYY-MM-DD；与结束日期一起传，单独传不缩小日期范围。",
+        examples=["2024-08-06"],
+        # - - - - - - - - - -
+        default=None,
+    )
+    end_date: Optional[NonEmptyStr] = Field(
+        description="操作结束日期，接受日期字符串、date 或 datetime，按输入的日历日发送为 YYYY-MM-DD；与起始日期一起传。同日查询可将两端设为同一天；领星文档写结束日不包含，需严格截止时按返回时间复核。",
+        examples=["2024-08-07"],
+        # - - - - - - - - - -
+        default=None,
+    )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("warehouse_ids", mode="before")
