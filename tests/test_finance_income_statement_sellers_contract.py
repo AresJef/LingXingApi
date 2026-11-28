@@ -108,25 +108,25 @@ def test_report_date_rejection_keeps_existing_model_contract(value: str | None) 
         validate_income_statement_sellers_response(raw)
 
 
-@pytest.mark.parametrize("nested", [
-    {"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01},
-    {"fee_id": 1170, "fee_name": "测试费7+8", "fee_amt": -8.01},
-    {"otherFeeTypeId": 1170, "fee_name": "测试费7+8", "feeAllocation": -8.01},
-])
-def test_nested_aliases_are_checked_and_serialized_without_changing_values(nested: dict[str, float | int | str]) -> None:
+def test_nested_wire_keys_and_public_output_roundtrip_without_changing_values() -> None:
     raw = complete()
-    raw["data"]["records"][-1]["otherFeeStr"] = [nested]
-    result = validate_income_statement_sellers_response(raw)
-    assert result.model_dump()["data"][-1]["custom_other_fees"] == [
+    raw["data"]["records"][-1]["otherFeeStr"] = [
+        {"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01},
+    ]
+    dumped = validate_income_statement_sellers_response(raw).model_dump()
+    assert dumped["data"][-1]["custom_other_fees"] == [
         {"fee_id": 1170, "fee_name": "测试费7+8", "fee_amt": -8.01},
     ]
+    assert validate_income_statement_sellers_output(dumped).model_dump() == dumped
 
 
 @pytest.mark.parametrize("nested", [
     {"otherFeeTypeId": 1170, "otherFeeName": "合成", "feeAllocation": -1, "unknown": None},
     {"otherFeeTypeId": 1170, "otherFeeName": "合成"},
+    {"fee_id": 1170, "fee_name": "合成", "fee_amt": -8.01},
+    {"otherFeeTypeId": 1170, "fee_name": "合成", "feeAllocation": -8.01},
 ])
-def test_nested_unknown_or_missing_keys_fail(nested: dict[str, int | str | None]) -> None:
+def test_nested_unknown_or_missing_keys_fail(nested: dict[str, float | int | str | None]) -> None:
     raw = complete()
     raw["data"]["records"][-1]["otherFeeStr"] = [nested]
     with pytest.raises(ContractError):

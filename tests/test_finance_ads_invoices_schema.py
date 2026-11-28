@@ -142,7 +142,7 @@ def test_approved_nullable_fields_keep_aliases_and_string_behavior(
     expected = "" if value is None else value.decode() if isinstance(value, bytes) else value
     parsed = schema.AdsInvoices.model_validate(raw)
     assert raw == before
-    assert get_type_hints(schema.AdsInvoice)[public] is StrOrNone2Blank
+    assert get_type_hints(schema.AdsInvoice, include_extras=True)[public] == StrOrNone2Blank
     assert schema.AdsInvoice.model_fields[public].validation_alias == (None if wire == public else wire)
     assert parsed.response_count == parsed.total_count == 1
     for alias in (False, True):

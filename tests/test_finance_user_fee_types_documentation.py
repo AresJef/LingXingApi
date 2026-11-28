@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import inspect
-from typing import Optional, get_args, get_type_hints
+from typing import get_args, get_type_hints
 
 from pydantic import AliasChoices
 
 from documentation_contract import documentation_example, validate_documentation, validate_field_examples
-from lingxingapi.fields import StrOrNone2Blank
+from lingxingapi.fields import ResponseMessage
 from lingxingapi.finance.api import FinanceAPI
 from lingxingapi.finance.schema import UserFeeType, UserFeeTypes
 from lingxingapi.finance import schema
@@ -36,8 +36,8 @@ def test_business_field_examples_keep_required_fields_and_aliases() -> None:
 
 def test_local_message_field_preserves_type_default_and_priority() -> None:
     field = UserFeeTypes.model_fields["message"]
-    assert field.annotation == Optional[StrOrNone2Blank]
-    assert field.default is None and not field.is_required()
+    assert field.annotation is str and field.rebuild_annotation() == ResponseMessage
+    assert field.default == "success" and not field.is_required()
     assert isinstance(field.validation_alias, AliasChoices)
     assert field.validation_alias.choices == ["message", "msg"]
     _, shown = documentation_example(FinanceAPI.UserFeeTypes)

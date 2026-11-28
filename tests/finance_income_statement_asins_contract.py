@@ -268,16 +268,13 @@ def _nested_keys(value: object, *, output: bool = False) -> None:
         return
     if type(value) is not list:
         _fail("custom_other_fees 不是列表或已支持的原始null")
-    groups = (("otherFeeTypeId", "fee_id"), ("otherFeeName", "fee_name"), ("feeAllocation", "fee_amt"))
     for item in value:
         if type(item) is not dict:
             _fail("CustomOtherFee 元素不是对象")
         if output:
             if set(item) != {"fee_id", "fee_name", "fee_amt"}:
                 _fail("CustomOtherFee 公开字段缺失或未知")
-        elif set(item) - {key for group in groups for key in group} or any(
-            not set(group).intersection(item) for group in groups
-        ):
+        elif set(item) != {"otherFeeTypeId", "otherFeeName", "feeAllocation"}:
             _fail("CustomOtherFee 原始字段缺失或未知")
 
 

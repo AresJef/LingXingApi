@@ -557,21 +557,13 @@ def test_report_time_fields_remain_required(_: str, model: type[BaseModel], resp
 
 
 @pytest.mark.parametrize("_,model,response", METHOD_MODELS)
-@pytest.mark.parametrize("item", [
-    {"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01},
-    {"fee_id": 1170, "fee_name": "测试费7+8", "fee_amt": -8.01},
-    {"otherFeeTypeId": 1170, "fee_name": "测试费7+8", "feeAllocation": -8.01},
-    {"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01,
-     "fee_id": 99, "fee_name": "fallback", "fee_amt": 1.0},
-])
-def test_custom_other_fee_accepts_wire_and_public_keys(
+def test_custom_other_fee_reads_wire_keys_and_keeps_public_output(
     _: str,
     model: type[BaseModel],
     response: type[BaseModel],
-    item: dict[str, float | int | str],
 ) -> None:
     raw = wire(model)
-    raw["otherFeeStr"] = [item]
+    raw["otherFeeStr"] = [{"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01}]
     original = deepcopy(raw)
     parsed = model.model_validate(raw)
     expected = {"fee_id": 1170, "fee_name": "测试费7+8", "fee_amt": -8.01}
@@ -581,15 +573,18 @@ def test_custom_other_fee_accepts_wire_and_public_keys(
 
 
 @pytest.mark.parametrize("name,alias", [("fee_id", "otherFeeTypeId"), ("fee_name", "otherFeeName"), ("fee_amt", "feeAllocation")])
-def test_custom_other_fee_required_and_wire_null_precedence(name: str, alias: str) -> None:
-    public = {"fee_id": 1170, "fee_name": "测试费7+8", "fee_amt": -8.01}
-    missing = dict(public)
-    del missing[name]
-    with pytest.raises(ValidationError):
-        schema.CustomOtherFee.model_validate(missing)
-    for value in ({**public, name: None}, {**public, alias: None}):
-        with pytest.raises(ValidationError):
-            schema.CustomOtherFee.model_validate(value)
+def test_custom_other_fee_requires_wire_keys_and_does_not_fall_back(name: str, alias: str) -> None:
+    raw: dict[str, int | str | float] = {"otherFeeTypeId": 1170, "otherFeeName": "测试费7+8", "feeAllocation": -8.01}
+    assert schema.CustomOtherFee.model_fields[name].validation_alias == alias
+    value = raw.pop(alias)
+    for missing in (raw, {**raw, name: value}):
+        with pytest.raises(ValidationError) as exc:
+            schema.CustomOtherFee.model_validate(missing)
+        assert [(e["loc"], e["type"]) for e in exc.value.errors()] == [((alias,), "missing")]
+    for invalid in ({**raw, alias: None}, {**raw, alias: None, name: value}):
+        with pytest.raises(ValidationError) as exc:
+            schema.CustomOtherFee.model_validate(invalid)
+        assert [e["loc"] for e in exc.value.errors()] == [(alias,)]
 
 
 @pytest.mark.parametrize("_,model,response", METHOD_MODELS)
@@ -939,7 +934,7 @@ def test_foreign_exchange_gain_loss_through_all_five_public_queries(
     info = schema.IncomeStatement.model_fields[field]
     from lingxingapi.fields import FloatOrNone2Zero
 
-    assert info.annotation is FloatOrNone2Zero and info.default == 0.0
+    assert info.rebuild_annotation() == FloatOrNone2Zero and info.default == 0.0
     assert info.validation_alias == alias and info.examples == [0.0]
     stems = ("sellers", "asins", "parent_asins", "mskus", "lskus")
     wire_amounts = [None, "", 0.0, -19.5, 12.25]
