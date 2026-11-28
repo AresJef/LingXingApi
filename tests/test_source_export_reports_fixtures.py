@@ -43,7 +43,7 @@ class Replay:
         return self._handle_response_data(url, self.raw, False)
 
 
-def replay(entry: dict[str, Any]) -> dict[str, Any]:
+def replay(entry: dict[str, Any], arguments: dict[str, object] | None = None) -> dict[str, Any]:
     name = LABELS[entry["label"]]
     path = ROOT / f"source_export_reports-{entry['label']}.json"
     assert not path.is_symlink() and path.is_file() and path.name == entry["fixture"]
@@ -58,7 +58,7 @@ def replay(entry: dict[str, Any]) -> dict[str, Any]:
     assert raw["request_id"] == "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85"
     assert raw["response_time"] == "2001-05-07 05:14:42"
     client = Replay(name, entry["request"], raw)
-    result = asyncio.run(getattr(SourceAPI, name)(client, **entry["arguments"]))
+    result = asyncio.run(getattr(SourceAPI, name)(client, **(entry["arguments"] if arguments is None else arguments)))
     assert result.response_count == result.total_count == client.calls == 1
     assert result.data.model_dump() == {k: "" if v is None else v for k, v in raw["data"].items()}
     assert set(result.data.model_dump()) == INNER_KEYS[name]
@@ -99,12 +99,16 @@ def test_documented_request_and_default_output(label: str) -> None:
     model = getattr(schema, name)
     call, shown = documentation_example(method)
     validate_output_structure(shown, model)
-    assert {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords} == entry["arguments"]
-    assert shown == replay(entry)
+    arguments = {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords}
+    expected_arguments = dict(entry["arguments"])
+    if name == "ExportReportResult":
+        expected_arguments["region"] = "NA"
+    assert arguments == expected_arguments
+    assert shown == replay(entry, arguments)
     assert model.model_fields["data"].examples == [shown["data"]]
     inner = model.model_fields["data"].annotation
     for key, value in shown["data"].items():
         field = inner.model_fields[key]
         assert field.description and field.examples == [value]
     for key, field in getattr(param, name).model_fields.items():
-        assert field.description and field.examples == [entry["arguments"].get(key)]
+        assert field.description and field.examples == [expected_arguments.get(key)]

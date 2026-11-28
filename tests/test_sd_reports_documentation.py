@@ -100,17 +100,17 @@ def test_row_fields_have_single_typed_examples_and_single_line_descriptions(mode
 
 
 @pytest.mark.parametrize("method", DAILY)
-def test_daily_example_respects_required_signature_and_explicit_none_identifier(method: str) -> None:
+def test_daily_example_accepts_optional_account_identifiers(method: str) -> None:
     function = getattr(AdsAPI, method)
     signature = inspect.signature(function)
-    assert signature.parameters["sid"].default is inspect.Parameter.empty
-    assert signature.parameters["profile_id"].default is inspect.Parameter.empty
+    assert signature.parameters["sid"].default is None
+    assert signature.parameters["profile_id"].default is None
     call, shown = documentation_example(function)
     args = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
     assert args["sid"] is None
     assert args["profile_id"] == shown["data"][0]["profile_id"]
     assert args["report_date"] == shown["data"][0]["report_date"]
-    assert "显式传None" in inspect.getdoc(function)
+    assert "可省略" in inspect.getdoc(function)
 
 
 @pytest.mark.parametrize(

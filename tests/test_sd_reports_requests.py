@@ -216,7 +216,7 @@ def test_scope_and_existing_sdk_boundaries_are_explicit() -> None:
         assert (
             signature.parameters["sid"].default
             is signature.parameters["profile_id"].default
-            is inspect.Parameter.empty
+            is None
         )
     for method, _, _ in HOURLY:
         signature = inspect.signature(getattr(AdsAPI, method))
