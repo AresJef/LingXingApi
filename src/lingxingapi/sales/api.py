@@ -1,4 +1,6 @@
-# -*- coding: utf-8 -*-c
+# -*- coding: utf-8 -*-
+from __future__ import annotations
+
 import datetime
 from typing import Literal
 from lingxingapi import errors
@@ -34,8 +36,8 @@ class SalesAPI(BaseAPI):
         search_field: SEARCH_FIELD | None = None,
         search_mode: int | None = None,
         search_value: str | list[str] | None = None,
-        deleted: int | None = None,
-        paired: int | None = None,
+        is_deleted: int | None = None,
+        is_paired: int | None = None,
         pair_start_time: str | datetime.date | datetime.datetime = None,
         pair_end_time: str | datetime.date | datetime.datetime = None,
         update_start_time: str | datetime.date | datetime.datetime = None,
@@ -64,12 +66,12 @@ class SalesAPI(BaseAPI):
         :param search_value `<'str/list[str]'>`: 搜索值 (最多支持10个),
             根据 search_field 和 search_mode 进行匹配, 默认 `None` (不搜索)
 
-        :param deleted `<'int'>`: 是否已删除, 默认 `None` (不筛选), 参数来源: `Listing.deleted`
+        :param is_deleted `<'int'>`: 是否已删除, 默认 `None` (不筛选), 参数来源: `Listing.is_deleted`
 
             - `0`: 未删除
             - `1`: 已删除
 
-        :param paired `<'int'>`: 是否已完成领星配对, 默认 `None` (不筛选)
+        :param is_paired `<'int'>`: 是否已完成领星配对, 默认 `None` (不筛选)
 
             - `0`: 未配对
             - `1`: 已配对
@@ -229,7 +231,7 @@ class SalesAPI(BaseAPI):
                     # 商品状态 (0: 停售, 1: 在售)
                     "status": 1,
                     # 商品是否已删除 (0: 未删除, 1: 已删除) [原字段 'is_delete']
-                    "deleted": 0,
+                    "is_deleted": 0,
                     # 商品创建时间 (时区时间) [原字段 'open_date_display']
                     "create_time": "2024-07-20 09:44:06 +03:00",
                     # 商品开售日期 (如: "2023-06-23") [原字段 'on_sale_time']
@@ -313,8 +315,8 @@ class SalesAPI(BaseAPI):
             "search_field": search_field,
             "search_mode": search_mode,
             "search_value": search_value,
-            "deleted": deleted,
-            "paired": paired,
+            "is_deleted": is_deleted,
+            "is_paired": is_paired,
             "pair_start_time": pair_start_time,
             "pair_end_time": pair_end_time,
             "update_start_time": update_start_time,
@@ -1500,8 +1502,8 @@ class SalesAPI(BaseAPI):
                     "order_currency_icon": "€",
                     # 订单销售总金额 [原字段 'order_total_amount']
                     "order_sales_amt": 29.98,
-                    # 订单金额费用是否含税 (1: 含税, 2: 不含税) [原字段 'taxes_included']
-                    "order_tax_inclusive": 1,
+                    # 指定订单金额是否已含税：1 含税，2 不含税。仅适用于欧洲市场订单的商品价、买家运费、礼品包装费、配送折扣、商品促销折扣及货到付款服务费。 [原字段 'taxes_included']
+                    "is_order_tax_included": 1,
                     # 订单税务分类 [原字段 'tax_classifications']
                     "order_tax_class": "",
                     # 订单配送服务级别 [原字段 'ship_service_level']
@@ -1620,15 +1622,15 @@ class SalesAPI(BaseAPI):
                             # 卖家总代扣税费 [原字段 'tax_amount']
                             "withheld_tax_amt": -5.2,
                             # 卖家总代扣税费是否为预估值 (0: 否, 1: 是) [原字段 'item_tax_amount_estimated']
-                            "withheld_tax_amt_estimated": 0,
+                            "is_withheld_tax_amt_estimated": 0,
                             # 亚马逊FBA配送费用 [原字段 'fba_shipment_amount']
                             "fulfillment_fee": -3.6,
                             # 亚马逊FBA配送费用是否为预估值 (0: 否, 1: 是) [原字段 'fba_shipment_amount_estimated']
-                            "fulfillment_fee_estimated": 0,
+                            "is_fulfillment_fee_estimated": 0,
                             # 亚马逊销售佣金 [原字段 'commission_amount']
                             "referral_fee": -4.5,
                             # 亚马逊销售佣金是否为预估值 (0: 否, 1: 是) [原字段 'commission_amount_estimated']
-                            "referral_fee_estimated": 0,
+                            "is_referral_fee_estimated": 0,
                             # 亚马逊收取的其他费用 (如: Amazon Exlusives Program) [原字段 'other_amount']
                             "other_fee": 0.0,
                             # 用户自定义推广费用名称 (如: 推广费) [原字段 'fee_name']
@@ -1814,7 +1816,7 @@ class SalesAPI(BaseAPI):
                     # 订单退款总金额的货币符号 (如: "$" 或 "") [原字段 'total_refund_amount_currency_code']
                     "order_refund_currency_icon": "$",
                     # 订单退款成本 [原字段 'total_refund_cost_number']
-                    "order_refund_cost_amt": 3.6,
+                    "order_refund_cost": 3.6,
                     # 订单退款成本的货币符号 (如: "$" 或 "") [原字段 'total_refund_cost_currency_code']
                     "roder_refund_cost_currency_icon": "$",
                     # 订购时间 (站点时间) [原字段 'purchase_time']
@@ -3069,7 +3071,7 @@ class SalesAPI(BaseAPI):
                     # 促销活动排除商品
                     "exclude_product": "",
                     # 促销活动是否限制兑换量 (0: 否, 1: 是) [原字段 'exchange_limit']
-                    "limited": 0,
+                    "is_redemption_limited": 0,
                     # 货币符号
                     "currency_icon": "€",
                     # 促销活动期间的商品销售数量 [原字段 'sales_volume']
@@ -3324,9 +3326,9 @@ class SalesAPI(BaseAPI):
                             # 促销类型文本 [原字段 'category_text']
                             "promotion_type_text": "秒杀",
                             # 促销子类型 [原字段 'promotion_type']
-                            "promotion_sub_type": 2,
-                            # 促销子类型文本 [原字段 'promotion_type_text']
-                            "promotion_sub_type_text": "Lightning Deal",
+                            "promotion_subtype": 2,
+                            # 促销子类型描述 [原字段 'promotion_type_text']
+                            "promotion_subtype_desc": "Lightning Deal",
                             # 折扣金额/折扣售价 [原字段 'discount_price']
                             "discount_amt": 46.31,
                             # 折扣百分比/售价百分比 [原字段 'discount_rate']
