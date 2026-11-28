@@ -60,7 +60,7 @@ from lingxingapi.warehourse import param as warehouse
         (
             warehouse.WarehouseBins,
             {"warehouse_ids": (0, False, 3), "bin_ids": [4, 4]},
-            {"wid": "0,False,3", "bin_id": "4,4"},
+            {"wid": "0,False,3", "id": "4,4"},
         ),
         (
             product.EnableDisableProducts,
