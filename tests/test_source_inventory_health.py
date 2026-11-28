@@ -145,7 +145,7 @@ def test_documented_numeric_variants(wire_key: str, sdk_field: str, value: objec
 @pytest.mark.parametrize(
     ("raw_key", "old_name", "new_name", "value", "expected"),
     [
-        ("qty_to_be_charged_ltsf_6_mo", "ltsf_180_plus_days_qty", "ltsf_180_to_365_days_qty", "3", 3),
+        ("qty_to_be_charged_ltsf_6_mo", "ltsf_180_plus_days_qty", "ltsf_180d_to_365d_qty", "3", 3),
         ("projected_ltsf_6_mo", "estimated_ltsf_180_plus_fee", "estimated_ltsf_180_to_365_fee", "3.25", 3.25),
         ("featuredoffer_price", "offer_price", "featured_offer_price", "12.34", 12.34),
         ("estimated_excess_quantity", "estimated_excess", "estimated_excess_qty", "4", 4),
@@ -170,14 +170,14 @@ def test_formula_inputs_precede_subtotals_in_schema_and_examples() -> None:
     assert list(Response.model_fields["data"].examples[0][0]) == model_order
     formulas = {
         "afn_inbound_total_qty": ("afn_inbound_working_qty", "afn_inbound_shipped_qty", "afn_inbound_receiving_qty"),
-        "age_0_to_90_days_qty": ("age_0_to_30_days_qty", "age_31_to_60_days_qty", "age_61_to_90_days_qty"),
-        "age_181_to_330_days_qty": ("age_181_to_270_days_qty", "age_271_to_330_days_qty"),
-        "age_271_to_365_days_qty": ("age_271_to_330_days_qty", "age_331_to_365_days_qty"),
+        "age_0d_to_90d_qty": ("age_0d_to_30d_qty", "age_31d_to_60d_qty", "age_61d_to_90d_qty"),
+        "age_181d_to_330d_qty": ("age_181d_to_270d_qty", "age_271d_to_330d_qty"),
+        "age_271d_to_365d_qty": ("age_271d_to_330d_qty", "age_331d_to_365d_qty"),
         "historical_days_of_supply": ("historical_st_days_of_supply", "historical_lt_days_of_supply"),
     }
     for total, inputs in formulas.items():
         assert all(model_order.index(k) < model_order.index(total) for k in inputs)
-    start = model_order.index("age_365_plus_days_qty") + 1
+    start = model_order.index("age_365d_plus_qty") + 1
     assert model_order[start:start + 3] == [
-        "age_0_to_90_days_qty", "age_181_to_330_days_qty", "age_271_to_365_days_qty",
+        "age_0d_to_90d_qty", "age_181d_to_330d_qty", "age_271d_to_365d_qty",
     ]

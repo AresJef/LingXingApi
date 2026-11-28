@@ -26,7 +26,7 @@ amazon_order_id return_record_id order_hash is_prime
 asin msku lsku product_name brand title category asin_url image_url
 order_qty return_qty currency_code order_amt refund_amt invoice_number
 return_status return_type return_reason return_resolution return_note tags
-rma_number rma_provider return_carrier tracking_number label_type label_cost_amt label_payer
+rma_number rma_provider return_carrier tracking_number label_type label_cost label_payer
 is_within_policy is_a_to_z_claim safet_claim_id safet_claim_reason safet_claim_state safet_claim_reimbursement_amt safet_claim_time
 order_date return_date return_delivery_date sync_time_ts
 """.split()
@@ -83,7 +83,7 @@ def test_public_sdk_replay(entry: dict[str, Any]) -> None:
             wire_value = row[source]
             if name == "safet_claim_reimbursement_amt":
                 expected = 0.0 if wire_value in (None, "") else float(wire_value)
-            elif name in {"order_amt", "refund_amt", "label_cost_amt"}:
+            elif name in {"order_amt", "refund_amt", "label_cost"}:
                 expected = float(wire_value)
             else:
                 expected = wire_value
