@@ -197,7 +197,7 @@ class BasicAPI(BaseAPI):
                             # 店铺状态 (0: 停止同步, 1: 正常, 2: 授权异常, 3: 欠费停服)
                             "status": 2,
                             # 店铺是否授权广告 (0: 否, 1: 是) [原字段 'has_ads_setting']
-                            "ads_authorized": 1,
+                            "is_ads_authorized": 1,
                         },
                         ...
                     ],
