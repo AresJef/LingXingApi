@@ -150,7 +150,7 @@ class Seller(BaseModel):
         description="店铺状态 (0: 停止同步, 1: 正常, 2: 授权异常, 3: 欠费停服)",
         examples=[2],
     )
-    ads_authorized: int = Field(
+    is_ads_authorized: int = Field(
         description="店铺是否授权广告 (0: 否, 1: 是) [原字段 'has_ads_setting']",
         examples=[1],
         # - - - - - - - - - -
@@ -176,7 +176,7 @@ class Sellers(ResponseV1):
                     "region": "EU",
                     "country": "英国",
                     "status": 2,
-                    "ads_authorized": 1,
+                    "is_ads_authorized": 1,
                 },
             ],
         ],
