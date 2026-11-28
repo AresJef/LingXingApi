@@ -169,7 +169,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.Transactions: 本页交易明细及响应元信息，data为明细列表。
 
         Examples:
-            按北京时间的记录修改窗口查询指定交易，用于增量同步。下方为返回结构示例。
+            按北京时间的记录修改窗口查询指定交易，用于增量同步。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
@@ -399,7 +399,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.Settlements: 结算汇总列表及响应数量、总数量等元信息。
 
         Examples:
-            按结算结束日期及亚马逊账单编号查找账单。下方为返回结构示例。
+            按结算结束日期及亚马逊账单编号查找账单。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
@@ -652,7 +652,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.ShipmentSettlements: 发货结算商品明细及本页条数、总条数；每次只请求一页。
 
         Examples:
-            查询指定卖家和发货日期范围内的 FBA 发货结算。下方为返回结构示例。
+            查询指定卖家和发货日期范围内的 FBA 发货结算。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
@@ -2846,7 +2846,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.IncomeStatementAsins: 损益报告的父 ASIN 维度结果。
 
         Examples:
-            按父 ASIN 查询利润明细。下方为返回结构示例。
+            按父 ASIN 查询利润明细。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
@@ -3370,7 +3370,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.IncomeStatementMskus: 损益报告的亚马逊 SKU 维度结果。
 
         Examples:
-            按卖家 SKU 汇总利润。下方为返回结构示例。
+            按卖家 SKU 汇总利润。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
@@ -3901,7 +3901,7 @@ class FinanceAPI(BaseAPI):
             finance.schema.IncomeStatementLskus: 损益报告的领星本地 SKU 维度结果。
 
         Examples:
-            按领星本地 SKU 查询利润明细。下方为返回结构示例。
+            按领星本地 SKU 查询利润明细。示例仅展示一条记录，保留原响应计数。
 
             .. code-block:: python
 
