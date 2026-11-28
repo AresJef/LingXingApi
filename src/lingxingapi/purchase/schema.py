@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
-from lingxingapi.fields import FloatOrNone2Zero
+from lingxingapi.fields import FloatOrNone2Zero, ListOrNone2Empty
 
 
 # 采购 --------------------------------------------------------------------------------------------------------------------------
@@ -415,7 +415,7 @@ class Purchaser(BaseModel):
 class Purchasers(ResponseV1, FlattenDataList):
     """采购方主体（公司主体）列表。"""
 
-    data: list[Purchaser] = Field(
+    data: ListOrNone2Empty[Purchaser] = Field(
         description="本页采购方主体（公司主体）列表。",
         examples=[[{
             "purchasing_entity_id": 9004,
@@ -426,12 +426,6 @@ class Purchasers(ResponseV1, FlattenDataList):
             "address": "示例地址04",
         }]],
     )
-
-    @field_validator("data", mode="before")
-    @classmethod
-    def _empty_page(cls, value: object) -> object:
-        """把领星的空页列表转成空列表。"""
-        return [] if value is None else value
 
 
 # . Purchase Plans -------------------------------------------------------------------------------------------------------------
@@ -767,13 +761,6 @@ class PurchasePlans(ResponseV1):
             "update_time": "2026-11-26 20:40:48",
             "custom_fields": [],
         }]],
-    )
-    response_time: str | None = Field(
-        description="领星返回的响应时间",
-        examples=["2001-05-07 05:14:42"],
-        # - - - - - - - - - -
-        default=None,
-        validation_alias=AliasChoices("response_time", "responseTime"),
     )
 
 
