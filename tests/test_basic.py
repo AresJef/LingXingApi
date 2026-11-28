@@ -136,22 +136,49 @@ def test_empty_error_rule_does_not_hide_schema_type_errors(
         validate_response(response)
 
 
-def test_existing_optional_errors_validator_accepts_none(response: dict[str, object]) -> None:
+def test_declared_success_errors_adapter_accepts_none(response: dict[str, object]) -> None:
     response["error_details"] = None
     assert validate_response(response).errors == []
     assert response["error_details"] is None
 
 
-def test_empty_error_rule_is_not_global_or_for_business_failures(response: dict[str, object]) -> None:
+@pytest.mark.parametrize("value", [[], None])
+def test_empty_error_rule_is_not_global_or_for_business_failures(
+    response: dict[str, object], value: list[object] | None,
+) -> None:
     class Other(BaseModel):
         code: int
-        errors: list = Field(validation_alias="error_details")
-    assert any("覆盖不足" in issue for issue in contract_issues({"code": 0, "error_details": []}, Other))
-    response["error_details"] = []
+        errors: list[object] = Field(validation_alias="error_details")
+
+    assert any("error_details" in issue for issue in contract_issues({"code": 0, "error_details": value}, Other))
+    response["error_details"] = value
     response["code"] = 1
-    assert any("error_details" in issue and "覆盖不足" in issue for issue in contract_issues(response, Marketplaces))
+    assert any("error_details" in issue for issue in contract_issues(response, Marketplaces))
     with pytest.raises(ContractError, match="成功业务响应"):
         validate_response(response)
+
+
+def test_success_null_error_does_not_override_declared_list_type(response: dict[str, object]) -> None:
+    class PlainErrors(Marketplaces):
+        errors: list[str] = Field(validation_alias="error_details")
+
+    response["error_details"] = None
+    with pytest.raises(ContractError, match="error_details"):
+        validate_response(response, PlainErrors)
+
+
+def test_nonempty_typed_error_details_keep_structure_checks(response: dict[str, object]) -> None:
+    class ErrorDetail(BaseModel):
+        summary: str
+
+    class TypedErrors(Marketplaces):
+        errors: list[ErrorDetail] = Field(validation_alias="error_details")
+
+    response["error_details"] = [{"summary": "synthetic detail"}]
+    assert validate_response(response, TypedErrors).errors == [ErrorDetail(summary="synthetic detail")]
+    response["error_details"] = [{"summary": "synthetic detail", "extra": True}]
+    with pytest.raises(ContractError, match="响应多字段"):
+        validate_response(response, TypedErrors)
 
 
 def test_nonempty_untyped_error_objects_still_lack_schema_coverage(response: dict[str, object]) -> None:

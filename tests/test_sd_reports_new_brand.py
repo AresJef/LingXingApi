@@ -87,12 +87,12 @@ def response(model: type[BaseModel]) -> dict[str, object]:
 @pytest.mark.parametrize("model", MODELS)
 @pytest.mark.parametrize("wire,name,kind,description,zero", FIELDS)
 def test_approved_fields_have_exact_names_converter_alias_and_required_no_default(
-    model: type[BaseModel], wire: str, name: str, kind: type[object], description: str, zero: float | int
+    model: type[BaseModel], wire: str, name: str, kind: object, description: str, zero: float | int
 ) -> None:
     row_model = get_args(model.model_fields["data"].annotation)[0]
     field = row_model.model_fields[name]
     assert (
-        field.annotation is kind
+        field.rebuild_annotation() == kind
         and field.validation_alias == wire
         and field.is_required()
     )
@@ -116,7 +116,7 @@ def test_approved_fields_have_exact_names_converter_alias_and_required_no_defaul
     "value", [0, 0.0, None, "", False, True, -2, 1.0, 1.5, "2", "2.5", "bad", [], {}]
 )
 def test_synthetic_inputs_follow_the_existing_shared_converter_without_raw_rewriting(
-    model: type[BaseModel], wire: str, name: str, kind: type[object], description: str, zero: float | int, value: object
+    model: type[BaseModel], wire: str, name: str, kind: object, description: str, zero: float | int, value: object
 ) -> None:
     raw = response(model)
     raw["data"][0][wire] = deepcopy(value)

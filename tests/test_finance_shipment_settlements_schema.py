@@ -365,8 +365,8 @@ def test_message_override_preserves_type_default_order_and_other_interfaces() ->
 
     original = ResponseV1TraceId.model_fields["message"]
     local = schema.ShipmentSettlements.model_fields["message"]
-    assert local.annotation == original.annotation
-    assert local.default is original.default is None
+    assert local.rebuild_annotation() == original.rebuild_annotation()
+    assert local.default == original.default == "success"
     assert not local.is_required()
     assert list(schema.ShipmentSettlements.model_fields)[1] == "message"
     for model in [

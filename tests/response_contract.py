@@ -15,6 +15,7 @@ from pydantic_core import CoreSchema, SchemaValidator
 from lingxingapi.base.api import _JSONValue
 from lingxingapi.base.schema import BaseResponse, ResponseV1
 from lingxingapi.basic.schema import Marketplaces, RenameSellersResult
+from lingxingapi.fields import ListOrNone2Empty
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FIXTURE = ROOT / "tests/fixtures/basic/marketplaces.json"
@@ -96,10 +97,18 @@ def contract_issues(value: object, annotation: object, path: str = "$", directio
                 issues.append(f"{path}.{expected}: 同一语义字段重复或冲突输入")
             else:
                 key = present[0]
-                # 仅成功 SDK 响应的 errors/error_details 空列表；不放宽其他列表。
-                if (name == "errors" and issubclass(annotation, BaseResponse) and _successful_response(value)
-                        and type(value[key]) is list and not value[key]):
-                    continue
+                if name == "errors" and issubclass(annotation, BaseResponse):
+                    value_at_key = value[key]
+                    uses_untyped_adapter = annotation.model_fields[name].rebuild_annotation() == ListOrNone2Empty
+                    if _successful_response(value):
+                        if type(value_at_key) is list and not value_at_key:
+                            continue  # 仅豁免成功响应的空错误列表。
+                        if direction == "input" and value_at_key is None and uses_untyped_adapter:
+                            continue  # 完整注解明确将输入 null 转为 []。
+                    if (uses_untyped_adapter and type(value_at_key) is list
+                            and any(isinstance(item, (dict, list)) for item in value_at_key)):
+                        issues.append(f"{path}.{key}: 覆盖不足，模型未声明列表元素结构")
+                        continue
                 issues += contract_issues(value[key], keys[key][1], f"{path}.{key}", direction)
         return issues
     if origin is list or annotation is list:

@@ -335,7 +335,7 @@ def test_valuation_message_alias_is_local_and_keeps_original_field_type_default(
     base_field = ResponseV1TraceId.model_fields["message"]
     assert field.annotation == base_field.annotation
     assert field.metadata == base_field.metadata
-    assert field.default is base_field.default is None
+    assert field.default == base_field.default == "success"
     assert field.validation_alias.choices == ["message", "msg"]
     assert base_field.validation_alias is None
     assert ResponseV1TraceId.model_validate({"msg": "wire message", "data": []}).message == "success"

@@ -6,7 +6,7 @@ import copy
 import json
 import re
 from functools import lru_cache
-from typing import get_args
+from typing import Annotated, get_args, get_origin
 
 from pydantic import BaseModel, TypeAdapter
 
@@ -65,13 +65,17 @@ def _leaf_adapter(annotation: object) -> TypeAdapter[object]:
 def _verify_values(source: JSONValue, parsed: object, path: str, annotation: object = None) -> None:
     """Compare leaf values after declared conversion, container size/order and every model branch."""
     if isinstance(parsed, BaseModel) and type(source) is dict:
-        for alias, (name, child) in field_keys(type(parsed)).items():
+        model = type(parsed)
+        for alias, (name, _) in field_keys(model).items():
             if isinstance(parsed, SpuProductDetailData) and name in {"response_count", "total_count"}:
                 continue  # Checked separately against the exact singleton and original total.
+            child = model.model_fields[name].rebuild_annotation()
             _verify_values(source[alias], getattr(parsed, name), f"{path}.{alias}", child)
     elif type(source) is list and type(parsed) is list:
         if len(source) != len(parsed):
             raise ContractError("difference", [f"{path}: 列表数量不符"])
+        while get_origin(annotation) is Annotated:
+            annotation = get_args(annotation)[0]
         child = next(iter(get_args(annotation)), None)
         for i, (wire, model) in enumerate(zip(source, parsed, strict=True)):
             _verify_values(wire, model, f"{path}[{i}]", child)
