@@ -1,0 +1,93 @@
+{
+  "samples": [
+    {
+      "label": "main",
+      "fixture": "warehouses-main.json",
+      "sha256": "3913529646f5aae10f4323b2b0e6a49a52fc01dfc9a99e70278e67e087121e9d",
+      "arguments": {
+        "warehouse_type": 3,
+        "length": 50
+      },
+      "request": {
+        "length": 50,
+        "type": 3
+      }
+    },
+    {
+      "label": "local",
+      "fixture": "warehouses-local.json",
+      "sha256": "15a22e45de4de103ab9f80c394d70002bd8525054ea2764450f6d365987637e4",
+      "arguments": {
+        "warehouse_type": 1,
+        "length": 50
+      },
+      "request": {
+        "length": 50,
+        "type": 1
+      }
+    },
+    {
+      "label": "active",
+      "fixture": "warehouses-active.json",
+      "sha256": "2080bf717b58dc1bb2fc2d54099a169947eea1d15ac2f25500e68f9bfeee699a",
+      "arguments": {
+        "warehouse_type": 3,
+        "is_deleted": 0,
+        "length": 50
+      },
+      "request": {
+        "type": 3,
+        "is_delete": "0",
+        "length": 50
+      }
+    },
+    {
+      "label": "deleted",
+      "fixture": "warehouses-deleted.json",
+      "sha256": "5fe07852f52c64b1bc40d6d14bb42f2f65bf8e9aeab0498eb44042cbebc417ab",
+      "arguments": {
+        "warehouse_type": 3,
+        "is_deleted": 1,
+        "length": 50
+      },
+      "request": {
+        "type": 3,
+        "is_delete": "1",
+        "length": 50
+      }
+    },
+    {
+      "label": "combined",
+      "fixture": "warehouses-combined.json",
+      "sha256": "7097d1de17e8ad3cd87153e251bc1eecbbdb2c1f96a693918120025a40bce85c",
+      "arguments": {
+        "warehouse_type": 3,
+        "is_deleted": [
+          0,
+          1
+        ],
+        "length": 50
+      },
+      "request": {
+        "type": 3,
+        "is_delete": "0,1",
+        "length": 50
+      }
+    },
+    {
+      "label": "empty",
+      "fixture": "warehouses-empty.json",
+      "sha256": "6c3815d8a889156254bb908de620e39f7fd95d81f076aa5b06b3d90737ef2d71",
+      "arguments": {
+        "warehouse_type": 1,
+        "is_deleted": 1,
+        "length": 50
+      },
+      "request": {
+        "type": 1,
+        "is_delete": "1",
+        "length": 50
+      }
+    }
+  ]
+}

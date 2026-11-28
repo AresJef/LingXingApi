@@ -1,0 +1,15 @@
+{
+  "samples": [
+    {
+      "label": "empty",
+      "fixture": "warehouse_bins-empty.json",
+      "sha256": "a56032356c464de9baf467e494c77922a151cc7722e20d9872f77e362519753f",
+      "arguments": {
+        "length": 50
+      },
+      "request": {
+        "limit": 50
+      }
+    }
+  ]
+}

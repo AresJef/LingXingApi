@@ -1,0 +1,29 @@
+{
+  "source": "local_raw",
+  "endpoint": "warehouse.Warehouses",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "93AB514A-4726-4F5B-A319-EAEC001F0001",
+    "response_time": "2001-01-01 00:00:01",
+    "data": [
+      {
+        "wid": 800001,
+        "type": 1,
+        "sub_type": 0,
+        "name": "示例系统仓009",
+        "is_delete": 0,
+        "country_code": "",
+        "wp_id": 0,
+        "wp_name": "",
+        "local_name": "",
+        "t_warehouse_name": "",
+        "t_warehouse_code": "",
+        "t_country_area_name": "",
+        "t_status": ""
+      }
+    ],
+    "total": 1
+  }
+}
