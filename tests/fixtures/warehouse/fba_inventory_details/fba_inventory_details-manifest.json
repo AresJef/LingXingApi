@@ -1,0 +1,65 @@
+{
+  "samples": [
+    {
+      "label": "nonshared",
+      "fixture": "fba_inventory_details-nonshared.json",
+      "sha256": "74c08b2dc509a309fce06628f9f1783b82d5e7d743d586640dcbce9bb75b3c10",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "sids": 9501,
+        "search_field": "msku",
+        "search_value": "EXAMPLE-SKU-001"
+      },
+      "request": {
+        "search_field": "seller_sku",
+        "search_value": "EXAMPLE-SKU-001",
+        "offset": 0,
+        "length": 20,
+        "query_fba_storage_quantity_list": 1,
+        "sid": "9501"
+      }
+    },
+    {
+      "label": "europe_shared",
+      "fixture": "fba_inventory_details-europe_shared.json",
+      "sha256": "651ab12ffcec77111f06e4239ff36aea4ffb686adcc20af9556b23c37f5cfb18",
+      "arguments": {
+        "offset": 0,
+        "length": 20,
+        "search_field": "msku",
+        "search_value": "EXAMPLE-SKU-003"
+      },
+      "request": {
+        "search_field": "seller_sku",
+        "search_value": "EXAMPLE-SKU-003",
+        "offset": 0,
+        "length": 20,
+        "query_fba_storage_quantity_list": 1
+      }
+    },
+    {
+      "label": "advanced_or",
+      "fixture": "fba_inventory_details-advanced_or.json",
+      "sha256": "1dcb1a2883cc71a4f315f24bedc90923aa8d2d1bb10c6d78b4b075ef04e2bfbd",
+      "arguments": {
+        "offset": 0,
+        "length": 50,
+        "sids": 9508,
+        "advanced_search": {
+          "lsku": [
+            "EXAMPLE-SKU-006",
+            "EXAMPLE-SKU-007"
+          ]
+        }
+      },
+      "request": {
+        "sid": "9508",
+        "offset": 0,
+        "length": 50,
+        "query_fba_storage_quantity_list": 1,
+        "senior_search_list": "[{\"name\":\"SKU\",\"search_field\":\"sku\",\"search_value\":[\"EXAMPLE-SKU-006\",\"EXAMPLE-SKU-007\"]}]"
+      }
+    }
+  ]
+}

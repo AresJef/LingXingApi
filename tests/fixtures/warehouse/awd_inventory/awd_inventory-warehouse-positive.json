@@ -1,0 +1,60 @@
+{
+  "endpoint": "warehouse.AwdInventory",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000000901",
+    "response_time": "2025-01-01 00:00:01",
+    "data": {
+      "total": 1,
+      "list": [
+        {
+          "wname": "示例 AWD 仓01",
+          "sid": 9801,
+          "mid": 1,
+          "seller_name": "示例店铺01",
+          "nation": "美国",
+          "asin": "B0AW000001",
+          "asin_url": "https://catalog.example.invalid/dp/B0AW000001",
+          "parent_asin": "B0AW000002",
+          "seller_sku": "AWD-SKU-001",
+          "fnsku": "X0AW000001",
+          "sku": "AWD-SKU-001",
+          "product_name": "示例商品01",
+          "spu": "",
+          "spu_name": "",
+          "small_image_url": "https://images.example.invalid/awd/001.jpg",
+          "pic_url": "https://images.example.invalid/awd/001.jpg",
+          "product_id": 7901,
+          "bid": 7701,
+          "product_brand_text": "示例品牌01",
+          "cid": 0,
+          "category_level1": "",
+          "category_level2": "",
+          "category_level3": "",
+          "category_Arr": [],
+          "category_text": "",
+          "attribute": [],
+          "asin_principal_list": [
+            "示例负责人01"
+          ],
+          "total_onhand_quantity": 0,
+          "available_distributable_quantity": 0,
+          "reserved_distributable_quantity": 0,
+          "awd_quantity_shipped": 0,
+          "awd_actual_quantity_shipped": 0,
+          "awd_to_fba_quantity_shipped": 0,
+          "total_onhand_quantity_price": "0.00",
+          "available_distributable_quantity_price": "0.00",
+          "reserved_distributable_quantity_price": "0.00",
+          "awd_quantity_shipped_price": "0.00",
+          "awd_actual_quantity_shipped_price": "0.00",
+          "awd_to_fba_quantity_shipped_price": "0.00"
+        }
+      ]
+    },
+    "total": 0
+  }
+}

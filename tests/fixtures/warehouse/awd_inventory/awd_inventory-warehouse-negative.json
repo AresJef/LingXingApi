@@ -1,0 +1,16 @@
+{
+  "endpoint": "warehouse.AwdInventory",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000000902",
+    "response_time": "2025-01-01 00:00:02",
+    "data": {
+      "total": 0,
+      "list": []
+    },
+    "total": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "samples": [
+    {
+      "label": "first_page",
+      "fixture": "fba_inventory-first-page.json",
+      "sha256": "7676a2aaa16889bb8c8ccb7d0922f9b969d240772e6bef244e23b16eff6f0e3f",
+      "arguments": {
+        "sids": 9001,
+        "offset": 0,
+        "length": 4
+      },
+      "request": {
+        "length": 4,
+        "offset": 0,
+        "sid": "9001"
+      }
+    },
+    {
+      "label": "europe_shared",
+      "fixture": "fba_inventory-europe-shared.json",
+      "sha256": "19900732dda88bc92cd4c2d35e4275e714a9562b1fde189e19a007cde21ad15e",
+      "arguments": {
+        "sids": 9101,
+        "offset": 0,
+        "length": 15
+      },
+      "request": {
+        "length": 15,
+        "offset": 0,
+        "sid": "9101"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "samples": [
+    {
+      "label": "warehouse_positive",
+      "fixture": "awd_inventory-warehouse-positive.json",
+      "sha256": "30d8d8aceaccdec4d183a44f760eb04462ac08392067ce59c2ce68f28f6fea01",
+      "arguments": {
+        "search_field": "msku",
+        "search_value": "AWD-SKU-001",
+        "warehouse_ids": 9901,
+        "length": 20
+      },
+      "request": {
+        "length": 20,
+        "search_field": "seller_sku",
+        "search_value": "AWD-SKU-001",
+        "wids": "9901"
+      }
+    },
+    {
+      "label": "warehouse_negative",
+      "fixture": "awd_inventory-warehouse-negative.json",
+      "sha256": "79506efb4caf481fe168f1eb2deb9fb124fe83c0b21016b07d9354bd75dcea5b",
+      "arguments": {
+        "search_field": "msku",
+        "search_value": "AWD-SKU-001",
+        "warehouse_ids": 9902,
+        "length": 20
+      },
+      "request": {
+        "length": 20,
+        "search_field": "seller_sku",
+        "search_value": "AWD-SKU-001",
+        "wids": "9902"
+      }
+    }
+  ]
+}
