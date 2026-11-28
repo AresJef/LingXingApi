@@ -4,7 +4,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi import errors
 from lingxingapi.base.schema import ResponseV1, ResponseV2, FlattenDataRecords
-from lingxingapi.fields import FloatOrNone2Zero, IntOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import FloatOrNone2Zero, IntOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 
 # Share ------------------------------------------------------------------------------------------------------------------------
@@ -1730,7 +1730,7 @@ class PlacementOptionShipmentBoxes(BaseModel):
         validation_alias="volumeUnit",
     )
     # 装箱列表 [原字段 'shipmentPackingList']
-    boxes: list[PlacementOptionShipmentBox] = Field(
+    boxes: ListOrNone2Empty[PlacementOptionShipmentBox] = Field(
         description="装箱列表 [原字段 'shipmentPackingList']",
         examples=[
             [
@@ -1762,11 +1762,6 @@ class PlacementOptionShipmentBoxes(BaseModel):
         # - - - - - - - - - -
         validation_alias="shipmentPackingList",
     )
-
-    @field_validator("boxes", mode="before")
-    def _validate_boxes(cls, v: object) -> object:
-        """将没有装箱数据的结果视为空列表。"""
-        return [] if v is None else v
 
 
 class PlacementOptionWithBoxes(BaseModel):
@@ -2143,7 +2138,7 @@ class Shipment(BaseModel):
     # 有绑定, 按签发差异判断: 1. 发货量>签收量='进行中'; 2. 发货量<=签收量='已完成'
     # 无绑定, 用货件状态判断: DELETED, CANCELED, CLOSED为已完成, 其他为进行中
     # 额外情况: 当货件状态进入CLOSED, CANCELLED, DELETED 之后90天, 自动变为'已完成'
-    shipment_closed: int = Field(
+    is_shipment_closed: int = Field(
         description="货件是否已完成 [原字段 'is_closed']",
         examples=[1],
         # - - - - - - - - - -
@@ -2407,7 +2402,7 @@ class Shipments(ResponseV1):
                     "shipment_id": "FBA00AA0A0NH",
                     "shipment_name": "0.00-AA-AGY",
                     "shipment_status": "CLOSED",
-                    "shipment_closed": 1,
+                    "is_shipment_closed": 1,
                     "transport_name": "DPD",
                     "transport_code": "DPDX",
                     "shipping_mode": "GROUND_SMALL_PARCEL",
