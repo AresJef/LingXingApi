@@ -170,14 +170,17 @@ def test_formal_lifecycle_replay() -> None:
 
 
 def test_documented_purchase_plans_reply_uses_published_fixture() -> None:
+    import hashlib
     import json
     from pathlib import Path
     from documentation_contract import documentation_example
     from lingxingapi.purchase.schema import PurchasePlans
     directory = Path(__file__).with_name("fixtures") / "purchase/purchase_plans"
-    raw = json.loads((directory / "purchase_plans-batch-c02-batch-read.json").read_bytes())["response"]
     manifest = json.loads((directory / "purchase_plans-manifest.json").read_bytes())
-    wire = next(x["request"] for x in manifest["samples"] if x["label"] == "batch-c02-batch-read")
+    sample = next(x for x in manifest["samples"] if x["label"] == "single-q-pending")
+    blob = (directory / sample["fixture"]).read_bytes()
+    assert hashlib.sha256(blob).hexdigest() == sample["sha256"]
+    raw = json.loads(blob)["response"]
     expected = PurchasePlans.model_validate(raw).model_dump()
     expected["data"] = expected["data"][:1]
     call, displayed = documentation_example(PurchaseAPI.PurchasePlans)
@@ -187,11 +190,8 @@ def test_documented_purchase_plans_reply_uses_published_fixture() -> None:
     stub = SigningBoundary(raw)
     sdk_result = asyncio.run(PurchaseAPI.PurchasePlans(stub,*args,**kwargs))
     assert sdk_result.response_count == expected["response_count"]
-    assert stub.calls == [("POST", route.PURCHASE_PLANS, {
-        **{name: wire[name] for name in ("start_date", "end_date", "search_field_time")},
-        "plan_sns": ["PP991126001"],
-        "status": [2],
-    })]
+    assert stub.calls == [("POST", route.PURCHASE_PLANS, sample["request"])]
+    assert (sdk_result.response_count, sdk_result.total_count) == (1, 1)
     assert displayed == expected
     for row in (displayed["data"][0], expected["data"][0], PurchasePlans.model_fields["data"].examples[0][0]):
         order = list(row)

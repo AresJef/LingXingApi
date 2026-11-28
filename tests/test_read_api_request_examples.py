@@ -26,6 +26,19 @@ CLASSES = {"ads": AdsAPI, "fba": FbaAPI, "finance": FinanceAPI, "product": Produ
 
 
 
+DISPLAY_NOTES: dict[str, str] = {
+    "purchase.Purchasers": "下方只展示一个主体，计数为完整响应的原值。",
+    **dict.fromkeys((
+        "finance.Transactions",
+        "finance.Settlements",
+        "finance.ShipmentSettlements",
+        "finance.IncomeStatementParentAsins",
+        "finance.IncomeStatementMskus",
+        "finance.IncomeStatementLskus",
+    ), "示例仅展示一条记录，保留原响应计数。"),
+}
+
+
 def _load_fixture(path: Path, digest: str) -> dict[str, object]:
     data = path.read_bytes()
     assert hashlib.sha256(data).hexdigest() == digest
@@ -43,9 +56,10 @@ def test_filter_example_executes_and_sends_expected_arguments(case: dict[str, ob
     module, name = case["endpoint"].split(".")
     method = getattr(CLASSES[module], name)
     intro, invocation, preview = inspect.getdoc(method).split(".. code-block:: python")
-    assert "下方为返回结构示例" in intro
+    assert DISPLAY_NOTES.get(case["endpoint"], "下方为返回结构示例") in intro
     example = textwrap.dedent(invocation).strip()
-    assert isinstance(ast.literal_eval(textwrap.dedent(preview).strip()), dict)
+    shown = ast.literal_eval(textwrap.dedent(preview).strip())
+    assert isinstance(shown, dict)
     call = ast.parse(example).body[0].value.value
     assert [ast.literal_eval(value) for value in call.args] == case["args"]
     assert {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords} == case["kwargs"]
@@ -74,6 +88,13 @@ def test_filter_example_executes_and_sends_expected_arguments(case: dict[str, ob
     assert len(printed) == 1
     if case["paired_receipt"]:
         assert printed[0]["data"]
+    if case["endpoint"] in DISPLAY_NOTES:
+        assert len(shown["data"]) == 1
+    if case["endpoint"] == "purchase.Purchasers":
+        assert all(shown[key] == printed[0][key] for key in ("response_count", "total_count"))
+        assert shown["data"][0] in printed[0]["data"]
+    # Finance request fixtures check filtering; the historical document previews
+    # preserve counts from their own examples, not from these request fixtures.
 
 
 def test_ads_cursor_guide_replays_first_and_next_pages() -> None:

@@ -81,7 +81,10 @@ def test_products_fixture_batch() -> None:
 
 
 def test_products_documentation_and_field_examples_are_model_outputs() -> None:
+    import ast
+    import asyncio
     import json
+    from types import SimpleNamespace
 
     from documentation_contract import documentation_example, validate_output_structure
     from lingxingapi.product.api import ProductAPI
@@ -89,16 +92,21 @@ def test_products_documentation_and_field_examples_are_model_outputs() -> None:
         Product, ProductQuotePriceTier, ProductQuotePricing, ProductSupplierQuote, Products,
     )
 
-    # Defaults sample, row 119. Documentation displays one representative item.
     call, shown = documentation_example(ProductAPI.Products)
     assert not call.args
     assert {kw.arg for kw in call.keywords} == {"lskus", "update_start_time", "update_end_time", "length"}
-    manifest = load_json_bytes(MANIFEST.read_bytes())
-    recorded = next(entry for entry in manifest["samples"] if entry["label"] == "defaults")
-    assert recorded["request"] == {}
-    body = (MANIFEST.parent / recorded["fixture"]).read_bytes()
-    assert hashlib.sha256(body).hexdigest() == recorded["sha256"]
-    sample = Products.model_validate(load_json_bytes(body)["response"]).model_dump()
+    _, samples, responses = load_collection(MANIFEST, ENDPOINT, format="api-fixtures-v1")
+    label = "update-boundary-include"
+    calls = []
+
+    async def signing_boundary(method: str, path: str, *, body: dict[str, object]) -> dict[str, object]:
+        calls.append((method, path, body))
+        return responses[label]
+
+    kwargs = {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords}
+    parsed = asyncio.run(ProductAPI.Products(SimpleNamespace(_request_with_sign=signing_boundary), **kwargs))
+    assert calls == [("POST", "/erp/sc/routing/data/local_inventory/productList", samples[label]["request"])]
+    sample = parsed.model_dump()
 
     def representative(value):
         if isinstance(value, dict):
@@ -107,11 +115,15 @@ def test_products_documentation_and_field_examples_are_model_outputs() -> None:
             return [representative(value[0])] if value else []
         return value
 
-    assert (shown["response_count"], shown["total_count"]) == (1000, 5849)
-    assert shown == {**sample, "data": [representative(sample["data"][118])]}
-    assert shown["data"][0]["image_url"]
-    assert shown["data"][0]["tags"][0].keys() == {"tag_id", "tag_name", "tag_color"}
-    assert shown["data"] == Products.model_fields["data"].examples[0]
+    assert (shown["response_count"], shown["total_count"]) == (1, 1)
+    assert shown == {**sample, "data": [representative(sample["data"][0])]}
+
+    # The independently approved Schema example retains the richer default-page row.
+    schema_example = Products.model_fields["data"].examples[0]
+    defaults = Products.model_validate(responses["defaults"]).model_dump()
+    assert schema_example == [representative(defaults["data"][118])]
+    assert schema_example[0]["image_url"]
+    assert schema_example[0]["tags"][0].keys() == {"tag_id", "tag_name", "tag_color"}
     field_order = (
         "lsku_id", "lsku", "sku_identifier", "spu_id",
         "spu", "spu_attributes", "is_combo", "category_id", "category_name",

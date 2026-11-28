@@ -127,9 +127,18 @@ def test_purchasers_schema_does_not_relax_unrelated_shapes() -> None:
 
 
 def test_purchasers_documentation() -> None:
-    stub = SigningBoundary(raw_for("ui-readback"))
-    result = asyncio.run(PurchaseAPI.Purchasers(stub))
+    from documentation_contract import documentation_example
+
+    _, samples, raw = load_collection(DIR / "purchasers-manifest.json", ENDPOINT, format="api-fixtures-v1")
+    label = "ui-readback"
+    stub = SigningBoundary(raw[label])
+    call, shown = documentation_example(PurchaseAPI.Purchasers)
+    args = [ast.literal_eval(a) for a in call.args]
+    kwargs = {k.arg: ast.literal_eval(k.value) for k in call.keywords}
+    result = asyncio.run(PurchaseAPI.Purchasers(stub, *args, **kwargs))
+    assert stub.calls == [("POST", PURCHASERS, samples[label]["request"])]
     dump = result.model_dump()
+    assert (dump["response_count"], dump["total_count"]) == (4, 4)
     row, = [x for x in dump["data"] if x["purchasing_entity_id"] == 9004]
     dump["data"] = [row]
     assert Purchasers.model_fields["data"].examples == [[row]]
@@ -137,7 +146,5 @@ def test_purchasers_documentation() -> None:
     doc = inspect.getdoc(PurchaseAPI.Purchasers)
     assert "采购方主体（公司主体）" in doc
     assert doc.count(".. code-block:: python") == 2
-    assert "await client.purchase.Purchasers(offset=0, length=1)" in doc
-    output = doc.rsplit(".. code-block:: python", 1)[1]
-    assert ast.literal_eval(inspect.cleandoc(output)) == dump
+    assert shown == dump
     assert re.search(r"^\s*length \(int \| None\): .*500", doc, re.MULTILINE)

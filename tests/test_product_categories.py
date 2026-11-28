@@ -162,18 +162,27 @@ def test_product_categories_formal_fixtures() -> None:
 
 
 def test_product_categories_docs_use_formal_redacted_record() -> None:
-    wrapped = load_json_bytes((_DIR / "product_categories-first-two.json").read_bytes())
-    expected = validate_product_categories_response(wrapped["response"]).model_dump()
-    expected["data"] = expected["data"][:1]
-    doc = inspect.getdoc(ProductAPI.ProductCategories)
-    assert doc
-    header, call, preview = doc.split(".. code-block:: python")
-    assert all(part in header for part in ("Args:", "Returns:", "Examples:"))
-    assert "ProductCategories(" in call and ".model_dump()" in call
-    shown = ast.literal_eval(textwrap.dedent(preview))
+    from documentation_contract import documentation_example
+    from types import SimpleNamespace
+
+    manifest = load_json_bytes((_DIR / "product_categories-manifest.json").read_bytes())
+    sample = next(row for row in manifest["samples"] if row["label"] == "wire-parent")
+    body = (_DIR / sample["fixture"]).read_bytes()
+    assert sha256(body).hexdigest() == sample["sha256"]
+    raw = load_json_bytes(body)["response"]
+    call, shown = documentation_example(ProductAPI.ProductCategories)
+    args = [ast.literal_eval(a) for a in call.args]
+    kwargs = {k.arg: ast.literal_eval(k.value) for k in call.keywords}
+    cap = AsyncMock(return_value=raw)
+    response = asyncio.run(ProductAPI.ProductCategories(SimpleNamespace(_request_with_sign=cap), *args, **kwargs))
+    cap.assert_awaited_once_with("POST", product_route.PRODUCT_CATEGORIES, body=sample["request"])
+    expected = validate_product_categories_response(raw).model_dump()
     assert tuple(shown) == tuple(expected)
-    assert shown == expected | {"request_id": shown["request_id"], "response_time": shown["response_time"]}
-    first = shown["data"][0]
+    assert shown == expected == response.model_dump()
+
+    # Keep the existing default-page evidence for the independent Schema example.
+    schema_raw = load_json_bytes((_DIR / "product_categories-first-two.json").read_bytes())["response"]
+    first = validate_product_categories_response(schema_raw).model_dump()["data"][0]
     assert all(field.examples == [first[key]] for key, field in ProductCategory.model_fields.items())
     assert ProductCategories.model_fields["data"].examples == [[first]]
 
