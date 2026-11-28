@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Optional
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base.schema import ResponseV1, ResponseV1Token
-from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 
 # 基础数据 ----------------------------------------------------------------------------------------------------------------------
@@ -183,7 +183,7 @@ class SpCampaign(BaseModel):
         description="每日预算",
         examples=[5.0],
     )
-    last_over_budget_at: Optional[str] = Field(
+    last_over_budget_at: StrOrNone2Blank = Field(
         description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
@@ -835,7 +835,7 @@ class SbCampaign(BaseModel):
         description="广告预算类型",
         examples=["daily"],
     )
-    last_over_budget_at: Optional[str] = Field(
+    last_over_budget_at: StrOrNone2Blank = Field(
         description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
@@ -1292,7 +1292,7 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         validation_alias="creative",
     )
-    video_creatives: list[object] = Field(
+    video_creatives: ListOrNone2Empty = Field(
         description="视频创意列表",
         examples=[
             [
@@ -1350,12 +1350,6 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         validation_alias="last_updated_date",
     )
-
-    @field_validator("video_creatives", mode="before")
-    @classmethod
-    def _validate_video_creatives(cls, value: object) -> object:
-        """上游显式 null 的视频创意列表返回空列表。"""
-        return [] if value is None else value
 
 
 class SbCreatives(ResponseV1Token):
@@ -1803,7 +1797,7 @@ class SdCampaign(BaseModel):
         description="预算类型",
         examples=["daily"],
     )
-    last_over_budget_at: Optional[str] = Field(
+    last_over_budget_at: StrOrNone2Blank = Field(
         description="上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']",
         examples=["2026-10-12 22:17:35"],
         # - - - - - - - - - -
