@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-import datetime
-from typing import Any, Optional
+from typing import Any
 from typing_extensions import Self
 from pydantic import BaseModel, Field, model_validator
 from lingxingapi import errors
-from lingxingapi.fields import StrOrNone2Blank
+from lingxingapi.fields import (
+    ListOrNone2Empty, ResponseMessage, ResponseTime, StrOrNone2Blank, default_response_time,
+)
 
 
 # Token 令牌 --------------------------------------------------------------------------------------------------------------------
@@ -69,34 +70,13 @@ class BaseResponse(BaseModel):
     # 状态码
     code: int = 0
     # 提示信息
-    message: Optional[StrOrNone2Blank] = None
+    message: ResponseMessage = "success"
     # 错误信息
-    errors: Optional[list] = Field(None, validation_alias="error_details")
+    errors: ListOrNone2Empty = Field(default_factory=list, validation_alias="error_details")
     # 请求链路id
-    request_id: Optional[str] = None
+    request_id: StrOrNone2Blank = ""
     # 响应时间
-    response_time: Optional[str] = None
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="after")
-    def _adjustments(self) -> Self:
-        # 设置默认数值
-        if self.message is None:
-            self.message = "success"
-        if self.errors is None:
-            self.errors = []
-        if self.request_id is None:
-            self.request_id = ""
-        if self.response_time is None:
-            # fmt: off
-            dt = datetime.datetime.now()
-            self.response_time = "%04d-%02d-%02d %02d:%02d:%02d" % (
-                dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
-            )
-            # fmt: on
-
-        # 返回
-        return self
+    response_time: ResponseTime = Field(default_factory=default_response_time)
 
 
 class ResponseV1(BaseResponse):
@@ -137,18 +117,18 @@ class ResponseV1TraceId(ResponseV1):
     """响应数据 - request_id 替换为 traceId"""
 
     # 请求链路id
-    request_id: Optional[str] = Field(None, validation_alias="traceId")
+    request_id: StrOrNone2Blank = Field("", validation_alias="traceId")
 
 
 class ResponseV2(ResponseV1):
     """响应数据 - 驼峰命名"""
 
     # 错误信息
-    errors: Optional[list] = Field(None, validation_alias="errorDetails")
+    errors: ListOrNone2Empty = Field(default_factory=list, validation_alias="errorDetails")
     # 请求链路id
-    request_id: Optional[str] = Field(None, validation_alias="requestId")
+    request_id: StrOrNone2Blank = Field("", validation_alias="requestId")
     # 响应时间
-    response_time: Optional[str] = Field(None, validation_alias="responseTime")
+    response_time: ResponseTime = Field(default_factory=default_response_time, validation_alias="responseTime")
 
 
 class ResponseResult(BaseResponse):
