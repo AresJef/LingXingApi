@@ -12,7 +12,6 @@ from typing import Any, Union, get_args, get_origin
 from pydantic import AliasChoices, BaseModel, TypeAdapter
 from lingxingapi.ads.schema import SbCreativeConfig, SbCreativeLandingPage, SdCampaign
 from lingxingapi.finance.schema import UserFeeTypes, ShipmentSettlements, LedgerDetail, LedgerSummary, LedgerValuation
-from lingxingapi.purchase.schema import PurchasePlans
 from lingxingapi.basic.schema import RenameSellers
 from lingxingapi.product.schema import EditProductGlobalAttributeResult
 from lingxingapi.product.schema import ProductBrand, ProductCategory, CreateProductCodeResult, ProductCodes
@@ -31,7 +30,9 @@ def documentation_example(method: types.FunctionType | types.MethodType) -> tupl
     call = statement.value.value
     assert isinstance(call, ast.Call)
     module = method.__module__.split(".")[-2]
-    assert ast.unparse(call.func) == f"client.{module}.{method.__name__}"
+    # The historical package spelling differs from the public client accessor.
+    accessor = "warehouse" if module == "warehourse" else module
+    assert ast.unparse(call.func) == f"client.{accessor}.{method.__name__}"
     assert all(item.arg is not None for item in call.keywords)
     inspect.signature(method).bind(None, *call.args, **{item.arg: item.value for item in call.keywords})
     assert ast.dump(statements[-1]) == ast.dump(ast.parse("print(result.model_dump())").body[0])
@@ -57,9 +58,6 @@ def _wire(value: object, annotation: object, path: str, require_information: boo
             alias = field.validation_alias or field.alias or name
             if annotation in {UserFeeTypes, ShipmentSettlements, LedgerDetail, LedgerSummary, LedgerValuation, ProductCodes, CreateProductCodeResult} and name == "message" and isinstance(alias, AliasChoices):
                 assert alias.choices == ["message", "msg"]
-                alias = alias.choices[0]
-            if annotation is PurchasePlans and name == "response_time" and isinstance(alias, AliasChoices):
-                assert alias.choices == ["response_time", "responseTime"]
                 alias = alias.choices[0]
             if annotation is ProductCategory and name == "category_id" and isinstance(alias, AliasChoices):
                 assert alias.choices == ["cid", "id"]

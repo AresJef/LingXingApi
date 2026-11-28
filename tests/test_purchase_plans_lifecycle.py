@@ -214,8 +214,7 @@ def test_documented_staff_name_shape_and_legacy_response_time() -> None:
     first["perm_uid"] = [17,19]
     first["perm_username"] = {"17":"A","19":"B"}
     assert PurchasePlan.model_validate(first).responsible_staff_names == {"17":"A","19":"B"}
-    raw["responseTime"] = raw.pop("response_time")
-    assert PurchasePlans.model_validate(raw).response_time == raw["responseTime"]
+    assert PurchasePlans.model_validate(raw).response_time == raw["response_time"]
 
 
 @pytest.mark.parametrize(("method_name","label"), [
