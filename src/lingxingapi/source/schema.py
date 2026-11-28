@@ -1354,8 +1354,8 @@ class FbmReturnOrder(BaseModel):
         description="退货面单类型。",
         examples=['AmazonPrePaidLabel'],
     )
-    label_cost_amt: float = Field(
-        description="退货面单费用金额 [原字段 'label_cost']",
+    label_cost: float = Field(
+        description="退货面单费用金额",
         examples=[16.6],
         # - - - - - - - - - -
         validation_alias="label_cost",
@@ -1463,7 +1463,7 @@ class FbmReturnOrders(ResponseV1):
                     'return_carrier': 'UPS',
                     'tracking_number': '0AA000A00000000002',
                     'label_type': 'AmazonPrePaidLabel',
-                    'label_cost_amt': 16.6,
+                    'label_cost': 16.6,
                     'label_payer': 'Customer',
                     'is_within_policy': 'Y',
                     'is_a_to_z_claim': 'N',
@@ -2312,73 +2312,73 @@ class FbaInventoryHealthItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="inbound_quantity",
     )
-    age_0_to_30_days_qty: int = Field(
+    age_0d_to_30d_qty: int = Field(
         description="库龄0-30天的库存数量 [原字段 'inv_age_0_to_30_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_0_to_30_days",
     )
-    age_31_to_60_days_qty: int = Field(
+    age_31d_to_60d_qty: int = Field(
         description="库龄31-60天的库存数量 [原字段 'inv_age_31_to_60_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_31_to_60_days",
     )
-    age_61_to_90_days_qty: int = Field(
+    age_61d_to_90d_qty: int = Field(
         description="库龄61-90天的库存数量 [原字段 'inv_age_61_to_90_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_61_to_90_days",
     )
-    age_91_to_180_days_qty: int = Field(
+    age_91d_to_180d_qty: int = Field(
         description="库龄91-180天的库存数量 [原字段 'inv_age_91_to_180_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_91_to_180_days",
     )
-    age_181_to_270_days_qty: int = Field(
+    age_181d_to_270d_qty: int = Field(
         description="库龄181-270天的库存数量 [原字段 'inv_age_181_to_270_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_181_to_270_days",
     )
-    age_271_to_330_days_qty: int = Field(
+    age_271d_to_330d_qty: int = Field(
         description="库龄271-330天的库存数量 [原字段 'inv_age_271_to_330_days_quantity']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_271_to_330_days_quantity",
     )
-    age_331_to_365_days_qty: int = Field(
+    age_331d_to_365d_qty: int = Field(
         description="库龄331-365天的库存数量 [原字段 'inv_age_331_to_365_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_331_to_365_days",
     )
-    age_365_plus_days_qty: int = Field(
+    age_365d_plus_qty: int = Field(
         description="库龄365天以上的库存数量 [原字段 'inv_age_365_plus_days']",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_365_plus_days",
     )
-    age_0_to_90_days_qty: int = Field(
-        description="库龄 0–90 天的库存汇总件数 [原字段 'inv_age_0_to_90_days']。对账公式：age_0_to_90_days_qty = age_0_to_30_days_qty + age_31_to_60_days_qty + age_61_to_90_days_qty。",
+    age_0d_to_90d_qty: int = Field(
+        description="库龄 0–90 天的库存汇总件数 [原字段 'inv_age_0_to_90_days']。对账公式：age_0d_to_90d_qty = age_0d_to_30d_qty + age_31d_to_60d_qty + age_61d_to_90d_qty。",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_0_to_90_days",
     )
-    age_181_to_330_days_qty: int = Field(
-        description="库龄 181–330 天的库存汇总件数 [原字段 'inv_age_181_to_330_days']。对账公式：age_181_to_330_days_qty = age_181_to_270_days_qty + age_271_to_330_days_qty。",
+    age_181d_to_330d_qty: int = Field(
+        description="库龄 181–330 天的库存汇总件数 [原字段 'inv_age_181_to_330_days']。对账公式：age_181d_to_330d_qty = age_181d_to_270d_qty + age_271d_to_330d_qty。",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_181_to_330_days",
     )
-    age_271_to_365_days_qty: int = Field(
-        description="库龄 271–365 天的库存汇总件数 [原字段 'inv_age_271_to_365_days']。对账公式（已验证样本）：age_271_to_365_days_qty = age_271_to_330_days_qty + age_331_to_365_days_qty。",
+    age_271d_to_365d_qty: int = Field(
+        description="库龄 271–365 天的库存汇总件数 [原字段 'inv_age_271_to_365_days']。对账公式（已验证样本）：age_271d_to_365d_qty = age_271d_to_330d_qty + age_331d_to_365d_qty。",
         examples=[0],
         # - - - - - - - - - -
         validation_alias="inv_age_271_to_365_days",
     )
-    ltsf_180_to_365_days_qty: int = Field(
+    ltsf_180d_to_365d_qty: int = Field(
         description="库龄 180–365 天档的长期仓储费计费件数 [原字段 'qty_to_be_charged_ltsf_6_mo']",
         examples=[0],
         # - - - - - - - - - -
@@ -2390,7 +2390,7 @@ class FbaInventoryHealthItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="projected_ltsf_6_mo",
     )
-    ltsf_365_plus_days_qty: int = Field(
+    ltsf_365d_plus_qty: int = Field(
         description="库龄365天以上收取长期仓储费的库存数量 [原字段 'qty_to_be_charged_ltsf_12_mo']",
         examples=[0],
         # - - - - - - - - - -
@@ -2432,7 +2432,7 @@ class FbaInventoryHealthItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="low_inventory_cost_coverage_fee_applied_in_current_week",
     )
-    estimated_30_days_storage_fee: FloatOrNone2Zero = Field(
+    estimated_30d_storage_fee: FloatOrNone2Zero = Field(
         description="未来 30 天预计仓储费，包括月度仓储费和长期仓储费 [原字段 'estimated_storage_cost_next_month']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -2658,27 +2658,27 @@ class FbaInventoryHealth(ResponseV1, FlattenDataList):
                 'afn_inbound_shipped_qty': 0,
                 'afn_inbound_receiving_qty': 0,
                 'afn_inbound_total_qty': 0,
-                'age_0_to_30_days_qty': 0,
-                'age_31_to_60_days_qty': 0,
-                'age_61_to_90_days_qty': 0,
-                'age_91_to_180_days_qty': 0,
-                'age_181_to_270_days_qty': 0,
-                'age_271_to_330_days_qty': 0,
-                'age_331_to_365_days_qty': 0,
-                'age_365_plus_days_qty': 0,
-                'age_0_to_90_days_qty': 0,
-                'age_181_to_330_days_qty': 0,
-                'age_271_to_365_days_qty': 0,
-                'ltsf_180_to_365_days_qty': 0,
+                'age_0d_to_30d_qty': 0,
+                'age_31d_to_60d_qty': 0,
+                'age_61d_to_90d_qty': 0,
+                'age_91d_to_180d_qty': 0,
+                'age_181d_to_270d_qty': 0,
+                'age_271d_to_330d_qty': 0,
+                'age_331d_to_365d_qty': 0,
+                'age_365d_plus_qty': 0,
+                'age_0d_to_90d_qty': 0,
+                'age_181d_to_330d_qty': 0,
+                'age_271d_to_365d_qty': 0,
+                'ltsf_180d_to_365d_qty': 0,
                 'estimated_ltsf_180_to_365_fee': 0.0,
-                'ltsf_365_plus_days_qty': 0,
+                'ltsf_365d_plus_qty': 0,
                 'estimated_ltsf_365_plus_fee': 0.0,
                 'estimated_ltsf_next_charge_fee': 0.0,
                 'is_lilf_exempted': 'Yes',
                 'is_lilf_applied_in_current_week': 'No',
                 'is_licc_exempted': '',
                 'is_licc_applied_in_current_week': '',
-                'estimated_30_days_storage_fee': 0.0,
+                'estimated_30d_storage_fee': 0.0,
                 'standard_price': 0.0,
                 'sale_price': 0.0,
                 'featured_offer_price': 29.98,
