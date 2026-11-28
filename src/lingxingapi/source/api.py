@@ -895,8 +895,8 @@ class SourceAPI(BaseAPI):
                             'tracking_number': '0AA000A00000000002',
                             # 退货面单类型。
                             'label_type': 'AmazonPrePaidLabel',
-                            # 退货面单费用金额 [原字段 'label_cost']
-                            'label_cost_amt': 16.6,
+                            # 退货面单费用金额
+                            'label_cost': 16.6,
                             # 退货面单费用的支付方。
                             'label_payer': 'Customer',
                             # 是否在退货政策范围内；Y 表示是，N 表示否 [原字段 'in_policy']
@@ -1538,33 +1538,33 @@ class SourceAPI(BaseAPI):
                             # FBA 入库总件数 [原字段 'inbound_quantity']。对账公式：afn_inbound_total_qty = afn_inbound_working_qty + afn_inbound_shipped_qty + afn_inbound_receiving_qty。
                             'afn_inbound_total_qty': 0,
                             # 库龄0-30天的库存数量 [原字段 'inv_age_0_to_30_days']
-                            'age_0_to_30_days_qty': 0,
+                            'age_0d_to_30d_qty': 0,
                             # 库龄31-60天的库存数量 [原字段 'inv_age_31_to_60_days']
-                            'age_31_to_60_days_qty': 0,
+                            'age_31d_to_60d_qty': 0,
                             # 库龄61-90天的库存数量 [原字段 'inv_age_61_to_90_days']
-                            'age_61_to_90_days_qty': 0,
+                            'age_61d_to_90d_qty': 0,
                             # 库龄91-180天的库存数量 [原字段 'inv_age_91_to_180_days']
-                            'age_91_to_180_days_qty': 0,
+                            'age_91d_to_180d_qty': 0,
                             # 库龄181-270天的库存数量 [原字段 'inv_age_181_to_270_days']
-                            'age_181_to_270_days_qty': 0,
+                            'age_181d_to_270d_qty': 0,
                             # 库龄271-330天的库存数量 [原字段 'inv_age_271_to_330_days_quantity']
-                            'age_271_to_330_days_qty': 0,
+                            'age_271d_to_330d_qty': 0,
                             # 库龄331-365天的库存数量 [原字段 'inv_age_331_to_365_days']
-                            'age_331_to_365_days_qty': 0,
+                            'age_331d_to_365d_qty': 0,
                             # 库龄365天以上的库存数量 [原字段 'inv_age_365_plus_days']
-                            'age_365_plus_days_qty': 0,
-                            # 库龄 0–90 天的库存汇总件数 [原字段 'inv_age_0_to_90_days']。对账公式：age_0_to_90_days_qty = age_0_to_30_days_qty + age_31_to_60_days_qty + age_61_to_90_days_qty。
-                            'age_0_to_90_days_qty': 0,
-                            # 库龄 181–330 天的库存汇总件数 [原字段 'inv_age_181_to_330_days']。对账公式：age_181_to_330_days_qty = age_181_to_270_days_qty + age_271_to_330_days_qty。
-                            'age_181_to_330_days_qty': 0,
-                            # 库龄 271–365 天的库存汇总件数 [原字段 'inv_age_271_to_365_days']。对账公式（已验证样本）：age_271_to_365_days_qty = age_271_to_330_days_qty + age_331_to_365_days_qty。
-                            'age_271_to_365_days_qty': 0,
+                            'age_365d_plus_qty': 0,
+                            # 库龄 0–90 天的库存汇总件数 [原字段 'inv_age_0_to_90_days']。对账公式：age_0d_to_90d_qty = age_0d_to_30d_qty + age_31d_to_60d_qty + age_61d_to_90d_qty。
+                            'age_0d_to_90d_qty': 0,
+                            # 库龄 181–330 天的库存汇总件数 [原字段 'inv_age_181_to_330_days']。对账公式：age_181d_to_330d_qty = age_181d_to_270d_qty + age_271d_to_330d_qty。
+                            'age_181d_to_330d_qty': 0,
+                            # 库龄 271–365 天的库存汇总件数 [原字段 'inv_age_271_to_365_days']。对账公式（已验证样本）：age_271d_to_365d_qty = age_271d_to_330d_qty + age_331d_to_365d_qty。
+                            'age_271d_to_365d_qty': 0,
                             # 库龄 180–365 天档的长期仓储费计费件数 [原字段 'qty_to_be_charged_ltsf_6_mo']
-                            'ltsf_180_to_365_days_qty': 0,
+                            'ltsf_180d_to_365d_qty': 0,
                             # 库龄 180–365 天档的预计长期仓储费 [原字段 'projected_ltsf_6_mo']
                             'estimated_ltsf_180_to_365_fee': 0.0,
                             # 库龄365天以上收取长期仓储费的库存数量 [原字段 'qty_to_be_charged_ltsf_12_mo']
-                            'ltsf_365_plus_days_qty': 0,
+                            'ltsf_365d_plus_qty': 0,
                             # 库龄365天以上预估收取长期仓储费的金额 [原字段 'projected_ltsf_12_mo']
                             'estimated_ltsf_365_plus_fee': 0.0,
                             # 预估截至下一收费日期 (每月15日) 长期仓储费金额 [原字段 'estimated_ltsf_next_charge']
@@ -1578,7 +1578,7 @@ class SourceAPI(BaseAPI):
                             # 当前周是否收取低库存成本覆盖费 (Yes, No) [原字段 'low_inventory_cost_coverage_fee_applied_in_current_week']
                             'is_licc_applied_in_current_week': '',
                             # 未来 30 天预计仓储费，包括月度仓储费和长期仓储费 [原字段 'estimated_storage_cost_next_month']
-                            'estimated_30_days_storage_fee': 0.0,
+                            'estimated_30d_storage_fee': 0.0,
                             # 商品标准价 (不包含促销, 运费, 积分) [原字段 'your_price']
                             'standard_price': 0.0,
                             # 商品促销价 [原字段 'sales_price']
