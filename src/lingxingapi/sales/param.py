@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from __future__ import annotations
+
 from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import utils
@@ -23,12 +25,12 @@ class Listings(PageOffsetAndLength):
     # 搜索值 (最多支持10个), 根据 search_field 和 search_mode 进行匹配
     search_value: Optional[list] = None
     # 是否已删除 (0: 未删除, 1: 已删除)
-    deleted: Optional[NonNegativeInt] = Field(None, alias="is_delete")
+    is_deleted: Optional[NonNegativeInt] = Field(None, alias="is_delete")
     # 是否已完成领星配对 (1: 已配对, 2: 未配对)
-    paired: Optional[NonNegativeInt] = Field(None, alias="is_pair")
-    # 领星配对更新开始时间, 此参数查询要求 `paired=1`
+    is_paired: Optional[NonNegativeInt] = Field(None, alias="is_pair")
+    # 领星配对更新开始时间, 此参数查询要求 `is_paired=1`
     pair_start_time: Optional[str] = Field(None, alias="pair_update_start_time")
-    # 领星配对更新结束时间, 此参数查询要求 `paired=1`
+    # 领星配对更新结束时间, 此参数查询要求 `is_paired=1`
     pair_end_time: Optional[str] = Field(None, alias="pair_update_end_time")
     # 亚马逊更新开始时间
     update_start_time: Optional[str] = Field(None, alias="listing_update_start_time")
