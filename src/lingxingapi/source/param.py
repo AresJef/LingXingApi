@@ -414,9 +414,14 @@ class ExportReportResult(Parameter):
         examples=['00000000-0000-4000-8000-000000000001'],
     )
     region: NonEmptyStr = Field(
-        description="亚马逊站点区域，沿用创建该报告导出任务时传入的 region（包括大小写）。",
-        examples=['na'],
+        description="亚马逊站点区域（NA、EU、FE），与创建任务时选择的区域一致。",
+        examples=["NA"],
     )
+
+    @field_validator("region", mode="after")
+    @classmethod
+    def _lowercase_region(cls, value: str) -> str:
+        return value.lower()
 
 
 # . Export Report Refresh ------------------------------------------------------------------------------------------------------
