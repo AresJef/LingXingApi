@@ -75,11 +75,12 @@ def test_ignore_rules_do_not_hide_other_paths_or_unlisted_fields(method: str, wh
 
 
 @pytest.mark.parametrize('value', [None, '', '2026-10-03 01:06:43', ' opaque time '])
-def test_last_over_budget_at_is_required_and_preserves_exact_string_or_null(value: str | None) -> None:
+def test_last_over_budget_at_is_required_and_maps_null_to_blank(value: str | None) -> None:
     raw = response('SbCampaigns');raw['data'][0]['lastOverBudgetAt'] = value
     parsed = validate_sb_entity_response(raw, schema.SbCampaigns).data[0]
-    assert parsed.last_over_budget_at == value and type(parsed.last_over_budget_at) is type(value)
-    assert parsed.model_dump()['last_over_budget_at'] == value
+    expected = "" if value is None else value
+    assert parsed.last_over_budget_at == expected and type(parsed.last_over_budget_at) is str
+    assert parsed.model_dump()['last_over_budget_at'] == expected
     assert schema.SbCampaign.model_fields['last_over_budget_at'].is_required()
     assert schema.SbCampaign.model_fields['last_over_budget_at'].validation_alias == 'lastOverBudgetAt'
     del raw['data'][0]['lastOverBudgetAt']

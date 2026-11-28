@@ -19,7 +19,7 @@ def synthetic_video() -> dict[str, object]:
 def test_independent_video_model_uses_existing_blank_converter_and_required_fields() -> None:
     assert not hasattr(schema,'SpProductVideo')
     for name in ('name','url'):
-        assert schema.SpProductVideoDetail.model_fields[name].annotation is StrOrNone2Blank
+        assert schema.SpProductVideoDetail.model_fields[name].rebuild_annotation() == StrOrNone2Blank
     raw=synthetic_video();before=deepcopy(raw);parsed=schema.SpProductVideoDetail.model_validate(raw)
     assert raw==before and parsed.name==parsed.url==''
     for field in schema.SpProductVideoDetail.model_fields:

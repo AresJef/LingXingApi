@@ -289,7 +289,7 @@ def test_approved_sales_units_fields_are_required_aliased_and_preserve_counts(
     from lingxingapi.fields import IntOrNone2Zero
     from pydantic import ValidationError
     field = model.model_fields[public]
-    assert field.annotation is IntOrNone2Zero and field.is_required()
+    assert field.rebuild_annotation() == IntOrNone2Zero and field.is_required()
     assert (field.validation_alias or public) == wire
     method = "SbKeywordQueryReports" if model is schema.SbKeywordQueryReport else "SbTargetQueryReports"
     row = country_rule_response(method)["data"][0]

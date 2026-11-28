@@ -162,16 +162,17 @@ def test_default_sdk_request_omits_optional_fields_and_uses_version_two() -> Non
 
 
 @pytest.mark.parametrize("value", [None, "2026-10-12 22:17:35", "", " 2026-10-12 22:17:35 ", "opaque-time-value"])
-def test_last_over_budget_at_preserves_string_or_null_and_output_alias_semantics(value: str | None) -> None:
+def test_last_over_budget_at_maps_null_to_blank_and_preserves_existing_strings(value: str | None) -> None:
     raw = response();raw["data"][0]["lastOverBudgetAt"] = value
     before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
     row = parsed.data[0]
-    assert raw == before and row.last_over_budget_at == value and type(row.last_over_budget_at) is type(value)
+    expected = "" if value is None else value
+    assert raw == before and row.last_over_budget_at == expected and type(row.last_over_budget_at) is str
     for mode in ("python", "json"):
         for aliases in (False, True):
             dumped = row.model_dump(mode=mode, by_alias=aliases)
-            assert dumped["last_over_budget_at"] == value and "lastOverBudgetAt" not in dumped
+            assert dumped["last_over_budget_at"] == expected and "lastOverBudgetAt" not in dumped
 
 
 @pytest.mark.parametrize("value", [0, 1.0, False, [], {}, ["2026-10-12 22:17:35"]])
@@ -196,7 +197,7 @@ def test_last_over_budget_at_is_required_and_immediately_follows_daily_budget() 
     for mode,key in (("validation", "lastOverBudgetAt"), ("serialization", "last_over_budget_at")):
         doc = schema.SpCampaign.model_json_schema(mode=mode)
         assert key in doc["required"] and "default" not in doc["properties"][key]
-        assert doc["properties"][key]["anyOf"] == [{"type": "string"}, {"type": "null"}]
+        assert doc["properties"][key]["type"] == "string"
         assert list(doc["properties"])[list(doc["properties"]).index("daily_budget") + 1] == key
     raw = response();del raw["data"][0]["lastOverBudgetAt"]
     with pytest.raises(ValidationError):
@@ -221,7 +222,7 @@ def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relat
         before = deepcopy(raw)
         parsed = validate_sp_campaigns_response(raw, scenario=records[label]["scenario"])
         assert raw == before and parsed.response_count == len(raw["data"]) and parsed.total_count == raw["total"]
-        assert all(row.last_over_budget_at is None for row in parsed.data)
+        assert all(row.last_over_budget_at == "" for row in parsed.data)
         assert all("tags" in row for row in raw["data"]) and all("tags" not in row.model_dump() for row in parsed.data)
     for account in ("A", "B"):
         baseline = responses[f"account-{account}-profile-only"]["data"]
@@ -238,18 +239,19 @@ def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relat
     assert same_data(reference, responses[relationship["end_reference"]]["data"])
 
 
-def test_real_supplemental_fixture_preserves_null_and_five_nonnull_strings() -> None:
+def test_real_supplemental_fixture_normalizes_null_and_preserves_five_nonempty_strings() -> None:
     path = Path(__file__).with_name("fixtures") / "ads/basic/sp/sp_campaigns-last-over-budget-at.json"
     fixture = json.loads(path.read_bytes())
     assert fixture["source"] == "local_raw" and fixture["endpoint"] == "ads.SpCampaigns"
     raw = fixture["response"];before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
     assert raw == before and len(parsed.data) == parsed.response_count == 100 and parsed.total_count == 1565
-    assert sum(row.last_over_budget_at is None for row in parsed.data) == 95
-    assert [row.last_over_budget_at for row in parsed.data if row.last_over_budget_at is not None] == [
+    assert sum(row.last_over_budget_at == "" for row in parsed.data) == 95
+    assert [row.last_over_budget_at for row in parsed.data if row.last_over_budget_at != ""] == [
         "2026-10-12 22:17:35", "2026-10-12 00:34:15", "2026-10-11 19:05:13", "2026-10-04 19:42:16", "2026-10-06 23:10:20"]
     for wire,row in zip(raw["data"],parsed.data,strict=True):
-        assert row.last_over_budget_at == wire["lastOverBudgetAt"] and type(row.last_over_budget_at) is type(wire["lastOverBudgetAt"])
+        assert row.last_over_budget_at == ("" if wire["lastOverBudgetAt"] is None else wire["lastOverBudgetAt"])
+        assert type(row.last_over_budget_at) is str
         assert row.daily_budget == wire["daily_budget"] and row.bidding == wire["bidding"]
 
 

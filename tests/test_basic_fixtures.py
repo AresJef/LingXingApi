@@ -37,7 +37,7 @@ def test_sellers_fixture_contract() -> None:
     for wire, seller in zip(raw["data"], parsed.data, strict=True):
         assert seller.seller_name == wire["name"]
         assert seller.account_id == wire["seller_account_id"] and type(seller.account_id) is int
-        assert seller.ads_authorized == wire["has_ads_setting"] and type(seller.ads_authorized) is int
+        assert seller.is_ads_authorized == wire["has_ads_setting"] and type(seller.is_ads_authorized) is int
     validate_documentation(BasicAPI.Sellers, schema.Sellers)
 
 

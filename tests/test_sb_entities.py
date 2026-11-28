@@ -204,7 +204,7 @@ def test_campaign_time_supplement_preserves_nonempty_strings_and_nulls() -> None
     parsed = validate_sb_entity_response(raw, schema.SbCampaigns)
     values = [r.last_over_budget_at for r in parsed.data if r.last_over_budget_at]
     assert raw == before and parsed.response_count == 40 and len(values) == 6
-    assert all(r.last_over_budget_at == source['lastOverBudgetAt'] for r, source in zip(parsed.data, raw['data'], strict=True))
+    assert all(r.last_over_budget_at == ('' if source['lastOverBudgetAt'] is None else source['lastOverBudgetAt']) for r, source in zip(parsed.data, raw['data'], strict=True))
 
 
 @pytest.mark.parametrize("bidding", [None, "", ' {"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"} ', "{not required to parse}"])
