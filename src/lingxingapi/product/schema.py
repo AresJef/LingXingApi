@@ -4,7 +4,7 @@ from __future__ import annotations
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
-from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import ResponseMessage, IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 _PRODUCT_LOGISTICS_SUFFIXES: frozenset[str] = frozenset(
     {
@@ -3348,12 +3348,12 @@ class AuxiliaryMaterial(BaseModel):
     )
 
     # 创建人与负责人
-    creator_id: int | None = Field(
+    creator_id: IntOrNone2Zero = Field(
         description="创建该辅料的领星用户 ID [原字段 'product_creator_uid']",
         examples=[94000001],
         # - - - - - - - - - -
         validation_alias="product_creator_uid",
-        default=None,
+        default=0,
     )
     creator_name: str = Field(
         description="创建该辅料的用户姓名 [原字段 'product_creator_realname']",
@@ -3564,11 +3564,11 @@ class ProductCode(BaseModel):
 class ProductCodes(ResponseV1, FlattenDataList):
     """产品编码 (UPC/EAN/ISBN)"""
 
-    message: StrOrNone2Blank | None = Field(
+    message: ResponseMessage = Field(
         description="接口提示信息 [原字段 'msg' 或 'message']",
         examples=["成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[ProductCode] = Field(
@@ -3639,11 +3639,11 @@ class ProductGlobalTags(ResponseV1, FlattenDataList):
 class CreateProductCodeResult(ResponseResult):
     """新增产品编码响应。"""
 
-    message: StrOrNone2Blank | None = Field(
+    message: ResponseMessage = Field(
         description="接口提示信息 [原字段 'msg' 或 'message']",
         examples=["成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
 
@@ -3803,17 +3803,12 @@ class EditProductGlobalAttribute(BaseModel):
 class EditProductGlobalAttributeResult(ResponseResult):
     """添加或编辑产品全局属性结果"""
 
-    data: list[EditProductGlobalAttribute] = Field(
+    data: ListOrNone2Empty[EditProductGlobalAttribute] = Field(
         description="本次新增的属性值标识列表",
         examples=[[{"attr_id": 8701, "attr_value_id": 8711}]],
         # - - - - - - - - - -
         default_factory=list,
     )
-
-    @field_validator("data", mode="before")
-    @classmethod
-    def _normalize_data(cls, value: object) -> object:
-        return [] if value is None else value
 
 
 # . Product Brand --------------------------------------------------------------------------------------------------------------
