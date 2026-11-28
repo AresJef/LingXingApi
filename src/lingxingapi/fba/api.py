@@ -1013,7 +1013,7 @@ class FbaAPI(BaseAPI):
                             # 有绑定时按签发差异判断：发货量>签收量为进行中，发货量<=签收量为已完成
                             # 无绑定时，DELETED、CANCELED、CLOSED为已完成，其他为进行中
                             # 进入CLOSED、CANCELLED、DELETED后90天自动变为已完成
-                            "shipment_closed": 1,
+                            "is_shipment_closed": 1,
                             # 承运方式名称 [原字段 'alpha_name']
                             "transport_name": "DPD",
                             # 承运方式编码 [原字段 'alpha_code']
