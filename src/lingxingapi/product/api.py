@@ -70,30 +70,30 @@ class ProductAPI(BaseAPI):
                     # code
                     "code": 0,
                     # message
-                    "message": 'success',
+                    "message": "success",
                     # errors
                     "errors": [],
                     # request_id
-                    "request_id": '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
                     # response_time
-                    "response_time": '2001-05-07 05:14:42',
+                    "response_time": "2001-05-07 05:14:42",
                     # response_count
-                    "response_count": 1000,
+                    "response_count": 1,
                     # total_count
-                    "total_count": 5849,
+                    "total_count": 1,
                     # 本页返回的领星本地产品列表。
                     "data": [
                         {
                             # 领星本地产品 ID [原字段 'id']
                             "lsku_id": 10001,
                             # 领星本地产品 SKU [原字段 'sku']
-                            "lsku": 'LOCAL0001',
+                            "lsku": "LOCAL0001",
                             # 本地产品另设的 SKU 识别码，与本地 SKU 分开。
-                            "sku_identifier": '',
+                            "sku_identifier": "",
                             # 所属 SPU 的领星 ID [原字段 'ps_id']
                             "spu_id": 0,
                             # 所属 SPU 编码
-                            "spu": '',
+                            "spu": "",
                             # SPU 属性列表 [原字段 'attribute']
                             "spu_attributes": [],
                             # 是否为组合产品。
@@ -101,52 +101,52 @@ class ProductAPI(BaseAPI):
                             # 本地产品所属分类的 ID [原字段 'cid']
                             "category_id": 0,
                             # 本地产品所属分类的名称。
-                            "category_name": '',
+                            "category_name": "",
                             # 本地产品所属品牌的 ID [原字段 'bid']
                             "brand_id": 10001,
                             # 本地产品所属品牌的名称。
-                            "brand_name": '品牌名称',
+                            "brand_name": "品牌名称",
                             # 本地产品图片链接 [原字段 'pic_url']
-                            "image_url": 'https://example.test/image.jpg',
+                            "image_url": "",
                             # 领星本地产品名称。
-                            "product_name": '示例商品',
+                            "product_name": "示例商品",
                             # 本地产品备注 [原字段 'product_remark']
-                            "product_note": '',
+                            "product_note": "",
                             # 产品是否启用，独立于在售、停售等业务状态 [原字段 'open_status']
                             "is_enabled": 1,
                             # 产品业务状态：0 停售，1 在售，2 开发中，3 清仓。
-                            "status": 1,
+                            "status": 0,
                             # 接口返回的产品业务状态文字 [原字段 'status_text']
-                            "status_desc": '在售',
+                            "status_desc": "停售",
                             # 产品开发人员的领星用户 ID [原字段 'product_developer_uid']
                             "developer_id": 0,
                             # 产品开发人员的名称 [原字段 'product_developer']
-                            "developer_name": '',
+                            "developer_name": "",
                             # 产品采购人员的领星用户 ID [原字段 'cg_opt_uid']
                             "purchase_staff_id": 0,
                             # 产品采购人员的名称 [原字段 'cg_opt_username']
-                            "purchase_staff_name": '',
+                            "purchase_staff_name": "",
                             # 产品资料中登记的采购成本，币种为人民币 [原字段 'cg_price']
-                            "purchase_price": 103.156,
+                            "purchase_price": 154.8,
                             # 产品资料中登记的采购运输成本 [原字段 'cg_transport_costs']
                             "purchase_transport_costs": 0.0,
                             # 采购交期，单位：天 [原字段 'cg_delivery']
                             "purchase_lead_time": 0,
                             # 产品资料中登记的普通采购备注 [原字段 'purchase_remark']
-                            "purchase_note": '',
+                            "purchase_note": "",
                             # 产品在 1688 采购下单时给卖家的留言 [原字段 'purchase_1688_remark']
-                            "purchase_1688_note": '',
+                            "purchase_1688_note": "",
                             # 该产品的供应商报价列表 [原字段 'supplier_quote']
                             "supplier_quotes": [],
                             # 本地产品的关联辅料列表 [原字段 'aux_relation_list']
                             "auxiliary_materials": [
                                 {
                                     # 关联辅料的本地 SKU。
-                                    "aux_sku": 'AUX-001',
+                                    "aux_sku": "AUX-001",
                                     # 关联辅料的名称。
-                                    "aux_name": '示例辅料',
+                                    "aux_name": "示例辅料",
                                     # 配比中的辅料数量 [原字段 'aux_qty']
-                                    "aux_ratio_qty": 1,
+                                    "aux_ratio_qty": 2,
                                     # 配比中的产品数量 [原字段 'sku_qty']
                                     "sku_ratio_qty": 1,
                                 },
@@ -156,7 +156,7 @@ class ProductAPI(BaseAPI):
                                 # 质检方式代码：1 抽检，2 全检，3 免检。
                                 "qc_method": 1,
                                 # 质检方式说明 [原字段 'qc_method_text']
-                                "qc_method_desc": '抽检',
+                                "qc_method_desc": "抽检",
                                 # 系统质检模板 ID [原字段 'pqt_id']
                                 "system_template_id": 0,
                                 # 该商品引用的可复用质检模板 [原字段 'system_qc_template']
@@ -164,7 +164,7 @@ class ProductAPI(BaseAPI):
                                     # 质检模板 ID [原字段 'pqt_id']
                                     "template_id": 0,
                                     # 质检模板名称 [原字段 'name']
-                                    "template_name": '',
+                                    "template_name": "",
                                     # 质检图片列表 [原字段 'qc_image']
                                     "images": [],
                                     # 质检附件列表 [原字段 'qc_attachment']
@@ -175,13 +175,13 @@ class ProductAPI(BaseAPI):
                                             # 质检项 ID [原字段 'pqti_id']
                                             "item_id": 0,
                                             # 质检项名称 [原字段 'qc_item']
-                                            "item_name": '',
+                                            "item_name": "",
                                             # 质检项的排序值；0 也可能表示领星未提供有效排序。
                                             "sort": 0,
                                             # 该质检项的检查要求列表 [原字段 'qc_content']
                                             "content": [],
                                             # 质检项创建时间；时区未说明。
-                                            "create_time": '',
+                                            "create_time": "",
                                         },
                                     ],
                                 },
@@ -190,7 +190,7 @@ class ProductAPI(BaseAPI):
                                     # 质检模板 ID [原字段 'pqt_id']
                                     "template_id": 0,
                                     # 质检模板名称 [原字段 'name']
-                                    "template_name": '',
+                                    "template_name": "",
                                     # 质检图片列表 [原字段 'qc_image']
                                     "images": [],
                                     # 质检附件列表 [原字段 'qc_attachment']
@@ -201,34 +201,25 @@ class ProductAPI(BaseAPI):
                                             # 质检项 ID [原字段 'pqti_id']
                                             "item_id": 0,
                                             # 质检项名称 [原字段 'qc_item']
-                                            "item_name": '',
+                                            "item_name": "",
                                             # 质检项的排序值；0 也可能表示领星未提供有效排序。
                                             "sort": 0,
                                             # 该质检项的检查要求列表 [原字段 'qc_content']
                                             "content": [],
                                             # 质检项创建时间；时区未说明。
-                                            "create_time": '',
+                                            "create_time": "",
                                         },
                                     ],
                                 },
                             },
                             # 关联的产品标签列表 [原字段 'global_tags']
-                            "tags": [
-                                {
-                                    # 产品标签 ID
-                                    "tag_id": 10001,
-                                    # 产品标签名称
-                                    "tag_name": '示例',
-                                    # 产品标签颜色
-                                    "tag_color": '#00B51E',
-                                },
-                            ],
+                            "tags": [],
                             # 产品资料中的自定义字段及值。
                             "custom_fields": [],
                             # 产品创建时间的 Unix 时间戳，单位秒 [原字段 'create_time']
-                            "create_time_ts": 1721317409,
+                            "create_time_ts": 1721317407,
                             # 产品最后更新时间的 Unix 时间戳，单位秒 [原字段 'update_time']
-                            "update_time_ts": 1787798859,
+                            "update_time_ts": 1779439379,
                         },
                     ],
                 }
@@ -2702,9 +2693,9 @@ class ProductAPI(BaseAPI):
                     # 响应时间
                     "response_time": "2001-05-07 05:14:42",
                     # 本页实际分类数
-                    "response_count": 5,
+                    "response_count": 1,
                     # 分类总数
-                    "total_count": 5,
+                    "total_count": 1,
                     # 本页领星本地产品分类列表
                     "data": [
                         {
