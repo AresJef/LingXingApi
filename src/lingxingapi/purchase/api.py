@@ -316,11 +316,11 @@ class PurchaseAPI(BaseAPI):
             purchase.schema.Purchasers: 本页采购方主体（公司主体）及总数；翻到末尾时列表为空，总数不变。
 
         Examples:
-            查询采购方主体的第一页，每页取一条。下方为返回结构示例。
+            查询采购方主体。下方只展示一个主体，计数为完整响应的原值。
 
             .. code-block:: python
 
-                result = await client.purchase.Purchasers(offset=0, length=1)
+                result = await client.purchase.Purchasers()
                 print(result.model_dump())
 
             .. code-block:: python
@@ -423,112 +423,113 @@ class PurchaseAPI(BaseAPI):
 
                 {
                     # code
-                    'code': 0,
+                    "code": 0,
                     # message
-                    'message': 'success',
+                    "message": "success",
                     # errors
-                    'errors': [],
+                    "errors": [],
                     # request_id
-                    'request_id': '123B44C1-ECBC-251A-D3F9-E0D49B2DEC85',
+                    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
                     # response_time
-                    'response_time': '2001-05-07 05:14:42',
+                    "response_time": "2001-05-07 05:14:42",
                     # 本页实际返回数量
-                    'response_count': 2,
+                    "response_count": 1,
                     # 条件匹配总数
-                    'total_count': 2,
+                    "total_count": 1,
                     # 本页采购计划
-                    'data': [
+                    "data": [
                         {
                             # plan_id
-                            'plan_id': 810002,
+                            "plan_id": 810001,
                             # 采购计划单号
-                            'plan_number': 'PP991126002',
+                            "plan_number": "PP991126001",
                             # 采购计划批次号
-                            'plan_batch_number': 'PPG991126002',
+                            "plan_batch_number": "PPG991126001",
                             # sid
-                            'sid': 0,
+                            "sid": 0,
                             # seller_name
-                            'seller_name': '',
+                            "seller_name": "",
                             # country
-                            'country': '',
+                            "country": "",
                             # mskus
-                            'mskus': [],
+                            "mskus": [],
                             # lsku_id
-                            'lsku_id': 800001,
+                            "lsku_id": 800001,
                             # lsku
-                            'lsku': 'SDK-DEMO-PLAN-SKU',
+                            "lsku": "SDK-DEMO-PLAN-SKU",
                             # fnsku
-                            'fnsku': '',
+                            "fnsku": "",
                             # spu
-                            'spu': '',
+                            "spu": "",
                             # spu_name
-                            'spu_name': '',
+                            "spu_name": "",
                             # spu_attributes
-                            'spu_attributes': [],
+                            "spu_attributes": [],
                             # product_name
-                            'product_name': 'SDK-DEMO-PLAN-SKU',
+                            "product_name": "SDK-DEMO-PLAN-SKU",
                             # is_bundled
-                            'is_bundled': 0,
+                            "is_bundled": 0,
                             # is_auxiliary_material
-                            'is_auxiliary_material': 0,
+                            "is_auxiliary_material": 0,
                             # image_url
-                            'image_url': '',
+                            "image_url": "",
                             # 采购计划明细备注
-                            'product_note': 'SDK-TEST-PURCHASE-PLAN-ITEM-B1',
+                            "product_note": "SDK-TEST-PURCHASE-PLAN-R1",
                             # purchase_qty
-                            'purchase_qty': 2,
+                            "purchase_qty": 1,
                             # 每箱装入的商品数量 [原字段 'cg_box_pcs']
-                            'box_unit_count': 0,
+                            "box_unit_count": 0,
                             # supplier_id
-                            'supplier_id': 0,
+                            "supplier_id": 0,
                             # supplier_name
-                            'supplier_name': '',
+                            "supplier_name": "",
                             # warehouse_id
-                            'warehouse_id': 0,
+                            "warehouse_id": 0,
                             # warehouse_name
-                            'warehouse_name': '',
+                            "warehouse_name": "",
                             # purchasing_entity_id
-                            'purchasing_entity_id': 830001,
+                            "purchasing_entity_id": 0,
                             # purchasing_entity_name
-                            'purchasing_entity_name': '示例采购方01',
+                            "purchasing_entity_name": "",
                             # expect_arrive_date
-                            'expect_arrive_date': '2026-12-06',
+                            "expect_arrive_date": "",
                             # 采购计划批次备注
-                            'purchase_note': 'SDK-TEST-PURCHASE-PLAN-B',
+                            "purchase_note": "SDK-TEST-PURCHASE-PLAN-A",
                             # purchase_files
-                            'purchase_files': [],
+                            "purchase_files": [],
                             # has_process_plan
-                            'has_process_plan': 0,
+                            "has_process_plan": 0,
                             # status
-                            'status': 2,
+                            "status": 2,
                             # status_desc
-                            'status_desc': '待采购',
+                            "status_desc": "待采购",
                             # is_urgent
-                            'is_urgent': 0,
+                            "is_urgent": 0,
                             # purchase_mode
-                            'purchase_mode': 0,
+                            "purchase_mode": 0,
                             # purchase_mode_desc
-                            'purchase_mode_desc': '',
+                            "purchase_mode_desc": "",
                             # creator_id
-                            'creator_id': 820001,
+                            "creator_id": 820001,
                             # creator_name
-                            'creator_name': '示例员工01',
+                            "creator_name": "示例员工01",
                             # purchase_staff_id
-                            'purchase_staff_id': 0,
+                            "purchase_staff_id": 0,
                             # purchase_staff_name
-                            'purchase_staff_name': '',
+                            "purchase_staff_name": "",
                             # responsible_staff_ids
-                            'responsible_staff_ids': [],
+                            "responsible_staff_ids": [],
                             # responsible_staff_names
-                            'responsible_staff_names': {},
+                            "responsible_staff_names": {
+                            },
                             # audit_staff_ids
-                            'audit_staff_ids': [],
+                            "audit_staff_ids": [],
                             # create_time
-                            'create_time': '2026-11-26 20:40:48',
+                            "create_time": "2026-11-26 20:39:20",
                             # update_time
-                            'update_time': '2026-11-26 20:40:48',
+                            "update_time": "2026-11-26 20:39:34",
                             # custom_fields
-                            'custom_fields': [],
+                            "custom_fields": [],
                         },
                     ],
                 }
