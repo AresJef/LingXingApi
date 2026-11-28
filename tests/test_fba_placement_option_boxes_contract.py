@@ -10,7 +10,7 @@ import json
 import pytest
 
 from lingxingapi.fba import schema
-from lingxingapi.base import schema as base_schema
+from lingxingapi import fields as response_fields
 from placement_option_boxes_helpers import PRODUCT_TEXT_FIELDS, expanded_response
 from response_contract import ContractError
 
@@ -388,7 +388,7 @@ def test_null_response_time_keeps_sdk_generated_time_across_later_clock_ticks(mo
             ticks.append(value)
             return value
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingClock)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingClock)
     raw = expanded_response()
     raw["responseTime"] = raw["response_time"] = None
     before = deepcopy(raw)

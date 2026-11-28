@@ -107,7 +107,7 @@ def test_every_public_dictionary_field_has_its_own_preceding_comment() -> None:
             assert all(lines[key.lineno - 2].lstrip().startswith("# ") for key in node.keys)
 
 
-def test_preserved_validator_behavior_has_documentation() -> None:
+def test_flattening_validator_and_box_field_have_documentation() -> None:
     assert inspect.getdoc(schema.PlacementOptionBoxes._flatten_data)
-    assert inspect.getdoc(schema.PlacementOptionShipmentBoxes._validate_boxes)
+    assert schema.PlacementOptionShipmentBoxes.model_fields["boxes"].description
     assert "cls" not in get_type_hints(schema.PlacementOptionBoxes._flatten_data)

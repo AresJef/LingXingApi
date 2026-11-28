@@ -85,7 +85,11 @@ def _data_value_issues(wire: object, parsed: object, annotation: object, path: s
         if type(parsed) is not annotation:
             return [f"{path}: SDK 解析对象类型与模型声明不一致"]
         return [issue for key, (name, child) in field_keys(annotation).items()
-                for issue in _data_value_issues(wire[key], getattr(parsed, name, None), child, f"{path}.{key}")]
+                for issue in _data_value_issues(
+                    wire[key], getattr(parsed, name, None),
+                    StrOrNone2Blank if annotation.model_fields[name].rebuild_annotation() == StrOrNone2Blank else child,
+                    f"{path}.{key}",
+                )]
     if get_origin(annotation) is list:
         if type(parsed) is not list:
             return [f"{path}: SDK 解析数组类型与原始字段不一致"]
@@ -93,7 +97,10 @@ def _data_value_issues(wire: object, parsed: object, annotation: object, path: s
             return [f"{path}: SDK 解析改变元素数量"]
         return [issue for index, (before, after) in enumerate(zip(wire, parsed))
                 for issue in _data_value_issues(before, after, get_args(annotation)[0], f"{path}[{index}]")]
-    expected = "" if wire is None and annotation is StrOrNone2Blank else wire
+    expected = wire
+    if annotation == StrOrNone2Blank:
+        expected = "" if wire is None else wire
+        annotation = str
     scalar = next((kind for kind in (bool, str, int, float)
                    if isinstance(annotation, type) and issubclass(annotation, kind)), None)
     if scalar is not None and (type(expected) is not scalar or type(parsed) is not scalar):

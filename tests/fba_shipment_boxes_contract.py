@@ -47,9 +47,9 @@ def _check_json(value: object, *, operation: str) -> None:
 def _envelope_issues(raw: dict[str, object]) -> list[str]:
     issues = _object_issues(raw, ROOT_FIELDS, "$", optional=ROOT_COPIES)
     for key in ("responseTime", "response_time"):
-        if key in raw:
+        if key in raw and raw[key] is not None:
             try:
-                TypeAdapter(ResponseV2.model_fields["response_time"].annotation).validate_python(raw[key])
+                TypeAdapter(ResponseV2.model_fields["response_time"].rebuild_annotation()).validate_python(raw[key])
             except ValidationError:
                 issues.append(f"$.{key}: 时间字段的既有 Schema 类型验证失败")
     for copy_key, primary in ROOT_COPIES.items():

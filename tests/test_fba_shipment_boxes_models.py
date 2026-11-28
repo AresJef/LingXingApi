@@ -70,7 +70,7 @@ def test_all_business_fields_remain_required_without_defaults_with_exact_types_a
     fields: dict[str, tuple[str | None, object]],
 ) -> None:
     assert set(model.model_fields) == set(fields)
-    annotations = get_type_hints(model)
+    annotations = get_type_hints(model, include_extras=True)
     for name, (alias, annotation) in fields.items():
         field = model.model_fields[name]
         assert field.is_required() and field.default is PydanticUndefined

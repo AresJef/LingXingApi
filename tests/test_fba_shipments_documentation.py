@@ -20,7 +20,7 @@ from support.source_checks import docstring_issues, model_source_issues
 from documentation_contract import documentation_example, validate_output_structure
 from lingxingapi.fba import param, schema
 from lingxingapi.fba.api import FbaAPI
-from test_fba_shipment_boxes_documentation import HISTORICAL_DOCSLOTS, historical_documentation_view
+from test_fba_shipment_boxes_documentation import HISTORICAL_DOCSLOTS, historical_documentation_view, shipment_closed_name
 
 SCHEMA_MODELS = (
     schema.ShipmentAddress,
@@ -150,7 +150,7 @@ def validate_shown(shown: dict[str, object]) -> dict[str, object]:
     assert parsed.model_dump() == expected
     assert json.loads(parsed.model_dump_json()) == expected
     assert parsed.model_dump(by_alias=True) == expected
-    payload = json.dumps(historical_documentation_view(shown, "Shipments"), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(shipment_closed_name(historical_documentation_view(shown, "Shipments"), historical=True), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     assert hashlib.sha256(payload.encode()).hexdigest() == STATIC_OUTPUT_SHA256
     return parsed
 
@@ -160,7 +160,7 @@ def test_method_has_google_sections_actual_arguments_date_rules_and_official_lin
     doc = inspect.getdoc(method)
     assert doc.startswith("查询FBA货件列表。")
     assert "领星接口文档: FBA - FBA货件(STA).[查询货件列表]" in doc
-    assert "https://apidoc.lingxing.com/#/docs/FBA/FBAShipmentList" in doc
+    assert "https://apidoc.lingxing.com/new/api-docs/FBA/FBAShipmentList/" in doc
     assert (
         doc.index("## Docs")
         < doc.index("Args:")

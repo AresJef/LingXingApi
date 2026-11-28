@@ -182,8 +182,7 @@ def test_nullable_metadata_keeps_base_mro_semantics_and_allows_advancing_schema_
     public: str,
     expected: str,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -193,7 +192,7 @@ def test_nullable_metadata_keeps_base_mro_semantics_and_allows_advancing_schema_
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     raw = synthetic_response()
     raw[wire] = None
     if copy_key:
@@ -207,8 +206,7 @@ def test_generated_time_cannot_change_type_format_or_escape_the_real_schema_cloc
     monkeypatch: pytest.MonkeyPatch,
     value: bool | int | str | None,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -218,7 +216,7 @@ def test_generated_time_cannot_change_type_format_or_escape_the_real_schema_cloc
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     original = schema.ShipmentTransports.model_validate
 
     def parse(cls, raw: object, **kwargs: object) -> schema.ShipmentTransports:
@@ -237,8 +235,7 @@ def test_accepted_generated_time_is_frozen_for_every_subsequent_dump(
     monkeypatch: pytest.MonkeyPatch,
     mutate_object: bool,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -248,7 +245,7 @@ def test_accepted_generated_time_is_frozen_for_every_subsequent_dump(
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     original = schema.ShipmentTransports.model_dump
 
     def dump(self, **kwargs: object) -> dict[str, object]:

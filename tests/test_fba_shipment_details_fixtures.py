@@ -93,7 +93,7 @@ def test_each_real_response_keeps_wrapper_every_record_all_fields_types_values_a
             assert type(product) is schema.StaPlanItem
             for name, field in schema.StaPlanItem.model_fields.items():
                 key = field.validation_alias or name
-                expected = TypeAdapter(field.annotation).validate_python(item[key])
+                expected = TypeAdapter(field.rebuild_annotation()).validate_python(item[key])
                 assert type(getattr(product, name)) is type(expected)
                 assert getattr(product, name) == expected
     for by_alias in (False, True):

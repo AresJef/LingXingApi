@@ -809,7 +809,8 @@ def test_shipment_name_uses_existing_helper_without_default_or_alias_changes() -
     model = schema.PlacementOptionShipment
     assert model.model_rebuild(force=True) is True
     field = model.model_fields["shipment_name"]
-    assert get_type_hints(model)["shipment_name"] is field.annotation is StrOrNone2Blank
+    assert get_type_hints(model)["shipment_name"] is field.annotation is str
+    assert get_type_hints(model, include_extras=True)["shipment_name"] == field.rebuild_annotation() == StrOrNone2Blank
     assert field.is_required() and field.default is PydanticUndefined
     assert field.default_factory is None and field.validation_alias == "shipmentName"
     assert field.serialization_alias is None

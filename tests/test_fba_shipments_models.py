@@ -143,7 +143,7 @@ def test_new_fields_are_required_without_defaults_and_use_existing_helpers(
 ) -> None:
     field_info = model.model_fields[field]
     assert field_info.is_required()
-    assert get_type_hints(model)[field] is helper
+    assert get_type_hints(model, include_extras=True)[field] == helper
     assert field_info.validation_alias is None
     assert field_info.serialization_alias is None
     for mode in ("validation", "serialization"):

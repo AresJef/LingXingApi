@@ -102,9 +102,12 @@ def _scalar_wire_issues(value: object, annotation: object, path: str) -> list[st
             return []  # contract_issues reports container differences.
         return [
             issue
-            for key, (_, child) in field_keys(annotation).items()
+            for key, (name, child) in field_keys(annotation).items()
             if key in value
-            for issue in _scalar_wire_issues(value[key], child, f"{path}.{key}")
+            for issue in _scalar_wire_issues(
+                value[key], StrOrNone2Blank if annotation.model_fields[name].rebuild_annotation() == StrOrNone2Blank else child,
+                f"{path}.{key}",
+            )
         ]
     if get_origin(annotation) is list:
         if type(value) is not list:
@@ -115,8 +118,10 @@ def _scalar_wire_issues(value: object, annotation: object, path: str) -> list[st
             for index, item in enumerate(value)
             for issue in _scalar_wire_issues(item, child, f"{path}[{index}]")
         ]
-    if value is None and annotation is StrOrNone2Blank:
-        return []
+    if annotation == StrOrNone2Blank:
+        if value is None:
+            return []
+        annotation = str
     scalar = next(
         (kind for kind in (bool, str, int, float)
          if isinstance(annotation, type) and issubclass(annotation, kind)),

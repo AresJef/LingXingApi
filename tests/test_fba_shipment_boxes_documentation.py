@@ -83,6 +83,20 @@ def _placement_option_fee_names(value: dict[str, object], *, historical: bool) -
     return {**value, "data": data}
 
 
+def shipment_closed_name(value: dict[str, object], *, historical: bool) -> dict[str, object]:
+    """Project the approved Shipments output rename for the immutable historical evidence."""
+    old, new = (
+        ("is_shipment_closed", "shipment_closed") if historical else ("shipment_closed", "is_shipment_closed")
+    )
+    rows = value["data"]
+    assert isinstance(rows, list)
+    updated: list[dict[str, object]] = []
+    for row in rows:
+        assert isinstance(row, dict) and old in row and new not in row
+        updated.append({new if key == old else key: item for key, item in row.items()})
+    return {**value, "data": updated}
+
+
 def historical_documentation_view(shown: dict[str, object], api: str) -> dict[str, object]:
     """Verify exactly sourced historical slots, then recover the prior fixture view."""
     snapshot = HISTORICAL_DOCSLOTS.read_bytes()
@@ -92,7 +106,11 @@ def historical_documentation_view(shown: dict[str, object], api: str) -> dict[st
     digest = lambda value: hashlib.sha256(json.dumps(
         value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
     ).encode()).hexdigest()
-    comparison = _placement_option_fee_names(shown, historical=True) if api == "PlacementOptions" else shown
+    comparison = shown
+    if api == "PlacementOptions":
+        comparison = _placement_option_fee_names(shown, historical=True)
+    elif api == "Shipments":
+        comparison = shipment_closed_name(shown, historical=True)
     assert digest(comparison) == record["after_example_sha256"]
     previous = deepcopy(comparison)
     for slot in record["slots"]:
@@ -102,7 +120,11 @@ def historical_documentation_view(shown: dict[str, object], api: str) -> dict[st
         assert target[slot["path"][-1]] == slot["after"]
         target[slot["path"][-1]] = deepcopy(slot["before"])
     assert digest(previous) == record["before_example_sha256"]
-    return _placement_option_fee_names(previous, historical=False) if api == "PlacementOptions" else previous
+    if api == "PlacementOptions":
+        return _placement_option_fee_names(previous, historical=False)
+    if api == "Shipments":
+        return shipment_closed_name(previous, historical=False)
+    return previous
 
 
 def validate_shown(shown: dict[str, object]) -> dict[str, object]:

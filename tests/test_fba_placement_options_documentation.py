@@ -205,7 +205,7 @@ def test_independent_nonempty_region_keeps_the_method_source_and_null_name_contr
     row = shown["data"][0]["shipments"][0]
     assert historical_documentation_view(shown, "PlacementOptions")["data"][0]["shipments"][0]["inbound_region"] == ""
     assert schema.PlacementOptionShipment.model_fields["inbound_region"].examples == ["西部"]
-    assert get_type_hints(schema.PlacementOptionShipment)["shipment_name"] is StrOrNone2Blank
+    assert get_type_hints(schema.PlacementOptionShipment, include_extras=True)["shipment_name"] == StrOrNone2Blank
     field = schema.PlacementOptionShipment.model_fields["shipment_name"]
     assert field.is_required() and field.validation_alias == "shipmentName"
     wire = validate_output_structure(row, schema.PlacementOptionShipment)

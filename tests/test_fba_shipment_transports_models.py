@@ -27,7 +27,7 @@ def test_every_field_retains_its_exact_required_type_validation_alias_and_no_def
     assert field.is_required() and field.default is PydanticUndefined
     assert field.default_factory is None and field.validation_alias == wire
     assert field.alias is None and field.serialization_alias is None
-    assert get_type_hints(model)[public] is (StrOrNone2Blank if public == "transport_alias" else str)
+    assert get_type_hints(model, include_extras=True)[public] == (StrOrNone2Blank if public == "transport_alias" else str)
     for mode in ("validation", "serialization"):
         for by_alias in (False, True):
             document = model.model_json_schema(mode=mode, by_alias=by_alias)
@@ -48,7 +48,7 @@ def test_all_real_field_schemas_keep_existing_legal_conversions_and_rejections(
 ) -> None:
     payload = synthetic_transport()
     payload[wire] = value
-    adapter = TypeAdapter(get_type_hints(schema.ShipmentTransport)[public])
+    adapter = TypeAdapter(schema.ShipmentTransport.model_fields[public].rebuild_annotation())
     try:
         expected = adapter.validate_python(value)
     except ValidationError:
@@ -98,7 +98,7 @@ def test_full_response_mro_flattening_and_count_validators_keep_existing_behavio
         schema.ShipmentTransports, ResponseV2, ResponseV1, BaseResponse, BaseModel,
     )
     assert set(schema.ShipmentTransports.__pydantic_decorators__.model_validators) == {
-        "_adjustments", "_set_count", "_flatten_data",
+        "_set_count", "_flatten_data",
     }
     assert get_type_hints(schema.ShipmentTransports)["data"] == list[schema.ShipmentTransport]
     for count in (0, 1, 3):

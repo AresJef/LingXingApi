@@ -43,7 +43,7 @@ def test_contact_children_are_required_helpers_with_exact_validation_aliases(pub
     assert field.is_required() and field.default is PydanticUndefined
     assert field.default_factory is None and field.validation_alias == wire
     assert field.serialization_alias is None
-    assert get_type_hints(model)[public] is StrOrNone2Blank
+    assert get_type_hints(model, include_extras=True)[public] == StrOrNone2Blank
     for mode in ("validation", "serialization"):
         document = model.model_json_schema(mode=mode)
         name = wire if mode == "validation" else public

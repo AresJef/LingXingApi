@@ -93,7 +93,7 @@ def test_synthetic_index_null_or_invalid_input_rejected_not_converted_to_zero(
                                                      ("uid_idx", "unique_index", int)])
 def test_exact_alias_required_type_and_no_default(public: str, wire: str, expected_type: type[object]) -> None:
     model = schema.ShipmentReceiptRecord;field = model.model_fields[public]
-    assert get_type_hints(model)[public] is expected_type
+    assert get_type_hints(model, include_extras=True)[public] == expected_type
     assert field.is_required() and field.default is PydanticUndefined and field.default_factory is None
     assert field.validation_alias == wire and field.alias is field.serialization_alias is None
     for mode in ("validation", "serialization"):
@@ -149,8 +149,7 @@ def test_output_extra_new_source_and_wrong_endpoint_model_are_not_ignored() -> N
 
 def test_synthetic_null_response_time_does_not_require_two_parses_in_the_same_second(monkeypatch: pytest.MonkeyPatch) -> None:
     import datetime
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingClock:
         calls: ClassVar[int] = 0
 
@@ -159,7 +158,7 @@ def test_synthetic_null_response_time_does_not_require_two_parses_in_the_same_se
             cls.calls += 1
             return datetime.datetime(2026, 10, 21) + datetime.timedelta(seconds=cls.calls)
 
-    monkeypatch.setattr(base_schema, "datetime", SimpleNamespace(datetime=AdvancingClock))
+    monkeypatch.setattr(response_fields, "datetime", SimpleNamespace(datetime=AdvancingClock))
     raw = synthetic_response();raw["response_time"] = None
     before = deepcopy(raw)
     parsed = dedicated(raw)

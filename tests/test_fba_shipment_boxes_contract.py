@@ -242,14 +242,13 @@ def test_time_copies_preserve_the_existing_optional_string_domain(
     primary: str | None,
     copy: str | None,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class SyntheticDateTime(datetime.datetime):
         @classmethod
         def now(cls, tz: datetime.tzinfo | None=None) -> datetime.datetime:
             return cls(2001, 5, 7, 12, 35, 0, tzinfo=tz)
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", SyntheticDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", SyntheticDateTime)
     raw = expanded_response()
     raw["responseTime"], raw["response_time"] = primary, copy
     before = deepcopy(raw)
@@ -284,14 +283,13 @@ def test_nullable_metadata_keeps_the_existing_base_adjustments(
     public: str,
     expected: str,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class SyntheticDateTime(datetime.datetime):
         @classmethod
         def now(cls, tz: datetime.tzinfo | None=None) -> datetime.datetime:
             return cls(2001, 5, 7, 12, 35, 0, tzinfo=tz)
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", SyntheticDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", SyntheticDateTime)
     raw = expanded_response()
     raw[wire] = None
     if copy:
@@ -301,8 +299,7 @@ def test_nullable_metadata_keeps_the_existing_base_adjustments(
 
 
 def test_null_response_time_allows_the_actual_schema_clock_to_advance_between_parses(monkeypatch: pytest.MonkeyPatch) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -312,7 +309,7 @@ def test_null_response_time_allows_the_actual_schema_clock_to_advance_between_pa
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     raw = expanded_response()
     raw["responseTime"] = raw["response_time"] = None
     parsed = validate(raw)
@@ -325,8 +322,7 @@ def test_generated_response_time_keeps_exact_type_format_and_the_schema_clock_wi
     monkeypatch: pytest.MonkeyPatch,
     value: bool | int | str | None,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -336,7 +332,7 @@ def test_generated_response_time_keeps_exact_type_format_and_the_schema_clock_wi
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     original = schema.ShipmentBoxes.model_validate
 
     def parse(cls, raw: object, **kwargs: object) -> schema.ShipmentBoxes:
@@ -356,8 +352,7 @@ def test_generated_response_time_is_frozen_after_window_validation_in_every_dump
     monkeypatch: pytest.MonkeyPatch,
     mutate_object: bool,
 ) -> None:
-    from lingxingapi.base import schema as base_schema
-
+    from lingxingapi import fields as response_fields
     class AdvancingDateTime(datetime.datetime):
         calls: ClassVar[int] = 0
 
@@ -367,7 +362,7 @@ def test_generated_response_time_is_frozen_after_window_validation_in_every_dump
             cls.calls += 1
             return result
 
-    monkeypatch.setattr(base_schema.datetime, "datetime", AdvancingDateTime)
+    monkeypatch.setattr(response_fields.datetime, "datetime", AdvancingDateTime)
     original = schema.ShipmentBoxes.model_dump
 
     def dump(self, **kwargs: object) -> dict[str, object]:
