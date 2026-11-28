@@ -1,0 +1,43 @@
+{
+  "endpoint": "warehouse.SellerInventoryOperations",
+  "samples": [
+    {
+      "label": "locking",
+      "fixture": "seller_inventory_operations-locking.json",
+      "sha256": "48546af171ed61d6b2d397b596ea0b15105d7bae106594ad08a5ded8c07f43a7",
+      "arguments": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-11-28",
+        "length": 100
+      },
+      "request": {
+        "end_date": "2026-11-28",
+        "length": 100,
+        "start_date": "2026-11-27"
+      },
+      "example_index": 54
+    },
+    {
+      "label": "purchase-qc",
+      "fixture": "seller_inventory_operations-purchase-qc.json",
+      "sha256": "2d0749801bd878d04d808545d5dd0edb3c0e712e31644879d19a2bc3ad14334b",
+      "arguments": {
+        "start_date": "2024-08-01",
+        "end_date": "2024-11-30",
+        "length": 50,
+        "transaction_types": [
+          19,
+          22,
+          28
+        ]
+      },
+      "request": {
+        "end_date": "2024-11-30",
+        "length": 50,
+        "start_date": "2024-08-01",
+        "types": "19,22,28"
+      },
+      "example_index": 19
+    }
+  ]
+}

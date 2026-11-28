@@ -1,0 +1,93 @@
+{
+  "endpoint": "warehouse.SellerInventoryBinRecords",
+  "samples": [
+    {
+      "label": "anchor-day",
+      "fixture": "seller_inventory_bin_records-anchor-day.json",
+      "sha256": "518f56911182bae2b79b6db343c35c89c1c6eda8ee1054da0c8f2a53c5503509",
+      "arguments": {
+        "start_date": "2024-08-06",
+        "end_date": "2024-08-07",
+        "length": 100
+      },
+      "request": {
+        "end_date": "2024-08-07",
+        "length": 100,
+        "start_date": "2024-08-06"
+      },
+      "example_index": 3
+    },
+    {
+      "label": "p0",
+      "fixture": "seller_inventory_bin_records-p0.json",
+      "sha256": "d7bd8ba7a3d21f5d8db4e17fe41fa89e6f0b15b4e500657d0ec445258c61176d",
+      "arguments": {
+        "start_date": "2024-08-06",
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 0
+      },
+      "request": {
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 0,
+        "start_date": "2024-08-06"
+      }
+    },
+    {
+      "label": "p2",
+      "fixture": "seller_inventory_bin_records-p2.json",
+      "sha256": "7ca5ee09f167ef54af08ccb5517c5f1543cf7108d6d652761a358ca0455871ab",
+      "arguments": {
+        "start_date": "2024-08-06",
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 2
+      },
+      "request": {
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 2,
+        "start_date": "2024-08-06"
+      }
+    },
+    {
+      "label": "past-end",
+      "fixture": "seller_inventory_bin_records-past-end.json",
+      "sha256": "82d349ed10cc4754591289f86c2331d6dc0ef1fa56df2be78726ba795fff5543",
+      "arguments": {
+        "start_date": "2024-08-06",
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 6
+      },
+      "request": {
+        "end_date": "2024-08-07",
+        "length": 2,
+        "offset": 6,
+        "start_date": "2024-08-06"
+      }
+    },
+    {
+      "label": "combo-hit",
+      "fixture": "seller_inventory_bin_records-combo-hit.json",
+      "sha256": "a6ca359a3870ce75f011c4ffbb1068b9dc401ba84800ff3d01395d1e7d6b4218",
+      "arguments": {
+        "start_date": "2024-08-06",
+        "end_date": "2024-08-07",
+        "length": 100,
+        "warehouse_ids": 890101,
+        "transaction_types": 22,
+        "bin_types": 1
+      },
+      "request": {
+        "bin_type_list": "1",
+        "end_date": "2024-08-07",
+        "length": 100,
+        "start_date": "2024-08-06",
+        "type": "22",
+        "wid": "890101"
+      }
+    }
+  ]
+}

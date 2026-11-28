@@ -1,0 +1,54 @@
+{
+  "source": "local_raw",
+  "endpoint": "warehouse.SellerInventoryBinRecords",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "89000000-0000-4000-8000-000000000005",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "wid": 890101,
+        "ware_house_name": "示例仓库0001",
+        "whb_id": 890201,
+        "whb_name": "示例仓位0001",
+        "whb_type_name": "待检暂存",
+        "order_sn": "IB800000001",
+        "product_id": 890301,
+        "product_name": "示例商品0001",
+        "sku": "BIN-DEMO-SKU-0001",
+        "seller_id": "890401",
+        "fnsku": "X0BR000001",
+        "num": 200,
+        "type": 22,
+        "type_text": "采购入库",
+        "opt_uid": 890501,
+        "opt_time": "2024-08-06 14:04",
+        "opt_realname": "示例操作人0001",
+        "remark": "示例采购入库备注"
+      },
+      {
+        "wid": 890101,
+        "ware_house_name": "示例仓库0001",
+        "whb_id": 890201,
+        "whb_name": "示例仓位0001",
+        "whb_type_name": "待检暂存",
+        "order_sn": "IB800000001",
+        "product_id": 890302,
+        "product_name": "示例商品0002",
+        "sku": "BIN-DEMO-SKU-0002",
+        "seller_id": "890401",
+        "fnsku": "X0BR000002",
+        "num": 50,
+        "type": 22,
+        "type_text": "采购入库",
+        "opt_uid": 890501,
+        "opt_time": "2024-08-06 14:04",
+        "opt_realname": "示例操作人0001",
+        "remark": "示例采购入库备注"
+      }
+    ],
+    "total": 2
+  }
+}

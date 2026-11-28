@@ -1,0 +1,35 @@
+{
+  "endpoint": "warehouse.SellerInventoryRecords",
+  "samples": [
+    {
+      "label": "purchase-number",
+      "fixture": "seller_inventory_records-purchase-number.json",
+      "sha256": "e50cb919d6da06c4f399f3289bc2954e5cc560e349eb7b6c1814de444d65f6a9",
+      "arguments": {
+        "search_field": "purchase_number",
+        "search_value": "PO800000004",
+        "length": 15
+      },
+      "request": {
+        "length": 15,
+        "search_field": "purchase_order",
+        "search_value": "PO800000004"
+      }
+    },
+    {
+      "label": "fbm-outbound",
+      "fixture": "seller_inventory_records-fbm-outbound.json",
+      "sha256": "fe3e048a352ee1d97b9faeb99c0397c3f5a6f5093930a6141b8721e789b93742",
+      "arguments": {
+        "search_field": "transaction_number",
+        "search_value": "WO800000000000000008",
+        "length": 15
+      },
+      "request": {
+        "length": 15,
+        "search_field": "order_sn",
+        "search_value": "WO800000000000000008"
+      }
+    }
+  ]
+}

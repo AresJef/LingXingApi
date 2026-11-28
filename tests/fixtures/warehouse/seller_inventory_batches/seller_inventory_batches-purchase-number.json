@@ -1,0 +1,122 @@
+{
+  "endpoint": "warehouse.SellerInventoryBatches",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000805001",
+    "response_time": "2025-01-03 00:00:01",
+    "data": [
+      {
+        "wid": 885001,
+        "wh_name": "示例仓库00001",
+        "batch_no": "1000000000000001-1",
+        "source_batch_no": [],
+        "order_sn": "IB25010100001",
+        "type": 2202,
+        "type_name": "采购入库",
+        "product_id": 887001,
+        "product_name": "示例商品00001",
+        "sku": "DEMO-LX-SKU-00001",
+        "msku": "DEMO-MSKU-00001",
+        "fnsku": "X0BA000001",
+        "store_id": "886001",
+        "store_name": "示例店铺00001",
+        "total": 300,
+        "transit_balance_num": 0,
+        "balance_num": 300,
+        "good_transit_num": 0,
+        "bad_transit_num": 0,
+        "qc_num": 0,
+        "good_num": 300,
+        "bad_num": 0,
+        "plan_sn": [
+          "PP25010100001",
+          "PP25010100002"
+        ],
+        "purchase_order_sns": [
+          "PO25010100001"
+        ],
+        "delivery_order_sns": [
+          "CR25010100001"
+        ],
+        "supplier_ids": [
+          "888001"
+        ],
+        "supplier_names": [
+          "示例供应商00001"
+        ],
+        "purchase_price": "26.5200",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "26.5200",
+        "stock_cost": "7956.00",
+        "fee": "0.00",
+        "head_stock_cost": "0.00",
+        "amount": "7956.00",
+        "purchase_in_time": "2024-11-12 14:06",
+        "inventory_age": "746",
+        "storage_used_lock_num": "0",
+        "storage_defective_lock_num": "0",
+        "update_time": "2024-11-12 14:06",
+        "batch_time": "2024-11-12 14:06"
+      },
+      {
+        "wid": 885001,
+        "wh_name": "示例仓库00001",
+        "batch_no": "1000000000000002-1",
+        "source_batch_no": [],
+        "order_sn": "IB25010100001",
+        "type": 2202,
+        "type_name": "采购入库",
+        "product_id": 887002,
+        "product_name": "示例商品00002",
+        "sku": "DEMO-LX-SKU-00002",
+        "msku": "DEMO-MSKU-00002",
+        "fnsku": "X0BA000002",
+        "store_id": "886001",
+        "store_name": "示例店铺00001",
+        "total": 300,
+        "transit_balance_num": 0,
+        "balance_num": 300,
+        "good_transit_num": 0,
+        "bad_transit_num": 0,
+        "qc_num": 0,
+        "good_num": 300,
+        "bad_num": 0,
+        "plan_sn": [
+          "PP25010100001",
+          "PP25010100002"
+        ],
+        "purchase_order_sns": [
+          "PO25010100001"
+        ],
+        "delivery_order_sns": [
+          "CR25010100001"
+        ],
+        "supplier_ids": [
+          "888001"
+        ],
+        "supplier_names": [
+          "示例供应商00001"
+        ],
+        "purchase_price": "25.4500",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "25.4500",
+        "stock_cost": "7635.00",
+        "fee": "0.00",
+        "head_stock_cost": "0.00",
+        "amount": "7635.00",
+        "purchase_in_time": "2024-11-12 14:06",
+        "inventory_age": "746",
+        "storage_used_lock_num": "0",
+        "storage_defective_lock_num": "0",
+        "update_time": "2024-11-12 14:06",
+        "batch_time": "2024-11-12 14:06"
+      }
+    ],
+    "total": 2
+  }
+}

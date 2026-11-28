@@ -1,0 +1,193 @@
+{
+  "samples": [
+    {
+      "label": "purchase-number",
+      "fixture": "seller_inventory_batches-purchase-number.json",
+      "sha256": "16fd58d702d8901bea844149f803f2ad02d3a48c86bceb30d6dbfe95971c3020",
+      "arguments": {
+        "search_field": "purchase_number",
+        "search_value": "PO25010100001",
+        "length": 15,
+        "exclude_zero_stock": 0
+      },
+      "request": {
+        "length": 15,
+        "search_field": "purchase_order",
+        "search_value": "PO25010100001",
+        "show_zero_stock": 1
+      }
+    },
+    {
+      "label": "batch-number",
+      "fixture": "seller_inventory_batches-batch-number.json",
+      "sha256": "93ce3eafce795e946c012a2cb2174b0be52670df4f823eafdb196b95e77de670",
+      "arguments": {
+        "search_field": "batch_number",
+        "search_value": "1000000000000003-1",
+        "length": 15
+      },
+      "request": {
+        "length": 15,
+        "search_field": "batch_number",
+        "search_value": "1000000000000003-1"
+      }
+    },
+    {
+      "label": "search-miss",
+      "fixture": "seller_inventory_batches-search-miss.json",
+      "sha256": "de2fa1f85fe90bb001aaacbef77133ef78a564ab2d77f480c536a91599b53ac1",
+      "arguments": {
+        "search_field": "batch_number",
+        "search_value": "1000000000000004-1",
+        "length": 10
+      },
+      "request": {
+        "length": 10,
+        "search_field": "batch_number",
+        "search_value": "1000000000000004-1"
+      }
+    },
+    {
+      "label": "batch-warehouse",
+      "fixture": "seller_inventory_batches-batch-warehouse.json",
+      "sha256": "9f2ae2198619a1f06188b52ec3f5e8ddaff9e3176a0329ac28198484e747fd2d",
+      "arguments": {
+        "search_field": "batch_number",
+        "search_value": "1000000000000003-1",
+        "warehouse_ids": 885002,
+        "length": 12
+      },
+      "request": {
+        "length": 12,
+        "search_field": "batch_number",
+        "search_value": "1000000000000003-1",
+        "wids": "885002"
+      }
+    },
+    {
+      "label": "single-warehouse",
+      "fixture": "seller_inventory_batches-single-warehouse.json",
+      "sha256": "2678faa2c9ef7e46e6e1cbd672889e9091ce9c0c8fdf6f87e5a1d9d301b53792",
+      "arguments": {
+        "warehouse_ids": 885002,
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "wids": "885002"
+      }
+    },
+    {
+      "label": "multiple-warehouses",
+      "fixture": "seller_inventory_batches-multiple-warehouses.json",
+      "sha256": "4cac148531d32b7794722e09831f422cae907ccb0581e75cbff02745cd40e31e",
+      "arguments": {
+        "warehouse_ids": [
+          885002,
+          885003
+        ],
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "wids": "885002,885003"
+      }
+    },
+    {
+      "label": "single-type",
+      "fixture": "seller_inventory_batches-single-type.json",
+      "sha256": "c04ad670bdafbe916bc4c236e38aa408ad328f2d82ab6dea690298d86ea5b3e9",
+      "arguments": {
+        "transaction_types": 25,
+        "length": 35
+      },
+      "request": {
+        "length": 35,
+        "stock_in_type_list": "25"
+      }
+    },
+    {
+      "label": "multiple-types",
+      "fixture": "seller_inventory_batches-multiple-types.json",
+      "sha256": "6295242bffd9ca1647ce8d4fd8e9f87ebcdad657b71b62158e59caa831dbf0dd",
+      "arguments": {
+        "transaction_types": [
+          25,
+          19
+        ],
+        "length": 35,
+        "exclude_zero_stock": 0
+      },
+      "request": {
+        "length": 35,
+        "show_zero_stock": 1,
+        "stock_in_type_list": "25,19"
+      }
+    },
+    {
+      "label": "include-zero",
+      "fixture": "seller_inventory_batches-include-zero.json",
+      "sha256": "fd6e3f8a1753f0b4d3a05fe033e9c87dcc2a3db03ce0677e398ab339f40a3ec7",
+      "arguments": {
+        "length": 80,
+        "exclude_zero_stock": 0
+      },
+      "request": {
+        "length": 80,
+        "show_zero_stock": 1
+      }
+    },
+    {
+      "label": "exclude-zero",
+      "fixture": "seller_inventory_batches-exclude-zero.json",
+      "sha256": "ae5e7c6e1b8592a0a04db116815aa6855fc332d16d49b8d36630e48f52afd675",
+      "arguments": {
+        "length": 80,
+        "exclude_zero_stock": 1
+      },
+      "request": {
+        "length": 80,
+        "show_zero_stock": 0
+      }
+    },
+    {
+      "label": "page-0",
+      "fixture": "seller_inventory_batches-page-0.json",
+      "sha256": "66afe38123ae390202508f1b6489f864d9292c1420e0aab1af3885b5cfb367c0",
+      "arguments": {
+        "offset": 0,
+        "length": 4
+      },
+      "request": {
+        "length": 4,
+        "offset": 0
+      }
+    },
+    {
+      "label": "page-2",
+      "fixture": "seller_inventory_batches-page-2.json",
+      "sha256": "8b1b38069c5a066b5848b2ed8f1748e359ad855bed18b92f102471982710716e",
+      "arguments": {
+        "offset": 2,
+        "length": 2
+      },
+      "request": {
+        "length": 2,
+        "offset": 2
+      }
+    },
+    {
+      "label": "empty-page",
+      "fixture": "seller_inventory_batches-empty-page.json",
+      "sha256": "139cfb1debfdc2d804f3e65a76e0e759079d489705c2fcd138a319c1338af365",
+      "arguments": {
+        "offset": 99999999,
+        "length": 2
+      },
+      "request": {
+        "length": 2,
+        "offset": 99999999
+      }
+    }
+  ]
+}
