@@ -11,6 +11,7 @@ from lingxingapi.source import param, route, schema
 ORDER_DATE_TYPE = Literal["update_date", "request_date"]
 SEARCH_FIELD = Literal["asin", "msku", "fnsku", "title", "transaction_item_id"]
 REPORT_REGION = Literal["NA", "EU", "FE"]
+REPORT_RESULT_REGION = Literal["NA", "EU", "FE"]
 
 
 # API ------------------------------------------------------------------------------------------------------------------
@@ -1864,7 +1865,7 @@ class SourceAPI(BaseAPI):
         self,
         seller_id: str,
         task_id: str,
-        region: REPORT_REGION,
+        region: REPORT_RESULT_REGION,
     ) -> schema.ExportReportResult:
         """查询已有亚马逊报告导出任务的进度和结果。
 
@@ -1874,7 +1875,7 @@ class SourceAPI(BaseAPI):
         Args:
             seller_id (str): 亚马逊卖家 ID，取自店铺的 Seller.seller_id。
             task_id (str): 报告导出任务 ID，取自 ExportReportTask 响应的 data.task_id。
-            region (str): 亚马逊站点区域，沿用创建该报告导出任务时传入的 region（包括大小写）。
+            region (str): 亚马逊站点区域（NA、EU、FE），与创建任务时选择的区域一致。
 
         Returns:
             source.schema.ExportReportResult: 按 data.progress_status 判断是否已完成；业务状态码为 0 不代表导出成功。刚创建的任务可能先返回 UNKNOWN，可用同一 task_id 稍后查询。
@@ -1887,7 +1888,7 @@ class SourceAPI(BaseAPI):
                 result = await client.source.ExportReportResult(
                     seller_id='EXAMPLESELLER001',
                     task_id='00000000-0000-4000-8000-000000000001',
-                    region='na',
+                    region='NA',
                 )
                 print(result.model_dump())
 
