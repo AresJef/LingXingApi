@@ -1,0 +1,122 @@
+{
+  "endpoint": "warehouse.SellerInventoryBins",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000804002",
+    "response_time": "2025-01-02 00:00:02",
+    "data": [
+      {
+        "wid": 881002,
+        "wh_name": "示例仓库0002",
+        "whb_id": 882005,
+        "whb_name": "示例仓位0001",
+        "whb_type": 2,
+        "whb_type_name": "可用暂存",
+        "product_id": 884011,
+        "product_name": "示例商品0011",
+        "sku": "DEMO-LX-SKU-0011",
+        "msku": "",
+        "store_id": "883005",
+        "fnsku": "",
+        "total": 0,
+        "lockNum": 0,
+        "validNum": 0,
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0
+        }
+      },
+      {
+        "wid": 881002,
+        "wh_name": "示例仓库0002",
+        "whb_id": 882005,
+        "whb_name": "示例仓位0001",
+        "whb_type": 2,
+        "whb_type_name": "可用暂存",
+        "product_id": 884012,
+        "product_name": "示例商品0012",
+        "sku": "DEMO-LX-SKU-0012",
+        "msku": "",
+        "store_id": "0",
+        "fnsku": "",
+        "total": 0,
+        "lockNum": 0,
+        "validNum": 0,
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0
+        }
+      },
+      {
+        "wid": 881002,
+        "wh_name": "示例仓库0002",
+        "whb_id": 882005,
+        "whb_name": "示例仓位0001",
+        "whb_type": 2,
+        "whb_type_name": "可用暂存",
+        "product_id": 884011,
+        "product_name": "示例商品0011",
+        "sku": "DEMO-LX-SKU-0011",
+        "msku": "",
+        "store_id": "0",
+        "fnsku": "",
+        "total": 0,
+        "lockNum": 0,
+        "validNum": 0,
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0
+        }
+      },
+      {
+        "wid": 881002,
+        "wh_name": "示例仓库0002",
+        "whb_id": 882005,
+        "whb_name": "示例仓位0001",
+        "whb_type": 2,
+        "whb_type_name": "可用暂存",
+        "product_id": 884013,
+        "product_name": "示例商品0013",
+        "sku": "DEMO-LX-SKU-0013",
+        "msku": "",
+        "store_id": "883005",
+        "fnsku": "X0BI000011",
+        "total": 0,
+        "lockNum": 0,
+        "validNum": 0,
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0
+        }
+      }
+    ],
+    "total": 4
+  }
+}

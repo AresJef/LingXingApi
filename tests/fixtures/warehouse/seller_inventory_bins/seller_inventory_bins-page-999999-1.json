@@ -1,0 +1,13 @@
+{
+  "endpoint": "warehouse.SellerInventoryBins",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000804011",
+    "response_time": "2025-01-02 00:00:11",
+    "data": [],
+    "total": 20
+  }
+}

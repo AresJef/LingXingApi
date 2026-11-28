@@ -1,0 +1,128 @@
+{
+  "endpoint": "warehouse.SellerInventory",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000803007",
+    "response_time": "2025-01-01 00:00:07",
+    "data": [
+      {
+        "wid": 880001,
+        "product_id": 870001,
+        "sku": "DEMO-LX-SKU-0001",
+        "seller_id": "890001",
+        "fnsku": "X0SI000001",
+        "product_total": 100,
+        "product_valid_num": 100,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "13362.00",
+        "quantity_receive": "0",
+        "stock_cost": "133.6200",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 843,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": []
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 100
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "133.6200",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "133.6200",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880001,
+        "product_id": 870002,
+        "sku": "DEMO-LX-SKU-0002",
+        "seller_id": "890001",
+        "fnsku": "X0SI000002",
+        "product_total": 50,
+        "product_valid_num": 50,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "4769.50",
+        "quantity_receive": "0",
+        "stock_cost": "95.3900",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 843,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": []
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 50
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "95.3900",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "95.3900",
+        "storage_distribute_num": 0
+      }
+    ],
+    "total": 10
+  }
+}

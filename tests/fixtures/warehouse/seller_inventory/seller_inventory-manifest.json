@@ -1,0 +1,101 @@
+{
+  "samples": [
+    {
+      "label": "local-stock",
+      "fixture": "seller_inventory-local-stock.json",
+      "sha256": "84e2bbd5736c01834f0ed7d2dc3ef1219d0c2f3132e62a1448285e4486ffbcbe",
+      "arguments": {
+        "warehouse_ids": 880001,
+        "length": 50
+      },
+      "request": {
+        "length": 50,
+        "wid": "880001"
+      }
+    },
+    {
+      "label": "overseas-stock",
+      "fixture": "seller_inventory-overseas-stock.json",
+      "sha256": "a9b3f5cc136e5488a5bde6224bede4ae3dacfaf2578c651acb3c66fba90f4be7",
+      "arguments": {
+        "warehouse_ids": 880002,
+        "length": 50
+      },
+      "request": {
+        "length": 50,
+        "wid": "880002"
+      }
+    },
+    {
+      "label": "sku-exact",
+      "fixture": "seller_inventory-sku-exact.json",
+      "sha256": "423e1188fb03159dbf45e927545f14f09084ce71a86774cfa1e416269db993f2",
+      "arguments": {
+        "lsku": "DEMO-LX-SKU-0001",
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "sku": "DEMO-LX-SKU-0001"
+      }
+    },
+    {
+      "label": "sku-unknown",
+      "fixture": "seller_inventory-sku-unknown.json",
+      "sha256": "20b4de588eb9fef02255b929dee21b997c539b4ad04f73c5e35dc401c1b6c947",
+      "arguments": {
+        "lsku": "DEMO-LX-SKU-0016",
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "sku": "DEMO-LX-SKU-0016"
+      }
+    },
+    {
+      "label": "page-0-1",
+      "fixture": "seller_inventory-page-0-1.json",
+      "sha256": "6eaad98833d7d5757e2b052b2a1ec23dd99f21b0332e1b68751524ee76dcd680",
+      "arguments": {
+        "warehouse_ids": 880001,
+        "offset": 0,
+        "length": 1
+      },
+      "request": {
+        "length": 1,
+        "offset": 0,
+        "wid": "880001"
+      }
+    },
+    {
+      "label": "page-1-1",
+      "fixture": "seller_inventory-page-1-1.json",
+      "sha256": "eb9c4f7651045930f1a44300075504a06a3f5d7d06a77a05b913b861e813c2f6",
+      "arguments": {
+        "warehouse_ids": 880001,
+        "offset": 1,
+        "length": 1
+      },
+      "request": {
+        "length": 1,
+        "offset": 1,
+        "wid": "880001"
+      }
+    },
+    {
+      "label": "page-0-2",
+      "fixture": "seller_inventory-page-0-2.json",
+      "sha256": "481befdc255665f85e172ad308ef4970fb7cde27385d89fc20f51724b3a7bed7",
+      "arguments": {
+        "warehouse_ids": 880001,
+        "offset": 0,
+        "length": 2
+      },
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "wid": "880001"
+      }
+    }
+  ]
+}

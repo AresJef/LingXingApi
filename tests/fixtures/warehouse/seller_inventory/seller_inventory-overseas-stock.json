@@ -1,0 +1,802 @@
+{
+  "endpoint": "warehouse.SellerInventory",
+  "source": "local_raw",
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "00000000-0000-0000-0000-000000803002",
+    "response_time": "2025-01-01 00:00:02",
+    "data": [
+      {
+        "wid": 880002,
+        "product_id": 870011,
+        "sku": "DEMO-LX-SKU-0011",
+        "seller_id": "890005",
+        "fnsku": "X0SI000011",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "",
+        "quantity_receive": "0",
+        "stock_cost": "",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "",
+        "price": "",
+        "head_stock_price": "",
+        "stock_price": "",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870012,
+        "sku": "DEMO-LX-SKU-0012",
+        "seller_id": "890005",
+        "fnsku": "X0SI000012",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "0.00",
+        "quantity_receive": "0",
+        "stock_cost": "0.0000",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 200,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": [
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0001",
+                  "third_name": "示例三方商品0001",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0002",
+                  "third_name": "示例三方商品0002",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0003",
+                  "third_name": "示例三方商品0003",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                }
+              ]
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": [
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0001",
+                  "third_name": "示例三方商品0001",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0002",
+                  "third_name": "示例三方商品0002",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0003",
+                  "third_name": "示例三方商品0003",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                }
+              ]
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "200",
+              "diff": -200,
+              "support_box": false,
+              "product_third": 200,
+              "box_third": "0",
+              "children": [
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0001",
+                  "third_name": "示例三方商品0001",
+                  "match_num": 1,
+                  "third_value": 200,
+                  "third_total_value": 200,
+                  "product_third": 200,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0002",
+                  "third_name": "示例三方商品0002",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                },
+                {
+                  "third_sku": "DEMO-THIRD-SKU-0003",
+                  "third_name": "示例三方商品0003",
+                  "match_num": 1,
+                  "third_value": 0,
+                  "third_total_value": 0,
+                  "product_third": 0,
+                  "box_third": 0
+                }
+              ]
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "0.0000",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "0.0000",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870013,
+        "sku": "DEMO-LX-SKU-0013",
+        "seller_id": "890005",
+        "fnsku": "X0SI000013",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "0.00",
+        "quantity_receive": "0",
+        "stock_cost": "0.0000",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "0.0000",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "0.0000",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870012,
+        "sku": "DEMO-LX-SKU-0012",
+        "seller_id": "0",
+        "fnsku": "",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "",
+        "quantity_receive": "0",
+        "stock_cost": "",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "",
+        "price": "",
+        "head_stock_price": "",
+        "stock_price": "",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870014,
+        "sku": "DEMO-LX-SKU-0014",
+        "seller_id": "890005",
+        "fnsku": "X0SI000012",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "0.00",
+        "quantity_receive": "0",
+        "stock_cost": "0.0000",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": 0,
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": 0,
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "0.0000",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "0.0000",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870015,
+        "sku": "DEMO-LX-SKU-0015",
+        "seller_id": "0",
+        "fnsku": "",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "",
+        "quantity_receive": "0",
+        "stock_cost": "",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "",
+        "price": "",
+        "head_stock_price": "",
+        "stock_price": "",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870012,
+        "sku": "DEMO-LX-SKU-0012",
+        "seller_id": "890005",
+        "fnsku": "",
+        "product_total": 0,
+        "product_valid_num": 0,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "",
+        "quantity_receive": "0",
+        "stock_cost": "",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 0,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 0,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 0
+          }
+        ],
+        "available_inventory_box_qty": 0,
+        "purchase_price": "",
+        "price": "",
+        "head_stock_price": "",
+        "stock_price": "",
+        "storage_distribute_num": 0
+      },
+      {
+        "wid": 880002,
+        "product_id": 870014,
+        "sku": "DEMO-LX-SKU-0014",
+        "seller_id": "890005",
+        "fnsku": "",
+        "product_total": 213,
+        "product_valid_num": 213,
+        "product_bad_num": 0,
+        "product_qc_num": 0,
+        "product_lock_num": 0,
+        "good_lock_num": 0,
+        "bad_lock_num": 0,
+        "stock_cost_total": "0.00",
+        "quantity_receive": "0",
+        "stock_cost": "0.0000",
+        "product_onway": 0,
+        "transit_head_cost": "0.00",
+        "average_age": 197,
+        "expect_valid_num": 0,
+        "expect_pending_num": "0",
+        "third_inventory": {
+          "qty_sellable": 17,
+          "qty_reserved": 0,
+          "qty_onway": 0,
+          "qty_pending": 0,
+          "box_qty_sellable": 0,
+          "box_qty_reserved": 0,
+          "box_qty_onway": 0,
+          "box_qty_pending": 0,
+          "third_inventory_data": [
+            {
+              "name": "可用量",
+              "local": 213,
+              "third": "17",
+              "diff": 196,
+              "support_box": false,
+              "product_third": 17,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "调拨在途",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            },
+            {
+              "name": "锁定量",
+              "local": 0,
+              "third": "0",
+              "diff": 0,
+              "support_box": false,
+              "product_third": 0,
+              "box_third": "0",
+              "children": []
+            }
+          ]
+        },
+        "stock_age_list": [
+          {
+            "name": "0-15天库龄",
+            "qty": 0
+          },
+          {
+            "name": "16-30天库龄",
+            "qty": 0
+          },
+          {
+            "name": "31-90天库龄",
+            "qty": 0
+          },
+          {
+            "name": "91天以上库龄",
+            "qty": 213
+          }
+        ],
+        "available_inventory_box_qty": "213.0",
+        "purchase_price": "0.0000",
+        "price": "0.0000",
+        "head_stock_price": "0.0000",
+        "stock_price": "0.0000",
+        "storage_distribute_num": 0
+      }
+    ],
+    "total": 8
+  }
+}

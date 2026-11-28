@@ -1,0 +1,170 @@
+{
+  "samples": [
+    {
+      "label": "baseline",
+      "fixture": "seller_inventory_bins-baseline.json",
+      "sha256": "937382298a088d9d012b86417f5651e0a26c5dd0da545b802e58fc5184adba0f",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "overseas",
+      "fixture": "seller_inventory_bins-overseas.json",
+      "sha256": "b018ed066a6d55b424a6d4c430023619bf24c27a699028cdb3d5c6bb8973526f",
+      "arguments": {
+        "warehouse_ids": 881002,
+        "length": 30
+      },
+      "request": {
+        "length": 30,
+        "wid": "881002"
+      }
+    },
+    {
+      "label": "bin-type-1",
+      "fixture": "seller_inventory_bins-bin-type-1.json",
+      "sha256": "1212f00a5c0a5dbe7b9dcec2a78de07c515cc0948e43ecc2dc9dac4bd6e1c5e5",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "bin_types": 1,
+        "length": 30
+      },
+      "request": {
+        "bin_type_list": "1",
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "bin-type-2",
+      "fixture": "seller_inventory_bins-bin-type-2.json",
+      "sha256": "da35bd5ed8ff46f74f8742ce7b3dcf31027ad95514f30537a424487a9d9c6310",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "bin_types": 2,
+        "length": 30
+      },
+      "request": {
+        "bin_type_list": "2",
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "bin-type-3",
+      "fixture": "seller_inventory_bins-bin-type-3.json",
+      "sha256": "145fe209e5c6bc98d25c773066c8929cdf4d206eb7b44122c629d7e9b20d3776",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "bin_types": 3,
+        "length": 30
+      },
+      "request": {
+        "bin_type_list": "3",
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "bin-type-4",
+      "fixture": "seller_inventory_bins-bin-type-4.json",
+      "sha256": "4396557828e29d4f2f4c6bf94e165caf556349d1193f2e6466f13257ddbac546",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "bin_types": 4,
+        "length": 30
+      },
+      "request": {
+        "bin_type_list": "4",
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "bin-type-1-2-3-4",
+      "fixture": "seller_inventory_bins-bin-type-1-2-3-4.json",
+      "sha256": "9a167b163f654e985465ff5f319c1f5dd3f70ac639ea417a12003caba32201d3",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "bin_types": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "length": 30
+      },
+      "request": {
+        "bin_type_list": "1,2,3,4",
+        "length": 30,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "page-0-1",
+      "fixture": "seller_inventory_bins-page-0-1.json",
+      "sha256": "649ce8934e5cb13ea6455b8a1d7daac5870f412d63a4f4e5f22b7df73187168d",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "offset": 0,
+        "length": 1
+      },
+      "request": {
+        "length": 1,
+        "offset": 0,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "page-1-1",
+      "fixture": "seller_inventory_bins-page-1-1.json",
+      "sha256": "699053f22ca0622da06bb0b253dbb3f9f4bdace361063623a661279e4511b426",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "offset": 1,
+        "length": 1
+      },
+      "request": {
+        "length": 1,
+        "offset": 1,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "page-0-2",
+      "fixture": "seller_inventory_bins-page-0-2.json",
+      "sha256": "dd1b62998d07544bfeaccbd48ff01206124b79a2b5989d9b0bb08874dfa9f888",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "offset": 0,
+        "length": 2
+      },
+      "request": {
+        "length": 2,
+        "offset": 0,
+        "wid": "881001"
+      }
+    },
+    {
+      "label": "page-999999-1",
+      "fixture": "seller_inventory_bins-page-999999-1.json",
+      "sha256": "c1b463a2ea078ed7bb5757241ec3c5d19356fd245a3e753b0a538bb91553a710",
+      "arguments": {
+        "warehouse_ids": 881001,
+        "offset": 999999,
+        "length": 1
+      },
+      "request": {
+        "length": 1,
+        "offset": 999999,
+        "wid": "881001"
+      }
+    }
+  ]
+}
