@@ -2347,8 +2347,8 @@ class AdsAPI(BaseAPI):
     async def SpCampaignReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -2361,8 +2361,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -2561,8 +2561,8 @@ class AdsAPI(BaseAPI):
     async def SpPlacementReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -2575,8 +2575,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -2777,8 +2777,8 @@ class AdsAPI(BaseAPI):
     async def SpAdGroupReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -2791,8 +2791,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -2993,8 +2993,8 @@ class AdsAPI(BaseAPI):
     async def SpProductReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3007,8 +3007,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -3222,8 +3222,8 @@ class AdsAPI(BaseAPI):
     async def SpKeywordReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3236,8 +3236,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -3457,8 +3457,8 @@ class AdsAPI(BaseAPI):
     async def SpKeywordQueryReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3471,8 +3471,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -3575,8 +3575,8 @@ class AdsAPI(BaseAPI):
     async def SpTargetReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3589,8 +3589,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -3810,8 +3810,8 @@ class AdsAPI(BaseAPI):
     async def SpTargetQueryReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3824,8 +3824,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，按传入日期的年月日查询，建议提供完整YYYY-MM-DD。
-            sid (int): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID；与profile_id至少提供一项，使用profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；使用sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -3929,8 +3929,8 @@ class AdsAPI(BaseAPI):
     async def SbCampaignReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -3943,8 +3943,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -4153,8 +4153,8 @@ class AdsAPI(BaseAPI):
     async def SbPlacementReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -4167,8 +4167,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -4387,8 +4387,8 @@ class AdsAPI(BaseAPI):
     async def SbAdGroupReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -4401,8 +4401,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -4615,8 +4615,8 @@ class AdsAPI(BaseAPI):
     async def SbCreativeReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -4629,8 +4629,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -4740,8 +4740,8 @@ class AdsAPI(BaseAPI):
     async def SbKeywordReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -4754,8 +4754,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 10。
@@ -4864,8 +4864,8 @@ class AdsAPI(BaseAPI):
     async def SbKeywordQueryReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -4878,8 +4878,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；与 offset 二选一。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -5001,8 +5001,8 @@ class AdsAPI(BaseAPI):
     async def SbKeywordPlacementReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5015,8 +5015,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -5125,8 +5125,8 @@ class AdsAPI(BaseAPI):
     async def SbTargetReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5139,8 +5139,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 10。
@@ -5249,8 +5249,8 @@ class AdsAPI(BaseAPI):
     async def SbTargetQueryReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5263,8 +5263,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时显式传None。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id。按sid查询时可省略。
             next_token (str | None): 上一页返回的非空分页游标；与 offset 二选一。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -5496,8 +5496,8 @@ class AdsAPI(BaseAPI):
     async def SbAsinAttributionReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5510,8 +5510,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议提供完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供两个标识时按profile_id定位。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供两个标识时按profile_id定位。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -5731,8 +5731,8 @@ class AdsAPI(BaseAPI):
     async def SdCampaignReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5745,8 +5745,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -5949,8 +5949,8 @@ class AdsAPI(BaseAPI):
     async def SdAdGroupReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -5963,8 +5963,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -6171,8 +6171,8 @@ class AdsAPI(BaseAPI):
     async def SdProductReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -6185,8 +6185,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -6406,8 +6406,8 @@ class AdsAPI(BaseAPI):
     async def SdTargetReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -6420,8 +6420,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
@@ -6647,8 +6647,8 @@ class AdsAPI(BaseAPI):
     async def SdMatchedTargetReports(
         self,
         report_date: str | datetime.date | datetime.datetime,
-        sid: int,
-        profile_id: int,
+        sid: int | None = None,
+        profile_id: int | None = None,
         *,
         next_token: str | None = None,
         offset: int | None = None,
@@ -6661,8 +6661,8 @@ class AdsAPI(BaseAPI):
 
         Args:
             report_date (str | datetime.date | datetime.datetime): 报告日期，建议使用完整YYYY-MM-DD；按输入日期的年月日查询，不额外换算时区。
-            sid (int): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时显式传None。
-            profile_id (int): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时显式传None。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
+            sid (int | None): 领星店铺ID，与profile_id至少提供一项；按profile_id查询时可省略。
+            profile_id (int | None): 广告账号ID，来源为AdProfiles.profile_id；按sid查询时可省略。同时提供 sid 和 profile_id 时，以 profile_id 指定的广告账号为准。
             next_token (str | None): 上一页返回的非空分页游标；同时传入 offset 时按游标定位。
             offset (int | None): 按记录数计算的非负分页偏移量；不填时接口默认为 0。
             length (int | None): 非负页长；不填时接口默认为 15。
