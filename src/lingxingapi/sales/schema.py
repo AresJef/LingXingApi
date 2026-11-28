@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi import errors
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataRecords
-from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 
 # 销售 - Listing ----------------------------------------------------------------------------------------------------------------
@@ -200,7 +200,7 @@ class Listing(BaseModel):
     # 商品状态 (0: 停售, 1: 在售)
     status: int
     # 商品是否已删除 (0: 未删除, 1: 已删除) [原字段 'is_delete']
-    deleted: int = Field(validation_alias="is_delete")
+    is_deleted: int = Field(validation_alias="is_delete")
     # 商品创建时间 (时区时间) [原字段 'open_date_display']
     create_time: str = Field(validation_alias="open_date_display")
     # 商品开售日期 (如: "2023-06-23") [原字段 'on_sale_time']
@@ -659,15 +659,15 @@ class OrderDetailItem(BaseModel):
     # 卖家总代扣税费 [原字段 'tax_amount']
     withheld_tax_amt: FloatOrNone2Zero = Field(validation_alias="tax_amount")
     # 卖家总代扣税费是否为预估值 (0: 否, 1: 是) [原字段 'item_tax_amount_estimated']
-    withheld_tax_amt_estimated: int = Field(validation_alias="item_tax_amount_estimated")
+    is_withheld_tax_amt_estimated: int = Field(validation_alias="item_tax_amount_estimated")
     # 亚马逊FBA配送费用 [原字段 'fba_shipment_amount']
     fulfillment_fee: FloatOrNone2Zero = Field(validation_alias="fba_shipment_amount")
     # 亚马逊FBA配送费用是否为预估值 (0: 否, 1: 是) [原字段 'fba_shipment_amount_estimated']
-    fulfillment_fee_estimated: int = Field(validation_alias="fba_shipment_amount_estimated")
+    is_fulfillment_fee_estimated: int = Field(validation_alias="fba_shipment_amount_estimated")
     # 亚马逊销售佣金 [原字段 'commission_amount']
     referral_fee: FloatOrNone2Zero = Field(validation_alias="commission_amount")
     # 亚马逊销售佣金是否为预估值 (0: 否, 1: 是) [原字段 'commission_amount_estimated']
-    referral_fee_estimated: int = Field(validation_alias="commission_amount_estimated")
+    is_referral_fee_estimated: int = Field(validation_alias="commission_amount_estimated")
     # 亚马逊收取的其他费用 (如: Amazon Exlusives Program) [原字段 'other_amount']
     other_fee: FloatOrNone2Zero = Field(validation_alias="other_amount")  
     # 用户自定义推广费用名称 (如: 推广费) [原字段 'fee_name']
@@ -756,8 +756,11 @@ class OrderDetail(BaseModel):
     order_currency_icon: str = Field(validation_alias="icon")
     # 订单销售总金额 [原字段 'order_total_amount']
     order_sales_amt: FloatOrNone2Zero = Field(validation_alias="order_total_amount")
-    # 订单金额费用是否含税 (1: 含税, 2: 不含税) [原字段 'taxes_included']
-    order_tax_inclusive: int = Field(validation_alias="taxes_included")
+    is_order_tax_included: int = Field(
+        description="指定订单金额是否已含税：1 含税，2 不含税。仅适用于欧洲市场订单的商品价、买家运费、礼品包装费、配送折扣、商品促销折扣及货到付款服务费。 [原字段 'taxes_included']",
+        # - - - - - - - - - -
+        validation_alias="taxes_included",
+    )
     # 订单税务分类 [原字段 'tax_classifications']
     order_tax_class: str = Field(validation_alias="tax_classifications")
     # 订单配送服务级别 [原字段 'ship_service_level']
@@ -923,7 +926,7 @@ class AfterSalesOrder(BaseModel):
     # 订单退款总金额的货币符号 (如: "$" 或 "") [原字段 'total_refund_amount_currency_code']
     order_refund_currency_icon: str = Field(validation_alias="total_refund_amount_currency_code")
     # 订单退款成本 [原字段 'total_refund_cost_number']
-    order_refund_cost_amt: FloatOrNone2Zero = Field(validation_alias="total_refund_cost_number")
+    order_refund_cost: FloatOrNone2Zero = Field(validation_alias="total_refund_cost_number")
     # 订单退款成本的货币符号 (如: "$" 或 "") [原字段 'total_refund_cost_currency_code']
     roder_refund_cost_currency_icon: str = Field(validation_alias="total_refund_cost_currency_code")
     # 订购时间 (站点时间) [原字段 'purchase_time']
@@ -1148,16 +1151,10 @@ class McfOrderLogisticsPackage(BaseModel):
     # 包裹预计到货时间 (站点时间) [原字段 'estimated_arrival_datetime']
     estimated_arrival_time: str = Field(validation_alias="estimated_arrival_datetime")
     # 包裹追踪事件列表
-    tracking_events: list[McfOrderLogisticsTrackingEvent]
+    tracking_events: ListOrNone2Empty[McfOrderLogisticsTrackingEvent]
     # 包裹内的商品列表 [原字段 'shipItems']
     package_items: list[McfOrderLogisticsPackageItem] = Field(validation_alias="shipItems")
     # fmt: on
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("tracking_events", mode="before")
-    @classmethod
-    def _validate_tracking_events(cls, v) -> list | Any:
-        return [] if v is None else v
 
 
 class McfOrderLogisticsShipment(BaseModel):
@@ -1684,7 +1681,7 @@ class PromotionActivity(BaseModel):
     # 促销活动排除商品
     exclude_product: str
     # 促销活动是否限制兑换量 (0: 否, 1: 是) [原字段 'exchange_limit']
-    limited: int = Field(validation_alias="exchange_limit")
+    is_redemption_limited: int = Field(validation_alias="exchange_limit")
     # 货币符号
     currency_icon: str
     # 促销活动期间的商品销售数量 [原字段 'sales_volume']
@@ -1760,9 +1757,9 @@ class PromotionOnListingDetail(BaseModel):
     # 促销类型文本 [原字段 'category_text']
     promotion_type_text: str = Field(validation_alias="category_text")
     # 促销子类型 (0: 未定义类型, 3: 买一赠一, 4: 购买折扣, 5: 一口价, 8: 社媒促销) [原字段 'promotion_type']
-    promotion_sub_type: int = Field(validation_alias="promotion_type")
-    # 促销子类型文本 [原字段 'promotion_type_text']
-    promotion_sub_type_text: str = Field(validation_alias="promotion_type_text")
+    promotion_subtype: int = Field(validation_alias="promotion_type")
+    # 促销子类型描述 [原字段 'promotion_type_text']
+    promotion_subtype_desc: str = Field(validation_alias="promotion_type_text")
     # 折扣金额/折扣价格 [原字段 'discount_price']
     discount_amt: FloatOrNone2Zero = Field(validation_alias="discount_price")
     # 折扣百分比/售价百分比 [原字段 'discount_rate']
