@@ -7,7 +7,7 @@ from rstimes import parse_str as _parse_str
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 from lingxingapi import utils
 from lingxingapi.base.schema import ResponseV1, ResponseV1TraceId, FlattenDataRecords
-from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import ResponseMessage, IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
 
 
 # 用户自定义费用管理 --------------------------------------------------------------------------------------------------------------
@@ -46,11 +46,11 @@ class UserFeeType(BaseModel):
 class UserFeeTypes(ResponseV1):
     """用户自定义费用类型列表"""
 
-    message: Optional[StrOrNone2Blank] = Field(
+    message: ResponseMessage = Field(
         description="提示信息，兼容msg；同时提供时优先使用message，None沿用默认成功提示",
         examples=["操作成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[UserFeeType] = Field(
@@ -1698,11 +1698,11 @@ class ShipmentSettlement(BaseModel):
 class ShipmentSettlements(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊发货与结算差异列表"""
 
-    message: Optional[StrOrNone2Blank] = Field(
+    message: ResponseMessage = Field(
         description="提示信息，兼容msg；同时提供时优先使用message，None沿用默认成功提示",
         examples=["操作成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[ShipmentSettlement] = Field(
@@ -2056,11 +2056,11 @@ class LedgerDetailItem(BaseModel):
 class LedgerDetail(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存明细台账列表"""
 
-    message: Optional[StrOrNone2Blank] = Field(
+    message: ResponseMessage = Field(
         description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
         examples=["操作成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[LedgerDetailItem] = Field(
@@ -2277,11 +2277,11 @@ class LedgerSummaryItem(BaseModel):
 class LedgerSummary(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存汇总台账列表"""
 
-    message: Optional[StrOrNone2Blank] = Field(
+    message: ResponseMessage = Field(
         description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
         examples=["操作成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[LedgerSummaryItem] = Field(
@@ -2538,11 +2538,11 @@ class LedgerValuationItem(BaseModel):
 class LedgerValuation(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存价值台账列表。"""
 
-    message: Optional[StrOrNone2Blank] = Field(
+    message: ResponseMessage = Field(
         description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
         examples=["操作成功"],
         # - - - - - - - - - -
-        default=None,
+        default="success",
         validation_alias=AliasChoices("message", "msg"),
     )
     data: list[LedgerValuationItem] = Field(
@@ -2940,19 +2940,19 @@ class CustomOtherFee(BaseModel):
         description="领星自定义其他费用的类型 ID。",
         examples=[1170],
         # - - - - - - - - - -
-        validation_alias=AliasChoices("otherFeeTypeId", "fee_id"),
+        validation_alias="otherFeeTypeId",
     )
     fee_name: str = Field(
         description="领星配置的自定义其他费用名称。",
         examples=["测试费7+8"],
         # - - - - - - - - - -
-        validation_alias=AliasChoices("otherFeeName", "fee_name"),
+        validation_alias="otherFeeName",
     )
     fee_amt: float = Field(
         description="分摊到本条利润报表记录的自定义其他费用金额，保留接口返回的正负号。",
         examples=[-8.01],
         # - - - - - - - - - -
-        validation_alias=AliasChoices("feeAllocation", "fee_amt"),
+        validation_alias="feeAllocation",
     )
 
 
