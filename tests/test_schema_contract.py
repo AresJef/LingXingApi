@@ -219,7 +219,7 @@ def test_serialized_sdk_counts_cannot_change_value_or_type(
 def test_creator_response_fields_keep_upstream_names_and_value_types() -> None:
     from lingxingapi.product.schema import ProductCode, SpuProduct, SpuProductDetail
     from lingxingapi.sales.schema import ListingGlobalTag
-    from lingxingapi.tools.schema import MoniterKeyword
+    from lingxingapi.tools.schema import MonitorKeyword
 
     fields = (
         (SpuProduct, "creator_id", "create_uid", "create_user_id"),
@@ -227,7 +227,7 @@ def test_creator_response_fields_keep_upstream_names_and_value_types() -> None:
         (SpuProductDetail, "creator_name", "create_user", "product_creator_name"),
         (ProductCode, "creator_id", "created_user_id", "create_user_id"),
         (ListingGlobalTag, "creator_name", "create_by_name", "created_by"),
-        (MoniterKeyword, "creator_name", "creator", "monitor_creator_name"),
+        (MonitorKeyword, "monitor_creator_name", "creator", "creator_name"),
     )
     for model, output_key, wire_key, old_key in fields:
         assert model.model_fields[output_key].validation_alias == wire_key

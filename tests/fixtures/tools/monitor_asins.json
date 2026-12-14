@@ -1,0 +1,93 @@
+{
+  "endpoint": "tools.MonitorAsins",
+  "source": "local_raw",
+  "arguments": {
+    "search_value": "TESTASIN01",
+    "offset": 0,
+    "length": 200
+  },
+  "request": {
+    "length": 200,
+    "offset": 0,
+    "search_field": "asin",
+    "search_value": "TESTASIN01"
+  },
+  "example_index": 0,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "123B44C1-ECBC-251A-D3F9-E0D49B2DEC85",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "mid": 5,
+        "title": "示例竞品01",
+        "asin": "TESTASIN01",
+        "asin_url": "https://www.amazon.de/dp/TESTASIN01",
+        "price": "29.96",
+        "list_price": "35.99",
+        "currency": "€",
+        "level_name": "A",
+        "category_list": [],
+        "rating": "0",
+        "star": "4.2",
+        "review_num": "1451",
+        "big_category_rank": "368",
+        "big_category": "Computer & Zubehör",
+        "init_big_category_rank": 355,
+        "small_ranks": [
+          {
+            "small_rank": 35,
+            "init_small_rank": 44,
+            "small_category_text": "Tintenpatronen für Tintenstrahldrucker"
+          }
+        ],
+        "monitor_status": 1,
+        "creator_uid": "80000001",
+        "monitor_uids": [
+          "80000001"
+        ],
+        "creator": "示例员工01",
+        "last_update_event": [
+          "Buybox价格"
+        ],
+        "search_term": "",
+        "main_image": "https://example.com/images/monitor-asin-00.jpg",
+        "thumbnail": [
+          "https://example.com/images/monitor-asin-01.jpg",
+          "https://example.com/images/monitor-asin-02.jpg",
+          "https://example.com/images/monitor-asin-03.jpg",
+          "https://example.com/images/monitor-asin-04.jpg",
+          "https://example.com/images/monitor-asin-05.jpg",
+          "https://example.com/images/monitor-asin-06.jpg",
+          "https://example.com/images/monitor-asin-07.jpg"
+        ],
+        "bought_num": "2000",
+        "featurebullets": [
+          "示例商品要点01",
+          "示例商品要点02",
+          "示例商品要点03",
+          "示例商品要点04",
+          "示例商品要点05"
+        ],
+        "item_weight": "",
+        "product_dimensions": "",
+        "init_fba_seller_num": 0,
+        "fba_seller_num": 1,
+        "init_fbm_seller_num": 0,
+        "fbm_seller_num": 0,
+        "init_buybox_price": "32.99",
+        "buybox_price": "29.96",
+        "buybox_currency": "€",
+        "buybox_usd_price": "33.38",
+        "avg_currency": "$",
+        "avg_price": "0.00",
+        "listing_adjustment_enum": 8,
+        "children": [],
+        "parent": null
+      }
+    ],
+    "total": 1
+  }
+}

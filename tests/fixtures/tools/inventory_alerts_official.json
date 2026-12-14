@@ -1,0 +1,42 @@
+{
+  "endpoint": "tools.InventoryAlerts",
+  "source": "lingxing_official_example_adapted_offline",
+  "source_url": "https://apidoc.lingxing.com/new/api-docs/Tools/warningMessageInventoryList/",
+  "arguments": {
+    "start_date": "2026-11-04",
+    "end_date": "2026-12-03",
+    "status": 1
+  },
+  "request": {
+    "start_date": "2026-11-04",
+    "end_date": "2026-12-03",
+    "show_status": 1
+  },
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "example-request-id",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "message_id": "906377395097195176",
+        "model_id": 4,
+        "model_name": "本地库存预警",
+        "monitor_type_str": "可用库存+待检量",
+        "monitor_time": "2023-11-13",
+        "product_type": 3,
+        "product_type_str": "SKU+仓库+店铺+FNSKU",
+        "notify_time": "2023-11-13 09:45:29",
+        "notify_way_str": "站内消息",
+        "receive_uid": "1",
+        "receiver": "示例接收人",
+        "handle_status": 0,
+        "handle_status_str": "待处理",
+        "read_status": 0,
+        "read_status_str": "未读"
+      }
+    ],
+    "total": 1
+  }
+}

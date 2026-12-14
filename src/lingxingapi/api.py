@@ -568,6 +568,8 @@ class API(BaseAPI):
         * 工具
             - MonitorKeywords: [关键词列表](https://apidoc.lingxing.com/new/api-docs/Tools/GetKeywordList/)
             - MonitorAsins: [查询竞品监控列表](https://apidoc.lingxing.com/new/api-docs/Tools/CompetitiveMonitorList/)
+            - ProductAlerts: [查询预警消息列表 - 商品](https://apidoc.lingxing.com/new/api-docs/Tools/warningMessageGoodsList/)
+            - InventoryAlerts: [查询预警消息列表 - 库存](https://apidoc.lingxing.com/new/api-docs/Tools/warningMessageInventoryList/)
         """
         return self._tools
 

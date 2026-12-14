@@ -1,0 +1,58 @@
+{
+  "endpoint": "tools.ProductAlerts",
+  "source": "lingxing_official_example_adapted_offline",
+  "source_url": "https://apidoc.lingxing.com/new/api-docs/Tools/warningMessageGoodsList/",
+  "arguments": {
+    "start_date": "2026-09-05",
+    "end_date": "2026-12-03",
+    "status": 1
+  },
+  "request": {
+    "start_date": "2026-09-05",
+    "end_date": "2026-12-03",
+    "show_status": 1
+  },
+  "response": {
+    "code": 0,
+    "message": "success",
+    "error_details": [],
+    "request_id": "example-request-id",
+    "response_time": "2001-05-07 05:14:42",
+    "data": [
+      {
+        "message_id": "906327600703779312",
+        "model_id": "1",
+        "model_name": "Listing 调价",
+        "rule_id": "906204786149642240",
+        "rule_name": "示例调价规则",
+        "metric": "monitor_listing_price",
+        "monitor_time": null,
+        "asin": "B09MT9BKGH",
+        "title": "示例商品",
+        "country": "美国",
+        "asin_url": "https://example.com/dp/B09MT9BKGH",
+        "image_url": "https://example.com/images/product.jpg",
+        "sku_list": [
+          {
+            "local_sku": "HO",
+            "local_name": "示例本地商品"
+          }
+        ],
+        "notify_time": "2023-06-25 16:50:41",
+        "notify_way_str": "站内消息,强提醒",
+        "receive_uid": "1",
+        "receiver": "示例接收人",
+        "handle_status": "0",
+        "handle_status_str": "待处理",
+        "read_status": "0",
+        "read_status_str": "未读",
+        "msku_list": [
+          {
+            "": "Pink_Head_Rope_1"
+          }
+        ]
+      }
+    ],
+    "total": 1
+  }
+}
