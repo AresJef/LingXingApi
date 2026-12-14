@@ -435,7 +435,7 @@ def _yaml_pair(line: str) -> tuple[str, str]:
 
 
 def _yaml_mapping(text: str) -> dict[str, object]:
-    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", text):
+    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f]", text):
         raise ValueError
     lines: list[str] = text.splitlines()
     index: int = 0
@@ -464,20 +464,28 @@ def _yaml_mapping(text: str) -> dict[str, object]:
 
         values: list[str] = []
         width: int | None = None
+        max_leading_spaces: int = 0
         while index < len(lines):
             part: str = lines[index]
             if part.lstrip(" ").startswith("\t"):
                 raise ValueError
+            spaces: int = len(part) - len(part.lstrip(" "))
             if part.strip():
-                spaces: int = len(part) - len(part.lstrip(" "))
                 if spaces <= indent:
                     break
                 if width is None:
+                    if spaces < max_leading_spaces:
+                        raise ValueError
                     width = spaces
                 if spaces < width:
                     raise ValueError
+            elif width is None:
+                max_leading_spaces = max(max_leading_spaces, spaces)
             values.append(part[width:] if width else "")
             index += 1
+        # Without content, the implicit indentation is one beyond the parent.
+        if width is None and max_leading_spaces > indent + 1:
+            raise ValueError
         separator: str = " " if raw.startswith(">") else "\n"
         return separator.join(values).rstrip("\n") + ("" if raw.endswith("-") else "\n")
 
@@ -592,7 +600,8 @@ def _governance(name: str, text: str) -> list[str]:
             ):
                 return [f"{name}: invalid setup or sharedDirectories"]
         else:
-            lines = text.splitlines()
+            # splitlines() would erase forbidden controls before YAML validation.
+            lines = re.split(r"\r\n|[\r\n\x85\u2028\u2029]", text)
             if lines[0] != "---":
                 raise ValueError
             meta = _yaml_mapping("\n".join(lines[1 : lines.index("---", 1)]))

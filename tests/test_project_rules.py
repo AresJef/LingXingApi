@@ -1304,6 +1304,64 @@ def test_private_shared_directories(tmp_path: Path, mount: str) -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    "codepoint",
+    [*range(9), 11, 12, *range(14, 32), *range(127, 133), *range(134, 160)],
+)
+def test_yaml_rejects_raw_controls(codepoint: int) -> None:
+    control: str = chr(codepoint)
+    config: str = (
+        "scripts:\n  setup: bash scripts/orca_setup.sh\n"
+        "setupAgentStartupPolicy: wait-for-setup\ndefaultTabs:\n"
+    )
+    for item in ("title: Agent", "command: |\n      echo hi"):
+        assert hygiene._governance("orca.yaml", f"{config}  - {item}{control}\n") == [
+            "orca.yaml: invalid YAML or required fields"
+        ]
+    skill: str = ".agents/skills/demo/SKILL.md"
+    meta: str = f"---\nname: demo\ndescription: 说明{control}\n---\n"
+    assert hygiene._governance(skill, meta) == [f"{skill}: invalid YAML or required fields"]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r", "\r\n", "\x85"])
+def test_yaml_accepts_unicode_and_line_breaks(newline: str) -> None:
+    config: str = (
+        "scripts:\n  setup: bash scripts/orca_setup.sh\n"
+        "setupAgentStartupPolicy: wait-for-setup\ndefaultTabs:\n"
+        "  - title: 中文\n    command: |\n      echo 你好\n"
+    )
+    meta: str = "---\nname: demo\ndescription: 中文\n---\n"
+    assert hygiene._governance("orca.yaml", config.replace("\n", newline)) == []
+    assert hygiene._governance(".agents/skills/demo/SKILL.md", meta.replace("\n", newline)) == []
+
+
+@pytest.mark.parametrize("style", ["|", "|-", ">", ">-"])
+def test_yaml_leading_blank_indentation(style: str) -> None:
+    header: str = (
+        "scripts:\n  setup: bash scripts/orca_setup.sh\n"
+        "setupAgentStartupPolicy: wait-for-setup\ndefaultTabs:\n"
+        f"  - title: Agent\n    command: {style}\n"
+    )
+    body: str = "      echo hi\n    steps:\n      - sharedDirectories: [cache]\n"
+    for leading in ("        \n", "  \n        \n    \n"):
+        assert hygiene._governance("orca.yaml", header + leading + body) == [
+            "orca.yaml: invalid YAML or required fields"
+        ]
+    for leading in ("\n", "      \n", "  \n      \n\n"):
+        config: str = header + leading + body
+        assert hygiene._governance("orca.yaml", config) == []
+        assert hygiene._governance("orca.yaml", config.replace("[cache]", "[tools]")) == [
+            "orca.yaml: invalid setup or sharedDirectories"
+        ]
+    assert hygiene._governance("orca.yaml", header + "        \n") == [
+        "orca.yaml: invalid YAML or required fields"
+    ]
+    assert hygiene._governance("orca.yaml", header + "     \n") == []
+    skill: str = ".agents/skills/demo/SKILL.md"
+    meta: str = f"---\nname: demo\ndescription: {style}\n \n---\n"
+    assert hygiene._governance(skill, meta) == [f"{skill}: invalid YAML or required fields"]
+
+
 @pytest.mark.parametrize("style", ["|", ">", "|-", ">-"])
 def test_orca_sequence_mappings(tmp_path: Path, style: str) -> None:
     governance(tmp_path)
