@@ -7,15 +7,13 @@ jobs:
   build:
     name: Build wheels and dists
     runs-on: ubuntu-latest
-    env:
-      CIBW_SKIP: "cp27-* cp34-* pp27-* cp35-*"
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: true
       - name: Install Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Build Tools
