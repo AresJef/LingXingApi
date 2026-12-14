@@ -2,13 +2,29 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+import hashlib
+import importlib.util
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
 import textwrap
+import zipfile
+from pathlib import Path
 
 import pytest
+from support import hygiene_checks as hygiene
+from support import source_checks as rules
 
 ROOT = Path(__file__).resolve().parents[1]
-from support import source_checks as rules
+spec = importlib.util.spec_from_file_location(
+    "check_project_rules", ROOT / "scripts/check_project_rules.py"
+)
+assert spec is not None and spec.loader is not None
+rules_cli = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rules_cli)
 
 MODEL = '''
 class Row(BaseModel):
@@ -59,9 +75,19 @@ Examples:
 """
 
 
-@pytest.mark.parametrize("decorator", ("field_validator('value')", "model_validator(mode='before')", "validator('value')", "root_validator(pre=True)"))
+@pytest.mark.parametrize(
+    "decorator",
+    (
+        "field_validator('value')",
+        "model_validator(mode='before')",
+        "validator('value')",
+        "root_validator(pre=True)",
+    ),
+)
 @pytest.mark.parametrize("kind", ("direct", "alias", "module"))
-def test_validator_cls_annotations_are_rejected_for_all_pydantic_decorators(decorator, kind):
+def test_validator_cls_annotations_are_rejected_for_all_pydantic_decorators(
+    decorator: str, kind: str
+) -> None:
     name = decorator.split("(", 1)[0]
     if kind == "direct":
         imports = f"from pydantic import {name}\n"
@@ -71,19 +97,32 @@ def test_validator_cls_annotations_are_rejected_for_all_pydantic_decorators(deco
     else:
         imports = "import pydantic as pd\n"
         decorator = "pd." + decorator
-    source = imports + f"class Model:\n    @{decorator}\n    @classmethod\n    def check(\n        cls: type[Model],\n        value: object,\n    ) -> object:\n        return value\n"
+    source = (
+        imports
+        + f"class Model:\n    @{decorator}\n    @classmethod\n    def check(\n        cls: type[Model],\n        value: object,\n    ) -> object:\n        return value\n"
+    )
     assert any("VALIDATOR_CLS" in issue for issue in rules.validator_cls_issues(source))
     assert rules.validator_cls_issues(source.replace("cls: type[Model]", "cls")) == []
 
 
-@pytest.mark.parametrize("imports,decorator", (("from pydantic.v1 import root_validator as rv", "rv(pre=True)"), ("import pydantic.v1 as pv", "pv.validator('value')"), ("import pydantic.v1", "pydantic.v1.root_validator(pre=True)"), ("from pydantic import v1 as legacy", "legacy.validator('value')")))
-def test_legacy_pydantic_imports_and_posonly_cls_are_checked(imports, decorator):
+@pytest.mark.parametrize(
+    "imports,decorator",
+    (
+        ("from pydantic.v1 import root_validator as rv", "rv(pre=True)"),
+        ("import pydantic.v1 as pv", "pv.validator('value')"),
+        ("import pydantic.v1", "pydantic.v1.root_validator(pre=True)"),
+        ("from pydantic import v1 as legacy", "legacy.validator('value')"),
+    ),
+)
+def test_legacy_pydantic_imports_and_posonly_cls_are_checked(
+    imports: str, decorator: str
+) -> None:
     source = f"{imports}\nclass Model:\n    @classmethod\n    @{decorator}\n    def check(cls: type[Model], /, value: object) -> object:\n        return value\n"
     assert any("VALIDATOR_CLS" in issue for issue in rules.validator_cls_issues(source))
 
 
-def test_self_ordinary_classmethods_and_non_pydantic_decorators_are_untouched():
-    source = textwrap.dedent('''
+def test_self_ordinary_classmethods_and_non_pydantic_decorators_are_untouched() -> None:
+    source = textwrap.dedent("""
         from pydantic import model_validator
         from another_library import field_validator
         class Model:
@@ -96,37 +135,95 @@ def test_self_ordinary_classmethods_and_non_pydantic_decorators_are_untouched():
             @field_validator("value")
             def custom(cls: type[Model], value: object) -> object:
                 return value
-    ''')
+    """)
     assert rules.validator_cls_issues(source) == []
 
 
-def test_cls_scan_covers_nested_schema_parameter_files_without_api_registration(tmp_path):
-    files = [tmp_path / "src/lingxingapi" / module / child for module in ("ads", "basic", "fba") for child in ("sub/schema.py", "sub/parameters/models.py")]
+def test_cls_scan_covers_nested_schema_parameter_files_without_api_registration(
+    tmp_path: Path,
+) -> None:
+    files = [
+        tmp_path / "src/lingxingapi" / module / child
+        for module in ("ads", "basic", "fba")
+        for child in ("sub/schema.py", "sub/parameters/models.py")
+    ]
     for path in files:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("from pydantic import field_validator\nclass Model:\n    @field_validator('value')\n    def check(cls: type[Model], value: object) -> object: return value\n")
+        path.write_text(
+            "from pydantic import field_validator\nclass Model:\n    @field_validator('value')\n    def check(cls: type[Model], value: object) -> object: return value\n"
+        )
     assert rules.validator_sources(tmp_path) == sorted(files)
-    assert all(rules.validator_cls_issues(path.read_text()) for path in rules.validator_sources(tmp_path))
+    assert all(
+        rules.validator_cls_issues(path.read_text())
+        for path in rules.validator_sources(tmp_path)
+    )
 
 
-def example_source(value):
-    doc = "Existing call.\n\n.. code-block:: python\n\n    result = await client.Rows()\n\n.. code-block:: python\n\n    " + repr(value).replace("Ellipsis", "...")
+def example_source(value: object) -> str:
+    doc = (
+        "Existing call.\n\n.. code-block:: python\n\n    result = await client.Rows()\n\n.. code-block:: python\n\n    "
+        + repr(value).replace("Ellipsis", "...")
+    )
     return "def Rows():\n    " + repr(doc) + "\n"
 
 
-def test_gap_restore_accepts_only_empty_or_missing_values_and_single_first_representatives():
-    before = {"data": [{"items": [], "text": "", "nullable": None, "zero": 0, "flag": False}, {"second": "omitted display"}], "count": 2}
-    after = {"data": [{"items": [{"value": "historical"}], "text": "historical", "nullable": "historical", "zero": 0, "flag": False, "missing": "historical"}], "count": 2}
+def test_gap_restore_accepts_only_empty_or_missing_values_and_single_first_representatives() -> (
+    None
+):
+    before = {
+        "data": [
+            {"items": [], "text": "", "nullable": None, "zero": 0, "flag": False},
+            {"second": "omitted display"},
+        ],
+        "count": 2,
+    }
+    after = {
+        "data": [
+            {
+                "items": [{"value": "historical"}],
+                "text": "historical",
+                "nullable": "historical",
+                "zero": 0,
+                "flag": False,
+                "missing": "historical",
+            }
+        ],
+        "count": 2,
+    }
     assert rules.example_gap_issues(example_source(before), example_source(after)) == []
-    assert rules.example_gap_issues(example_source({"data": ["A", Ellipsis]}), example_source({"data": ["A"]})) == []
+    assert (
+        rules.example_gap_issues(
+            example_source({"data": ["A", Ellipsis]}), example_source({"data": ["A"]})
+        )
+        == []
+    )
 
 
-@pytest.mark.parametrize("before,after", (({"v": 0}, {"v": False}), ({"v": False}, {"v": 0}), ({"v": "current"}, {"v": "historical"}), ({"data": [{"v": "current"}]}, {"data": [{"v": "historical"}]}), ({"v": ""}, {}), ({"data": ["A"]}, {"data": []}), ({"data": ["A"]}, {"data": ["A", "B"]}), ({"v": '{"items":[]}'}, {"v": '{"items":[1]}'})))
-def test_gap_restore_rejects_overwriting_nonempty_values_or_dropping_keys(before, after):
-    assert any("EXAMPLE_GAP" in issue for issue in rules.example_gap_issues(example_source(before), example_source(after)))
+@pytest.mark.parametrize(
+    "before,after",
+    (
+        ({"v": 0}, {"v": False}),
+        ({"v": False}, {"v": 0}),
+        ({"v": "current"}, {"v": "historical"}),
+        ({"data": [{"v": "current"}]}, {"data": [{"v": "historical"}]}),
+        ({"v": ""}, {}),
+        ({"data": ["A"]}, {"data": []}),
+        ({"data": ["A"]}, {"data": ["A", "B"]}),
+        ({"v": '{"items":[]}'}, {"v": '{"items":[1]}'}),
+    ),
+)
+def test_gap_restore_rejects_overwriting_nonempty_values_or_dropping_keys(
+    before: object, after: object
+) -> None:
+    assert any(
+        "EXAMPLE_GAP" in issue
+        for issue in rules.example_gap_issues(
+            example_source(before), example_source(after)
+        )
+    )
 
 
-def test_valid_field_layout_and_short_simple_example_are_accepted():
+def test_valid_field_layout_and_short_simple_example_are_accepted() -> None:
     assert rules.model_source_issues(MODEL) == []
     assert (
         rules.model_source_issues(
@@ -191,11 +288,11 @@ def test_valid_field_layout_and_short_simple_example_are_accepted():
         ),
     ],
 )
-def test_field_violations_are_rejected(change, code):
+def test_field_violations_are_rejected(change: str, code: str) -> None:
     assert any(code in issue for issue in rules.model_source_issues(change(MODEL)))
 
 
-def test_source_scope_ignores_unconnected_class_but_not_connected_parent():
+def test_source_scope_ignores_unconnected_class_but_not_connected_parent() -> None:
     invalid = MODEL.replace("class Row", "class Legacy").replace(
         "        # - - - - - - - - - -\n", ""
     )
@@ -206,14 +303,16 @@ def test_source_scope_ignores_unconnected_class_but_not_connected_parent():
 @pytest.mark.parametrize(
     "control", ["# fmt: off", "# fmt: off  # legacy region", "#fmt:off"]
 )
-def test_formatter_control_cannot_be_hidden_before_the_selected_class(control):
+def test_formatter_control_cannot_be_hidden_before_the_selected_class(
+    control: str,
+) -> None:
     assert any(
         "FMT_CONTROL" in issue
         for issue in rules.model_source_issues(control + "\n" + MODEL, {"Row"})
     )
 
 
-def test_formatter_tokens_inside_string_values_are_not_control_comments():
+def test_formatter_tokens_inside_string_values_are_not_control_comments() -> None:
     assert (
         rules.model_source_issues(
             MODEL.replace('examples=["example"]', 'examples=["# fmt: off"]')
@@ -232,7 +331,9 @@ def test_formatter_tokens_inside_string_values_are_not_control_comments():
         ['{"ids":[1,2],"values":["a","b"]}'],
     ],
 )
-def test_field_examples_accept_single_elements_at_every_depth_and_empty_lists(value):
+def test_field_examples_accept_single_elements_at_every_depth_and_empty_lists(
+    value: object,
+) -> None:
     source = MODEL.replace('examples=["example"]', f"examples={value!r}")
     assert rules.model_source_issues(source) == []
 
@@ -246,26 +347,30 @@ def test_field_examples_accept_single_elements_at_every_depth_and_empty_lists(va
         [{"first": [], "second": [[[], []]]}],
     ],
 )
-def test_field_examples_reject_multiple_elements_at_any_list_depth(value):
+def test_field_examples_reject_multiple_elements_at_any_list_depth(
+    value: object,
+) -> None:
     source = MODEL.replace('examples=["example"]', f"examples={value!r}")
     assert any("FIELD_EXAMPLES" in issue for issue in rules.model_source_issues(source))
 
 
-def test_no_config_field_does_not_keep_an_unused_separator():
+def test_no_config_field_does_not_keep_an_unused_separator() -> None:
     source = MODEL.replace('        validation_alias="wire",\n', "")
     assert any(
         "FIELD_SEPARATOR" in issue for issue in rules.model_source_issues(source)
     )
 
 
-def test_formatter_controls_for_unconnected_following_class_do_not_belong_to_completed_class():
+def test_formatter_controls_for_unconnected_following_class_do_not_belong_to_completed_class() -> (
+    None
+):
     source = (
         MODEL + '\n# fmt: off\nclass Legacy:\n    value: str = "untouched"\n# fmt: on\n'
     )
     assert rules.model_source_issues(source, {"Row"}) == []
 
 
-def test_class_variables_and_private_attributes_are_not_model_fields():
+def test_class_variables_and_private_attributes_are_not_model_fields() -> None:
     source = "from typing import ClassVar as Shared\n" + MODEL.replace(
         "    value:",
         "    cache: Shared[str] = 'unchanged'\n    _private: list[str] = []\n    value:",
@@ -274,7 +379,7 @@ def test_class_variables_and_private_attributes_are_not_model_fields():
 
 
 @pytest.mark.parametrize("name", ["sdk_doc", "unit", "source_declaration", "ordinal"])
-def test_unapproved_extra_documentation_metadata_is_rejected(name):
+def test_unapproved_extra_documentation_metadata_is_rejected(name: str) -> None:
     source = MODEL.replace(
         '        validation_alias="wire",',
         f'        validation_alias="wire",\n        {name}="extra",',
@@ -285,11 +390,11 @@ def test_unapproved_extra_documentation_metadata_is_rejected(name):
     )
 
 
-def test_valid_doc_layout_empty_lists_and_short_simple_lists_are_accepted():
+def test_valid_doc_layout_empty_lists_and_short_simple_lists_are_accepted() -> None:
     assert rules.docstring_issues(DOC) == []
 
 
-def test_existing_trailing_ellipsis_is_a_marker_not_a_second_representative():
+def test_existing_trailing_ellipsis_is_a_marker_not_a_second_representative() -> None:
     assert (
         rules.docstring_issues(DOC.replace('"types": ["A"]', '"types": ["A", ...]'))
         == []
@@ -332,22 +437,22 @@ def test_existing_trailing_ellipsis_is_a_marker_not_a_second_representative():
         (lambda s: s.replace("        result =", "    result ="), "DOC_BLOCK_INDENT"),
     ],
 )
-def test_documentation_violations_are_rejected(change, code):
+def test_documentation_violations_are_rejected(change: str, code: str) -> None:
     assert any(code in issue for issue in rules.docstring_issues(change(DOC)))
 
 
-def test_methods_without_business_parameters_do_not_need_args():
+def test_methods_without_business_parameters_do_not_need_args() -> None:
     doc = DOC.replace("Args:\n    sid (int): 店铺ID。\n\n", "")
     assert rules.docstring_issues(doc, has_parameters=False) == []
     assert any("DOC_SECTIONS" in issue for issue in rules.docstring_issues(doc))
 
 
-def test_structure_scan_does_not_invent_nonempty_values_from_a_shared_model():
-    from pydantic import BaseModel, Field
+def test_structure_scan_does_not_invent_nonempty_values_from_a_shared_model() -> None:
     from documentation_contract import (
         validate_output_structure,
         validate_public_example,
     )
+    from pydantic import BaseModel, Field
 
     class Row(BaseModel):
         value: str = Field(examples=["a different endpoint has this value"])
@@ -360,9 +465,11 @@ def test_structure_scan_does_not_invent_nonempty_values_from_a_shared_model():
 @pytest.mark.parametrize(
     "shown", [{"wire": "x"}, {"value": 1}, {"value": "x", "extra": 1}, {}]
 )
-def test_static_structure_still_rejects_wrong_public_fields_and_types(shown):
-    from pydantic import BaseModel, Field
+def test_static_structure_still_rejects_wrong_public_fields_and_types(
+    shown: object,
+) -> None:
     from documentation_contract import validate_output_structure
+    from pydantic import BaseModel, Field
 
     class Row(BaseModel):
         value: str = Field(validation_alias="wire")
@@ -372,16 +479,1122 @@ def test_static_structure_still_rejects_wrong_public_fields_and_types(shown):
 
 
 def test_sd_campaign_bidding_no_example_exception_is_exactly_scoped() -> None:
-    source = '''class SdCampaign(BaseModel):
+    source = """class SdCampaign(BaseModel):
     bidding: StrOrNone2Blank = Field(
         description="SD 广告活动的竞价配置（JSON 字符串）",
         # - - - - - - - - - -
         default="",
     )
-'''
+"""
     path = "src/lingxingapi/ads/schema.py"
     assert not rules.model_source_issues(source, source_path=path)
     assert rules.model_source_issues(source, source_path="src/lingxingapi/ads/param.py")
-    assert rules.model_source_issues(source.replace("SdCampaign", "SbCampaign"), source_path=path)
-    assert rules.model_source_issues(source.replace('default=""', 'default="x"'), source_path=path)
-    assert rules.model_source_issues(source.replace("        # -", '        examples=[""],\n        # -'), source_path=path)
+    assert rules.model_source_issues(
+        source.replace("SdCampaign", "SbCampaign"), source_path=path
+    )
+    assert rules.model_source_issues(
+        source.replace('default=""', 'default="x"'), source_path=path
+    )
+    assert rules.model_source_issues(
+        source.replace("        # -", '        examples=[""],\n        # -'),
+        source_path=path,
+    )
+
+
+def test_project_gate_rejects_cls_annotation_on_an_unregistered_ads_validator(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    path = ROOT / "src/lingxingapi/ads/param.py"
+    original = Path.read_text
+    extra = "\nclass Unregistered:\n    @field_validator('value')\n    def check(cls: type[Unregistered], value: object) -> object: return value\n"
+    monkeypatch.setattr(
+        Path,
+        "read_text",
+        lambda selected, *args, **kwargs: (
+            original(selected, *args, **kwargs) + extra
+            if selected == path
+            else original(selected, *args, **kwargs)
+        ),
+    )
+    assert any(
+        "ads/param.py" in issue and "VALIDATOR_CLS" in issue
+        for issue in rules_cli.scan_project(ROOT)["issues"]
+    )
+
+
+def test_gap_restore_rejects_call_or_prose_changes_and_requires_a_baseline() -> None:
+    before = example_source({"v": ""})
+    assert rules_cli.example_gap_issues(
+        before, example_source({"v": "filled"}).replace("Existing call", "Changed call")
+    )
+    assert any(
+        "空缺回补" in issue
+        for issue in rules_cli.scan_project(ROOT, example_gaps_only=True)["issues"]
+    )
+
+
+def test_gap_comparison_is_opt_in_and_implies_documentation_only(
+    tmp_path: Path,
+) -> None:
+    before = tmp_path / "before"
+    shutil.copytree(
+        ROOT / "src/lingxingapi",
+        before / "src/lingxingapi",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    assert rules_cli.scan_project(ROOT)["example_gap_check"] == "not_run"
+    result = rules_cli.scan_project(ROOT, baseline=before, example_gaps_only=True)
+    assert result["issues"] == []
+    assert result["example_gap_check"] == "with_baseline"
+    path = before / "src/lingxingapi/fba/api.py"
+    original = path.read_text()
+    anchor = '"message": "操作成功"'
+    assert anchor in original
+    path.write_text(original.replace(anchor, '"message": "synthetic baseline"', 1))
+    assert rules_cli.scan_project(ROOT, baseline=before, docs_only=True)["issues"] == []
+    assert any(
+        "EXAMPLE_GAP" in issue
+        for issue in rules_cli.scan_project(
+            ROOT, baseline=before, example_gaps_only=True
+        )["issues"]
+    )
+    path.write_text(original + "\nRUNTIME_CHANGE = 1\n")
+    assert any(
+        "SEMANTICS" in issue
+        for issue in rules_cli.scan_project(
+            ROOT, baseline=before, example_gaps_only=True
+        )["issues"]
+    )
+
+
+def test_registered_project_has_no_objective_convention_violations() -> None:
+    result = rules_cli.scan_project(ROOT)
+    assert result["registered_scenes"] > result["registered_methods"] > 0
+    assert result["models"]
+    assert result["unconnected_methods"]
+    assert result["issues"] == [], "\n".join(result["issues"])
+
+
+def test_registered_scope_includes_models_called_by_validators() -> None:
+    from lingxingapi.basic.param import RenameSeller
+
+    _, models, _ = rules_cli.registered_scope(ROOT)
+    assert RenameSeller in models
+    assert all(model.__name__ != "DspReports" for model in models)
+
+
+def test_project_scan_checks_fields_of_a_validator_model_dependency(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    path = ROOT / "src/lingxingapi/basic/param.py"
+    original = Path.read_text
+    source = original(path)
+    anchor = 'description="新的店铺名称",'
+    assert anchor in source
+    changed = source.replace(anchor, 'description="新的\\n店铺名称",', 1)
+
+    def read_text(selected: Path, *args: object, **kwargs: object) -> str:
+        if selected == path:
+            return changed
+        return original(selected, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read_text)
+    assert any(
+        "basic/param.py" in issue and "FIELD_DESCRIPTION" in issue
+        for issue in rules_cli.scan_project(ROOT)["issues"]
+    )
+
+
+@pytest.mark.parametrize(
+    "change,code", [("argument", "DOC_PARAMETERS"), ("return", "DOC_RETURNS")]
+)
+def test_project_scan_checks_documented_parameter_and_return_model_names(
+    monkeypatch: pytest.MonkeyPatch, change: str, code: str
+) -> None:
+    from lingxingapi.basic.api import BasicAPI
+
+    method = BasicAPI.States
+    doc = method.__doc__
+    if change == "argument":
+        assert "country_code (" in doc
+        doc = doc.replace("country_code (", "nonexistent_parameter (")
+    else:
+        assert "basic.schema.States:" in doc
+        doc = doc.replace("basic.schema.States:", "basic.schema.DoesNotExist:")
+    monkeypatch.setattr(method, "__doc__", doc)
+    assert any(
+        code in issue and "States" in issue
+        for issue in rules_cli.scan_project(ROOT)["issues"]
+    )
+
+
+def test_documentation_only_scan_rejects_a_sdk_file_deleted_since_baseline(
+    tmp_path: Path,
+) -> None:
+    before = tmp_path / "before"
+    sdk = before / "src/lingxingapi"
+    shutil.copytree(
+        ROOT / "src/lingxingapi", sdk, ignore=shutil.ignore_patterns("__pycache__")
+    )
+    deleted = sdk / "deleted_only_in_before.py"
+    deleted.write_text("VALUE = 1\n")
+    result = rules_cli.scan_project(ROOT, baseline=before, docs_only=True)
+    assert any(
+        "deleted_only_in_before.py" in issue and "SEMANTICS" in issue
+        for issue in result["issues"]
+    )
+
+
+def put(path: Path, content: str = "") -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return path
+
+
+def governance(root: Path) -> None:
+    for name in hygiene.REQUIRED:
+        path = put(root / name)
+        if path.name == "SKILL.md":
+            put(path, f"---\nname: {path.parent.name}\ndescription: public\n---\n")
+    put(
+        root / "orca.yaml",
+        "scripts:\n  setup: bash scripts/orca_setup.sh\nsetupAgentStartupPolicy: wait-for-setup\n",
+    )
+    (root / "scripts/orca_setup.sh").chmod(0o755)
+    put(root / "AGENTS.md", "[docs](docs/architecture.md#overview)")
+
+
+def git(root: Path, *args: str) -> None:
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Tester",
+            "-c",
+            "user.email=test@example.org",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        cwd=root,
+        check=True,
+    )
+
+
+def test_governance_requires_every_entry(tmp_path: Path) -> None:
+    governance(tmp_path)
+    assert hygiene.hygiene_issues(tmp_path) == []
+    for name in hygiene.REQUIRED:
+        path = tmp_path / name
+        saved = path.rename(tmp_path / "backup")
+        assert hygiene.hygiene_issues(tmp_path)
+        saved.rename(path)
+    (tmp_path / "scripts/orca_setup.sh").chmod(0o644)
+    if sys.platform != "win32":
+        assert hygiene.hygiene_issues(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "name,content",
+    [
+        (hygiene.EXCEPTIONS, "tools/private"),
+        ("AGENTS.md", "\n" * 151),
+        ("AGENTS.md", "[old](PROJECT_RULES.md)"),
+        ("README.md", "[bad][ref]\n\n[ref]: missing.md"),
+        ("docs/guide.md", "[bad](../tools/private)"),
+        (".agents/more.md", "[missing](gone.md)"),
+        (
+            "orca.yaml",
+            "scripts: {setup: scripts/orca_setup.sh}\nsetupAgentStartupPolicy: wait-for-setup\nsharedDirectories: [tools]",
+        ),
+        ("orca.yaml", "scripts: {}"),
+        (
+            f".agents/skills/{hygiene.SKILLS[0]}/SKILL.md",
+            "---\nname: wrong\ndescription: valid\n---",
+        ),
+        (
+            f".agents/skills/{hygiene.SKILLS[0]}/SKILL.md",
+            f"---\nname: {hygiene.SKILLS[0]}\ndescription: ''\n---",
+        ),
+        (f".agents/skills/{hygiene.SKILLS[0]}/SKILL.md", "---\nname: [\n---"),
+    ],
+)
+def test_invalid_governance(tmp_path: Path, name: str, content: str) -> None:
+    governance(tmp_path)
+    put(tmp_path / name, content)
+    assert hygiene.hygiene_issues(tmp_path)
+
+
+def test_pytest_cache_ignored_only_without_git(tmp_path: Path) -> None:
+    governance(tmp_path)
+    cache = Path(".pytest_cache/v/cache/nodeids")
+    nodeids = ["test_example[/Us" + "ers/alice]", "test_example[Mac" + "Book]"]
+    put(tmp_path / cache, json.dumps(nodeids))
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-f", str(cache))
+    assert hygiene.hygiene_issues(tmp_path) == [f"{cache}:1: PRIVATE_TEXT"]
+
+
+def test_git_inventory_rejects_only_private_roots(tmp_path: Path) -> None:
+    governance(tmp_path)
+    git(tmp_path, "init", "-q")
+    for name in (
+        "src/lingxingapi/tools/api.py",
+        "tests/fixtures/tools/example.json",
+        "tests/test_tools_new.py",
+    ):
+        put(tmp_path / name)
+    git(tmp_path, "add", "-f", ".")
+    names = [
+        "tools/a.py",
+        "tasks/note",
+        "PROJECT_RULES.md",
+        ".env",
+        ".env.dev",
+        ".DS_Store",
+        "conftest.py",
+        "orca.local.yaml",
+        ".agents/skills/local-demo/SKILL.md",
+    ]
+    for name in names:
+        put(tmp_path / name)
+    assert hygiene.hygiene_issues(tmp_path) == []
+    git(tmp_path, "add", "-f", ".")
+    assert set(hygiene.hygiene_issues(tmp_path)) == {
+        f"{name}: FORBIDDEN_PATH" for name in names
+    }
+
+
+@pytest.mark.parametrize(
+    "name", [".env-prod", ".envrc", "docs/.ENVlocal", "nested/.EnV-data/config.txt"]
+)
+def test_env_prefix_rejected_before_read(
+    tmp_path: Path, name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    governance(tmp_path)
+    git(tmp_path, "init", "-q")
+    private = put(tmp_path / name, "MODE=demo\n")
+    git(tmp_path, "add", "-f", name)
+    original = Path.read_bytes
+
+    def guard(path: Path) -> bytes:
+        assert path != private
+        return original(path)
+
+    monkeypatch.setattr(Path, "read_bytes", guard)
+    assert hygiene.hygiene_issues(tmp_path) == [f"{name}: FORBIDDEN_PATH"]
+
+
+def test_symlinks_rejected_before_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    governance(tmp_path)
+    link = tmp_path / "AGENTS.md"
+    link.unlink()
+    link.symlink_to(tmp_path / "docs/architecture.md")
+    original = Path.read_bytes
+
+    def guard(path: Path) -> bytes:
+        assert path != link
+        return original(path)
+
+    monkeypatch.setattr(Path, "read_bytes", guard)
+    assert hygiene.hygiene_issues(tmp_path) == ["AGENTS.md: SYMLINK"]
+
+
+def test_exact_exceptions_are_single_use(tmp_path: Path) -> None:
+    governance(tmp_path)
+    tunnel = put(
+        tmp_path / "src/lingxingapi/tunnel.py", "\n".join(hygiene.TUNNEL_LINES)
+    )
+    for name in hygiene.FBA_FILES:
+        put(tmp_path / name, hygiene.FBA_LINE + "\ndef case(): pass")
+    assert hygiene.hygiene_issues(tmp_path) == []
+    put(
+        tunnel,
+        tunnel.read_text() + "\n" + tunnel.read_text() + "\n# /ho" + "me/app/other",
+    )
+    for name in hygiene.FBA_FILES:
+        put(
+            tmp_path / name,
+            hygiene.FBA_LINE + "\n" + hygiene.FBA_LINE + "\ndef case(): pass",
+        )
+    problems = hygiene.hygiene_issues(tmp_path)
+    assert len(problems) == 6
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "/Us" + "ers/test",
+        "/ho" + "me/x",
+        "C:" + "\\Users\\x",
+        "c:" + "\\users\\x",
+        "Mac" + "mini",
+        "Mac" + " mini",
+        "Mac" + "-mini",
+        "Mac" + "_mini",
+        "Demo-Mac" + "-mini.local",
+        "Demo-Mac" + "_Mini.local",
+        "Mac" + "Book",
+        "同步Mac" + "BookAir",
+        "Res" + "ilioSync",
+        "lin" + "gxing-air-sync",
+        "---" + "--BEGIN RSA PRIVATE KEY-----",
+        "Aut" + "horization: Bearer abcd1234567890",
+        "app" + "_secret=abcdefghijk123",
+    ],
+)
+def test_leak_anywhere_including_gate(tmp_path: Path, value: str) -> None:
+    governance(tmp_path)
+    put(tmp_path / "tests/support/hygiene_checks.py", "# " + value)
+    assert any("PRIVATE_TEXT" in item for item in hygiene.hygiene_issues(tmp_path))
+
+
+def test_platform_descriptions_are_public() -> None:
+    text = "macOS 15 and Mac platform"
+    assert hygiene._text_issues(Path("docs/platform.md"), text) == []
+
+
+def test_annotated_credentials_outside_sdk_and_gate_directories() -> None:
+    source = 'import tools\n# tools/data_' + 'raw\naccess_token: str = (\n    "x"\n)'
+    assert hygiene._text_issues(Path("sample.py"), source) == [
+        "sample.py:3: PRIVATE_TEXT"
+    ]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "state.access_token",
+        '""',
+        '"   "',
+        '"synthetic-example-token"',
+        '"dummy-secret"',
+        '"test-token"',
+        '"access_token"',
+        '"app_secret"',
+        '"refresh_token"',
+        '"offline-test"',
+        '"unit-sdk-token"',
+    ],
+)
+def test_public_annotated_values(value: str) -> None:
+    source = f'access_token: str = {value}\nrefresh_token: str\ntoken_kind: str = "bearer"'
+    assert hygiene._text_issues(Path("tests/sample.py"), source) == []
+
+
+def test_public_class_and_instance_annotations() -> None:
+    path = Path("tests/offline_sample.py")
+    field = "app_secret"
+    minimal = f"""from __future__ import annotations
+from typing import Optional
+class Config:
+    {field}: Optional[str]
+"""
+    combined = f"""from __future__ import annotations
+import typing
+from typing import Annotated, ClassVar, Optional
+class Config:
+    {field}: Optional[str]
+class Credentials:
+    {field.upper()}: Annotated[str, 1] = state.app_secret
+class Defaults:
+    {field}: typing.Final[str] = ""
+class Offline:
+    {field}: ClassVar[str] = "synthetic-example"
+class Local:
+    def __init__(self) -> None:
+        self.{field}: Optional[str] = state.app_secret
+"""
+    for source in (minimal, combined):
+        assert hygiene._text_issues(path, source) == []
+
+
+@pytest.mark.parametrize("field", ["app_secret", "access_token", "refresh_token"])
+@pytest.mark.parametrize(
+    "annotation",
+    ["Optional[str]", "Annotated[str, 1]", "typing.Final[str]", "ClassVar[str]"],
+)
+def test_long_credential_annotations(field: str, annotation: str) -> None:
+    path = Path("tests/sample.py")
+    target = f"{field}: {annotation}"
+    source = (
+        f"{target}\n"
+        f"self.{target} = state.{field}\n"
+        f'{target} = ""\n'
+        f'{target} = "synthetic-example"\n'
+        f"def connect({target}) -> None: ...\n"
+    )
+    assert hygiene._text_issues(path, source) == []
+    value = hashlib.sha256(field.encode()).hexdigest()[:32]
+    source = f'{target} = "{value}"\nself.{target} = "{value}"'
+    assert hygiene._text_issues(path, source) == [
+        "tests/sample.py:1: PRIVATE_TEXT",
+        "tests/sample.py:2: PRIVATE_TEXT",
+    ]
+
+
+def test_credential_annotation_offsets_and_independent_matches() -> None:
+    path = Path("tests/sample.py")
+    field = "app_secret"
+    declaration = f"中文变量 = 1; {field}: Optional[str] = None"
+    signature = f'def 连接({field}: "Optional[str]") -> None: ...'
+    multiline = f"self.{field}: Annotated[\n    str, 1\n] = state.app_secret"
+    public = f"# 注释\n{declaration}\n{signature}\n{multiline}"
+    assert hygiene._text_issues(path, public) == []
+    value = hashlib.sha256(b"sample").hexdigest()[:32]
+    credential = f'access_token = "{value}"'
+    device = "# Demo-Mac" + "-mini.local"
+    for other in [f"; {credential}", device, f"; {credential} {device}"]:
+        assert hygiene._text_issues(path, f"{declaration} {other}") == [
+            "tests/sample.py:1: PRIVATE_TEXT"
+        ]
+    metadata = f"""label: Annotated[str, '{credential}']"""
+    assert hygiene._text_issues(path, metadata) == ["tests/sample.py:1: PRIVATE_TEXT"]
+
+
+@pytest.mark.parametrize("marker", ["offline-test", "unit-sdk-token", "refresh_token"])
+@pytest.mark.parametrize("field", ["app_secret", "access_token", "refresh_token"])
+def test_fixed_markers_only_exempt_token_fields(field: str, marker: str) -> None:
+    path = Path("tests/sample.py")
+    expected = ["tests/sample.py:1: PRIVATE_TEXT"] if field == "app_secret" else []
+    for annotation in ["", ": str", ": Optional[str]"]:
+        source = f'{field}{annotation} = "{marker}"'
+        assert hygiene._text_issues(path, source) == expected
+
+
+@pytest.mark.parametrize("field", ["access_token", "refresh_token"])
+@pytest.mark.parametrize("name", ["docs/example.json", "docs/example.md"])
+def test_native_token_literal(tmp_path: Path, field: str, name: str) -> None:
+    governance(tmp_path)
+    value = hashlib.sha256(field.encode()).hexdigest()[:32]
+    example = json.dumps({field: value})
+    if name.endswith(".md"):
+        example = f"```json\n{example}\n```"
+    put(tmp_path / name, example)
+    line = 2 if name.endswith(".md") else 1
+    assert hygiene.hygiene_issues(tmp_path) == [f"{name}:{line}: PRIVATE_TEXT"]
+
+
+def test_native_token_response(tmp_path: Path) -> None:
+    from lingxingapi.base.schema import Token
+
+    governance(tmp_path)
+    token = Token(
+        access_token=hashlib.sha256(b"access").hexdigest()[:32],
+        refresh_token=hashlib.sha256(b"refresh").hexdigest()[:32],
+        expires_in=3600,
+    )
+    path = put(tmp_path / "docs/example.json", token.model_dump_json(indent=2))
+    assert hygiene.hygiene_issues(tmp_path) == [
+        "docs/example.json:2: PRIVATE_TEXT",
+        "docs/example.json:3: PRIVATE_TEXT",
+    ]
+    put(path, json.dumps({"data": token.model_dump()}))
+    assert hygiene.hygiene_issues(tmp_path) == ["docs/example.json:1: PRIVATE_TEXT"]
+    path.unlink()
+    put(
+        tmp_path / "docs/example.md",
+        f'{{"access_token":\n  "{token.access_token}",\n'
+        f' "refresh_token": "{token.refresh_token}"}}\n',
+    )
+    assert hygiene.hygiene_issues(tmp_path) == [
+        "docs/example.md:1: PRIVATE_TEXT",
+        "docs/example.md:3: PRIVATE_TEXT",
+    ]
+    put(tmp_path / "docs/example.md", f"REFRESH_TOKEN={token.refresh_token}")
+    assert hygiene.hygiene_issues(tmp_path) == ["docs/example.md:1: PRIVATE_TEXT"]
+
+
+def test_native_token_examples_and_references(tmp_path: Path) -> None:
+    governance(tmp_path)
+    put(
+        tmp_path / "docs/example.json",
+        json.dumps(
+            {"access_token": "your_access_token", "refresh_token": "your_refresh_token"}
+        ),
+    )
+    put(
+        tmp_path / "tests/example.py",
+        "access_token: str = state.access_token\n"
+        "refresh_token = NEXT_TOKEN\n"
+        "data = {'access_token': token, 'refresh_token': 'synthetic-bearer-refresh'}\n"
+        "access_token = 'offline-test'\n"
+        "access_token = 'unit-sdk-token'\n",
+    )
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "imp" + "ort tools",
+        "fro" + "m tools.x import y",
+        "import os, tools.x",
+        'directory="tools/' + 'data_raw"',
+        'directory="tools/' + 'data_pass"',
+    ],
+)
+def test_private_python_dependency(tmp_path: Path, source: str) -> None:
+    governance(tmp_path)
+    put(tmp_path / "scripts/sample.py", source)
+    assert hygiene.hygiene_issues(tmp_path)
+
+
+def test_scope_tracks_all_modules(tmp_path: Path) -> None:
+    governance(tmp_path)
+    assert len(rules_cli.MODULES) == 10
+    assert rules_cli.MODULES["sales"] == "SalesAPI"
+    for module in rules_cli.MODULES:
+        put(tmp_path / "src/lingxingapi" / rules_cli.module_path(module) / "api.py")
+    assert rules_cli.scan_project(tmp_path)["issues"] == []
+    (tmp_path / "src/lingxingapi/sales/api.py").unlink()
+    put(tmp_path / "src/lingxingapi/new/api.py")
+    assert any(
+        "MODULE_SCOPE" in issue and "sales" in issue and "new" in issue
+        for issue in rules_cli.scan_project(tmp_path)["issues"]
+    )
+
+
+def test_fixture_inventory(tmp_path: Path) -> None:
+    folder = tmp_path / "tests/fixtures"
+    endpoint = "basic.States"
+    official = "lingxing_official_example_adapted_offline"
+    for name, source in (
+        ("local", "local_raw"),
+        ("official", official),
+        ("bound", None),
+        ("loose", None),
+    ):
+        envelope = {"endpoint": endpoint, "response": {}}
+        if source:
+            envelope["source"] = source
+        put(folder / f"{name}.json", json.dumps(envelope))
+    digest = hashlib.sha256((folder / "bound.json").read_bytes()).hexdigest()
+    manifest = {
+        "endpoint": endpoint,
+        "source": "local_raw",
+        "samples": [
+            {"fixture": "bound.json", "sha256": digest},
+            {"fixture": "loose.json", "sha256": "invalid"},
+        ],
+    }
+    put(folder / "index.json", json.dumps(manifest))
+    put(folder / "other.json", "{}")
+    issues = []
+    methods, counts = rules_cli.fixture_inventory(tmp_path, issues)
+    assert issues == [] and methods == {endpoint}
+    assert counts == {
+        "manifest_files": 1,
+        "manifest_entries": 2,
+        "envelope_files": 4,
+        "other_json_files": 1,
+        "legacy_fixture_hits": 5,
+        "source_breakdown": {
+            "local_raw": 1,
+            official: 1,
+            "manifest_inherited": 1,
+            "undetermined": 1,
+        },
+    }
+    (folder / "bound.json").unlink()
+    put(folder / "bad.json", '{"response":1,"response":2}')
+    put(folder / "broken.json", "{")
+    put(folder / "unknown.json", '{"endpoint":"basic.NoSuchMethod","response":{}}')
+    rules_cli.fixture_inventory(tmp_path, issues)
+    assert sum("invalid JSON" in issue for issue in issues) == 2
+    assert any("unknown endpoint" in issue for issue in issues)
+    assert any("missing envelope" in issue for issue in issues)
+
+
+def test_git_and_directory_baselines_match(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    sdk = root / "src/lingxingapi"
+    deleted = put(sdk / "deleted.py", "x=1")
+    changed = put(sdk / "api.py", "x=1")
+    for name in rules_cli.GATES:
+        put(root / name, "x=1")
+    shutil.copytree(root, tmp_path / "before")
+    git(root, "init", "-q")
+    git(root, "add", ".")
+    git(root, "commit", "-qm", "first")
+    issues = []
+    assert rules_cli.compare_sources(
+        root, None, rules_cli.EMPTY_TREE, False, False, issues
+    ) == ([], "empty_tree_initial_import")
+    assert not issues
+    deleted.unlink()
+    put(changed, "x=2")
+    put(sdk / "new.py", "x: int=1")
+    for name in rules_cli.GATES:
+        put(root / name, "x: str='abc'")
+    old = []
+    rules_cli.compare_sources(root, tmp_path / "before", None, True, False, old)
+    rules_cli.compare_sources(root, None, "HEAD", True, False, issues)
+    assert issues == old
+    for name in ("deleted.py", "api.py", "new.py"):
+        assert any(name in issue and "SEMANTICS" in issue for issue in issues)
+    for name in rules_cli.GATES:
+        assert any(str(name) in issue and "ANNOTATION" in issue for issue in issues)
+    for directory, ref in (
+        (root, "missing"),
+        (tmp_path, "HEAD"),
+        (tmp_path, rules_cli.EMPTY_TREE),
+    ):
+        failures = []
+        rules_cli.compare_sources(directory, None, ref, False, False, failures)
+        assert failures[0].startswith("BASELINE: INPUT_ERROR")
+    cli = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/check_project_rules.py"),
+            "--baseline",
+            str(root),
+            "--baseline-ref",
+            "HEAD",
+        ],
+        check=False,
+        capture_output=True,
+    )
+    assert cli.returncode == 2
+
+
+@pytest.mark.parametrize(
+    "bad", ["", "tests/a.py", "AGENTS.md", ".agents/x", "src/lingxingapi/../../secret"]
+)
+def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
+    with tarfile.open(tmp_path / "lingxingapi-1.tar.gz", "w:gz") as archive:
+        for name in ("LICENSE", "src/lingxingapi/api.py", bad):
+            if name:
+                archive.addfile(tarfile.TarInfo("lingxingapi-1/" + name), io.BytesIO())
+    assert hygiene.validate_dist_dir(tmp_path)
+    wheel = tmp_path / "lingxingapi-1-py3-none-any.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("lingxingapi/api.py", "")
+        archive.writestr("lingxingapi-1.dist-info/METADATA", "")
+    assert bool(hygiene.validate_dist_dir(tmp_path)) == bool(bad)
+    command = [
+        sys.executable,
+        "-B",
+        str(ROOT / "scripts/check_project_rules.py"),
+        "--check-dist",
+        str(tmp_path),
+    ]
+    assert subprocess.run(command, check=False).returncode == int(bool(bad))
+    with zipfile.ZipFile(wheel, "a") as archive:
+        archive.writestr("tests/bad.py", "")
+    assert any("wheel" in issue for issue in hygiene.validate_dist_dir(tmp_path))
+
+
+@pytest.fixture
+def clean_dist(tmp_path: Path) -> Path:
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    with tarfile.open(dist / "lingxingapi-1.tar.gz", "w:gz") as archive:
+        archive.addfile(tarfile.TarInfo("lingxingapi-1/src/lingxingapi/api.py"))
+    with zipfile.ZipFile(dist / "lingxingapi-1-py3-none-any.whl", "w") as archive:
+        archive.writestr("lingxingapi/api.py", "")
+    return dist
+
+
+@pytest.mark.parametrize("content", ["*", "# Automatically created by uv.\n*\n", "\n*\n\n"])
+def test_dist_uv_ignore(clean_dist: Path, content: str) -> None:
+    (clean_dist / ".gitignore").write_text(content, encoding="utf-8")
+    assert hygiene.validate_dist_dir(clean_dist) == []
+
+
+@pytest.mark.parametrize("content", [b"", b"*.py", b"*\n*.py", b"*\n*", b"\xff"])
+def test_dist_invalid_ignore(clean_dist: Path, content: bytes) -> None:
+    (clean_dist / ".gitignore").write_bytes(content)
+    assert hygiene.validate_dist_dir(clean_dist) == [
+        "DIST: expected exactly one sdist and one wheel"
+    ]
+
+
+def test_dist_ignore_symlink(clean_dist: Path) -> None:
+    target = clean_dist.parent / "ignore"
+    target.write_text("*", encoding="utf-8")
+    (clean_dist / ".gitignore").symlink_to(target)
+    assert hygiene.validate_dist_dir(clean_dist) == [
+        "DIST: expected exactly one sdist and one wheel"
+    ]
+
+
+@pytest.mark.parametrize("name", ["extra.txt", ".DS_Store", "second.whl"])
+def test_dist_extra_file(clean_dist: Path, name: str) -> None:
+    (clean_dist / ".gitignore").write_text("*", encoding="utf-8")
+    (clean_dist / name).touch()
+    assert hygiene.validate_dist_dir(clean_dist) == [
+        "DIST: expected exactly one sdist and one wheel"
+    ]
+
+
+@pytest.mark.parametrize(
+    "mount",
+    [
+        "worktree:\n  sharedDirectories:\n    - tools",
+        "worktree:\n  sharedDirectories: 'tools'",
+        'worktree:\n  sharedDirectories: [cache, "./tools"]',
+        "sharedDirectories:\n  - cache\n  - tools",
+        'sharedDirectories: "tools"',
+        "worktree: {sharedDirectories: [tools]}",
+    ],
+)
+def test_private_shared_directories(tmp_path: Path, mount: str) -> None:
+    governance(tmp_path)
+    path = tmp_path / "orca.yaml"
+    put(path, path.read_text() + mount + "\n")
+    assert hygiene.hygiene_issues(tmp_path) == [
+        "orca.yaml: invalid setup or sharedDirectories"
+    ]
+
+
+@pytest.mark.parametrize("style", ["|", ">", ">-", "|-"])
+def test_governance_yaml_scalars(tmp_path: Path, style: str) -> None:
+    governance(tmp_path)
+    skill = hygiene.SKILLS[0]
+    put(
+        tmp_path / f".agents/skills/{skill}/SKILL.md",
+        f'---\nname: "{skill}" # comment\ndescription: {style}\n  First: line\n  second line\n---\n',
+    )
+    put(
+        tmp_path / "orca.yaml",
+        "scripts:\n  setup: |-\n    bash scripts/orca_setup.sh\n"
+        "setupAgentStartupPolicy: 'wait-for-setup'\nworktree:\n  sharedDirectories:\n    - cache\n    - 'work #1'\n",
+    )
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "true",
+        "null",
+        "12",
+        "[]",
+        "{}",
+        "[foo]",
+        "'unterminated",
+        '"broken" extra',
+        "valid\ndescription: duplicate",
+        "valid\n  bad: indent",
+        "|\n   text\n  bad",
+        "|\n  ",
+    ],
+)
+def test_malformed_or_non_string_description(tmp_path: Path, value: str) -> None:
+    governance(tmp_path)
+    skill = hygiene.SKILLS[0]
+    put(
+        tmp_path / f".agents/skills/{skill}/SKILL.md",
+        f"---\nname: {skill}\ndescription: {value}\n---\n",
+    )
+    assert any("invalid YAML" in issue for issue in hygiene.hygiene_issues(tmp_path))
+
+
+def test_markdown_code_links_and_images(tmp_path: Path) -> None:
+    governance(tmp_path)
+    path = tmp_path / "README.md"
+    put(tmp_path / "docs/with space.md")
+    put(
+        path,
+        """````md
+[skip](gone.md)
+```
+[skip](gone.md)
+````
+~~~
+[skip]: missing
+~~~
+`[skip](gone.md)` and ``[skip](also-gone.md) ``
+
+[docs](docs/architecture.md#overview) [local](<docs/with space.md> "title")
+[text][ref]
+[ref]: docs/contributing.md
+![external](https://example.org/img.png)
+""",
+    )
+    assert hygiene.hygiene_issues(tmp_path) == []
+    put(
+        path,
+        path.read_text()
+        + "`code` ![x](gone.png) [bad](%2e%2e/a) [ref]: test\n[bad]: tools/a\n",
+    )
+    assert len(hygiene.hygiene_issues(tmp_path)) == 3
+    link = tmp_path / "alias.md"
+    link.symlink_to(tmp_path / "docs/architecture.md")
+    put(path, "[link](alias.md)")
+    assert any("BROKEN_LINK" in issue for issue in hygiene.hygiene_issues(tmp_path))
+
+
+def test_rules_loaded_from_this_checkout() -> None:
+    assert Path(rules_cli.__file__).resolve() == ROOT / "scripts/check_project_rules.py"
+    assert rules_cli.ROOT == ROOT
+
+
+@pytest.mark.parametrize("archive_kind", ["sdist", "wheel"])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        "tests/test_smoke.py",
+        "nested/test/check.py",
+        "test_feature.py",
+        "nested/feature_test.py",
+        "sub/conftest.py",
+        ".env",
+        ".env.local",
+        "AGENTS.md",
+        "docs/example.py",
+        ".agents/skills/example.py",
+        "keys.txt",
+        "tools/tests/check.py",
+        "metadata/notes.md",
+    ],
+)
+def test_distribution_member_policy(
+    tmp_path: Path, archive_kind: str, payload: str
+) -> None:
+    if payload.startswith("metadata/"):
+        sdist_bad = "lingxingapi.egg-info/notes.md"
+        wheel_bad = "lingxingapi-1.dist-info/notes.md"
+    else:
+        sdist_bad = wheel_bad = "lingxingapi/" + payload
+    allowed = [
+        "lingxingapi/tools/api." + suffix for suffix in ("py", "pyi", "pyx", "pxd")
+    ]
+    with tarfile.open(tmp_path / "lingxingapi-1.tar.gz", "w:gz") as archive:
+        members = [*allowed, "lingxingapi.egg-info/PKG-INFO"]
+        if archive_kind == "sdist":
+            members.append(sdist_bad)
+        for name in members:
+            archive.addfile(tarfile.TarInfo("lingxingapi-1/src/" + name))
+    with zipfile.ZipFile(tmp_path / "lingxingapi-1-py3-none-any.whl", "w") as archive:
+        for name in [*allowed, "lingxingapi-1.dist-info/licenses/LICENSE"]:
+            archive.writestr(name, "")
+        if archive_kind == "wheel":
+            archive.writestr(wheel_bad, "")
+    problems = hygiene.validate_dist_dir(tmp_path)
+    assert len(problems) == 1 and f"invalid {archive_kind} member" in problems[0]
+    assert problems[0].endswith(sdist_bad if archive_kind == "sdist" else wheel_bad)
+
+
+@pytest.mark.parametrize("tracked", [False, True])
+@pytest.mark.parametrize("as_directory", [False, True])
+def test_source_links_rejected_before_runtime(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tracked: bool, as_directory: bool
+) -> None:
+    root = tmp_path / "repo"
+    governance(root)
+    for module in rules_cli.MODULES:
+        put(root / "src/lingxingapi" / rules_cli.module_path(module) / "api.py")
+    git(root, "init", "-q")
+    git(root, "add", "-f", ".")
+    target = put(tmp_path / "outside/param_link.py", "VALUE = 1")
+    link = (
+        root / "src/lingxingapi/basic" / ("params" if as_directory else "param_link.py")
+    )
+    link.symlink_to(
+        target.parent if as_directory else target, target_is_directory=as_directory
+    )
+    if tracked:
+        git(root, "add", "-f", str(link))
+    original = Path.open
+
+    def guarded(path: Path, *args: object, **kwargs: object) -> io.IOBase:
+        assert path.resolve() != target
+        return original(path, *args, **kwargs)
+
+    def unexpected_import(*args: object) -> None:
+        pytest.fail("SDK discovery ran before source link checks")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "open", guarded)
+        patch.setattr(rules_cli, "fixture_inventory", unexpected_import)
+        first = rules_cli.scan_project(root)["issues"]
+    assert first == [f"{link.relative_to(root)}: SYMLINK"]
+    put(target, "def invalid(:\n")
+    assert rules_cli.scan_project(root)["issues"] == first
+
+
+def test_case_insensitive_private_root_and_normalized_mounts(tmp_path: Path) -> None:
+    governance(tmp_path)
+    git(tmp_path, "init", "-q")
+    config = tmp_path / "orca.yaml"
+    setup = config.read_text()
+    for shared in (
+        "src/lingxingapi/tools",
+        "tests/fixtures/tools",
+        "./cache",
+        "tools-public",
+    ):
+        put(config, setup + f"worktree:\n  sharedDirectories: [{shared}]\n")
+        assert hygiene.hygiene_issues(tmp_path) == []
+    for shared in ("Tools", "./tOoLs", "cache/../TOOLS", "./Tools/nested"):
+        put(config, setup + f"worktree:\n  sharedDirectories: [{shared}]\n")
+        assert hygiene.hygiene_issues(tmp_path) == [
+            "orca.yaml: invalid setup or sharedDirectories"
+        ]
+    put(config, setup)
+    put(tmp_path / "Tools/example.txt")
+    put(tmp_path / "docs/.env.local")
+    git(tmp_path, "add", "-f", ".")
+    assert set(hygiene.hygiene_issues(tmp_path)) == {
+        "Tools/example.txt: FORBIDDEN_PATH",
+        "docs/.env.local: FORBIDDEN_PATH",
+    }
+
+
+def test_metadata_endpoints_are_checked_without_registering_methods(
+    tmp_path: Path,
+) -> None:
+    relative = Path(
+        "tests/fixtures/ads/reports/sd/sd_matched_target_reports-evidence-source.json"
+    )
+    data = json.loads((ROOT / relative).read_bytes())
+    issues = []
+    put(tmp_path / relative, json.dumps(data))
+    methods, counts = rules_cli.fixture_inventory(tmp_path, issues)
+    assert not issues and not methods
+    assert counts["other_json_files"] == 1 and counts["envelope_files"] == 0
+    data["endpoint"] = "ads.NoSuchMethod"
+    put(tmp_path / relative, json.dumps(data))
+    assert rules_cli.fixture_inventory(tmp_path, issues) == (methods, counts)
+    assert issues == ["FIXTURE unknown endpoint ads.NoSuchMethod"]
+
+
+def baseline_repo(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    governance(root)
+    shutil.copytree(
+        ROOT / "src/lingxingapi",
+        root / "src/lingxingapi",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    for name in [
+        *rules_cli.GATES,
+        Path("tests/support/__init__.py"),
+        Path("tests/support/source_checks.py"),
+        Path("tests/response_contract.py"),
+        Path("tests/documentation_contract.py"),
+        Path("tests/sb_entities_contract.py"),
+    ]:
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, root / name)
+    git(root, "init", "-q")
+    git(root, "add", "-f", ".")
+    git(root, "commit", "-qm", "before")
+    return root
+
+
+def test_annotated_credentials_fail_project_gate(tmp_path: Path) -> None:
+    root = baseline_repo(tmp_path)
+    path = Path("tests/offline_sample.py")
+    value = hashlib.sha256(b"sample").hexdigest()[:32]
+    declarations = [
+        "APP_SECRET: str",
+        "access_token: str",
+        "refresh_token: str",
+        "App_Secret: Final[str]",
+        "self.access_token: str",
+        "self.REFRESH_TOKEN: str | None",
+    ]
+    source = "from typing import Final\n" + "".join(
+        f'{target} = "{value}"\n' for target in declarations
+    )
+    expected = [
+        f"{path.as_posix()}:{number}: PRIVATE_TEXT"
+        for number in range(2, len(declarations) + 2)
+    ]
+    assert hygiene._text_issues(path, source) == expected
+    put(root / path, source)
+    git(root, "add", path.as_posix())
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "scripts/check_project_rules.py",
+            "--baseline-ref",
+            "HEAD",
+            "--json",
+        ],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert value not in result.stdout + result.stderr
+    assert json.loads(result.stdout)["issues"] == expected
+
+
+def test_imported_sdk_deletion_keeps_cli_json_and_semantics(tmp_path: Path) -> None:
+    root = baseline_repo(tmp_path)
+    missing = "src/lingxingapi/basic/param.py"
+    (root / missing).unlink()
+    for option, baseline in [("--baseline", str(ROOT)), ("--baseline-ref", "HEAD")]:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "scripts/check_project_rules.py",
+                "--json",
+                "--docs-only",
+                option,
+                baseline,
+            ],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 1
+        issues = json.loads(result.stdout)["issues"]
+        assert any(issue.startswith(missing + ": SEMANTICS") for issue in issues)
+        assert any(issue.startswith("SDK_IMPORT:") for issue in issues)
+
+
+@pytest.mark.parametrize(
+    "setup,worktree",
+    [
+        ("echo [setup] && bash scripts/orca_setup.sh", "[cache]"),
+        ("bash scripts/orca_setup.sh", "[cache[1]]"),
+        ("bash scripts/orca_setup.sh", "[path{other}]"),
+        ("echo scripts/orca_setup.sh", "[cache]"),
+    ],
+)
+def test_invalid_flow_and_nonexecuting_setup(setup: str, worktree: str) -> None:
+    config = (
+        f"scripts: {{setup: {setup}}}\nworktree: {{sharedDirectories: {worktree}}}\n"
+        "setupAgentStartupPolicy: wait-for-setup\n"
+    )
+    assert hygiene._governance("orca.yaml", config)
+    valid = config.replace(
+        setup, '"echo [setup] && bash scripts/orca_setup.sh"'
+    ).replace(worktree, '["cache[1]", "path{other}"]')
+    assert not hygiene._governance("orca.yaml", valid)
+
+
+def test_wrapped_nested_and_quoted_markdown(tmp_path: Path) -> None:
+    governance(tmp_path)
+    put(
+        tmp_path / "README.md",
+        """> ~~~md
+> [sample](missing.md)
+> ~~~
+[Long link
+text](tools/nowhere.md)
+[![badge](https://example.org/img)](tools/outer.md)
+> > ```python
+> > [sample](missing.md)
+> > ```
+[![badge](inner.png)](docs/architecture.md)
+[real](after.md)
+""",
+    )
+    assert hygiene.hygiene_issues(tmp_path) == [
+        f"README.md: BROKEN_LINK {name}"
+        for name in ("tools/nowhere.md", "tools/outer.md", "inner.png", "after.md")
+    ]

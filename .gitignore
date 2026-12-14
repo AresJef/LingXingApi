@@ -77,8 +77,9 @@ tempCodeRunnerFile.py
 /tools
 
 # Local project files #
-/AGENTS.md
+.env*
 /PROJECT_RULES.md
 /tasks/
-/docs/
 /conftest.py
+/orca.local.yaml
+/.agents/skills/local-*/

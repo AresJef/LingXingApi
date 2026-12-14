@@ -1,0 +1,4 @@
+scripts:
+  setup: ./scripts/orca_setup.sh
+
+setupAgentStartupPolicy: wait-for-setup
