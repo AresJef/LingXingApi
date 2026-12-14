@@ -433,8 +433,8 @@ def _yaml_pair(line: str) -> tuple[str, str]:
 def _yaml_mapping(text: str) -> dict[str, object]:
     if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", text):
         raise ValueError
-    lines = text.splitlines()
-    index = 0
+    lines: list[str] = text.splitlines()
+    index: int = 0
 
     def peek() -> tuple[int, str]:
         nonlocal index
@@ -448,51 +448,66 @@ def _yaml_mapping(text: str) -> dict[str, object]:
             index += 1
         return -1, ""
 
-    def block(indent: int) -> dict[str, object] | list[object]:
+    def value(raw: str, indent: int) -> object:
         nonlocal index
-        mapping = {}
-        sequence = []
-        while True:
-            depth, line = peek()
-            if depth < indent:
-                break
-            if depth != indent:
+        if not raw:
+            child_depth, _ = peek()
+            if child_depth <= indent:
                 raise ValueError
+            return block(child_depth)
+        if raw not in {"|", ">", "|-", ">-"}:
+            return _yaml_value(raw)
+
+        values: list[str] = []
+        width: int | None = None
+        while index < len(lines):
+            part: str = lines[index]
+            if part.lstrip(" ").startswith("\t"):
+                raise ValueError
+            if part.strip():
+                spaces: int = len(part) - len(part.lstrip(" "))
+                if spaces <= indent:
+                    break
+                if width is None:
+                    width = spaces
+                if spaces < width:
+                    raise ValueError
+            values.append(part[width:] if width else "")
             index += 1
-            if line.startswith("- "):
+        separator: str = " " if raw.startswith(">") else "\n"
+        return separator.join(values).rstrip("\n") + ("" if raw.endswith("-") else "\n")
+
+    def block(indent: int, first: str = "") -> dict[str, object] | list[object]:
+        nonlocal index
+        mapping: dict[str, object] = {}
+        sequence: list[object] = []
+        while True:
+            if first:
+                line, first = first, ""
+            else:
+                depth, line = peek()
+                if depth < indent:
+                    break
+                if depth != indent:
+                    raise ValueError
+                index += 1
+            if line == "-" or line.startswith("- "):
                 if mapping:
                     raise ValueError
-                sequence.append(_yaml_value(line[2:].strip()))
+                item: str = line[1:].lstrip(" ")
+                if item.startswith("\t"):
+                    raise ValueError
+                if _KEY.fullmatch(item) or item == "-" or item.startswith("- "):
+                    # The first key or dash fixes the column for sibling entries.
+                    column: int = indent + len(line) - len(item)
+                    sequence.append(block(column, item))
+                else:
+                    sequence.append(value(item, indent))
                 continue
             key, raw = _yaml_pair(line)
             if sequence or key in mapping:
                 raise ValueError
-            if raw in {"|", ">", "|-", ">-"}:
-                values = []
-                width = None
-                while index < len(lines):
-                    part = lines[index]
-                    if part.strip():
-                        spaces = len(part) - len(part.lstrip(" "))
-                        if spaces <= indent:
-                            break
-                        if width is None:
-                            width = spaces
-                        if spaces < width:
-                            raise ValueError
-                    values.append(part[width:] if width else "")
-                    index += 1
-                separator = " " if raw.startswith(">") else "\n"
-                mapping[key] = separator.join(values).rstrip("\n") + (
-                    "" if raw.endswith("-") else "\n"
-                )
-            elif raw:
-                mapping[key] = _yaml_value(raw)
-            else:
-                child_depth, _ = peek()
-                if child_depth <= indent:
-                    raise ValueError
-                mapping[key] = block(child_depth)
+            mapping[key] = value(raw, indent)
         return sequence or mapping
 
     result = block(0)
@@ -501,8 +516,21 @@ def _yaml_mapping(text: str) -> dict[str, object]:
     return result
 
 
-def _shared_tools(config: dict[str, object]) -> bool:
-    shared = config.get("sharedDirectories", [])
+def _shared_tools(config: object) -> bool:
+    if isinstance(config, list):
+        return any(_shared_tools(item) for item in config)
+    if not isinstance(config, dict):
+        return False
+    for key, value in config.items():
+        if key in {"sharedDirectories", "worktree.sharedDirectories"}:
+            if _private_mount(value):
+                return True
+        elif _shared_tools(value):
+            return True
+    return False
+
+
+def _private_mount(shared: object) -> bool:
     if isinstance(shared, str):
         shared = [shared]
     if not isinstance(shared, list):
@@ -510,10 +538,11 @@ def _shared_tools(config: dict[str, object]) -> bool:
     for directory in shared:
         if not isinstance(directory, str):
             raise TypeError
-        path = Path(os.path.normpath(directory.strip().replace("\\", "/")))
-        if path.is_absolute() or (
-            path.parts and path.parts[0].casefold() in {"tools", ".."}
-        ):
+        normalized: str = directory.strip().replace("\\", "/")
+        path: Path = Path(os.path.normpath(normalized))
+        if path.is_absolute() or re.match(r"^[A-Za-z]:/", normalized):
+            return True
+        if path.parts and path.parts[0].casefold() in {"tools", ".."}:
             return True
     return False
 
@@ -554,7 +583,6 @@ def _governance(name: str, text: str) -> list[str]:
                 not isinstance(worktree, dict)
                 or not isinstance(setup, str)
                 or _shared_tools(config)
-                or _shared_tools(worktree)
                 or not _calls_setup(setup)
                 or config.get("setupAgentStartupPolicy") != "wait-for-setup"
             ):

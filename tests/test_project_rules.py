@@ -1252,6 +1252,105 @@ def test_private_shared_directories(tmp_path: Path, mount: str) -> None:
     ]
 
 
+@pytest.mark.parametrize("style", ["|", ">", "|-", ">-"])
+def test_orca_sequence_mappings(tmp_path: Path, style: str) -> None:
+    governance(tmp_path)
+    config: str = f"""scripts:
+  setup: bash scripts/orca_setup.sh
+  archive: echo archived
+setupAgentStartupPolicy: wait-for-setup
+defaultTabs:
+  - title: Agent # single key
+  - title: "Git #1" # comment
+    command: git status --short
+  -
+    title: Logs
+environmentRecipes:
+  - environment:
+      variables:
+        MODE: local
+      steps:
+        - name: check
+          run: {style}
+            echo first
+            echo second
+        - # nested list
+          - cache
+        - - reports
+        - |-
+          echo done
+    name: local
+"""
+    put(tmp_path / "orca.yaml", config)
+    assert hygiene.hygiene_issues(tmp_path) == []
+    parsed: dict[str, object] = hygiene._yaml_mapping(config)
+    assert parsed["defaultTabs"] == [
+        {"title": "Agent"},
+        {"title": "Git #1", "command": "git status --short"},
+        {"title": "Logs"},
+    ]
+    separator: str = " " if style.startswith(">") else "\n"
+    run: str = "echo first" + separator + "echo second" + ("" if style.endswith("-") else "\n")
+    assert parsed["environmentRecipes"] == [
+        {
+            "environment": {
+                "variables": {"MODE": "local"},
+                "steps": [{"name": "check", "run": run}, ["cache"], ["reports"], "echo done"],
+            },
+            "name": "local",
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        "title: Agent\n    'title': duplicate",
+        "title: Agent\n   command: misplaced",
+        "title: Agent\n     command: misplaced",
+        "title: Agent\n    - mixed",
+        "title: Agent\n  command: mixed",
+        "title: Agent\n\tcommand: tab",
+        "\ttitle: Agent",
+        "title: |-\n      \tbad",
+        "bad key: Agent",
+        ": Agent",
+        "title: # missing",
+        "title: !tag Agent",
+        "title: &anchor Agent",
+        "title: *alias",
+        "title: 'unfinished",
+        "title: [a, {b: c]",
+        "title: bad\x01",
+    ],
+)
+def test_invalid_orca_sequence_mapping(tmp_path: Path, item: str) -> None:
+    governance(tmp_path)
+    path: Path = tmp_path / "orca.yaml"
+    put(path, path.read_text() + f"defaultTabs:\n  - {item}\n")
+    assert hygiene.hygiene_issues(tmp_path) == ["orca.yaml: invalid YAML or required fields"]
+
+
+@pytest.mark.parametrize(
+    "mount",
+    [
+        "sharedDirectories: [tools]",
+        "worktree:\n  sharedDirectories:\n    - ../private",
+        "worktree.sharedDirectories: [/private]",
+        "sharedDirectories: [C:/private]",
+        "environmentRecipes:\n  - name: local\n    worktree: {sharedDirectories: [tools]}",
+        "environmentRecipes:\n  - sharedDirectories:\n      - |-\n        ../private",
+    ],
+)
+def test_orca_tabs_do_not_hide_private_mounts(tmp_path: Path, mount: str) -> None:
+    governance(tmp_path)
+    path: Path = tmp_path / "orca.yaml"
+    put(path, path.read_text() + "defaultTabs:\n  - title: Agent\n" + mount + "\n")
+    assert hygiene.hygiene_issues(tmp_path) == [
+        "orca.yaml: invalid setup or sharedDirectories"
+    ]
+
+
 @pytest.mark.parametrize("style", ["|", ">", ">-", "|-"])
 def test_governance_yaml_scalars(tmp_path: Path, style: str) -> None:
     governance(tmp_path)
@@ -1277,6 +1376,7 @@ def test_governance_yaml_scalars(tmp_path: Path, style: str) -> None:
         "[]",
         "{}",
         "[foo]",
+        "\n  - title: Agent\n    command: echo",
         "'unterminated",
         '"broken" extra',
         "valid\ndescription: duplicate",
