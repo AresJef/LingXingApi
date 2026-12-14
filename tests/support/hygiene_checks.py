@@ -71,16 +71,20 @@ PLACEHOLDER = re.compile(
 
 def forbidden(path: Path) -> bool:
     first = path.parts[0].casefold()
+    if first == "src" and len(path.parts) == 2:
+        name = path.name.casefold()
+        if name.startswith("test") and name.endswith(".py"):
+            return True
     return (
         first
         in {
             "tools",
             "project_rules.md",
             "tasks",
-            ".ds_store",
             "conftest.py",
             "orca.local.yaml",
         }
+        or any(part.casefold() == ".ds_store" for part in path.parts)
         or any(part.casefold().startswith(".env") for part in path.parts)
         or path.as_posix().casefold().startswith(".agents/skills/local-")
     )

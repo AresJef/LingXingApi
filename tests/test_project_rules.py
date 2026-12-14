@@ -737,6 +737,58 @@ def test_pytest_cache_ignored_only_without_git(tmp_path: Path) -> None:
     assert hygiene.hygiene_issues(tmp_path) == [f"{cache}:1: PRIVATE_TEXT"]
 
 
+def test_local_files_rejected_before_read_only_in_public_inventory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    governance(tmp_path)
+    put(tmp_path / ".gitignore", ".DS_Store\n")
+    put(tmp_path / "src/.gitignore", "test_*.py\ntest.py\n")
+    for name in (
+        "src/lingxingapi/tools/api.py",
+        "src/lingxingapi/test_example.py",
+        "src/test_data.json",
+        "tests/test_tools_new.py",
+    ):
+        put(tmp_path / name)
+    names = (
+        "src/test.py",
+        "src/test_sales.py",
+        "src/TEST_custom.py",
+        "src/testLegacy.PY",
+        "src/.DS_Store",
+        "tests/.DS_Store",
+        "tests/fixtures/.DS_Store",
+        "docs/nested/.ds_store",
+    )
+    private = {put(tmp_path / name) for name in names}
+    original = Path.read_bytes
+
+    def guard(path: Path) -> bytes:
+        assert path not in private
+        return original(path)
+
+    monkeypatch.setattr(Path, "read_bytes", guard)
+    expected = sorted(f"{name}: FORBIDDEN_PATH" for name in names)
+    assert hygiene.hygiene_issues(tmp_path) == expected
+
+    git(tmp_path, "init", "-q")
+    assert hygiene.hygiene_issues(tmp_path) == []
+    git(tmp_path, "add", "-f", ".")
+    assert hygiene.hygiene_issues(tmp_path) == expected
+
+
+def test_markdown_rejects_existing_local_files(tmp_path: Path) -> None:
+    governance(tmp_path)
+    git(tmp_path, "init", "-q")
+    names = ("src/test_sales.py", "src/.DS_Store")
+    for name in names:
+        put(tmp_path / name)
+    put(tmp_path / "README.md", "".join(f"[local]({name})\n" for name in names))
+    assert hygiene.hygiene_issues(tmp_path) == [
+        f"README.md: BROKEN_LINK {name}" for name in names
+    ]
+
+
 def test_git_inventory_rejects_only_private_roots(tmp_path: Path) -> None:
     governance(tmp_path)
     git(tmp_path, "init", "-q")
