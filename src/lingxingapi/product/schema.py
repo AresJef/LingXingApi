@@ -1,10 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
-from lingxingapi.fields import ResponseMessage, IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
+from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 _PRODUCT_LOGISTICS_SUFFIXES: frozenset[str] = frozenset(
     {
@@ -3564,13 +3563,6 @@ class ProductCode(BaseModel):
 class ProductCodes(ResponseV1, FlattenDataList):
     """产品编码 (UPC/EAN/ISBN)"""
 
-    message: ResponseMessage = Field(
-        description="接口提示信息 [原字段 'msg' 或 'message']",
-        examples=["成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[ProductCode] = Field(
         description="本页产品编码记录 [原字段 'data.list']",
         examples=[
@@ -3639,13 +3631,6 @@ class ProductGlobalTags(ResponseV1, FlattenDataList):
 class CreateProductCodeResult(ResponseResult):
     """新增产品编码响应。"""
 
-    message: ResponseMessage = Field(
-        description="接口提示信息 [原字段 'msg' 或 'message']",
-        examples=["成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
 
 
 # . Create Product Global Tag --------------------------------------------------------------------------------------------------

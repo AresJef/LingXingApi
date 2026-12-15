@@ -64,7 +64,7 @@ def test_static_documentation_succeeds_when_mutable_data_reads_are_blocked(mutab
     assert mutable_data_reads == []
 
 
-@pytest.mark.parametrize("directory", ("tools/data_raw", "tools/data_pass", "tests/fixtures"))
+@pytest.mark.parametrize("directory", ("external/data_raw", "external/data_pass", "tests/fixtures"))
 def test_mutable_data_read_guard_still_allows_source_reads(directory: str) -> None:
     with pytest.raises(AssertionError, match="must not read mutable data"):
         (Path(__file__).parents[1] / directory / "not-read.json").read_bytes()
@@ -110,4 +110,4 @@ def test_own_fields_have_complete_sourced_metadata(model: type[BaseModel]) -> No
 def test_flatten_validator_documents_and_annotates_its_preserved_behavior() -> None:
     fn=schema.PackingGroups._flatten_data
     assert inspect.getdoc(fn) and all(p.annotation is not inspect.Parameter.empty for p in inspect.signature(fn).parameters.values())
-    assert get_type_hints(fn)['return'] is dict
+    assert get_type_hints(fn)['return'] == dict[str, object]

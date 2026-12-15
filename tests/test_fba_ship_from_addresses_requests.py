@@ -26,7 +26,7 @@ from response_contract import ContractError, validate_response
 
 URL = "/erp/sc/routing/fba/shipment/shipFromAddressList"
 MAPPING = {name: field.validation_alias or field.alias or name for name, field in schema.ShipFromAddress.model_fields.items()}
-INVALID = [({"sids": v}) for v in (-1, [], {}, "42", ["42"], [None], [1, -2])]
+INVALID = [({"sids": v}) for v in (True, False, [False, 42, 42], -1, [], {}, "42", ["42"], [None], [1, -2])]
 INVALID += [{key: value} for key in ("search_field", "search_value") for value in ("", "  ")]
 INVALID += [{key: value} for key in ("offset", "length") for value in (-1, 1.5, "invalid")]
 
@@ -40,7 +40,7 @@ def response() -> dict[str, object]:
 @pytest.mark.parametrize("arguments,expected", [
     ({}, {}), ({"sids": None, "offset": None, "length": None}, {}),
     ({"sids": 0}, {"sid": [0]}), ({"sids": (42, 43)}, {"sid": [42, 43]}),
-    ({"sids": [False, 42, 42]}, {"sid": [False, 42, 42]}),
+    ({"sids": [0, 42, 42]}, {"sid": [0, 42, 42]}),
     ({"offset": "0", "length": 2.0}, {"length": 2, "offset": 0}),
     ({"offset": 0, "length": 0}, {"length": 0, "offset": 0}),
     ({"search_field": " alias_name ", "search_value": " Synthetic "}, {"search_field": "alias_name", "search_value": "Synthetic"}),

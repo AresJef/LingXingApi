@@ -10,7 +10,7 @@ import pytest
 from pydantic import BaseModel, TypeAdapter, ValidationError
 from pydantic_core import PydanticUndefined
 
-from lingxingapi.base.schema import BaseResponse, ResponseV1, ResponseV2
+from lingxingapi.base.schema import BaseResponse, FlattenDataMixin, ResponseV1, ResponseV2
 from lingxingapi.fba import schema
 from lingxingapi.fields import StrOrNone2Blank
 from shipment_transports_helpers import FIELD_PAIRS, synthetic_response, synthetic_transport
@@ -94,8 +94,8 @@ def test_synthetic_null_alias_becomes_blank_in_all_complete_dumps_and_never_chan
 
 def test_full_response_mro_flattening_and_count_validators_keep_existing_behavior() -> None:
     assert schema.ShipmentTransport.__mro__[:2] == (schema.ShipmentTransport, BaseModel)
-    assert schema.ShipmentTransports.__mro__[:5] == (
-        schema.ShipmentTransports, ResponseV2, ResponseV1, BaseResponse, BaseModel,
+    assert schema.ShipmentTransports.__mro__[:6] == (
+        schema.ShipmentTransports, ResponseV2, ResponseV1, BaseResponse, FlattenDataMixin, BaseModel,
     )
     assert set(schema.ShipmentTransports.__pydantic_decorators__.model_validators) == {
         "_set_count", "_flatten_data",

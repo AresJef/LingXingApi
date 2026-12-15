@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Optional
-from pydantic import ValidationInfo, Field, field_validator
-from lingxingapi import utils
+from pydantic import Field, field_validator
+from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
     NonEmptyStr,
@@ -17,34 +15,29 @@ from lingxingapi.fields import (
 # . Listings
 class Listings(PageOffsetAndLength):
     # 领星店铺ID (Seller.sid)
-    sids: str = Field(alias="sid")
+    sids: fields.CsvNonNegativeInts = Field(alias="sid")
     # 搜索字段, 可选值为: 'msku', 'lsku', 'asin'
-    search_field: Optional[NonEmptyStr] = None
+    search_field: NonEmptyStr | None = None
     # 搜索模式 (0: 模糊搜索, 1: 精确搜索) [默认值 1]
-    search_mode: Optional[NonNegativeInt] = Field(None, alias="exact_search")
+    search_mode: NonNegativeInt | None = Field(None, alias="exact_search")
     # 搜索值 (最多支持10个), 根据 search_field 和 search_mode 进行匹配
-    search_value: Optional[list] = None
+    search_value: fields.NonEmptyStrList | None = None
     # 是否已删除 (0: 未删除, 1: 已删除)
-    is_deleted: Optional[NonNegativeInt] = Field(None, alias="is_delete")
+    is_deleted: NonNegativeInt | None = Field(None, alias="is_delete")
     # 是否已完成领星配对 (1: 已配对, 2: 未配对)
-    is_paired: Optional[NonNegativeInt] = Field(None, alias="is_pair")
+    is_paired: NonNegativeInt | None = Field(None, alias="is_pair")
     # 领星配对更新开始时间, 此参数查询要求 `is_paired=1`
-    pair_start_time: Optional[str] = Field(None, alias="pair_update_start_time")
+    pair_start_time: fields.DateTimeStr | None = Field(None, alias="pair_update_start_time")
     # 领星配对更新结束时间, 此参数查询要求 `is_paired=1`
-    pair_end_time: Optional[str] = Field(None, alias="pair_update_end_time")
+    pair_end_time: fields.DateTimeStr | None = Field(None, alias="pair_update_end_time")
     # 亚马逊更新开始时间
-    update_start_time: Optional[str] = Field(None, alias="listing_update_start_time")
+    update_start_time: fields.DateTimeStr | None = Field(None, alias="listing_update_start_time")
     # 亚马逊更新结束时间
-    update_end_time: Optional[str] = Field(None, alias="listing_update_end_time")
+    update_end_time: fields.DateTimeStr | None = Field(None, alias="listing_update_end_time")
     # 产品类型 (1: 普通产品, 2: 多属性产品)
-    product_type: Optional[NonNegativeInt] = Field(None, alias="store_type")
+    product_type: NonNegativeInt | None = Field(None, alias="store_type")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> str:
-        l = utils.validate_array_of_unsigned_int(v, "领星店铺ID sids")
-        return ",".join(map(str, l))
 
     @field_validator("search_field", mode="before")
     @classmethod
@@ -57,31 +50,6 @@ class Listings(PageOffsetAndLength):
             return "sku"
         return v
 
-    @field_validator("search_value", mode="before")
-    @classmethod
-    def _validate_search_value(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "搜索值 search_value")
-
-    @field_validator(
-        "pair_start_time",
-        "pair_end_time",
-        "update_start_time",
-        "update_end_time",
-        mode="before",
-    )
-    @classmethod
-    def _validate_update_time(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "更新时间 %s" % info.field_name)
-        # fmt: off
-        return "%04d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second,
-        )
-        # fmt: on
-
 
 # . Edit Listing Operators
 class EditListingOperator(Parameter):
@@ -90,15 +58,7 @@ class EditListingOperator(Parameter):
     # 商品ASIN码 (Listing.asin)
     asin: NonEmptyStr
     # 负责人姓名, 最多支持10个负责人, 传入 None 表示清空负责人
-    name: Optional[list] = Field(None, alias="principal_name")
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("name", mode="before")
-    @classmethod
-    def _validate_name(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "负责人名称 name")
+    name: fields.NonEmptyStrList | None = Field(None, alias="principal_name")
 
 
 class EditListingOperators(Parameter):
@@ -127,20 +87,11 @@ class EditListingPrice(Parameter):
     # 商品标准价 (不包含促销, 运费, 积分) (Listing.standard_price)
     standard_price: NonNegativeFloat
     # 商品优惠价 (不包含运费, 积分) (Listing.sale_price)
-    sale_price: Optional[NonNegativeFloat]
+    sale_price: NonNegativeFloat | None
     # 商品优惠价开始时间, 格式为 "YYYY-MM-DD"
-    start_date: Optional[str] = None
+    start_date: fields.DateStr | None = None
     # 商品优惠价结束时间, 格式为 "YYYY-MM-DD"
-    end_date: Optional[str] = None
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("end_date", "start_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "优惠价 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
+    end_date: fields.DateStr | None = None
 
 
 class EditListingPrices(Parameter):
@@ -169,9 +120,9 @@ class PairListingProduct(Parameter):
     # 是否同步Listing图片 (0 否, 1 是)
     sync_pic: NonNegativeInt = Field(alias="is_sync_pic")
     # 亚马逊卖家ID (Sellers.Seller.seller_id)
-    seller_id: Optional[NonEmptyStr] = None
+    seller_id: NonEmptyStr | None = None
     # 亚马逊市场ID (Sellers.Seller.marketplace_id)
-    marketplace_id: Optional[NonEmptyStr] = None
+    marketplace_id: NonEmptyStr | None = None
 
 
 class PairListingProducts(Parameter):
@@ -219,9 +170,9 @@ class UnpairListingProducts(Parameter):
 # . Listing Global Tags
 class ListingGlobalTags(PageOffsetAndLength):
     # 搜索类型, 支持 "tag_name"
-    search_field: Optional[NonEmptyStr] = None
+    search_field: NonEmptyStr | None = None
     # 搜索值, 仅支持字符串作为检索值
-    search_value: Optional[NonEmptyStr] = None
+    search_value: NonEmptyStr | None = None
 
 
 # . Create Listing Global Tag
@@ -271,15 +222,11 @@ class EditListingTag(Parameter):
 
 class SetListingTag(Parameter):
     # 领星标签ID列表 (ListingTag.tag_id)
-    tag_ids: list = Field(alias="tagIds")
+    tag_ids: fields.NonNegativeIntList = Field(alias="tagIds")
     # 亚马逊卖家SKU列表
     mskus: list = Field(alias="bindDetail")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("tag_ids", mode="before")
-    @classmethod
-    def _validate_tag_ids(cls, v) -> list[str]:
-        return utils.validate_array_of_unsigned_int(v, "领星标签ID列表 tag_ids")
 
     @field_validator("mskus", mode="before")
     @classmethod
@@ -295,15 +242,11 @@ class SetListingTag(Parameter):
 
 class UnsetListingTag(Parameter):
     # 领星标签ID列表 (ListingTag.tag_id)
-    tag_ids: list = Field(alias="globalTagIds")
+    tag_ids: fields.NonNegativeIntList = Field(alias="globalTagIds")
     # 亚马逊卖家SKU列表
     mskus: list = Field(alias="bindDetail")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("tag_ids", mode="before")
-    @classmethod
-    def _validate_tag_ids(cls, v) -> list[str]:
-        return utils.validate_array_of_unsigned_int(v, "领星标签ID列表 tag_ids")
 
     @field_validator("mskus", mode="before")
     @classmethod
@@ -351,7 +294,7 @@ class EditListingFbm(Parameter):
     # FBM库存数量
     qty: NonNegativeInt = Field(alias="fbmInventory")
     # 发货/处理天数
-    ship_days: Optional[NonNegativeInt] = Field(None, alias="shipDays")
+    ship_days: NonNegativeInt | None = Field(None, alias="shipDays")
 
 
 class EditListingFbms(Parameter):
@@ -378,40 +321,13 @@ class ListingOperationLogs(PageOffsetAndLength):
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
     # 操作用户ID列表 (Account.user_id)
-    operator_ids: Optional[list] = Field(None, alias="operate_uid")
+    operator_ids: fields.NonEmptyStrList | None = Field(None, alias="operate_uid")
     # 操作类型列表 (1: 调价, 2: 调库存, 3: 修改标题, 4: 编辑商品, 5: B2B调价)
-    operation_types: Optional[list] = Field(None, alias="operate_type")
+    operation_types: fields.NonNegativeIntList | None = Field(None, alias="operate_type")
     # 操作时间开始, 格式为 "YYYY-MM-DD HH:MM:SS"
-    start_time: Optional[str] = Field(None, alias="operate_time_start")
+    start_time: fields.DateTimeStr | None = Field(None, alias="operate_time_start")
     # 操作时间结束, 格式为 "YYYY-MM-DD HH:MM:SS"
-    end_time: Optional[str] = Field(None, alias="operate_time_end")
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("operator_ids", mode="before")
-    @classmethod
-    def _validate_operator_ids(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "操作用户ID operator_ids")
-
-    @field_validator("operation_types", mode="before")
-    @classmethod
-    def _validate_operation_types(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "操作类型 operation_types")
-
-    @field_validator("start_time", "end_time", mode="before")
-    @classmethod
-    def _validate_time(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "操作时间 %s" % info.field_name)
-        # fmt: off
-        return "%04d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
-        )
-        # fmt: on
+    end_time: fields.DateTimeStr | None = Field(None, alias="operate_time_end")
 
 
 # 销售 - 刊登管理 ----------------------------------------------------------------------------------------------------------------
@@ -430,44 +346,19 @@ class AmazonChildCategories(AmazonCategories):
 # . Orders
 class Orders(PageOffsetAndLength):
     # 查询开始时间, 格式为 "YYYY-MM-DD HH:MM:SS"
-    start_time: str = Field(alias="start_date")
+    start_time: fields.DateTimeStr = Field(alias="start_date")
     # 查询结束时间, 格式为 "YYYY-MM-DD HH:MM:SS"
-    end_time: str = Field(alias="end_date")
+    end_time: fields.DateTimeStr = Field(alias="end_date")
     # 查询时间类型 (1: 订购时间[站点时间], 2: 订单修改时间[北京时间], 3: 平台更新时间[UTC时间], 4: 发货时间[站点时间]) [默认值 1]
-    time_type: Optional[NonNegativeInt] = Field(None, alias="date_type")
+    time_type: NonNegativeInt | None = Field(None, alias="date_type")
     # 是否按时间排序 (0: 否, 1: 降序, 2: 升序) [默认值 0]
-    time_sort: Optional[NonNegativeInt] = Field(None, alias="sort_desc_by_date_type")
+    time_sort: NonNegativeInt | None = Field(None, alias="sort_desc_by_date_type")
     # 领星店铺ID列表 (Order.sid)
-    sids: Optional[list] = Field(None, alias="sid_list")
+    sids: fields.NonNegativeIntList | None = Field(None, alias="sid_list")
     # 配送方式 (1: AFN, 2: MFN) (Order.fulfillment_channel)
-    fulfillment_channel: Optional[NonNegativeInt] = None
+    fulfillment_channel: NonNegativeInt | None = None
     # 订单状态列表 ("Pending", "Unshipped", "PartiallyShipped", "Shipped", "Canceled") (Order.order_status)
-    order_status: Optional[list]
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_time", "end_time", mode="before")
-    @classmethod
-    def _validate_time(cls, v, info: ValidationInfo) -> str:
-        dt = utils.validate_datetime(v, True, "查询日期 %s" % info.field_name)
-        # fmt: off
-        return "%04d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
-        )
-        # fmt: on
-
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星店铺ID sid")
-
-    @field_validator("order_status", mode="before")
-    @classmethod
-    def _validate_order_status(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "订单状态 order_status")
+    order_status: fields.NonEmptyStrList | None
 
 
 # . Edit Order Note
@@ -483,96 +374,39 @@ class EditOrderNote(Parameter):
 # . Order Details
 class OrderDetails(Parameter):
     # 亚马逊订单ID列表 (Order.amazon_order_id)
-    amazon_order_ids: str = Field(alias="order_id")
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("amazon_order_ids", mode="before")
-    @classmethod
-    def _validate_amazon_order_ids(cls, v) -> str:
-        ids = utils.validate_array_of_non_empty_str(
-            v, "亚马逊订单ID列表 amazon_order_ids"
-        )
-        return ",".join(ids)
+    amazon_order_ids: fields.CsvNonEmptyStrs = Field(alias="order_id")
 
 
 # . After-Sales Orders
 class AfterSalesOrder(PageOffsetAndLength):
     # 查询开始日期, 左闭右开, 格式为 "YYYY-MM-DD"
-    start_date: str
+    start_date: fields.DateStr
     # 查询结束日期, 左闭右开, 格式为 "YYYY-MM-DD"
-    end_date: str
+    end_date: fields.DateStr
     # 查询日期类型 (1: 售后时间, 2: 订购时间, 3: 更新时间) [默认值: 1]
-    date_type: Optional[NonNegativeInt] = None
+    date_type: NonNegativeInt | None = None
     # 售后类型 (1: 退款, 2: 退货, 3: 换货) [默认查询所有类型]
-    service_type: Optional[str] = Field(None, alias="after_type")
+    service_type: fields.CsvNonNegativeInts | None = Field(None, alias="after_type")
     # 领星店铺ID列表 (Order.sid)
-    sids: Optional[str] = Field(None, alias="sid")
+    sids: fields.CsvNonNegativeInts | None = Field(None, alias="sid")
     # 亚马逊订单ID列表, 最多支持 50 个 (Order.amazon_order_id)
-    amazon_order_ids: Optional[list] = Field(None, alias="amazon_order_id_list")
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v, info: ValidationInfo) -> str:
-        dt = utils.validate_datetime(v, True, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
-
-    @field_validator("service_type", mode="before")
-    @classmethod
-    def _validate_service_type(cls, v) -> str | None:
-        if v is None:
-            return None
-        l = utils.validate_array_of_unsigned_int(v, "售后类型 service_type")
-        return ",".join(map(str, l))
-
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> str | None:
-        if v is None:
-            return None
-        ids = utils.validate_array_of_unsigned_int(v, "店铺ID列表 sids")
-        return ",".join(map(str, ids))
-
-    @field_validator("amazon_order_ids", mode="before")
-    @classmethod
-    def _validate_amazon_order_ids(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(
-            v, "亚马逊订单ID列表 amazon_order_ids"
-        )
+    amazon_order_ids: fields.NonEmptyStrList | None = Field(None, alias="amazon_order_id_list")
 
 
 # . MCF Orders
 class McfOrders(Parameter):
     # 领星店铺ID列表 (Order.sid)
-    sids: Optional[list] = None
+    sids: fields.NonNegativeIntList | None = None
     # 查询开始时间 (不传默认最近6个月)
-    start_date: Optional[str] = None
+    start_date: fields.DateStr | None = None
     # 查询结束时间 (不传默认最近6个月)
-    end_date: Optional[str] = None
+    end_date: fields.DateStr | None = None
     # 查询时期类型 (1: 订购时间[站点时间], 2: 订单修改时间[北京时间]) [默认值: 1]
-    date_type: Optional[NonNegativeInt] = None
+    date_type: NonNegativeInt | None = None
     # 分页偏移量
     offset: NonNegativeInt
     # 分页长度 [最大值 1000]
     length: NonNegativeInt
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星店铺ID sids")
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
 
 # . MCF Fulfillment Order IDs
@@ -614,44 +448,17 @@ class McfOrderTransaction(Parameter):
 # . FBM Orders
 class FbmOrders(Parameter):
     # 领星店铺ID列表 (Order.sid)
-    sids: str = Field(alias="sid")
+    sids: fields.CsvNonNegativeInts = Field(alias="sid")
     # 订购开始时间, 格式为 "YYYY-MM-DD HH:MM:SS"
-    purchase_start_time: Optional[str] = Field(None, alias="start_time")
+    purchase_start_time: fields.DateTimeStr | None = Field(None, alias="start_time")
     # 订购结束时间, 格式为 "YYYY-MM-DD HH:MM:
-    purchase_end_time: Optional[str] = Field(None, alias="end_time")
+    purchase_end_time: fields.DateTimeStr | None = Field(None, alias="end_time")
     # 订单状态 (1: 同步中, 2: 已发货, 3: 未付款, 4: 待审核, 5: 待发货, 6: 不发货)
-    order_status: Optional[str] = None
+    order_status: fields.CsvNonNegativeInts | None = None
     # 分页页码 [默认值 1]
-    page: Optional[NonNegativeInt] = None
+    page: NonNegativeInt | None = None
     # 分页长度 [默认值 100]
-    length: Optional[NonNegativeInt] = None
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> str:
-        l = utils.validate_array_of_unsigned_int(v, "领星店铺ID sids")
-        return ",".join(map(str, l))
-
-    @field_validator("purchase_start_time", "purchase_end_time", mode="before")
-    @classmethod
-    def _validate_time(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "订购时间 %s" % info.field_name)
-        # fmt: off
-        return "%04d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
-        )
-        # fmt: on
-
-    @field_validator("order_status", mode="before")
-    @classmethod
-    def _validate_order_status(cls, v) -> str | None:
-        if v is None:
-            return None
-        l = utils.validate_array_of_unsigned_int(v, "订单状态 order_status")
-        return ",".join(map(str, l))
+    length: NonNegativeInt | None = None
 
 
 # . FBM Order Detail
@@ -664,74 +471,28 @@ class FbmOrderDetail(Parameter):
 # . Promotions
 class Promotions(PageOffsetAndLength):
     # 领星店铺ID列表 (Seller.sid)
-    sids: Optional[list] = None
+    sids: fields.NonNegativeIntList | None = None
     # 优惠券开始日期, 时间间隔长度不超过90天, 格式为 "YYYY-MM-DD"
-    start_date: Optional[str] = None
+    start_date: fields.DateStr | None = None
     # 优惠券结束日期, 时间间隔长度不超过90天, 格式为 "YYYY-MM-DD"
-    end_date: Optional[str] = None
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星店铺ID sids")
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "优惠券日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
+    end_date: fields.DateStr | None = None
 
 
 # . Promotion On Listings
 class PromotionOnListings(PageOffsetAndLength):
     # 站点日期, 格式为 "YYYY-MM-DD"
-    site_date: str
+    site_date: fields.DateStr
     # 促销开始日期, 格式为 "YYYY-MM-DD"
-    start_date: Optional[str] = Field(None, alias="start_time")
+    start_date: fields.DateStr | None = Field(None, alias="start_time")
     # 促销结束日期, 格式为 "YYYY-MM-DD"
-    end_date: Optional[str] = Field(None, alias="end_time")
+    end_date: fields.DateStr | None = Field(None, alias="end_time")
     # 领星店铺ID列表 (Seller.sid)
-    sids: Optional[list] = None
+    sids: fields.NonNegativeIntList | None = None
     # 促销类型 (1: 优惠券, 2: Deal, 3 活动, 4 价格折扣)
-    promotion_type: Optional[list] = Field(None, alias="promotion_category")
+    promotion_type: fields.NonNegativeIntList | None = Field(None, alias="promotion_category")
     # 促销状态 (0: 其他, 1: 进行中, 2: 已过期, 3: 未开始)
-    promotion_status: Optional[list] = Field(None, alias="status")
+    promotion_status: fields.NonNegativeIntList | None = Field(None, alias="status")
     # 商品状态 (-1: 已删除, 0: 停售, 1: 在售)
-    product_status: Optional[list] = None
+    product_status: fields.IntList | None = None
     # 是否叠加优惠券 (0: 否, 1: 是)
-    is_coupon_stacked: Optional[NonNegativeInt] = Field(None, alias="is_overlay")
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("site_date", "start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v, info: ValidationInfo) -> str | None:
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "促销日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
-
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星店铺ID sids")
-
-    @field_validator("promotion_type", "promotion_status", mode="before")
-    @classmethod
-    def _validate_promotion_type(cls, v, info: ValidationInfo) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "促销 %s" % info.field_name)
-
-    @field_validator("product_status", mode="before")
-    @classmethod
-    def _validate_product_status(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_int(v, "商品状态 product_status")
+    is_coupon_stacked: NonNegativeInt | None = Field(None, alias="is_overlay")

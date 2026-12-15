@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.source import param, route, schema
 
@@ -174,10 +172,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Orders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Orders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -331,10 +326,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -438,10 +430,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaReplacementOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaReplacementOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -565,10 +554,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaReturnOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaReturnOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -759,10 +745,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaShipments.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaShipments, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -936,10 +919,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbmReturnOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbmReturnOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1065,10 +1045,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaRemovalOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaRemovalOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1236,10 +1213,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaRemovalShipments.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaRemovalShipments, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1351,10 +1325,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Seller.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Seller, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1442,10 +1413,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Seller.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Seller, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1657,10 +1625,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaInventoryHealth.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaInventoryHealth, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1768,10 +1733,7 @@ class SourceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaInventoryAdjustments.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaInventoryAdjustments, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1851,10 +1813,7 @@ class SourceAPI(BaseAPI):
             "start_time": start_time,
             "end_time": end_time,
         }
-        try:
-            p = param.ExportReportTask.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ExportReportTask, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1929,10 +1888,7 @@ class SourceAPI(BaseAPI):
             "task_id": task_id,
             "region": region,
         }
-        try:
-            p = param.ExportReportResult.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ExportReportResult, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2003,10 +1959,7 @@ class SourceAPI(BaseAPI):
             "report_document_id": report_document_id,
             "region": region,
         }
-        try:
-            p = param.ExportReportRefresh.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ExportReportRefresh, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

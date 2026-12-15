@@ -33,7 +33,7 @@ def _invoke(method: str, ids: tuple[object, ...]) -> ResponseResult:
 
 
 @pytest.mark.parametrize(("method", "operation"), _METHODS)
-@pytest.mark.parametrize("ids", [(870001,), (870002, 870001), (870002, 0, False, 870002)])
+@pytest.mark.parametrize("ids", [(870001,), (870002, 870001), (870002, 0, 870001, 870002)])
 def test_product_operate_public_body_signing_and_result(
     monkeypatch: pytest.MonkeyPatch, method: str, operation: str, ids: tuple[int, ...],
 ) -> None:
@@ -61,7 +61,7 @@ def test_product_operate_public_body_signing_and_result(
 
 
 @pytest.mark.parametrize(("method", "operation"), _METHODS)
-@pytest.mark.parametrize("ids", [(), (-1,), ("10",), (10.0,), (0, -1), (None,), ([10, 11],)])
+@pytest.mark.parametrize("ids", [(), (True,), (870002, 0, False, 870002), (-1,), ("10",), (10.0,), (0, -1), (None,), ([10, 11],)])
 def test_bad_public_id_is_rejected_before_request(
     monkeypatch: pytest.MonkeyPatch, method: str, operation: str, ids: tuple[object, ...],
 ) -> None:

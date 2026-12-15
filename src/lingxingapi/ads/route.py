@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from lingxingapi.base.route import Route
 
-# fmt: off
 # 基础数据 ----------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/newAd/baseData/dspAccountList/
 AD_PROFILES: Route = Route("/basicOpen/baseData/account/list", readonly=True)

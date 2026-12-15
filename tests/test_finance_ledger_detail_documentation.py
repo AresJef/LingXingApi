@@ -27,7 +27,7 @@ def test_docstring_call_output_and_field_examples_match_frozen_evidence() -> Non
     assert values["disposition"] == "UNSELLABLE" and len(values["fnskus"]) == 1
     assert validate_field_examples(schema.LedgerDetailItem) == shown["data"][0]
     assert schema.LedgerDetail.model_fields["data"].examples == [shown["data"]]
-    assert schema.LedgerDetail.model_fields["message"].examples == [shown["message"]]
+    assert shown["message"] == "操作成功"
     assert param.LedgerDetail.model_validate(public_examples()["arguments"]).model_dump_params() == public_examples()["wire"]
 
 

@@ -380,15 +380,14 @@ def test_parameter_metadata_is_a_valid_request_and_documents_preserved_conversio
             "空列表发送空字符串",
         )
     )
-    for name in (
-        "_validate_sids",
-        "_validate_date",
-        "_validate_sub_date",
-        "_validate_sub_date_type",
-        "_validate_shipment_ids",
-        "_validate_shipment_statuses",
-    ):
-        assert inspect.getdoc(getattr(param.Shipments, name))
+    from lingxingapi.fields import CsvNonEmptyStrs, CsvNonNegativeInts, DateStr
+
+    hints = get_type_hints(param.Shipments, include_extras=True)
+    assert hints["sids"] == CsvNonNegativeInts
+    assert hints["start_date"] == hints["end_date"] == DateStr
+    assert hints["sub_start_date"] == hints["sub_end_date"] == DateStr | None
+    assert hints["shipment_ids"] == hints["shipment_statuses"] == CsvNonEmptyStrs | None
+    assert inspect.getdoc(param.Shipments._validate_sub_date_type)
     assert inspect.getdoc(schema.Shipments._flatten_data)
 
 

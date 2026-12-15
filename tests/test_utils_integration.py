@@ -34,6 +34,7 @@ from lingxingapi.warehouse import param as warehouse
 @pytest.mark.parametrize(
     "model,value,expected",
     [
+        (product.EditSpuProductCustomsBaseInfo, {"special_attr_ids": []}, {"special_attr": []}),
         (basic.ExchangeRate, {"date": "2026"}, {"date": "2026-01"}),
         (
             basic.EditExchangeRate,
@@ -43,12 +44,12 @@ from lingxingapi.warehouse import param as warehouse
         (
             sales.Listings,
             {
-                "sids": [0, False, 2, 2],
+                "sids": [0, 1, 2, 2],
                 "search_value": [" a ", "a"],
                 "update_start_time": "2026-09-15T03:04:05+08:00",
             },
             {
-                "sid": "0,False,2,2",
+                "sid": "0,1,2,2",
                 "search_value": ["a", "a"],
                 "listing_update_start_time": "2026-09-15 03:04:05",
             },
@@ -60,13 +61,13 @@ from lingxingapi.warehouse import param as warehouse
         ),
         (
             warehouse.WarehouseBins,
-            {"warehouse_ids": (0, False, 3), "bin_ids": [4, 4]},
-            {"wid": "0,False,3", "id": "4,4"},
+            {"warehouse_ids": (0, 1, 3), "bin_ids": [4, 4]},
+            {"wid": "0,1,3", "id": "4,4"},
         ),
         (
             product.EnableDisableProducts,
-            {"status": "Enable", "lsku_ids": [0, False, 2]},
-            {"batch_status": "Enable", "product_ids": [0, False, 2]},
+            {"status": "Enable", "lsku_ids": [0, 1, 2]},
+            {"batch_status": "Enable", "product_ids": [0, 1, 2]},
         ),
         (
             product.Products,
@@ -75,8 +76,8 @@ from lingxingapi.warehouse import param as warehouse
         ),
         (
             finance.FinanceShare,
-            {"mids": [0, False, 2], "sids": 3},
-            {"countryCodes": [0, False, 2], "sids": [3]},
+            {"mids": [0, 1, 2], "sids": 3},
+            {"countryCodes": [0, 1, 2], "sids": [3]},
         ),
         (
             finance.Settlements,
@@ -104,14 +105,14 @@ from lingxingapi.warehouse import param as warehouse
                 "start_date": "2026-09",
                 "end_date": "2026-09-15",
                 "date_type": 1,
-                "sids": [0, False, 2],
+                "sids": [0, 1, 2],
                 "statuses": [],
             },
             {
                 "dateBegin": "2026-09-01",
                 "dateEnd": "2026-09-15",
                 "dateType": 1,
-                "sids": [0, False, 2],
+                "sids": [0, 1, 2],
                 "statusList": [],
                 "page": 1,
                 "length": 200,
@@ -129,13 +130,13 @@ from lingxingapi.warehouse import param as warehouse
         ),
         (
             tools.MonitorAsins,
-            {"start_time": "2026-09-15T03:04:05", "monitor_levels": [0, False, 1]},
-            {"start_time": "2026-09-15 03:04:05", "levels": [0, False, 1]},
+            {"start_time": "2026-09-15T03:04:05", "monitor_levels": [0, 1, 1]},
+            {"start_time": "2026-09-15 03:04:05", "levels": [0, 1, 1]},
         ),
         (
             sales.PromotionOnListings,
-            {"site_date": "2026-09", "product_status": [-1, False, 1]},
-            {"site_date": "2026-09-01", "product_status": [-1, False, 1]},
+            {"site_date": "2026-09", "product_status": [-1, 1, 1]},
+            {"site_date": "2026-09-01", "product_status": [-1, 1, 1]},
         ),
     ],
 )
@@ -157,6 +158,14 @@ def test_actual_parameter_models_keep_wire_values(
     "model,value",
     [
         (basic.ExchangeRate, {"date": None}),
+        (sales.Listings, {"sids": [0, False, 2]}),
+        (product.EnableDisableProducts, {"status": "Enable", "lsku_ids": [0, False, 2]}),
+        (product.EditSpuProductCustomsBaseInfo, {"special_attr_ids": False}),
+        (product.ProductCategories, {"category_ids": False}),
+        (finance.FinanceShare, {"mids": [0, False, 2]}),
+        (tools.MonitorAsins, {"monitor_levels": [0, False, 1]}),
+        (tools.MonitorAsins, {"search_value": []}),
+        (sales.PromotionOnListings, {"site_date": "2026-09", "product_status": [-1, False, 1]}),
         (sales.Listings, {"sids": []}),
         (warehouse.WarehouseBins, {"warehouse_ids": [-1]}),
         (product.EnableDisableProducts, {"status": "Enable", "lsku_ids": ["1"]}),
@@ -173,15 +182,17 @@ def test_actual_parameter_models_still_reject_invalid_values(
 
 
 @pytest.mark.parametrize("position", [0, 1, 2])
-def test_actual_integer_array_error_keeps_nonnegative_wording(position: int) -> None:
-    ids = [0, False, 2]
-    ids[position] = -1
+@pytest.mark.parametrize("invalid", [-1, True, False])
+def test_actual_integer_array_error_preserves_position(position: int, invalid: int) -> None:
+    ids = [0, 1, 2]
+    ids[position] = invalid
     before = list(ids)
     with pytest.raises(ValidationError) as caught:
         warehouse.WarehouseBins.model_validate_params({"warehouse_ids": ids})
-    original = caught.value.errors(include_url=False)[0]["ctx"]["error"]
-    assert str(original) == "仓库ID warehouse_ids 参数中的元素必须为非负整数, 而非 -1."
-    assert original.__cause__ is None and ids == before
+    error = caught.value.errors(include_url=False)[0]
+    assert error["loc"] == ("warehouse_ids", position)
+    assert error["type"] == ("int_type" if isinstance(invalid, bool) else "greater_than_equal")
+    assert ids == before
 
 
 @pytest.mark.parametrize("value", ["0", "-1"])

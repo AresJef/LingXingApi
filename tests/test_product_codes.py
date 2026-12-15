@@ -178,4 +178,4 @@ def test_product_codes_docs_use_the_formal_redacted_record() -> None:
     record = shown["data"][0]
     assert all(field.examples == [record[name]] for name, field in ProductCode.model_fields.items())
     assert ProductCodes.model_fields["data"].examples == [[record]]
-    assert ProductCodes.model_fields["message"].examples == [shown["message"]]
+    assert shown["message"] == "成功"

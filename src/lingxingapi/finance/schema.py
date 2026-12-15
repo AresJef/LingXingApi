@@ -1,13 +1,11 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Optional
 from rstimes import parse_str as _parse_str
-from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi import utils
 from lingxingapi.base.schema import ResponseV1, ResponseV1TraceId, FlattenDataRecords
-from lingxingapi.fields import ResponseMessage, IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
 
 
 # 用户自定义费用管理 --------------------------------------------------------------------------------------------------------------
@@ -46,13 +44,6 @@ class UserFeeType(BaseModel):
 class UserFeeTypes(ResponseV1):
     """用户自定义费用类型列表"""
 
-    message: ResponseMessage = Field(
-        description="提示信息，兼容msg；同时提供时优先使用message，None沿用默认成功提示",
-        examples=["操作成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[UserFeeType] = Field(
         description="用户自定义费用类型列表",
         examples=[
@@ -1248,7 +1239,7 @@ class Settlement(BaseModel):
         # - - - - - - - - - -
         validation_alias="reconciliationResultMap",
     )
-    settlement_account_info: Optional[SettlementAccountInfo] = Field(
+    settlement_account_info: SettlementAccountInfo | None = Field(
         description="结算关联的账户信息 [原字段 'accountInfo']",
         examples=[
             {
@@ -1698,13 +1689,6 @@ class ShipmentSettlement(BaseModel):
 class ShipmentSettlements(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊发货与结算差异列表"""
 
-    message: ResponseMessage = Field(
-        description="提示信息，兼容msg；同时提供时优先使用message，None沿用默认成功提示",
-        examples=["操作成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[ShipmentSettlement] = Field(
         description="发货结算商品明细列表。 [原字段 'data.records']",
         examples=[
@@ -2056,13 +2040,6 @@ class LedgerDetailItem(BaseModel):
 class LedgerDetail(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存明细台账列表"""
 
-    message: ResponseMessage = Field(
-        description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
-        examples=["操作成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[LedgerDetailItem] = Field(
         description="当前页的库存事件明细。 [原字段 'data.records']",
         examples=[
@@ -2277,13 +2254,6 @@ class LedgerSummaryItem(BaseModel):
 class LedgerSummary(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存汇总台账列表"""
 
-    message: ResponseMessage = Field(
-        description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
-        examples=["操作成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[LedgerSummaryItem] = Field(
         description="当前页按查询月份或日期汇总的库存台账记录。 [原字段 'data.records']",
         examples=[
@@ -2538,13 +2508,6 @@ class LedgerValuationItem(BaseModel):
 class LedgerValuation(ResponseV1TraceId, FlattenDataRecords):
     """亚马逊库存价值台账列表。"""
 
-    message: ResponseMessage = Field(
-        description="接口提示信息；兼容 msg，优先 message；选中值为 null 或两键均缺失时使用默认成功提示。",
-        examples=["操作成功"],
-        # - - - - - - - - - -
-        default="success",
-        validation_alias=AliasChoices("message", "msg"),
-    )
     data: list[LedgerValuationItem] = Field(
         description="当前页的 FBA 成本计价流水记录。 [原字段 'data.records']",
         examples=[

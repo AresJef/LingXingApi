@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base import param as base_param
 from lingxingapi.base import schema as base_schema
@@ -236,10 +234,7 @@ class ProductAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Products.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Products, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -598,10 +593,7 @@ class ProductAPI(BaseAPI):
             "lskus": lskus,
             "sku_identifiers": sku_identifiers,
         }
-        try:
-            p = param.ProductDetails.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ProductDetails, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -651,10 +643,7 @@ class ProductAPI(BaseAPI):
             "status": "Enable",
             "lsku_ids": list(lsku_ids),
         }
-        try:
-            p = param.EnableDisableProducts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EnableDisableProducts, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -704,10 +693,7 @@ class ProductAPI(BaseAPI):
             "status": "Disable",
             "lsku_ids": list(lsku_ids),
         }
-        try:
-            p = param.EnableDisableProducts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EnableDisableProducts, args, url)
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return base_schema.ResponseResult.model_validate(data)
@@ -964,10 +950,7 @@ class ProductAPI(BaseAPI):
             "qc_standard": qc_standard,
             "custom_fields": custom_fields,
         }
-        try:
-            p = param.EditProduct.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditProduct, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1054,10 +1037,7 @@ class ProductAPI(BaseAPI):
         url = route.SPU_PRODUCTS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1367,10 +1347,7 @@ class ProductAPI(BaseAPI):
         url = route.SPU_PRODUCT_DETAIL
         # 解析并验证参数
         args = {"spu_id": spu_id, "spu": spu}
-        try:
-            p = param.SpuProductDetail.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SpuProductDetail, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1511,10 +1488,7 @@ class ProductAPI(BaseAPI):
             "auxiliary_materials": auxiliary_materials,
             "attr_skcs": attr_skcs,
         }
-        try:
-            p = param.EditSpuProduct.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditSpuProduct, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1596,10 +1570,7 @@ class ProductAPI(BaseAPI):
         url = route.BUNDLE_PRODUCTS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1726,10 +1697,7 @@ class ProductAPI(BaseAPI):
             "operator_ids": operator_ids,
             "operator_edit_mode": operator_edit_mode,
         }
-        try:
-            p = param.EditBundleProduct.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditBundleProduct, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1837,10 +1805,7 @@ class ProductAPI(BaseAPI):
         url = route.AUXILIARY_MATERIALS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1959,10 +1924,7 @@ class ProductAPI(BaseAPI):
             "supplier_quotes": supplier_quotes,
             "operator_ids": operator_ids,
         }
-        try:
-            p = param.EditAuxiliaryMaterial.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditAuxiliaryMaterial, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2041,10 +2003,7 @@ class ProductAPI(BaseAPI):
         url = route.PRODUCT_CODES
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2095,10 +2054,7 @@ class ProductAPI(BaseAPI):
         url = route.CREATE_PRODUCT_CODE
         # 解析并验证参数
         args = {"code_type": code_type, "codes": codes}
-        try:
-            p = param.CreateProductCode.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CreateProductCode, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2204,10 +2160,7 @@ class ProductAPI(BaseAPI):
         url = route.CREATE_PRODUCT_GLOBAL_TAG
         # 解析并验证参数
         args = {"tag_name": tag_name}
-        try:
-            p = param.CreateProductGlobalTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CreateProductGlobalTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2270,10 +2223,7 @@ class ProductAPI(BaseAPI):
         url = route.SET_PRODUCT_TAG
         # 解析并验证参数
         args = {"mode": mode, "product_tags": product_tags}
-        try:
-            p = param.SetProductTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SetProductTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2337,10 +2287,7 @@ class ProductAPI(BaseAPI):
         url = route.UNSET_PRODUCT_TAG
         # 解析并验证参数
         args = {"mode": mode, "product_tags": product_tags}
-        try:
-            p = param.UnsetProductTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.UnsetProductTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2422,10 +2369,7 @@ class ProductAPI(BaseAPI):
         url = route.PRODUCT_GLOBAL_ATTRIBUTES
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2496,10 +2440,7 @@ class ProductAPI(BaseAPI):
         url = route.EDIT_PRODUCT_GLOBAL_ATTRIBUTE
         # 解析并验证参数
         args = {"attr_name": attr_name, "attr_values": attr_values, "attr_id": attr_id}
-        try:
-            p = param.EditProductGlobalAttribute.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditProductGlobalAttribute, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2564,10 +2505,7 @@ class ProductAPI(BaseAPI):
         url = route.PRODUCT_BRANDS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = base_param.PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(base_param.PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2642,10 +2580,7 @@ class ProductAPI(BaseAPI):
         url = route.EDIT_PRODUCT_BRANDS
         # 解析并验证参数
         args = {"brands": brand}
-        try:
-            p = param.EditProductBrands.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditProductBrands, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2714,10 +2649,7 @@ class ProductAPI(BaseAPI):
         url = route.PRODUCT_CATEGORIES
         # 解析并验证参数
         args = {"category_ids": category_id, "offset": offset, "length": length}
-        try:
-            p = param.ProductCategories.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ProductCategories, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2794,10 +2726,7 @@ class ProductAPI(BaseAPI):
         url = route.EDIT_PRODUCT_CATEGORIES
         # 解析并验证参数
         args = {"categories": category}
-        try:
-            p = param.EditProductCategories.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditProductCategories, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

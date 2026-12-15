@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Optional
 from pydantic import ValidationInfo, Field, field_validator
-from lingxingapi import utils
+from lingxingapi import fields, utils
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 
@@ -194,7 +192,7 @@ class EditSupplier(Parameter):
         default=None,
         alias="payment_account_group",
     )
-    purchase_staff_ids: list[int] | None = Field(
+    purchase_staff_ids: fields.AllowEmptyNonNegativeIntList | None = Field(
         description="采购跟进人员 ID；编辑时省略保留原关联，传空列表解除关联 [原参数 'purchaser']",
         examples=[[90001]],
         # - - - - - - - - - -
@@ -235,24 +233,12 @@ class EditSupplier(Parameter):
         alias="remark",
     )
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("purchase_staff_ids", mode="before")
-    @classmethod
-    def _validate_purchase_staff_ids(cls, v: object) -> list[int] | None:
-        if v is None:
-            return None
-        if isinstance(v, (list, tuple)) and not v:
-            return []
-        return utils.validate_array_of_unsigned_int(
-            v, "采购跟进人员ID purchase_staff_ids"
-        )
-
 
 # . Purchase Plans -------------------------------------------------------------------------------------------------------------
 class PurchasePlans(PageOffsetAndLength):
     """查询采购计划参数"""
 
-    date_type: str = Field(
+    date_type: NonEmptyStr = Field(
         description="日期维度，1 创建时间，2 预计到货日期，3 更新时间 [原参数 'search_field_time']",
         examples=[1],
         # - - - - - - - - - -
@@ -266,34 +252,34 @@ class PurchasePlans(PageOffsetAndLength):
         description="查询终点，包含当天或指定时刻；按更新时间查整天时填到当天 23:59:59",
         examples=["2026-11-26"],
     )
-    plan_numbers: Optional[list] = Field(
+    plan_numbers: fields.NonEmptyStrList | None = Field(
         description="采购计划单号，可传一个或多个 [原参数 'plan_sns']",
         examples=[["PP991126001"]],
         # - - - - - - - - - -
         default=None,
         alias="plan_sns",
     )
-    status: Optional[list] = Field(
+    status: fields.IntList | None = Field(
         description="采购计划状态：2 待采购，-2 已完成，121 待审批，122 已驳回，-3 或 124 已作废",
         examples=[[-3]],
         # - - - - - - - - - -
         default=None,
     )
-    is_bundled: Optional[NonNegativeInt] = Field(
+    is_bundled: NonNegativeInt | None = Field(
         description="是否为捆绑商品，0 否，1 是 [原参数 'is_combo']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="is_combo",
     )
-    has_process_plan: Optional[NonNegativeInt] = Field(
+    has_process_plan: NonNegativeInt | None = Field(
         description="是否关联加工计划，0 否，1 是 [原参数 'is_related_process_plan']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="is_related_process_plan",
     )
-    sids: Optional[list] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺 ID，可传一个或多个",
         examples=[[0]],
         # - - - - - - - - - -
@@ -304,7 +290,7 @@ class PurchasePlans(PageOffsetAndLength):
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
     def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        dt = utils.validate_datetime(v, True, "查询日期 %s" % info.field_name)
+        dt = utils.parse_datetime(v, "查询日期 %s" % info.field_name)
         return dt.strftime("%Y-%m-%d %H:%M:%S" if info.data.get("date_type") == "update_time" else "%Y-%m-%d")
 
     @field_validator("date_type", mode="before")
@@ -316,28 +302,9 @@ class PurchasePlans(PageOffsetAndLength):
             return "expect_arrive_time"
         elif v == 3:
             return "update_time"
-        return utils.validate_non_empty_str(v, "查询日期类型 date_type")
-
-    @field_validator("plan_numbers", mode="before")
-    @classmethod
-    def _validate_plan_numbers(cls, v: object) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "采购计划单号列表 plan_numbers")
-
-    @field_validator("status", mode="before")
-    @classmethod
-    def _validate_status(cls, v: object) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_int(v, "采购计划状态列表 status")
-
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v: object) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星店铺ID列表 sids")
+        if not isinstance(v, str):
+            raise ValueError("查询日期类型 date_type 必须是字符串")
+        return v
 
 
 # . Create Purchase Plan -------------------------------------------------------------------------------------------------------

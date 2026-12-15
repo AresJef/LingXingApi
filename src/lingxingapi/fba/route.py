@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from lingxingapi.base.route import Route
 
-# fmt: off
 # FBA - FBA货件 (STA) ----------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/FBA/QuerySTATaskList/
 STA_PLANS: Route = Route("/amzStaServer/openapi/inbound-plan/page", readonly=True)

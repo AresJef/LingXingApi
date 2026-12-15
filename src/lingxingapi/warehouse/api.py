@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.warehouse import param, route, schema
 
@@ -122,10 +120,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Warehouses.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Warehouses, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -234,10 +229,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.WarehouseBins.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.WarehouseBins, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -405,10 +397,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaInventory.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaInventory, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -707,10 +696,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.FbaInventoryDetails.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbaInventoryDetails, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -886,10 +872,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AwdInventory.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, urls, args) from err
+        p = BaseAPI._validate_params(param.AwdInventory, args, urls)
 
         # 发送请求
         data = await self._request_with_sign("POST", urls, body=p.model_dump_params())
@@ -1075,10 +1058,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventory.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventory, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1198,10 +1178,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventoryBins.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventoryBins, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1368,10 +1345,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventoryBatches.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventoryBatches, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1545,10 +1519,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventoryRecords.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventoryRecords, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1810,10 +1781,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventoryOperations.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventoryOperations, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1971,10 +1939,7 @@ class WarehouseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SellerInventoryBinRecords.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SellerInventoryBinRecords, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

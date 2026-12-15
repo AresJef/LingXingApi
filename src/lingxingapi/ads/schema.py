@@ -1,8 +1,6 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from lingxingapi.base.schema import ResponseV1, ResponseV1Token
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
@@ -1047,13 +1045,13 @@ class SbCreativeConfig(BaseModel):
         # - - - - - - - - - -
         validation_alias="creativeVersion",
     )
-    asins: Optional[list[str]] = Field(
+    asins: list[str] | None = Field(
         description="广告创意 ASIN 列表",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -
         default=None,
     )
-    asin_excluded: Optional[list[str]] = Field(
+    asin_excluded: list[str] | None = Field(
         description="广告创意排除 ASIN 列表 [原字段 'asinExclusions']",
         examples=[["A0A0A0AAJN"]],
         # - - - - - - - - - -
@@ -1098,7 +1096,7 @@ class SbCreativeConfig(BaseModel):
         # - - - - - - - - - -
         default=None,
     )
-    headlines: Optional[list[str]] = Field(
+    headlines: list[str] | None = Field(
         description="头条列表",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
@@ -1111,7 +1109,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="originalHeadline",
     )
-    headlines_original: Optional[list[str]] = Field(
+    headlines_original: list[str] | None = Field(
         description="原始头条列表 [原字段 'originalHeadlines']",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
@@ -1136,7 +1134,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="customImageUrl",
     )
-    custom_images: Optional[list[SbCreativeCustomImage]] = Field(
+    custom_images: list[SbCreativeCustomImage] | None = Field(
         description="图片素材列表 [原字段 'customImages']",
         examples=[
             [
@@ -1150,21 +1148,21 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="customImages",
     )
-    optimize_properties: Optional[list[str]] = Field(
+    optimize_properties: list[str] | None = Field(
         description="优化属性列表 [原字段 'creativePropertiesToOptimize']",
         examples=[["HEADLINE"]],
         # - - - - - - - - - -
         default=None,
         validation_alias="creativePropertiesToOptimize",
     )
-    video_asset_ids: Optional[list[str]] = Field(
+    video_asset_ids: list[str] | None = Field(
         description="视频素材ID列表 [原字段 'videoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
         default=None,
         validation_alias="videoAssetIds",
     )
-    video_original_asset_ids: Optional[list[str]] = Field(
+    video_original_asset_ids: list[str] | None = Field(
         description="原始素材ID列表 [原字段 'originalVideoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
@@ -1178,7 +1176,7 @@ class SbCreativeConfig(BaseModel):
         default=None,
         validation_alias="collectionType",
     )
-    subpages: Optional[list[SbCreativeSubpage]] = Field(
+    subpages: list[SbCreativeSubpage] | None = Field(
         description="子页面列表",
         examples=[
             [
@@ -1310,7 +1308,7 @@ class SbCreative(BaseModel):
             ]
         ],
     )
-    landing_page: Optional[SbCreativeLandingPage] = Field(
+    landing_page: SbCreativeLandingPage | None = Field(
         description="广告创意着陆页",
         examples=[
             {
@@ -1321,7 +1319,7 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         default=None,
     )
-    asins: Optional[list[str]] = Field(
+    asins: list[str] | None = Field(
         description="广告创意 ASIN 列表 [原字段 'asin']",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -

@@ -24,7 +24,7 @@ def test_api_call_complete_output_and_field_examples_match_frozen_source() -> No
     assert {keyword.arg: ast.literal_eval(keyword.value) for keyword in call.keywords} == public_examples()['arguments']
     assert validate_field_examples(schema.LedgerSummaryItem) == shown['data'][0]
     assert schema.LedgerSummary.model_fields['data'].examples == [shown['data']]
-    assert schema.LedgerSummary.model_fields['message'].examples == [shown['message']]
+    assert shown["message"] == "操作成功"
     assert list(shown['data'][0]) == list(WIRE_FIELDS.values())
     assert param.LedgerSummary.model_validate(public_examples()['arguments']).model_dump_params() == public_examples()['wire']
 

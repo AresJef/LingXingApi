@@ -22,7 +22,7 @@ def add(field: str, rows: Iterable[dict[str, object]]) -> None:
         CASES.append(pytest.param(field, value, expected, id=field+"-"+label))
 add("date_type", [("one",1,"01"),("two",2,"02"),("string-one","1","01"),("string-two","2","02"),("wire-one","01","01"),("wire-two","02","02"),("unknown","03","03"),("text","abc","abc"),("trim"," 01 ","01"),("true",True,REJECT),("false",False,REJECT),("none",None,REJECT),("float-one",1.0,REJECT),("float-two",2.0,REJECT),("three",3,REJECT),("empty","",REJECT),("blank"," ",REJECT)])
 for field in ("transaction_types", "dispositions"):
-    add(field,[("scalar",1,[1]),("multi",[1,2],[1,2]),("tuple",(1,2),[1,2]),("duplicate",[1,1],[1,1]),("zero",0,[0]),("unknown",999,[999]),("true",True,[True]),("bool-items",[True,False],[True,False]),("empty",[],REJECT),("none",None,OMIT),("blank"," ",REJECT),("str","1",REJECT),("str-item",["1"],REJECT),("negative",[-1],REJECT),("float",[1.0],REJECT),("none-item",[None],REJECT),("dict",{},REJECT)])
+    add(field,[("scalar",1,[1]),("multi",[1,2],[1,2]),("tuple",(1,2),[1,2]),("duplicate",[1,1],[1,1]),("zero",0,[0]),("unknown",999,[999]),("true",True,REJECT),("bool-items",[True,False],REJECT),("empty",[],REJECT),("none",None,OMIT),("blank"," ",REJECT),("str","1",REJECT),("str-item",["1"],REJECT),("negative",[-1],REJECT),("float",[1.0],REJECT),("none-item",[None],REJECT),("dict",{},REJECT)])
 for field in ("transaction_numbers","source_numbers","warehouse_names","seller_names","mskus","lskus"):
     add(field,[("scalar","A",["A"]),("multi",["A","B"],["A","B"]),("tuple",("A","B"),["A","B"]),("trim-duplicates",[" A ","A"],["A","A"]),("empty",[],[]),("none",None,OMIT),("blank"," ",REJECT),("empty-str","",REJECT),("blank-item",[" "],REJECT),("none-item",[None],REJECT),("number",1,REJECT),("number-item",[1],REJECT),("bool",True,REJECT),("dict",{},REJECT)])
 for field in ("offset", "length"):
@@ -63,7 +63,6 @@ def test_model_and_public_api(field: str,value: object,expected: int | list[bool
         exact(output.get(ALIASES[field],OMIT),expected)
         with pytest.raises(Captured): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
         assert spy.calls == [(("POST","/cost/center/api/cost/stream"),{"body":output})]
-        # bool values in untyped int lists survive the serialized JSON body.
         exact(json.loads(json.dumps(output)).get(ALIASES[field],OMIT), expected)
 
 @pytest.mark.parametrize("start,end",[("2026-09-30","2026-10-01"),("2026-10-31","2026-10-01"),("2026-10-01","2026-10-01")])
@@ -437,4 +436,4 @@ def test_valuation_complete_field_examples_match_single_coherent_api_row() -> No
     _, shown = documentation_example(FinanceAPI.LedgerValuation)
     assert item == shown["data"][0]
     assert schema.LedgerValuation.model_fields["data"].examples == [[item]]
-    assert schema.LedgerValuation.model_fields["message"].examples == [shown["message"]]
+    assert shown["message"] == "操作成功"

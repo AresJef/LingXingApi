@@ -218,10 +218,14 @@ def test_parameter_and_validator_documentation_examples_run_without_network() ->
     runner = doctest.DocTestRunner()
     objects = (
         param.AdsOperationLogs,
-        param.AdsOperationLogs._validate_date,
         param.AdsOperationLogs._validate_ad_type,
     )
-    rules = ("起止日期间隔不得超过一个月", "不转换时区", "广告类型转为小写")
+    from lingxingapi.fields import DateStr
+
+    hints = get_type_hints(param.AdsOperationLogs, include_extras=True)
+    assert hints["start_date"] == hints["end_date"] == DateStr
+    assert "不转换时区" in inspect.getdoc(param.AdsOperationLogs)
+    rules = ("起止日期间隔不得超过一个月", "广告类型转为小写")
     for item, rule in zip(objects, rules, strict=True):
         doc = inspect.getdoc(item)
         assert "Examples:" in doc and "Raises:" not in doc and rule in doc

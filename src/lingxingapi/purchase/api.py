@@ -1,8 +1,6 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import datetime
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base.param import PageOffsetAndLength
 from lingxingapi.base.schema import ResponseResult
@@ -146,10 +144,7 @@ class PurchaseAPI(BaseAPI):
         url = route.SUPPLIERS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -288,10 +283,7 @@ class PurchaseAPI(BaseAPI):
             "settlement_desc": settlement_desc,
             "note": note,
         }
-        try:
-            p = param.EditSupplier.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditSupplier, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -362,10 +354,7 @@ class PurchaseAPI(BaseAPI):
         url = route.PURCHASERS
         # 解析并验证参数
         args = {"offset": offset, "length": length}
-        try:
-            p = PageOffsetAndLength.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(PageOffsetAndLength, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -548,10 +537,7 @@ class PurchaseAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.PurchasePlans.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.PurchasePlans, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -627,10 +613,7 @@ class PurchaseAPI(BaseAPI):
         url = route.CREATE_PURCHASE_PLAN
         # 解析并验证参数
         args = {"items": items, "purchase_note": purchase_note, "custom_fields": custom_fields}
-        try:
-            p = param.CreatePurchasePlan.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CreatePurchasePlan, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -688,10 +671,7 @@ class PurchaseAPI(BaseAPI):
         url = route.EDIT_PURCHASE_PLAN_NOTES
         # 解析并验证参数
         args = {"purchase_note": purchase_note, "plan_numbers": plan_numbers, "plan_batch_numbers": plan_batch_numbers}
-        try:
-            p = param.EditPurchasePlanNotes.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditPurchasePlanNotes, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -743,10 +723,7 @@ class PurchaseAPI(BaseAPI):
         url = route.CANCEL_PURCHASE_PLANS
         # 解析并验证参数
         args = {"plan_numbers": plan_numbers, "reason": reason}
-        try:
-            p = param.CancelPurchasePlans.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CancelPurchasePlans, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

@@ -100,6 +100,8 @@ def test_public_method_and_wire_body(
         {"sids": []},
         {"mids": [-1]},
         {"sids": [-1]},
+        {"sids": False},
+        {"mids": [True]},
         {"mids": [None]},
         {"sids": [None]},
         {"mids": "1"},
@@ -163,11 +165,6 @@ def test_legacy_non_strict_numeric_rules_and_server_validated_values_not_silentl
         "sortField": "future-field",
         "sortType": "asc",
     }
-    # Existing ID helper accepts Python bool as an int subclass. This is local
-    # compatibility evidence only, not a promised or tested server query.
-    assert param.Receivables.model_validate_params(
-        {"settlement_date": "2026-10", "sids": False}
-    )["sids"] == [False]
 
 
 @pytest.mark.parametrize(

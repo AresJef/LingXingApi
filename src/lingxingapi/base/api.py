@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import asyncio
@@ -192,12 +191,10 @@ def parse_response_data(
         if errno == 102:
             raise errors.InvalidParametersError("参数不合法", url, data, code)
         if errno == 3001001:
-            # fmt: off
             raise errors.InvalidParametersError(
                 "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
                 url, data, code,
             )
-            # fmt: on
         if errno == 3001022:
             raise errors.InvalidParametersError(
                 "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
@@ -544,8 +541,16 @@ class BaseAPI:
             details = [
                 (item["loc"], item["type"]) for item in exc.errors(include_input=False)
             ]
-            raise errors.InvalidParametersError(
-                "参数校验失败", url, errors._redact_diagnostic(details)
-            ) from None
+            try:
+                sensitive = errors._has_sensitive_key(args) or any(
+                    str(part).casefold() in errors._SENSITIVE
+                    for loc, _ in details
+                    for part in loc
+                )
+            except Exception:
+                sensitive = True
+            if sensitive:
+                raise errors.InvalidParametersError("参数校验失败", url) from None
+            raise errors.InvalidParametersError("参数校验失败", url, details) from exc
         except Exception:
             raise errors.InvalidParametersError("参数校验失败", url) from None

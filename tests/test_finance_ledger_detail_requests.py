@@ -264,10 +264,21 @@ def test_all_detail_parameter_fields_have_single_value_documentation() -> None:
 
 
 def test_detail_validator_docs_describe_preserved_normalization_rules() -> None:
+    from lingxingapi.fields import DateStr, NonEmptyStrList
+
+    hints = get_type_hints(param.LedgerDetail, include_extras=True)
+    assert hints["seller_ids"] == NonEmptyStrList
+    for name in ("seller_ids", "asins", "mskus", "fnskus", "country_codes"):
+        if name != "seller_ids":
+            assert hints[name] == NonEmptyStrList | None
+        doc = param.LedgerDetail.model_fields[name].description
+        assert all(phrase in doc for phrase in ("去除首尾空白", "重复项", "空容器"))
+    for name in ("start_date", "end_date"):
+        assert hints[name] == DateStr
+        doc = param.LedgerDetail.model_fields[name].description
+        assert "拒绝 None" in doc and "先后关系" in doc
+    assert param.LedgerDetail.model_validate({**BASE, "end_date": 0}).end_date == "1970-01-01"
     expected = {
-        "_validate_seller_ids": ("裁剪", "重复项", "空容器"),
-        "_validate_date": ("拒绝 None", "1970-01-01", "不校验日期先后"),
-        "_validate_list_of_str": ("None", "重复项", "空容器"),
         "_validate_event_types": ("裁剪后映射", "重复项", "未知非空值"),
         "_validate_disposition": ("精确匹配", "不将带空白名称重新映射"),
     }

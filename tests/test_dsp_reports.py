@@ -14,7 +14,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from aiohttp import ClientSession
-from pydantic import ValidationError, ValidationInfo
+from pydantic import ValidationError
 
 from lingxingapi import API, errors
 from lingxingapi.ads import param, route, schema
@@ -267,10 +267,12 @@ def test_dsp_existing_field_examples_are_complete_and_preserve_official_metrics(
 
 
 def test_dsp_date_validator_documents_supported_types_without_changing_parser() -> None:
-    hints = get_type_hints(param.DspReports._validate_date)
-    assert hints == {"v": str | datetime.date | datetime.datetime, "info": ValidationInfo, "return": str}
-    assert param.DspReports._validate_date.__doc__
+    from lingxingapi.fields import DateStr
+
+    hints = get_type_hints(param.DspReports, include_extras=True)
     for name in ("start_date", "end_date"):
+        assert hints[name] == DateStr
+        assert f"{name} (str | date | datetime)" in param.DspReports.__doc__
         field = param.DspReports.model_fields[name]
         assert field.description and field.examples and field.is_required()
 

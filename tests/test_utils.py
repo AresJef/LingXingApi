@@ -16,6 +16,7 @@ from rstimes import Pydt
 from pydantic import Field
 
 from lingxingapi import utils
+from lingxingapi.basic.param import _validate_exchange_rate
 from lingxingapi.base.param import Parameter
 
 
@@ -158,123 +159,6 @@ def test_now_ts_truncates_wall_clock(
     assert clock.call_count == 2
 
 
-class Text(str):
-    pass
-
-
-class Integer(int):
-    pass
-
-
-@pytest.mark.parametrize("name,value,expected", [
-    ("validate_str", "", ""), ("validate_str", "  a  ", "  a  "),
-    ("validate_str", Text("a"), Text("a")),
-    ("validate_non_empty_str", " \t中文\u3000", "中文"),
-    ("validate_non_empty_str", Text(" a "), "a"),
-    ("validate_int", -1, -1), ("validate_int", 0, 0),
-    ("validate_int", True, True), ("validate_int", Integer(3), Integer(3)),
-    ("validate_unsigned_int", 0, 0), ("validate_unsigned_int", False, False),
-    ("validate_unsigned_int", True, True), ("validate_unsigned_int", Integer(3), Integer(3)),
-])
-def test_string_integer_scalar_success(name: str, value: int | str, expected: int | str) -> None:
-    result = getattr(utils, name)(value, "value")
-    assert result == expected and type(result) is type(expected)
-    if name != "validate_non_empty_str":
-        assert result is value
-
-
-@pytest.mark.parametrize("name,value,message", [
-    ("validate_str", None, "value 参数必须是 str 类型, 而非 <class 'NoneType'>."),
-    ("validate_str", b"a", "value 参数必须是 str 类型, 而非 <class 'bytes'>."),
-    ("validate_non_empty_str", 1, "value 参数必须是 str 类型, 而非 <class 'int'>."),
-    ("validate_non_empty_str", "", "value 参数必须为非空字符串."),
-    ("validate_non_empty_str", " \t\u3000", "value 参数必须为非空字符串."),
-    ("validate_int", 1.0, "value 参数必须是 int 类型, 而非 <class 'float'>."),
-    ("validate_int", "1", "value 参数必须是 int 类型, 而非 <class 'str'>."),
-    ("validate_unsigned_int", -1, "value 参数必须为非负整数, 而非 -1."),
-    ("validate_unsigned_int", None, "value 参数必须是 int 类型, 而非 <class 'NoneType'>."),
-])
-def test_string_integer_scalar_errors(
-    name: str,
-    value: bytes | float | int | str | None,
-    message: str,
-) -> None:
-    with pytest.raises(ValueError) as caught:
-        getattr(utils, name)(value, "value")
-    assert str(caught.value) == message
-    assert caught.value.__cause__ is None and caught.value.__context__ is None
-
-
-@pytest.mark.parametrize("name,value,expected", [
-    ("validate_array_of_str", "", [""]),
-    ("validate_array_of_str", ("", "  a  ", "a"), ["", "  a  ", "a"]),
-    ("validate_array_of_non_empty_str", " a ", ["a"]),
-    ("validate_array_of_non_empty_str", [], []),
-    ("validate_array_of_non_empty_str", (), []),
-    ("validate_array_of_non_empty_str", [" a ", "a"], ["a", "a"]),
-    ("validate_array_of_int", False, [False]),
-    ("validate_array_of_int", [-1, 0, True, 0], [-1, 0, True, 0]),
-    ("validate_array_of_int", (Integer(1),), [Integer(1)]),
-    ("validate_array_of_unsigned_int", 0, [0]),
-    ("validate_array_of_unsigned_int", (False, 0, 1, 0), [False, 0, 1, 0]),
-])
-def test_array_success_preserves_input_types_order_duplicates(
-    name: str,
-    value: list[int | str] | tuple[int | str, ...] | int | str,
-    expected: list[int | str],
-) -> None:
-    before = deepcopy(value)
-    result = getattr(utils, name)(value, "value")
-    assert type(result) is list and result == expected
-    assert [type(x) for x in result] == [type(x) for x in expected]
-    assert value == before and result is not value
-
-
-@pytest.mark.parametrize("name", [
-    "validate_array_of_str", "validate_array_of_int", "validate_array_of_unsigned_int",
-
-])
-@pytest.mark.parametrize("value", [[], ()])
-def test_empty_arrays_rejected(name: str, value: list[object] | tuple[()]) -> None:
-    with pytest.raises(ValueError) as caught:
-        getattr(utils, name)(value, "value")
-    assert str(caught.value) == "value 参数不能为空."
-
-
-@pytest.mark.parametrize("name,value,kind", [
-    ("validate_array_of_str", {"a"}, "set"),
-    ("validate_array_of_non_empty_str", None, "NoneType"),
-    ("validate_array_of_int", "1", "str"),
-    ("validate_array_of_unsigned_int", 1.0, "float"),
-])
-def test_array_scalar_restrictions(name: str, value: object, kind: str) -> None:
-    with pytest.raises(ValueError) as caught:
-        getattr(utils, name)(value, "value")
-    assert str(caught.value) == f"value 参数必须是列表或元组类型, 而非 <class '{kind if kind != 'Decimal' else 'decimal.Decimal'}'>."
-
-
-@pytest.mark.parametrize("name,valid,bad,message", [
-    ("validate_array_of_str", "a", 1, "value 参数中的元素必须是 str 类型, 而非 <class 'int'>."),
-    ("validate_array_of_non_empty_str", "a", " ", "value 参数中的元素必须为非空字符串."),
-    ("validate_array_of_int", 1, 1.0, "value 参数中的元素必须是 int 类型, 而非 <class 'float'>."),
-    ("validate_array_of_unsigned_int", 1, -1, "value 参数中的元素必须为非负整数, 而非 -1."),
-])
-@pytest.mark.parametrize("position", [0, 1, 2])
-def test_array_first_error_and_no_mutation(
-    name: str,
-    valid: float | int | str,
-    bad: float | int | str | None,
-    message: str,
-    position: int,
-) -> None:
-    value = [valid, valid, valid]
-    value[position] = bad
-    before = deepcopy(value)
-    with pytest.raises(ValueError) as caught:
-        getattr(utils, name)(value, "value")
-    assert str(caught.value) == message and value == before
-
-
 @pytest.mark.parametrize("value,expected", [
     ("2026", datetime.datetime(2026, 1, 1)),
     ("2026-09", datetime.datetime(2026, 9, 1)),
@@ -291,16 +175,19 @@ def test_array_first_error_and_no_mutation(
      datetime.datetime(2026, 9, 15, tzinfo=datetime.timezone(datetime.timedelta(hours=8)))),
 ])
 def test_datetime_defaults_fields_and_timezone(value: object, expected: datetime.datetime) -> None:
-    result = utils.validate_datetime(value, False, "value")
+    result = utils.parse_datetime(value, "value")
     assert type(result) is Pydt and result == expected and result.tzinfo == expected.tzinfo
     assert utils.DEFAULT_DATE == datetime.date(1970, 1, 1)
 
 
-@pytest.mark.parametrize("value,support", [("", False), ("not-a-date", False), (True, False), (None, False), (None, True)])
-def test_datetime_errors_and_none_contract(value: str | bool | None, support: bool) -> None:
+@pytest.mark.parametrize("value", ["", "not-a-date", True, False, None])
+def test_datetime_errors_and_none_contract(value: str | bool | None) -> None:
     with pytest.raises(ValueError) as caught:
-        utils.validate_datetime(value, support, "value")
-    if value is None and not support:
+        utils.parse_datetime(value, "value")
+    if isinstance(value, bool):
+        assert str(caught.value) == "value 不接受布尔值"
+        assert caught.value.__cause__ is None
+    elif value is None:
         assert str(caught.value) == "value 参数不能为 None."
         assert caught.value.__cause__ is None
     else:
@@ -314,7 +201,7 @@ def test_datetime_parser_error_and_arguments(monkeypatch: pytest.MonkeyPatch) ->
     parse = Mock(side_effect=error)
     monkeypatch.setattr(utils, "Pydt", SimpleNamespace(parse=parse))
     with pytest.raises(ValueError) as caught:
-        utils.validate_datetime("2026-09", True, "value")
+        utils.parse_datetime("2026-09", "value")
     parse.assert_called_once_with("2026-09", default=datetime.date(1970, 1, 1))
     assert caught.value.__cause__ is error
 
@@ -326,7 +213,7 @@ def test_datetime_parser_error_and_arguments(monkeypatch: pytest.MonkeyPatch) ->
 def test_exchange_rate_exact_type_exponent(value: Decimal | float | int | str, expected: str) -> None:
     with localcontext() as context:
         context.clear_flags()
-        result = utils.validate_exchange_rate(value, "value")
+        result = _validate_exchange_rate(value, "value")
         assert type(result) is Decimal and str(result) == expected
         assert result.as_tuple().exponent == -10
 
@@ -336,7 +223,7 @@ def test_exchange_rate_uses_current_context_and_sets_flags(rounding: str, expect
     with localcontext() as context:
         context.rounding = rounding
         context.clear_flags()
-        result = utils.validate_exchange_rate("1.00000000005", "value")
+        result = _validate_exchange_rate("1.00000000005", "value")
         assert str(result) == expected
         assert sorted(signal.__name__ for signal, set_ in context.flags.items() if set_) == ["Inexact", "Rounded"]
 
@@ -345,7 +232,7 @@ def test_exchange_rate_uses_current_context_and_sets_flags(rounding: str, expect
 def test_exchange_rate_conversion_error_cause(value: bool | str | None) -> None:
     with localcontext():
         with pytest.raises(ValueError) as caught:
-            utils.validate_exchange_rate(value, "value")
+            _validate_exchange_rate(value, "value")
         assert str(caught.value) == f"value 参数值 {value!r} 无法被解析为 Decimal 对象."
         assert type(caught.value.__cause__) is InvalidOperation
 
@@ -354,7 +241,7 @@ def test_exchange_rate_conversion_error_cause(value: bool | str | None) -> None:
 def test_exchange_rate_nonpositive_nonfinite_rejected(value: str) -> None:
     with localcontext():
         with pytest.raises(ValueError) as caught:
-            utils.validate_exchange_rate(value, "value")
+            _validate_exchange_rate(value, "value")
         assert str(caught.value) == f"value 参数值必须为正数, 而非 {Decimal(value)}."
         assert caught.value.__cause__ is None
 
@@ -365,19 +252,12 @@ def test_exchange_rate_quantize_exception_not_wrapped(value: str, precision: int
         context.prec = precision
         context.clear_flags()
         with pytest.raises(InvalidOperation) as caught:
-            utils.validate_exchange_rate(value, "value")
+            _validate_exchange_rate(value, "value")
         assert caught.value.__cause__ is None
         assert context.flags[InvalidOperation]
 
 
-FUNCTION_NAMES = (
-    "md5_encrypt", "generate_sign", "now_ts",
-    "validate_str", "validate_array_of_str", "validate_non_empty_str",
-    "validate_array_of_non_empty_str", "validate_int", "validate_array_of_int",
-    "validate_unsigned_int", "validate_array_of_unsigned_int",
-
-    "parse_datetime", "validate_datetime", "validate_exchange_rate",
-)
+FUNCTION_NAMES = ("md5_encrypt", "generate_sign", "now_ts", "parse_datetime")
 
 
 @pytest.mark.parametrize("name", FUNCTION_NAMES)
@@ -391,14 +271,9 @@ def test_public_annotations_and_google_sections(name: str) -> None:
     assert set(hints) == {*signature.parameters, "return"}
     returns = {
         "md5_encrypt": str, "generate_sign": str,
-        "now_ts": int, "validate_datetime": Pydt, "parse_datetime": Pydt,
-        "validate_exchange_rate": Decimal,
+        "now_ts": int, "parse_datetime": Pydt,
     }
-    expected_return = returns.get(name, list[str] if "array" in name and "str" in name
-                                  else list[int] if "array" in name and "int" in name
-                                  else list[float] if "array" in name
-                                  else str if "str" in name else int if "int" in name else float)
-    assert hints["return"] == expected_return
+    assert hints["return"] == returns[name]
     assert "Returns:" in fn.__doc__ and "Examples:" in fn.__doc__
     if signature.parameters:
         assert "Args:" in fn.__doc__
@@ -408,8 +283,6 @@ def test_public_annotations_and_google_sections(name: str) -> None:
         assert "Args:" not in fn.__doc__
     for hint in hints.values():
         assert not (getattr(hint, "__args__", ()) and Any in hint.__args__)
-    if name.startswith("validate") and name != "validate_datetime":
-        assert hints[next(iter(signature.parameters))] is object
     assert not inspect.iscoroutinefunction(fn)
 
 
@@ -434,24 +307,30 @@ def test_exchange_rate_quantize_respects_disabled_trap() -> None:
     with localcontext() as context:
         context.traps[InvalidOperation] = False
         context.clear_flags()
-        result = utils.validate_exchange_rate("1e100", "value")
-        assert result.is_nan() and context.flags[InvalidOperation]
+        with pytest.raises(ValueError, match="必须为正数"):
+            _validate_exchange_rate("1e100", "value")
+        assert context.flags[InvalidOperation]
 
 
-@pytest.mark.parametrize("name", [
-    "validate_array_of_str", "validate_array_of_non_empty_str",
-    "validate_array_of_int", "validate_array_of_unsigned_int",
-
-])
+@pytest.mark.parametrize("name", ["RawStrList", "NonEmptyStrList", "IntList", "NonNegativeIntList"])
 def test_arrays_reject_generators_without_consuming_them(name: str) -> None:
+    from pydantic import TypeAdapter
+    from lingxingapi import fields
+
     value = iter([1, 2])
     with pytest.raises(ValueError):
-        getattr(utils, name)(value, "value")
+        TypeAdapter(getattr(fields, name)).validate_python(value)
     assert next(value) == 1
 
 
 @pytest.mark.parametrize("name,value,expected", [
     ("NonNegativeIntList", [0, 1], [0, 1]),
+    ("NonNegativeIntList", 0, [0]),
+    ("AllowEmptyNonNegativeIntList", (), []),
+    ("IntList", (-1, 0, 0), [-1, 0, 0]),
+    ("RawStrList", " a ", [" a "]),
+    ("CsvNonEmptyStrs", " a ", "a"),
+    ("DateStr", datetime.date(99, 1, 1), "0099-01-01"),
     ("IntList", [-1, 2], [-1, 2]),
     ("CsvNonNegativeInts", [0, 1], "0,1"),
     ("NonEmptyStrList", [" a "], ["a"]),
@@ -479,7 +358,15 @@ def test_datetime_and_item_constraints() -> None:
 
     with pytest.raises(ValueError):
         utils.parse_datetime(False)
-    for primitive, invalid in [(fields.NonEmptyStrList, [" "]), (fields.NonNegativeIntList, [-1])]:
+    for primitive, invalid in [
+        (fields.NonEmptyStrList, [" "]),
+        (fields.NonNegativeIntList, [-1]),
+        (fields.NonNegativeIntList, []),
+        (fields.IntList, []),
+        (fields.RawStrList, []),
+        (fields.CsvNonNegativeInts, []),
+        (fields.NonEmptyStrList, {"a"}),
+    ]:
         with pytest.raises(ValidationError):
             TypeAdapter(primitive).validate_python(invalid)
 

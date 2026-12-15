@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from pydantic import BaseModel, Field, field_validator, model_validator
-from lingxingapi import errors
-from lingxingapi.base.schema import ResponseV1, ResponseV2, FlattenDataRecords
+from pydantic import BaseModel, Field
+from lingxingapi.base.schema import FlattenDataMixin, ResponseV1, ResponseV2, FlattenDataRecords
 from lingxingapi.fields import FloatOrNone2Zero, IntOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 
@@ -558,7 +556,7 @@ class PackingGroup(BaseModel):
     )
 
 
-class PackingGroups(ResponseV2):
+class PackingGroups(ResponseV2, FlattenDataMixin):
     """亚马逊STA包装组"""
 
     data: list[PackingGroup] = Field(
@@ -594,15 +592,7 @@ class PackingGroups(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
-        """从data.packingGroupList展平包装组列表。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("packingGroupList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "packingGroupList"
 
 
 # . Packing Group Boxes
@@ -793,7 +783,7 @@ class PackingGroupWithBoxes(BaseModel):
     )
 
 
-class PackingGroupBoxes(ResponseV2):
+class PackingGroupBoxes(ResponseV2, FlattenDataMixin):
     """亚马逊STA包装组装箱信息"""
 
     data: list[PackingGroupWithBoxes] = Field(
@@ -844,15 +834,7 @@ class PackingGroupBoxes(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """展平data.packingGroupList。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("packingGroupList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "packingGroupList"
 
 
 # . Placement Options
@@ -1427,7 +1409,7 @@ class PlacementOption(BaseModel):
     )
 
 
-class PlacementOptions(ResponseV2):
+class PlacementOptions(ResponseV2, FlattenDataMixin):
     """亚马逊FBA货件分仓方案数据"""
 
     # 货件分仓方案列表
@@ -1569,15 +1551,7 @@ class PlacementOptions(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
-        """展平data.placementOptionList。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("placementOptionList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "placementOptionList"
 
 
 # . Placement Option Boxes
@@ -1829,7 +1803,7 @@ class PlacementOptionWithBoxes(BaseModel):
     )
 
 
-class PlacementOptionBoxes(ResponseV2):
+class PlacementOptionBoxes(ResponseV2, FlattenDataMixin):
     """亚马逊FBA货件计划分仓选项装箱数据"""
 
     data: list[PlacementOptionWithBoxes] = Field(
@@ -1879,15 +1853,7 @@ class PlacementOptionBoxes(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.placementOptionList。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("placementOptionList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "placementOptionList"
 
 
 # . Shipments
@@ -2388,7 +2354,7 @@ class Shipment(BaseModel):
     )
 
 
-class Shipments(ResponseV1):
+class Shipments(ResponseV1, FlattenDataMixin):
     """亚马逊FBA货件列表"""
 
     data: list[Shipment] = Field(
@@ -2489,15 +2455,7 @@ class Shipments(ResponseV1):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.list。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("list", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "list"
 
 
 # . Shipment Details
@@ -2819,7 +2777,7 @@ class ShipmentDetail(BaseModel):
     )
 
 
-class ShipmentDetails(ResponseV2):
+class ShipmentDetails(ResponseV2, FlattenDataMixin):
     """亚马逊FBA货件详情数据"""
 
     data: list[ShipmentDetail] = Field(
@@ -2901,15 +2859,7 @@ class ShipmentDetails(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.shipmentList。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("shipmentList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "shipmentList"
 
 
 # . Shipment Boxes
@@ -3134,7 +3084,7 @@ class ShipmentPackings(BaseModel):
     )
 
 
-class ShipmentBoxes(ResponseV2):
+class ShipmentBoxes(ResponseV2, FlattenDataMixin):
     """亚马逊FBA货件装箱数据"""
 
     data: list[ShipmentPackings] = Field(
@@ -3181,15 +3131,7 @@ class ShipmentBoxes(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """提取data.shipmentList。"""
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("shipmentList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "shipmentList"
 
 
 # . Shipment Transports
@@ -3239,7 +3181,7 @@ class ShipmentTransport(BaseModel):
     )
 
 
-class ShipmentTransports(ResponseV2):
+class ShipmentTransports(ResponseV2, FlattenDataMixin):
     """亚马逊FBA货件承运方式查询结果。"""
 
     data: list[ShipmentTransport] = Field(
@@ -3259,14 +3201,7 @@ class ShipmentTransports(ResponseV2):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("transportVOList", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "transportVOList"
 
 
 # . Shipment Receipt Records

@@ -992,7 +992,8 @@ def test_client_contract_and_static_validation(monkeypatch: pytest.MonkeyPatch) 
     assert isinstance(BaseAPI._validate_params(PageOffsetAndLength, {"offset": 1, "length": 1}, BUSINESS_URL), PageOffsetAndLength)
     with pytest.raises(errors.InvalidParametersError) as caught:
         BaseAPI._validate_params(PageOffsetAndLength, {"offset": {"token": "hidden"}}, BUSINESS_URL)
-    assert "offset" in str(caught.value) and "hidden" not in str(caught.value)
+    assert "hidden" not in str(caught.value)
+    assert caught.value.__cause__ is None
     assert sends == []
     data = {"nested": [({"AppSecret": "hidden", "SIGN": "hidden"},)], "visible": 3}
     rendered = str(errors.ResponseDataError("failure", data=data))
@@ -1128,3 +1129,29 @@ def test_cancelled_close_is_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
 
     asyncio.run(run())
     assert len(sends) == 1
+
+@pytest.mark.parametrize("key", ["token", "Secret", "password", "Authorization", "sign", "AppSecret"])
+def test_sensitive_validation_error_does_not_expose_inputs(key: str) -> None:
+    import traceback
+    from pydantic import Field, create_model
+    from lingxingapi.base.param import Parameter
+
+    model = create_model("Synthetic", __base__=Parameter, value=(int, Field(alias=key)))
+    for args in ({"value": [{"nested": {key: "private-marker"}}]}, {key: "private-marker"}, {"other": "private-marker"}):
+        with pytest.raises(errors.InvalidParametersError) as caught:
+            BaseAPI._validate_params(model, args, BUSINESS_URL)
+        error = caught.value
+        assert error.__cause__ is None
+        assert "private-marker" not in str(error) + repr(error) + "".join(traceback.format_exception(error))
+
+
+def test_ordinary_validation_error_preserves_cause() -> None:
+    from pydantic import ValidationError
+    from lingxingapi.base.param import PageOffsetAndLength
+
+    with pytest.raises(errors.InvalidParametersError) as caught:
+        BaseAPI._validate_params(PageOffsetAndLength, {"offset": -1}, BUSINESS_URL)
+    cause = caught.value.__cause__
+    assert isinstance(cause, ValidationError)
+    assert cause.errors()[0]["loc"] == ("offset",)
+    assert cause.errors()[0]["type"] == "greater_than_equal"

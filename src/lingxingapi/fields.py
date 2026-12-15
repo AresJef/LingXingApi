@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import datetime
@@ -58,13 +57,30 @@ ResponseMessage: TypeAlias = Annotated[str, BeforeValidator(_response_message)]
 ResponseTime: TypeAlias = Annotated[str, BeforeValidator(_response_time)]
 
 
-NonNegativeIntList: TypeAlias = list[Annotated[int, Field(strict=True, ge=0)]]
-IntList: TypeAlias = list[Annotated[int, Field(strict=True)]]
-NonEmptyStrList: TypeAlias = list[
-    Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1)]
+def _as_list(value: object) -> list | tuple:
+    """仅接受单个值或列表、元组，元素类型由各字段严格校验。"""
+    if isinstance(value, (list, tuple)):
+        return value
+    if isinstance(value, (str, int)):
+        return [value]
+    raise ValueError("参数必须是单个值、列表或元组")
+
+
+AllowEmptyNonNegativeIntList: TypeAlias = Annotated[
+    list[Annotated[int, Field(strict=True, ge=0)]], BeforeValidator(_as_list)
 ]
-RawStrList: TypeAlias = list[
-    Annotated[str, StringConstraints(strip_whitespace=False, strict=True)]
+NonNegativeIntList: TypeAlias = Annotated[AllowEmptyNonNegativeIntList, Field(min_length=1)]
+IntList: TypeAlias = Annotated[
+    list[Annotated[int, Field(strict=True)]], Field(min_length=1), BeforeValidator(_as_list)
+]
+NonEmptyStrList: TypeAlias = Annotated[
+    list[Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1)]],
+    BeforeValidator(_as_list),
+]
+RawStrList: TypeAlias = Annotated[
+    list[Annotated[str, StringConstraints(strip_whitespace=False, strict=True)]],
+    Field(min_length=1),
+    BeforeValidator(_as_list),
 ]
 
 _int_list = TypeAdapter(NonNegativeIntList)
@@ -110,6 +126,7 @@ __all__ = [
     "ResponseMessage",
     "ResponseTime",
     "default_response_time",
+    "AllowEmptyNonNegativeIntList",
     "NonNegativeIntList",
     "IntList",
     "CsvNonNegativeInts",

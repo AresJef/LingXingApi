@@ -535,7 +535,8 @@ def test_sdk_always_receives_complete_deepcopy_including_original_amount_types(
         assert type(wire(value, "fee")["amount"]) is int
         seen.append(deepcopy(value))
         parsed = original_validate(value, **kwargs)
-        value["data"][0]["shipmentInformationList"][0]["itemList"][0]["quantity"] = 99
+        assert value == before
+        value["data"]["placementOptionList"][0]["shipmentInformationList"][0]["itemList"][0]["quantity"] = 99
         return parsed
 
     monkeypatch.setattr(schema.PlacementOptions, "model_validate", classmethod(inspect_copy))

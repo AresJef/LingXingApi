@@ -136,7 +136,7 @@ def test_warehouse_fba_inventory_details_required_keys_and_null_policy() -> None
 
 @pytest.mark.parametrize("arguments", [{"sids": "not-an-id"}, {"advanced_search": {"asin": None}}])
 def test_warehouse_fba_inventory_details_invalid_input_never_sends(arguments: dict[str, object]) -> None:
-    from lingxingapi.warehouse.api import errors
+    from lingxingapi import errors
 
     async def fail(*args: object, **kwargs: object) -> None:
         pytest.fail("invalid parameters must not reach transport")

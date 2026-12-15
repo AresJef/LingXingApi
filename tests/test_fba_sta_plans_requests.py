@@ -222,14 +222,12 @@ def test_shipment_filters_keep_single_multiple_and_empty_values(
     [
         (10001, [10001]),
         (0, [0]),
-        (True, [True]),
-        (False, [False]),
-        ((10002, 0, False, 10002), [10002, 0, False, 10002]),
+        ((10002, 0, 1, 10002), [10002, 0, 1, 10002]),
     ],
 )
-def test_shop_ids_keep_zero_bool_types_order_and_duplicates(
-    value: bool | int | tuple[int, int, bool, int],
-    expected: list[bool | int],
+def test_shop_ids_keep_zero_integer_types_order_and_duplicates(
+    value: int | tuple[int, int, int, int],
+    expected: list[int],
 ) -> None:
     before = deepcopy(value)
     body = param.StaPlans.model_validate_params({**BASE, "sids": value})
@@ -362,6 +360,9 @@ def test_length_over_server_limit_reaches_http_and_propagates_existing_sdk_busin
         {"sids": []},
         {"sids": "10001"},
         {"sids": [-1]},
+        {"sids": True},
+        {"sids": False},
+        {"sids": (10002, 0, False, 10002)},
     ],
 )
 def test_invalid_parameters_raise_before_any_sdk_request(
@@ -390,7 +391,7 @@ def test_invalid_parameters_raise_before_any_sdk_request(
             {
                 "shipment_ids": [],
                 "statuses": [],
-                "sids": [0, False],
+                "sids": [0, 1],
                 "page": 0,
                 "length": 0,
             },
@@ -398,7 +399,7 @@ def test_invalid_parameters_raise_before_any_sdk_request(
                 **DEFAULT_BODY,
                 "shipmentIdList": [],
                 "statusList": [],
-                "sids": [0, False],
+                "sids": [0, 1],
                 "page": 0,
                 "length": 0,
             },

@@ -1,8 +1,8 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
+from decimal import Decimal
 from pydantic import Field, field_validator
-from lingxingapi import utils
+from lingxingapi import fields
 from lingxingapi.base.param import Parameter
 from lingxingapi.fields import (
     NonEmptyStr,
@@ -10,6 +10,55 @@ from lingxingapi.fields import (
     CurrencyCode,
     NonNegativeInt,
 )
+
+
+def _validate_exchange_rate(rate: object, param_name: str) -> Decimal:
+    """解析有限正汇率，并按当前 Decimal context 量化到十位小数。
+
+    float 及其他非 str/Decimal 对象先转为字符串，再构造 Decimal。
+    量化使用当前精度、舍入和 traps，可能设置 context flags；极小正数可
+    量化为零，关闭异常 trap 时仍拒绝非有限的量化结果。
+
+    Args:
+        rate: 原始汇率，常见输入为 str、int、float 或 Decimal。
+        param_name: 用于构建错误信息的参数名称。
+
+    Returns:
+        Decimal: 当前 context 下的量化结果，正常有限结果的指数为 -10。
+
+    Raises:
+        ValueError: 转换失败、输入非有限或小于或等于零。
+            转换异常保留为 cause。
+        decimal.DecimalException: 量化触发的 context 异常（如 InvalidOperation）
+            原样传播，不包装为 ValueError。
+
+    Examples:
+        >>> str(_validate_exchange_rate("1.25", "rate"))
+        '1.2500000000'
+    """
+    if isinstance(rate, str):
+        try:
+            rate = Decimal(rate)
+        except Exception as err:
+            raise ValueError(
+                "%s 参数值 %r 无法被解析为 Decimal 对象." % (param_name, rate)
+            ) from err
+
+    elif not isinstance(rate, Decimal):
+        try:
+            rate = Decimal(str(rate))
+        except Exception as err:
+            raise ValueError(
+                "%s 参数值 %r 无法被解析为 Decimal 对象." % (param_name, rate)
+            ) from err
+
+    if not rate.is_finite() or rate <= 0:
+        raise ValueError("%s 参数值必须为正数, 而非 %s." % (param_name, rate))
+
+    result = rate.quantize(Decimal("0.0000000000"))
+    if not result.is_finite():
+        raise ValueError("%s 参数值必须为正数, 而非 %s." % (param_name, result))
+    return result
 
 
 # . Country Code ----------------------------------------------------------------------------------------------------------------
@@ -64,25 +113,17 @@ class RenameSellers(Parameter):
 class ExchangeRate(Parameter):
     """汇率查询月份。"""
 
-    date: str = Field(
+    date: fields.MonthStr = Field(
         description='日期, 格式为 "YYYY-MM"',
         examples=["2026-09"],
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object) -> str:
-        """取查询月份（YYYY-MM）。"""
-        dt = utils.validate_datetime(v, True, "汇率日期 date")
-        return "%04d-%02d" % (dt.year, dt.month)
 
 
 # . Edit Exchange Rate ----------------------------------------------------------------------------------------------------------
 class EditExchangeRate(Parameter):
     """汇率修改参数。"""
 
-    date: str = Field(
+    date: fields.MonthStr = Field(
         description='汇率日期, 格式为 "YYYY-MM"',
         examples=["2016-12"],
     )
@@ -100,15 +141,9 @@ class EditExchangeRate(Parameter):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object) -> str:
-        """取修改月份（YYYY-MM）。"""
-        dt = utils.validate_datetime(v, False, "汇率日期 date")
-        return "%04d-%02d" % (dt.year, dt.month)
 
     @field_validator("user_rate", mode="before")
     @classmethod
     def _validate_user_rate(cls, v: object) -> str:
         """汇率须为有限正数，量化至 10 位小数；极小正数可能归零。"""
-        return str(utils.validate_exchange_rate(v, "用户自定义汇率 user_rate"))
+        return str(_validate_exchange_rate(v, "用户自定义汇率 user_rate"))

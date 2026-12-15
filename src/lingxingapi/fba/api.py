@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.fba import param, route, schema
 
@@ -178,10 +176,7 @@ class FbaAPI(BaseAPI):
             "page": page,
             "length": length,
         }
-        try:
-            p = param.StaPlans.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.StaPlans, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -329,10 +324,7 @@ class FbaAPI(BaseAPI):
             "sid": sid,
             "inbound_plan_id": inbound_plan_id,
         }
-        try:
-            p = param.StaID.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.StaID, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -433,10 +425,7 @@ class FbaAPI(BaseAPI):
             "sid": sid,
             "inbound_plan_id": inbound_plan_id,
         }
-        try:
-            p = param.StaID.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.StaID, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -573,10 +562,7 @@ class FbaAPI(BaseAPI):
             "inbound_plan_id": inbound_plan_id,
             "packing_group_ids": packing_group_ids,
         }
-        try:
-            p = param.PackingGroupBoxes.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.PackingGroupBoxes, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -772,10 +758,7 @@ class FbaAPI(BaseAPI):
             "sid": sid,
             "inbound_plan_id": inbound_plan_id,
         }
-        try:
-            p = param.StaID.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.StaID, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -902,10 +885,7 @@ class FbaAPI(BaseAPI):
             "sid": sid,
             "inbound_plan_id": inbound_plan_id,
         }
-        try:
-            p = param.StaID.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.StaID, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1184,10 +1164,7 @@ class FbaAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Shipments.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Shipments, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1387,10 +1364,7 @@ class FbaAPI(BaseAPI):
             "shipment_ids": shipment_ids,
             "shipment_confirmation_id": shipment_confirmation_id,
         }
-        try:
-            p = param.ShipmentDetails.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentDetails, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1542,10 +1516,7 @@ class FbaAPI(BaseAPI):
             "shipment_ids": shipment_ids,
             "shipment_confirmation_id": shipment_confirmation_id,
         }
-        try:
-            p = param.ShipmentBoxes.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentBoxes, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1625,10 +1596,7 @@ class FbaAPI(BaseAPI):
             "inbound_plan_id": inbound_plan_id,
             "shipment_id": shipment_id,
         }
-        try:
-            p = param.ShipmentTransports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentTransports, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1734,10 +1702,7 @@ class FbaAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.ShipmentReceiptRecords.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentReceiptRecords, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1804,10 +1769,7 @@ class FbaAPI(BaseAPI):
         url = route.SHIPMENT_DELIVERY_ADDRESS
         # 解析并验证参数
         args = {"id": id}
-        try:
-            p = param.ShipmentDeliveryAddress.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentDeliveryAddress, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1919,10 +1881,7 @@ class FbaAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.ShipFromAddresses.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipFromAddresses, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

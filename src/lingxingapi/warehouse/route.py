@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from lingxingapi.base.route import Route
 
-# fmt: off
 # 仓库 - 仓库设置 ----------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Warehouse/WarehouseLists/
 WAREHOUSES: Route = Route("/erp/sc/data/local_inventory/warehouse", readonly=True)

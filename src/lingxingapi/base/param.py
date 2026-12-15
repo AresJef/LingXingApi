@@ -1,8 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Literal, Optional
+from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.main import IncEx
 from lingxingapi.fields import NonNegativeInt
@@ -71,13 +70,13 @@ class Parameter(BaseModel):
 
 # 公用参数 -----------------------------------------------------------------------------------------------------------------------
 class PageOffsetAndLength(Parameter):
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="分页偏移量。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求的记录数。",
         examples=[2],
         # - - - - - - - - - -

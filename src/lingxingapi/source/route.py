@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from lingxingapi.base.route import Route
 
-# fmt: off
 # 订单数据 -----------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/SourceData/AllOrders/
 ORDERS: Route = Route("/erp/sc/data/mws_report/allOrders", readonly=True)

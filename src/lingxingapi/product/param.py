@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Optional, Self
+from typing import Annotated, Self
 from pydantic import (
+    BeforeValidator,
     Field,
     FieldSerializationInfo,
     SerializerFunctionWrapHandler,
@@ -12,7 +12,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-from lingxingapi import utils
+from lingxingapi import fields, utils
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
     NonEmptyStr,
@@ -22,68 +22,63 @@ from lingxingapi.fields import (
 )
 
 
+def _empty_ids(value: object) -> object:
+    """保留旧接口的空值清空语义，拒绝布尔值。"""
+    if isinstance(value, bool):
+        raise ValueError("不接受布尔值")
+    return value if value else []
+
+
+_ClearableIds = Annotated[fields.AllowEmptyNonNegativeIntList, BeforeValidator(_empty_ids)]
+
+
 # 产品 --------------------------------------------------------------------------------------------------------------------------
 # . Products -------------------------------------------------------------------------------------------------------------------
 class Products(PageOffsetAndLength):
     """产品列表查询参数"""
 
-    lskus: Optional[list[object]] = Field(
+    lskus: fields.NonEmptyStrList | None = Field(
         description="领星本地 SKU，可传单个字符串或字符串列表；逐项去除首尾空白，保留顺序和重复，逗号字符串不拆分；空列表不筛选 [原参数 'sku_list']",
         examples=[["LOCAL0001"]],
         # - - - - - - - - - -
         default=None,
         alias="sku_list",
     )
-    sku_identifiers: Optional[list[object]] = Field(
+    sku_identifiers: fields.RawStrList | None = Field(
         description="领星本地 SKU 识别码，可传单个字符串或字符串列表；保留字符串空白、顺序和重复，逗号字符串不拆分，空列表不接受 [原参数 'sku_identifier_list']",
         examples=[["S/N1234567890"]],
         # - - - - - - - - - -
         default=None,
         alias="sku_identifier_list",
     )
-    update_start_time: Optional[int] = Field(
+    update_start_time: int | None = Field(
         description="产品更新开始时间，包含边界；支持整数秒或日期时间输入。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'update_time_start']",
         examples=[1700000000],
         # - - - - - - - - - -
         default=None,
         alias="update_time_start",
     )
-    update_end_time: Optional[int] = Field(
+    update_end_time: int | None = Field(
         description="产品更新结束时间，不包含边界；支持整数秒或日期时间输入。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'update_time_end']",
         examples=[1700000000],
         # - - - - - - - - - -
         default=None,
         alias="update_time_end",
     )
-    create_start_time: Optional[int] = Field(
+    create_start_time: int | None = Field(
         description="产品创建开始时间，包含边界；支持整数秒或日期时间输入。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'create_time_start']",
         examples=[1700000000],
         # - - - - - - - - - -
         default=None,
         alias="create_time_start",
     )
-    create_end_time: Optional[int] = Field(
+    create_end_time: int | None = Field(
         description="产品创建结束时间，不包含边界；支持整数秒或日期时间输入。数字字符串按日期文本解析，当前转换不按输入时区偏移换算 [原参数 'create_time_end']",
         examples=[1700000000],
         # - - - - - - - - - -
         default=None,
         alias="create_time_end",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("lskus", mode="before")
-    @classmethod
-    def _validate_lskus(cls, v: object) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "领星本地SKU lskus")
-
-    @field_validator("sku_identifiers", mode="before")
-    @classmethod
-    def _validate_sku_identifiers(cls, v: object) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_str(v, "领星SKU识别码 sku_identifiers")
 
     @field_validator(
         "update_start_time",
@@ -96,7 +91,7 @@ class Products(PageOffsetAndLength):
     def _validate_time(cls, v: object, info: ValidationInfo) -> int | None:
         if v is None:
             return None
-        dt = utils.validate_datetime(v, False, "产品时间 %s" % info.field_name)
+        dt = utils.parse_datetime(v, "产品时间 %s" % info.field_name)
         return int(dt.toseconds())
 
 
@@ -104,7 +99,7 @@ class Products(PageOffsetAndLength):
 class EnableDisableProducts(Parameter):
     """批量启用/禁用产品参数"""
 
-    lsku_ids: list = Field(
+    lsku_ids: fields.NonNegativeIntList = Field(
         description="至少一个领星本地产品 ID，来自 Product.lsku_id [原参数 'product_ids']",
         examples=[[870001]],
         # - - - - - - - - - -
@@ -127,59 +122,32 @@ class EnableDisableProducts(Parameter):
             return "Disable"
         raise ValueError("产品起停用 status 必须为 (0/Disable) 或 (1/Enable)")
 
-    @field_validator("lsku_ids", mode="before")
-    @classmethod
-    def _validate_lsku_ids(cls, v: object) -> list[int]:
-        return utils.validate_array_of_unsigned_int(v, "领星本地产品ID lsku_ids")
-
 
 # . Product Details ------------------------------------------------------------------------------------------------------------
 class ProductDetails(Parameter):
     """产品详情查询参数"""
 
-    lsku_ids: Optional[list] = Field(
+    lsku_ids: fields.NonNegativeIntList | None = Field(
         description="领星本地产品 ID，可传单个 ID 或列表；接口最多接受 100 项 [原参数 'productIds']",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
         alias="productIds",
     )
-    lskus: Optional[list] = Field(
+    lskus: fields.NonEmptyStrList | None = Field(
         description="领星本地 SKU，可传单个 SKU 或列表；接口最多接受 100 项 [原参数 'skus']",
         examples=[["LOCAL0001"]],
         # - - - - - - - - - -
         default=None,
         alias="skus",
     )
-    sku_identifiers: Optional[list[object]] = Field(
+    sku_identifiers: fields.RawStrList | None = Field(
         description="本地 SKU 识别码，可传单个识别码或列表；接口最多接受 100 项；空字符串用于匹配空识别码。",
         examples=[["示例"]],
         # - - - - - - - - - -
         default=None,
         alias="sku_identifiers",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("lsku_ids", mode="before")
-    @classmethod
-    def _validate_lsku_ids(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星本地产品ID lsku_ids")
-
-    @field_validator("lskus", mode="before")
-    @classmethod
-    def _validate_lskus(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "领星本地SKU lskus")
-
-    @field_validator("sku_identifiers", mode="before")
-    @classmethod
-    def _validate_sku_identifiers(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_str(v, "领星SKU识别码 sku_identifiers")
 
 
 # . Edit Product ---------------------------------------------------------------------------------------------------------------
@@ -281,14 +249,14 @@ class EditProductSupplierQuote(Parameter):
         description="是否为首选供应商：0 否，1 是",
         examples=[1],
     )
-    product_urls: Optional[list] = Field(
+    product_urls: fields.RawStrList | None = Field(
         description="供应商采购链接；没有链接时省略，领星文档上限 20 条 [原参数 'supplier_product_url']",
         examples=[["https://example.test/supplier-product-01"]],
         # - - - - - - - - - -
         default=None,
         alias="supplier_product_url",
     )
-    quote_note: Optional[str] = Field(
+    quote_note: str | None = Field(
         description="供应商报价备注 [原参数 'quote_remark']",
         examples=["示例报价备注01"],
         # - - - - - - - - - -
@@ -310,12 +278,6 @@ class EditProductSupplierQuote(Parameter):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("product_urls", mode="before")
-    @classmethod
-    def _validate_product_urls(cls, v) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_str(v, "供应商产品链接 product_urls")
 
     @field_validator("quotes", mode="before")
     @classmethod
@@ -329,63 +291,63 @@ class EditProductSupplierQuote(Parameter):
 class EditCustomsDeclaration(Parameter):
     """编辑产品报关申报参数"""
 
-    name_cn: Optional[str] = Field(
+    name_cn: str | None = Field(
         description="报关申报品名 （出口国） [原参数 'customs_export_name']",
         examples=["棉布袋"],
         # - - - - - - - - - -
         default=None,
         alias="customs_export_name",
     )
-    name_en: Optional[str] = Field(
+    name_en: str | None = Field(
         description="报关申报品名 （进口国） [原参数 'customs_import_name']",
         examples=["Cotton pouch"],
         # - - - - - - - - - -
         default=None,
         alias="customs_import_name",
     )
-    declared_unit: Optional[str] = Field(
+    declared_unit: str | None = Field(
         description="报关申报产品单位 [原参数 'customs_declaration_unit']",
         examples=["个"],
         # - - - - - - - - - -
         default=None,
         alias="customs_declaration_unit",
     )
-    declared_unit_price: Optional[NonNegativeFloat] = Field(
+    declared_unit_price: NonNegativeFloat | None = Field(
         description="报关申报单价 （进口国） [原参数 'customs_import_price']",
         examples=[2.5],
         # - - - - - - - - - -
         default=None,
         alias="customs_import_price",
     )
-    currency_code: Optional[str] = Field(
+    currency_code: str | None = Field(
         description="报关申报单价货币代码 （进口国） [原参数 'customs_import_price_currency']",
         examples=["USD"],
         # - - - - - - - - - -
         default=None,
         alias="customs_import_price_currency",
     )
-    specification: Optional[str] = Field(
+    specification: str | None = Field(
         description="报关申报产品规格 [原参数 'customs_declaration_spec']",
         examples=["18 × 12 cm"],
         # - - - - - - - - - -
         default=None,
         alias="customs_declaration_spec",
     )
-    country_of_origin: Optional[str] = Field(
+    country_of_origin: str | None = Field(
         description="报关申报产品原产地 [原参数 'customs_declaration_origin_produce']",
         examples=["中国"],
         # - - - - - - - - - -
         default=None,
         alias="customs_declaration_origin_produce",
     )
-    source_from_inland: Optional[str] = Field(
+    source_from_inland: str | None = Field(
         description="报关申报内陆来源 [原参数 'customs_declaration_inlands_source']",
         examples=["广东"],
         # - - - - - - - - - -
         default=None,
         alias="customs_declaration_inlands_source",
     )
-    exemption: Optional[str] = Field(
+    exemption: str | None = Field(
         description="报关申报免税 [原参数 'customs_declaration_exempt']",
         examples=["照章征税"],
         # - - - - - - - - - -
@@ -397,63 +359,63 @@ class EditCustomsDeclaration(Parameter):
 class EditCustomsClearance(Parameter):
     """编辑产品报关清关参数"""
 
-    material_cn: Optional[str] = Field(
+    material_cn: str | None = Field(
         description="清关产品材质 [原参数 'customs_clearance_material']",
         examples=["棉"],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_material",
     )
-    usage_cn: Optional[str] = Field(
+    usage_cn: str | None = Field(
         description="清关产品用途 [原参数 'customs_clearance_usage']",
         examples=["日常收纳"],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_usage",
     )
-    internal_code: Optional[str] = Field(
+    internal_code: str | None = Field(
         description="清关内部编码 [原参数 'customs_clearance_internal_code']",
         examples=["DEMO-01"],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_internal_code",
     )
-    export_preference_status: Optional[NonNegativeInt] = Field(
+    export_preference_status: NonNegativeInt | None = Field(
         description="清关是否享受优惠 （0: 未设置, 1: 不享惠, 2: 享惠, 3: 不确定） [原参数 'customs_clearance_preferential']",
         examples=[1],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_preferential",
     )
-    brand_type: Optional[NonNegativeInt] = Field(
+    brand_type: NonNegativeInt | None = Field(
         description="清关品牌类型 （0: 未设置, 1: 无品牌, 2: 境内品牌[自主], 3: 境内品牌[收购], 4: 境外品牌[贴牌], 5: 境外品牌[其他]） [原参数 'customs_clearance_brand_type']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_brand_type",
     )
-    model: Optional[str] = Field(
+    model: str | None = Field(
         description="清关产品型号 [原参数 'customs_clearance_product_pattern']",
         examples=["DEMO-01"],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_product_pattern",
     )
-    image_url: Optional[str] = Field(
+    image_url: str | None = Field(
         description="清关产品图片链接 [原参数 'customs_clearance_pic_url']",
         examples=["https://example.test/product-image-01.jpg"],
         # - - - - - - - - - -
         default=None,
         alias="customs_clearance_pic_url",
     )
-    allocation_note: Optional[str] = Field(
+    allocation_note: str | None = Field(
         description="配货备注 [原参数 'allocation_remark']",
         examples=["单独装箱"],
         # - - - - - - - - - -
         default=None,
         alias="allocation_remark",
     )
-    weaving_method: Optional[NonNegativeInt] = Field(
+    weaving_method: NonNegativeInt | None = Field(
         description="织造类型 （0: 未设置, 1: 针织, 2: 梭织） [原参数 'weaving_mode']",
         examples=[1],
         # - - - - - - - - - -
@@ -891,7 +853,7 @@ class EditProduct(Parameter):
         description="领星本地产品名称 ",
         examples=["示例商品"],
     )
-    sku_identifier: Optional[str] = Field(
+    sku_identifier: str | None = Field(
         description="领星本地SKU识别码",
         examples=["示例"],
         # - - - - - - - - - -
@@ -911,14 +873,14 @@ class EditProduct(Parameter):
         default=None,
         alias="api_spu_attribute",
     )
-    combo_items: Optional[list] = Field(
+    combo_items: list | None = Field(
         description="组合产品的子项列表；编辑时可传空列表解除子项关系 [原参数 'group_list']",
         examples=[[{"lsku": "LOCAL0079", "product_qty": 1}]],
         # - - - - - - - - - -
         default=None,
         alias="group_list",
     )
-    calculate_combo_purchase_price: Optional[NonNegativeInt] = Field(
+    calculate_combo_purchase_price: NonNegativeInt | None = Field(
         description="组合产品采购价：0 不按子商品计算，1 按各子商品采购价 × 数量加总计算本次采购价 [原参数 'is_related']",
         examples=[1],
         # - - - - - - - - - -
@@ -932,33 +894,33 @@ class EditProduct(Parameter):
         default=None,
         alias="unit_process_fee",
     )
-    category_id: Optional[NonNegativeInt] = Field(
+    category_id: NonNegativeInt | None = Field(
         description="领星本地产品分类ID （当ID与名称同时存在时, ID优先）",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    category_name: Optional[str] = Field(
+    category_name: str | None = Field(
         description="领星本地产品分类名称 [原参数 'category']",
         examples=["示例分类"],
         # - - - - - - - - - -
         default=None,
         alias="category",
     )
-    brand_id: Optional[NonNegativeInt] = Field(
+    brand_id: NonNegativeInt | None = Field(
         description="领星本地产品品牌ID （当ID与名称同时存在时, ID优先）",
         examples=[10001],
         # - - - - - - - - - -
         default=None,
     )
-    brand_name: Optional[str] = Field(
+    brand_name: str | None = Field(
         description="领星本地产品品牌名称 [原参数 'brand']",
         examples=["品牌名称"],
         # - - - - - - - - - -
         default=None,
         alias="brand",
     )
-    product_images: Optional[list] = Field(
+    product_images: list | None = Field(
         description="产品图片列表；编辑时省略则保留，传空列表清空 [原参数 'picture_list']",
         examples=[[{"image_url": "https://example.test/product-image-01.jpg", "is_primary": 1}]],
         # - - - - - - - - - -
@@ -972,132 +934,132 @@ class EditProduct(Parameter):
         default=None,
         alias="open_status",
     )
-    status: Optional[NonNegativeInt] = Field(
+    status: NonNegativeInt | None = Field(
         description="产品销售状态：0 停售，1 在售，2 开发中，3 清仓；新增时领星默认 1",
         examples=[1],
         # - - - - - - - - - -
         default=None,
     )
-    product_model: Optional[str] = Field(
+    product_model: str | None = Field(
         description="产品型号；编辑时传空字符串可清除 [原参数 'model']",
         examples=["示例型号0031"],
         # - - - - - - - - - -
         default=None,
         alias="model",
     )
-    product_unit: Optional[str] = Field(
+    product_unit: str | None = Field(
         description="产品单位；编辑时传空字符串可清除 [原参数 'unit']",
         examples=["个"],
         # - - - - - - - - - -
         default=None,
         alias="unit",
     )
-    product_description: Optional[str] = Field(
+    product_description: str | None = Field(
         description="产品描述；编辑时传空字符串可清除 [原参数 'description']",
         examples=["棉布收纳袋"],
         # - - - - - - - - - -
         default=None,
         alias="description",
     )
-    product_special_attrs: Optional[list] = Field(
+    product_special_attrs: _ClearableIds | None = Field(
         description="产品特殊属性 ID 列表（1 含电、2 纯电、3 液体、4 粉末、5 膏体、6 带磁）；编辑时传空列表可清除 [原参数 'special_attr']",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias="special_attr",
     )
-    product_material: Optional[str] = Field(
+    product_material: str | None = Field(
         description="采购产品材质 [原参数 'cg_product_material']",
         examples=["棉"],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_material",
     )
-    product_gross_weight: Optional[NonNegativeFloat] = Field(
+    product_gross_weight: NonNegativeFloat | None = Field(
         description="采购产品总重 （单位: G） [原参数 'cg_product_gross_weight']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_gross_weight",
     )
-    product_net_weight: Optional[NonNegativeFloat] = Field(
+    product_net_weight: NonNegativeFloat | None = Field(
         description="采购产品净重 （单位: G） [原参数 'cg_product_net_weight']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_net_weight",
     )
-    product_length: Optional[NonNegativeFloat] = Field(
+    product_length: NonNegativeFloat | None = Field(
         description="采购产品长度 （单位: cm） [原参数 'cg_product_length']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_length",
     )
-    product_width: Optional[NonNegativeFloat] = Field(
+    product_width: NonNegativeFloat | None = Field(
         description="采购产品宽度 （单位: cm） [原参数 'cg_product_width']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_width",
     )
-    product_height: Optional[NonNegativeFloat] = Field(
+    product_height: NonNegativeFloat | None = Field(
         description="采购产品高度 （单位: cm） [原参数 'cg_product_height']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_height",
     )
-    package_length: Optional[NonNegativeFloat] = Field(
+    package_length: NonNegativeFloat | None = Field(
         description="采购包装长度 （单位: cm） [原参数 'cg_package_length']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_length",
     )
-    package_width: Optional[NonNegativeFloat] = Field(
+    package_width: NonNegativeFloat | None = Field(
         description="采购包装宽度 （单位: cm） [原参数 'cg_package_width']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_width",
     )
-    package_height: Optional[NonNegativeFloat] = Field(
+    package_height: NonNegativeFloat | None = Field(
         description="采购包装高度 （单位: cm） [原参数 'cg_package_height']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_height",
     )
-    box_weight: Optional[NonNegativeFloat] = Field(
+    box_weight: NonNegativeFloat | None = Field(
         description="采购外箱重量 （单位: KG） [原参数 'cg_box_weight']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_weight",
     )
-    box_length: Optional[NonNegativeFloat] = Field(
+    box_length: NonNegativeFloat | None = Field(
         description="采购外箱长度 （单位: cm） [原参数 'cg_box_length']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_length",
     )
-    box_width: Optional[NonNegativeFloat] = Field(
+    box_width: NonNegativeFloat | None = Field(
         description="采购外箱宽度 （单位: cm） [原参数 'cg_box_width']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_width",
     )
-    box_height: Optional[NonNegativeFloat] = Field(
+    box_height: NonNegativeFloat | None = Field(
         description="采购外箱高度 （单位: cm） [原参数 'cg_box_height']",
         examples=[1.0],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_height",
     )
-    box_unit_count: Optional[NonNegativeInt] = Field(
+    box_unit_count: NonNegativeInt | None = Field(
         description="每个外箱可装入的商品件数 [原参数 'cg_box_pcs']",
         examples=[1],
         # - - - - - - - - - -
@@ -1126,77 +1088,77 @@ class EditProduct(Parameter):
         default=None,
         alias="spec_pack_list",
     )
-    creator_id: Optional[NonNegativeInt] = Field(
+    creator_id: NonNegativeInt | None = Field(
         description="产品创建人的领星账号 ID；新增时默认使用接口账号，编辑时可指定创建人 [原参数 'product_creator_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias="product_creator_uid",
     )
-    developer_id: Optional[NonNegativeInt] = Field(
+    developer_id: NonNegativeInt | None = Field(
         description="产品开发者用户ID （当ID与名称同时存在时, ID优先） [原参数 'product_developer_uid']",
         examples=[10001],
         # - - - - - - - - - -
         default=None,
         alias="product_developer_uid",
     )
-    developer_name: Optional[str] = Field(
+    developer_name: str | None = Field(
         description="产品开发者姓名 [原参数 'product_developer']",
         examples=["白小白"],
         # - - - - - - - - - -
         default=None,
         alias="product_developer",
     )
-    operator_ids: Optional[list] = Field(
+    operator_ids: _ClearableIds | None = Field(
         description="产品负责人ID列表 [原参数 'product_duty_uids']",
         examples=[[12345]],
         # - - - - - - - - - -
         default=None,
         alias="product_duty_uids",
     )
-    operator_edit_mode: Optional[NonNegativeInt] = Field(
+    operator_edit_mode: NonNegativeInt | None = Field(
         description="编辑时 0 按本次提交的负责人列表设置，1 在该列表中追加创建人；领星默认 1 [原参数 'is_append_product_duty']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="is_append_product_duty",
     )
-    purchase_staff_id: Optional[NonNegativeInt] = Field(
+    purchase_staff_id: NonNegativeInt | None = Field(
         description="产品采购人ID （当ID与名称同时存在时, ID优先） [原参数 'cg_opt_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias="cg_opt_uid",
     )
-    purchase_staff_name: Optional[str] = Field(
+    purchase_staff_name: str | None = Field(
         description="产品采购人姓名 [原参数 'cg_opt_username']",
         examples=["黑小黑"],
         # - - - - - - - - - -
         default=None,
         alias="cg_opt_username",
     )
-    purchase_price: Optional[NonNegativeFloat] = Field(
+    purchase_price: NonNegativeFloat | None = Field(
         description="采购价格 [原参数 'cg_price']",
         examples=[103.156],
         # - - - - - - - - - -
         default=None,
         alias="cg_price",
     )
-    purchase_lead_time: Optional[NonNegativeInt] = Field(
+    purchase_lead_time: NonNegativeInt | None = Field(
         description="采购交期 （单位: 天） [原参数 'cg_delivery']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="cg_delivery",
     )
-    purchase_note: Optional[str] = Field(
+    purchase_note: str | None = Field(
         description="采购备注 [原参数 'purchase_remark']",
         examples=["示例"],
         # - - - - - - - - - -
         default=None,
         alias="purchase_remark",
     )
-    supplier_quotes: Optional[list] = Field(
+    supplier_quotes: list | None = Field(
         description="供应商报价列表；编辑时省略则保留，传空列表清空原报价 [原参数 'supplier_quote']",
         examples=[
             [
@@ -1225,42 +1187,42 @@ class EditProduct(Parameter):
         default=None,
         alias="aux_relation_list",
     )
-    declaration_name_cn: Optional[str] = Field(
+    declaration_name_cn: str | None = Field(
         description="报关申报品名 （出口国） [原参数 'bg_customs_export_name']",
         examples=["棉布袋"],
         # - - - - - - - - - -
         default=None,
         alias="bg_customs_export_name",
     )
-    declaration_name_en: Optional[str] = Field(
+    declaration_name_en: str | None = Field(
         description="报关申报品名 （进口国） [原参数 'bg_customs_import_name']",
         examples=["Cotton pouch"],
         # - - - - - - - - - -
         default=None,
         alias="bg_customs_import_name",
     )
-    customs_export_hs_code: Optional[str] = Field(
+    customs_export_hs_code: str | None = Field(
         description="报关申报HS编码 （出口国） [原参数 'bg_export_hs_code']",
         examples=["4202920000"],
         # - - - - - - - - - -
         default=None,
         alias="bg_export_hs_code",
     )
-    customs_import_price: Optional[NonNegativeFloat] = Field(
+    customs_import_price: NonNegativeFloat | None = Field(
         description="报关申报单价 （进口国） [原参数 'bg_customs_import_price']",
         examples=[0.0],
         # - - - - - - - - - -
         default=None,
         alias="bg_customs_import_price",
     )
-    customs_import_currency_code: Optional[str] = Field(
+    customs_import_currency_code: str | None = Field(
         description="报关申报单价货币代码 （进口国） [原参数 'currency']",
         examples=["USD"],
         # - - - - - - - - - -
         default=None,
         alias="currency",
     )
-    customs_declaration: Optional[dict] = Field(
+    customs_declaration: dict | None = Field(
         description="报关信息 [原参数 'declaration']",
         examples=[
             {
@@ -1275,7 +1237,7 @@ class EditProduct(Parameter):
         default=None,
         alias="declaration",
     )
-    customs_clearance: Optional[dict] = Field(
+    customs_clearance: dict | None = Field(
         description="清关信息 [原参数 'clearance']",
         examples=[{"material_cn": "棉", "usage_cn": "日常收纳", "model": "DEMO-01"}],
         # - - - - - - - - - -
@@ -1313,15 +1275,6 @@ class EditProduct(Parameter):
             return [EditProductImage.model_validate_params(v)]
         else:
             return [EditProductImage.model_validate_params(i) for i in v]
-
-    @field_validator("product_special_attrs", "operator_ids", mode="before")
-    @classmethod
-    def _validate_unsigned_int_array(cls, v, info: ValidationInfo) -> list[int] | None:
-        if v is None:
-            return None
-        if not v:
-            return []
-        return utils.validate_array_of_unsigned_int(v, info.field_name)
 
     @field_validator("combo_items", mode="before")
     @classmethod
@@ -1384,14 +1337,14 @@ class EditProduct(Parameter):
 class SpuProductDetail(Parameter):
     """查询 SPU 商品详情的标识参数。"""
 
-    spu_id: Optional[NonNegativeInt] = Field(
+    spu_id: NonNegativeInt | None = Field(
         description="领星 SPU ID，来自 SPU 商品列表 [原字段 'ps_id']",
         examples=[10001],
         # - - - - - - - - - -
         default=None,
         alias="ps_id",
     )
-    spu: Optional[NonEmptyStr] = Field(
+    spu: NonEmptyStr | None = Field(
         description="领星 SPU 编码；忽略首尾空白，不接受空字符串或纯空白。",
         examples=["SPU0001"],
         # - - - - - - - - - -
@@ -1432,7 +1385,7 @@ class EditSpuProductItem(Parameter):
         # - - - - - - - - - -
         alias='sku',
     )
-    product_name: Optional[NonEmptyStr] = Field(
+    product_name: NonEmptyStr | None = Field(
         description="子产品名称；创建不存在的子 SKU 时需要",
         examples=['示例子款'],
         # - - - - - - - - - -
@@ -1444,7 +1397,7 @@ class EditSpuProductItem(Parameter):
         # - - - - - - - - - -
         alias='attribute',
     )
-    images: Optional[list] = Field(
+    images: list | None = Field(
         description="子产品图片及主图标记；新建子 SKU 时可一起设置，编辑已有子 SKU 后请通过详情确认保存结果 [原参数 'picture_list']",
         examples=[[{"image_url": "https://example.test/product-image-01.jpg", "is_primary": 1}]],
         # - - - - - - - - - -
@@ -1475,119 +1428,119 @@ class EditSpuProductItem(Parameter):
 class EditSpuProductPurchaseInfo(Parameter):
     """编辑SPU多属性产品采购信息参数"""
 
-    purchase_staff_id: Optional[NonNegativeInt] = Field(
+    purchase_staff_id: NonNegativeInt | None = Field(
         description="领星采购员账号 ID [原参数 'cg_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias='cg_uid',
     )
-    purchase_lead_time: Optional[NonNegativeInt] = Field(
+    purchase_lead_time: NonNegativeInt | None = Field(
         description="采购交期（天） [原参数 'cg_delivery']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_delivery',
     )
-    purchase_note: Optional[str] = Field(
+    purchase_note: str | None = Field(
         description="采购备注 [原参数 'purchase_remark']",
         examples=["分批交货"],
         # - - - - - - - - - -
         default=None,
         alias='purchase_remark',
     )
-    product_material: Optional[str] = Field(
+    product_material: str | None = Field(
         description="采购产品材质 [原参数 'cg_product_material']",
         examples=["棉"],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_material',
     )
-    product_gross_weight: Optional[NonNegativeFloat] = Field(
+    product_gross_weight: NonNegativeFloat | None = Field(
         description="单品毛重（克） [原参数 'cg_product_gross_weight']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_gross_weight',
     )
-    product_net_weight: Optional[NonNegativeFloat] = Field(
+    product_net_weight: NonNegativeFloat | None = Field(
         description="单品净重（克） [原参数 'cg_product_net_weight']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_net_weight',
     )
-    product_length: Optional[NonNegativeFloat] = Field(
+    product_length: NonNegativeFloat | None = Field(
         description="单品长（厘米） [原参数 'cg_product_length']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_length',
     )
-    product_width: Optional[NonNegativeFloat] = Field(
+    product_width: NonNegativeFloat | None = Field(
         description="单品宽（厘米） [原参数 'cg_product_width']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_width',
     )
-    product_height: Optional[NonNegativeFloat] = Field(
+    product_height: NonNegativeFloat | None = Field(
         description="单品高（厘米） [原参数 'cg_product_height']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_product_height',
     )
-    package_length: Optional[NonNegativeFloat] = Field(
+    package_length: NonNegativeFloat | None = Field(
         description="包装长（厘米） [原参数 'cg_package_length']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_package_length',
     )
-    package_width: Optional[NonNegativeFloat] = Field(
+    package_width: NonNegativeFloat | None = Field(
         description="包装宽（厘米） [原参数 'cg_package_width']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_package_width',
     )
-    package_height: Optional[NonNegativeFloat] = Field(
+    package_height: NonNegativeFloat | None = Field(
         description="包装高（厘米） [原参数 'cg_package_height']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_package_height',
     )
-    box_weight: Optional[NonNegativeFloat] = Field(
+    box_weight: NonNegativeFloat | None = Field(
         description="单箱重量（千克） [原参数 'cg_box_weight']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_box_weight',
     )
-    box_length: Optional[NonNegativeFloat] = Field(
+    box_length: NonNegativeFloat | None = Field(
         description="外箱长（厘米） [原参数 'cg_box_length']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_box_length',
     )
-    box_width: Optional[NonNegativeFloat] = Field(
+    box_width: NonNegativeFloat | None = Field(
         description="外箱宽（厘米） [原参数 'cg_box_width']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_box_width',
     )
-    box_height: Optional[NonNegativeFloat] = Field(
+    box_height: NonNegativeFloat | None = Field(
         description="外箱高（厘米） [原参数 'cg_box_height']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cg_box_height',
     )
-    box_unit_count: Optional[NonNegativeInt] = Field(
+    box_unit_count: NonNegativeInt | None = Field(
         description="每个外箱内的产品件数 [原参数 'cg_box_pcs']",
         examples=[0],
         # - - - - - - - - - -
@@ -1599,30 +1552,20 @@ class EditSpuProductPurchaseInfo(Parameter):
 class EditSpuProductCustomsBaseInfo(Parameter):
     """编辑SPU多属性产品报关信息参数"""
 
-    special_attr_ids: Optional[list] = Field(
+    special_attr_ids: _ClearableIds | None = Field(
         description="领星产品特殊属性 ID 列表；1 含电、2 纯电、3 液体、4 粉末、5 膏体、6 带磁 [原参数 'special_attr']",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias='special_attr',
     )
-    customs_export_hs_code: Optional[str] = Field(
+    customs_export_hs_code: str | None = Field(
         description="中国出口报关 HS 编码 [原参数 'bg_export_hs_code']",
         examples=["4202920000"],
         # - - - - - - - - - -
         default=None,
         alias='bg_export_hs_code',
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("special_attr_ids", mode="before")
-    @classmethod
-    def _validate_special_attr_ids(cls, v: object) -> list[int] | None:
-        if v is None:
-            return None
-        if not v:
-            return []
-        return utils.validate_array_of_unsigned_int(v, "产品特殊属性 special_attr_ids")
 
 
 class EditSpuProductCountryLogistics(Parameter):
@@ -1674,14 +1617,14 @@ class EditSpuProductCountryLogistics(Parameter):
 class EditSpuProductCustomsInfo(Parameter):
     """编辑SPU多属性产品报关信息参数"""
 
-    base_info: Optional[dict] = Field(
+    base_info: dict | None = Field(
         description="物流与报关基础信息 [原参数 'base']",
         examples=[{"special_attr_ids": [1], "customs_export_hs_code": "4202920000"}],
         # - - - - - - - - - -
         default=None,
         alias='base',
     )
-    declaration: Optional[dict] = Field(
+    declaration: dict | None = Field(
         description="报关申报信息",
         examples=[
             {
@@ -1695,7 +1638,7 @@ class EditSpuProductCustomsInfo(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    clearance: Optional[dict] = Field(
+    clearance: dict | None = Field(
         description="默认清关信息",
         examples=[{"material_cn": "棉", "usage_cn": "日常收纳", "model": "DEMO-01"}],
         # - - - - - - - - - -
@@ -1806,76 +1749,76 @@ class EditSpuProduct(Parameter):
         # - - - - - - - - - -
         alias='sku_list',
     )
-    apply_to_new_skus: Optional[NonNegativeInt] = Field(
+    apply_to_new_skus: NonNegativeInt | None = Field(
         description="是否将本次 SPU 信息应用至新生成的 SKU：0 否，1 是 [原参数 'use_spu_template']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='use_spu_template',
     )
-    category_id: Optional[NonNegativeInt] = Field(
+    category_id: NonNegativeInt | None = Field(
         description="领星商品分类 ID [原参数 'cid']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cid',
     )
-    brand_id: Optional[NonNegativeInt] = Field(
+    brand_id: NonNegativeInt | None = Field(
         description="领星商品品牌 ID [原参数 'bid']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='bid',
     )
-    status: Optional[NonNegativeInt] = Field(
+    status: NonNegativeInt | None = Field(
         description="销售状态：0 停售、1 在售、2 开发中、3 清仓；领星文档默认 1",
         examples=[2],
         # - - - - - - - - - -
         default=None,
     )
-    product_model: Optional[str] = Field(
+    product_model: str | None = Field(
         description="产品型号；编辑时省略可能清空原值，需要保留时请提交原值 [原参数 'model']",
         examples=["DEMO-01"],
         # - - - - - - - - - -
         default=None,
         alias='model',
     )
-    product_unit: Optional[str] = Field(
+    product_unit: str | None = Field(
         description="产品单位；编辑时省略可能清空原值，需要保留时请提交原值 [原参数 'unit']",
         examples=["个"],
         # - - - - - - - - - -
         default=None,
         alias='unit',
     )
-    product_description: Optional[str] = Field(
+    product_description: str | None = Field(
         description="产品描述；编辑时省略可能清空原值，需要保留时请提交原值 [原参数 'description']",
         examples=["棉布收纳袋"],
         # - - - - - - - - - -
         default=None,
         alias='description',
     )
-    creator_id: Optional[NonNegativeInt] = Field(
+    creator_id: NonNegativeInt | None = Field(
         description="领星创建人账号 ID [原参数 'create_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias='create_uid',
     )
-    developer_id: Optional[NonNegativeInt] = Field(
+    developer_id: NonNegativeInt | None = Field(
         description="领星开发人账号 ID [原参数 'developer_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias='developer_uid',
     )
-    operator_ids: Optional[list] = Field(
+    operator_ids: _ClearableIds | None = Field(
         description="领星负责人账号 ID 列表；编辑时如要保留原负责人，请传当前完整列表；编辑时传空列表可清空负责人 [原参数 'product_duty_uids']",
         examples=[[12345]],
         # - - - - - - - - - -
         default=None,
         alias='product_duty_uids',
     )
-    purchase_info: Optional[dict] = Field(
+    purchase_info: dict | None = Field(
         description="SPU 的采购信息",
         examples=[{"purchase_staff_id": 12345, "purchase_lead_time": 7, "product_material": "棉"}],
         # - - - - - - - - - -
@@ -1888,7 +1831,7 @@ class EditSpuProduct(Parameter):
         default=None,
         alias="aux_relation_list",
     )
-    customs_info: Optional[dict] = Field(
+    customs_info: dict | None = Field(
         description="SPU 的物流、报关与清关信息 [原参数 'logistics']",
         examples=[
             {
@@ -1926,15 +1869,6 @@ class EditSpuProduct(Parameter):
         else:
             return [EditSpuProductItem.model_validate_params(i) for i in v]
 
-    @field_validator("operator_ids", mode="before")
-    @classmethod
-    def _validate_unsigned_int_array(cls, v: object, info: ValidationInfo) -> list[int] | None:
-        if v is None:
-            return None
-        if not v:
-            return []
-        return utils.validate_array_of_unsigned_int(v, info.field_name)
-
     @field_validator("purchase_info", mode="before")
     @classmethod
     def _validate_purchase_info(cls, v: object) -> dict[str, object] | None:
@@ -1953,21 +1887,21 @@ class EditSpuProduct(Parameter):
 class EditBundleProductItem(Parameter):
     """新增或编辑捆绑产品时的子项参数。"""
 
-    lsku: Optional[NonEmptyStr] = Field(
+    lsku: NonEmptyStr | None = Field(
         description="捆绑子项的领星本地 SKU [原参数 'sku']",
         examples=["LOCAL0001"],
         # - - - - - - - - - -
         default=None,
         alias="sku",
     )
-    bundle_qty: Optional[NonNegativeInt] = Field(
+    bundle_qty: NonNegativeInt | None = Field(
         description="每份捆绑产品包含的该子项数量 [原参数 'quantity']",
         examples=[2],
         # - - - - - - - - - -
         default=None,
         alias="quantity",
     )
-    cost_ratio: Optional[NonNegativeFloat] = Field(
+    cost_ratio: NonNegativeFloat | None = Field(
         description="子项成本比例；如指定比例，每项须提供且合计为 1",
         examples=[1.0],
         # - - - - - - - - - -
@@ -1990,40 +1924,40 @@ class EditBundleProduct(Parameter):
         # - - - - - - - - - -
         alias="product_name",
     )
-    category_id: Optional[NonNegativeInt] = Field(
+    category_id: NonNegativeInt | None = Field(
         description="本地分类 ID；清除时传 0 且分类名称传空字符串",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    category_name: Optional[str] = Field(
+    category_name: str | None = Field(
         description="本地分类名称；清除时传空字符串且分类 ID 传 0 [原参数 'category']",
         examples=["示例分类"],
         # - - - - - - - - - -
         default=None,
         alias="category",
     )
-    brand_id: Optional[NonNegativeInt] = Field(
+    brand_id: NonNegativeInt | None = Field(
         description="本地品牌 ID；清除时传 0 且品牌名称传空字符串",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    brand_name: Optional[str] = Field(
+    brand_name: str | None = Field(
         description="本地品牌名称；清除时传空字符串且品牌 ID 传 0 [原参数 'brand']",
         examples=["示例品牌"],
         # - - - - - - - - - -
         default=None,
         alias="brand",
     )
-    product_model: Optional[str] = Field(
+    product_model: str | None = Field(
         description="捆绑产品型号；传空字符串清除 [原参数 'model']",
         examples=["DEMO-BUNDLE-01"],
         # - - - - - - - - - -
         default=None,
         alias="model",
     )
-    product_unit: Optional[str] = Field(
+    product_unit: str | None = Field(
         description="捆绑产品单位；传空字符串清除 [原参数 'unit']",
         examples=["套"],
         # - - - - - - - - - -
@@ -2036,14 +1970,14 @@ class EditBundleProduct(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    product_description: Optional[str] = Field(
+    product_description: str | None = Field(
         description="捆绑产品描述；传空字符串清除 [原参数 'description']",
         examples=["棉布袋组合"],
         # - - - - - - - - - -
         default=None,
         alias="description",
     )
-    product_images: Optional[list] = Field(
+    product_images: list | None = Field(
         description="产品图片列表；编辑时省略保留，传空列表清除 [原参数 'picture_list']",
         examples=[
             [{"image_url": "https://example.test/bundle-image-01.jpg", "is_primary": 1}]
@@ -2052,28 +1986,28 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="picture_list",
     )
-    creator_id: Optional[NonNegativeInt] = Field(
+    creator_id: NonNegativeInt | None = Field(
         description="捆绑产品创建人账号 ID；编辑时可指定新创建人 [原参数 'product_creator_uid']",
         examples=[870101],
         # - - - - - - - - - -
         default=None,
         alias="product_creator_uid",
     )
-    developer_id: Optional[NonNegativeInt] = Field(
+    developer_id: NonNegativeInt | None = Field(
         description="开发者账号 ID；清除时传 0 且开发者姓名传空字符串 [原参数 'product_developer_uid']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="product_developer_uid",
     )
-    developer_name: Optional[str] = Field(
+    developer_name: str | None = Field(
         description="开发者姓名；清除时传空字符串且开发者 ID 传 0 [原参数 'product_developer']",
         examples=["示例开发者"],
         # - - - - - - - - - -
         default=None,
         alias="product_developer",
     )
-    operator_ids: Optional[list] = Field(
+    operator_ids: _ClearableIds | None = Field(
         description="捆绑产品负责人账号 ID 列表；编辑时传空列表且模式为 0 则清空 [原参数 'product_duty_uids']",
         examples=[[12345]],
         # - - - - - - - - - -
@@ -2087,7 +2021,7 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="is_append_product_duty",
     )
-    items: Optional[list] = Field(
+    items: list | None = Field(
         description="捆绑产品的子项列表；新增需提交子项，编辑时按提交内容替换，省略保留 [原参数 'group_list']",
         examples=[[{"lsku": "LOCAL0001", "bundle_qty": 2}]],
         # - - - - - - - - - -
@@ -2105,15 +2039,6 @@ class EditBundleProduct(Parameter):
             return [EditProductImage.model_validate_params(v)]
         else:
             return [EditProductImage.model_validate_params(i) for i in v]
-
-    @field_validator("operator_ids", mode="before")
-    @classmethod
-    def _validate_operator_ids(cls, v, info: ValidationInfo) -> list[int] | None:
-        if v is None:
-            return None
-        if not v:
-            return []
-        return utils.validate_array_of_unsigned_int(v, info.field_name)
 
     @field_validator("items", mode="before")
     @classmethod
@@ -2154,56 +2079,56 @@ class EditAuxiliaryMaterial(Parameter):
         # - - - - - - - - - -
         alias="product_name",
     )
-    aux_note: Optional[str] = Field(
+    aux_note: str | None = Field(
         description="辅料备注；编辑时省略或传空字符串均清空 [原参数 'remark']",
         examples=["示例备注01"],
         # - - - - - - - - - -
         default=None,
         alias="remark",
     )
-    aux_length: Optional[NonNegativeFloat] = Field(
+    aux_length: NonNegativeFloat | None = Field(
         description="单品长度（cm）；新增时省略为零，编辑时省略或传 0 保留原值 [原参数 'cg_product_length']",
         examples=[2.1],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_length",
     )
-    aux_width: Optional[NonNegativeFloat] = Field(
+    aux_width: NonNegativeFloat | None = Field(
         description="单品宽度（cm）；新增时省略为零，编辑时省略或传 0 保留原值 [原参数 'cg_product_width']",
         examples=[3.2],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_width",
     )
-    aux_height: Optional[NonNegativeFloat] = Field(
+    aux_height: NonNegativeFloat | None = Field(
         description="单品高度（cm）；新增时省略为零，编辑时省略或传 0 保留原值 [原参数 'cg_product_height']",
         examples=[4.3],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_height",
     )
-    aux_net_weight: Optional[NonNegativeFloat] = Field(
+    aux_net_weight: NonNegativeFloat | None = Field(
         description="单品净重（g）；新增时省略为零，编辑时省略或传 0 保留原值 [原参数 'cg_product_net_weight']",
         examples=[12.5],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_net_weight",
     )
-    operator_ids: list[int] | None = Field(
+    operator_ids: fields.AllowEmptyNonNegativeIntList | None = Field(
         description="辅料负责人账号 ID 列表；编辑时传 ID 更新负责人，省略保留、传空列表清空；领星文档上限为 50 人 [原参数 'product_duty_uids']",
         examples=[[87020001]],
         # - - - - - - - - - -
         default=None,
         alias="product_duty_uids",
     )
-    purchase_price: Optional[NonNegativeFloat] = Field(
+    purchase_price: NonNegativeFloat | None = Field(
         description="采购成本（人民币）；编辑时省略或传 0 均归零 [原参数 'cg_price']",
         examples=[5.4],
         # - - - - - - - - - -
         default=None,
         alias="cg_price",
     )
-    supplier_quotes: Optional[list] = Field(
+    supplier_quotes: list | None = Field(
         description="供应商报价；编辑时省略或传空列表均清空 [原参数 'supplier_quote']",
         examples=[
             [
@@ -2228,16 +2153,6 @@ class EditAuxiliaryMaterial(Parameter):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("operator_ids", mode="before")
-    @classmethod
-    def _validate_operator_ids(
-        cls, value: object, info: ValidationInfo
-    ) -> list[int] | None:
-        if value is None:
-            return None
-        if isinstance(value, (list, tuple)) and not value:
-            return []
-        return utils.validate_array_of_unsigned_int(value, info.field_name)
 
     @field_validator("supplier_quotes", mode="before")
     @classmethod
@@ -2258,18 +2173,12 @@ class CreateProductCode(Parameter):
         description="产品编码类型，领星文档列明 UPC、EAN、ISBN",
         examples=["UPC"],
     )
-    codes: list = Field(
+    codes: fields.NonEmptyStrList = Field(
         description="待新增编码的字符串列表；去除每项首尾空白，保留前导零、顺序和重复项 [原字段 'commodity_codes']",
         examples=[["400000000008"]],
         # - - - - - - - - - -
         alias="commodity_codes",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("codes", mode="before")
-    @classmethod
-    def _validate_codes(cls, v) -> list[str]:
-        return utils.validate_array_of_non_empty_str(v, "UPC编码列表 codes")
 
 
 # . Create Product Global Tag --------------------------------------------------------------------------------------------------
@@ -2294,7 +2203,7 @@ class MapOfProductAndTags(Parameter):
         # - - - - - - - - - -
         alias="sku",
     )
-    tag_names: list = Field(
+    tag_names: fields.NonEmptyStrList = Field(
         description="领星产品全局标签名称列表；设置和指定删除使用已存在的标签，按官方文档每个商品最多 10 个；用 UnsetProductTag 的模式 2 清空时传空列表 [原字段 'label_list']",
         examples=[["示例标签A"]],
         # - - - - - - - - - -
@@ -2304,10 +2213,10 @@ class MapOfProductAndTags(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("tag_names", mode="before")
     @classmethod
-    def _validate_tag_names(cls, v) -> list[str]:
-        if not v:
-            return []
-        return utils.validate_array_of_non_empty_str(v, "产品标签列表 tag_names")
+    def _validate_tag_names(cls, v: object) -> object:
+        if isinstance(v, bool):
+            raise ValueError("不接受布尔值")
+        return v if v else []
 
 
 # . Set Product Tag ------------------------------------------------------------------------------------------------------------
@@ -2368,7 +2277,7 @@ class UnsetProductTag(Parameter):
 class EditGlobalAttributeValue(Parameter):
     """添加或编辑产品全局属性值的参数。"""
 
-    attr_value_id: Optional[NonNegativeInt] = Field(
+    attr_value_id: NonNegativeInt | None = Field(
         description="已有属性值的 ID；新增属性值时省略 [原字段 'pai_id']",
         examples=[8711],
         # - - - - - - - - - -
@@ -2384,7 +2293,7 @@ class EditGlobalAttributeValue(Parameter):
 class EditProductGlobalAttribute(Parameter):
     """添加或编辑产品全局属性的参数。"""
 
-    attr_id: Optional[NonNegativeInt] = Field(
+    attr_id: NonNegativeInt | None = Field(
         description="全局属性的 ID；省略时新增属性 [原字段 'pa_id']",
         examples=[8701],
         # - - - - - - - - - -
@@ -2419,7 +2328,7 @@ class EditProductGlobalAttribute(Parameter):
 class EditProductBrand(Parameter):
     """添加或编辑单个产品品牌的参数。"""
 
-    brand_id: Optional[NonNegativeInt] = Field(
+    brand_id: NonNegativeInt | None = Field(
         description="领星本地品牌 ID；传有效 ID 编辑，省略时新增 [原字段 'id']",
         examples=[8612],
         # - - - - - - - - - -
@@ -2432,7 +2341,7 @@ class EditProductBrand(Parameter):
         # - - - - - - - - - -
         alias="title",
     )
-    brand_code: Optional[NonEmptyStr] = Field(
+    brand_code: NonEmptyStr | None = Field(
         description="可选品牌编码；不接受空字符串",
         examples=["EOD000000O"],
         # - - - - - - - - - -
@@ -2477,7 +2386,7 @@ class EditProductBrands(Parameter):
 class ProductCategories(PageOffsetAndLength):
     """产品分类查询参数"""
 
-    category_ids: Optional[list] = Field(
+    category_ids: fields.NonNegativeIntList | None = Field(
         description="用于精确筛选的领星本地分类 ID 列表；省略或传空集合时不筛选 [原字段 'ids']",
         examples=[[85001]],
         # - - - - - - - - - -
@@ -2488,17 +2397,17 @@ class ProductCategories(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("category_ids", mode="before")
     @classmethod
-    def _validate_category_ids(cls, v) -> list[int] | None:
-        if not v:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "领星本地分类ID category_ids")
+    def _validate_category_ids(cls, v: object) -> object:
+        if isinstance(v, bool):
+            raise ValueError("不接受布尔值")
+        return v if v else None
 
 
 # . Edit Product Categories ----------------------------------------------------------------------------------------------------
 class EditProductCategory(Parameter):
     """更新产品分类参数"""
 
-    category_id: Optional[NonNegativeInt] = Field(
+    category_id: NonNegativeInt | None = Field(
         description="领星本地产品分类 ID，省略表示新增，提供已有 ID 表示编辑 [原参数 'id']",
         examples=[86001],
         # - - - - - - - - - -
@@ -2517,7 +2426,7 @@ class EditProductCategory(Parameter):
         # - - - - - - - - - -
         default="",
     )
-    parent_category_id: Optional[NonNegativeInt] = Field(
+    parent_category_id: NonNegativeInt | None = Field(
         description="父分类 ID，0 表示顶层；编辑时省略会将分类移至顶层；仅改名称时请传原父分类 ID [原参数 'parent_cid']",
         examples=[0],
         # - - - - - - - - - -

@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from typing import Any
 from pydantic import BaseModel, Field, field_validator, model_validator
-from lingxingapi import errors
 from lingxingapi.base import schema as base_schema
-from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataRecords
+from lingxingapi.base.schema import FlattenDataMixin, ResponseV1, ResponseResult, FlattenDataRecords
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
 
 
@@ -102,7 +100,6 @@ class ListingB2BDiscount(BaseModel):
 class Listing(BaseModel):
     """商品 Listing 信息."""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid) [sid + msku 唯一标识]
     sid: int
     # 商品国家 (中文) [原字段 'marketplace']
@@ -217,7 +214,6 @@ class Listing(BaseModel):
     operators: list[ListingOperator] = Field(validation_alias="principal_info")
     # 商品标签信息 [原字段 'global_tags']
     tags: list[ListingTagInfo] = Field(validation_alias="global_tags")
-    # fmt: on
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("b2b_discounts", mode="before")
@@ -265,20 +261,17 @@ class EditListingPriceFailureDetail(BaseModel):
     # 亚马逊卖家SKU (Listing.msku)
     msku: str
     # 错误信息 [原字段 'msg']
-    message: str = Field(validation_alias="msg")
 
 
 class EditListingPrice(BaseModel):
     """更新商品价格的结果."""
 
-    # fmt: off
     # 更新成功个数 [原字段 'success_num']
     success: IntOrNone2Zero = Field(validation_alias="success_num")
     # 更新失败个数 [原字段 'failure_num']
     failure: IntOrNone2Zero = Field(validation_alias="failure_num")
     # 更新失败的详情
     failure_detail: list[EditListingPriceFailureDetail]
-    # fmt: on
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("failure_detail", mode="before")
@@ -375,20 +368,17 @@ class EditListingFbmFailureDetail(BaseModel):
     # 亚马逊卖家SKU (Listing.msku)
     msku: str
     # 错误信息 [原字段 'msg']
-    message: str = Field(validation_alias="msg")
 
 
 class EditListingFbm(BaseModel):
     """更新商品 FBM 库存的结果."""
 
-    # fmt: off
     # 更新成功个数 [原字段 'successNum']
     success: int = Field(validation_alias="successNum")
     # 更新失败个数 [原字段 'failureNum']
     failure: int = Field(validation_alias="failureNum")
     # 更新失败的详情 [原字段 'failureDetail']
     failure_detail: list[EditListingFbmFailureDetail] = Field(validation_alias="failureDetail")
-    # fmt: on
 
 
 class EditListingFbmsResult(ResponseResult):
@@ -445,36 +435,22 @@ class AmazonCategory(BaseModel):
     product_type_origins: list[str] = Field(validation_alias="productTypeOrigin")
 
 
-class AmazonRootCategories(ResponseV1):
+class AmazonRootCategories(ResponseV1, FlattenDataMixin):
     """亚马逊根分类列表."""
 
     data: list[AmazonCategory]
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("category", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "category"
 
 
-class AmazonChildCategories(ResponseV1):
+class AmazonChildCategories(ResponseV1, FlattenDataMixin):
     """亚马逊子分类列表."""
 
     data: list[AmazonCategory]
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict) -> dict:
-        try:
-            inner: dict = data.pop("data", {})
-            data["data"] = inner.get("categoryChildren", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+    _flatten_key = "categoryChildren"
 
 
 # 销售 - 平台订单 ----------------------------------------------------------------------------------------------------------------
@@ -499,7 +475,6 @@ class OrderItem(BaseModel):
 class Order(BaseModel):
     """平台订单."""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 领星店铺名称 (Seller.name)
@@ -572,7 +547,6 @@ class Order(BaseModel):
     modify_time_utc: str = Field(validation_alias="gmt_modified_utc")
     # 订单中的商品列表 [原字段 'item_list']
     items: list[OrderItem] = Field(validation_alias="item_list")
-    # fmt: on
 
 
 class Orders(ResponseV1):
@@ -593,7 +567,6 @@ class OrderDetailItem(BaseModel):
       字段中为空字符串.
     """
 
-    # fmt: off
     # 领星店铺ID
     sid: int
     # 领星订单详情ID [原字段 'id']
@@ -702,7 +675,6 @@ class OrderDetailItem(BaseModel):
     scheduled_delivery_end_time: str = Field(validation_alias="scheduled_delivery_end_date")
     # 商品自定义JSON数据
     customized_json: str
-    # fmt: on
 
 
 class OrderDetail(BaseModel):
@@ -711,7 +683,6 @@ class OrderDetail(BaseModel):
     包含订单的所有字段, 以及商品的详细信息.
     """
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 亚马逊订单ID
@@ -813,7 +784,6 @@ class OrderDetail(BaseModel):
     update_time_loc: str = Field(validation_alias="last_update_date")
     # 订单中的商品 [原字段 'item_list']
     items: list[OrderDetailItem] = Field(validation_alias="item_list")
-    # fmt: on
 
 
 class OrderDetails(ResponseV1):
@@ -835,7 +805,6 @@ class AfterSalesOrderRefundDetail(BaseModel):
 class AfterSalesOrderItem(BaseModel):
     """平台售后订单中的商品."""
 
-    # fmt: off
     # 售后订单唯一标, 由多个字段拼接而成 [原字段 'item_identifier']
     uid: str = Field(validation_alias="item_identifier")
     # 售后订单唯一标, 由uid基于md5压缩而成 [原字段 'md5_v2']
@@ -890,13 +859,11 @@ class AfterSalesOrderItem(BaseModel):
     service_interval_days: str = Field(validation_alias="after_interval")
     # 领星订单更新时间 (北京时间) [原字段 'gmt_modified']
     modify_time_cnt: str = Field(validation_alias="data_update_time")
-    # fmt: on
 
 
 class AfterSalesOrder(BaseModel):
     """平台售后订单"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 领星售后订单自增ID (非唯一键) [原字段 'id']
@@ -941,7 +908,6 @@ class AfterSalesOrder(BaseModel):
     modify_time_cnt: str = Field(validation_alias="gmt_modified")
     # 售后订单中的商品列表 [原字段 'item_list']
     items: list[AfterSalesOrderItem] = Field(validation_alias="item_list")
-    # fmt: on
 
 
 class AfterSalesOrders(ResponseV1):
@@ -1099,7 +1065,6 @@ class McfOrderLogisticsTrackingEventAddress(BaseModel):
 class McfOrderLogisticsTrackingEvent(BaseModel):
     """多渠道订单物流追踪事件"""
 
-    # fmt: off
     # 追踪事件
     event: StrOrNone2Blank
     # 追踪事件编码 [原字段 'eventCode']
@@ -1110,7 +1075,6 @@ class McfOrderLogisticsTrackingEvent(BaseModel):
     event_time_loc: StrOrNone2Blank = Field(validation_alias="eventDate")
     # 追踪事件地址 [原字段 'eventAddress']
     event_address: McfOrderLogisticsTrackingEventAddress = Field(validation_alias="eventAddress")
-    # fmt: on
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("event_address", mode="before")
@@ -1137,7 +1101,6 @@ class McfOrderLogisticsPackageItem(BaseModel):
 class McfOrderLogisticsPackage(BaseModel):
     """多渠道订单物流包裹信息"""
 
-    # fmt: off
     # 承运人代码
     carrier_code: str
     # 包裹追踪码
@@ -1154,7 +1117,6 @@ class McfOrderLogisticsPackage(BaseModel):
     tracking_events: ListOrNone2Empty[McfOrderLogisticsTrackingEvent]
     # 包裹内的商品列表 [原字段 'shipItems']
     package_items: list[McfOrderLogisticsPackageItem] = Field(validation_alias="shipItems")
-    # fmt: on
 
 
 class McfOrderLogisticsShipment(BaseModel):
@@ -1174,7 +1136,6 @@ class McfOrderLogisticsShipment(BaseModel):
 class McfOrderLogistics(BaseModel):
     """多渠道订单物流信息"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 领星店铺名称 (Seller.name) [原字段 'store_name']
@@ -1211,7 +1172,6 @@ class McfOrderLogistics(BaseModel):
     shipment_time_cnt: StrOrNone2Blank = Field(validation_alias="ship_date")
     # 物流列表 [原字段 'shipment_info']
     shipments: list[McfOrderLogisticsShipment] = Field(validation_alias="shipment_info")
-    # fmt: on
 
 
 class McfOrderLogisticsData(ResponseV1):
@@ -1268,18 +1228,15 @@ class McfAfterSalesReplacementItem(BaseModel):
 class McfAfterSalesService(BaseModel):
     """多渠道售后服务详情"""
 
-    # fmt: off
     # 退货订单 [原字段 'return_tab']
     return_items: list[McfAfterSalesReturnItem] = Field(validation_alias="return_tab")
     # 换货订单 [原字段 'replace_tab']
     replacement_items: list[McfAfterSalesReplacementItem] = Field(validation_alias="replace_tab")
-    # fmt: on
 
 
 class McfAfterSalesOrder(BaseModel):
     """多渠道售后订单"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 领星店铺名称 (Seller.name) [原字段 'store_name']
@@ -1316,7 +1273,6 @@ class McfAfterSalesOrder(BaseModel):
     shipment_time_cnt: StrOrNone2Blank = Field(validation_alias="ship_date")
     # 售后服务详情 [原字段 'order_return_replace_tab']
     after_sales_service: McfAfterSalesService = Field(validation_alias="order_return_replace_tab")
-    # fmt: on
 
 
 class McfAfterSalesOrders(ResponseV1):
@@ -1338,7 +1294,6 @@ class McfOrderTransactionEventDetail(BaseModel):
 class McfOrderTransactionEvent(BaseModel):
     """多渠道订单交易事件"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 亚马逊卖家SKU (Listing.msku) [原字段 'sellerSku']
@@ -1363,18 +1318,15 @@ class McfOrderTransactionEvent(BaseModel):
     posted_time: str = Field(validation_alias="postedDateLocale")
     # 交易转账时间 (时区时间) [原字段 'fundTransferDateLocale']
     fund_transfer_time: str = Field(validation_alias="fundTransferDateLocale")
-    # fmt: on
 
 
 class McfOrderTransaction(BaseModel):
     """多渠道订单交易信息"""
 
-    # fmt: off
     # 多渠道订单总交易金额 (包含货币符号) [原字段 'totalCurrencyAmounts']
     transaction_amt: StrOrNone2Blank = Field(validation_alias="totalCurrencyAmounts")
     # 多渠道订单交易事件列表 [原字段 'list']
     transaction_events: list[McfOrderTransactionEvent] = Field(validation_alias="list")
-    # fmt: on
 
 
 class McfOrderTransactionData(ResponseV1):
@@ -1426,7 +1378,6 @@ class FbmOrders(ResponseV1):
 class FbmOrderDetailItem(BaseModel):
     """自发货订单详情中的商品"""
 
-    # fmt: off
     # 平台订单ID
     platform_order_id: str
     # 订单详情的商品单号 [原字段 'order_item_no']
@@ -1449,13 +1400,11 @@ class FbmOrderDetailItem(BaseModel):
     order_note: str = Field(validation_alias="customization")
     # 附件信息列表 [原字段 'newAttachments']
     attachments: list[base_schema.AttachmentFile] = Field(validation_alias="newAttachments")
-    # fmt: on
 
 
 class FbmOrderDetail(BaseModel):
     """自发货订单详情"""
 
-    # fmt: off
     # 领星店铺名称 (Seller.name) [原字段: 'shop_name']
     seller_name: str = Field(validation_alias="shop_name")
     # 自发货订单号
@@ -1526,7 +1475,6 @@ class FbmOrderDetail(BaseModel):
     profit_amt: FloatOrNone2Zero = Field(validation_alias="gross_profit_amount")
     # 订单商品列表 [原字段: 'order_item']
     items: list[FbmOrderDetailItem] = Field(validation_alias="order_item")
-    # fmt: on
 
 
 class FbmOrderDetailData(ResponseV1):
@@ -1598,7 +1546,6 @@ class PromotionCoupons(_PromotionListResponse):
 class PromotionDeal(BaseModel):
     """促销 - Deal"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # Deal 类型 (1: Best Deal, 2: Lightning Deal) [原字段 'promotion_type']
@@ -1638,7 +1585,6 @@ class PromotionDeal(BaseModel):
     first_sync_time: str
     # 最后同步时间 (站点时间)
     last_sync_time: str
-    # fmt: on
 
 
 class PromotionDeals(_PromotionListResponse):
@@ -1651,7 +1597,6 @@ class PromotionDeals(_PromotionListResponse):
 class PromotionActivity(BaseModel):
     """促销 - 活动"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 促销活动类型
@@ -1696,7 +1641,6 @@ class PromotionActivity(BaseModel):
     first_sync_time: str
     # 最后同步时间 (站点时间)
     last_sync_time: str
-    # fmt: on
 
 
 class PromotionActivities(_PromotionListResponse):
@@ -1773,7 +1717,6 @@ class PromotionOnListingDetail(BaseModel):
 class PromotionOnListing(BaseModel):
     """促销 - Listing的促销信息"""
 
-    # fmt: off
     # 领星店铺ID (Seller.sid)
     sid: int
     # 领星店铺名称 (Seller.name) [原字段 'store_name']
@@ -1814,7 +1757,6 @@ class PromotionOnListing(BaseModel):
     tags: list[base_schema.TagInfo] = Field(validation_alias="listing_tags")
     # 促销活动列表 [原字段 'promotion_list']
     promotions: list[PromotionOnListingDetail] = Field(validation_alias="promotion_list")
-    # fmt: on
 
 
 class PromotionOnListings(_PromotionListResponse):

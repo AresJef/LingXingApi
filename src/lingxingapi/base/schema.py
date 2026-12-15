@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from typing import Any
@@ -148,6 +147,7 @@ class FlattenDataMixin(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
+        """复制响应并提取嵌套列表，仅按配置提升总数。"""
         try:
             inner = data.get("data", {})
             result = {**data, "data": inner.get(cls._flatten_key, [])}

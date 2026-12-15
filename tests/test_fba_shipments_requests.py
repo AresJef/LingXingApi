@@ -116,13 +116,11 @@ def test_all_filters_keep_the_existing_request_aliases_and_normalization(
     [
         (10001, "10001"),
         (0, "0"),
-        (False, "False"),
-        (True, "True"),
-        ((10002, 0, False, 10002), "10002,0,False,10002"),
+        ((10002, 0, 1, 10002), "10002,0,1,10002"),
     ],
 )
-def test_shop_ids_keep_existing_zero_bool_order_and_duplicate_conversion(
-    value: bool | int | tuple[int, int, bool, int], expected: str
+def test_shop_ids_keep_existing_zero_order_and_duplicate_conversion(
+    value: int | tuple[int, int, int, int], expected: str
 ) -> None:
     before = deepcopy(value)
     assert param.Shipments.model_validate_params({**BASE, "sids": value}) == {
@@ -248,6 +246,9 @@ def test_pagination_preserves_zero_integer_conversion_and_no_local_upper_bound(
         {"sids": []},
         {"sids": "10001"},
         {"sids": [-1]},
+        {"sids": True},
+        {"sids": False},
+        {"sids": (10002, 0, False, 10002)},
         {"sids": [None]},
         {"sids": 1.5},
         {"sids": None},

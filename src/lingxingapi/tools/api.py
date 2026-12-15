@@ -1,8 +1,6 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.tools import param, route, schema
 
@@ -137,10 +135,7 @@ class ToolsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.MonitorKeywords.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.MonitorKeywords, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -307,10 +302,7 @@ class ToolsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.MonitorAsins.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.MonitorAsins, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -393,10 +385,7 @@ class ToolsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p: param.ProductAlerts = param.ProductAlerts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ProductAlerts, args, url)
 
         data: object = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.ProductAlerts.model_validate(data)
@@ -472,10 +461,7 @@ class ToolsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p: param.InventoryAlerts = param.InventoryAlerts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.InventoryAlerts, args, url)
 
         data: object = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.InventoryAlerts.model_validate(data)

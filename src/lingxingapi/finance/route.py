@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from lingxingapi.base.route import Route
 
-# fmt: off
 # 用户自定义费用管理 --------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Finance/feeManagementType/
 USER_FEE_TYPES: Route = Route("/bd/fee/management/open/feeManagement/otherFee/type", readonly=True)

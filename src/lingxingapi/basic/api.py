@@ -1,10 +1,8 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
 from decimal import Decimal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base import schema as base_schema
 from lingxingapi.basic import param, route, schema
@@ -131,10 +129,7 @@ class BasicAPI(BaseAPI):
         url = route.STATES
         # 解析并验证参数
         args = {"country_code": country_code}
-        try:
-            p = param.CountryCode.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CountryCode, args, url)
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return schema.States.model_validate(data)
@@ -325,10 +320,7 @@ class BasicAPI(BaseAPI):
         url = route.RENAME_SELLERS
         # 解析并验证参数
         args = {"renames": rename}
-        try:
-            p = param.RenameSellers.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.RenameSellers, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -472,10 +464,7 @@ class BasicAPI(BaseAPI):
         url = route.EXCHANGE_RATES
         # 解析并验证参数
         args = {"date": date}
-        try:
-            p = param.ExchangeRate.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ExchangeRate, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -537,10 +526,7 @@ class BasicAPI(BaseAPI):
             "currency_code": currency_code,
             "user_rate": user_rate,
         }
-        try:
-            p = param.EditExchangeRate.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditExchangeRate, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

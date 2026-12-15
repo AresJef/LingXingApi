@@ -326,8 +326,10 @@ def test_spu_details_signed_route_and_local_input_boundaries(
             SpuProductDetail.model_validate(arguments)
         with pytest.raises(errors.InvalidParametersError) as captured:
             asyncio.run(ProductAPI.SpuProductDetail(helper, **arguments))
+        assert "/erp/sc/routing/storage/spu/info" in str(captured.value)
+        assert isinstance(captured.value.__cause__, ValidationError)
         if not arguments or all(value is None for value in arguments.values()):
-            assert "'spu_id' 和 'spu' 参数需要至少传入其中一个" in str(captured.value)
+            assert "'spu_id' 和 'spu' 参数需要至少传入其中一个" in str(captured.value.__cause__)
         assert helper.requests == []
     else:
         assert SpuProductDetail.model_validate(arguments).model_dump_params() == wire

@@ -110,7 +110,7 @@ CASES = [
     ),
     ({"offset": 3, "length": 10001}, {"offset": 3, "length": 10001}),
     ({"sids": [1, 1], "mids": 2}, {"sids": [1, 1], "mids": [2]}),
-    ({"sids": (0, True), "mids": [3, 2]}, {"sids": [0, True], "mids": [3, 2]}),
+    ({"sids": (0, 1), "mids": [3, 2]}, {"sids": [0, 1], "mids": [3, 2]}),
     (
         {"start_date": "2026-11-20", "end_date": "2026-10-01"},
         {"startDate": "2026-11-20", "endDate": "2026-10-01"},
@@ -155,7 +155,7 @@ INVALID = [
     for value in [-1, 1.5, "", [], {}]
 ]
 INVALID += [
-    (field, value) for field in ["sids", "mids"] for value in [[], [-1], "1", [1.5]]
+    (field, value) for field in ["sids", "mids"] for value in [True, False, [0, True], [], [-1], "1", [1.5]]
 ]
 INVALID += [("transaction_status", v) for v in ["", " \t", 3, [], {}]]
 INVALID += [("currency_code", v) for v in ["", "US", "USDA", 3, [], {}]]

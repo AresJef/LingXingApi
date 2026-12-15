@@ -15,7 +15,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from aiohttp import ClientSession
-from lingxingapi import API, utils
+from lingxingapi import API, errors, utils
 from lingxingapi.finance import schema
 from test_finance_income_statement_asins_contract import complete
 
@@ -73,6 +73,11 @@ def test_asin_public_sdk_actual_sender_packet_without_network(
     async def run() -> None:
         async with API("0" * 16, "synthetic-asins-secret") as client:
             client._state.access_token = "synthetic-asins-token"
+            for key in ("sids", "mids"):
+                for invalid in (True, False, [0, False]):
+                    with pytest.raises(errors.InvalidParametersError):
+                        await client.finance.IncomeStatementAsins(**{**arguments, key: invalid})
+                    assert calls == []
             parsed = await client.finance.IncomeStatementAsins(**arguments)
             assert type(parsed) is schema.IncomeStatementAsins
             assert parsed.response_count == parsed.total_count == len(parsed.data) == 2

@@ -101,9 +101,12 @@ def test_invalid_basic_parameters_fail_before_transport_with_original_context(
     assert isinstance(caught.value.__cause__, ValidationError)
     assert route.PLACEMENT_OPTIONS in str(caught.value)
     assert "数据信息" in str(caught.value)
-    for key, value in original.items():
-        if value is not None:
-            assert repr(key) in str(caught.value) and repr(value) in str(caught.value)
+    issue = caught.value.__cause__.errors()[0]
+    assert issue["loc"] == tuple(changes)
+    assert repr(issue["loc"]) in str(caught.value)
+    assert issue["type"] in str(caught.value)
+    assert PLAN not in str(caught.value)
+    assert "synthetic-only-shop" not in str(caught.value)
     assert original == before
     signed.assert_not_awaited()
 

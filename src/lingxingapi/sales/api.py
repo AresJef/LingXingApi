@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base import schema as base_schema
 from lingxingapi.sales import param, route, schema
@@ -325,10 +323,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Listings.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Listings, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -380,10 +375,7 @@ class SalesAPI(BaseAPI):
         url = route.EDIT_LISTING_OPERATORS
         # 解析并验证参数
         args = {"operators": operator}
-        try:
-            p = param.EditListingOperators.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditListingOperators, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -449,10 +441,7 @@ class SalesAPI(BaseAPI):
         url = route.EDIT_LISTING_PRICES
         # 解析并验证参数
         args = {"prices": price}
-        try:
-            p = param.EditListingPrices.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditListingPrices, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -505,10 +494,7 @@ class SalesAPI(BaseAPI):
         url = route.PAIR_LISTING_PRODUCTS
         # 解析并验证参数
         args = {"pair_products": pair_product}
-        try:
-            p = param.PairListingProducts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.PairListingProducts, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -551,10 +537,7 @@ class SalesAPI(BaseAPI):
         url = route.UNPAIR_LISTING_PRODUCTS
         # 解析并验证参数
         args = {"unpair_products": unpair_product}
-        try:
-            p = param.UnpairListingProducts.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.UnpairListingProducts, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -628,10 +611,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.ListingGlobalTags.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ListingGlobalTags, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -665,10 +645,7 @@ class SalesAPI(BaseAPI):
         url = route.CREATE_LISTING_GLOBAL_TAG
         # 解析并验证参数
         args = {"tag_name": tag_name}
-        try:
-            p = param.CreateListingGlobalTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.CreateListingGlobalTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -702,10 +679,7 @@ class SalesAPI(BaseAPI):
         url = route.REMOVE_LISTING_GLOBAL_TAG
         # 解析并验证参数
         args = {"tag_ids": tag_id}
-        try:
-            p = param.RemoveListingGlobalTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.RemoveListingGlobalTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -769,10 +743,7 @@ class SalesAPI(BaseAPI):
         url = route.LISTING_TAGS
         # 解析并验证参数
         args = {"mskus": msku}
-        try:
-            p = param.ListingTagsMskus.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ListingTagsMskus, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -817,10 +788,7 @@ class SalesAPI(BaseAPI):
         url = route.SET_LISTING_TAG
         # 解析并验证参数
         args = {"tag_ids": tag_ids, "mskus": msku}
-        try:
-            p = param.SetListingTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SetListingTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -865,10 +833,7 @@ class SalesAPI(BaseAPI):
         url = route.UNSET_LISTING_TAG
         # 解析并验证参数
         args = {"tag_ids": tag_ids, "mskus": msku}
-        try:
-            p = param.UnsetListingTag.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.UnsetListingTag, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -926,10 +891,7 @@ class SalesAPI(BaseAPI):
         url = route.LISTING_FBA_FEES
         # 解析并验证参数
         args = {"mskus": msku}
-        try:
-            p = param.ListingFbaFeesMskus.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ListingFbaFeesMskus, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -992,10 +954,7 @@ class SalesAPI(BaseAPI):
         url = route.EDIT_LISTING_FBMS
         # 解析并验证参数
         args = {"mskus": msku}
-        try:
-            p = param.EditListingFbms.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditListingFbms, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1084,10 +1043,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.ListingOperationLogs.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ListingOperationLogs, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1154,10 +1110,7 @@ class SalesAPI(BaseAPI):
         url = route.AMAZON_ROOT_CATEGORIES
         # 解析并验证参数
         args = {"sid": sid}
-        try:
-            p = param.AmazonCategories.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AmazonCategories, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1230,10 +1183,7 @@ class SalesAPI(BaseAPI):
         url = route.AMAZON_CHILD_CATEGORIES
         # 解析并验证参数
         args = {"sid": sid, "category_uid": category_uid}
-        try:
-            p = param.AmazonChildCategories.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AmazonChildCategories, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1421,10 +1371,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Orders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Orders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1677,10 +1624,7 @@ class SalesAPI(BaseAPI):
         url = route.ORDER_DETAILS
         # 解析并验证参数
         args = {"amazon_order_ids": amazon_order_ids}
-        try:
-            p = param.OrderDetails.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.OrderDetails, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1721,10 +1665,7 @@ class SalesAPI(BaseAPI):
         url = route.EDIT_ORDER_NOTE
         # 解析并验证参数
         args = {"sid": sid, "amazon_order_id": amazon_order_id, "note": note}
-        try:
-            p = param.EditOrderNote.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.EditOrderNote, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1916,10 +1857,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AfterSalesOrder.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AfterSalesOrder, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2035,10 +1973,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.McfOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.McfOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2153,10 +2088,7 @@ class SalesAPI(BaseAPI):
         url = route.MCF_ORDER_DETAILS
         # 解析并验证参数
         args = {"fulfillment_order_ids": fulfillment_order_id}
-        try:
-            p = param.McfFulfillmentOrderIds.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.McfFulfillmentOrderIds, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2289,10 +2221,7 @@ class SalesAPI(BaseAPI):
         url = route.MCF_AFTER_SALES_ORDERS
         # 解析并验证参数
         args = {"fulfillment_order_ids": fulfillment_order_id}
-        try:
-            p = param.McfFulfillmentOrderIds.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.McfFulfillmentOrderIds, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2447,10 +2376,7 @@ class SalesAPI(BaseAPI):
         url = route.MCF_ORDER_LOGISTICS
         # 解析并验证参数
         args = {"fulfillment_order_ids": fulfillment_order_id}
-        try:
-            p = param.McfFulfillmentOrderIds.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.McfFulfillmentOrderIds, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2535,10 +2461,7 @@ class SalesAPI(BaseAPI):
         url = route.MCF_ORDER_TRANSACTION
         # 解析并验证参数
         args = {"sid": sid, "amazon_order_id": amazon_order_id}
-        try:
-            p = param.McfOrderTransaction.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.McfOrderTransaction, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2639,10 +2562,7 @@ class SalesAPI(BaseAPI):
             "page": page,
             "length": length,
         }
-        try:
-            p = param.FbmOrders.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbmOrders, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2789,10 +2709,7 @@ class SalesAPI(BaseAPI):
         url = route.FBM_ORDER_DETAIL
         # 解析并验证参数
         args = {"order_number": order_number}
-        try:
-            p = param.FbmOrderDetail.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.FbmOrderDetail, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2889,10 +2806,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Promotions.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Promotions, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2994,10 +2908,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Promotions.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Promotions, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -3101,10 +3012,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Promotions.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Promotions, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -3187,10 +3095,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Promotions.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Promotions, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -3360,10 +3265,7 @@ class SalesAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.PromotionOnListings.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.PromotionOnListings, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

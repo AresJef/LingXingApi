@@ -331,7 +331,12 @@ def test_parameter_examples_and_validators_document_both_exclusive_query_modes()
     assert set(param.ShipmentDetails.model_validate_params(single)) == {
         "sid", "shipmentConfirmationId"
     }
-    assert inspect.getdoc(param.ShipmentDetails._validate_shipment_ids)
+    from lingxingapi.fields import NonEmptyStrList
+
+    assert get_type_hints(param.ShipmentDetails, include_extras=True)["shipment_ids"] == NonEmptyStrList | None
+    assert fields["shipment_ids"].description
+    normalized = param.ShipmentDetails.model_validate_params({**pair, "shipment_ids": (" A ", "A")})
+    assert normalized["shipmentIds"] == ["A", "A"]
     assert inspect.getdoc(param.ShipmentDetails._validate_query_mode)
     assert inspect.getdoc(schema.ShipmentDetails._flatten_data)
 

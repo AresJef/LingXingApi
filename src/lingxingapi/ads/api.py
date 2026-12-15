@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.ads import param, route, schema
 
@@ -110,10 +108,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdProfiles.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdProfiles, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -210,10 +205,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -325,10 +317,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -425,10 +414,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -545,10 +531,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -649,10 +632,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -755,10 +735,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -863,10 +840,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SpNegativeTargeting.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SpNegativeTargeting, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -971,10 +945,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SpNegativeTargeting.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SpNegativeTargeting, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1085,10 +1056,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1183,10 +1151,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1375,10 +1340,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1484,10 +1446,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbTargeting.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbTargeting, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1593,10 +1552,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbTargeting.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbTargeting, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1697,10 +1653,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1802,10 +1755,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -1917,10 +1867,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2019,10 +1966,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2121,10 +2065,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2227,10 +2168,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2331,10 +2269,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdEntities.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdEntities, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2442,10 +2377,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2547,10 +2479,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2656,10 +2585,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2763,10 +2689,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2872,10 +2795,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -2979,10 +2899,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3094,10 +3011,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3208,10 +3122,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "ad",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3323,10 +3234,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3443,10 +3351,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "both_ad_target",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3561,10 +3466,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SpQueryReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SpQueryReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3676,10 +3578,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3796,10 +3695,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "both_ad_target",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -3914,10 +3810,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SpQueryReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SpQueryReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4036,10 +3929,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4139,10 +4029,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4268,10 +4155,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4373,10 +4257,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4496,10 +4377,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4601,10 +4479,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4726,10 +4601,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4850,10 +4722,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbTargetingReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbTargetingReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -4987,10 +4856,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbQueryReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbQueryReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5111,10 +4977,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbTargetingReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbTargetingReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5235,10 +5098,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbTargetingReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbTargetingReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5372,10 +5232,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.SbQueryReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.SbQueryReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5482,10 +5339,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "target",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5598,10 +5452,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5716,10 +5567,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5832,10 +5680,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -5935,10 +5780,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6052,10 +5894,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6157,10 +5996,7 @@ class AdsAPI(BaseAPI):
             "report_date": report_date,
             "campaign_id": campaign_id,
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6280,10 +6116,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6392,10 +6225,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "ad",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6517,10 +6347,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6633,10 +6460,7 @@ class AdsAPI(BaseAPI):
             "campaign_id": campaign_id,
             "agg_dimension": "both_ad_target",
         }
-        try:
-            p = param.AdHourData.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdHourData, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -6756,10 +6580,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign(
@@ -7110,10 +6931,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.DspReports.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.DspReports, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -7193,10 +7011,7 @@ class AdsAPI(BaseAPI):
             "country": country,
             "start_date": start_date,
         }
-        try:
-            p = param.DownloadAbaReport.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.DownloadAbaReport, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -7338,10 +7153,7 @@ class AdsAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdsOperationLogs.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdsOperationLogs, args, url)
 
         # 发送请求
         data = await self._request_with_sign(

@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-c
 from __future__ import annotations
 
 import datetime
 from typing import Literal
-from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.finance import param, route, schema
 
@@ -353,10 +351,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Transactions.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Transactions, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -592,10 +587,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Settlements.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Settlements, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -800,10 +792,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.ShipmentSettlement.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.ShipmentSettlement, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -937,10 +926,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.Receivables.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.Receivables, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1081,10 +1067,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.LedgerDetail.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.LedgerDetail, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1245,10 +1228,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.LedgerSummary.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.LedgerSummary, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1451,10 +1431,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.LedgerValuation.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.LedgerValuation, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1574,10 +1551,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdsInvoices.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdsInvoices, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1657,10 +1631,7 @@ class FinanceAPI(BaseAPI):
             "sid": sid,
             "invoice_id": invoice_id,
         }
-        try:
-            p = param.AdsInvoiceDetail.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdsInvoiceDetail, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -1780,10 +1751,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.AdsCampaignInvoices.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.AdsCampaignInvoices, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2274,10 +2242,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.IncomeStatement.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.IncomeStatement, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -2800,10 +2765,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.IncomeStatementExt.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.IncomeStatementExt, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -3324,10 +3286,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.IncomeStatementExt.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.IncomeStatementExt, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -3855,10 +3814,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.IncomeStatementExt.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.IncomeStatementExt, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
@@ -4375,10 +4331,7 @@ class FinanceAPI(BaseAPI):
             "offset": offset,
             "length": length,
         }
-        try:
-            p = param.IncomeStatementExt.model_validate(args)
-        except Exception as err:
-            raise errors.InvalidParametersError(err, url, args) from err
+        p = BaseAPI._validate_params(param.IncomeStatementExt, args, url)
 
         # 发送请求
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())

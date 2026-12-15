@@ -1,18 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Annotated, Literal, Optional
-from typing_extensions import Self
-from pydantic import (
-    Field,
-    FieldSerializationInfo,
-    ValidationInfo,
-    field_serializer,
-    field_validator,
-    model_validator,
-)
+from typing import Annotated, Literal, Self
+from pydantic import Field, FieldSerializationInfo, field_serializer, field_validator, model_validator
 from pydantic.json_schema import WithJsonSchema
-from lingxingapi import utils
+from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
 
@@ -21,36 +12,19 @@ from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
 class FinanceShare(PageOffsetAndLength):
     """财务数据共享参数"""
 
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点 ID 列表 [原字段 'countryCodes']",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias="countryCodes",
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺 ID 列表",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("mids", mode="before")
-    @classmethod
-    def _validate_mids(cls, v: object) -> Optional[list[int]]:
-        """站点筛选接受单个 ID 或非空列表、元组，保留顺序和重复项。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "站点ID mids")
-
-    @field_validator("sids", mode="before")
-    @classmethod
-    def _validate_sids(cls, v: object) -> Optional[list[int]]:
-        """店铺筛选接受单个 ID 或非空列表、元组，保留顺序和重复项。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "店铺ID sids")
 
 
 # 亚马逊交易数据 -----------------------------------------------------------------------------------------------------------------
@@ -62,143 +36,91 @@ class Transactions(FinanceShare):
     搜索也须提供时间窗口。时间范围及七天限制由服务端核验。
     """
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求条数，服务端范围1至10000；None时省略并沿用服务端默认值。",
         examples=[20],
         # - - - - - - - - - -
         default=None,
     )
 
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点ID或ID列表；按站点筛选时不要同时传入sids [原字段 'countryCodes']",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias="countryCodes",
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺ID或ID列表；按店铺筛选时使用，不依赖mids作进一步限制。",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
     )
 
-    transaction_start_date: Optional[str] = Field(
+    transaction_start_date: fields.DateStr | None = Field(
         description="结算开始日期，双闭区间；建议与结束日期成对提供，日期相差不超过七天 [原字段 'startDate']",
         examples=["2026-10-07"],
         # - - - - - - - - - -
         default=None,
         alias="startDate",
     )
-    transaction_end_date: Optional[str] = Field(
+    transaction_end_date: fields.DateStr | None = Field(
         description="结算结束日期，双闭区间；单边日期可能扩大查询范围 [原字段 'endDate']",
         examples=["2026-10-07"],
         # - - - - - - - - - -
         default=None,
         alias="endDate",
     )
-    update_start_time: Optional[str] = Field(
+    update_start_time: fields.DateTimeStr | None = Field(
         description="北京时间的记录修改开始时间，格式 YYYY-MM-DD HH:MM:SS；须与修改结束时间成对提供，不自动换时区 [原字段 'gmtModifiedStart']",
         examples=["2026-10-21 00:00:00"],
         # - - - - - - - - - -
         default=None,
         alias="gmtModifiedStart",
     )
-    update_end_time: Optional[str] = Field(
+    update_end_time: fields.DateTimeStr | None = Field(
         description="北京时间的记录修改结束时间；与开始时间成对提供，窗口不超过七天 [原字段 'gmtModifiedEnd']",
         examples=["2026-10-21 01:00:00"],
         # - - - - - - - - - -
         default=None,
         alias="gmtModifiedEnd",
     )
-    event_types: Optional[str] = Field(
+    event_types: fields.CsvNonEmptyStrs | None = Field(
         description="来源事件列表，接受逗号分隔字符串或字符串列表；请求使用 EventList 名称 [原字段 'eventType']",
         examples=["ShipmentEventList"],
         # - - - - - - - - - -
+        min_length=1,
         default=None,
         alias="eventType",
     )
-    transaction_type: Optional[NonEmptyStr] = Field(
+    transaction_type: NonEmptyStr | None = Field(
         description="筛选明细类别，对应响应的 event_detail_type，不是 event_transaction_type [原字段 'type']",
         examples=["Principal"],
         # - - - - - - - - - -
         default=None,
         alias="type",
     )
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="搜索字段：transaction_id 查询记录编号（primary_id），transaction_number 查询领星结算编号（id）；也可用 amazon_order_id 或 settlement_id，后者须提供时间条件 [原字段 'searchField']",
         examples=["amazon_order_id"],
         # - - - - - - - - - -
         default=None,
         alias="searchField",
     )
-    search_value: Optional[list[NonEmptyStr]] = Field(
+    search_value: fields.NonEmptyStrList | None = Field(
         description="搜索值数组；单个非空字符串自动包装为单元素数组 [原字段 'searchValue']",
         examples=[["100-0000000-0000001"]],
         # - - - - - - - - - -
+        min_length=1,
         default=None,
         alias="searchValue",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("transaction_start_date", "transaction_end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> Optional[str]:
-        """按输入的日历日期查询，不转换时区。"""
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, False, "交易日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
-
-    @field_validator("update_start_time", "update_end_time", mode="before")
-    @classmethod
-    def _validate_time(cls, v: object, info: ValidationInfo) -> Optional[str]:
-        """按输入的钟面时间查询；传入北京时间，不自动换时区。"""
-        if v is None:
-            return None
-        dt = utils.validate_datetime(v, True, "数据更新时间 %s" % info.field_name)
-        return "%04d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year,
-            dt.month,
-            dt.day,
-            dt.hour,
-            dt.minute,
-            dt.second,
-        )
-
-    @field_validator("event_types", mode="before")
-    @classmethod
-    def _validate_event_types(cls, v: object) -> Optional[str]:
-        """None保持省略；裁剪事件字符串两端空白并拒绝空字符串。
-
-        单个字符串不拆分；非空列表或元组逐项裁剪和校验后用逗号连接，
-        保留元素顺序和重复项，拒绝空容器或非字符串元素。
-        """
-        if v is None:
-            return None
-        if isinstance(v, str):
-            return utils.validate_non_empty_str(v, "事件类型 event_types")
-        values = utils.validate_array_of_non_empty_str(v, "事件类型 event_types")
-        if not values:
-            raise ValueError("事件类型 event_types 不能为空数组")
-        return ",".join(values)
-
-    @field_validator("search_value", mode="before")
-    @classmethod
-    def _validate_search_value(cls, v: object) -> Optional[list[str]]:
-        """将单个搜索字符串或字符串列表规范为非空数组，保留元素顺序。"""
-        if v is None:
-            return None
-        values = utils.validate_array_of_non_empty_str(v, "搜索值 search_value")
-        if not values:
-            raise ValueError("搜索值 search_value 不能为空数组")
-        return values
 
     @field_validator("search_field", mode="before")
     @classmethod
@@ -217,39 +139,39 @@ class Transactions(FinanceShare):
 class Settlements(FinanceShare):
     """查询结算汇总；按站点筛选时省略sids，分页使用记录偏移量，日期限制由服务端校验。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求条数，0会原样发送，不表示使用默认值。",
         examples=[200],
         # - - - - - - - - - -
         default=None,
     )
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点ID或ID列表；按站点筛选时不要同时传入sids [原字段 'countryCodes']",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias="countryCodes",
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺ID或ID列表；按店铺筛选时使用，不依赖mids作进一步限制。",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
     )
 
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="查询开始日期，格式 YYYY-MM-DD；与结束日期相差不得超过90天 [原字段 'startDate']",
         examples=["2025-10-01"],
         # - - - - - - - - - -
         alias="startDate",
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="查询结束日期，格式 YYYY-MM-DD [原字段 'endDate']",
         examples=["2025-12-29"],
         # - - - - - - - - - -
@@ -261,34 +183,28 @@ class Settlements(FinanceShare):
         # - - - - - - - - - -
         alias="dateType",
     )
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="搜索字段：settlement_number 对应 id（领星结算编号），settlement_id 对应亚马逊账单编号；配合search_value使用 [原字段 'searchField']",
         examples=["settlement_number"],
         # - - - - - - - - - -
         default=None,
         alias="searchField",
     )
-    search_value: Optional[list[NonEmptyStr]] = Field(
+    search_value: fields.NonEmptyStrList | None = Field(
         description="搜索值用于批量匹配；单个非空字符串自动包装为单元素数组 [原字段 'searchValue']",
         examples=[["0000AAA0KH"]],
         # - - - - - - - - - -
+        min_length=1,
         default=None,
         alias="searchValue",
     )
-    currency_code: Optional[CurrencyCode] = Field(
+    currency_code: CurrencyCode | None = Field(
         description="转账金额的目标转换币种；None 时不指定转换币种 [原字段 'currencyCode']",
         examples=["USD"],
         # - - - - - - - - - -
         default=None,
         alias="currencyCode",
     )
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """取输入的日历日期，不转换时区。"""
-        dt = utils.validate_datetime(v, False, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
     @field_validator("search_field", mode="before")
     @classmethod
@@ -298,17 +214,6 @@ class Settlements(FinanceShare):
             return None
         return "id" if v == "settlement_number" else v
 
-    @field_validator("search_value", mode="before")
-    @classmethod
-    def _validate_search_value(cls, v: object) -> Optional[list[str]]:
-        """接受非空字符串或字符串序列；保留原有单值调用并发送数组。"""
-        if v is None:
-            return None
-        values = utils.validate_array_of_non_empty_str(v, "搜索值 search_value")
-        if not values:
-            raise ValueError("搜索值 search_value 不能为空数组")
-        return values
-
 
 # . Settlement Variances
 class ShipmentSettlement(FinanceShare):
@@ -316,37 +221,37 @@ class ShipmentSettlement(FinanceShare):
 
     国家筛选使用 country_codes；继承的mids不是本接口公开参数。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="记录偏移量，从0开始；None时省略并使用服务端默认0，每次调用只取一页，按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求条数，服务端范围1至1000；本地仅校验非负整数，0或超上限值交由服务端校验，服务端默认20。",
         examples=[20],
         # - - - - - - - - - -
         default=None,
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺ID或非空ID列表，与卖家账户筛选共同使用；显式None时省略，公开调用仍须提供此参数。",
         examples=[[1168]],
         # - - - - - - - - - -
         default=None,
     )
-    seller_ids: list[object] = Field(
+    seller_ids: fields.NonEmptyStrList = Field(
         description="Amazon卖家账户标识或列表，与店铺范围共同筛选；字符串裁剪两端空白后须非空，None不接受；至少一个标识由服务端校验，空列表原样发送 [原字段 'amazonSellerIds']",
         examples=[["A0AAAAAAAAA0AB"]],
         # - - - - - - - - - -
         alias="amazonSellerIds",
     )
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="查询开始日期，双闭区间；接受日期字符串、date或datetime，保留输入日历日期并格式化为YYYY-MM-DD，不换算时区 [原字段 'filterBeginDate']",
         examples=["2026-10-01"],
         # - - - - - - - - - -
         alias="filterBeginDate",
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="查询结束日期，双闭区间，须与开始日期成对提供；接受日期字符串、date或datetime，保留输入日历日期并格式化为YYYY-MM-DD，不换算时区 [原字段 'filterEndDate']",
         examples=["2026-10-31"],
         # - - - - - - - - - -
@@ -358,82 +263,68 @@ class ShipmentSettlement(FinanceShare):
         # - - - - - - - - - -
         alias="timeType",
     )
-    mskus: Optional[list[object]] = Field(
+    mskus: fields.NonEmptyStrList | None = Field(
         description="卖家SKU或列表；多值匹配任一值，空列表原样发送且不筛选。",
         examples=[["000AA-AA-00AAAA-0000-AB"]],
         # - - - - - - - - - -
         default=None,
     )
-    lskus: Optional[list[object]] = Field(
+    lskus: fields.NonEmptyStrList | None = Field(
         description="领星本地SKU或列表；多值匹配任一值，空列表原样发送 [原字段 'skus']",
         examples=[["000AA-AA-00AAAA-0000-AB"]],
         # - - - - - - - - - -
         default=None,
         alias="skus",
     )
-    product_names: Optional[list[object]] = Field(
+    product_names: fields.NonEmptyStrList | None = Field(
         description="领星本地商品名称或列表；多值匹配任一值，空列表原样发送 [原字段 'productNames']",
         examples=[["000-AA-A0A0AAAAAC"]],
         # - - - - - - - - - -
         default=None,
         alias="productNames",
     )
-    amazon_order_ids: Optional[list[object]] = Field(
+    amazon_order_ids: fields.NonEmptyStrList | None = Field(
         description="Amazon订单编号或列表；多值匹配任一值，空列表原样发送 [原字段 'orderNumbers']",
         examples=[["000-0000000-0002047"]],
         # - - - - - - - - - -
         default=None,
         alias="orderNumbers",
     )
-    shipment_ids: Optional[list[object]] = Field(
+    shipment_ids: fields.NonEmptyStrList | None = Field(
         description="Amazon配送编号或列表；多值匹配任一值，空列表原样发送 [原字段 'shipmentNumbers']",
         examples=[["Aa0aAaAaE"]],
         # - - - - - - - - - -
         default=None,
         alias="shipmentNumbers",
     )
-    custom_numbers: Optional[list[object]] = Field(
+    custom_numbers: fields.NonEmptyStrList | None = Field(
         description="自定义编号或列表；裁剪两端空白，保留前导零、顺序及重复项；多值匹配任一值，可与Amazon订单编号共同筛选且不自动补填，空列表原样发送且不筛选 [原字段 'customNumbers']",
         examples=[["00-00000-00000 aaa-ab"]],
         # - - - - - - - - - -
         default=None,
         alias="customNumbers",
     )
-    tracking_numbers: Optional[list[object]] = Field(
+    tracking_numbers: fields.NonEmptyStrList | None = Field(
         description="物流跟踪号或列表；多值匹配任一值，空列表原样发送 [原字段 'trackCodes']",
         examples=[["0000000000000000000133"]],
         # - - - - - - - - - -
         default=None,
         alias="trackCodes",
     )
-    country_codes: Optional[list[object]] = Field(
+    country_codes: fields.NonEmptyStrList | None = Field(
         description="国家或地区代码或列表，如US、UK；多值匹配任一值，不是领星站点ID，空列表原样发送 [原字段 'countryCodes']",
         examples=[["US"]],
         # - - - - - - - - - -
         default=None,
         alias="countryCodes",
     )
-    fulfillment_type: Optional[Literal["FBA", "FBM"]] = Field(
+    fulfillment_type: Literal["FBA", "FBM"] | None = Field(
         description="配送方式，仅支持FBA或FBM；裁剪两端空白且不区分大小写，默认导出保留规范名称，发送时分别转换为01、02；原始代码及其他值本地拒绝，None时省略并不筛选 [原字段 'fulfillmentType']",
         examples=["FBA"],
         # - - - - - - - - - -
         default=None,
         alias="fulfillmentType",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("seller_ids", mode="before")
-    @classmethod
-    def _validate_seller_ids(cls, v: object) -> list[str]:
-        """裁剪卖家标识并拒绝空字符串；保留顺序、重复项及空列表，列表非空由服务端校验。"""
-        return utils.validate_array_of_non_empty_str(v, "卖家ID seller_ids")
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """保留输入日历日期并格式化为YYYY-MM-DD，不转换时区。"""
-        dt = utils.validate_datetime(v, False, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
     @field_validator("date_type", mode="before")
     @classmethod
@@ -459,7 +350,9 @@ class ShipmentSettlement(FinanceShare):
         """裁剪并统一配送名称大小写，再按FBA/FBM字面量校验。"""
         if v is None:
             return None
-        return utils.validate_non_empty_str(v, "配送方式 fulfillment_type").upper()
+        if not isinstance(v, str):
+            raise ValueError("配送方式 fulfillment_type 必须是字符串")
+        return v.strip().upper()
 
     @field_serializer("fulfillment_type")
     def _serialize_fulfillment_type(
@@ -470,76 +363,58 @@ class ShipmentSettlement(FinanceShare):
             return v
         return {"FBA": "01", "FBM": "02"}[v]
 
-    @field_validator(
-        "mskus",
-        "lskus",
-        "product_names",
-        "amazon_order_ids",
-        "shipment_ids",
-        "custom_numbers",
-        "tracking_numbers",
-        "country_codes",
-        mode="before",
-    )
-    @classmethod
-    def _validate_list_of_str(cls, v: object, info: ValidationInfo) -> list[str] | None:
-        """None保持省略；字符串或字符串序列规范为列表，空列表保留。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "参数 %s" % info.field_name)
-
 
 # . Receivables
 class Receivables(FinanceShare):
     """月度应收报告查询参数。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增，None时使用服务端默认0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求条数，None时使用服务端默认20。",
         examples=[20],
         # - - - - - - - - - -
         default=None,
     )
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点ID或ID列表，对应Seller.mid；与店铺条件共同筛选。",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
         alias="mids",
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺ID或ID列表；None时由服务端选择默认范围，指定范围请显式传入店铺ID。",
         examples=[[1127]],
         # - - - - - - - - - -
         default=None,
     )
 
-    settlement_date: str = Field(
+    settlement_date: fields.MonthStr = Field(
         description="查询结算月；字符串、date或datetime均取输入日历年月，不换算时区 [原字段 'settleMonth']",
         examples=["2026-10"],
         # - - - - - - - - - -
         alias="settleMonth",
     )
-    reconciliation_status: Optional[NonNegativeInt] = Field(
+    reconciliation_status: NonNegativeInt | None = Field(
         description="月度应收报告的对账状态：0未对账、1已对账 [原字段 'archiveStatus']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="archiveStatus",
     )
-    received_state: Optional[NonNegativeInt] = Field(
+    received_state: NonNegativeInt | None = Field(
         description="转账成功金额与到账金额的匹配状态：0不相符、1相符；不是是否已收款 [原字段 'receivedState']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="receivedState",
     )
-    sort_field: Optional[NonEmptyStr] = Field(
+    sort_field: NonEmptyStr | None = Field(
         description=(
             "已知排序字段：opening_balance（期初余额）、income_amt（收入）、refund_amt（退款）、"
             "expense_amt（支出）、other_amt（其他金额）；兼容旧名 income、refund、spend、other，"
@@ -552,7 +427,7 @@ class Receivables(FinanceShare):
         alias="sortField",
     )
     sort_type: Annotated[
-        Optional[NonEmptyStr],
+        NonEmptyStr | None,
         WithJsonSchema(
             {"anyOf": [{"type": "integer"}, {"type": "null"}]}, mode="validation"
         ),
@@ -563,7 +438,7 @@ class Receivables(FinanceShare):
         default=None,
         alias="sortType",
     )
-    currency_code: Optional[CurrencyCode] = Field(
+    currency_code: CurrencyCode | None = Field(
         description="报告金额的目标转换币种；应使用有效大写三位代码，SDK仅校验长度，None时保持原币种 [原字段 'currencyCode']",
         examples=["CNY"],
         # - - - - - - - - - -
@@ -572,12 +447,6 @@ class Receivables(FinanceShare):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("settlement_date", mode="before")
-    @classmethod
-    def _validate_settlement_date(cls, v: object) -> str:
-        """取输入日期的年月，不转换时区。"""
-        dt = utils.validate_datetime(v, False, "结算日期 settlement_date")
-        return "%04d-%02d" % (dt.year, dt.month)
 
     @field_validator("sort_field", mode="before")
     @classmethod
@@ -615,75 +484,75 @@ class Receivables(FinanceShare):
 class LedgerDetail(PageOffsetAndLength):
     """查询亚马逊库存明细台账参数"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="分页偏移量；服务端默认 0",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="分页长度；服务端最大 1000，默认 20",
         examples=[1000],
         # - - - - - - - - - -
         default=None,
     )
-    seller_ids: list[object] = Field(
+    seller_ids: fields.NonEmptyStrList = Field(
         description="亚马逊卖家 ID（Seller.seller_id）；接受字符串或字符串列表/元组，元素去除首尾空白后须非空，保留顺序和重复项，允许空容器 [原字段 'sellerIds']",
         examples=[["AA0AAA0AAAA0B"]],
         # - - - - - - - - - -
         alias="sellerIds",
     )
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="统计开始日期，闭合区间；按日期解析规则转换，拒绝 None，不校验与结束日期的先后关系 [原字段 'startDate']",
         examples=["2026-10-01"],
         # - - - - - - - - - -
         alias="startDate",
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="统计结束日期，闭合区间；按日期解析规则转换，拒绝 None，不校验与开始日期的先后关系 [原字段 'endDate']",
         examples=["2026-10-31"],
         # - - - - - - - - - -
         alias="endDate",
     )
-    asins: Optional[list[object]] = Field(
+    asins: fields.NonEmptyStrList | None = Field(
         description="亚马逊 ASIN；接受字符串或字符串列表/元组，元素去除首尾空白后须非空，保留顺序和重复项，允许空容器",
         examples=[["A00A0A0AAB"]],
         # - - - - - - - - - -
         default=None,
     )
-    mskus: Optional[list[object]] = Field(
+    mskus: fields.NonEmptyStrList | None = Field(
         description="卖家商品库存编码（MSKU）；接受字符串或字符串列表/元组，元素去除首尾空白后须非空，保留顺序和重复项，允许空容器",
         examples=[["AA-000AA 000AB"]],
         # - - - - - - - - - -
         default=None,
     )
-    fnskus: Optional[list[object]] = Field(
+    fnskus: fields.NonEmptyStrList | None = Field(
         description="亚马逊配送网络商品标识（FNSKU）；接受字符串或字符串列表/元组，元素去除首尾空白后须非空，保留顺序和重复项，允许空容器",
         examples=[["A00000AAA1"]],
         # - - - - - - - - - -
         default=None,
     )
-    country_codes: Optional[list[object]] = Field(
+    country_codes: fields.NonEmptyStrList | None = Field(
         description="国家代码（库存位置）；接受字符串或字符串列表/元组，元素去除首尾空白后须非空，保留顺序和重复项，允许空容器 [原字段 'locations']",
         examples=[["FR"]],
         # - - - - - - - - - -
         default=None,
         alias="locations",
     )
-    event_types: Optional[list[object]] = Field(
+    event_types: fields.NonEmptyStrList | None = Field(
         description="库存事件类型；Shipments、CustomerReturns、WhseTransfers、Receipts、VendorReturns、Adjustments 依次转换为字符串代码 01–06，其他非空字符串交由服务端处理 [原字段 'eventTypes']",
         examples=[["06"]],
         # - - - - - - - - - -
         default=None,
         alias="eventTypes",
     )
-    disposition: Optional[NonEmptyStr] = Field(
+    disposition: NonEmptyStr | None = Field(
         description="库存筛选类别；仅精确匹配 SELLABLE、UNSELLABLE、ALL 时，SDK 分别转换为代码 01、02、03（可售、不可售、全部）；其他非空字符串交由领星处理",
         examples=["01"],
         # - - - - - - - - - -
         default=None,
     )
-    reference_id: Optional[str] = Field(
+    reference_id: str | None = Field(
         description="库存事件引用标识，支持模糊搜索，保留字母及前导零；首尾空白沿参数基类规则去除，空字符串不表示仅筛选空引用 [原字段 'referenceId']",
         examples=["40040360129530"],
         # - - - - - - - - - -
@@ -691,36 +560,14 @@ class LedgerDetail(PageOffsetAndLength):
         alias="referenceId",
     )
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("seller_ids", mode="before")
+    @field_validator("event_types", mode="after")
     @classmethod
-    def _validate_seller_ids(cls, v: object) -> list[str]:
-        """接受字符串或列表/元组，裁剪元素并拒绝非字符串及空白项；保留顺序、重复项和空容器。"""
-        return utils.validate_array_of_non_empty_str(v, "卖家ID seller_ids")
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """拒绝 None，按日期解析器默认规则解析并仅保留年月日；缺省分量以 1970-01-01 补齐，不校验日期先后。"""
-        dt = utils.validate_datetime(v, False, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
-
-    @field_validator("asins", "mskus", "fnskus", "country_codes", mode="before")
-    @classmethod
-    def _validate_list_of_str(cls, v: object, info: ValidationInfo) -> list[str] | None:
-        """None 保持省略；字符串或列表/元组裁剪为非空字符串列表，保留顺序、重复项及空容器。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "参数 %s" % info.field_name)
-
-    @field_validator("event_types", mode="before")
-    @classmethod
-    def _validate_event_types(cls, v: object) -> list[str] | None:
+    def _validate_event_types(cls, v: list[str] | None) -> list[str] | None:
         """None 保持省略；字符串或列表/元组逐项裁剪后映射标准名称，拒绝非字符串及空白项，保留顺序、重复项、空容器、代码及未知非空值。"""
         if v is None:
             return None
         res: list = []
-        for i in utils.validate_array_of_non_empty_str(v, "事件类型 event_types"):
+        for i in v:
             if i == "Shipments":
                 res.append("01")
             elif i == "CustomerReturns":
@@ -758,7 +605,7 @@ class LedgerSummary(LedgerDetail):
 
     event_types 与 reference_id 是兼容字段，公开汇总方法不接收，不能作为汇总筛选。"""
 
-    reference_id: Optional[NonNegativeInt] = Field(
+    reference_id: NonNegativeInt | None = Field(
         description="引用标识兼容字段，公开库存汇总方法不接收 [原字段 'referenceId']",
         examples=[None],
         # - - - - - - - - - -
@@ -787,11 +634,11 @@ class LedgerSummary(LedgerDetail):
 class LedgerValuation(PageOffsetAndLength):
     """FBA 成本计价流水查询参数；开始日期和结束日期须在同一个月。"""
 
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="查询开始日期，转换为 YYYY-MM-DD；服务端要求起止日期同月，本地不额外校验先后或是否同月",
         examples=["2026-10-12"],
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="查询结束日期，转换为 YYYY-MM-DD；服务端要求起止日期同月，本地不额外校验先后或是否同月",
         examples=["2026-10-15"],
     )
@@ -801,21 +648,21 @@ class LedgerValuation(PageOffsetAndLength):
         # - - - - - - - - - -
         alias="query_type",
     )
-    transaction_types: Optional[list[object]] = Field(
+    transaction_types: fields.NonNegativeIntList | None = Field(
         description="库存动作类型列表；None 时省略、不筛选，单值转为列表。类型：1=期初库存-FBA上月结存；10=调拨入库-FBA补货入库；11=调拨入库-FBA途损补回；12=调拨入库-FBA超签入库；13=调拨入库-FBA超签入库 (Close后)；14=调拨入库-FBA补货入库 (无发货单)；20=调拨入库-FBA调仓入库；35=调拨入库-FBA发货在途入库；25=盘点入库-FBA盘点入库；30=FBA退货-FBA无源单销售退货；31=FBA退货-FBA有源单销售退货；200=销售出库-FBA补发货销售；201=销售出库-FBA多渠道销售订单；202=销售出库-FBA亚马逊销售订单；205=其他出库-FBA补货出库；220=盘点出库-FBA盘点出库；15=调拨出库-FBA调仓出库；215=调拨出库-FBA移除；225=调拨出库-FBA发货在途出库；226=调拨出库-FBA发货途损；227=调拨出库-后补发货单在途出库；5=调整单- FBA对账差异入库调整；210=调整单-FBA对账差异出库调整；400=调整单-尾差调整；420=调整单-负库存数量调整；405=调整单-期初成本录入 [原字段 'business_types']",
         examples=[[202]],
         # - - - - - - - - - -
         default=None,
         alias="business_types",
     )
-    transaction_numbers: Optional[list[object]] = Field(
+    transaction_numbers: fields.NonEmptyStrList | None = Field(
         description="库存动作业务编号列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送 [原字段 'business_numbers']",
         examples=[["000-0000000-0000154"]],
         # - - - - - - - - - -
         default=None,
         alias="business_numbers",
     )
-    source_numbers: Optional[list[object]] = Field(
+    source_numbers: fields.NonEmptyStrList | None = Field(
         description="源头单据及来源参考信息列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送 [原字段 'origin_accounts']",
         examples=[
             ["2026-09无源单入库，业务编号：AAA00AA0000B，流水编号：00000000A0002Z"]
@@ -824,56 +671,40 @@ class LedgerValuation(PageOffsetAndLength):
         default=None,
         alias="origin_accounts",
     )
-    warehouse_names: Optional[list[object]] = Field(
+    warehouse_names: fields.NonEmptyStrList | None = Field(
         description="仓库名称列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送 [原字段 'wh_names']",
         examples=[["000-AA示例例"]],
         # - - - - - - - - - -
         default=None,
         alias="wh_names",
     )
-    seller_names: Optional[list[object]] = Field(
+    seller_names: fields.NonEmptyStrList | None = Field(
         description="领星店铺名称列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送 [原字段 'shop_names']",
         examples=[["000-AC"]],
         # - - - - - - - - - -
         default=None,
         alias="shop_names",
     )
-    mskus: Optional[list[object]] = Field(
+    mskus: fields.NonEmptyStrList | None = Field(
         description="亚马逊卖家 SKU列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送",
         examples=[["AA-AA-00-0A0B"]],
         # - - - - - - - - - -
         default=None,
     )
-    lskus: Optional[list[object]] = Field(
+    lskus: fields.NonEmptyStrList | None = Field(
         description="领星本地 SKU列表；单字符串转为列表，元素去除首尾空白，空白元素拒绝，空列表原样发送 [原字段 'skus']",
         examples=[["AA-AA-00-0A0B"]],
         # - - - - - - - - - -
         default=None,
         alias="skus",
     )
-    dispositions: Optional[list[object]] = Field(
+    dispositions: fields.NonNegativeIntList | None = Field(
         description="库存属性列表：1 为可用在途，2 为可用，3 为次品，单值转为列表，不增加本地枚举范围限制 [原字段 'disposition_types']",
         examples=[[2]],
         # - - - - - - - - - -
         default=None,
         alias="disposition_types",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("transaction_types", mode="before")
-    @classmethod
-    def _validate_transaction_types(cls, v: object) -> list[int] | None:
-        """None 保持省略，其余输入按非空无符号整数数组验证。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "出入库类型 transaction_types")
-
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """格式化为 YYYY-MM-DD。"""
-        dt = utils.validate_datetime(v, False, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
     @field_validator("date_type", mode="before")
     @classmethod
@@ -889,86 +720,62 @@ class LedgerValuation(PageOffsetAndLength):
             return "02"
         return v
 
-    @field_validator(
-        "transaction_numbers",
-        "source_numbers",
-        "warehouse_names",
-        "seller_names",
-        "mskus",
-        "lskus",
-        mode="before",
-    )
-    @classmethod
-    def _validate_list_of_str(cls, v: object, info: ValidationInfo) -> list[str] | None:
-        """None 保持省略，其余输入转换为去除元素首尾空白的字符串列表。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "参数 %s" % info.field_name)
-
-    @field_validator("dispositions", mode="before")
-    @classmethod
-    def _validate_dispositions(cls, v: object) -> list[int] | None:
-        """None 保持省略，其余输入按非空无符号整数数组验证，不限制枚举范围。"""
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "库存处置结果 dispositions")
-
 
 # 亚马逊广告数据 -----------------------------------------------------------------------------------------------------------------
 # . Ads Invoices
 class AdsInvoices(FinanceShare):
     """按开票日期查询广告发票；搜索字段与搜索值应成对使用，单边条件可能不产生筛选。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="与length共同定位整页，不保证精确逐行偏移；建议固定length并按其倍数递增offset，None时省略并使用服务端默认0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页请求条数；None时省略并使用服务端默认20，0不代表默认值。",
         examples=[20],
         # - - - - - - - - - -
         default=None,
     )
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点ID或ID列表（Seller.mid），请求键为mids；与sids同时提供时取交集。",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
     )
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺ID或ID列表（Seller.sid），请求键为sids；与mids同时提供时取交集。",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
     )
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="发票开具开始日期，闭区间，对应invoice_date而非账单周期；保留输入年月日并格式化为YYYY-MM-DD，不转换时区 [原字段 'invoice_start_time']",
         examples=["2026-10-30"],
         # - - - - - - - - - -
         alias="invoice_start_time",
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="发票开具结束日期，闭区间，对应invoice_date而非账单周期；沿用宽松日期解析，可跨月，不增加日期先后或跨度限制 [原字段 'invoice_end_time']",
         examples=["2026-10-31"],
         # - - - - - - - - - -
         alias="invoice_end_time",
     )
-    ads_type: Optional[list[NonEmptyStr]] = Field(
+    ads_type: list[NonEmptyStr] | None = Field(
         description="广告类型字符串或列表；逐项去首尾空白，将不区分大小写的SP/SB/SBV/SD映射为官方全称，其他非空值原样保留；不同类型可命中同一发票，不应直接累计结果金额。SBV可能无匹配结果，视频相关发票也可能出现在SB结果中；需结合发票活动及关联创意的VIDEO类型核对，不能仅依赖SBV。",
         examples=[["SPONSORED PRODUCTS"]],
         # - - - - - - - - - -
         default=None,
     )
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="搜索字段invoice_id、msku、asin或campaign_name；先去首尾空白，campaign_name映射为ads_campaign，其他非空值保留；应与search_value成对使用 [原字段 'search_type']",
         examples=["invoice_id"],
         # - - - - - - - - - -
         default=None,
         alias="search_type",
     )
-    search_value: Optional[NonEmptyStr] = Field(
+    search_value: NonEmptyStr | None = Field(
         description="搜索值，去除首尾空白；应与search_field成对使用，单独提供可能不筛选，匹配规则由服务端决定。",
         examples=["3153581U9OT52"],
         # - - - - - - - - - -
@@ -976,12 +783,6 @@ class AdsInvoices(FinanceShare):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """取输入的日历日期，不转换时区。"""
-        dt = utils.validate_datetime(v, True, "查询时间 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
     @field_validator("ads_type", mode="before")
     @classmethod
@@ -1044,32 +845,32 @@ class AdsCampaignInvoices(PageOffsetAndLength):
         description="广告发票完整编号（AdsInvoice.invoice_id）；多个编号可传非空列表或用英文逗号分隔，服务端最多支持 100 个。列表项须为非空字符串，顺序和重复项保留",
         examples=["4197018V7SL02"],
     )
-    ads_type: Optional[list[NonEmptyStr]] = Field(
+    ads_type: list[NonEmptyStr] | None = Field(
         description="广告类型字符串或列表，将不区分大小写的SP/SB/SBV/SD映射为SPONSORED PRODUCTS/SPONSORED BRANDS/SPONSORED BRANDS VIDEO/SPONSORED DISPLAY；全称及未知非空字符串保留，列表顺序、重复及空列表保留；SBV筛选结果可能为空，即使存在名称包含video或“视频”的SB活动",
         examples=[["SPONSORED BRANDS"]],
         # - - - - - - - - - -
         default=None,
     )
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="item 按关联商品筛选，campaign_name 按广告活动名称筛选，可用其别名 ads_campaign；与 search_value 成对使用 [原参数 'search_type']",
         examples=["ads_campaign"],
         # - - - - - - - - - -
         default=None,
         alias="search_type",
     )
-    search_value: Optional[NonEmptyStr] = Field(
+    search_value: NonEmptyStr | None = Field(
         description="搜索值，去除首尾空白后不能为空；与search_field同时使用，单独提供任一参数时可能不筛选；使用item或msku搜索时，未匹配商品可能返回未应用商品筛选的活动结果，返回的items不一定包含搜索值",
         examples=["NQ-891-RA-PR-糹髖-+GS0-8.0  02.3.03/"],
         # - - - - - - - - - -
         default=None,
     )
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="分页偏移量，服务端默认 0；与 length 共同定位整页，建议固定 length 并按其倍数递增 offset",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="分页长度，服务端默认 20；传 0 会返回空页",
         examples=[200],
         # - - - - - - - - - -
@@ -1128,53 +929,53 @@ class AdsCampaignInvoices(PageOffsetAndLength):
 class IncomeStatement(FinanceShare):
     """损益报告各查询维度共享参数"""
 
-    sids: Optional[list[object]] = Field(
+    sids: fields.NonNegativeIntList | None = Field(
         description="领星店铺 ID，可传单个整数或整数列表。",
         examples=[[10001]],
         # - - - - - - - - - -
         default=None,
     )
 
-    mids: Optional[list[object]] = Field(
+    mids: fields.NonNegativeIntList | None = Field(
         description="领星站点 ID 或 ID 列表；None 时不筛选",
         examples=[[1]],
         # - - - - - - - - - -
         default=None,
     )
-    start_date: str = Field(
+    start_date: fields.DateStr = Field(
         description="结算筛选开始日期，包含当日；日期时间输入仅取日期 [原参数 'startDate']",
         examples=["2026-10-01"],
         # - - - - - - - - - -
         alias="startDate",
     )
-    end_date: str = Field(
+    end_date: fields.DateStr = Field(
         description="结算筛选结束日期，包含当日；日期时间输入仅取日期 [原参数 'endDate']",
         examples=["2026-10-31"],
         # - - - - - - - - - -
         alias="endDate",
     )
-    query_dimension: Optional[NonNegativeInt] = Field(
+    query_dimension: NonNegativeInt | None = Field(
         description="查询维度：0 按日期范围，1 将日期转为年月，默认 0，不控制汇总 [原参数 'monthlyQuery']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="monthlyQuery",
     )
-    transaction_status: Optional[NonEmptyStr] = Field(
+    transaction_status: NonEmptyStr | None = Field(
         description="交易状态：Deferred 为未进入 Transaction 报告、Disbursed 为已进入报告、DisbursedAndPreSettled 为可回款及预结算；All 的范围见所调用的报表，默认 Disbursed [原参数 'orderStatus']",
         examples=["Disbursed"],
         # - - - - - - - - - -
         default=None,
         alias="orderStatus",
     )
-    summarize: Optional[NonNegativeInt] = Field(
+    summarize: NonNegativeInt | None = Field(
         description="是否汇总：0 返回明细，1 返回汇总，默认 0，其他非负整数交由服务端处理 [原参数 'summaryEnabled']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias="summaryEnabled",
     )
-    currency_code: Optional[CurrencyCode] = Field(
+    currency_code: CurrencyCode | None = Field(
         description="目标转换货币代码，三位字符验证后转为大写；None 时保持原币种，支持范围由服务端决定 [原参数 'currencyCode']",
         examples=["USD"],
         # - - - - - - - - - -
@@ -1183,12 +984,6 @@ class IncomeStatement(FinanceShare):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: object, info: ValidationInfo) -> str:
-        """取输入的日历日期。"""
-        dt = utils.validate_datetime(v, False, "查询日期 %s" % info.field_name)
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
 
     @field_validator("transaction_status", mode="before")
     @classmethod
@@ -1220,25 +1015,17 @@ class IncomeStatement(FinanceShare):
 class IncomeStatementExt(IncomeStatement):
     """查询损益报告-产品维度参数"""
 
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="商品搜索字段，由调用接口按查询维度设置 [原参数 'searchField']",
         examples=["asin"],
         # - - - - - - - - - -
         default=None,
         alias="searchField",
     )
-    search_value: Optional[list[object]] = Field(
+    search_value: fields.NonEmptyStrList | None = Field(
         description="商品搜索值，可传单个字符串或字符串列表，保留顺序和重复，逗号字符串不拆分 [原参数 'searchValue']",
         examples=[["A0AAA0AAAA"]],
         # - - - - - - - - - -
         default=None,
         alias="searchValue",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("search_value", mode="before")
-    @classmethod
-    def _validate_search_value(cls, v: object) -> list[str] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_non_empty_str(v, "搜索值 search_value")

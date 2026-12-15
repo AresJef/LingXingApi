@@ -1,12 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-from typing import Any, Optional
-from typing_extensions import Self
-from pydantic import ValidationInfo, Field, field_validator, model_validator
-from lingxingapi import utils
+from pydantic import Field
+from lingxingapi import fields
 from lingxingapi.base.param import PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
+from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 
 
 # 工具数据 ----------------------------------------------------------------------------------------------------------------------
@@ -14,124 +11,86 @@ from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
 class MonitorKeywords(PageOffsetAndLength):
     """查询关键词监控的参数。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="从第几条记录开始返回，以跳过条数计，默认 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页返回的最大记录数，默认 20，可填 1 至 2000。",
         examples=[2000],
         # - - - - - - - - - -
         default=None,
     )
-    mid: Optional[NonNegativeInt] = Field(
+    mid: NonNegativeInt | None = Field(
         description="领星国家 ID，为单个整数；此接口可能不按国家筛选。",
         examples=[1],
         # - - - - - - - - - -
         default=None,
     )
-    start_date: Optional[str] = Field(
+    start_date: fields.DateStr | None = Field(
         description="关键词开始监控日期的下限（含），格式 YYYY-MM-DD；须同时提供结束日期才筛选。",
         examples=["2025-10-30"],
         # - - - - - - - - - -
         default=None,
     )
-    end_date: Optional[str] = Field(
+    end_date: fields.DateStr | None = Field(
         description="关键词开始监控日期的上限（含），格式 YYYY-MM-DD；须同时提供开始日期才筛选。",
         examples=["2025-10-30"],
         # - - - - - - - - - -
         default=None,
     )
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_date", "end_date", mode="before")
-    @classmethod
-    def _validate_date(cls, v: Any, info: ValidationInfo) -> Optional[str]:
-        if v is None:
-            return v
-        dt = utils.validate_datetime(v, False, "关键词创建日期 %s" % info.field_name)
-        return "%4d-%02d-%02d" % (dt.year, dt.month, dt.day)
-
 
 # . Monitor Asins
 class MonitorAsins(PageOffsetAndLength):
     """查询竞品监控列表的参数。"""
 
-    offset: Optional[NonNegativeInt] = Field(
+    offset: NonNegativeInt | None = Field(
         description="分页偏移量，默认 0，按整页定位；例如页长为 2 时，偏移量 2 和 3 均从第 3 条开始。",
         examples=[2],
         # - - - - - - - - - -
         default=None,
     )
-    length: Optional[NonNegativeInt] = Field(
+    length: NonNegativeInt | None = Field(
         description="每页返回的最大记录数，默认 20，上限 200；设为 0 时只返回总数，不返回明细。",
         examples=[2],
         # - - - - - - - - - -
         default=None,
     )
-    start_time: Optional[str] = Field(
+    start_time: fields.DateTimeStr | None = Field(
         description="竞品更新时间的起点；传入后不保证按该时间筛选。",
         examples=["2026-11-30"],
         # - - - - - - - - - -
         default=None,
     )
-    end_time: Optional[str] = Field(
+    end_time: fields.DateTimeStr | None = Field(
         description="竞品更新时间的终点；传入后不保证按该时间筛选。",
         examples=["2026-12-03"],
         # - - - - - - - - - -
         default=None,
     )
-    monitor_levels: Optional[list] = Field(
+    monitor_levels: fields.NonNegativeIntList | None = Field(
         description="竞品等级筛选：0 未分级，1 A，2 B，3 C，4 D；可同时选择多个等级。 [原参数 'levels']",
         examples=[[0]],
         # - - - - - - - - - -
         default=None,
         alias="levels",
     )
-    search_field: Optional[NonEmptyStr] = Field(
+    search_field: NonEmptyStr | None = Field(
         description="搜索字段；使用 asin 按 ASIN 查询。",
         examples=["asin"],
         # - - - - - - - - - -
         default=None,
     )
-    search_value: Optional[NonEmptyStr] = Field(
+    search_value: fields.CsvNonEmptyStrs | None = Field(
         description="按 ASIN 精确查询；建议一次传一个完整 ASIN，传入多个可能返回空结果。",
         examples=["TESTASIN01"],
         # - - - - - - - - - -
+        min_length=1,
         default=None,
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("start_time", "end_time", mode="before")
-    @classmethod
-    def _validate_datetime(cls, v: Any, info: ValidationInfo) -> Optional[str]:
-        if v is None:
-            return v
-        dt = utils.validate_datetime(v, True, "更新时间 %s" % info.field_name)
-        return "%4d-%02d-%02d %02d:%02d:%02d" % (
-            dt.year,
-            dt.month,
-            dt.day,
-            dt.hour,
-            dt.minute,
-            dt.second,
-        )
-
-    @field_validator("monitor_levels", mode="before")
-    @classmethod
-    def _validate_levels(cls, v) -> list[int] | None:
-        if v is None:
-            return None
-        return utils.validate_array_of_unsigned_int(v, "监控等级 monitor_levels")
-
-    @field_validator("search_value", mode="before")
-    @classmethod
-    def _validate_search_value(cls, v) -> str | None:
-        if v is None:
-            return None
-        return ",".join(utils.validate_array_of_non_empty_str(v, "搜索值 search_value"))
 
 
 # . Product Alerts

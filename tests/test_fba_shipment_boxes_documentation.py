@@ -240,7 +240,12 @@ def test_parameter_metadata_describes_both_exclusive_query_modes() -> None:
         "sid": sid,
         "shipment_confirmation_id": fields["shipment_confirmation_id"].examples[0],
     }) == saved["confirmation_wire_request_at_authoring"]
-    assert inspect.getdoc(param.ShipmentBoxes._validate_shipment_ids)
+    from lingxingapi.fields import NonEmptyStrList
+
+    assert get_type_hints(param.ShipmentBoxes, include_extras=True)["shipment_ids"] == NonEmptyStrList | None
+    assert fields["shipment_ids"].description
+    normalized = param.ShipmentBoxes.model_validate_params({**pair, "shipment_ids": (" A ", "A")})
+    assert normalized["shipmentIdList"] == ["A", "A"]
     assert inspect.getdoc(param.ShipmentBoxes._validate_query_mode)
     assert inspect.getdoc(schema.ShipmentBoxes._flatten_data)
 

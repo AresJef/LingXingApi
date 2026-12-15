@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -20,6 +19,17 @@ _SENSITIVE = frozenset(
         "token",
     }
 )
+
+
+def _has_sensitive_key(value: object) -> bool:
+    if isinstance(value, Mapping):
+        return any(
+            str(key).casefold() in _SENSITIVE or _has_sensitive_key(item)
+            for key, item in value.items()
+        )
+    if isinstance(value, (list, tuple)):
+        return any(_has_sensitive_key(item) for item in value)
+    return False
 
 
 def _redact_diagnostic(obj: object, *, max_chars: int = 1000) -> object:

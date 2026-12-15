@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from __future__ import annotations
 
@@ -42,7 +41,6 @@ class Route(str):
         return self
 
 
-# fmt: off
 # API 域名 ----------------------------------------------------------------------------------------------------------------------
 API_SERVER: str = "https://openapi.lingxing.com"
 
