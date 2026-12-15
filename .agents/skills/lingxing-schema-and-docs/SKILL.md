@@ -9,7 +9,9 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 从读者手里的对象和要完成的动作写起。首句说明用途，紧邻参数写清会改变结果的单位、日期口径、缺失行为、默认值和限制。相近方法点明差异。错误要说明触发条件、发生阶段和下一步。遮住输出，先按文案预测调用结果，再用同版公开入口和离线样本核对。
 
-从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。先查[专用决定](../../references/approved-exceptions.md)。基石 B 将 `sdk-conventions.md` 挂载到 `.agents/references/` 后，全仓命名与类型规范以该手册为准。面向最终使用者以简体中文编写说明，逐项核对 `description`、`examples` 和 `api.py` 的 docstring 三方一致。
+从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。面向最终使用者以简体中文编写说明，逐项核对 `description`、`examples` 和 `api.py` 的 docstring 三方一致。
+
+[特例台账](../../references/approved-exceptions.md)中“不改共享 base、局部兼容 `msg`”是 v2 的批准范围。v3.0.0 由 `BaseResponse.message` 统一用 `AliasChoices("message", "msg")` 读取消息，原始样本和证据键仍按各接口既有契约核验，不扩大特例范围。`RenameSellers` 专用契约已迁至 [tests/basic_contract.py](../../../tests/basic_contract.py)。基石 B 迁移台账后，全仓命名与类型规范以 `.agents/references/sdk-conventions.md` 为准。
 
 ## 字段与类型
 
@@ -17,8 +19,8 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 - `Field` 先 `description`，再 `examples`。有其他原参数才另起一行 `# - - - - - - - - - -`，其后保留原配置。不擅加 title、default、约束或 sdk_doc、unit、source_declaration、ordinal 等冗余元数据。
 - 全仓统一使用 `from __future__ import annotations`，放在可选模块 docstring 后、其他导入前。禁用编码头、`Optional`、`typing_extensions` 和 `# fmt: off`。前向引用直接写类型名，运行时别名、Literal 和数据字符串保留语义。核对 `typing.get_type_hints`、模型重建与序列化结果。
 - 十个板块统一执行 `validator_cls` 规则。Pydantic validator 的首个 `cls` 不加类型注解，其余参数和返回值完整注解。字段、常量、函数和方法明确类型，含容器元素、键值与 `-> None`。未知输入优先用 object 再验证。
-- 参数校验统一走静态方法 `BaseAPI._validate_params`。按传输格式和空值语义优先复用 `fields.py` 的 `NonNegativeIntList`、`CsvNonNegativeInts`、`NonEmptyStrList`、`RawStrList`、`DateStr`、`MonthStr`、`DateTimeStr`。
-- 响应按契约选 `IntOrNone2Zero`、`FloatOrNone2Zero`、`StrOrNone2Blank`、`ListOrNone2Empty`。需要保留 null 时才声明可空，避免机械套用 `X | None`。嵌套列表用 `FlattenDataMixin` 非变异展平，消息字段沿用 `BaseResponse.message` 的 `AliasChoices("message", "msg")`。
+- 参数校验统一走静态方法 `BaseAPI._validate_params`。按传输格式和空值语义优先复用 `fields.py` 的 `AllowEmptyNonNegativeIntList`、`NonNegativeIntList`、`IntList`、`CsvNonNegativeInts`、`NonEmptyStrList`、`CsvNonEmptyStrs`、`RawStrList`、`DateStr`、`MonthStr`、`DateTimeStr`。
+- 响应按契约选 `IntOrNone2Zero`、`FloatOrNone2Zero`、`StrOrNone2Blank`、`ListOrNone2Empty`。需要保留 null 时才声明可空，避免机械套用 `X | None`。嵌套列表用 `FlattenDataMixin` 非变异展平。
 
 ## API 方法 docstring
 
