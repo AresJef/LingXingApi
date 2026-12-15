@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from create_product_code_contract import SCENARIOS, validate_create_product_code_response
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.product.schema import CreateProductCodeResult
 from lingxingapi.errors import InvalidParametersError, UnknownRequestError
 from lingxingapi.product.api import ProductAPI
@@ -21,7 +21,6 @@ _EXAMPLE: str = "400000000008"
 
 
 class SignedBoundary:
-    _code1_routes: tuple[str, ...] = ()
 
     def __init__(self, data: object, code: int = 0, msg: str = "成功") -> None:
         self.raw: bytes = json.dumps({"code": code, "msg": msg, "data": data, "request_id": "offline"},
@@ -30,7 +29,7 @@ class SignedBoundary:
 
     async def _request_with_sign(self, method: str, url: str, *, body: object) -> object:
         self.calls.append((method, url, body))
-        return BaseAPI._handle_response_data(self, url, self.raw, False)
+        return parse_response_data(url, self.raw, False)
 
 
 @pytest.mark.parametrize(("kind", "codes", "wire_kind", "wire_codes"), (

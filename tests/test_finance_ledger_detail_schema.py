@@ -137,16 +137,16 @@ def test_message_alias_priority_null_missing_and_blank_match_local_precedent(
     assert model.errors == [] and model.code == 1 and len(raw["data"]["records"]) == 1
 
 
-def test_empty_page_and_shared_base_isolation() -> None:
+def test_empty_page_and_shared_message_alias() -> None:
     raw = response(msg="wire message", data={"total": 9, "records": []})
     detail = schema.LedgerDetail.model_validate(deepcopy(raw))
     summary = schema.LedgerSummary.model_validate(deepcopy(raw))
     base = ResponseV1TraceId.model_validate({"msg": "wire message", "data": []})
     assert detail.message == "wire message" and detail.data == []
     assert detail.response_count == 0 and detail.total_count == 9
-    assert summary.message == "wire message" and base.message == "success"
+    assert summary.message == "wire message" and base.message == "wire message"
     assert "uid_md5" in schema.LedgerSummaryItem.model_fields and "uid" not in schema.LedgerSummaryItem.model_fields
-    assert ResponseV1TraceId.model_fields["message"].validation_alias is None
+    assert ResponseV1TraceId.model_fields["message"].validation_alias.choices == ["message", "msg"]
 
 
 def test_public_method_uses_new_response_names_without_request_changes() -> None:

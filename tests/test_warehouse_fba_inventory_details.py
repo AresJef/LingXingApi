@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from lingxingapi.warehourse import route
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import route
+from lingxingapi.warehouse.api import WarehouseAPI
 
 
 def request_body(arguments: dict[str, object]) -> dict[str, object]:

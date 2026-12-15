@@ -1,6 +1,11 @@
 """Inventory alert tests with a separate offline official-shape sample."""
 
 from __future__ import annotations
+from aiohttp import ClientSession
+from contextlib import asynccontextmanager
+from types import SimpleNamespace
+from collections.abc import AsyncIterator
+
 
 import ast
 import asyncio
@@ -14,7 +19,6 @@ from pydantic import ValidationError
 
 from documentation_contract import documentation_example
 from lingxingapi import API, errors
-from lingxingapi.base.api import BaseAPI
 from lingxingapi.base.param import PageOffsetAndLength
 from lingxingapi.tools import param, route, schema
 from lingxingapi.tools.api import ToolsAPI
@@ -129,24 +133,30 @@ def test_docs_and_signed_path(monkeypatch: pytest.MonkeyPatch, code: int) -> Non
     assert actual_args == ARGS
     calls = []
 
-    async def transport(self: BaseAPI, method: str, path: str, params: object, **kwargs: object) -> object:
-        query, body, headers = kwargs["_prepare_signed_request"]()
+    @asynccontextmanager
+    async def transport(self: ClientSession, method: str, path: str, **kwargs: object) -> AsyncIterator[SimpleNamespace]:
         calls.append(path)
+        query, body, headers = kwargs["params"], kwargs["json"], kwargs["headers"]
+        assert kwargs["allow_redirects"] is False
         assert method == "POST" and path == route.INVENTORY_ALERTS and body == WIRE
         assert set(query) == {"app_key", "timestamp", "sign"}
         assert headers.getall("Authorization") == ["Bearer offline-test"]
         raw = {**OFFICIAL, "code": code, "total": 0, "data": []}
-        return self._handle_response_data(path, json.dumps(raw).encode(), False)
+        yield SimpleNamespace(status=200, read=AsyncMock(return_value=json.dumps(raw).encode()))
 
-    monkeypatch.setattr(BaseAPI, "_request", transport)
-    if code:
-        with pytest.raises(errors.InvalidApiUrlError):
-            asyncio.run(client.tools.InventoryAlerts(**actual_args))
-    else:
-        assert asyncio.run(client.tools.InventoryAlerts(**actual_args)).model_dump() == expected
+    monkeypatch.setattr(ClientSession, "request", transport)
+    async def run() -> None:
+        async with client:
+            if code:
+                with pytest.raises(errors.InvalidApiUrlError):
+                    (await client.tools.InventoryAlerts(**actual_args))
+            else:
+                assert (await client.tools.InventoryAlerts(**actual_args)).model_dump() == expected
+
+    asyncio.run(run())
     assert calls == [route.INVENTORY_ALERTS]
     url = CASE["source_url"]
-    assert url in inspect.getdoc(ToolsAPI.InventoryAlerts) and url in inspect.getdoc(API.tools)
+    assert url in inspect.getdoc(ToolsAPI.InventoryAlerts)
     assert f"# {url}\nINVENTORY_ALERTS" in Path(route.__file__).read_text()
 
 

@@ -61,6 +61,7 @@ def test_common_metadata_keeps_missing_null_blank_and_valid_values(
 
 
 @pytest.mark.parametrize("model", [
+    base.BaseResponse, base.ResponseV1, base.ResponseV2,
     finance.UserFeeTypes, finance.ShipmentSettlements, finance.LedgerDetail, finance.LedgerSummary,
     finance.LedgerValuation, product.ProductCodes, product.CreateProductCodeResult,
 ])

@@ -8,7 +8,7 @@ import re
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import BusinessOperationError
 from lingxingapi.product.route import EDIT_PRODUCT_CATEGORIES
 from lingxingapi.product.schema import ProductCategories
@@ -77,7 +77,7 @@ def validate_edit_product_categories_response(
         ):
             raise ContractError("difference", ["EditProductCategories 预期业务失败明细不符"])
         try:
-            BaseAPI._handle_response_data(None, EDIT_PRODUCT_CATEGORIES, json.dumps(raw).encode(), False)
+            parse_response_data(EDIT_PRODUCT_CATEGORIES, json.dumps(raw).encode(), False)
         except BusinessOperationError as exc:
             if repr(details) not in str(exc) or "错误代码: 1000" not in str(exc):
                 raise ContractError("difference", ["SDK 未保留分类编辑业务错误明细"]) from None

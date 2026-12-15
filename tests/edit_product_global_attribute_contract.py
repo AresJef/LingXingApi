@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import UnknownRequestError
 from lingxingapi.product.route import EDIT_PRODUCT_GLOBAL_ATTRIBUTE
 from response_contract import ContractError
@@ -46,7 +46,7 @@ def validate_edit_product_global_attribute_response(
         ):
             raise ContractError("difference", ["EditProductGlobalAttribute 重复属性拒绝结构不符"])
         try:
-            BaseAPI._handle_response_data(None, EDIT_PRODUCT_GLOBAL_ATTRIBUTE, json.dumps(raw).encode(), False)
+            parse_response_data(EDIT_PRODUCT_GLOBAL_ATTRIBUTE, json.dumps(raw).encode(), False)
         except UnknownRequestError as exc:
             if detail not in str(exc) or "错误代码: 301000" not in str(exc):
                 raise ContractError("difference", ["SDK 未保留重复属性原始业务错误明细"]) from None

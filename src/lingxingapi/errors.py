@@ -1,8 +1,46 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
+from collections.abc import Mapping
 from aiohttp import ClientPayloadError, ClientConnectionError
 from aiohttp_socks import ProxyConnectionError, ProxyTimeoutError
+
+_SENSITIVE = frozenset(
+    {
+        "app_secret",
+        "appsecret",
+        "access_token",
+        "accesstoken",
+        "refresh_token",
+        "refreshtoken",
+        "authorization",
+        "sign",
+        "password",
+        "secret",
+        "token",
+    }
+)
+
+
+def _redact_diagnostic(obj: object, *, max_chars: int = 1000) -> object:
+    def clean(value: object) -> object:
+        if isinstance(value, Mapping):
+            return {
+                key: "***" if str(key).casefold() in _SENSITIVE else clean(item)
+                for key, item in value.items()
+            }
+        if isinstance(value, list):
+            return [clean(item) for item in value]
+        if isinstance(value, tuple):
+            return tuple(clean(item) for item in value)
+        return value
+
+    try:
+        safe = clean(obj)
+        rendered = repr(safe)
+    except Exception:
+        return "***"
+    return safe if len(rendered) <= max_chars else rendered[:max_chars]
 
 
 # Base errors -----------------------------------------------------------------------------------------------------------
@@ -23,7 +61,7 @@ class BaseApiError(Exception):
         if data is not None:
             if isinstance(data, dict):
                 data = {k: v for k, v in data.items() if v is not None}
-            msg += "\n数据信息: %r" % data
+            msg += "\n数据信息: %r" % (_redact_diagnostic(data),)
         if err_code is not None:
             msg += "\n错误代码: %r" % err_code
         super().__init__(msg)
@@ -151,10 +189,10 @@ class UnknownRequestError(RequestError):
 
 
 # Response errors -------------------------------------------------------------------------------------------------------
-class ReponseError(BaseApiError):
+class ResponseError(BaseApiError):
     """Raised when the data returned by the API is invalid or malformed."""
 
 
 # Response data
-class ResponseDataError(ReponseError):
+class ResponseDataError(ResponseError):
     """Raised when the response data is not in the expected format."""

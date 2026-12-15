@@ -14,7 +14,8 @@ import aiohttp
 import asyncssh
 from aiohttp_socks import ProxyConnector
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
-from typing_extensions import Self
+from typing import Self
+from pydantic import model_validator
 
 _IPV4_PATTERN = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _IPV6_PATTERN = re.compile(
@@ -131,14 +132,15 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     validate_on_start: bool = Field(default=True, strict=True)
 
     # Example:
-    # client_keys=["/home/app/.ssh/id_ed25519"]
+    # client_keys=["~/.ssh/id_ed25519"]
     client_keys: tuple[str, ...] | None = None
 
     # Production:
-    # known_hosts="/home/app/.ssh/known_hosts"
+    # known_hosts="~/.ssh/known_hosts"
     #
     # Testing only:
-    # known_hosts=None
+    # verify_host_key=False
+    verify_host_key: bool = Field(default=True, strict=True)
     known_hosts: str | Path | None = None
 
     connect_timeout: float = Field(default=15.0, gt=0, allow_inf_nan=False)
@@ -152,7 +154,6 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     # Optional health check targets.
     # These should return your tunnel/server public IP.
     health_check_urls: tuple[str, ...] = (
-        "http://myip.ipip.net",
         "https://ip.3322.net",
         "https://api.ipify.org?format=json",
     )
@@ -219,13 +220,18 @@ class AsyncSshSocksTunnelConfig(BaseModel):
             raise ValueError("client_keys cannot be empty")
         return keys
 
+    @model_validator(mode="after")
+    def _validate_host_policy(self) -> Self:
+        if not self.verify_host_key and self.known_hosts:
+            raise ValueError("known_hosts requires verify_host_key=True")
+        return self
+
     @field_validator("known_hosts", mode="before")
     @classmethod
     def _normalize_known_hosts(cls, value: object) -> str | None:
         """标准化 known_hosts 文件路径。
 
-        允许传入字符串或 `Path`；如果传入 `None`，表示不使用 known_hosts
-        文件校验，通常只应在测试环境中使用。
+        未指定时使用用户默认的 known_hosts 文件。
         """
         if value is None:
             return None
@@ -378,6 +384,12 @@ class AsyncSshSocksTunnel:
             listener: asyncssh.SSHListener | None = None
 
             try:
+                known_hosts = None
+                if self.config.verify_host_key:
+                    path = Path(self.config.known_hosts or "~/.ssh/known_hosts").expanduser()
+                    if not path.is_file():
+                        raise FileNotFoundError("SSH known_hosts file unavailable")
+                    known_hosts = str(path)
                 conn = await asyncssh.connect(
                     self.config.server_host,
                     port=self.config.server_port,
@@ -388,7 +400,7 @@ class AsyncSshSocksTunnel:
                         else None
                     ),
                     client_keys=self.config.client_keys,
-                    known_hosts=self.config.known_hosts,
+                    known_hosts=known_hosts,
                     login_timeout=self.config.connect_timeout,
                     keepalive_interval=self.config.keepalive_interval,
                     keepalive_count_max=self.config.keepalive_count_max,
@@ -564,7 +576,7 @@ class AsyncSshSocksTunnel:
             connector=connector,
             timeout=timeout_config,
         ) as session:
-            async with session.get(url) as resp:
+            async with session.get(url, allow_redirects=False) as resp:
                 resp.raise_for_status()
                 text = await resp.text()
 

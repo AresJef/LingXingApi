@@ -67,6 +67,8 @@ def _verify_values(source: JSONValue, parsed: object, path: str, annotation: obj
     if isinstance(parsed, BaseModel) and type(source) is dict:
         model = type(parsed)
         for alias, (name, _) in field_keys(model).items():
+            if model is SpuProductDetailData and name == "message" and alias == "msg":
+                continue  # _ROOT_KEYS requires the observed message key.
             if isinstance(parsed, SpuProductDetailData) and name in {"response_count", "total_count"}:
                 continue  # Checked separately against the exact singleton and original total.
             child = model.model_fields[name].rebuild_annotation()

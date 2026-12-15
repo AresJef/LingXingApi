@@ -12,8 +12,8 @@ import pytest
 from pydantic import ValidationError
 
 from lingxingapi import errors
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 
 @pytest.mark.parametrize(

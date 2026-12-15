@@ -330,12 +330,11 @@ def test_edit_auxiliary_external_supplier_does_not_replace_required_erp_id() -> 
     assert not stub.calls
 
 
-
 @pytest.mark.parametrize("label", _EDIT_LABELS)
 def test_edit_auxiliary_material_accepted_fixture_sdk_boundary(label: str) -> None:
     import json
 
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from lingxingapi.product.route import EDIT_AUXILIARY_MATERIAL
 
     directory = _FIXTURES.with_name("edit_auxiliary_material")
@@ -360,7 +359,7 @@ def test_edit_auxiliary_material_accepted_fixture_sdk_boundary(label: str) -> No
             self, method: str, url: str, *, body: Mapping[str, object]
         ) -> dict[str, object]:
             self.calls.append((method, url, body))
-            return BaseAPI._handle_response_data(self, url, json.dumps(raw, ensure_ascii=False).encode(), False)
+            return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     boundary = Boundary()
     inputs = validate_edit_auxiliary_material_request(body, label=label)

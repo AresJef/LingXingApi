@@ -8,7 +8,7 @@ import re
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import InvalidParametersError
 from lingxingapi.product.route import EDIT_PRODUCT_BRANDS
 from lingxingapi.product.schema import ProductBrands
@@ -47,7 +47,7 @@ def validate_edit_product_brands_response(
         ):
             raise ContractError("difference", ["EditProductBrands 标题长度拒绝不符"])
         try:
-            BaseAPI._handle_response_data(None, EDIT_PRODUCT_BRANDS, json.dumps(raw).encode(), False)
+            parse_response_data(EDIT_PRODUCT_BRANDS, json.dumps(raw).encode(), False)
         except InvalidParametersError as exc:
             if _ERROR_DETAIL not in str(exc) or "错误代码: 102" not in str(exc):
                 raise ContractError("difference", ["SDK 未保留品牌标题长度错误明细"]) from None

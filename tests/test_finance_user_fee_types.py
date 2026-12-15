@@ -41,9 +41,9 @@ def test_sdk_legacy_message_priority_and_fallback_are_preserved(
 
 
 @pytest.mark.parametrize("model", [BaseResponse, ResponseV1])
-def test_shared_models_keep_original_unmapped_msg_behavior(model: type[BaseModel]) -> None:
-    assert model.model_validate({"code": 0, "msg": "操作成功", "data": []}).message == "success"
-    assert model.model_fields["message"].validation_alias is None
+def test_shared_models_accept_msg_alias(model: type[BaseModel]) -> None:
+    assert model.model_validate({"code": 0, "msg": "操作成功", "data": []}).message == "操作成功"
+    assert model.model_fields["message"].validation_alias.choices == ["message", "msg"]
 
 
 @pytest.mark.parametrize("key", ["id", "sort", "name", "fpoft_id"])

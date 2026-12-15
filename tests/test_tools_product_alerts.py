@@ -1,6 +1,11 @@
 """Offline contract tests; nonempty data comes from the official example shape."""
 
 from __future__ import annotations
+from aiohttp import ClientSession
+from contextlib import asynccontextmanager
+from types import SimpleNamespace
+from collections.abc import AsyncIterator
+
 
 import ast
 import asyncio
@@ -15,7 +20,6 @@ from pydantic import ValidationError
 
 from documentation_contract import documentation_example
 from lingxingapi import API, errors
-from lingxingapi.base.api import BaseAPI
 from lingxingapi.base.param import PageOffsetAndLength
 from lingxingapi.base.schema import ResponseV1
 from lingxingapi.tools import param, route, schema
@@ -153,7 +157,6 @@ def test_doc_example_and_links(monkeypatch: pytest.MonkeyPatch) -> None:
     stub.assert_awaited_once_with("POST", route.PRODUCT_ALERTS, body=WIRE)
     url = CASE["source_url"]
     assert url in inspect.getdoc(ToolsAPI.ProductAlerts)
-    assert url in inspect.getdoc(API.tools)
     assert f"# {url}\nPRODUCT_ALERTS" in Path(route.__file__).read_text()
 
 
@@ -163,23 +166,27 @@ def test_existing_signed_pipeline(monkeypatch: pytest.MonkeyPatch, code: int) ->
     client._state.access_token = "offline-test"
     calls = []
 
-    async def transport(
-        self: BaseAPI, method: str, url: str, params: object, **kwargs: object,
-    ) -> object:
+    @asynccontextmanager
+    async def transport(self: ClientSession, method: str, url: str, **kwargs: object) -> AsyncIterator[SimpleNamespace]:
         calls.append(url)
-        query, body, headers = kwargs["_prepare_signed_request"]()
+        query, body, headers = kwargs["params"], kwargs["json"], kwargs["headers"]
+        assert kwargs["allow_redirects"] is False
         assert method == "POST" and url == route.PRODUCT_ALERTS and body == WIRE
         assert set(query) == {"app_key", "timestamp", "sign"}
         assert headers.getall("Authorization") == ["Bearer offline-test"]
         payload = {**OFFICIAL, "data": [], "total": 0, "code": code}
-        return self._handle_response_data(url, json.dumps(payload).encode(), False)
+        yield SimpleNamespace(status=200, read=AsyncMock(return_value=json.dumps(payload).encode()))
 
-    monkeypatch.setattr(BaseAPI, "_request", transport)
-    if code:
-        with pytest.raises(errors.InvalidApiUrlError):
-            asyncio.run(client.tools.ProductAlerts(**ARGS))
-    else:
-        assert asyncio.run(client.tools.ProductAlerts(**ARGS)).data == []
+    monkeypatch.setattr(ClientSession, "request", transport)
+    async def run() -> None:
+        async with client:
+            if code:
+                with pytest.raises(errors.InvalidApiUrlError):
+                    (await client.tools.ProductAlerts(**ARGS))
+            else:
+                assert (await client.tools.ProductAlerts(**ARGS)).data == []
+
+    asyncio.run(run())
     assert calls == [route.PRODUCT_ALERTS]
 
 

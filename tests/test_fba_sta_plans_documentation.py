@@ -84,6 +84,8 @@ def _concrete(value: object) -> dict[str, object] | int | list[dict[str, int | s
 
 def _input_record(model: type[BaseModel], shown: dict[str, object]) -> dict[str, object]:
     """将已验公开记录转为模型输入别名；StaPlans 外壳另行还原。"""
+    from pydantic import AliasChoices
+
     result = {}
     for name, field in model.model_fields.items():
         value = shown[name]
@@ -91,7 +93,11 @@ def _input_record(model: type[BaseModel], shown: dict[str, object]) -> dict[str,
             item_type = get_args(field.annotation)[0]
             if isinstance(item_type, type) and issubclass(item_type, BaseModel):
                 value = [_input_record(item_type, item) for item in value]
-        result[field.validation_alias or field.alias or name] = value
+        alias = field.validation_alias or field.alias or name
+        if isinstance(alias, AliasChoices):
+            assert isinstance(alias.choices[0], str)
+            alias = alias.choices[0]
+        result[alias] = value
     return result
 
 

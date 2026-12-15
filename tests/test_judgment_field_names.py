@@ -13,8 +13,8 @@ from lingxingapi.fba.schema import Shipment
 from lingxingapi.sales.api import SalesAPI
 from lingxingapi.sales.route import LISTINGS
 from lingxingapi.sales.schema import Listing, OrderDetailItem, PromotionActivity
-from lingxingapi.warehourse.api import WarehouseAPI
-from lingxingapi.warehourse.route import FBA_INVENTORY_DETAILS
+from lingxingapi.warehouse.api import WarehouseAPI
+from lingxingapi.warehouse.route import FBA_INVENTORY_DETAILS
 
 
 @pytest.mark.parametrize(

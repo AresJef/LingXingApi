@@ -1,6 +1,8 @@
 """Run paired AWD warehouse samples through the public SDK without network access."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -14,8 +16,8 @@ from pydantic import ValidationError
 
 from documentation_contract import documentation_example, validate_output_structure
 from lingxingapi import errors
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/awd_inventory"
 EXPECTED = {"warehouse_positive": 1, "warehouse_negative": 0}
@@ -64,9 +66,7 @@ def test_awd_inventory_paired_real_warehouse_requests(label: str) -> None:
             "wids": str(args["warehouse_ids"]), "length": args["length"],
         }
         observed.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(WarehouseAPI.AwdInventory(SimpleNamespace(_request_with_sign=transport), **args))
     assert len(observed) == 1
@@ -147,9 +147,7 @@ def test_awd_official_nullable_shape_through_public_api() -> None:
 
     async def transport(method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.AWD_INVENTORY, entry["request"])
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(
         WarehouseAPI.AwdInventory(SimpleNamespace(_request_with_sign=transport), **entry["arguments"])

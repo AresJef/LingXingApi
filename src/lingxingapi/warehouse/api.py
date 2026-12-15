@@ -5,7 +5,7 @@ import datetime
 from typing import Literal
 from lingxingapi import errors
 from lingxingapi.base.api import BaseAPI
-from lingxingapi.warehourse import param, route, schema
+from lingxingapi.warehouse import param, route, schema
 
 # Type Aliases ---------------------------------------------------------------------------------------------------------
 INVENTORY_SEARCH_FIELD = param.INVENTORY_SEARCH_FIELD
@@ -55,7 +55,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求的记录数，省略时领星默认使用 1000。
 
         Returns:
-            warehourse.schema.Warehouses: 查询到的仓库列表。
+            warehouse.schema.Warehouses: 查询到的仓库列表。
 
         Examples:
             查询海外仓；输出仅展示一条明细，计数仍为完整响应的原值。
@@ -155,9 +155,9 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求的记录数。
 
         Returns:
-            warehourse.schema.WarehouseBins: 本页仓位列表和仓位条数。无匹配时 data 为空；
+            warehouse.schema.WarehouseBins: 本页仓位列表和仓位条数。无匹配时 data 为空；
                 非空时每条仓位的 skus 是商品关联，不是库存数量。仓位及商品字段的
-                非空示意见 warehourse.schema.WarehouseBin 和 WarehouseBinItem。
+                非空示意见 warehouse.schema.WarehouseBin 和 WarehouseBinItem。
 
         Examples:
             按仓库和仓位查询。非空输出按领星官方成功响应的结构示意，
@@ -262,7 +262,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求的记录数，省略时使用 15。
 
         Returns:
-            warehourse.schema.FbaInventory: 查询到的库存明细；返回父 ASIN 和预留总件数。
+            warehouse.schema.FbaInventory: 查询到的库存明细；返回父 ASIN 和预留总件数。
             本页条数和全部匹配条数分别由 response_count 和 total_count 表示。
 
         Examples:
@@ -463,7 +463,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，省略时领星使用 20。可传 20、50、100、200、500、1000、2000 或 5000。
 
         Returns:
-            warehourse.schema.FbaInventoryDetails: 查询到的 FBA 库存明细及分页计数。
+            warehouse.schema.FbaInventoryDetails: 查询到的 FBA 库存明细及分页计数。
 
         Examples:
             查询一个 MSKU 的库存明细。下方仅展示一条代表记录。
@@ -753,7 +753,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，领星上限为 200。省略时由领星决定页长。
 
         Returns:
-            warehourse.schema.AwdInventory: AWD 库存明细及分页计数。
+            warehouse.schema.AwdInventory: AWD 库存明细及分页计数。
 
         Examples:
             按 AWD 仓库和卖家 SKU 查询库存。
@@ -915,7 +915,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，省略时领星使用 20，领星上限为 800。
 
         Returns:
-            warehourse.schema.SellerInventory: 本地仓和海外仓的库存明细及分页计数。
+            warehouse.schema.SellerInventory: 本地仓和海外仓的库存明细及分页计数。
 
         Examples:
             查询指定海外仓的第一页。输出只展示一条库存记录及各列表的一项，
@@ -1104,7 +1104,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，省略时领星使用 20，领星文档上限为 500。
 
         Returns:
-            warehourse.schema.SellerInventoryBins: 各仓位的商品库存明细及分页计数。
+            warehouse.schema.SellerInventoryBins: 各仓位的商品库存明细及分页计数。
 
         Examples:
             查询指定仓库的仓位库存。输出只展示第一条，分页计数仍是实际返回值。
@@ -1240,7 +1240,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，默认 20，领星文档上限为 400。
 
         Returns:
-            warehourse.schema.SellerInventoryBatches: 本页的批次及其结存明细。
+            warehouse.schema.SellerInventoryBatches: 本页的批次及其结存明细。
 
         Examples:
             按采购单号查询批次。输出只展示一条明细和每个列表的一项，记录数保持实际值。
@@ -1421,7 +1421,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页请求条数，默认 20，领星文档上限为 400。
 
         Returns:
-            warehourse.schema.SellerInventoryRecords: 本页的批次流水。每条含操作时间 transaction_time、
+            warehouse.schema.SellerInventoryRecords: 本页的批次流水。每条含操作时间 transaction_time、
                 更新时间 update_time，以及操作人 operator_id 和 operator_name。可用和待检字段表示本笔增减，
                 在库结存是流水记录对应的结存量。
 
@@ -1675,7 +1675,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页记录数，省略或传 0 时使用领星默认页长 20。
 
         Returns:
-            warehourse.schema.SellerInventoryOperations: 本页的库存操作流水。增减量带正负号；
+            warehouse.schema.SellerInventoryOperations: 本页的库存操作流水。增减量带正负号；
                 结存表示操作后剩余库存。对账要用同仓、同商品、同店铺真正紧邻的流水。
 
         Examples:
@@ -1886,7 +1886,7 @@ class WarehouseAPI(BaseAPI):
             length (int | None): 每页记录数，省略时领星默认 20。
 
         Returns:
-            warehourse.schema.SellerInventoryBinRecords: 本页仓位流水及记录数；数量带正负号。
+            warehouse.schema.SellerInventoryBinRecords: 本页仓位流水及记录数；数量带正负号。
 
         Examples:
             查询指定日期的仓位流水。示例只展示一条采购质检流水，保留实际计数。

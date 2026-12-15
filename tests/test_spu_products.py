@@ -1,6 +1,8 @@
 """Offline wire and independent SPU product list contract."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 from support.collections import checked_request_bindings, check_public_relationships
 from support.collections.spu_products import public_evidence
@@ -156,8 +158,6 @@ def test_spu_products_documented_example_shape() -> None:
     assert resulting.model_dump() == example
 
 
-
-
 def test_spu_products_rejects_unknown_argument_without_send() -> None:
     stub = SignedStub()
     with pytest.raises(TypeError):
@@ -168,4 +168,4 @@ def test_spu_products_rejects_unknown_argument_without_send() -> None:
 def test_spu_products_business_500_is_not_a_schema_error() -> None:
     response = b'{"code":500,"message":"upstream error","error_details":"length limit","data":null}'
     with pytest.raises(errors.InternalServerError):
-        ProductAPI._handle_response_data(SignedStub(), ROUTE, response, False)
+        parse_response_data(ROUTE, response, False)

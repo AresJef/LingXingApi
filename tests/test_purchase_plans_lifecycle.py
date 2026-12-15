@@ -106,7 +106,7 @@ def test_formal_lifecycle_replay() -> None:
     import json
     from hashlib import sha256
     from pathlib import Path
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from sample_collection import validate_fixture_inventory
     from purchase_plan_contract import EXPECTED_CODES, verify
 
@@ -151,7 +151,7 @@ def test_formal_lifecycle_replay() -> None:
                 reject = SigningBoundary(raw)
                 async def send_error(http_method: str, path: str, *, body: dict[str, object]) -> dict[str, object]:
                     reject.calls.append((http_method, path, body))
-                    return BaseAPI._handle_response_data(reject, path, json.dumps(raw).encode(), False)
+                    return parse_response_data(path, json.dumps(raw).encode(), False)
                 reject._request_with_sign = send_error
                 with pytest.raises(err_class):
                     asyncio.run(method(reject, **args))

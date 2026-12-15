@@ -1,5 +1,7 @@
 """Replay a genuine empty WarehouseBins response through its SDK entry."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -12,8 +14,8 @@ import pytest
 from pydantic import ValidationError
 
 from documentation_contract import documentation_example, validate_output_structure
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 ROOT = Path(__file__).parent / "fixtures/warehouse/warehouse_bins"
 
@@ -34,15 +36,12 @@ def test_warehouse_bins_replays_sanitized_empty_sample() -> None:
         assert (method, url, body) == ("POST", route.WAREHOUSE_BINS, {"limit": 50})
         assert body == entry["request"]
         calls.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(WarehouseAPI.WarehouseBins(SimpleNamespace(_request_with_sign=capture), **entry["arguments"]))
     assert len(calls) == 1
     assert model.data == [] and model.response_count == model.total_count == 0
     assert model.model_dump()["data"] == []
-
 
 
 @pytest.mark.parametrize(("ids", "wire_id"), [(None, None), (21, "21"), ([21, 22, 21], "21,22,21")])
@@ -97,9 +96,7 @@ def test_warehouse_bins_reconstructed_shape_through_public_sdk() -> None:
             "POST", route.WAREHOUSE_BINS,
             {"wid": str(warehouse_id), "id": str(bin_id), "status": 2, "type": 5, "offset": 0, "limit": 1},
         )
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(response, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(response, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(WarehouseAPI.WarehouseBins(
         SimpleNamespace(_request_with_sign=capture),

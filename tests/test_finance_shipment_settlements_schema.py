@@ -376,9 +376,9 @@ def test_message_override_preserves_type_default_order_and_other_interfaces() ->
         schema.Settlements,
         schema.Transactions,
     ]:
-        assert model.model_fields["message"].validation_alias is None
+        assert model.model_fields["message"].validation_alias.choices == ["message", "msg"]
         raw = {"code": 0, "msg": "操作成功", "data": {"records": [], "total": 0}}
-        assert model.model_validate(raw).message == "success"
+        assert model.model_validate(raw).message == "操作成功"
     assert (
         schema.UserFeeTypes.model_validate(
             {"code": 0, "msg": "操作成功", "data": []}
@@ -411,13 +411,10 @@ def test_request_error_handling_is_not_hidden_by_message_alias(
 ) -> None:
     import json
     from lingxingapi import errors
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
 
-    context = SimpleNamespace(_code1_routes={route.SHIPMENT_SETTLEMENT})
     with pytest.raises(getattr(errors, error_name)):
-        BaseAPI._handle_response_data(
-            context,
-            route.SHIPMENT_SETTLEMENT,
+        parse_response_data(route.SHIPMENT_SETTLEMENT,
             json.dumps(raw, ensure_ascii=False).encode(),
             False,
         )

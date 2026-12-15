@@ -1,6 +1,8 @@
 """Paired, anonymized SellerInventory responses replayed through the public SDK."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -16,8 +18,8 @@ from pydantic import BaseModel, ValidationError
 
 from documentation_contract import documentation_example, validate_public_example
 from lingxingapi import errors
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 JsonObject: TypeAlias = dict[str, object]
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/seller_inventory"
@@ -44,9 +46,7 @@ def get_result(label: str) -> schema.SellerInventory:
     async def transport(method: str, url: str, *, body: JsonObject) -> JsonObject:
         assert (method, url, body) == ("POST", route.SELLER_INVENTORY, spec["request"])
         calls.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(wire(label), ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(wire(label), ensure_ascii=False).encode(), False)
 
     res = asyncio.run(WarehouseAPI.SellerInventory(SimpleNamespace(_request_with_sign=transport), **spec["arguments"]))
     assert calls == [spec["request"]]

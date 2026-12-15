@@ -1,5 +1,7 @@
 """Synthetic offline checks only; these addresses are not observations from Lingxing."""
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 import asyncio
@@ -113,7 +115,7 @@ def test_actual_signed_method_route_and_body_synthetic(monkeypatch: pytest.Monke
             public = {"app_key": "0" * 16, "access_token": "synthetic-only-token", "timestamp": 987654321}
             assert kwargs["headers"] == {"Authorization": "Bearer synthetic-only-token"}
             assert "access_token" not in kwargs["params"]
-            assert kwargs["params"] == {**{key: value for key, value in public.items() if key != "access_token"}, "sign": utils.generate_sign({**public, **body}, client._app_cipher)}
+            assert kwargs["params"] == {**{key: value for key, value in public.items() if key != "access_token"}, "sign": utils.generate_sign({**public, **body}, AES.new(b"0" * 16, AES.MODE_ECB))}
             assert route.SHIPMENT_DELIVERY_ADDRESS == URL
 
     asyncio.run(run())

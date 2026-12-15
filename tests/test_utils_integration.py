@@ -1,6 +1,9 @@
 """Offline callers and BaseAPI contracts for utils; all transports are synthetic."""
 
 from __future__ import annotations
+from lingxingapi import API, RetryConfig, RetryRule
+from lingxingapi.base.route import Route
+
 
 from collections.abc import AsyncIterator
 from collections.abc import Mapping
@@ -14,8 +17,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from Crypto.Cipher import AES
-from aiohttp import ClientTimeout
 from pydantic import ValidationError
 
 from lingxingapi import errors, utils
@@ -27,7 +28,7 @@ from lingxingapi.finance import param as finance
 from lingxingapi.product import param as product
 from lingxingapi.sales import param as sales
 from lingxingapi.tools import param as tools
-from lingxingapi.warehourse import param as warehouse
+from lingxingapi.warehouse import param as warehouse
 
 
 @pytest.mark.parametrize(
@@ -199,26 +200,7 @@ def test_actual_exchange_rate_error_keeps_positive_number_wording(value: str) ->
 
 
 def make_api(request: pytest.FixtureRequest) -> BaseAPI:
-    api = BaseAPI(
-        app_id="0" * 16,
-        app_secret="synthetic",
-        app_cipher=AES.new(b"0" * 16, AES.MODE_ECB),
-        timeout=ClientTimeout(total=1),
-        ignore_timeout=False,
-        ignore_timeout_wait=0,
-        ignore_timeout_retry=1,
-        ignore_api_limit=False,
-        ignore_api_limit_wait=0,
-        ignore_api_limit_retry=0,
-        ignore_internal_server_error=False,
-        ignore_internal_server_error_wait=0,
-        ignore_internal_server_error_retry=0,
-        ignore_internet_connection=False,
-        ignore_internet_connection_wait=0,
-        ignore_internet_connection_retry=0,
-        max_tcp_connections=1,
-        proxy_connector=None,
-    )
+    api = API("0" * 16, "synthetic", retry=RetryConfig(network=RetryRule(max_retries=1, wait_seconds=0))).basic
     api._state.session = SimpleNamespace(closed=False, request=request)
     api._state.access_token = "synthetic-token-0"
     return api
@@ -240,7 +222,9 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(
         params: dict[str, object],
         json: dict[str, object],
         headers: Mapping[str, str],
+        allow_redirects: bool,
     ) -> AsyncIterator[SimpleNamespace]:
+        assert allow_redirects is False
         sends.append(deepcopy(params))
         sent_headers.append(deepcopy(headers))
         if len(sends) == 1 and retry == "timeout":
@@ -256,18 +240,13 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(
         api._state.access_token = "synthetic-token-1"
         api._state.token_version += 1
 
-    api._UpdateToken = AsyncMock(side_effect=update)
-    api._ignore_timeout = retry == "timeout"
-    writer = Mock(wait_closed=AsyncMock())
-    monkeypatch.setattr(
-        asyncio, "open_connection", AsyncMock(return_value=(None, writer))
-    )
+    api._transport._UpdateToken = AsyncMock(side_effect=update)
     times = iter([100, 101])
     monkeypatch.setattr(utils, "_unix_time", lambda: next(times))
     sign = Mock(wraps=utils.generate_sign)
     monkeypatch.setattr(utils, "generate_sign", sign)
     params, body = {"filter": 0}, {"payload": [1]}
-    assert asyncio.run(api._request_with_sign("POST", "/synthetic", params, body)) == {
+    assert asyncio.run(api._request_with_sign("POST", Route("/synthetic", readonly=True), params, body)) == {
         "code": 0,
         "data": [],
     }
@@ -295,7 +274,7 @@ def test_each_actual_send_rebuilds_timestamp_and_signature(
         },
     ]
     assert params == {"filter": 0} and body == {"payload": [1]}
-    assert api._UpdateToken.await_count == (1 if retry == "auth" else 0)
+    assert api._transport._UpdateToken.await_count == (1 if retry == "auth" else 0)
 
 
 def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -309,7 +288,9 @@ def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pyte
         params: dict[str, object],
         json: dict[str, object],
         headers: Mapping[str, str],
+        allow_redirects: bool,
     ) -> AsyncIterator[SimpleNamespace]:
+        assert allow_redirects is False
         sends.append((deepcopy(params), deepcopy(json)))
         yield SimpleNamespace(
             status=200, read=AsyncMock(return_value=b'{"code":0,"data":[]}')
@@ -320,7 +301,7 @@ def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pyte
     sign = Mock(wraps=utils.generate_sign)
     monkeypatch.setattr(utils, "generate_sign", sign)
     body = {"timestamp": "body-time", "payload": [1]}
-    asyncio.run(api._request_with_sign("POST", "/synthetic", body=body))
+    asyncio.run(api._request_with_sign("POST", Route("/synthetic", readonly=True), body=body))
     assert sign.call_args.args[0] == {
         "app_key": "0" * 16, **body, "access_token": "synthetic-token-0"
     }
@@ -329,27 +310,18 @@ def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pyte
     assert sends[0][1] == body
 
 
-@pytest.mark.parametrize(
-    "reachable,error_type",
-    [(False, errors.InternetConnectionError), (True, errors.ApiTimeoutError)],
-)
-def test_base_api_network_error_classification_uses_actual_tcp_helper(
-    monkeypatch: pytest.MonkeyPatch, reachable: bool, error_type: type[BaseException]
-) -> None:
-    original = TimeoutError("synthetic request timeout")
-
+@pytest.mark.parametrize("failure,expected", [
+    (TimeoutError, errors.ApiTimeoutError),
+    (errors.ProxyTimeoutError, errors.ApiTimeoutError),
+    (errors.ClientConnectionError, errors.InternetConnectionError),
+    (errors.ClientPayloadError, errors.InternetConnectionError),
+    (errors.ProxyConnectionError, errors.InternetConnectionError),
+])
+def test_transport_classification(failure: type[Exception], expected: type[Exception]) -> None:
     @asynccontextmanager
     async def request(*args: object, **kwargs: object) -> AsyncIterator[None]:
-        raise original
+        raise failure("synthetic")
         yield
 
-    api = make_api(request)
-    writer = Mock(wait_closed=AsyncMock())
-    connector = AsyncMock(return_value=(None, writer))
-    if not reachable:
-        connector.side_effect = OSError("synthetic connection failure")
-    monkeypatch.setattr(asyncio, "open_connection", connector)
-    with pytest.raises(error_type) as caught:
-        asyncio.run(api._request("GET", "/synthetic", {}))
-    assert caught.value.__cause__ is original
-    connector.assert_awaited_once_with("119.29.29.29", 53)
+    with pytest.raises(expected):
+        asyncio.run(make_api(request)._request_with_sign("GET", "/synthetic"))

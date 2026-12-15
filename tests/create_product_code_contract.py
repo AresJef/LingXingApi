@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import NoReturn
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.product.schema import CreateProductCodeResult
 from lingxingapi.errors import UnknownRequestError
 from lingxingapi.product.route import CREATE_PRODUCT_CODE
@@ -44,10 +44,6 @@ def validate_create_product_code_request(raw: object, *, label: str) -> tuple[st
     return tuple(codes)
 
 
-class _ResponseBoundary:
-    _code1_routes: tuple[str, ...] = ()
-
-
 def validate_create_product_code_response(raw: object, *, scenario: str) -> CreateProductCodeResult | None:
     label = next((candidate for candidate, name in SCENARIOS.items() if name == scenario), None)
     if label is None:
@@ -65,8 +61,9 @@ def validate_create_product_code_response(raw: object, *, scenario: str) -> Crea
         _fail("新增或重复响应未保留完整编码字符串列表")
     if expected:
         try:
-            BaseAPI._handle_response_data(_ResponseBoundary(), CREATE_PRODUCT_CODE,
-                                          json.dumps(raw, ensure_ascii=False).encode(), False)
+            parse_response_data(
+                CREATE_PRODUCT_CODE, json.dumps(raw, ensure_ascii=False).encode(), False
+            )
         except UnknownRequestError as exc:
             if MESSAGES[expected] in str(exc) and f"错误代码: {expected}" in str(exc):
                 return None

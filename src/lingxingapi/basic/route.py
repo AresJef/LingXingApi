@@ -1,20 +1,22 @@
-# -*- coding: utf-8 -*-
+from __future__ import annotations
+
+from lingxingapi.base.route import Route
 
 # fmt: off
 # 基础数据 -----------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/BasicData/AllMarketplace/
-MARKETPLACES: str = "/erp/sc/data/seller/allMarketplace"
+MARKETPLACES: Route = Route("/erp/sc/data/seller/allMarketplace", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/WorldStateLists/
-STATES: str = "/erp/sc/data/worldState/lists"
+STATES: Route = Route("/erp/sc/data/worldState/lists", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/SellerLists/
-SELLERS: str = "/erp/sc/data/seller/lists"
+SELLERS: Route = Route("/erp/sc/data/seller/lists", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/ConceptSellerLists/
-CONCEPT_SELLERS: str = "/erp/sc/data/seller/conceptLists"
+CONCEPT_SELLERS: Route = Route("/erp/sc/data/seller/conceptLists", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/SellerBatchRename/
-RENAME_SELLERS: str = "/erp/sc/data/seller/batchEditSellerName"
+RENAME_SELLERS: Route = Route("/erp/sc/data/seller/batchEditSellerName", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/AccoutLists/
-ACCOUNTS: str = "/erp/sc/data/account/lists"
+ACCOUNTS: Route = Route("/erp/sc/data/account/lists", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/Currency/
-EXCHANGE_RATES: str = "/erp/sc/routing/finance/currency/currencyMonth"
+EXCHANGE_RATES: Route = Route("/erp/sc/routing/finance/currency/currencyMonth", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/BasicData/ExchangeRateUpdate/
-EDIT_EXCHANGE_RATE: str = "/basicOpen/settings/exchangeRate/update"
+EDIT_EXCHANGE_RATE: Route = Route("/basicOpen/settings/exchangeRate/update", readonly=False)

@@ -1,38 +1,40 @@
-# -*- coding: utf-8 -*-
+from __future__ import annotations
+
+from lingxingapi.base.route import Route
 
 # fmt: off
 # 订单数据 -----------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/SourceData/AllOrders/
-ORDERS: str = "/erp/sc/data/mws_report/allOrders"
+ORDERS: Route = Route("/erp/sc/data/mws_report/allOrders", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/FbaOrders/
-FBA_ORDERS: str = "/erp/sc/data/mws_report/fbaOrders"
+FBA_ORDERS: Route = Route("/erp/sc/data/mws_report/fbaOrders", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/fbaExchangeOrderList/
-FBA_REPLACEMENT_ORDERS: str = "/erp/sc/routing/data/order/fbaExchangeOrderList"
+FBA_REPLACEMENT_ORDERS: Route = Route("/erp/sc/routing/data/order/fbaExchangeOrderList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/RefundOrders/
-FBA_RETURN_ORDERS: str = "/erp/sc/data/mws_report/refundOrders"
+FBA_RETURN_ORDERS: Route = Route("/erp/sc/data/mws_report/refundOrders", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/v1getAmazonFulfilledShipmentsList/
-FBA_SHIPMENTS_V1: str = "/erp/sc/data/mws_report_v1/getAmazonFulfilledShipmentsList"
+FBA_SHIPMENTS_V1: Route = Route("/erp/sc/data/mws_report_v1/getAmazonFulfilledShipmentsList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/fbmReturnOrderList/
-FBM_RETURN_ORDERS: str = "/erp/sc/routing/data/order/fbmReturnOrderList"
+FBM_RETURN_ORDERS: Route = Route("/erp/sc/routing/data/order/fbmReturnOrderList", readonly=True)
 
 # FBA 库存数据 -------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/SourceData/RemovalOrderListNew/
-FBA_REMOVAL_ORDERS: str = "/erp/sc/routing/data/order/removalOrderListNew"
+FBA_REMOVAL_ORDERS: Route = Route("/erp/sc/routing/data/order/removalOrderListNew", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/RemovalShipmentList/
-FBA_REMOVAL_SHIPMENTS: str = "/erp/sc/statistic/removalShipment/list"
+FBA_REMOVAL_SHIPMENTS: Route = Route("/erp/sc/statistic/removalShipment/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/ManageInventory/
-FBA_INVENTORY: str = "/erp/sc/data/mws_report/manageInventory"
+FBA_INVENTORY: Route = Route("/erp/sc/data/mws_report/manageInventory", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/ReservedInventory/
-FBA_RESERVED_INVENTORY: str = "/erp/sc/data/mws_report/reservedInventory"
+FBA_RESERVED_INVENTORY: Route = Route("/erp/sc/data/mws_report/reservedInventory", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/getFbaAgeList/
-FBA_INVENTORY_HEALTH: str = "/erp/sc/routing/fba/fbaStock/getFbaAgeList"
+FBA_INVENTORY_HEALTH: Route = Route("/erp/sc/routing/fba/fbaStock/getFbaAgeList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/SourceData/AdjustmentList/
-FBA_INVENTORY_ADJUSTMENTS: str = "/basicOpen/openapi/mwsReport/adjustmentList"
+FBA_INVENTORY_ADJUSTMENTS: Route = Route("/basicOpen/openapi/mwsReport/adjustmentList", readonly=True)
 
 # 导出报告 -----------------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Statistics/reportCreateReportExportTask/
-EXPORT_REPORT_TASK: str = "/basicOpen/report/create/reportExportTask"
+EXPORT_REPORT_TASK: Route = Route("/basicOpen/report/create/reportExportTask", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Statistics/reportQueryReportExportTask/
-EXPORT_REPORT_RESULT: str = "/basicOpen/report/query/reportExportTask"
+EXPORT_REPORT_RESULT: Route = Route("/basicOpen/report/query/reportExportTask", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Statistics/AmazonReportExportTask/
-EXPORT_REPORT_REFRESH: str = "/basicOpen/report/amazonReportExportTask"
+EXPORT_REPORT_REFRESH: Route = Route("/basicOpen/report/amazonReportExportTask", readonly=False)

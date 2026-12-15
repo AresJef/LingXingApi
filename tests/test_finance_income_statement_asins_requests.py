@@ -1,5 +1,7 @@
 """ASIN public method through real SDK sender; dummy data, no network."""
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 from typing import NoReturn
@@ -85,7 +87,7 @@ def test_asin_public_sdk_actual_sender_packet_without_network(
             public = {"app_key": "0" * 16, "timestamp": 987654321}
             sign = utils.generate_sign(
                 {**public, **expected, "access_token": "synthetic-asins-token"},
-                client._app_cipher,
+                AES.new(b"0" * 16, AES.MODE_ECB),
             )
             assert options["params"] == {**public, "sign": sign}
 

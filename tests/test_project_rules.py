@@ -1101,7 +1101,7 @@ def test_scope_tracks_all_modules(tmp_path: Path) -> None:
     assert len(rules_cli.MODULES) == 10
     assert rules_cli.MODULES["sales"] == "SalesAPI"
     for module in rules_cli.MODULES:
-        put(tmp_path / "src/lingxingapi" / rules_cli.module_path(module) / "api.py")
+        put(tmp_path / "src/lingxingapi" / module / "api.py")
     assert rules_cli.scan_project(tmp_path)["issues"] == []
     (tmp_path / "src/lingxingapi/sales/api.py").unlink()
     put(tmp_path / "src/lingxingapi/new/api.py")
@@ -1599,7 +1599,7 @@ def test_source_links_rejected_before_runtime(
     root = tmp_path / "repo"
     governance(root)
     for module in rules_cli.MODULES:
-        put(root / "src/lingxingapi" / rules_cli.module_path(module) / "api.py")
+        put(root / "src/lingxingapi" / module / "api.py")
     git(root, "init", "-q")
     git(root, "add", "-f", ".")
     target = put(tmp_path / "outside/param_link.py", "VALUE = 1")

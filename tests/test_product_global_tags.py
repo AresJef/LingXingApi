@@ -156,7 +156,6 @@ _WRITE_DIR: Path = Path(__file__).resolve().parent / "fixtures/product/create_pr
 
 
 class _CreateBoundary:
-    _code1_routes: tuple[str, ...] = ()
 
     def __init__(self, raw: dict[str, object]) -> None:
         self.raw = raw
@@ -164,10 +163,10 @@ class _CreateBoundary:
 
     async def _request_with_sign(self, method: str, url: str, *, body: object) -> object:
         import json
-        from lingxingapi.base.api import BaseAPI
+        from lingxingapi.base.api import parse_response_data
 
         self.calls.append((method, url, body))
-        return BaseAPI._handle_response_data(self, url, json.dumps(self.raw, ensure_ascii=False).encode(), False)
+        return parse_response_data(url, json.dumps(self.raw, ensure_ascii=False).encode(), False)
 
 
 @pytest.mark.parametrize("label", ["create", "duplicate"])
@@ -302,7 +301,6 @@ def test_product_tag_mutation_public_examples(endpoint: str,name: str)->None:
     from lingxingapi.base.schema import ResponseResult
 
     assert shown == ResponseResult.model_validate(next(iter(raws.values()))).model_dump()
-
 
 
 @pytest.mark.parametrize("endpoint", ["SetProductTag", "UnsetProductTag"])

@@ -65,7 +65,7 @@ def test_real_fixture_replay_preserves_public_sdk_success_and_error_boundary(
         async with API("unitappid1234567", "unit-sdk-private-key") as client:
             client._state.access_token = "unit-sdk-token"
             client._state.session = ClientSession()
-            monkeypatch.setattr(client.basic, "_UpdateToken", AsyncMock(side_effect=AssertionError("离线禁止令牌刷新")))
+            monkeypatch.setattr(client._transport, "_UpdateToken", AsyncMock(side_effect=AssertionError("离线禁止令牌刷新")))
             if failure:
                 with pytest.raises(errors.InternalServerError):
                     await client.basic.EditExchangeRate("2016-12", "XXX", "0.0003")

@@ -1,5 +1,7 @@
 """Replay the Warehouses public SDK against sanitized, paired OpenAPI responses."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -12,8 +14,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from lingxingapi.warehourse import route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 ROOT = Path(__file__).parent / "fixtures/warehouse/warehouses"
 MANIFEST = json.loads((ROOT / "warehouses-manifest.json").read_text())
@@ -39,7 +41,7 @@ def replay(entry: dict[str, object], payload: bytes) -> schema.Warehouses:
     async def signed(method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.WAREHOUSES, entry["request"])
         calls.append(body)
-        return WarehouseAPI._handle_response_data(SimpleNamespace(), url, payload, False)
+        return parse_response_data(url, payload, False)
 
     args = entry["arguments"]
     assert isinstance(args, dict)

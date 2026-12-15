@@ -68,7 +68,7 @@ def test_signed_supplier_collection_replays_all_receipts_offline() -> None:
     from hashlib import sha256
     from pathlib import Path
 
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from sample_collection import validate_fixture_inventory
     from response_contract import load_json_bytes
 
@@ -88,7 +88,7 @@ def test_signed_supplier_collection_replays_all_receipts_offline() -> None:
         class Frozen(_SigningBoundary):
             async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
                 self.sent.append((method, url, deepcopy(body)))
-                return BaseAPI._handle_response_data(self, url, content_response, False)
+                return parse_response_data(url, content_response, False)
 
         import json
 

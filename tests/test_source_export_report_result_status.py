@@ -1,5 +1,7 @@
 """Exercise response status and nullable download metadata without creating a report."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import asyncio
 import json
@@ -13,8 +15,6 @@ ARGS = {"seller_id": "offline-seller", "task_id": "offline-task", "region": "na"
 
 
 class Replay:
-    _handle_response_data = SourceAPI._handle_response_data
-
     def __init__(self, status: str, document: str | None, url: str | None, compression: str | None) -> None:
         self.payload = json.dumps(
             {
@@ -37,7 +37,7 @@ class Replay:
     async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.EXPORT_REPORT_RESULT, ARGS)
         self.calls += 1
-        return self._handle_response_data(url, self.payload, False)
+        return parse_response_data(url, self.payload, False)
 
 
 @pytest.mark.parametrize("status", ["UNKNOWN", "IN_QUEUE", "IN_PROGRESS", "FATAL", "CANCELLED"])

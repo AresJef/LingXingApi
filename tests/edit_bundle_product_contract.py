@@ -8,7 +8,7 @@ from typing import NoReturn
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import InternalServerError
 from lingxingapi.product.route import EDIT_BUNDLE_PRODUCT
 from lingxingapi.product.schema import EditBundleProductResult
@@ -105,10 +105,6 @@ def validate_edit_bundle_product_request(raw: object) -> dict[str, object]:
     return args
 
 
-class _ResponseBoundary:
-    _code1_routes: tuple[str, ...] = ()
-
-
 def validate_edit_bundle_product_response(raw: object, *, scenario: str) -> EditBundleProductResult | None:
     """Check complete wire structure, SDK output and both cost-ratio failure reasons."""
     if scenario != SUCCESS_SCENARIO and scenario not in ERROR_REASONS:
@@ -127,8 +123,9 @@ def validate_edit_bundle_product_response(raw: object, *, scenario: str) -> Edit
                 or re.fullmatch(re.escape(reason) + r" \[请求码:[0-9A-F]{6}\]", detail) is None):
             _fail("真实费用比例拒绝的原始明细或结构不符")
         try:
-            BaseAPI._handle_response_data(_ResponseBoundary(), EDIT_BUNDLE_PRODUCT,
-                                          json.dumps(raw, ensure_ascii=False).encode(), False)
+            parse_response_data(
+                EDIT_BUNDLE_PRODUCT, json.dumps(raw, ensure_ascii=False).encode(), False
+            )
         except InternalServerError as exc:
             if detail in str(exc) and "错误代码: 500" in str(exc):
                 return None

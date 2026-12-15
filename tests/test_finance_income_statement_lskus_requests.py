@@ -4,6 +4,8 @@ The frozen 169 parameter outcomes originate in the LSKU-only offline study
 finance-income-lskus-parameters-2026-11-19, not another endpoint or live fixture.
 """
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 from multidict import CIMultiDict
@@ -256,10 +258,11 @@ def transport(monkeypatch: pytest.MonkeyPatch) -> _Transport:
     return calls, state
 
 
-def assert_packet(call: _Packet, body: dict[str, object], client: API) -> None:
+def assert_packet(call: _Packet, body: dict[str, object]) -> None:
     method, url, options, headers = call
     assert (method, url) == ("POST", URL)
-    assert set(options) == {"params", "json", "headers"}
+    assert set(options) == {"params", "json", "headers", "allow_redirects"}
+    assert options["allow_redirects"] is False
     assert options["json"] == body
     assert options["headers"] == {"Authorization": "Bearer " + TOKEN}
     assert headers.getall("Authorization") == ["Bearer " + TOKEN]
@@ -267,7 +270,7 @@ def assert_packet(call: _Packet, body: dict[str, object], client: API) -> None:
     assert "X-API-VERSION" not in headers
     public = {"app_key": "0" * 16, "timestamp": 987654321}
     sign = utils.generate_sign({**public, **body, "access_token": TOKEN},
-                               client._app_cipher)
+                               AES.new(b"0" * 16, AES.MODE_ECB))
     assert options["params"] == {**public, "sign": sign}
     assert "access_token" not in options["params"]
     assert "access_token" not in options["json"]
@@ -296,7 +299,7 @@ def test_lsku_frozen_parameter_matrix_through_http_sender(
                 assert parsed.data == []
                 assert parsed.response_count == parsed.total_count == 0
                 assert len(calls) == 1
-                assert_packet(calls[0], expected, client)
+                assert_packet(calls[0], expected)
 
     asyncio.run(run())
     assert arguments == before
@@ -367,6 +370,6 @@ def test_nonempty_response_and_explicit_offset_have_no_automatic_pagination(
                 assert parsed.model_dump() == json.loads(parsed.model_dump_json())
                 assert_packet(calls[-1], {"startDate": "2026-10-01",
                               "endDate": "2026-10-31", "offset": offset,
-                              "length": 20}, client)
+                              "length": 20})
 
     asyncio.run(run())

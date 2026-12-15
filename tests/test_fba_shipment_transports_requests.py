@@ -1,6 +1,8 @@
 """Public method and actual signed HTTP boundary, with entirely synthetic inputs."""
 
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 import asyncio
@@ -112,7 +114,7 @@ def test_actual_sdk_signed_post_preserves_body_signature_and_complete_response(m
             method, url, kwargs = captured[0]
             assert (method, url, kwargs["json"]) == ("POST", URL, BODY)
             public = {"app_key": "0" * 16, "access_token": "synthetic-only-token", "timestamp": 987654321}
-            expected_sign = utils.generate_sign({**public, **BODY}, client._app_cipher)
+            expected_sign = utils.generate_sign({**public, **BODY}, AES.new(b"0" * 16, AES.MODE_ECB))
             assert kwargs["headers"] == {"Authorization": "Bearer synthetic-only-token"}
             assert "access_token" not in kwargs["params"]
             assert kwargs["params"] == {**{key: value for key, value in public.items() if key != "access_token"}, "sign": expected_sign}
@@ -131,8 +133,6 @@ def test_actual_sdk_timeout_cancellation_and_business_failure_make_one_attempt_w
     expected: type[BaseException],
 ) -> None:
     captured = []
-    connectivity = AsyncMock(return_value=True)
-    monkeypatch.setattr(utils, "check_internet_tcp", connectivity)
 
     @asynccontextmanager
     async def request(
@@ -157,4 +157,3 @@ def test_actual_sdk_timeout_cancellation_and_business_failure_make_one_attempt_w
 
     asyncio.run(run())
     assert captured == [("POST", URL, BODY)]
-    assert connectivity.await_count == (1 if failure is asyncio.TimeoutError else 0)

@@ -1,6 +1,8 @@
 """Receipt query compatibility; all inputs and HTTP responses are synthetic."""
 
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 from typing import NoReturn
@@ -257,7 +259,7 @@ def test_signed_sdk_post_uses_complete_expected_request_without_network(
             method, url, kwargs = captured[0]
             assert (method, url, kwargs["json"]) == ("POST", URL, expected)
             public = {"app_key": "0" * 16, "access_token": "synthetic-only-token", "timestamp": 987654321}
-            signature = utils.generate_sign({**public, **expected}, client._app_cipher)
+            signature = utils.generate_sign({**public, **expected}, AES.new(b"0" * 16, AES.MODE_ECB))
             assert kwargs["headers"] == {"Authorization": "Bearer synthetic-only-token"}
             assert "access_token" not in kwargs["params"]
             assert kwargs["params"] == {**{key: value for key, value in public.items() if key != "access_token"}, "sign": signature}

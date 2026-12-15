@@ -1,6 +1,8 @@
 """Replay the three masked Warehouse inventory v2 scenarios through the public method."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -12,8 +14,8 @@ from types import SimpleNamespace
 import pytest
 
 from documentation_contract import documentation_example, validate_output_structure
-from lingxingapi.warehourse import route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/fba_inventory_details"
 SCENES = {"nonshared": 1, "europe_shared": 6, "advanced_or": 3}
@@ -50,9 +52,7 @@ def test_warehouse_fba_inventory_details_masked_raw_replay(scene: str) -> None:
     async def capture(method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.FBA_INVENTORY_DETAILS, entry["request"])
         requests.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     response = asyncio.run(
         WarehouseAPI.FbaInventoryDetails(SimpleNamespace(_request_with_sign=capture), **entry["arguments"])
@@ -136,7 +136,7 @@ def test_warehouse_fba_inventory_details_required_keys_and_null_policy() -> None
 
 @pytest.mark.parametrize("arguments", [{"sids": "not-an-id"}, {"advanced_search": {"asin": None}}])
 def test_warehouse_fba_inventory_details_invalid_input_never_sends(arguments: dict[str, object]) -> None:
-    from lingxingapi.warehourse.api import errors
+    from lingxingapi.warehouse.api import errors
 
     async def fail(*args: object, **kwargs: object) -> None:
         pytest.fail("invalid parameters must not reach transport")

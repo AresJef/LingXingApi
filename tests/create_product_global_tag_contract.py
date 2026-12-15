@@ -5,7 +5,7 @@ import json
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import UnknownRequestError
 from lingxingapi.product.route import CREATE_PRODUCT_GLOBAL_TAG
 from lingxingapi.product.schema import CreateProductGlobalTagResult
@@ -15,10 +15,6 @@ LABELS: tuple[str, ...] = ("create", "duplicate")
 SCENARIOS: dict[str, str] = {label: f"CreateProductGlobalTag[{label}]" for label in LABELS}
 DUPLICATE_MESSAGE: str = "系统中已存在此标签"
 _ROOT: frozenset[str] = frozenset(("code", "message", "request_id", "response_time", "data"))
-
-
-class _ResponseBoundary:
-    _code1_routes: tuple[str, ...] = ()
 
 
 def validate_create_product_global_tag_response(raw: object, *, scenario: str) -> CreateProductGlobalTagResult | None:
@@ -31,8 +27,9 @@ def validate_create_product_global_tag_response(raw: object, *, scenario: str) -
         if raw["code"] != 1 or raw["message"] != DUPLICATE_MESSAGE or raw["data"] is not None:
             raise ContractError("difference", ["重复标签响应业务码、原文或空结构不符"])
         try:
-            BaseAPI._handle_response_data(_ResponseBoundary(), CREATE_PRODUCT_GLOBAL_TAG,
-                                          json.dumps(raw, ensure_ascii=False).encode(), False)
+            parse_response_data(
+                CREATE_PRODUCT_GLOBAL_TAG, json.dumps(raw, ensure_ascii=False).encode(), False
+            )
         except UnknownRequestError as exc:
             if DUPLICATE_MESSAGE in str(exc) and "错误代码: 1" in str(exc):
                 return None

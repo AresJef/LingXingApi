@@ -327,7 +327,7 @@ def test_valuation_local_message_alias_matches_ledger_precedent(
     assert model.errors == [] and model.code == 1
 
 
-def test_valuation_message_alias_is_local_and_keeps_original_field_type_default() -> None:
+def test_valuation_message_alias_matches_shared_type_and_default() -> None:
     from lingxingapi.base.schema import ResponseV1TraceId
     from lingxingapi.finance import schema
 
@@ -337,8 +337,8 @@ def test_valuation_message_alias_is_local_and_keeps_original_field_type_default(
     assert field.metadata == base_field.metadata
     assert field.default == base_field.default == "success"
     assert field.validation_alias.choices == ["message", "msg"]
-    assert base_field.validation_alias is None
-    assert ResponseV1TraceId.model_validate({"msg": "wire message", "data": []}).message == "success"
+    assert base_field.validation_alias.choices == ["message", "msg"]
+    assert ResponseV1TraceId.model_validate({"msg": "wire message", "data": []}).message == "wire message"
 
 
 def test_valuation_complete_item_has_all_observed_business_fields() -> None:

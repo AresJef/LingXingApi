@@ -8,8 +8,8 @@ import pytest
 
 from lingxingapi import errors
 from lingxingapi.sales.schema import PromotionOnListingDetail
-from lingxingapi.warehourse import route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 
 def test_promotion_subtype_has_separate_type_and_description() -> None:

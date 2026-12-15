@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from lingxingapi.warehourse.schema import (
+from lingxingapi.warehouse.schema import (
     SellerInventoryBinItem,
     SellerInventoryItem,
     ThirdPartyInventory,

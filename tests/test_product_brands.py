@@ -198,7 +198,7 @@ def _write_fixture(label: str) -> tuple[dict[str, object], dict[str, object]]:
                                    "change-code", "omit-code", "restore"])
 def test_edit_brands_formal_replays_exact_sdk_request_and_response(label: str) -> None:
     import json
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from edit_product_brands_contract import validate_edit_product_brands_response
 
     sample, raw = _write_fixture(label)
@@ -207,7 +207,7 @@ def test_edit_brands_formal_replays_exact_sdk_request_and_response(label: str) -
     class Boundary:
         async def _request_with_sign(self, method: str, url: str, *, body: object) -> object:
             calls.append((method, url, body))
-            return BaseAPI._handle_response_data(self, url, json.dumps(raw).encode(), False)
+            return parse_response_data(url, json.dumps(raw).encode(), False)
 
     wire_keys = {"id": "brand_id", "title": "brand_name", "brand_code": "brand_code"}
     sdk_args = [row["title"] if set(row) == {"title"} else {wire_keys[k]: v for k, v in row.items()}

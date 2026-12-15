@@ -18,7 +18,7 @@ from edit_bundle_product_contract import (
     validate_edit_bundle_product_response,
 )
 from lingxingapi import errors
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.product.api import ProductAPI
 from lingxingapi.product.param import EditBundleProduct
 from lingxingapi.product.route import EDIT_BUNDLE_PRODUCT
@@ -33,7 +33,6 @@ _EXAMPLE: dict[str, object] = {
 
 
 class _Boundary:
-    _code1_routes: tuple[str, ...] = ()
 
     def __init__(self, raw: object) -> None:
         self.raw: bytes = json.dumps(raw, ensure_ascii=False).encode()
@@ -43,7 +42,7 @@ class _Boundary:
         self, method: str, url: str, *, body: Mapping[str, object]
     ) -> dict[str, object]:
         self.calls.append((method, url, body))
-        return BaseAPI._handle_response_data(self, url, self.raw, False)
+        return parse_response_data(url, self.raw, False)
 
 
 def _sample_records() -> list[dict[str, object]]:

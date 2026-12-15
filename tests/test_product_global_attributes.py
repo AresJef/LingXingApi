@@ -194,7 +194,7 @@ def _attr_write_fixture(label: str) -> tuple[dict[str, object], dict[str, object
 def test_edit_product_global_attribute_formal_sdk_replay(label: str, n: int | None) -> None:
     import json
     from edit_product_global_attribute_contract import validate_edit_product_global_attribute_response
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from lingxingapi.product.schema import EditProductGlobalAttributeResult, EditProductGlobalAttribute
 
     sample, raw = _attr_write_fixture(label)
@@ -203,7 +203,7 @@ def test_edit_product_global_attribute_formal_sdk_replay(label: str, n: int | No
     class Boundary:
         async def _request_with_sign(self, method: str, url: str, *, body: object) -> object:
             calls.append((method, url, body))
-            return BaseAPI._handle_response_data(self, url, json.dumps(raw, ensure_ascii=False).encode(), False)
+            return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     wire = sample["request"]
     previous = [{"attr_value": v["attr_value"], "attr_value_id": v["pai_id"]} if "pai_id" in v else v["attr_value"]

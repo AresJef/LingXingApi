@@ -7,7 +7,7 @@ from typing import NoReturn
 
 from pydantic import ValidationError
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import InternalServerError
 from lingxingapi.product.route import EDIT_AUXILIARY_MATERIAL
 from lingxingapi.product.schema import EditAuxiliaryMaterialResult
@@ -141,10 +141,6 @@ def validate_edit_auxiliary_material_request(raw: object, *, label: str) -> dict
     return args
 
 
-class _ResponseBoundary:
-    _code1_routes: tuple[str, ...] = ()
-
-
 def validate_edit_auxiliary_material_response(raw: object, *, scenario: str) -> EditAuxiliaryMaterialResult | None:
     """Verify the complete observed response and its real public SDK result or exception."""
     label = next((key for key, name in SCENARIOS.items() if name == scenario), None)
@@ -163,8 +159,9 @@ def validate_edit_auxiliary_material_response(raw: object, *, scenario: str) -> 
                 or re.fullmatch(re.escape(_DETAILS[label]) + r" \[请求码:[0-9A-F]{6}\]", detail) is None):
             _fail("真实 URL/税率拒绝的原始明细或结构不符")
         try:
-            BaseAPI._handle_response_data(_ResponseBoundary(), EDIT_AUXILIARY_MATERIAL,
-                                          json.dumps(raw, ensure_ascii=False).encode(), False)
+            parse_response_data(
+                EDIT_AUXILIARY_MATERIAL, json.dumps(raw, ensure_ascii=False).encode(), False
+            )
         except InternalServerError as exc:
             if detail in str(exc) and "错误代码: 500" in str(exc):
                 return None

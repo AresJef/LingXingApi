@@ -1,5 +1,7 @@
 """Replay Source.FbaOrders' formal sanitized response collection offline."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 import asyncio
 import ast
 from hashlib import sha256
@@ -27,8 +29,6 @@ CLEARED = ("buyer_name", "buyer_email", "buyer_phone_number", "recipient_name",
            "ship_phone_number", "ship_state", "ship_city", "ship_address_1", "ship_postal_code")
 
 class Replay:
-    _handle_response_data = SourceAPI._handle_response_data
-
     def __init__(self, wire: dict[str, object], data: bytes) -> None:
         self.wire = wire
         self.data = data
@@ -37,7 +37,7 @@ class Replay:
     async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> object:
         assert (method, url, body) == ("POST", route.FBA_ORDERS, self.wire)
         self.calls += 1
-        return self._handle_response_data(url, self.data, False)
+        return parse_response_data(url, self.data, False)
 
 def sample(entry: dict) -> dict:
     name = f"source_fba_orders-{entry['label']}.json"

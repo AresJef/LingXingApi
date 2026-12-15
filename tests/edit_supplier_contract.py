@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import NoReturn
 
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.errors import InternalServerError
 from lingxingapi.purchase.route import EDIT_SUPPLIER
 from lingxingapi.purchase.schema import EditSupplierResult
@@ -40,7 +40,7 @@ def verify_edit_supplier_response(raw: object, *, scenario: str | None) -> EditS
                 or not detail.startswith(REJECTIONS[label])):
             _fail("与领星已证实的业务拒绝不符")
         try:
-            BaseAPI._handle_response_data(None, EDIT_SUPPLIER, json.dumps(raw).encode(), False)
+            parse_response_data(EDIT_SUPPLIER, json.dumps(raw).encode(), False)
         except InternalServerError as exc:
             if detail not in str(exc):
                 _fail("SDK 未保留业务错误说明")

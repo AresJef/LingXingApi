@@ -1,6 +1,8 @@
 """Offline SDK request and response contract coverage for the bundle product list."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 from support.collections import checked_request_bindings
 from support.collections.bundle_products import public_evidence
@@ -116,7 +118,7 @@ def test_bundle_products_contract_rejects_unregistered_or_missing_keys(level: st
 def test_bundle_products_business_500_remains_vendor_error() -> None:
     response = b'{"code":500,"message":"length limit","error_details":[],"data":[],"total":0}'
     with pytest.raises(errors.InternalServerError):
-        ProductAPI._handle_response_data(SignedStub(), ROUTE, response, False)
+        parse_response_data(ROUTE, response, False)
 
 
 def test_bundle_products_doc_example_matches_masked_fixture() -> None:
@@ -151,7 +153,6 @@ def test_bundle_products_doc_example_matches_masked_fixture() -> None:
     assert all(field.examples == [record[name]] for name, field in BundleProduct.model_fields.items())
     assert all(field.examples == [child[name]] for name, field in BundleProductItem.model_fields.items())
     assert BundleProducts.model_fields["data"].examples == [[record]]
-
 
 
 def test_bundle_products_formal_fixtures() -> None:

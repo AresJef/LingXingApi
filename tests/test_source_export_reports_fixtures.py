@@ -1,5 +1,7 @@
 """Run the three export-report SDK methods on four approved captures without network access."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -29,8 +31,6 @@ INNER_KEYS = {
 
 
 class Replay:
-    _handle_response_data = SourceAPI._handle_response_data
-
     def __init__(self, name: str, expected: dict[str, object], raw: dict[str, Any]) -> None:
         self.target = ROUTES[name]
         self.expected = expected
@@ -40,7 +40,7 @@ class Replay:
     async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", self.target, self.expected)
         self.calls += 1
-        return self._handle_response_data(url, self.raw, False)
+        return parse_response_data(url, self.raw, False)
 
 
 def replay(entry: dict[str, Any], arguments: dict[str, object] | None = None) -> dict[str, Any]:

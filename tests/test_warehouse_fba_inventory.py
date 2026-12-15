@@ -1,6 +1,8 @@
 """Replay the masked Warehouse FBA inventory v1 sample without network access."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -10,8 +12,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from documentation_contract import documentation_example, validate_output_structure
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/fba_inventory"
 
@@ -47,9 +49,7 @@ def test_fba_inventory_first_page_and_documentation() -> None:
         assert (method, url, body) == ("POST", route.FBA_INVENTORY, entry["request"])
         assert body == {"sid": str(entry["arguments"]["sids"]), "offset": 0, "length": 4}
         requests.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(
         WarehouseAPI.FbaInventory(SimpleNamespace(_request_with_sign=capture), **entry["arguments"])
@@ -110,9 +110,7 @@ def test_fba_inventory_replays_real_europe_shared_entries() -> None:
         assert (method, url, body) == ("POST", route.FBA_INVENTORY, entry["request"])
         assert body == {"sid": str(entry["arguments"]["sids"]), "offset": 0, "length": 15}
         requests.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(raw, ensure_ascii=False).encode(), False
-        )
+        return parse_response_data(url, json.dumps(raw, ensure_ascii=False).encode(), False)
 
     model = asyncio.run(
         WarehouseAPI.FbaInventory(SimpleNamespace(_request_with_sign=capture), **entry["arguments"])

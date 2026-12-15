@@ -106,11 +106,9 @@ def test_edit_product_unchanged_error_dispatch(raw: dict[str, object], expected_
     import json
 
     from lingxingapi import errors
-    from lingxingapi.base.api import BaseAPI
+    from lingxingapi.base.api import parse_response_data
     from lingxingapi.product.route import EDIT_PRODUCT
 
-    class Boundary:
-        _code1_routes: tuple[str, ...] = ()
 
     with pytest.raises(getattr(errors, expected_error)):
-        BaseAPI._handle_response_data(Boundary(), EDIT_PRODUCT, json.dumps(raw, ensure_ascii=False).encode(), False)
+        parse_response_data(EDIT_PRODUCT, json.dumps(raw, ensure_ascii=False).encode(), False)

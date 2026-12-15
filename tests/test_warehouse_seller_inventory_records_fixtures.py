@@ -1,6 +1,8 @@
 """Replay approved masked batch ledger scenarios through the SDK, offline."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -14,8 +16,8 @@ import pytest
 from pydantic import ValidationError
 
 from documentation_contract import documentation_example, validate_documentation
-from lingxingapi.warehourse import route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/seller_inventory_records"
 MANIFEST = json.loads((FIXTURES / "seller_inventory_records-manifest.json").read_bytes())
@@ -64,8 +66,7 @@ def _replay(label: str) -> schema.SellerInventoryRecords:
     async def transport(method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.SELLER_INVENTORY_RECORDS, spec["request"])
         calls.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(_response(label), ensure_ascii=False).encode(), False,
+        return parse_response_data(url, json.dumps(_response(label), ensure_ascii=False).encode(), False,
         )
 
     result = asyncio.run(WarehouseAPI.SellerInventoryRecords(

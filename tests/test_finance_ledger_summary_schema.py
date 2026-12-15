@@ -213,13 +213,13 @@ def test_local_message_priority_null_missing_blank_and_serialization(
     assert model.errors == [] and model.code == 1 and isinstance(raw["data"], dict)
 
 
-def test_empty_page_and_shared_base_are_unchanged() -> None:
+def test_empty_page_and_shared_message_alias() -> None:
     raw = response(msg="wire message", data={"total": 9, "records": []})
     model = schema.LedgerSummary.model_validate(deepcopy(raw))
     base = ResponseV1TraceId.model_validate({"msg": "wire message", "data": []})
     assert model.message == "wire message" and model.data == []
     assert model.response_count == 0 and model.total_count == 9
-    assert base.message == "success" and ResponseV1TraceId.model_fields["message"].validation_alias is None
+    assert base.message == "wire message" and ResponseV1TraceId.model_fields["message"].validation_alias.choices == ["message", "msg"]
 
 
 def test_public_method_preserves_complete_request_and_uses_new_response() -> None:

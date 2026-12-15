@@ -1,5 +1,7 @@
 """Offline public SDK and redacted fixture acceptance for ProductCodes."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 from support.collections import checked_request_bindings
 from support.collections.product_codes import public_evidence
@@ -89,7 +91,7 @@ def test_product_codes_unexpected_keyword_does_not_send() -> None:
 def test_product_codes_vendor_invalid_length_remains_an_error() -> None:
     body = b'{"code":1003,"msg":"length","data":null,"request_id":"example"}'
     with pytest.raises(errors.UnknownRequestError):
-        ProductAPI._handle_response_data(SignedStub(), _ROUTE, body, False)
+        parse_response_data(_ROUTE, body, False)
 
 
 @pytest.mark.parametrize(("additional", "expected"), [

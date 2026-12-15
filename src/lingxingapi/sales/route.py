@@ -1,76 +1,78 @@
-# -*- coding: utf-8 -*-
+from __future__ import annotations
+
+from lingxingapi.base.route import Route
 
 # fmt: off
 # 销售 - Listing ----------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Sale/Listing/
-LISTINGS: str = "/erp/sc/data/mws/listing"
+LISTINGS: Route = Route("/erp/sc/data/mws/listing", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/UpdatePrincipal/
-EDIT_LISTING_OPERATORS: str = "/listing/listing/open/api/asin/updatePrincipal"
+EDIT_LISTING_OPERATORS: Route = Route("/listing/listing/open/api/asin/updatePrincipal", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/pricingSubmit/
-EDIT_LISTING_PRICES: str = "/erp/sc/listing/ProductPricing/pricingSubmit"
+EDIT_LISTING_PRICES: Route = Route("/erp/sc/listing/ProductPricing/pricingSubmit", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/Productlink/
-PAIR_LISTING_PRODUCTS: str = "/erp/sc/storage/product/link"
+PAIR_LISTING_PRODUCTS: Route = Route("/erp/sc/storage/product/link", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/UnlinkListing/
-UNPAIR_LISTING_PRODUCTS: str = "/basicOpen/listingManage/unLinkListingPairs"
+UNPAIR_LISTING_PRODUCTS: Route = Route("/basicOpen/listingManage/unLinkListingPairs", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/globalTagPageList/
-LISTING_GLOBAL_TAGS: str = "/basicOpen/globalTag/listing/page/list"
+LISTING_GLOBAL_TAGS: Route = Route("/basicOpen/globalTag/listing/page/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/globalTagAddTag/
-CREATE_LISTING_GLOBAL_TAG: str = "/basicOpen/globalTag/listing/addTag"
+CREATE_LISTING_GLOBAL_TAG: Route = Route("/basicOpen/globalTag/listing/addTag", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/globalTagRemoveTag/
-REMOVE_LISTING_GLOBAL_TAG: str = "/basicOpen/globalTag/listing/removeTag"
+REMOVE_LISTING_GLOBAL_TAG: Route = Route("/basicOpen/globalTag/listing/removeTag", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/queryListingRelationTagList/
-LISTING_TAGS: str = "/basicOpen/listingManage/queryListingRelationTagList"
+LISTING_TAGS: Route = Route("/basicOpen/listingManage/queryListingRelationTagList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/AddGoodsTag/
-SET_LISTING_TAG: str = "/basicOpen/listingManage/bindListingAndTag"
+SET_LISTING_TAG: Route = Route("/basicOpen/listingManage/bindListingAndTag", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/DeleteGoodsTag/
-UNSET_LISTING_TAG: str = "/basicOpen/listingManage/removeListingAndTag"
+UNSET_LISTING_TAG: Route = Route("/basicOpen/listingManage/removeListingAndTag", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/GetPrices/
-LISTING_FBA_FEES: str = "/listing/listing/open/api/listing/getPrices"
+LISTING_FBA_FEES: Route = Route("/listing/listing/open/api/listing/getPrices", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/UpdateFbmInventory/
-EDIT_LISTING_FBMS: str = "/basicOpen/FbmManagement/modifyFbmInventory"
+EDIT_LISTING_FBMS: Route = Route("/basicOpen/FbmManagement/modifyFbmInventory", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/listingOperateLogPageList/
-LISTING_OPERATION_LOGS: str = "/basicOpen/listingManage/listingOperateLog/pageList"
+LISTING_OPERATION_LOGS: Route = Route("/basicOpen/listingManage/listingOperateLog/pageList", readonly=True)
 
 # 销售 - 刊登管理 ----------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Sale/PublishManageCategoryRoot/
-AMAZON_ROOT_CATEGORIES: str = "/basicOpen/openapi/publish/manage/categoryRoot"
+AMAZON_ROOT_CATEGORIES: Route = Route("/basicOpen/openapi/publish/manage/categoryRoot", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/PublishManageCategoryChildren/
-AMAZON_CHILD_CATEGORIES: str = "/basicOpen/openapi/publish/manage/categoryChildren"
+AMAZON_CHILD_CATEGORIES: Route = Route("/basicOpen/openapi/publish/manage/categoryChildren", readonly=True)
 
 # 销售 - 平台订单 ----------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Sale/Orderlists/
-ORDERS: str = "/erp/sc/data/mws/orders"
+ORDERS: Route = Route("/erp/sc/data/mws/orders", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/OrderDetail/
-ORDER_DETAILS: str = "/erp/sc/data/mws/orderDetail"
+ORDER_DETAILS: Route = Route("/erp/sc/data/mws/orderDetail", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/ScOrderSetRemark/
-EDIT_ORDER_NOTE: str = "/basicOpen/platformOrder/scOrder/setRemark"
+EDIT_ORDER_NOTE: Route = Route("/basicOpen/platformOrder/scOrder/setRemark", readonly=False)
 # https://apidoc.lingxing.com/new/api-docs/Sale/afterSaleList/
-AFTER_SALES_ORDERS: str = "/erp/sc/routing/amzod/order/afterSaleList"
+AFTER_SALES_ORDERS: Route = Route("/erp/sc/routing/amzod/order/afterSaleList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/MCFOrderList/
-MCF_ORDERS: str = "/order/amzod/api/orderList"
+MCF_ORDERS: Route = Route("/order/amzod/api/orderList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/ProductInformation/
-MCF_ORDER_DETAILS: str = "/order/amzod/api/orderDetails/productInformation"
+MCF_ORDER_DETAILS: Route = Route("/order/amzod/api/orderDetails/productInformation", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/LogisticsInformation/
-MCF_ORDER_LOGISTICS: str = "/order/amzod/api/orderDetails/logisticsInformation"
+MCF_ORDER_LOGISTICS: Route = Route("/order/amzod/api/orderDetails/logisticsInformation", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/ReturnInfomation/
-MCF_AFTER_SALES_ORDERS: str = "/order/amzod/api/orderDetails/returnInformation"
+MCF_AFTER_SALES_ORDERS: Route = Route("/order/amzod/api/orderDetails/returnInformation", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/MutilChannelTransactionDetail/
-MCF_ORDER_TRANSACTION: str = "/basicOpen/openapi/salesOrder/multi-channel/list/transaction"
+MCF_ORDER_TRANSACTION: Route = Route("/basicOpen/openapi/salesOrder/multi-channel/list/transaction", readonly=True)
 
 # 销售 - 自发货管理 --------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Sale/FBMOrderList/
-FBM_ORDERS: str = "/erp/sc/routing/order/Order/getOrderList"
+FBM_ORDERS: Route = Route("/erp/sc/routing/order/Order/getOrderList", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/FBMOrderDetail/
-FBM_ORDER_DETAIL: str = "/erp/sc/routing/order/Order/getOrderDetail"
+FBM_ORDER_DETAIL: Route = Route("/erp/sc/routing/order/Order/getOrderDetail", readonly=True)
 
 # 销售 - 促销管理 ----------------------------------------------------------------------------------------------------------------
 # https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesCouponList/
-PROMOTION_COUPONS: str = "/basicOpen/promotionalActivities/coupon/list"
+PROMOTION_COUPONS: Route = Route("/basicOpen/promotionalActivities/coupon/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesSecKillList/
-PROMOTION_DEALS: str = "/basicOpen/promotionalActivities/secKill/list"
+PROMOTION_DEALS: Route = Route("/basicOpen/promotionalActivities/secKill/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesManageList/
-PROMOTION_ACTIVITIES: str = "/basicOpen/promotionalActivities/manage/list"
+PROMOTION_ACTIVITIES: Route = Route("/basicOpen/promotionalActivities/manage/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/promotionalActivitiesVipDiscountList/
-PROMOTION_DISCOUNTS: str = "/basicOpen/promotionalActivities/vipDiscount/list"
+PROMOTION_DISCOUNTS: Route = Route("/basicOpen/promotionalActivities/vipDiscount/list", readonly=True)
 # https://apidoc.lingxing.com/new/api-docs/Sale/promotionListingList/
-PROMOTION_ON_LISTINGS: str = "/basicOpen/promotion/listingList"
+PROMOTION_ON_LISTINGS: Route = Route("/basicOpen/promotion/listingList", readonly=True)

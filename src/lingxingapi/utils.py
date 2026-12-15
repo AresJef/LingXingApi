@@ -1,9 +1,8 @@
-# -*- coding: utf-8 -*-c
+# -*- coding: utf-8 -*-
 from __future__ import annotations
 
-import asyncio
+from Crypto.Util.Padding import pad
 import datetime
-from typing import Any
 from decimal import Decimal
 from time import time as _unix_time
 from hashlib import md5 as _hashlib_md5
@@ -37,31 +36,6 @@ def md5_encrypt(text: str) -> str:
         '900150983CD24FB0D6963F7D28E17F72'
     """
     return _hashlib_md5(text.encode("utf-8")).hexdigest().upper()
-
-
-def pkc5_pad(text: str) -> bytes:
-    """按字符串字符数填充到 16 的倍数，再编码为 UTF-8 字节串。
-
-    填充长度按 len(text) 而非 UTF-8 字节长度计算；非 ASCII 输出不保证
-    字节数为 16 的倍数。签名流程传入 ASCII MD5 摘要，整块输入仍补一整块。
-
-    Args:
-        text: 要填充的字符串。
-
-    Returns:
-        bytes: 添加填充字符后编码为 UTF-8 的结果。
-
-    Raises:
-        UnicodeEncodeError: text 无法编码为 UTF-8。
-
-    Examples:
-        >>> pkc5_pad("").hex()
-        '10101010101010101010101010101010'
-    """
-    length: int = len(text)
-    padding_len: int = BLOCK_SIZE - length % BLOCK_SIZE
-    text += padding_len * chr(padding_len)
-    return text.encode("utf-8")
 
 
 def generate_sign(params: dict[str, object], app_cipher: EcbMode) -> str:
@@ -102,61 +76,14 @@ def generate_sign(params: dict[str, object], app_cipher: EcbMode) -> str:
     # 4: 使用 hashlib.md5 计算字符串的 MD5 值, 并转换为大写十六进制字符串
     md5hex: str = md5_encrypt(canonical)
 
-    # 5: AES-ECB加密, 使用 PKCS#5 填充
-    encrypt: bytes = app_cipher.encrypt(pkc5_pad(md5hex))
+    # 5: AES-ECB加密, 使用 PKCS#7 填充
+    encrypt: bytes = app_cipher.encrypt(pad(md5hex.encode("utf-8"), AES.block_size))
 
     # 6: 使用 base64 编码, 并进行 URL 安全的编码
     return _urllib_quote(_b64encode(encrypt).decode("utf-8"), safe="")
 
 
-# Network --------------------------------------------------------------------------------------------------------------
-async def check_internet_tcp(
-    host: str = "119.29.29.29",
-    port: int = 53,
-    timeout: float = 3.0,
-) -> bool:
-    """尝试建立 TCP 连接，判断指定端点是否可达。
-
-    timeout 只限制连接阶段；成功后关闭 writer 并等待关闭，该等待没有超时。
-    wait_closed() 的普通异常被忽略，close() 的异常与任务取消原样传播。
-    端点 TCP 可达不保证 DNS 查询或 HTTP 请求成功。
-
-    Args:
-        host: 目标主机或 IP，默认 119.29.29.29。
-        port: 目标 TCP 端口，默认 53。
-        timeout: 连接阶段的超时秒数，默认 3.0。
-
-    Returns:
-        bool: 连接成功返回 True；连接 OSError 或超时返回 False。
-
-    Raises:
-        asyncio.CancelledError: 连接或关闭等待期间任务被取消。
-        Exception: writer.close() 抛出的异常，或其他未捕获错误。
-
-    Examples:
-        使用模拟连接演示，避免访问外部端点。
-        >>> from unittest.mock import AsyncMock, Mock, patch
-        >>> writer = Mock(wait_closed=AsyncMock())
-        >>> with patch("asyncio.open_connection", AsyncMock(return_value=(None, writer))):
-        ...     asyncio.run(check_internet_tcp())
-        True
-    """
-    try:
-        _, writer = await asyncio.wait_for(
-            asyncio.open_connection(host, port), timeout=timeout
-        )
-    except (OSError, asyncio.TimeoutError):
-        return False
-    else:
-        writer.close()
-        try:
-            await writer.wait_closed()
-        except Exception:
-            pass
-        return True
-
-
-# Date & Time ----------------------------------------------------------------------------------------------------------
+# Time --------------------------------------------------------------------------------------------------------------
 def now_ts() -> int:
     """取得墙上时钟的 Unix 时间戳，按 int 截断到秒。
 
@@ -452,169 +379,23 @@ def validate_array_of_unsigned_int(
     return [validate_unsigned_int(i, param_name, is_item=True) for i in array]
 
 
-def validate_float(param: Any, param_name: str, *, is_item: bool = False) -> float:
-    """返回已有 float，或尝试用 float() 转换原始值。
+def parse_datetime(dt: object, param_name: str = "date") -> Pydt:
+    """解析日期参数。
 
     Args:
-        param: 可交给 float() 的原始值，包括字符串、整数和转换钩子对象。
-        param_name: 用于构建错误信息的参数名称。
-        is_item: 为 True 时使用数组元素的错误描述；默认 False，不改变有效结果。
+        dt: 日期输入。
+        param_name: 参数名。
 
     Returns:
-        float: 已有 float 的原值或转换结果；允许 NaN、正负无穷及负零。
-
-    Raises:
-        ValueError: float() 转换抛出 Exception，原异常显式保留为 cause。
+        Pydt: 解析后的日期。
 
     Examples:
-        >>> validate_float("1.25", "value")
-        1.25
-        >>> validate_float(None, "value", is_item=True)
-        Traceback (most recent call last):
-            ...
-        ValueError: value 参数中的元素必须是 float 类型, 而非 <class 'NoneType'>.
+        >>> parse_datetime("2026-09").strftime("%Y-%m-%d")
+        '2026-09-01'
     """
-    if not isinstance(param, float):
-        try:
-            param = float(param)
-        except Exception as err:
-            if is_item:
-                err_msg = "%s 参数中的元素必须是 float 类型, 而非 %s."
-            else:
-                err_msg = "%s 参数必须是 float 类型, 而非 %s."
-            raise ValueError(err_msg % (param_name, type(param))) from err
-    return param
-
-
-def validate_array_of_float(
-    array: object,
-    param_name: str,
-) -> list[float]:
-    """将 float 或非空 list/tuple 转换为浮点数列表。
-
-    Args:
-        array: 标量必须是 float；list/tuple 的元素可逐项经 float() 转换。
-            单独的整数或数字字符串不被接受。
-        param_name: 用于构建错误信息的参数名称。
-
-    Returns:
-        list[float]: 新列表，保留顺序和重复项，允许非有限数，不修改输入。
-
-    Raises:
-        ValueError: 输入类型不符、容器为空，或某个元素转换失败。
-            转换异常显式保留为 cause，按输入顺序在首个错误处停止。
-
-    Examples:
-        >>> validate_array_of_float([1, "1.25"], "value")
-        [1.0, 1.25]
-    """
-    if not isinstance(array, (list, tuple)):
-        if not isinstance(array, float):
-            raise ValueError(
-                "%s 参数必须是列表或元组类型, 而非 %s." % (param_name, type(array))
-            )
-        array = [array]
-    elif not array:
-        raise ValueError("%s 参数不能为空." % param_name)
-
-    return [validate_float(i, param_name, is_item=True) for i in array]
-
-
-def validate_unsigned_float(
-    param: Any,
-    param_name: str,
-    *,
-    is_item: bool = False,
-) -> float:
-    """用 float() 转换原始值，并按 < 0 比较拒绝负值。
-
-    判断针对转换后的 float；零、负零和转换为 0.0 的 False 均可通过。
-    NaN 和正无穷按比较规则通过，负无穷被拒绝。
-
-    Args:
-        param: 可交给 float() 的原始值，包括数字字符串、bool 和转换钩子对象。
-        param_name: 用于构建错误信息的参数名称。
-        is_item: 为 True 时使用数组元素的错误描述；默认 False，不改变有效结果。
-
-    Returns:
-        float: 已有 float 的原值或转换结果，保留负零；允许 NaN 和正无穷。
-
-    Raises:
-        ValueError: float() 转换抛出 Exception，或转换后的值小于零。
-            转换异常显式保留为 cause，回溯显示原异常及本层 ValueError；
-            负值错误包含转换后的失败值。
-
-    Examples:
-        >>> validate_unsigned_float(True, "value")
-        1.0
-        >>> [validate_unsigned_float(v, "value") for v in ("0", -0.0, False)]
-        [0.0, -0.0, 0.0]
-        >>> validate_unsigned_float(-1, "value")
-        Traceback (most recent call last):
-            ...
-        ValueError: value 参数必须为非负浮点数, 而非 -1.0.
-        >>> validate_unsigned_float(None, "value", is_item=True)
-        Traceback (most recent call last):
-            ...
-        ValueError: value 参数中的元素必须是 float 类型, 而非 <class 'NoneType'>.
-    """
-    if not isinstance(param, float):
-        try:
-            param = float(param)
-        except Exception as err:
-            if is_item:
-                err_msg = "%s 参数中的元素必须是 float 类型, 而非 %s."
-            else:
-                err_msg = "%s 参数必须是 float 类型, 而非 %s."
-            raise ValueError(err_msg % (param_name, type(param))) from err
-    if param < 0:
-        if is_item:
-            err_msg = "%s 参数中的元素必须为非负浮点数, 而非 %s."
-        else:
-            err_msg = "%s 参数必须为非负浮点数, 而非 %s."
-        raise ValueError(err_msg % (param_name, param))
-    return param
-
-
-def validate_array_of_unsigned_float(
-    array: object,
-    param_name: str,
-) -> list[float]:
-    """逐项转换浮点数并拒绝负数元素，允许零和负零。
-
-    Args:
-        array: 标量必须是 float；非空 list/tuple 的元素可经 float() 转换。
-            容器内允许零、负零和 False（转换为 0.0）；NaN、正无穷按比较规则通过。
-        param_name: 用于构建错误信息的参数名称。
-
-    Returns:
-        list[float]: 新列表，保留顺序和重复项，不修改输入。
-
-    Raises:
-        ValueError: 输入类型不符、容器为空、元素转换失败或小于零。
-            按输入顺序在首个错误处停止，负数错误包含转换后的失败值。
-            转换异常显式保留为 cause，回溯显示原异常及本层 ValueError。
-
-    Examples:
-        >>> validate_array_of_unsigned_float([1, "1.25"], "value")
-        [1.0, 1.25]
-        >>> validate_array_of_unsigned_float([0, -0.0, False], "value")
-        [0.0, -0.0, 0.0]
-        >>> validate_array_of_unsigned_float([1, -1], "value")
-        Traceback (most recent call last):
-            ...
-        ValueError: value 参数中的元素必须为非负浮点数, 而非 -1.0.
-    """
-    if not isinstance(array, (list, tuple)):
-        if not isinstance(array, float):
-            raise ValueError(
-                "%s 参数必须是列表或元组类型, 而非 %s." % (param_name, type(array))
-            )
-        array = [array]
-    elif not array:
-        raise ValueError("%s 参数不能为空." % param_name)
-
-    return [validate_unsigned_float(i, param_name, is_item=True) for i in array]
+    if isinstance(dt, bool):
+        raise ValueError(f"{param_name} 不接受布尔值")
+    return validate_datetime(dt, False, param_name)
 
 
 def validate_datetime(

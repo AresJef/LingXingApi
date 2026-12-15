@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import datetime
 from typing import Annotated, TypeAlias, TypeVar
-from pydantic import BeforeValidator, Field
+from pydantic import BeforeValidator, Field, StringConstraints, TypeAdapter
+from lingxingapi.utils import parse_datetime
 from pydantic import NonNegativeInt, NonNegativeFloat
-
 
 # Custom Field -----------------------------------------------------------------------------------------------------------------
 NonEmptyStr = Annotated[str, Field(min_length=1)]  # 非空字符串
@@ -37,7 +37,9 @@ def _list_or_none_to_empty(value: object) -> object:
     return [] if value is None else value
 
 
-ListOrNone2Empty: TypeAlias = Annotated[list[_T], BeforeValidator(_list_or_none_to_empty)]
+ListOrNone2Empty: TypeAlias = Annotated[
+    list[_T], BeforeValidator(_list_or_none_to_empty)
+]
 
 
 def _response_message(value: object) -> object:
@@ -45,10 +47,7 @@ def _response_message(value: object) -> object:
 
 
 def default_response_time() -> str:
-    now = datetime.datetime.now()
-    return "%04d-%02d-%02d %02d:%02d:%02d" % (
-        now.year, now.month, now.day, now.hour, now.minute, now.second
-    )
+    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def _response_time(value: object) -> object:
@@ -57,3 +56,67 @@ def _response_time(value: object) -> object:
 
 ResponseMessage: TypeAlias = Annotated[str, BeforeValidator(_response_message)]
 ResponseTime: TypeAlias = Annotated[str, BeforeValidator(_response_time)]
+
+
+NonNegativeIntList: TypeAlias = list[Annotated[int, Field(strict=True, ge=0)]]
+IntList: TypeAlias = list[Annotated[int, Field(strict=True)]]
+NonEmptyStrList: TypeAlias = list[
+    Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1)]
+]
+RawStrList: TypeAlias = list[
+    Annotated[str, StringConstraints(strip_whitespace=False, strict=True)]
+]
+
+_int_list = TypeAdapter(NonNegativeIntList)
+_str_list = TypeAdapter(NonEmptyStrList)
+
+
+def _csv_ints(value: object) -> str:
+    return ",".join(map(str, _int_list.validate_python(value)))
+
+
+def _csv_strings(value: object) -> str:
+    return ",".join(_str_list.validate_python(value))
+
+
+def _date(value: object) -> str:
+    return parse_datetime(value).strftime("%Y-%m-%d")
+
+
+def _month(value: object) -> str:
+    return parse_datetime(value).strftime("%Y-%m")
+
+
+def _datetime(value: object) -> str:
+    return parse_datetime(value).strftime("%Y-%m-%d %H:%M:%S")
+
+
+CsvNonNegativeInts: TypeAlias = Annotated[str, BeforeValidator(_csv_ints)]
+CsvNonEmptyStrs: TypeAlias = Annotated[str, BeforeValidator(_csv_strings)]
+DateStr: TypeAlias = Annotated[str, BeforeValidator(_date)]
+MonthStr: TypeAlias = Annotated[str, BeforeValidator(_month)]
+DateTimeStr: TypeAlias = Annotated[str, BeforeValidator(_datetime)]
+
+__all__ = [
+    "NonNegativeInt",
+    "NonNegativeFloat",
+    "NonEmptyStr",
+    "CountryCode",
+    "CurrencyCode",
+    "IntOrNone2Zero",
+    "FloatOrNone2Zero",
+    "StrOrNone2Blank",
+    "ListOrNone2Empty",
+    "ResponseMessage",
+    "ResponseTime",
+    "default_response_time",
+    "NonNegativeIntList",
+    "IntList",
+    "CsvNonNegativeInts",
+    "NonEmptyStrList",
+    "CsvNonEmptyStrs",
+    "RawStrList",
+    "DateStr",
+    "MonthStr",
+    "DateTimeStr",
+]

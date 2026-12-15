@@ -1,5 +1,7 @@
 """Offline synthetic checks; no values here are real address observations."""
 from __future__ import annotations
+from Crypto.Cipher import AES
+
 
 from collections.abc import AsyncIterator
 import asyncio
@@ -115,7 +117,7 @@ def test_actual_signed_method_route_body_synthetic(monkeypatch: pytest.MonkeyPat
             assert kwargs["params"] == {
                 "app_key": public["app_key"],
                 "timestamp": public["timestamp"],
-                "sign": utils.generate_sign({**public, **body}, client._app_cipher),
+                "sign": utils.generate_sign({**public, **body}, AES.new(b"0" * 16, AES.MODE_ECB)),
             }
             assert "access_token" not in kwargs["params"]
             assert [

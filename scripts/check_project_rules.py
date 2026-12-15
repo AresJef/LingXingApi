@@ -50,10 +50,6 @@ GATES = {
 }
 
 
-def module_path(module: str) -> str:
-    return "warehourse" if module == "warehouse" else module
-
-
 def fixture_inventory(
     root: Path, issues: list[str]
 ) -> tuple[set[str], dict[str, object]]:
@@ -144,7 +140,7 @@ def fixture_inventory(
     for endpoint in sorted(declared):
         module, _, name = endpoint.partition(".")
         if module in MODULES and name and not name.startswith("_"):
-            api = importlib.import_module(f"lingxingapi.{module_path(module)}.api")
+            api = importlib.import_module(f"lingxingapi.{module}.api")
             owner = getattr(api, MODULES[module], None)
             if owner and callable(vars(owner).get(name)):
                 continue
@@ -177,7 +173,7 @@ def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type
     methods: dict[str, Callable[..., object]] = {}
     models: set[type[BaseModel]] = set()
     business_prefixes = tuple(
-        f"lingxingapi.{module_path(module)}." for module in MODULES
+        f"lingxingapi.{module}." for module in MODULES
     )
 
     def visit(annotation: object) -> None:
@@ -211,7 +207,7 @@ def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type
     for endpoint in sorted(endpoints):
         module, name = endpoint.split(".")
         # Published fixture endpoints use the SDK accessor, not the legacy module spelling.
-        package = module_path(module)
+        package = module
         api = importlib.import_module(f"lingxingapi.{package}.api")
         method = getattr(getattr(api, MODULES[module]), name)
         methods[endpoint] = method
@@ -363,7 +359,7 @@ def scan_project(
         return incomplete()
     paths = sorted((root / "src/lingxingapi").glob("*/api.py"))
     actual = {p.parent.name for p in paths if p.parent.name != "base"}
-    expected = {module_path(module) for module in MODULES}
+    expected = {module for module in MODULES}
     if actual != expected:
         issues.append(
             f"MODULE_SCOPE: missing={sorted(expected - actual)} extra={sorted(actual - expected)}"

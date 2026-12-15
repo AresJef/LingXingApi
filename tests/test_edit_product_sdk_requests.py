@@ -8,7 +8,7 @@ from collections.abc import Mapping
 import pytest
 
 from lingxingapi import errors
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import parse_response_data
 from lingxingapi.product.api import ProductAPI
 from lingxingapi.product.route import EDIT_PRODUCT
 from lingxingapi.product.schema import EditProductResult
@@ -27,7 +27,6 @@ _SUCCESS: dict[str, object] = {
 
 
 class _Boundary:
-    _code1_routes: tuple[str, ...] = ()
 
     def __init__(self) -> None:
         self.calls: list[tuple[str, str, Mapping[str, object]]] = []
@@ -37,7 +36,7 @@ class _Boundary:
         self, method: str, url: str, *, body: Mapping[str, object],
     ) -> dict[str, object]:
         self.calls.append((method, url, body))
-        return BaseAPI._handle_response_data(self, url, self.raw, False)
+        return parse_response_data(url, self.raw, False)
 
 
 def _call(boundary: _Boundary, **kwargs: object) -> EditProductResult:

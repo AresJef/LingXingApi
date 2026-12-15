@@ -1,5 +1,7 @@
 """Replay approved Source.FbmReturnOrders fixtures through the public SDK offline."""
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -33,8 +35,6 @@ order_date return_date return_delivery_date sync_time_ts
 
 
 class Replay:
-    _handle_response_data = SourceAPI._handle_response_data
-
     def __init__(self, expected: dict[str, object], raw: dict[str, Any]) -> None:
         self.expected = expected
         self.content = json.dumps(raw, ensure_ascii=False, allow_nan=False).encode()
@@ -43,7 +43,7 @@ class Replay:
     async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> object:
         assert (method, url, body) == ("POST", route.FBM_RETURN_ORDERS, self.expected)
         self.calls += 1
-        return self._handle_response_data(url, self.content, False)
+        return parse_response_data(url, self.content, False)
 
 
 def read_fixture(entry: dict[str, Any]) -> dict[str, Any]:

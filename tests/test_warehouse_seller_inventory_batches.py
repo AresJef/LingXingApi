@@ -1,6 +1,8 @@
 """Replays paired, anonymized SellerInventoryBatches responses without network calls."""
 
 from __future__ import annotations
+from lingxingapi.base.api import parse_response_data
+
 
 import ast
 import asyncio
@@ -15,8 +17,8 @@ from pydantic import ValidationError
 
 from documentation_contract import documentation_example, validate_public_example
 from lingxingapi import errors
-from lingxingapi.warehourse import param, route, schema
-from lingxingapi.warehourse.api import WarehouseAPI
+from lingxingapi.warehouse import param, route, schema
+from lingxingapi.warehouse.api import WarehouseAPI
 
 FIXTURES = Path(__file__).parent / "fixtures/warehouse/seller_inventory_batches"
 SAMPLES = {
@@ -69,8 +71,7 @@ def replay(label: str) -> schema.SellerInventoryBatches:
     async def transport(method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
         assert (method, url, body) == ("POST", route.SELLER_INVENTORY_BATCHES, spec["request"])
         calls.append(body)
-        return WarehouseAPI._handle_response_data(
-            SimpleNamespace(), url, json.dumps(read_response(label), ensure_ascii=False).encode(), False,
+        return parse_response_data(url, json.dumps(read_response(label), ensure_ascii=False).encode(), False,
         )
 
     result = asyncio.run(WarehouseAPI.SellerInventoryBatches(

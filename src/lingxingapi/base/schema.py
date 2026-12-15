@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from typing import Any
-from typing_extensions import Self
-from pydantic import BaseModel, Field, model_validator
+from typing import ClassVar, Self
+from pydantic import AliasChoices, BaseModel, Field, model_validator
 from lingxingapi import errors
 from lingxingapi.fields import (
     ListOrNone2Empty, ResponseMessage, ResponseTime, StrOrNone2Blank, default_response_time,
@@ -13,9 +13,9 @@ from lingxingapi.fields import (
 # Token 令牌 --------------------------------------------------------------------------------------------------------------------
 class Token(BaseModel):
     # 接口的访问令牌
-    access_token: str
+    access_token: str = Field(repr=False)
     # 用于续约 access_token 的更新令牌
-    refresh_token: str
+    refresh_token: str = Field(repr=False)
     # 访问令牌的有效时间 (单位: 秒)
     expires_in: int
 
@@ -70,7 +70,7 @@ class BaseResponse(BaseModel):
     # 状态码
     code: int = 0
     # 提示信息
-    message: ResponseMessage = "success"
+    message: ResponseMessage = Field(default="success", validation_alias=AliasChoices("message", "msg"))
     # 错误信息
     errors: ListOrNone2Empty = Field(default_factory=list, validation_alias="error_details")
     # 请求链路id
@@ -139,39 +139,30 @@ class ResponseResult(BaseResponse):
 
 
 # 特殊 Schema -------------------------------------------------------------------------------------------------------------------
-class FlattenDataRecords(BaseModel):
-    """从嵌套数据中提取列表数据 (records)
+class FlattenDataMixin(BaseModel):
+    """与 ResponseV1 组合，在模型验证前提取嵌套记录。"""
 
-    - 1. 从 data 字段中, 提取 total 并赋值至基础层
-    - 2. 从 data 字段中, 提取 records 并覆盖 data 字段
-    """
+    _flatten_key: ClassVar[str]
+    _hoist_total: ClassVar[bool] = False
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @model_validator(mode="before")
+    @classmethod
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
         try:
-            inner: dict = data.pop("data", {})
-            data["total"] = max(inner.get("total", 0), data.get("total", 0))
-            data["data"] = inner.get("records", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+            inner = data.get("data", {})
+            result = {**data, "data": inner.get(cls._flatten_key, [])}
+            if cls._hoist_total:
+                result["total"] = max(inner.get("total", 0), data.get("total", 0))
+            return result
+        except (AttributeError, TypeError, ValueError):
+            raise errors.ResponseDataError(cls.__name__, data=data) from None
 
 
-class FlattenDataList(BaseModel):
-    """从嵌套数据中提取列表数据 (list)
+class FlattenDataRecords(FlattenDataMixin):
+    _flatten_key = "records"
+    _hoist_total = True
 
-    - 1. 从 data 字段中, 提取 total 并赋值至基础层
-    - 2. 从 data 字段中, 提取 list 并覆盖 data 字段
-    """
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @model_validator(mode="before")
-    def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        try:
-            inner: dict = data.pop("data", {})
-            data["total"] = max(inner.get("total", 0), data.get("total", 0))
-            data["data"] = inner.get("list", [])
-        except Exception:
-            raise errors.ResponseDataError(cls.__name__, data=data)
-        return data
+class FlattenDataList(FlattenDataMixin):
+    _flatten_key = "list"
+    _hoist_total = True
