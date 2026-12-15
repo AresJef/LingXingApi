@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import traceback
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from lingxingapi import AsyncSshSocksTunnel as Tunnel
 from lingxingapi import AsyncSshSocksTunnelConfig as Config
@@ -80,3 +81,53 @@ def test_health_check_disables_redirects(monkeypatch: pytest.MonkeyPatch) -> Non
     url = "https://example.invalid"
     assert asyncio.run(instance._fetch_outbound_ip(url, 1)) == "192.0.2.10"
     session.get.assert_called_once_with(url, allow_redirects=False)
+
+
+@pytest.mark.parametrize("positional", [True, False])
+@pytest.mark.parametrize(
+    "options, error_type",
+    [
+        ({"verify_host_key": False, "known_hosts": "hosts"}, "value_error"),
+        ({"server_user": None}, "missing"),
+        ({"server_port": 65536}, "less_than_equal"),
+        ({"verify_host_key": 0}, "bool_type"),
+        ({"unexpected": True}, "extra_forbidden"),
+        ({"server_password": ["synthetic-password-marker"]}, "string_type"),
+        ({"server_password": "   "}, "too_short"),
+    ],
+)
+def test_password_validation_diagnostics(
+    positional: bool, options: dict[str, object], error_type: str
+) -> None:
+    marker = "synthetic-password-marker"
+    values = {"server_user": "synthetic", "server_password": marker, **options}
+    with pytest.raises(ValidationError) as caught:
+        if positional:
+            Config(
+                "example.invalid",
+                values.pop("server_user"),
+                values.pop("server_password"),
+                **values,
+            )
+        else:
+            Config(server_host="example.invalid", **values)
+    error = caught.value
+    assert error.errors()[0]["type"] == error_type
+    assert marker not in str(error)
+    assert marker not in repr(error)
+    assert marker not in "".join(traceback.format_exception(error))
+    assert marker not in repr(error.errors())
+
+
+def test_password_and_custom_probe() -> None:
+    url = "http://example.invalid/check"
+    config = Config(
+        "example.invalid",
+        "synthetic",
+        "  synthetic-password-marker  ",
+        health_check_urls=url,
+    )
+    assert isinstance(config.server_password, SecretStr)
+    assert config.server_password.get_secret_value() == "synthetic-password-marker"
+    assert "server_password" not in repr(config)
+    assert config.health_check_urls == (url,)

@@ -11,6 +11,7 @@ from lingxingapi.base.api import _JSONValue, _Transport, parse_response_data
 from lingxingapi.base.schema import Token as TokenResponse
 from typing import NoReturn
 import asyncio
+import traceback
 from collections import defaultdict
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -574,7 +575,6 @@ def test_token_failures_omit_params_notes_on_every_exit(
     refresh: bool,
     branch: str,
 ) -> None:
-    import traceback
 
     reply = {
         "limit": {"code": 103},
@@ -931,26 +931,45 @@ def test_malformed_envelope(data: object) -> None:
     assert isinstance(caught.value, errors.ResponseError)
 
 
-@pytest.mark.parametrize("refresh", [True, False])
+def assert_detached(error: BaseException) -> None:
+    assert error.__context__ is None
+    assert error.__cause__ is None
+    assert traceback.TracebackException.from_exception(error).__context__ is None
+
+
+@pytest.mark.parametrize("entry", ["access", "refresh", "parse", "automatic"])
 @pytest.mark.parametrize("response", [
     b'{"code":0,"data":{"access_token":"synthetic-sensitive-sentinel"',
     {"code": 0, "data": {"access_token": "synthetic-sensitive-sentinel"}},
     {"code": 0, "message": "synthetic-sensitive-sentinel"},
     {"code": 2001002, "msg": "synthetic-sensitive-sentinel"},
     {"code": "synthetic-sensitive-sentinel"},
+    {"code": ["synthetic-sensitive-sentinel"]},
+    {"code": 0, "success": False, "message": "synthetic-sensitive-sentinel"},
 ])
 def test_token_diagnostics(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture,
-                           refresh: bool, response: object) -> None:
-    import traceback
+                           entry: str, response: object) -> None:
 
-    capture_transport(monkeypatch, lambda _: response)
+    from lingxingapi.base.api import _parse_token
+
+    def reply(send: dict[str, object]) -> object:
+        if send["url"] == BUSINESS_URL:
+            return {"code": 2001003}
+        return response
+
+    capture_transport(monkeypatch, reply)
     token = TokenResponse(access_token=TOKEN, refresh_token=NEXT_TOKEN, expires_in=10)
     assert TOKEN not in str(token) + repr(token)
     assert NEXT_TOKEN not in str(token) + repr(token)
 
     async def run() -> None:
         async with make_api() as api:
-            if refresh:
+            if entry == "parse":
+                raw = response if isinstance(response, bytes) else dumps(response).encode()
+                _parse_token(route.AUTH_GET_TOKEN, raw)
+            elif entry == "automatic":
+                await api.ads._request_with_sign("GET", BUSINESS_URL)
+            elif entry == "refresh":
                 await api.RefreshToken(NEXT_TOKEN)
             else:
                 await api.AccessToken()
@@ -958,6 +977,14 @@ def test_token_diagnostics(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCa
     with pytest.raises(errors.BaseApiError) as caught:
         asyncio.run(run())
     error = caught.value
+    assert_detached(error)
+    if isinstance(response, dict) and response.get("code") == 2001002:
+        assert isinstance(error, errors.AppIdOrSecretError)
+        assert "2001002" in str(error)
+    elif isinstance(response, dict) and response.get("success") is False:
+        assert isinstance(error, errors.InvalidParametersError)
+    else:
+        assert isinstance(error, errors.ResponseDataError)
     rendered = str(error) + repr(error) + "".join(traceback.format_exception(error))
     rendered += repr(getattr(error, "__notes__", [])) + caplog.text
     assert "synthetic-sensitive-sentinel" not in rendered
@@ -1132,7 +1159,6 @@ def test_cancelled_close_is_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.parametrize("key", ["token", "Secret", "password", "Authorization", "sign", "AppSecret"])
 def test_sensitive_validation_error_does_not_expose_inputs(key: str) -> None:
-    import traceback
     from pydantic import Field, create_model
     from lingxingapi.base.param import Parameter
 
@@ -1141,7 +1167,7 @@ def test_sensitive_validation_error_does_not_expose_inputs(key: str) -> None:
         with pytest.raises(errors.InvalidParametersError) as caught:
             BaseAPI._validate_params(model, args, BUSINESS_URL)
         error = caught.value
-        assert error.__cause__ is None
+        assert_detached(error)
         assert "private-marker" not in str(error) + repr(error) + "".join(traceback.format_exception(error))
 
 
@@ -1155,3 +1181,43 @@ def test_ordinary_validation_error_preserves_cause() -> None:
     assert isinstance(cause, ValidationError)
     assert cause.errors()[0]["loc"] == ("offset",)
     assert cause.errors()[0]["type"] == "greater_than_equal"
+    assert repr([(("offset",), "greater_than_equal")]) in str(caught.value)
+
+
+def test_unexpected_validation_error_is_detached(monkeypatch: pytest.MonkeyPatch) -> None:
+    from lingxingapi.base.param import PageOffsetAndLength
+
+    monkeypatch.setattr(
+        PageOffsetAndLength, "model_validate", Mock(side_effect=TypeError("private-marker"))
+    )
+    with pytest.raises(errors.InvalidParametersError) as caught:
+        BaseAPI._validate_params(PageOffsetAndLength, {}, BUSINESS_URL)
+    assert_detached(caught.value)
+    assert "private-marker" not in "".join(traceback.format_exception(caught.value))
+
+
+def test_close_before_network_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = make_api(RetryConfig(network=RetryRule(max_retries=1, wait_seconds=0.2)))
+    sleep = AsyncMock()
+
+    async def run() -> None:
+        started = asyncio.Event()
+        release = asyncio.Event()
+
+        async def reply(send: dict[str, object]) -> Exception:
+            started.set()
+            await release.wait()
+            return errors.InternetConnectionError("offline", BUSINESS_URL)
+
+        sends = capture_transport(monkeypatch, reply)
+        task = asyncio.create_task(api.ads._request_with_sign("GET", BUSINESS_URL))
+        await started.wait()
+        await api.close()
+        monkeypatch.setattr(asyncio, "sleep", sleep)
+        release.set()
+        with pytest.raises(RuntimeError, match="^API client is closed$"):
+            await task
+        sleep.assert_not_called()
+        assert len(sends) == 1
+
+    asyncio.run(run())

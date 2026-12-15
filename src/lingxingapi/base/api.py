@@ -98,150 +98,124 @@ def parse_response_data(
     if type(code) not in (int, str):
         raise errors.ResponseDataError("响应数据错误, code 字段不是整数", url, data)
 
+    try:
+        errno = int(code)
+    except ValueError:
+        raise errors.ResponseDataError(
+            "响应数据错误, code 字段不是整数", url, data, code
+        ) from None
+
+    failure = _response_error(url, data, code, errno)
+    if failure is not None:
+        error_type, message = failure
+        raise error_type(message, url, data, code)
+
+    # 返回响应数据
+    return data if not extract_data else _extract_data(data, url, code)
+
+
+def _response_error(
+    url: str, data: dict[str, _JSONValue], code: int | str, errno: int
+) -> tuple[type[errors.BaseApiError], str] | None:
+    """共享错误分类，令牌端点只取异常类型，不传递响应原文。"""
     if code == 1:
         if data.get("msg") == "服务内部错误":
-            raise errors.InternalServerError(
-                "领星 API 服务器发生内部错误", url, data, code
-            )
+            return errors.InternalServerError, "领星 API 服务器发生内部错误"
         # 特定路由返回code=1, 但success=True的情况, 视为成功
         if isinstance(url, Route) and url.allow_code1 and data.get("success") is True:
-            pass
-        # 未知错误码
-        else:
-            raise errors.UnknownRequestError("未知的 api 错误", url, data, code)
+            return None
+        return errors.UnknownRequestError, "未知的 api 错误"
 
-    elif code not in (0, "200"):
-        try:
-            errno: int = int(code)
-        except ValueError:
-            raise errors.ResponseDataError(
-                "响应数据错误, code 字段不是整数", url, data, code
-            ) from None
-
+    if code not in (0, "200"):
         # 常见错误码
         if errno == 2001003:
-            raise errors.AccessTokenExpiredError(
-                "access token 过期, 请重新获取", url, data, code
-            )
+            return errors.AccessTokenExpiredError, "access token 过期, 请重新获取"
         if errno == 2001008:
-            raise errors.RefreshTokenExpiredError(
-                "refresh token过期, 请重新获取", url, data, code
-            )
+            return errors.RefreshTokenExpiredError, "refresh token过期, 请重新获取"
         if errno == 2001007:
-            raise errors.SignatureExpiredError(
-                "签名过期, 请重新发起请求", url, data, code
-            )
+            return errors.SignatureExpiredError, "签名过期, 请重新发起请求"
         if errno == 3001008:
-            raise errors.TooManyRequestsError("接口请求太频繁触发限流", url, data, code)
+            return errors.TooManyRequestsError, "接口请求太频繁触发限流"
         if errno == 103:
-            raise errors.ApiLimitError("请求速率过高导致被限流拦截", url, data, code)
+            return errors.ApiLimitError, "请求速率过高导致被限流拦截"
 
         # 其他错误码
         if errno in (400, 405):
-            raise errors.InvalidApiUrlError(
-                "请求 url 或 params 不正确", url, data, code
-            )
+            return errors.InvalidApiUrlError, "请求 url 或 params 不正确"
         if errno in (100, 500):
-            raise errors.InternalServerError(
-                "领星 API 服务器发生内部错误", url, data, code
-            )
+            return errors.InternalServerError, "领星 API 服务器发生内部错误"
         if errno == 2001001:
-            raise errors.AppIdOrSecretError(
-                "appId 不存在, 请检查值有效性", url, data, code
-            )
+            return errors.AppIdOrSecretError, "appId 不存在, 请检查值有效性"
         if errno == 1001:
-            raise errors.AppIdOrSecretError(
-                "appSecret 中可能有特殊字符", url, data, code
-            )
+            return errors.AppIdOrSecretError, "appSecret 中可能有特殊字符"
         if errno == 2001002:
-            raise errors.AppIdOrSecretError(
-                "appSecret 不正确, 请检查值有效性", url, data, code
-            )
+            return errors.AppIdOrSecretError, "appSecret 不正确, 请检查值有效性"
         if errno == 2001013:
-            raise errors.AppIdOrSecretError(
+            return (
+                errors.AppIdOrSecretError,
                 "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。",
-                url,
-                data,
-                code,
             )
         if errno == 2001004:
-            raise errors.UnauthorizedApiError(
-                "请求的 api 被未授权, 请联系领星确认", url, data, code
-            )
+            return errors.UnauthorizedApiError, "请求的 api 被未授权, 请联系领星确认"
         if errno == 401:
-            raise errors.UnauthorizedApiError(
-                "api 授权被禁用, 请检查授权状态", url, data, code
-            )
+            return errors.UnauthorizedApiError, "api 授权被禁用, 请检查授权状态"
         if errno == 403:
-            raise errors.UnauthorizedApiError(
-                "api 授权失效, 请检查授权状态", url, data, code
-            )
+            return errors.UnauthorizedApiError, "api 授权失效, 请检查授权状态"
         if errno == 2001005:
-            raise errors.InvalidAccessTokenError(
-                "access token 不正确, 请检查有效性", url, data, code
-            )
+            return errors.InvalidAccessTokenError, "access token 不正确, 请检查有效性"
         if errno == 2001009:
-            raise errors.InvalidRefreshTokenError(
-                "refresh token 不正确, 请检查有效性", url, data, code
-            )
+            return errors.InvalidRefreshTokenError, "refresh token 不正确, 请检查有效性"
         if errno == 2001006:
-            raise errors.InvalidSignatureError(
-                "接口签名不正确, 请检查生成签名的正确性", url, data, code
+            return (
+                errors.InvalidSignatureError,
+                "接口签名不正确, 请检查生成签名的正确性",
             )
         if errno == 102:
-            raise errors.InvalidParametersError("参数不合法", url, data, code)
+            return errors.InvalidParametersError, "参数不合法"
         if errno == 3001001:
-            raise errors.InvalidParametersError(
+            return (
+                errors.InvalidParametersError,
                 "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
-                url, data, code,
             )
         if errno == 3001022:
-            raise errors.InvalidParametersError(
+            return (
+                errors.InvalidParametersError,
                 "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
-                url,
-                data,
-                code,
             )
         if errno == 3001025:
-            raise errors.InvalidParametersError(
+            return (
+                errors.InvalidParametersError,
                 "Authorization 必须为单个有效的 Bearer 凭据",
-                url,
-                data,
-                code,
             )
         if errno == 3001002:
-            raise errors.UnauthorizedRequestIpError(
-                "发起请求的 ip 未加入领星 api 白名单", url, data, code
+            return (
+                errors.UnauthorizedRequestIpError,
+                "发起请求的 ip 未加入领星 api 白名单",
             )
         # 非法请求?
         if errno == 104:
-            raise errors.InternalServerError(
-                "领星 API 服务器发生内部错误: 非法请求", url, data, code
-            )
+            return errors.InternalServerError, "领星 API 服务器发生内部错误: 非法请求"
         # app not exist?
         if errno == 3001004:
-            raise errors.InternalServerError(
-                "领星 API 服务器发生内部错误: app 不存在", url, data, code
-            )
+            return errors.InternalServerError, "领星 API 服务器发生内部错误: app 不存在"
         # listing 服务相关错误码
         if isinstance(msg := data.get("message"), str) and msg.startswith(
             "请求listing服务失败"
         ):
-            raise errors.InternalServerError(
-                "领星 API 服务器发生内部错误: 请求listing服务失败", url, data, code
+            return (
+                errors.InternalServerError,
+                "领星 API 服务器发生内部错误: 请求listing服务失败",
             )
         # 业务处理失败
         if isinstance(url, Route) and errno in url.business_error_codes:
-            raise errors.BusinessOperationError("业务处理失败", url, data, code)
+            return errors.BusinessOperationError, "业务处理失败"
         # 未知错误码
-        raise errors.UnknownRequestError("未知的 api 错误", url, data, code)
+        return errors.UnknownRequestError, "未知的 api 错误"
 
     # 是否成功 (特殊返回检查情况)
     if not data.get("success", True):
-        raise errors.InvalidParametersError("参数不合法", url, data, code)
-
-    # 返回响应数据
-    return data if not extract_data else _extract_data(data, url, code)
+        return errors.InvalidParametersError, "参数不合法"
+    return None
 
 
 def _extract_data(
@@ -262,26 +236,31 @@ def _extract_data(
         ) from None
 
 
+def _decode_token(url: str, raw: bytes) -> _JSONValue:
+    try:
+        return _orjson_loads(raw)
+    except ValueError:
+        pass
+    # 离开异常处理块再抛出，避免 __context__ 留下原始响应。
+    raise errors.ResponseDataError("token decode HTTP 200", url)
+
+
 def _parse_token(url: str, raw: bytes) -> schema.Token:
     # 令牌端点不回显任何服务端文本，包括错误消息和校验器的 input。
-    try:
-        payload = _orjson_loads(raw)
-    except ValueError:
-        raise errors.ResponseDataError("token decode HTTP 200", url) from None
+    payload = _decode_token(url, raw)
     if not isinstance(payload, dict):
         raise errors.ResponseDataError("token extract HTTP 200", url)
     code = payload.get("code")
     try:
-        if type(code) not in (int, str):
-            raise ValueError
-        number = int(code)
+        number = int(code) if type(code) in (int, str) else None
     except ValueError:
-        raise errors.ResponseDataError("token extract HTTP 200 code", url) from None
-    if code not in (0, "200") or not payload.get("success", True):
-        try:
-            parse_response_data(url, raw)
-        except errors.BaseApiError as exc:
-            raise type(exc)("token extract HTTP 200", url, err_code=number) from None
+        number = None
+    if number is None:
+        raise errors.ResponseDataError("token extract HTTP 200 code", url)
+    failure = _response_error(url, payload, code, number)
+    if failure is not None:
+        error_type, _ = failure
+        raise error_type("token extract HTTP 200", url, err_code=number)
     if "data" not in payload:
         raise errors.ResponseDataError(
             "token extract HTTP 200 data", url, err_code=number
@@ -290,9 +269,7 @@ def _parse_token(url: str, raw: bytes) -> schema.Token:
         return schema.Token.model_validate(payload["data"])
     except ValidationError as exc:
         locations = [item["loc"] for item in exc.errors(include_input=False)]
-        raise errors.ResponseDataError(
-            "token validate HTTP 200", url, locations, number
-        ) from None
+    raise errors.ResponseDataError("token validate HTTP 200", url, locations, number)
 
 
 class _Transport:
@@ -486,8 +463,8 @@ class _Transport:
                 if auth_count >= self.retry.auth_max_retries:
                     raise self._add_request_notes(exc, params, body, attempt) from None
                 auth_count += 1
-                if isinstance(exc, errors.AccessTokenExpiredError):
-                    await self._UpdateToken(expected_version=version)
+                if isinstance(exc, errors.SignatureExpiredError):
+                    continue
             except errors.BaseApiError as exc:
                 if isinstance(exc, errors.ApiLimitError):
                     key = "rate_limit"
@@ -503,7 +480,11 @@ class _Transport:
                 if not readonly or counts[key] >= rule.max_retries:
                     raise self._add_request_notes(exc, params, body, attempt) from None
                 counts[key] += 1
+                self.ensure_open()
                 await asyncio.sleep(rule.wait_seconds)
+                continue
+            # 刷新失败时不关联触发刷新的业务响应。
+            await self._UpdateToken(expected_version=version)
         raise AssertionError("retry budget exhausted")
 
 
@@ -549,8 +530,10 @@ class BaseAPI:
                 )
             except Exception:
                 sensitive = True
-            if sensitive:
-                raise errors.InvalidParametersError("参数校验失败", url) from None
-            raise errors.InvalidParametersError("参数校验失败", url, details) from exc
+            if not sensitive:
+                raise errors.InvalidParametersError(
+                    "参数校验失败", url, details
+                ) from exc
         except Exception:
-            raise errors.InvalidParametersError("参数校验失败", url) from None
+            pass
+        raise errors.InvalidParametersError("参数校验失败", url)

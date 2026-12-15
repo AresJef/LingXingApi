@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 import aiohttp
 import asyncssh
 from aiohttp_socks import ProxyConnector
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, field_validator
 from typing import Self
 from pydantic import model_validator
 
@@ -112,6 +112,7 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
+        hide_input_in_errors=True,
         str_strip_whitespace=True,
     )
 
@@ -192,7 +193,17 @@ class AsyncSshSocksTunnelConfig(BaseModel):
                 raise TypeError("server_password was provided twice")
             data["server_password"] = server_password
 
-        super().__init__(**data)
+        try:
+            super().__init__(**data)
+            return
+        except ValidationError as exc:
+            if server_password is None:
+                raise
+            # 缺字段和模型级错误会捕获整个输入字典，隐藏文本仍会在 errors() 中泄漏。
+            details = exc.errors(include_input=False, include_url=False)
+        raise ValidationError.from_exception_data(
+            type(self).__name__, details, hide_input=True
+        )
 
     @field_validator("client_keys", mode="before")
     @classmethod
