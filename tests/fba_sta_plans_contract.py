@@ -129,7 +129,7 @@ def _same_json(left: object, right: object) -> bool:
     if type(left) is not type(right):
         return False
     if type(left) is list:
-        return len(left) == len(right) and all(_same_json(a, b) for a, b in zip(left, right))
+        return len(left) == len(right) and all(_same_json(a, b) for a, b in zip(left, right, strict=True))
     if type(left) is dict:
         return left.keys() == right.keys() and all(_same_json(left[key], right[key]) for key in left)
     return left == right
@@ -151,11 +151,14 @@ def _parsed_issues(raw: dict[str, object], parsed: schema.StaPlans) -> list[str]
     if type(parsed.response_count) is not int or parsed.response_count != len(page["records"]):
         issues.append("$.response_count: SDK 派生数量与原始 records 长度不一致")
     if len(parsed.data) != len(page["records"]):
-        issues.append("$.data.records: SDK 解析改变记录数量")
-    for index, (before, after) in enumerate(zip(page["records"], parsed.data)):
+        return [*issues, "$.data.records: SDK 解析改变记录数量"]
+    for index, (before, after) in enumerate(zip(page["records"], parsed.data, strict=True)):
         path = f"$.data.records[{index}]"
         issues += parsed_value_issues(before, after, path)
-        for ship_index, (wire, shipment) in enumerate(zip(before["shipmentList"], after.shipments)):
+        if len(before["shipmentList"]) != len(after.shipments):
+            issues.append(f"{path}.shipmentList: SDK 解析改变货件数量")
+            continue
+        for ship_index, (wire, shipment) in enumerate(zip(before["shipmentList"], after.shipments, strict=True)):
             if "status" not in wire and (type(shipment.shipment_status) is not str or shipment.shipment_status != ""):
                 issues.append(f"{path}.shipmentList[{ship_index}].status: 已确认缺失字段的 SDK 默认结果应为空字符串")
     return issues
@@ -171,11 +174,13 @@ def _dump_value_issues(dumped: object, parsed: object, annotation: object, path:
     if type(parsed) is list:
         if type(dumped) is not list:
             return []
+        if len(dumped) != len(parsed):
+            return [f"{path}: 序列化改变列表数量"]
         if get_origin(annotation) in (Union, types.UnionType):
             annotation = next((arg for arg in get_args(annotation) if arg is list or get_origin(arg) is list), None)
         children = get_args(annotation)
         if children:
-            return [issue for index, (before, after) in enumerate(zip(dumped, parsed))
+            return [issue for index, (before, after) in enumerate(zip(dumped, parsed, strict=True))
                     for issue in _dump_value_issues(before, after, children[0], f"{path}[{index}]")]
         return [] if _same_json(dumped, parsed) else [f"{path}: 序列化列表类型或值与解析结果不一致"]
     scalar = next((kind for kind in (bool, str, int, float)

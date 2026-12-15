@@ -1,11 +1,10 @@
 """Offline response and sanitized fixture checks (no collector dependencies)."""
 from __future__ import annotations
 from collections import Counter
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping
 from copy import deepcopy
-from hashlib import sha256
 from lingxingapi.source.schema import FbaShipments, FbaShipment
-from response_contract import ContractError, load_json_bytes
+from response_contract import ContractError
 from .source_inventory_health import ROOT
 
 ENDPOINT = "source.FbaShipments"

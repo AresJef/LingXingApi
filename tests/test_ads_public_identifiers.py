@@ -87,7 +87,8 @@ def test_public_client_replays_sid_profile_and_matching_or_mismatched_identifier
 ) -> None:
     records, responses = datasets[method]
     expected_body = records[scene]['request']
-    raw = deepcopy(responses[scene]);before = deepcopy(raw)
+    raw = deepcopy(responses[scene])
+    before = deepcopy(raw)
     signed = AsyncMock(return_value=raw)
     monkeypatch.setattr(client.ads, '_request_with_sign', signed)
 
@@ -133,7 +134,7 @@ def test_public_client_preserves_legacy_identifier_positions(
                                     'data': [], 'total': 0, 'next_token': None})
     monkeypatch.setattr(client.ads, '_request_with_sign', signed)
     result = asyncio.run(getattr(client.ads, method)(*positional))
-    expected = {key: value for key, value in zip(('sid', 'profile_id'), positional) if value is not None}
+    expected = {key: value for key, value in zip(('sid', 'profile_id'), positional, strict=True) if value is not None}
     assert_request(signed, method, expected | CASES[method][2])
     assert type(result) is getattr(schema, method)
 
@@ -151,11 +152,14 @@ def test_public_client_profile_only_preserves_zero_pagination_aliases_and_omits_
     kwargs = {'profile_id': '2', 'next_token': ' cursor ', 'offset': 0, 'length': 0}
     expected = {'profile_id': 2, 'next_token': 'cursor', 'offset': 0, 'length': 0} | CASES[method][2]
     if method in ('SpNegativeKeywords', 'SpNegativeTargets'):
-        kwargs['campaign_id'] = 0;expected['campaign_id'] = 0
+        kwargs['campaign_id'] = 0
+        expected['campaign_id'] = 0
     elif method in ('SbKeywords', 'SbTargets'):
-        kwargs['ad_type'] = ' SBV ';expected['ads_type'] = 'SBV'
+        kwargs['ad_type'] = ' SBV '
+        expected['ads_type'] = 'SBV'
     elif method != 'SbCreatives':
-        kwargs['state'] = ' enabled ';expected['state'] = 'enabled'
+        kwargs['state'] = ' enabled '
+        expected['state'] = 'enabled'
     asyncio.run(getattr(client.ads, method)(**kwargs))
     assert_request(signed, method, expected)
     assert 'sid' not in expected and 'ad_type' not in expected

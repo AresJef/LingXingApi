@@ -7,7 +7,6 @@ from support.collections.fba_shipment_boxes import evaluate as evaluate_public
 
 from copy import deepcopy
 import json
-from pathlib import Path
 import re
 
 import pytest
@@ -16,7 +15,7 @@ from pydantic import BaseModel, TypeAdapter
 from lingxingapi.fba import schema
 from fba_shipment_boxes_contract import validate_shipment_boxes_response
 from shipment_boxes_helpers import (
-    DIAGNOSTIC_LABELS, DIAGNOSTIC_MESSAGE, FIXTURE_DIRECTORY, SUCCESS_LABELS,
+    DIAGNOSTIC_MESSAGE, FIXTURE_DIRECTORY, SUCCESS_LABELS,
     load_published_collection,
 )
 
@@ -54,7 +53,7 @@ def assert_wire_model(wire: object, parsed: object) -> None:
 
 def test_complete_collection_preserves_both_successes_and_full_confirmation_lookup_equality() -> None:
     manifest, raws = load_published_collection()
-    bodies = checked_request_bindings(manifest, raws, "c929fab48ee56dc65ce7fc07d61a0c2447deaaa7c66e651433f71dde25a5e5ec")
+    checked_request_bindings(manifest, raws, "c929fab48ee56dc65ce7fc07d61a0c2447deaaa7c66e651433f71dde25a5e5ec")
     checks, coverage = evaluate_public(raws, manifest["targets"], manifest["diagnostics"])
     check_public_relationships(manifest, checks, coverage)
     before = deepcopy((manifest, raws))

@@ -2,13 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from support.json_types import JSONObject
-from support.json_types import JSONValue
-from pathlib import Path
-import pytest
 from copy import deepcopy
-import hashlib
 
 from lingxingapi.finance.schema import Transaction
 
@@ -57,21 +51,3 @@ def synthetic_response() -> dict[str, object]:
             "searchCount": True,
         },
     }
-
-
-
-
-async def capture_collection(
-    directory: Path,
-    write: Callable[[Path, bytes], None],
-    *,
-    phase: Callable[[str], None]=lambda text: None,
-    monkeypatch: pytest.MonkeyPatch,
-) -> JSONObject:
-    """Reuse the real offline import with synthetic sources; never read private data."""
-    import finance_transactions as adapter
-
-    install_collection_sources(
-        directory.parent / "synthetic-transaction-sources", monkeypatch
-    )
-    return await adapter.import_saved(directory=directory, write=write, phase=phase)

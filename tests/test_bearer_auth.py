@@ -372,7 +372,7 @@ def test_auth_refresh_uses_version_of_actual_send_after_inner_retry(monkeypatch:
     business = [send for send in sends if send["url"] == BUSINESS_URL]
     assert len(business) == 3
     assert len([send for send in sends if send["url"] == route.AUTH_REFRESH_TOKEN]) == 1
-    for send, token in zip(business, [TOKEN, NEXT_TOKEN, final_token]):
+    for send, token in zip(business, [TOKEN, NEXT_TOKEN, final_token], strict=True):
         assert_signed_send(api, send, token)
 
 

@@ -18,7 +18,8 @@ def response() -> dict[str, object]:
 
 
 def test_full_rows_wrapping_aliases_counts_and_input_remain_complete() -> None:
-    raw = response(); before = deepcopy(raw)
+    raw = response()
+    before = deepcopy(raw)
     parsed = validate_shipments_response(raw)
     assert raw == before
     assert parsed.response_count == 2 and parsed.total_count == 3
@@ -32,40 +33,52 @@ def test_full_rows_wrapping_aliases_counts_and_input_remain_complete() -> None:
 
 @pytest.mark.parametrize('where',[(),('data',),('data','list',1),('data','list',1,'ship_from_address'),('data','list',1,'item_list',0)])
 def test_unknown_fields_anywhere_even_later_records_fail(where: tuple[int | str, ...]) -> None:
-    raw = response(); node = raw
-    for part in where: node=node[part]
+    raw = response()
+    node = raw
+    for part in where:
+        node=node[part]
     node['unapproved'] = 'synthetic-private-value'
-    with pytest.raises(ContractError) as e: validate_shipments_response(raw)
+    with pytest.raises(ContractError) as e:
+        validate_shipments_response(raw)
     assert 'synthetic-private-value' not in str(e.value)
 
 
 @pytest.mark.parametrize('where',[(),('data',),('data','list',0),('data','list',0,'ship_to_address')])
 def test_zid_exception_does_not_expand_to_other_locations(where: tuple[int | str, ...]) -> None:
-    raw=response(); node=raw
-    for part in where: node=node[part]
+    raw=response()
+    node=raw
+    for part in where:
+        node=node[part]
     node['zid']=50000001
-    with pytest.raises(ContractError): validate_shipments_response(raw)
+    with pytest.raises(ContractError):
+        validate_shipments_response(raw)
 
 
 @pytest.mark.parametrize('field',['is_awd','remark','asin','sid','gmt_create','sku','quantity_shipped','country_code','tracking_number'])
 def test_missing_required_fields_remain_failures(field: str) -> None:
-    raw=response(); row=raw['data']['list'][1]
+    raw=response()
+    row=raw['data']['list'][1]
     node=(row['item_list'][0] if field in {'asin','sku','quantity_shipped'} else row['ship_from_address'] if field=='country_code' else row['tracking_number_list'][0] if field=='tracking_number' else row)
     del node[field]
-    with pytest.raises(ContractError): validate_shipments_response(raw)
+    with pytest.raises(ContractError):
+        validate_shipments_response(raw)
 
 
 def test_address_existing_default_and_empty_nested_lists_are_precise() -> None:
-    raw=response(); row=raw['data']['list'][0]
-    del row['ship_from_address']['doorplate']; del row['ship_to_address']['phone']
-    row['tracking_number_list']=[]; row['item_list'][0]['shipment_plan_list']=[]
+    raw=response()
+    row=raw['data']['list'][0]
+    del row['ship_from_address']['doorplate']
+    del row['ship_to_address']['phone']
+    row['tracking_number_list']=[]
+    row['item_list'][0]['shipment_plan_list']=[]
     parsed=validate_shipments_response(raw)
     assert parsed.data[0].ship_from_address.door_plate == parsed.data[0].ship_to_address.phone == ''
 
 
 @pytest.mark.parametrize('field',['is_awd','remark','asin'])
 def test_explicit_synthetic_null_is_valid_and_does_not_create_missing_defaults(field: str) -> None:
-    raw=response(); row=raw['data']['list'][0]
+    raw=response()
+    row=raw['data']['list'][0]
     node=row['item_list'][0] if field=='asin' else row
     node[field]=None
     parsed=validate_shipments_response(raw)
@@ -75,10 +88,14 @@ def test_explicit_synthetic_null_is_valid_and_does_not_create_missing_defaults(f
 
 
 def test_root_empty_is_a_separate_explicit_scenario_and_generic_checker_stays_strict() -> None:
-    raw=response(); raw['data']['list']=[]; raw['total']=0
-    with pytest.raises(ContractError): validate_shipments_response(raw)
+    raw=response()
+    raw['data']['list']=[]
+    raw['total']=0
+    with pytest.raises(ContractError):
+        validate_shipments_response(raw)
     assert validate_shipments_response(raw,scenario='empty_expected').response_count==0
-    with pytest.raises(ContractError): validate_response(response(),schema.Shipments)
+    with pytest.raises(ContractError):
+        validate_response(response(),schema.Shipments)
 
 
 @pytest.mark.parametrize('key,value',[('code',1),('total',True),('total',-1),('error_details',[{'unknown':'private'}])])
@@ -86,5 +103,7 @@ def test_business_error_or_invalid_envelope_cannot_pass(
     key: str,
     value: bool | int | list[dict[str, str]],
 ) -> None:
-    raw=response();raw[key]=value
-    with pytest.raises(ContractError): validate_shipments_response(raw)
+    raw=response()
+    raw[key]=value
+    with pytest.raises(ContractError):
+        validate_shipments_response(raw)

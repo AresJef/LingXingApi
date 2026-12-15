@@ -224,7 +224,6 @@ def test_create_product_global_tag_formal_collection_examples() -> None:
 
     from lingxingapi.product.param import CreateProductGlobalTag as Request
     from lingxingapi.product.schema import CreateProductGlobalTag, CreateProductGlobalTagResult
-    ENDPOINT = "product.ProductGlobalTags"
 
     manifest = load_json_bytes((_WRITE_DIR / "create_product_global_tag-manifest.json").read_bytes())
     raws: dict[str, dict[str, object]] = {}

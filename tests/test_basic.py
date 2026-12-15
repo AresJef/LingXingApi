@@ -11,8 +11,9 @@ import pytest
 from pydantic import AliasChoices, BaseModel, Field, model_validator
 from lingxingapi.basic.schema import Marketplace, Marketplaces
 from lingxingapi.base.schema import ResponseV1
+from basic_contract import select_fixture_path, validate_fixture
 from response_contract import (
-    ContractError, contract_issues, parsed_value_issues, select_fixture_path, validate_fixture, validate_response,
+    ContractError, contract_issues, parsed_value_issues, validate_response,
 )
 
 
@@ -74,14 +75,14 @@ def test_schema_allowed_integer_conversion_preserves_raw(
 ) -> None:
     response["data"][0]["mid"] = value
     before = copy.deepcopy(response)
-    assert validate_response(response).data[0].mid == 1
+    assert validate_response(response, Marketplaces).data[0].mid == 1
     assert response == before
 
 
 def test_schema_rejects_invalid_integer_with_safe_field_path(response: dict[str, object]) -> None:
     response["data"][0]["mid"] = None
     with pytest.raises(ContractError, match=r"\.mid:.*Schema"):
-        validate_response(response)
+        validate_response(response, Marketplaces)
 
 
 def test_empty_nested_list_reports_insufficient_coverage(response: dict[str, object]) -> None:
@@ -93,7 +94,7 @@ def test_success_empty_error_details_is_legal_and_values_stay_equal(response: di
     response["error_details"] = []
     del response["response_count"]
     assert contract_issues(response, Marketplaces) == []
-    parsed = validate_response(response)
+    parsed = validate_response(response, Marketplaces)
     assert parsed.errors == [] and parsed.response_count == len(response["data"])
     assert parsed_value_issues(response, parsed) == []
     assert parsed.total_count == response["total"]
@@ -101,7 +102,7 @@ def test_success_empty_error_details_is_legal_and_values_stay_equal(response: di
 
 def test_derived_quantity_missing_only_allowed_for_sdk_input(response: dict[str, object]) -> None:
     del response["response_count"]
-    parsed = validate_response(response)
+    parsed = validate_response(response, Marketplaces)
     output = parsed.model_dump(mode="json", by_alias=True)
     del output["response_count"]
     assert any("response_count" in issue and "缺失" in issue for issue in contract_issues(output, Marketplaces, direction="output"))
@@ -133,12 +134,12 @@ def test_empty_error_rule_does_not_hide_schema_type_errors(
 ) -> None:
     response["error_details"] = value
     with pytest.raises(ContractError, match="error_details"):
-        validate_response(response)
+        validate_response(response, Marketplaces)
 
 
 def test_declared_success_errors_adapter_accepts_none(response: dict[str, object]) -> None:
     response["error_details"] = None
-    assert validate_response(response).errors == []
+    assert validate_response(response, Marketplaces).errors == []
     assert response["error_details"] is None
 
 
@@ -155,7 +156,7 @@ def test_empty_error_rule_is_not_global_or_for_business_failures(
     response["code"] = 1
     assert any("error_details" in issue for issue in contract_issues(response, Marketplaces))
     with pytest.raises(ContractError, match="成功业务响应"):
-        validate_response(response)
+        validate_response(response, Marketplaces)
 
 
 def test_success_null_error_does_not_override_declared_list_type(response: dict[str, object]) -> None:
@@ -184,7 +185,7 @@ def test_nonempty_typed_error_details_keep_structure_checks(response: dict[str, 
 def test_nonempty_untyped_error_objects_still_lack_schema_coverage(response: dict[str, object]) -> None:
     response["error_details"] = [{"synthetic": "value"}]
     with pytest.raises(ContractError, match="模型未声明列表元素结构"):
-        validate_response(response)
+        validate_response(response, Marketplaces)
 
 
 @pytest.mark.parametrize("total", [-1, 0, 3, 7])
@@ -196,7 +197,7 @@ def test_approved_total_normalization_checks_expected_value_and_preserves_wire(
     response["data"] *= 3
     response["total"] = total
     before = copy.deepcopy(response)
-    parsed = validate_response(response)
+    parsed = validate_response(response, Marketplaces)
     assert parsed.total_count == max(total, 3) and parsed.response_count == 3
     assert response == before and parsed_value_issues(response, parsed) == []
 
@@ -264,14 +265,14 @@ def test_total_normalization_uses_schema_allowed_conversion(
     total: bool | float | str,
 ) -> None:
     response["total"] = total
-    assert validate_response(response).total_count == 1
+    assert validate_response(response, Marketplaces).total_count == 1
     assert response["total"] is total
 
 
 def test_total_normalization_does_not_accept_none_for_plain_integer(response: dict[str, object]) -> None:
     response["total"] = None
     with pytest.raises(ContractError, match="total.*类型"):
-        validate_response(response)
+        validate_response(response, Marketplaces)
 
 
 def test_declared_model_validators_define_allowed_value_changes(response: dict[str, object]) -> None:
@@ -340,7 +341,7 @@ def test_private_values_and_unknown_keys_are_not_in_contract_errors(response: di
     response["sensitive-key-sentinel"] = "sensitive-value-sentinel"
     response["data"][0]["mid"] = "sensitive-value-sentinel"
     with pytest.raises(AssertionError) as error:
-        validate_response(response)
+        validate_response(response, Marketplaces)
     assert "sensitive" not in str(error.value)
     assert "input_value" not in str(error.value) and "repr" not in str(error.value)
 
@@ -361,14 +362,14 @@ def test_explicit_dataset_selection_is_read_only(
     tmp_path: Path,
     response: dict[str, object],
 ) -> None:
-    import response_contract
+    import basic_contract
 
     default = tmp_path / "default.json"
     default.write_bytes(b"existing dataset remains unchanged\n")
     dataset = tmp_path / "dataset.json"
     dataset.write_text(json.dumps({"source": "mock", "endpoint": "basic.Marketplaces", "response": response}), encoding="utf-8")
     original_dataset = dataset.read_bytes()
-    monkeypatch.setattr(response_contract, "DEFAULT_FIXTURE", default)
+    monkeypatch.setattr(basic_contract, "DEFAULT_FIXTURE", default)
     assert select_fixture_path() == default
     assert select_fixture_path(str(dataset)) == dataset
     with pytest.raises(AssertionError, match="mock"):

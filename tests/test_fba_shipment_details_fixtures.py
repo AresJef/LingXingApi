@@ -7,7 +7,6 @@ from support.collections.fba_shipment_details import evaluate as evaluate_public
 
 from copy import deepcopy
 import json
-from pathlib import Path
 import re
 
 import pytest
@@ -16,7 +15,7 @@ from pydantic import TypeAdapter
 from lingxingapi.fba import schema
 from fba_shipment_details_contract import validate_shipment_details_response
 from shipment_details_helpers import (
-    DIAGNOSTIC_LABELS, DIAGNOSTIC_MESSAGE, FIXTURE_DIRECTORY, SUCCESS_LABELS,
+    DIAGNOSTIC_MESSAGE, FIXTURE_DIRECTORY, SUCCESS_LABELS,
     load_published_collection,
 )
 
@@ -109,6 +108,7 @@ def test_each_real_response_keeps_wrapper_every_record_all_fields_types_values_a
 def test_observed_coverage_is_recomputed_without_claiming_nonempty_tracking_or_contact_sources() -> None:
     manifest, raws = load_published_collection()
     bodies = {record["label"]: record["request"] for record in manifest["samples"]}
+    assert bodies.keys() == raws.keys()
     rows = [row for raw in raws.values() for row in raw["data"]["shipmentList"]]
     coverage = {
         "successful_responses": len(raws), "rejected_responses": len(manifest["diagnostics"]),

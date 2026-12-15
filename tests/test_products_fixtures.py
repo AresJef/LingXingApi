@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import hashlib
 from pathlib import Path
 
 from lingxingapi.product import param
 
 from products_contract import validate_products_response
-from response_contract import load_json_bytes
 from sample_collection import load_collection, same_data
 
 ENDPOINT = "product.Products"

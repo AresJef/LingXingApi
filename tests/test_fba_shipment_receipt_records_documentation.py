@@ -38,8 +38,10 @@ def provenance() -> _JSONValue:
 
 
 def first(value: _JSONValue) -> _JSONValue:
-    if type(value) is dict:return {key:first(item) for key,item in value.items()}
-    if type(value) is list:return [first(item) for item in value[:1]]
+    if type(value) is dict:
+        return {key:first(item) for key,item in value.items()}
+    if type(value) is list:
+        return [first(item) for item in value[:1]]
     return value
 
 
@@ -59,7 +61,8 @@ def test_exact_method_documentation_and_signature_keep_original_position_and_new
 
 
 def test_call_and_full_default_model_dump_match_static_qualified_source() -> None:
-    call, shown = documentation_example(FbaAPI.ShipmentReceiptRecords);saved=provenance()
+    call, shown = documentation_example(FbaAPI.ShipmentReceiptRecords)
+    saved=provenance()
     args={kw.arg:ast.literal_eval(kw.value) for kw in call.keywords}
     assert args["date"] == "2026-09-03"
     assert {k: v for k, v in args.items() if k != "date"} == saved["request_example_at_authoring"]
@@ -72,15 +75,18 @@ def test_call_and_full_default_model_dump_match_static_qualified_source() -> Non
     wire=validate_output_structure(shown,schema.ShipmentReceiptRecords)
     parsed=schema.ShipmentReceiptRecords.model_validate(deepcopy(wire))
     for alias in (False,True):
-        for mode in ("python","json"):assert parsed.model_dump(mode=mode,by_alias=alias) == shown
+        for mode in ("python","json"):
+            assert parsed.model_dump(mode=mode,by_alias=alias) == shown
         assert json.loads(parsed.model_dump_json(by_alias=alias)) == shown
 
 
 @pytest.mark.parametrize("model",MODELS,ids=lambda model:model.__module__+'.'+model.__name__)
 def test_every_owned_field_format_and_complete_example_has_frozen_source(model: type[BaseModel]) -> None:
-    saved=provenance();sources=saved["field_sources"]
+    saved=provenance()
+    sources=saved["field_sources"]
     for name in model.__annotations__:
-        field=model.model_fields[name];key=model.__module__.split('.')[-1]+'.'+model.__name__+'.'+name
+        field=model.model_fields[name]
+        key=model.__module__.split('.')[-1]+'.'+model.__name__+'.'+name
         assert field.description and '\n' not in field.description and '\\n' not in field.description
         assert len(field.examples)==1 and first(field.examples)==field.examples
         assert sources[key]["example"]==field.examples[0]

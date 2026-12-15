@@ -119,19 +119,6 @@ def test_product_brands_formal_fixtures() -> None:
     from sample_collection import validate_fixture_inventory
 
     ENDPOINT = "product.ProductBrands"
-    LABELS = ('first-two',
-     'length-one',
-     'length-two',
-     'offset-one',
-     'omitted',
-     'length-one-only',
-     'offset-zero-only',
-     'explicit-none',
-     'length-1000',
-     'length-1001',
-     'length-zero',
-     'tail',
-     'first-two-repeat')
 
     manifest_name = "product_brands-manifest.json"
     manifest = load_json_bytes((_DIR / manifest_name).read_bytes())

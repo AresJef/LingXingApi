@@ -19,7 +19,8 @@ METHODS=tuple(row[0] for row in (*DAILY,*HOURLY))
 
 @pytest.mark.parametrize('method',METHODS)
 def test_report_method_documentation_has_real_public_output_and_actual_arguments(method: str) -> None:
-    model=getattr(schema,method);doc=inspect.getdoc(getattr(AdsAPI,method))
+    model=getattr(schema,method)
+    doc=inspect.getdoc(getattr(AdsAPI,method))
     assert '## Docs' in doc and '领星接口文档: 新广告 - 报告.' in doc
     assert doc.index('## Docs')<doc.index('Args:')<doc.index('Returns:')<doc.index('Examples:')
     assert all(word not in doc for word in ('实测','样本','采集','本次'))
@@ -36,7 +37,8 @@ def row_models() -> tuple[type[BaseModel], ...]:
     for method in METHODS:
         row=get_args(getattr(schema,method).model_fields['data'].annotation)[0]
         for model in row.__mro__:
-            if model.__module__=='lingxingapi.ads.schema':result.add(model)
+            if model.__module__=='lingxingapi.ads.schema':
+                result.add(model)
     return tuple(result)
 
 
@@ -74,8 +76,10 @@ def test_report_parameter_docs_and_examples_match_existing_model(model: type[Bas
         assert '不转换时区' in doc
     data={}
     for name,field in model.model_fields.items():
-        if field.examples:data[field.alias or name]=field.examples[0]
-        elif name in {'offset','length'}:data[name]=0 if name=='offset' else 2
+        if field.examples:
+            data[field.alias or name]=field.examples[0]
+        elif name in {'offset','length'}:
+            data[name]=0 if name=='offset' else 2
     assert model.model_validate_params(data)
     for name in model.__annotations__:
         field=model.model_fields[name]

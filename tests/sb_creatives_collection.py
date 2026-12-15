@@ -70,7 +70,8 @@ def validate_creative_collection(
         assert status == ('proved' if equal[name] else 'failed'), '分页状态与本轮证据不符'
         if name == 'token_priority' and equal[name]:
             assert not same_data(reference_rows[:2], reference_rows[2:4]), '分页区间无法区分，不能证明游标优先级'
-        if status == 'failed':failures.append(name)
+        if status == 'failed':
+            failures.append(name)
     for name in ('identifiers', 'cross_identifier_priority'):
         assert checks[name]['status'] in {'proved', 'observed'}, '非分页检查未通过'
     baseline = checks['baseline_stability']['status']

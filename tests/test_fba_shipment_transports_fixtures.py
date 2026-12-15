@@ -7,7 +7,6 @@ from support.collections.fba_shipment_transports import collection_evidence as e
 
 from copy import deepcopy
 import json
-from pathlib import Path
 import re
 from typing import get_type_hints
 
@@ -21,7 +20,7 @@ from shipment_transports_helpers import FIELD_PAIRS, SUCCESS_LABELS, load_publis
 
 def test_complete_public_collection_is_self_contained_and_has_no_new_business_attempts() -> None:
     manifest, raws = load_published_collection()
-    bodies = checked_request_bindings(manifest, raws, "7d091ce5f63215aa6e48eae82483eadcd153a5f900deb75d3faf298f1f1bd481")
+    checked_request_bindings(manifest, raws, "7d091ce5f63215aa6e48eae82483eadcd153a5f900deb75d3faf298f1f1bd481")
     checks, coverage = evaluate_public(next(iter(raws.values())), manifest["targets"][0])
     check_public_relationships(manifest, checks, coverage)
     before = deepcopy((manifest, raws))

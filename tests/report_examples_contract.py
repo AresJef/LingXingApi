@@ -9,7 +9,6 @@ from copy import deepcopy
 import inspect
 import json
 from pathlib import Path
-import re
 import types
 from typing import Annotated, Union, get_args, get_origin
 
@@ -55,7 +54,8 @@ def validate_report_metric_examples(function: Callable[..., object], model: type
     _, shown = documentation_example(function)
     actual_rows = {"api": shown["data"][0], "schema_data": model.model_fields["data"].examples[0][0]}
     quality = evidence["representative_quality"]
-    positive = lambda value: type(value) in (int, float) and value > 0
+    def positive(value):
+        return type(value) in (int, float) and value > 0
     assert set(quality["public_metrics"]) == set(fields)
     assert quality["maximum_positive_metrics"] == sum(map(positive, quality["public_metrics"].values()))
     for kind, actual in actual_rows.items():

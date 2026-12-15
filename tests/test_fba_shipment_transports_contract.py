@@ -304,17 +304,28 @@ def test_parsed_corruption_of_all_metadata_later_rows_types_values_order_and_cou
 
     def parse(cls, value: object, **kwargs: object) -> schema.ShipmentTransports:
         parsed = original(value, **kwargs)
-        if corruption in {"code", "response_count", "total_count"}: setattr(parsed, corruption, 99)
-        elif corruption in {"message", "request_id", "response_time"}: setattr(parsed, corruption, "private-value-sentinel")
-        elif corruption == "errors": parsed.errors = ["private-value-sentinel"]
-        elif corruption == "count_bool": parsed.response_count = True
-        elif corruption == "total_bool": parsed.total_count = True
-        elif corruption == "data_type": parsed.data = tuple(parsed.data)
-        elif corruption == "row_type": parsed.data[1] = parsed.data[1].model_dump()
-        elif corruption == "row_value": parsed.data[1].transport_alias = "private-value-sentinel"
-        elif corruption == "row_missing": delattr(parsed.data[1], "transport_alias")
-        elif corruption == "row_order": parsed.data.reverse()
-        elif corruption == "row_empty": parsed.data = []
+        if corruption in {"code", "response_count", "total_count"}:
+            setattr(parsed, corruption, 99)
+        elif corruption in {"message", "request_id", "response_time"}:
+            setattr(parsed, corruption, "private-value-sentinel")
+        elif corruption == "errors":
+            parsed.errors = ["private-value-sentinel"]
+        elif corruption == "count_bool":
+            parsed.response_count = True
+        elif corruption == "total_bool":
+            parsed.total_count = True
+        elif corruption == "data_type":
+            parsed.data = tuple(parsed.data)
+        elif corruption == "row_type":
+            parsed.data[1] = parsed.data[1].model_dump()
+        elif corruption == "row_value":
+            parsed.data[1].transport_alias = "private-value-sentinel"
+        elif corruption == "row_missing":
+            delattr(parsed.data[1], "transport_alias")
+        elif corruption == "row_order":
+            parsed.data.reverse()
+        elif corruption == "row_empty":
+            parsed.data = []
         return parsed
 
     monkeypatch.setattr(schema.ShipmentTransports, "model_validate", classmethod(parse))
@@ -357,18 +368,30 @@ def test_all_four_dump_modes_check_complete_types_values_aliases_counts_and_late
         if kwargs.get("by_alias", False) != by_alias or kwargs.get("mode", "python") != mode:
             return value
         row = value["data"][1]
-        if corruption == "missing": del row["transport_alias"]
-        elif corruption == "extra": row["private-key-sentinel"] = "private-value-sentinel"
-        elif corruption == "wire_alias": row["alphaAliasName"] = row.pop("transport_alias")
-        elif corruption == "metadata": value["request_id"] = "private-value-sentinel"
-        elif corruption == "errors_null": value["errors"] = None
-        elif corruption == "count_bool": value["response_count"] = True
-        elif corruption == "later_value": row["transport_alias"] = "private-value-sentinel"
-        elif corruption == "later_type": row["transport_alias"] = None
-        elif corruption == "row_order": value["data"].reverse()
-        elif corruption == "row_empty": value["data"] = []
-        elif corruption == "nan": value["errors"] = [float("nan")]
-        elif corruption == "root_null": return None
+        if corruption == "missing":
+            del row["transport_alias"]
+        elif corruption == "extra":
+            row["private-key-sentinel"] = "private-value-sentinel"
+        elif corruption == "wire_alias":
+            row["alphaAliasName"] = row.pop("transport_alias")
+        elif corruption == "metadata":
+            value["request_id"] = "private-value-sentinel"
+        elif corruption == "errors_null":
+            value["errors"] = None
+        elif corruption == "count_bool":
+            value["response_count"] = True
+        elif corruption == "later_value":
+            row["transport_alias"] = "private-value-sentinel"
+        elif corruption == "later_type":
+            row["transport_alias"] = None
+        elif corruption == "row_order":
+            value["data"].reverse()
+        elif corruption == "row_empty":
+            value["data"] = []
+        elif corruption == "nan":
+            value["errors"] = [float("nan")]
+        elif corruption == "root_null":
+            return None
         return value
 
     monkeypatch.setattr(schema.ShipmentTransports, "model_dump", dump)

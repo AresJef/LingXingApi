@@ -120,7 +120,7 @@ def validate_shipment_settlements_response(
         if p[k] is not None:
             fail("ShipmentSettlements分页辅助值出现未验证的非null结构：" + k)
     expected = []
-    for index, row in enumerate(p["records"]):
+    for _index, row in enumerate(p["records"]):
         if type(row) is not dict or set(row) != set(WIRE_FIELDS):
             fail("ShipmentSettlements记录字段缺失或出现未知字段")
         values = {}

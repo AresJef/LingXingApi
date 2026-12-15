@@ -5,7 +5,6 @@ import json
 from typing import NoReturn, get_origin, get_args
 from pydantic import BaseModel
 from lingxingapi.product import schema
-from lingxingapi.base import schema as base_schema
 from response_contract import ContractError, _validation_input
 ENDPOINT = "product.Products"
 ROOT_KEYS = {"code", "message", "error_details", "request_id", "response_time", "data", "total"}
@@ -22,7 +21,7 @@ def same(a: object, b: object) -> bool:
     if isinstance(a, dict):
         return list(a) == list(b) and all(same(a[k], b[k]) for k in a)
     if isinstance(a, list):
-        return len(a) == len(b) and all(same(x,y) for x,y in zip(a,b))
+        return len(a) == len(b) and all(same(x,y) for x,y in zip(a,b, strict=True))
     return a == b
 
 def shape(value: object, annotation: object, output: bool = False, path: str = "$") -> None:
@@ -30,7 +29,7 @@ def shape(value: object, annotation: object, output: bool = False, path: str = "
     if origin is list:
         if type(value) is not list:
             fail(path + ": expected list")
-        for i, item in enumerate(value):
+        for _i, item in enumerate(value):
             shape(item, get_args(annotation)[0], output, path + "[]")
     elif isinstance(annotation, type) and issubclass(annotation, BaseModel):
         if type(value) is not dict:

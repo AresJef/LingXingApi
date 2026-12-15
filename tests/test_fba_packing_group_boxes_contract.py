@@ -113,7 +113,7 @@ PUBLIC_PATHS = {
 ALIASES = [
     (location, wire, public)
     for location in ("group", "box", "product")
-    for wire, public in zip(WIRE_KEYS[location], PUBLIC_KEYS[location])
+    for wire, public in zip(WIRE_KEYS[location], PUBLIC_KEYS[location], strict=True)
     if wire != public
 ] + [
     ("data", "inboundPlanId", "inbound_plan_id"),
@@ -204,16 +204,16 @@ def test_complete_wire_uses_real_sdk_and_preserves_all_nested_fields_and_raw() -
     assert type(parsed) is schema.PackingGroupBoxes
     assert type(parsed.response_count) is type(parsed.total_count) is int
     assert parsed.response_count == parsed.total_count == 2
-    for wire_group, group in zip(raw["data"]["packingGroupList"], parsed.data):
+    for wire_group, group in zip(raw["data"]["packingGroupList"], parsed.data, strict=True):
         assert type(group) is schema.PackingGroupWithBoxes
         assert group.packing_group_id == wire_group["packingGroupId"]
-        for wire_box, box in zip(wire_group["shipmentPackingList"], group.boxes):
+        for wire_box, box in zip(wire_group["shipmentPackingList"], group.boxes, strict=True):
             assert type(box) is schema.PackingGroupBox
             assert type(box.box_seq) is int and box.box_seq == int(
                 wire_box["localBoxId"]
             )
             assert box.box_id == "" and box.box_item_qty == wire_box["total"]
-            for wire_product, product in zip(wire_box["productList"], box.items):
+            for wire_product, product in zip(wire_box["productList"], box.items, strict=True):
                 assert type(product) is schema.PackingGroupBoxProduct
                 assert product.msku == wire_product["msku"]
                 assert (
@@ -577,7 +577,7 @@ def test_sdk_receives_complete_recursive_deepcopy_even_for_rejected_wire(
                 assert_copy(left[key], right[key])
         elif type(left) is list:
             assert left is not right
-            for a, b in zip(left, right):
+            for a, b in zip(left, right, strict=True):
                 assert_copy(a, b)
 
     def inspect_copy(cls, value: dict[str, object], **kwargs: object) -> schema.PackingGroupBoxes:

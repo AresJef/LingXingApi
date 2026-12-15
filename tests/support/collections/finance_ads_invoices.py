@@ -68,7 +68,8 @@ def collection_evidence(
             label + "/sids",
             not body.get("sids") or all(row["sid"] in body["sids"] for row in records),
         )
-    rr = lambda label: rows(raws[label])
+    def rr(label):
+        return rows(raws[label])
     ref = rr("short-complete-reference")
     check(
         "short-reference-complete",

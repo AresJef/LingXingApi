@@ -14,7 +14,7 @@ import pytest
 from pydantic import ValidationError
 from lingxingapi import errors
 from lingxingapi.finance import param, route
-from lingxingapi.finance.api import FinanceAPI, INCOME_STATEMENT_TRANSACTION_STATUS
+from lingxingapi.finance.api import FinanceAPI
 
 BASE = dict(start_date="2026-10-10", end_date="2026-10-15")
 BODY = dict(startDate="2026-10-10", endDate="2026-10-15")

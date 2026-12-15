@@ -123,7 +123,7 @@ def _same(actual: object, expected: object) -> bool:
     if isinstance(actual, dict) and isinstance(expected, dict):
         return tuple(actual) == tuple(expected) and all(_same(actual[k], expected[k]) for k in expected)
     if isinstance(actual, list) and isinstance(expected, list):
-        return len(actual) == len(expected) and all(_same(x, y) for x, y in zip(actual, expected))
+        return len(actual) == len(expected) and all(_same(x, y) for x, y in zip(actual, expected, strict=True))
     return actual == expected
 
 

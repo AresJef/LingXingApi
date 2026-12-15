@@ -195,7 +195,7 @@ def _value_issues(
         if len(wire) != len(parsed):
             return [f"{path}: SDK 解析改变元素数量"]
         return [
-            issue for index, (before, after) in enumerate(zip(wire, parsed))
+            issue for index, (before, after) in enumerate(zip(wire, parsed, strict=True))
             for issue in _value_issues(before, after, get_args(annotation)[0], f"{path}[{index}]")
         ]
     expected = scalar_validator.validate_python(deepcopy(wire))

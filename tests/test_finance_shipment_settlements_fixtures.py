@@ -8,7 +8,8 @@ from support.collections.finance_shipment_settlements import (
     rows as response_rows,
 )
 from lingxingapi.finance import param
-import hashlib, json
+import hashlib
+import json
 from pathlib import Path
 from finance_shipment_settlements_contract import validate_shipment_settlements_response
 

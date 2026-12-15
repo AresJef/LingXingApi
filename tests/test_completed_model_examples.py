@@ -69,7 +69,8 @@ def test_completed_own_fields_have_serializable_single_element_examples(model: t
         json.dumps(field.examples)
         check(field.examples[0])  # 表达式仍为不透明字符串，不解析或截断内部条件。
     if model not in PARAMETERS and model.model_fields.keys() <= model.__annotations__.keys():
-        validate_field_examples(model)
+        defaults = {"bidding": ""} if model is ads_schema.SdCampaign else None
+        validate_field_examples(model, defaults=defaults)
 
 
 @pytest.mark.parametrize("model", PARAMETERS, ids=lambda model: model.__name__)

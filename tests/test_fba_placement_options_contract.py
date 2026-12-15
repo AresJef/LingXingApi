@@ -96,7 +96,7 @@ PUBLIC_PATHS = {
 ALIASES = [
     (location, wire_name, public_name)
     for location in PUBLIC_KEYS
-    for wire_name, public_name in zip(WIRE_KEYS[location], PUBLIC_KEYS[location])
+    for wire_name, public_name in zip(WIRE_KEYS[location], PUBLIC_KEYS[location], strict=True)
     if wire_name != public_name
 ] + [("data", "inboundPlanId", "inbound_plan_id"), ("data", "placementOptionList", "data")]
 NULLABLE_FIELDS = (
@@ -175,20 +175,20 @@ def test_complete_wire_uses_real_sdk_and_preserves_every_nested_value_and_type()
     assert type(parsed) is schema.PlacementOptions
     assert type(parsed.response_count) is type(parsed.total_count) is int
     assert parsed.response_count == parsed.total_count == 2
-    for wire_option, option in zip(raw["data"]["placementOptionList"], parsed.data):
+    for wire_option, option in zip(raw["data"]["placementOptionList"], parsed.data, strict=True):
         assert type(option) is schema.PlacementOption
         assert type(option.total_fee) is float and option.total_fee == float(wire_option["feeCount"])
         assert type(option.expiration) is schema.PlacementOptionExpiration
         assert type(option.expiration.offset) is schema.PlacementOptionExpirationOffset
         assert type(option.expiration.offset.rules) is schema.PlacementOptionExpirationOffsetRules
-        for wire_fee, fee in zip(wire_option["fees"], option.fees):
+        for wire_fee, fee in zip(wire_option["fees"], option.fees, strict=True):
             assert type(fee) is schema.PlacementOptionFee
             assert type(fee.amount) is float and fee.amount == float(wire_fee["amount"])
-        for wire_shipment, shipment in zip(wire_option["shipmentInformationList"], option.shipments):
+        for wire_shipment, shipment in zip(wire_option["shipmentInformationList"], option.shipments, strict=True):
             assert type(shipment) is schema.PlacementOptionShipment
             assert type(shipment.ship_to_address) is schema.PlacementOptionShipmentAddress
             assert shipment.inbound_region == shipment.ship_to_address.address_line2 == ""
-            for wire_item, item in zip(wire_shipment["itemList"], shipment.items):
+            for wire_item, item in zip(wire_shipment["itemList"], shipment.items, strict=True):
                 assert type(item) is schema.PlacementOptionItem
                 assert item.msku == wire_item["msku"]
                 assert type(item.item_qty) is int and item.item_qty == wire_item["quantity"]
@@ -196,7 +196,7 @@ def test_complete_wire_uses_real_sdk_and_preserves_every_nested_value_and_type()
     assert set(dumped) == {"code", "message", "errors", "request_id", "response_time", "response_count", "total_count", "data"}
     for location, keys in PUBLIC_KEYS.items():
         assert set(at(dumped, PUBLIC_PATHS[location])) == set(keys)
-        for wire_name, public_name in zip(WIRE_KEYS[location], keys):
+        for wire_name, public_name in zip(WIRE_KEYS[location], keys, strict=True):
             expected = wire(raw, location)[wire_name]
             if type(expected) in (dict, list):
                 continue
@@ -631,34 +631,60 @@ def test_parse_corruption_to_any_public_level_is_detected_safely(
         parsed = original_validate(value, **kwargs)
         option = parsed.data[0]
         shipment = option.shipments[0]
-        if corruption == "code": parsed.code = False
-        elif corruption == "metadata": parsed.request_id = "private-parse-sentinel"
-        elif corruption == "errors": parsed.errors = ["private-parse-sentinel"]
+        if corruption == "code":
+            parsed.code = False
+        elif corruption == "metadata":
+            parsed.request_id = "private-parse-sentinel"
+        elif corruption == "errors":
+            parsed.errors = ["private-parse-sentinel"]
         elif corruption in {"count", "total", "count_bool", "total_bool"}:
             setattr(parsed, "total_count" if corruption.startswith("total") else "response_count", True if corruption.endswith("bool") else 3)
-        elif corruption == "data_type": parsed.data = {}
-        elif corruption == "option_value": option.placement_status = "private-parse-sentinel"
-        elif corruption == "fee_value": option.fees[0].amount = 1.0
-        elif corruption == "fee_type": option.total_fee = 0
-        elif corruption == "date_value": option.expiration.minute = 36
-        elif corruption == "date_type": option.expiration.month = "5"
-        elif corruption == "offset_type": option.expiration.offset.seconds = False
-        elif corruption == "rule_value": option.expiration.offset.rules.transitions = ["private-parse-sentinel"]
-        elif corruption == "rule_type": option.expiration.offset.rules.fixed_offset = 1
-        elif corruption == "address_value": shipment.ship_to_address.city = "private-parse-sentinel"
-        elif corruption == "nullable_default": shipment.inbound_region = None
-        elif corruption == "shipment_value": shipment.shipment_name = "private-parse-sentinel"
-        elif corruption == "quantity_value": shipment.items[0].item_qty = 99
-        elif corruption == "quantity_type": shipment.items[0].item_qty = "1"
-        elif corruption == "options_empty": parsed.data = []
-        elif corruption == "fees_empty": option.fees = []
-        elif corruption == "shipments_empty": option.shipments = []
-        elif corruption == "items_empty": shipment.items = []
-        elif corruption == "option_order": parsed.data.reverse()
-        elif corruption == "fee_order": option.fees.reverse()
-        elif corruption == "shipment_order": option.shipments.reverse()
-        elif corruption == "item_order": shipment.items.reverse()
-        elif corruption == "item_tuple": shipment.items = tuple(shipment.items)
+        elif corruption == "data_type":
+            parsed.data = {}
+        elif corruption == "option_value":
+            option.placement_status = "private-parse-sentinel"
+        elif corruption == "fee_value":
+            option.fees[0].amount = 1.0
+        elif corruption == "fee_type":
+            option.total_fee = 0
+        elif corruption == "date_value":
+            option.expiration.minute = 36
+        elif corruption == "date_type":
+            option.expiration.month = "5"
+        elif corruption == "offset_type":
+            option.expiration.offset.seconds = False
+        elif corruption == "rule_value":
+            option.expiration.offset.rules.transitions = ["private-parse-sentinel"]
+        elif corruption == "rule_type":
+            option.expiration.offset.rules.fixed_offset = 1
+        elif corruption == "address_value":
+            shipment.ship_to_address.city = "private-parse-sentinel"
+        elif corruption == "nullable_default":
+            shipment.inbound_region = None
+        elif corruption == "shipment_value":
+            shipment.shipment_name = "private-parse-sentinel"
+        elif corruption == "quantity_value":
+            shipment.items[0].item_qty = 99
+        elif corruption == "quantity_type":
+            shipment.items[0].item_qty = "1"
+        elif corruption == "options_empty":
+            parsed.data = []
+        elif corruption == "fees_empty":
+            option.fees = []
+        elif corruption == "shipments_empty":
+            option.shipments = []
+        elif corruption == "items_empty":
+            shipment.items = []
+        elif corruption == "option_order":
+            parsed.data.reverse()
+        elif corruption == "fee_order":
+            option.fees.reverse()
+        elif corruption == "shipment_order":
+            option.shipments.reverse()
+        elif corruption == "item_order":
+            shipment.items.reverse()
+        elif corruption == "item_tuple":
+            shipment.items = tuple(shipment.items)
         return parsed
 
     monkeypatch.setattr(schema.PlacementOptions, "model_validate", classmethod(corrupt_parse))
@@ -688,39 +714,72 @@ def test_both_json_dumps_are_checked_for_shapes_fields_types_values_and_json(
             return value
         option = value["data"][0]
         shipment = option["shipments"][0]
-        if corruption == "missing": del shipment["items"][0]["asin"]
-        elif corruption == "unknown": value["private-output-key-sentinel"] = "private-output-value-sentinel"
-        elif corruption == "wire_alias": option["placementOptionId"] = option.pop("placement_option_id")
-        elif corruption == "count": value["response_count"] = 3
-        elif corruption == "total_bool": value["total_count"] = True
-        elif corruption == "metadata": value["request_id"] = "private-output-value-sentinel"
-        elif corruption == "errors": value["errors"] = ["private-output-value-sentinel"]
-        elif corruption == "amount_type": option["total_fee"] = 0
-        elif corruption == "amount_value": option["fees"][0]["amount"] = 1.0
-        elif corruption == "date_type": option["expiration"]["month"] = "5"
-        elif corruption == "date_value": option["expiration"]["minute"] = 36
-        elif corruption == "offset": option["expiration"]["offset"]["seconds"] = False
-        elif corruption == "rule": option["expiration"]["offset"]["rules"]["fixed_offset"] = 1
-        elif corruption == "address": shipment["ship_to_address"]["city"] = "private-output-value-sentinel"
-        elif corruption == "shipment": shipment["shipment_name"] = "private-output-value-sentinel"
-        elif corruption == "item_type": shipment["items"][0]["item_qty"] = "1"
-        elif corruption == "item_value": shipment["items"][0]["item_qty"] = 99
-        elif corruption == "options_empty": value["data"] = []
-        elif corruption == "fees_empty": option["fees"] = []
-        elif corruption == "shipments_empty": option["shipments"] = []
-        elif corruption == "items_empty": shipment["items"] = []
-        elif corruption == "option_order": value["data"].reverse()
-        elif corruption == "item_order": shipment["items"].reverse()
-        elif corruption == "nan": value["errors"] = [float("nan")]
-        elif corruption == "root_null": return None
-        elif corruption == "root_array": return []
-        elif corruption == "option_null": value["data"] = [None]
-        elif corruption == "expiration_null": option["expiration"] = None
-        elif corruption == "rules_null": option["expiration"]["offset"]["rules"] = None
-        elif corruption == "fee_null": option["fees"] = [None]
-        elif corruption == "shipment_null": option["shipments"] = [None]
-        elif corruption == "address_null": shipment["ship_to_address"] = None
-        elif corruption == "item_null": shipment["items"] = [None]
+        if corruption == "missing":
+            del shipment["items"][0]["asin"]
+        elif corruption == "unknown":
+            value["private-output-key-sentinel"] = "private-output-value-sentinel"
+        elif corruption == "wire_alias":
+            option["placementOptionId"] = option.pop("placement_option_id")
+        elif corruption == "count":
+            value["response_count"] = 3
+        elif corruption == "total_bool":
+            value["total_count"] = True
+        elif corruption == "metadata":
+            value["request_id"] = "private-output-value-sentinel"
+        elif corruption == "errors":
+            value["errors"] = ["private-output-value-sentinel"]
+        elif corruption == "amount_type":
+            option["total_fee"] = 0
+        elif corruption == "amount_value":
+            option["fees"][0]["amount"] = 1.0
+        elif corruption == "date_type":
+            option["expiration"]["month"] = "5"
+        elif corruption == "date_value":
+            option["expiration"]["minute"] = 36
+        elif corruption == "offset":
+            option["expiration"]["offset"]["seconds"] = False
+        elif corruption == "rule":
+            option["expiration"]["offset"]["rules"]["fixed_offset"] = 1
+        elif corruption == "address":
+            shipment["ship_to_address"]["city"] = "private-output-value-sentinel"
+        elif corruption == "shipment":
+            shipment["shipment_name"] = "private-output-value-sentinel"
+        elif corruption == "item_type":
+            shipment["items"][0]["item_qty"] = "1"
+        elif corruption == "item_value":
+            shipment["items"][0]["item_qty"] = 99
+        elif corruption == "options_empty":
+            value["data"] = []
+        elif corruption == "fees_empty":
+            option["fees"] = []
+        elif corruption == "shipments_empty":
+            option["shipments"] = []
+        elif corruption == "items_empty":
+            shipment["items"] = []
+        elif corruption == "option_order":
+            value["data"].reverse()
+        elif corruption == "item_order":
+            shipment["items"].reverse()
+        elif corruption == "nan":
+            value["errors"] = [float("nan")]
+        elif corruption == "root_null":
+            return None
+        elif corruption == "root_array":
+            return []
+        elif corruption == "option_null":
+            value["data"] = [None]
+        elif corruption == "expiration_null":
+            option["expiration"] = None
+        elif corruption == "rules_null":
+            option["expiration"]["offset"]["rules"] = None
+        elif corruption == "fee_null":
+            option["fees"] = [None]
+        elif corruption == "shipment_null":
+            option["shipments"] = [None]
+        elif corruption == "address_null":
+            shipment["ship_to_address"] = None
+        elif corruption == "item_null":
+            shipment["items"] = [None]
         return value
 
     monkeypatch.setattr(schema.PlacementOptions, "model_dump", corrupt_dump)

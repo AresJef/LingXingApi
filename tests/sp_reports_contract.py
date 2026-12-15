@@ -24,5 +24,6 @@ def validate_sp_report_response(raw: object, model: type[_Model]) -> _Model:
 
 def same_hour_rows(left: Sequence[_JSONValue],right: Sequence[_JSONValue]) -> bool:
     """仅小时复读：完整行（含内部列表顺序）及出现次数一致，原列表不改。"""
-    canonical=lambda value:json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)
+    def canonical(value):
+        return json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)
     return Counter(map(canonical,left))==Counter(map(canonical,right))

@@ -22,6 +22,16 @@ from documentation_contract import (
     validate_public_example,
 )
 import test_sp_campaigns
+from basic_contract import rename_empty_detail
+from lingxingapi.product.schema import EditProductGlobalAttributeResult
+
+
+def approved_empty(model: type, name: str, value: dict) -> bool:
+    return rename_empty_detail(model, name, value) or (
+        model is EditProductGlobalAttributeResult and name == "data" and value[name] == []
+    )
+
+
 
 BASIC_METHODS = ('Marketplaces', 'States', 'Sellers', 'ConceptSellers', 'Accounts', 'ExchangeRates', 'RenameSellers', 'EditExchangeRate')
 ADS_METHODS = ('AdProfiles', 'Portfolios', 'SpCampaigns', 'SpAdGroups', 'SpProducts', 'SpKeywords', 'SpTargets', 'SpNegativeKeywords', 'SpNegativeTargets', 'SbCampaigns', 'SbAdGroups', 'SbCreatives', 'SbKeywords', 'SbTargets', 'SbNegativeKeywords', 'SbNegativeTargets', 'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets', 'AdsOperationLogs')
@@ -72,7 +82,7 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
     from lingxingapi.base.schema import ResponseResult
 
     model = get_type_hints(method)['return']
-    shown = validate_documentation(method, model)
+    shown = validate_documentation(method, model, allow_empty=approved_empty)
     if method is BasicAPI.EditExchangeRate:
         assert model is ResponseResult and model.model_fields['data'].annotation is Any
         assert model.model_fields['data'].default is None and shown['data'] is None
@@ -101,7 +111,7 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
     replay['data'] = deepcopy(expected)
     if 'response_count' in replay:
         replay['response_count'] = len(expected) if type(expected) is list else 1
-    validate_public_example(replay, model)
+    validate_public_example(replay, model, allow_empty=approved_empty)
 
 
 @pytest.mark.parametrize('method', ('SpCampaigns', 'SbCampaigns', 'SdCampaigns'))
@@ -120,7 +130,7 @@ def test_campaign_budget_time_docs_share_confirmed_sp_description_and_nonempty_e
 
 @pytest.mark.parametrize('method', METHODS, ids=lambda method: method.__name__)
 def test_all_connected_documentation_has_valid_call_and_public_output(method: FunctionType) -> None:
-    shown = validate_documentation(method, get_type_hints(method)['return'])
+    shown = validate_documentation(method, get_type_hints(method)['return'], allow_empty=approved_empty)
     call, _ = documentation_example(method)
     arguments = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
     if method is BasicAPI.States:
@@ -156,7 +166,7 @@ def test_legal_fixture_changes_do_not_change_static_documentation_expectations(
         # Only the unwrapped response is synthesized in memory; it has no source label.
         raw = deepcopy(wrapper['response'])
         model = get_type_hints(method)['return']
-        shown_before = validate_documentation(method, model)
+        shown_before = validate_documentation(method, model, allow_empty=approved_empty)
         if mutation == 'metadata':
             raw['request_id'] = 'synthetic-documentation-regression'
             raw['response_time'] = '2002-06-08 12:34:56'
@@ -172,7 +182,7 @@ def test_legal_fixture_changes_do_not_change_static_documentation_expectations(
         model.model_validate(deepcopy(raw))
         with monkeypatch.context() as guard:
             guard.setattr(Path, 'read_bytes', forbid_fixture_read)
-            assert validate_documentation(method, model) == shown_before
+            assert validate_documentation(method, model, allow_empty=approved_empty) == shown_before
 
 
 @pytest.mark.parametrize('change', ['wrong_type', 'input_alias', 'missing_field', 'extra_field', 'empty_role', 'invalid_count', 'invalid_ellipsis'])
@@ -312,6 +322,6 @@ def test_write_documentation_replays_with_one_representative_at_the_signing_boun
     sign = AsyncMock(return_value=raw)
     result = asyncio.run(method(SimpleNamespace(_request_with_sign=sign), *args, **kwargs))
     sign.assert_awaited_once_with("POST", route, body=wire)
-    assert validate_documentation(method, get_type_hints(method)["return"]) == result.model_dump()
+    assert validate_documentation(method, get_type_hints(method)["return"], allow_empty=approved_empty) == result.model_dump()
     if name == "EditProductGlobalAttribute":
         assert "此例假定原属性只有一个值" in inspect.getdoc(method)

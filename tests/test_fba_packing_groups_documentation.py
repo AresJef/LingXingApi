@@ -51,7 +51,8 @@ def test_method_keeps_complete_nonempty_structure_and_explains_empty_ambiguity()
     from fba_packing_groups_contract import validate_packing_groups_response
     from test_fba_sta_plan_detail_documentation import wire
     envelope=wire(schema.PackingGroups,deepcopy(shown))
-    envelope.pop('response_count');envelope.pop('total')
+    envelope.pop('response_count')
+    envelope.pop('total')
     envelope['data']={'inboundPlanId':body['inboundPlanId'],'packingGroupList':envelope['data']}
     assert validate_packing_groups_response(envelope).model_dump(mode='json')==shown
     assert set(shown)==set(schema.PackingGroups.model_fields)

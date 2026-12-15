@@ -95,10 +95,12 @@ def test_tags_exemption_keeps_missing_fields_type_checks_and_contract_notice() -
     from sp_campaigns_contract import CONTRACT_NOTICE
     assert "data[*].tags" in CONTRACT_NOTICE and "SDK" in CONTRACT_NOTICE
     for patch in ({"daily_budget": None}, {"campaign_id": "invalid"}):
-        raw = response();raw["data"][0].update(tags=[],**patch)
+        raw = response()
+        raw["data"][0].update(tags=[],**patch)
         with pytest.raises(ContractError):
             validate_sp_campaigns_response(raw)
-    raw = response();raw["data"][0]["tags"] = []
+    raw = response()
+    raw["data"][0]["tags"] = []
     del raw["data"][0]["end_date"]
     with pytest.raises(ContractError):
         validate_sp_campaigns_response(raw)
@@ -163,7 +165,8 @@ def test_default_sdk_request_omits_optional_fields_and_uses_version_two() -> Non
 
 @pytest.mark.parametrize("value", [None, "2026-10-12 22:17:35", "", " 2026-10-12 22:17:35 ", "opaque-time-value"])
 def test_last_over_budget_at_maps_null_to_blank_and_preserves_existing_strings(value: str | None) -> None:
-    raw = response();raw["data"][0]["lastOverBudgetAt"] = value
+    raw = response()
+    raw["data"][0]["lastOverBudgetAt"] = value
     before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
     row = parsed.data[0]
@@ -179,7 +182,8 @@ def test_last_over_budget_at_maps_null_to_blank_and_preserves_existing_strings(v
 def test_last_over_budget_at_rejects_non_string_non_null_types(
     value: bool | dict[str, object] | float | int | list[str],
 ) -> None:
-    raw = response();raw["data"][0]["lastOverBudgetAt"] = value
+    raw = response()
+    raw["data"][0]["lastOverBudgetAt"] = value
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
     with pytest.raises(ContractError):
@@ -199,13 +203,15 @@ def test_last_over_budget_at_is_required_and_immediately_follows_daily_budget() 
         assert key in doc["required"] and "default" not in doc["properties"][key]
         assert doc["properties"][key]["type"] == "string"
         assert list(doc["properties"])[list(doc["properties"]).index("daily_budget") + 1] == key
-    raw = response();del raw["data"][0]["lastOverBudgetAt"]
+    raw = response()
+    del raw["data"][0]["lastOverBudgetAt"]
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
 
 
 def test_last_over_budget_at_validation_alias_does_not_enable_new_name_population() -> None:
-    raw = response();del raw["data"][0]["lastOverBudgetAt"]
+    raw = response()
+    del raw["data"][0]["lastOverBudgetAt"]
     raw["data"][0]["last_over_budget_at"] = None
     with pytest.raises(ValidationError):
         schema.SpCampaigns.model_validate(raw)
@@ -232,7 +238,8 @@ def test_real_sixteen_scene_fixture_collection_contracts_and_complete_data_relat
     for state in ("paused", "archived"):
         assert all(row["state"] == state for row in responses["state-" + state]["data"])
     assert "state" not in records["state-omitted"]["request"]
-    relationship = manifest["relationships"];reference = responses[relationship["reference"]]["data"]
+    relationship = manifest["relationships"]
+    reference = responses[relationship["reference"]]["data"]
     for kind in ("offset", "token"):
         assert same_data([row for label in relationship[kind + "_pages"] for row in responses[label]["data"]], reference)
     assert same_data(responses[relationship["token_control"]]["data"], responses[relationship["token_conflict"]]["data"])
@@ -243,7 +250,8 @@ def test_real_supplemental_fixture_normalizes_null_and_preserves_five_nonempty_s
     path = Path(__file__).with_name("fixtures") / "ads/basic/sp/sp_campaigns-last-over-budget-at.json"
     fixture = json.loads(path.read_bytes())
     assert fixture["source"] == "local_raw" and fixture["endpoint"] == "ads.SpCampaigns"
-    raw = fixture["response"];before = deepcopy(raw)
+    raw = fixture["response"]
+    before = deepcopy(raw)
     parsed = validate_sp_campaigns_response(raw)
     assert raw == before and len(parsed.data) == parsed.response_count == 100 and parsed.total_count == 1565
     assert sum(row.last_over_budget_at == "" for row in parsed.data) == 95
@@ -258,7 +266,7 @@ def test_real_supplemental_fixture_normalizes_null_and_preserves_five_nonempty_s
 def test_sp_campaign_field_documentation_examples_form_a_valid_public_record() -> None:
     examples = validate_field_examples(schema.SpCampaign)
     assert examples['last_over_budget_at']
-    for name, field in schema.SpCampaign.model_fields.items():
+    for _name, field in schema.SpCampaign.model_fields.items():
         assert field.description and "\n" not in field.description and "\\n" not in field.description
         assert all(word not in field.description for word in ("本次", "实测", "采集", "样本", "推定时区"))
 

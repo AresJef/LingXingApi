@@ -40,15 +40,18 @@ def test_real_daily_complete_responses_dates_identifiers_and_pagination(method: 
     before=deepcopy((manifest,records,responses))
     assert manifest['planned_requests']==13 and manifest['not_run']==[]
     assert len(records)+len(manifest.get('diagnostics',[]))==13
-    for check in manifest['checks'].values():assert check['status'] in {'proved','observed'}
+    for check in manifest['checks'].values():
+        assert check['status'] in {'proved','observed'}
     for label,raw in responses.items():
         parsed=validate_response(raw,getattr(schema,method))
         assert parsed.response_count==len(raw['data'])
         assert parsed.total_count==raw['total']
         assert all(row['report_date']==records[label]['request']['report_date'] for row in raw['data'])
         profile=records[label]['request'].get('profile_id')
-        if profile is not None:assert all(row['profile_id']==profile for row in raw['data'])
-    relationships=manifest['relationships'];reference=responses[relationships['reference']]['data']
+        if profile is not None:
+            assert all(row['profile_id']==profile for row in raw['data'])
+    relationships=manifest['relationships']
+    reference=responses[relationships['reference']]['data']
     assert len(reference)==4 and same_data(reference,responses[relationships['end_reference']]['data'])
     for kind in ('offset_pages','token_pages'):
         assert same_data([row for label in relationships[kind] for row in responses[label]['data']],reference)
@@ -67,7 +70,8 @@ def test_real_daily_fixture_replays_sdk_requests_with_published_cursor_source(me
             request['next_token']=responses[record['next_token_from']]['next_token']
         kwargs={**request,'sid':request.get('sid'),'profile_id':request.get('profile_id')}
         assert kwargs.pop('show_detail')==0
-        for key,value in discriminator.items():assert kwargs.pop(key)==value
+        for key,value in discriminator.items():
+            assert kwargs.pop(key)==value
         signed=AsyncMock(return_value=responses[label])
         parsed=asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),**kwargs))
         signed.assert_awaited_once_with('POST',url,body=request,headers={'X-API-VERSION':'2'})
@@ -101,9 +105,11 @@ def test_real_hourly_fixture_replays_fixed_aggregation_without_pagination(method
     _,records,responses=load_collection(DIRECTORY/(prefix+'-manifest.json'),'ads.'+method)
     _,url,aggregation=next(item for item in HOURLY if item[0]==method)
     for label,record in records.items():
-        request=deepcopy(record['request']);kwargs=dict(request)
+        request=deepcopy(record['request'])
+        kwargs=dict(request)
         assert record['next_token_from'] is None
-        for key,value in aggregation.items():assert kwargs.pop(key)==value
+        for key,value in aggregation.items():
+            assert kwargs.pop(key)==value
         signed=AsyncMock(return_value=responses[label])
         asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),**kwargs))
         signed.assert_awaited_once_with('POST',url,body=request, headers={"X-API-VERSION": "2"})

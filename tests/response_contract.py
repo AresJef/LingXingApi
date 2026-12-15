@@ -5,8 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import types
-from collections.abc import Iterable
-from pathlib import Path
+from collections.abc import Callable, Iterable
 from typing import Any, NoReturn, TypeVar, Union, get_args, get_origin
 
 from pydantic import AliasChoices, BaseModel, ValidationError
@@ -14,18 +13,9 @@ from pydantic.fields import FieldInfo
 from pydantic_core import CoreSchema, SchemaValidator
 from lingxingapi.base.api import _JSONValue
 from lingxingapi.base.schema import BaseResponse, ResponseV1
-from lingxingapi.basic.schema import Marketplaces, RenameSellersResult
 from lingxingapi.fields import ListOrNone2Empty
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_FIXTURE = ROOT / "tests/fixtures/basic/marketplaces.json"
 _Model = TypeVar("_Model", bound=BaseModel)
-
-RENAME_SELLERS_CONTRACT_NOTICE = (
-    "RenameSellers 明确契约：仅忽略原始顶层 total；模型验证失败数为 0 时允许空 failure_detail。"
-    "真实失败明细已观察到 sid=0、TEST 的店铺记录不存在；不代表其他失败原因已覆盖。"
-)
-
 
 class ContractError(AssertionError):
     status: str
@@ -34,10 +24,6 @@ class ContractError(AssertionError):
     def __init__(self, status: str, issues: Iterable[str]) -> None:
         self.status, self.issues = status, tuple(issues)
         super().__init__("\n".join(self.issues))
-
-
-def select_fixture_path(dataset: str | Path | None = None) -> Path:
-    return DEFAULT_FIXTURE if dataset is None else Path(dataset).expanduser().resolve()
 
 
 def has_model(annotation: object) -> bool:
@@ -205,7 +191,7 @@ def parsed_value_issues(
         if len(raw) != len(parsed):
             return [*issues, f"{path}: 模型解析改变数量"]
         args = get_args(selected)
-        return issues + [issue for index, (before, after) in enumerate(zip(raw, parsed))
+        return issues + [issue for index, (before, after) in enumerate(zip(raw, parsed, strict=True))
                          for issue in parsed_value_issues(before, after, f"{path}[{index}]", direction, args[0] if args else None)]
     if isinstance(raw, dict) and isinstance(parsed, dict):
         selected = _container_annotation(annotation, dict)
@@ -213,7 +199,7 @@ def parsed_value_issues(
         if len(raw) != len(parsed):
             return [*issues, f"{path}: 模型解析改变元素数量"]
         args = get_args(selected)
-        return issues + [issue for before, after in zip(raw.values(), parsed.values())
+        return issues + [issue for before, after in zip(raw.values(), parsed.values(), strict=True)
                          for issue in parsed_value_issues(before, after, f"{path}.<元素>", direction, args[1] if args else None)]
     return []
 
@@ -256,7 +242,7 @@ def _validation_input(value: object, annotation: object) -> object:
 
 
 def _validate_response(
-    raw: object, model: type[_Model], *, direction: str = "input", rename_success_empty: bool = False
+    raw: object, model: type[_Model], *, direction: str = "input", exception: Callable[[object, _Model], str | None] | None = None
 ) -> _Model:
     if not _successful_response(raw):
         raise ContractError("difference", ["$.code: 不是成功业务响应"])
@@ -267,14 +253,10 @@ def _validate_response(
         raise ContractError("difference", [*sorted(issues), *_schema_error_issues(exc, model)]) from None
     except Exception as exc:
         raise ContractError("difference", [*sorted(issues), f"当前 schema 解析失败：{type(exc).__name__}"]) from None
+    allowed = exception(raw, parsed) if exception else None
+
     def approved_issues(items: Iterable[str]) -> list[str]:
-        # 只有固定模型的显式入口启用；计数先经完整 SDK 模型验证，null 明细不获豁免。
-        if (rename_success_empty and model is RenameSellersResult and type(raw) is dict
-                and type(raw.get("data")) is dict and type(raw["data"].get("failure_detail")) is list
-                and not raw["data"]["failure_detail"] and parsed.data.failure == 0):
-            allowed = "$.data.failure_detail: 覆盖不足，空列表无法观察元素结构"
-            return [item for item in items if item != allowed]
-        return items
+        return [item for item in items if item != allowed]
 
     issues = approved_issues(issues)
     if issues:
@@ -296,37 +278,10 @@ def _validate_response(
 
 
 def validate_response(
-    raw: object, model: type[BaseModel] = Marketplaces, *, direction: str = "input"
+    raw: object, model: type[BaseModel], *, direction: str = "input"
 ) -> BaseModel:
     """公共默认入口始终严格；不因模型名称自动启用接口例外。"""
     return _validate_response(raw, model, direction=direction)
-
-
-def check_rename_sellers_scenario(parsed: RenameSellersResult, scenario: str | None) -> None:
-    """区分固定单项成功与 sid=0/TEST 的预期单项失败，不改变字段或类型规则。"""
-    if scenario is None:
-        return
-    data = parsed.data
-    if scenario == "success":
-        valid = data.success == 1 and data.failure == 0 and not data.failure_detail
-    elif scenario == "failure":
-        valid = (data.success == 0 and data.failure == 1 and len(data.failure_detail) == 1
-                 and data.failure_detail[0].sid == 0 and data.failure_detail[0].name == "TEST")
-    else:
-        raise ContractError("input_error", ["未知 RenameSellers 场景"])
-    if not valid:
-        raise ContractError("difference", [f"RenameSellers 场景不符：{scenario}；成功/失败计数或失败目标与固定请求不符"])
-
-
-def validate_rename_sellers_response(
-    raw: object, *, direction: str = "input", scenario: str | None = None
-) -> RenameSellersResult:
-    """已确认的专用契约；可额外要求固定成功/失败场景。"""
-    # total 是此接口获准忽略的原始字段；只构造核验视图，不修改 caller 或保存的数据。
-    view = {key: value for key, value in raw.items() if key != "total"} if direction == "input" and type(raw) is dict else raw
-    parsed = _validate_response(view, RenameSellersResult, direction=direction, rename_success_empty=True)
-    check_rename_sellers_scenario(parsed, scenario)
-    return parsed
 
 
 def load_json_bytes(data: bytes) -> _JSONValue:
@@ -349,29 +304,3 @@ def load_json_bytes(data: bytes) -> _JSONValue:
         raise
     except (UnicodeError, ValueError):
         raise ContractError("input_error", ["不是有效 UTF-8 JSON 或包含非标准数值"]) from None
-
-
-def validate_fixture(path: Path) -> Marketplaces:
-    fixture = load_json_bytes(path.read_bytes())
-    if type(fixture) is not dict or fixture.get("source") not in {"live", "local_raw"}:
-        raise ContractError("input_error", ["mock/synthetic 不能作为样本验收输入；local_raw 不证明真实来源"])
-    if fixture.get("endpoint") != "basic.Marketplaces":
-        raise ContractError("input_error", ["fixture 不是 basic.Marketplaces 响应"])
-    return validate_response(fixture.get("response"))
-
-
-
-def validate_rename_sellers_fixture(path: Path, *, scenario: str | None = None) -> RenameSellersResult:
-    """独立 RenameSellers fixture 入口，复用相同专用契约，不写样本。"""
-    path = Path(path)
-    if path.suffix != ".json" or path.is_symlink() or not path.is_file():
-        raise ContractError("input_error", [f"RenameSellers fixture 不存在或不是普通 JSON 文件：{path}"])
-    try:
-        fixture = load_json_bytes(path.read_bytes())
-    except OSError:
-        raise ContractError("input_error", ["RenameSellers fixture 无法读取"]) from None
-    if type(fixture) is not dict or fixture.get("source") not in {"live", "local_raw"}:
-        raise ContractError("input_error", ["mock/synthetic 不能作为样本验收输入；local_raw 不证明真实来源"])
-    if fixture.get("endpoint") != "basic.RenameSellers":
-        raise ContractError("input_error", ["fixture 不是 basic.RenameSellers 响应"])
-    return validate_rename_sellers_response(fixture.get("response"), scenario=scenario)

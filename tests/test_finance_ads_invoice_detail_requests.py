@@ -6,7 +6,7 @@ import socket
 from decimal import Decimal
 import pytest
 from pydantic import ValidationError
-from lingxingapi.finance import param, schema
+from lingxingapi.finance import param
 from lingxingapi.finance.api import FinanceAPI
 from lingxingapi.errors import InvalidParametersError
 

@@ -66,7 +66,8 @@ def test_actual_detail_collection_keeps_fixed_identity_and_complete_repeat_relat
 @pytest.mark.parametrize("label", SUCCESS_LABELS)
 def test_each_real_detail_uses_the_complete_existing_schema_and_keeps_raw_types(label: str) -> None:
     _, raws = load_collection()
-    raw = raws[label]; before = deepcopy(raw)
+    raw = raws[label]
+    before = deepcopy(raw)
     model = validate_sta_plan_detail_response(raw)
     assert raw == before
     assert model.response_count == model.total_count == 1

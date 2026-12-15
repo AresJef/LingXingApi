@@ -11,7 +11,6 @@ import hashlib
 import inspect
 import json
 from pathlib import Path
-import re
 import textwrap
 from typing import get_type_hints
 
@@ -103,9 +102,10 @@ def historical_documentation_view(shown: dict[str, object], api: str) -> dict[st
     assert hashlib.sha256(snapshot).hexdigest() == HISTORICAL_DOCSLOTS_SHA256
     saved = json.loads(snapshot)
     record = saved["interfaces"][api]
-    digest = lambda value: hashlib.sha256(json.dumps(
-        value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
-    ).encode()).hexdigest()
+    def digest(value):
+        return hashlib.sha256(json.dumps(
+            value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        ).encode()).hexdigest()
     comparison = shown
     if api == "PlacementOptions":
         comparison = _placement_option_fee_names(shown, historical=True)

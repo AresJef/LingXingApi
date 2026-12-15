@@ -36,25 +36,20 @@ def pytest_runtest_makereport(
         report.sections = []
 
 
-def pytest_addoption(parser: pytest.Parser) -> None:
-    parser.addoption(
-        "--marketplace-fixture",
-        default=None,
-        metavar="PATH",
-        help="指定 Marketplace 脱敏样本；默认读取公开测试样本",
-    )
-
-
 @pytest.fixture
 def contract_case(request: pytest.FixtureRequest) -> dict[str, object]:
     if hasattr(request.config, "_contract_case"):
         return request.config._contract_case
-    from response_contract import select_fixture_path
-    return {"fixture": select_fixture_path(request.config.getoption("--marketplace-fixture"))}
+    from basic_contract import select_fixture_path
+
+    return {"fixture": select_fixture_path()}
 
 
-@pytest.fixture(autouse=True)
-def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+def pytest_configure(config: pytest.Config) -> None:
+    """在导入测试模块前封锁网络，并在会话清理阶段恢复原始函数。"""
+    monkeypatch = pytest.MonkeyPatch()
+    config.add_cleanup(monkeypatch.undo)
+
     def blocked(*args: object, **kwargs: object) -> NoReturn:
         pytest.fail("正式回归禁止网络和 DNS")
 

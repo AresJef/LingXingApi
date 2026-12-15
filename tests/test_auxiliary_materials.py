@@ -183,12 +183,6 @@ def test_auxiliary_materials_formal_fixtures() -> None:
     from sample_collection import validate_fixture_inventory
 
     ENDPOINT = "product.AuxiliaryMaterials"
-    LABELS = ('first-two',
-     'offset-one-two',
-     'offset-two-two',
-     'length-one-only',
-     'omitted',
-     'explicit-none')
 
     labels = ("first-two", "offset-one-two", "offset-two-two", "length-one-only", "omitted", "explicit-none")
     manifest_path = _FIXTURES / "auxiliary_materials-manifest.json"

@@ -53,7 +53,8 @@ def test_full_public_collection_is_self_contained_and_zero_new_requests() -> Non
 def test_all_real_rows_keys_values_types_and_dump_modes_are_kept() -> None:
     manifest, raws = published()
     for label, raw in raws.items():
-        before = deepcopy(raw);parsed = validate(raw, scenario="empty_expected" if label == FIXTURE_LABELS[0] else None)
+        before = deepcopy(raw)
+        parsed = validate(raw, scenario="empty_expected" if label == FIXTURE_LABELS[0] else None)
         assert raw == before 
         assert parsed.response_count == parsed.total_count == len(raw["data"])
         _assert_wire_total(raw)

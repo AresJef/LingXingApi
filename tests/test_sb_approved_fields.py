@@ -76,7 +76,8 @@ def test_ignore_rules_do_not_hide_other_paths_or_unlisted_fields(method: str, wh
 
 @pytest.mark.parametrize('value', [None, '', '2026-10-03 01:06:43', ' opaque time '])
 def test_last_over_budget_at_is_required_and_maps_null_to_blank(value: str | None) -> None:
-    raw = response('SbCampaigns');raw['data'][0]['lastOverBudgetAt'] = value
+    raw = response('SbCampaigns')
+    raw['data'][0]['lastOverBudgetAt'] = value
     parsed = validate_sb_entity_response(raw, schema.SbCampaigns).data[0]
     expected = "" if value is None else value
     assert parsed.last_over_budget_at == expected and type(parsed.last_over_budget_at) is str
@@ -92,13 +93,15 @@ def test_last_over_budget_at_is_required_and_maps_null_to_blank(value: str | Non
 def test_new_time_field_does_not_accept_non_string_values(
     value: bool | dict[str, object] | float | int | list[object],
 ) -> None:
-    raw = response('SbCampaigns');raw['data'][0]['lastOverBudgetAt'] = value
+    raw = response('SbCampaigns')
+    raw['data'][0]['lastOverBudgetAt'] = value
     with pytest.raises(ValidationError):
         schema.SbCampaigns.model_validate(raw)
 
 
 def test_creative_type_is_required_without_new_enum_and_has_semantic_field_order() -> None:
-    raw = response('SbCampaigns');raw['data'][0]['creative_type'] = 'FUTURE_TYPE'
+    raw = response('SbCampaigns')
+    raw['data'][0]['creative_type'] = 'FUTURE_TYPE'
     assert validate_sb_entity_response(raw, schema.SbCampaigns).data[0].creative_type == 'FUTURE_TYPE'
     fields = list(schema.SbCampaign.model_fields)
     assert fields.index('campaign_name') < fields.index('creative_type') < fields.index('budget')
@@ -110,7 +113,8 @@ def test_creative_type_is_required_without_new_enum_and_has_semantic_field_order
 
 @pytest.mark.parametrize('value', [None, {}, {'unknown': 'nonempty'}, [1], 'opaque'])
 def test_creative_crop_and_deprecated_wire_id_are_ignored_at_only_the_approved_paths(value: dict[str, str] | list[int] | str | None) -> None:
-    raw = response('SbCreatives');row = raw['data'][0]
+    raw = response('SbCreatives')
+    row = raw['data'][0]
     row['creative_id'] = deepcopy(value)
     row['creative'].update(brandLogoCrop=deepcopy(value), customImageCrop=deepcopy(value),
         customImages=[{'assetId': 'synthetic-asset', 'url': 'https://example.test/a.jpg', 'crop': deepcopy(value)}])
@@ -126,11 +130,13 @@ def test_creative_crop_and_deprecated_wire_id_are_ignored_at_only_the_approved_p
 
 
 def test_approved_crops_keep_video_list_and_required_configuration_strict() -> None:
-    raw = response('SbCreatives');raw['data'][0]['creative']['customImages'] = []
+    raw = response('SbCreatives')
+    raw['data'][0]['creative']['customImages'] = []
     validate_sb_entity_response(raw, schema.SbCreatives)
     raw['data'][0]['video_creatives'] = {'unapproved': 'not a list'}
     with pytest.raises(ContractError):
         validate_sb_entity_response(raw, schema.SbCreatives)
-    raw = response('SbCreatives');del raw['data'][0]['creative']['creativeStatus']
+    raw = response('SbCreatives')
+    del raw['data'][0]['creative']['creativeStatus']
     with pytest.raises(ContractError):
         validate_sb_entity_response(raw, schema.SbCreatives)

@@ -9,8 +9,9 @@ import json
 import pytest
 from pydantic import BaseModel
 from lingxingapi.basic.schema import Marketplaces, RenameSellersResult
+from basic_contract import validate_rename_sellers_response, validate_rename_sellers_fixture
 from response_contract import (
-    ContractError, validate_response, validate_rename_sellers_response, validate_rename_sellers_fixture,
+    ContractError, validate_response,
 )
 
 

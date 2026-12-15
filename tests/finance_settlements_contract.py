@@ -82,7 +82,7 @@ def check_record(row: object, prefix: str) -> None:
         )
     if type(row["reconciliationResultMap"]) is not dict:
         fail(prefix + ".reconciliationResultMap必须为对象")
-    for key, value in row["reconciliationResultMap"].items():
+    for _key, value in row["reconciliationResultMap"].items():
         check_object(
             value,
             schema.SettlementReconciliation,

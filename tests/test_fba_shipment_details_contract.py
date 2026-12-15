@@ -410,30 +410,54 @@ def test_corrupted_parsed_values_shapes_selected_types_and_counts_fail_safely(
     def parse(cls, value: object, **kwargs: object) -> schema.ShipmentDetails:
         parsed = original(value, **kwargs)
         row = parsed.data[0]
-        if corruption in {"code", "response_count", "total_count"}: setattr(parsed, corruption, 99)
-        elif corruption in {"message", "request_id", "response_time"}: setattr(parsed, corruption, "private-parse-sentinel")
-        elif corruption == "errors": parsed.errors = ["private-parse-sentinel"]
-        elif corruption == "count_bool": parsed.response_count = True
-        elif corruption == "total_bool": parsed.total_count = True
-        elif corruption == "data_type": parsed.data = {}
-        elif corruption == "shipment_value": row.shipment_name = "private-parse-sentinel"
-        elif corruption == "shipment_type": parsed.data[0] = row.model_dump()
-        elif corruption == "contact_value": row.shipper_contact.shipper_name = "private-parse-sentinel"
-        elif corruption == "contact_type": row.shipper_contact = {}
-        elif corruption == "address_value": row.ship_to_address.city = "private-parse-sentinel"
-        elif corruption == "item_value": row.items[0].item_qty = 99
-        elif corruption == "item_type": row.items[0].item_qty = False
-        elif corruption == "tracking_value": row.tracking_numbers[0].box_id = "private-parse-sentinel"
-        elif corruption == "tracking_type": row.tracking_numbers[0] = None
-        elif corruption == "shipment_empty": parsed.data = []
-        elif corruption == "item_empty": row.items = []
-        elif corruption == "tracking_empty": row.tracking_numbers = []
-        elif corruption == "shipment_order": parsed.data.reverse()
-        elif corruption == "item_order": row.items.reverse()
-        elif corruption == "tracking_order": row.tracking_numbers.reverse()
-        elif corruption == "item_tuple": row.items = tuple(row.items)
-        elif corruption == "missing_contact": delattr(row, "shipper_contact")
-        elif corruption == "missing_item_field": delattr(row.items[0], "asin")
+        if corruption in {"code", "response_count", "total_count"}:
+            setattr(parsed, corruption, 99)
+        elif corruption in {"message", "request_id", "response_time"}:
+            setattr(parsed, corruption, "private-parse-sentinel")
+        elif corruption == "errors":
+            parsed.errors = ["private-parse-sentinel"]
+        elif corruption == "count_bool":
+            parsed.response_count = True
+        elif corruption == "total_bool":
+            parsed.total_count = True
+        elif corruption == "data_type":
+            parsed.data = {}
+        elif corruption == "shipment_value":
+            row.shipment_name = "private-parse-sentinel"
+        elif corruption == "shipment_type":
+            parsed.data[0] = row.model_dump()
+        elif corruption == "contact_value":
+            row.shipper_contact.shipper_name = "private-parse-sentinel"
+        elif corruption == "contact_type":
+            row.shipper_contact = {}
+        elif corruption == "address_value":
+            row.ship_to_address.city = "private-parse-sentinel"
+        elif corruption == "item_value":
+            row.items[0].item_qty = 99
+        elif corruption == "item_type":
+            row.items[0].item_qty = False
+        elif corruption == "tracking_value":
+            row.tracking_numbers[0].box_id = "private-parse-sentinel"
+        elif corruption == "tracking_type":
+            row.tracking_numbers[0] = None
+        elif corruption == "shipment_empty":
+            parsed.data = []
+        elif corruption == "item_empty":
+            row.items = []
+        elif corruption == "tracking_empty":
+            row.tracking_numbers = []
+        elif corruption == "shipment_order":
+            parsed.data.reverse()
+        elif corruption == "item_order":
+            row.items.reverse()
+        elif corruption == "tracking_order":
+            row.tracking_numbers.reverse()
+        elif corruption == "item_tuple":
+            row.items = tuple(row.items)
+        elif corruption == "missing_contact":
+            delattr(row, "shipper_contact")
+        elif corruption == "missing_item_field":
+            delattr(row.items[0], "asin")
         return parsed
 
     monkeypatch.setattr(schema.ShipmentDetails, "model_validate", classmethod(parse))
@@ -460,26 +484,46 @@ def test_all_dump_modes_check_exact_fields_values_types_order_and_counts(
         if kwargs.get("by_alias", False) != by_alias or kwargs.get("mode", "python") != mode:
             return value
         row = value["data"][0]
-        if corruption == "missing": del row["shipper_contact"]["shipper_name"]
-        elif corruption == "unknown": row["private-output-key-sentinel"] = "private-output-value-sentinel"
-        elif corruption == "wire_alias": row["shipperContact"] = row.pop("shipper_contact")
-        elif corruption == "count_bool": value["response_count"] = True
-        elif corruption == "metadata": value["request_id"] = "private-output-value-sentinel"
-        elif corruption == "errors_null": value["errors"] = None
-        elif corruption == "contact_value": row["shipper_contact"]["shipper_name"] = "private-output-value-sentinel"
-        elif corruption == "contact_type": row["shipper_contact"] = None
-        elif corruption == "address_value": row["ship_to_address"]["city"] = "private-output-value-sentinel"
-        elif corruption == "item_value": row["items"][0]["item_qty"] = 99
-        elif corruption == "item_type": row["items"][0]["item_qty"] = False
-        elif corruption == "tracking_value": row["tracking_numbers"][0]["box_id"] = "private-output-value-sentinel"
-        elif corruption == "data_empty": value["data"] = []
-        elif corruption == "items_empty": row["items"] = []
-        elif corruption == "tracking_empty": row["tracking_numbers"] = []
-        elif corruption == "shipment_order": value["data"].reverse()
-        elif corruption == "item_order": row["items"].reverse()
-        elif corruption == "tracking_order": row["tracking_numbers"].reverse()
-        elif corruption == "nan": value["errors"] = [float("nan")]
-        elif corruption == "root_null": return None
+        if corruption == "missing":
+            del row["shipper_contact"]["shipper_name"]
+        elif corruption == "unknown":
+            row["private-output-key-sentinel"] = "private-output-value-sentinel"
+        elif corruption == "wire_alias":
+            row["shipperContact"] = row.pop("shipper_contact")
+        elif corruption == "count_bool":
+            value["response_count"] = True
+        elif corruption == "metadata":
+            value["request_id"] = "private-output-value-sentinel"
+        elif corruption == "errors_null":
+            value["errors"] = None
+        elif corruption == "contact_value":
+            row["shipper_contact"]["shipper_name"] = "private-output-value-sentinel"
+        elif corruption == "contact_type":
+            row["shipper_contact"] = None
+        elif corruption == "address_value":
+            row["ship_to_address"]["city"] = "private-output-value-sentinel"
+        elif corruption == "item_value":
+            row["items"][0]["item_qty"] = 99
+        elif corruption == "item_type":
+            row["items"][0]["item_qty"] = False
+        elif corruption == "tracking_value":
+            row["tracking_numbers"][0]["box_id"] = "private-output-value-sentinel"
+        elif corruption == "data_empty":
+            value["data"] = []
+        elif corruption == "items_empty":
+            row["items"] = []
+        elif corruption == "tracking_empty":
+            row["tracking_numbers"] = []
+        elif corruption == "shipment_order":
+            value["data"].reverse()
+        elif corruption == "item_order":
+            row["items"].reverse()
+        elif corruption == "tracking_order":
+            row["tracking_numbers"].reverse()
+        elif corruption == "nan":
+            value["errors"] = [float("nan")]
+        elif corruption == "root_null":
+            return None
         return value
 
     monkeypatch.setattr(schema.ShipmentDetails, "model_dump", dump)

@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e '.[test]' build
-      - run: ruff check src
+      - run: ruff check src tests scripts
       - run: python -m pytest
       - name: Check public rules against the event baseline
         env:

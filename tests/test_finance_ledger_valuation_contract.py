@@ -9,7 +9,7 @@ import json
 import pytest
 
 from finance_ledger_valuation_contract import (
-    PAGE_KEYS, ROOT_KEYS, WIRE_FIELDS, REQUIRED_FIELDS, OPTIONAL_FIELDS, BLANK_FIELDS, CHANGE_FIELDS, validate_ledger_valuation_response,
+    PAGE_KEYS, ROOT_KEYS, WIRE_FIELDS, REQUIRED_FIELDS, OPTIONAL_FIELDS, BLANK_FIELDS, validate_ledger_valuation_response,
 )
 from lingxingapi.finance.schema import LedgerValuation, LedgerValuationItem
 from response_contract import ContractError, validate_response

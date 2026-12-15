@@ -1,13 +1,6 @@
 """Synthetic Settlement transport/collection inputs; never private captures."""
 
 from __future__ import annotations
-from collections.abc import Callable
-from support.json_types import JSONObject
-from support.json_types import JSONValue
-import pytest
-from copy import deepcopy
-from pathlib import Path
-import hashlib
 from test_finance_settlements_reconciliation import (
     settlement_values,
     month_values,
@@ -47,20 +40,3 @@ def synthetic_response() -> dict[str, object]:
             "searchCount": True,
         },
     }
-
-
-
-
-async def capture_collection(
-    directory: Path,
-    write: Callable[[Path, bytes], None],
-    *,
-    phase: Callable[[str], None]=lambda text: None,
-    monkeypatch: pytest.MonkeyPatch,
-) -> JSONObject:
-    import finance_settlements as adapter
-
-    install_collection_sources(
-        directory.parent / "synthetic-settlement-sources", monkeypatch
-    )
-    return await adapter.import_saved(directory=directory, write=write, phase=phase)

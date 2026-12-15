@@ -150,7 +150,7 @@ def test_approved_names_order_metadata_and_no_old_public_attributes() -> None:
     assert not hasattr(model, "currency_icon")
     assert model.currency_symbol == WIRE["currency_icon"]
     assert model.other_allocation_amt == WIRE["other_allocation_fee"]
-    for name, field in schema.AdsCampaignInvoice.model_fields.items():
+    for _name, field in schema.AdsCampaignInvoice.model_fields.items():
         assert field.is_required() and field.default_factory is None
         assert field.description and "\n" not in field.description
         assert "\\n" not in field.description

@@ -1,5 +1,7 @@
 """Offline request and behavior checks; no production writes."""
 from __future__ import annotations
+from pydantic import BaseModel
+from lingxingapi.purchase import param
 
 import asyncio
 from copy import deepcopy
@@ -79,8 +81,6 @@ def test_cancel_plan_preserves_plan_numbers(plans: list[str]) -> None:
     assert stub.calls == [("POST",route.CANCEL_PURCHASE_PLANS,{"plan_sn":plans,"reason":"SDK test completed"})]
 
 
-from pydantic import BaseModel
-from lingxingapi.purchase import param, route
 
 
 ENDPOINT_ROUTES: dict[str,str] = {
@@ -149,7 +149,7 @@ def test_formal_lifecycle_replay() -> None:
             else:
                 err_class = {400: errors.InvalidApiUrlError, 500: errors.InternalServerError}[raw["code"]]
                 reject = SigningBoundary(raw)
-                async def send_error(http_method: str, path: str, *, body: dict[str, object]) -> dict[str, object]:
+                async def send_error(http_method: str, path: str, *, body: dict[str, object], reject=reject, raw=raw) -> dict[str, object]:
                     reject.calls.append((http_method, path, body))
                     return parse_response_data(path, json.dumps(raw).encode(), False)
                 reject._request_with_sign = send_error

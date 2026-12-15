@@ -55,7 +55,7 @@ def validate_spu_products_response(raw: object) -> SpuProducts:
                 if type(item_data[mapped]) is not type(value) or item_data[mapped] != value:
                     raise ContractError("difference", ["SPU 列表值或类型不符: " + name])
             expected.append(item_data)
-    except (ValidationError, ValueError, TypeError) as err:
+    except (ValidationError, ValueError, TypeError):
         raise ContractError("difference", ["SPU 列表模型不能解析"]) from None
     output = parsed.model_dump()
     expected_count = len(expected)

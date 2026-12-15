@@ -134,7 +134,8 @@ def test_explicit_empty_result_checks_every_outer_field_and_count(method: str) -
         with pytest.raises(ContractError):
             validate_sb_entity_response(empty_response() | patch, model, scenario='empty_expected')
     for key in ('request_id', 'response_time', 'total', 'next_token', 'message', 'error_details'):
-        raw = empty_response();del raw[key]
+        raw = empty_response()
+        del raw[key]
         with pytest.raises(ContractError):
             validate_sb_entity_response(raw, model, scenario='empty_expected')
 
@@ -161,7 +162,8 @@ def test_real_completed_collections_preserve_rows_paging_and_state_relationships
     else:
         for ad_type in ('SB', 'SBV'):
             assert all(row['ads_type'] == ad_type for row in responses['ad-type-' + ad_type]['data'])
-    rel = manifest['relationships'];reference = responses[rel['reference']]['data']
+    rel = manifest['relationships']
+    reference = responses[rel['reference']]['data']
     for mode in ('offset', 'token'):
         assert same_data([row for label in rel[mode + '_pages'] for row in responses[label]['data']], reference)
     assert same_data(responses[rel['token_control']]['data'], responses[rel['token_conflict']]['data'])
@@ -172,7 +174,8 @@ def test_real_completed_collections_preserve_rows_paging_and_state_relationships
         assert same_data(first_b, responses['account-B-both']['data'])
         for state in ('enabled', 'paused', 'archived'):
             assert all(row['state'] == state for row in responses['account-B-state-' + state]['data'])
-        rel_b = rel['account_B'];reference_b = responses[rel_b['reference']]['data']
+        rel_b = rel['account_B']
+        reference_b = responses[rel_b['reference']]['data']
         for mode in ('offset', 'token'):
             assert same_data([row for label in rel_b[mode + '_pages'] for row in responses[label]['data']], reference_b)
         assert same_data(responses[rel_b['token_control']]['data'], responses[rel_b['token_conflict']]['data'])
@@ -200,7 +203,8 @@ def test_campaign_time_supplement_preserves_nonempty_strings_and_nulls() -> None
     path = Path(__file__).with_name('fixtures') / 'ads/basic/sb/sb_campaigns-last-over-budget-at.json'
     wrapper = json.loads(path.read_bytes())
     assert wrapper['source'] == 'local_raw' and wrapper['endpoint'] == 'ads.SbCampaigns'
-    raw = wrapper['response'];before = deepcopy(raw)
+    raw = wrapper['response']
+    before = deepcopy(raw)
     parsed = validate_sb_entity_response(raw, schema.SbCampaigns)
     values = [r.last_over_budget_at for r in parsed.data if r.last_over_budget_at]
     assert raw == before and parsed.response_count == 40 and len(values) == 6

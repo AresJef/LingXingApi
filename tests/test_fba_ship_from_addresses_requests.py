@@ -8,8 +8,6 @@ import asyncio
 from contextlib import asynccontextmanager
 from copy import deepcopy
 import json
-from pathlib import Path
-import sys
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -17,8 +15,6 @@ import pytest
 from aiohttp import ClientSession
 from pydantic import ValidationError
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / part) for part in ("src", "tests")]
 from lingxingapi import API, errors, utils
 from lingxingapi.fba import param, route, schema
 from lingxingapi.fba.api import FbaAPI

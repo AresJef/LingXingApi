@@ -94,10 +94,10 @@ def test_complete_wire_uses_real_sdk_preserves_raw_and_keeps_flattened_public_sh
     assert type(parsed.response_count) is type(parsed.total_count) is int
     assert parsed.response_count == parsed.total_count == len(raw["data"]["packingGroupList"]) == 2
     assert parsed.errors == []
-    for wire_group, group in zip(raw["data"]["packingGroupList"], parsed.data):
+    for wire_group, group in zip(raw["data"]["packingGroupList"], parsed.data, strict=True):
         assert type(group) is schema.PackingGroup
         assert group.packing_group_id == wire_group["packingGroupId"]
-        for wire_item, item in zip(wire_group["packingGroupItemList"], group.items):
+        for wire_item, item in zip(wire_group["packingGroupItemList"], group.items, strict=True):
             assert type(item) is schema.StaPlanItem
             assert item.msku == wire_item["msku"]
             assert type(item.item_qty) is int and item.item_qty == 7

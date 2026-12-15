@@ -144,8 +144,8 @@ def test_cls_scan_covers_nested_schema_parameter_files_without_api_registration(
 ) -> None:
     files = [
         tmp_path / "src/lingxingapi" / module / child
-        for module in ("ads", "basic", "fba")
-        for child in ("sub/schema.py", "sub/parameters/models.py")
+        for module in (*rules_cli.MODULES, "base")
+        for child in ("sub/schema.py", "sub/parameters/models.py", "other.py")
     ]
     for path in files:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -486,18 +486,20 @@ def test_sd_campaign_bidding_no_example_exception_is_exactly_scoped() -> None:
         default="",
     )
 """
+    from sd_entities_contract import DEFAULT_FIELDS
+
     path = "src/lingxingapi/ads/schema.py"
-    assert not rules.model_source_issues(source, source_path=path)
-    assert rules.model_source_issues(source, source_path="src/lingxingapi/ads/param.py")
+    assert not rules.model_source_issues(source, default_fields=DEFAULT_FIELDS, source_path=path)
+    assert rules.model_source_issues(source, default_fields=DEFAULT_FIELDS, source_path="src/lingxingapi/ads/param.py")
     assert rules.model_source_issues(
-        source.replace("SdCampaign", "SbCampaign"), source_path=path
+        source.replace("SdCampaign", "SbCampaign"), default_fields=DEFAULT_FIELDS, source_path=path
     )
     assert rules.model_source_issues(
-        source.replace('default=""', 'default="x"'), source_path=path
+        source.replace('default=""', 'default="x"'), default_fields=DEFAULT_FIELDS, source_path=path
     )
     assert rules.model_source_issues(
         source.replace("        # -", '        examples=[""],\n        # -'),
-        source_path=path,
+        default_fields=DEFAULT_FIELDS, source_path=path,
     )
 
 
@@ -524,7 +526,7 @@ def test_project_gate_rejects_cls_annotation_on_an_unregistered_ads_validator(
 
 def test_gap_restore_rejects_call_or_prose_changes_and_requires_a_baseline() -> None:
     before = example_source({"v": ""})
-    assert rules_cli.example_gap_issues(
+    assert rules.example_gap_issues(
         before, example_source({"v": "filled"}).replace("Existing call", "Changed call")
     )
     assert any(
@@ -1100,12 +1102,28 @@ def test_private_python_dependency(tmp_path: Path, source: str) -> None:
     assert hygiene.hygiene_issues(tmp_path)
 
 
+def test_project_guards_apply_without_a_baseline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from lingxingapi.basic import route
+
+    governance(tmp_path)
+    for module in rules_cli.MODULES:
+        put(tmp_path / "src/lingxingapi" / module / "api.py", "from __future__ import annotations\n")
+    put(tmp_path / "src/lingxingapi/base/other.py", '\"from __future__ import annotations\"\n# fmt: off\n# fmt: on\n')
+    monkeypatch.setattr(route, "MARKETPLACES", "/bad")
+    result = rules_cli.scan_project(tmp_path)
+    assert result["annotation_check"] == "static_future_annotations"
+    assert any("ROUTE_TYPE MARKETPLACES" in issue for issue in result["issues"])
+    assert any("base/other.py:ANNOTATION" in issue for issue in result["issues"])
+    assert sum("FMT_CONTROL" in issue for issue in result["issues"]) == 2
+    assert rules.sdk_source_issues('from __future__ import annotations\ntext = "# fmt: off"') == []
+
+
 def test_scope_tracks_all_modules(tmp_path: Path) -> None:
     governance(tmp_path)
     assert len(rules_cli.MODULES) == 10
     assert rules_cli.MODULES["sales"] == "SalesAPI"
     for module in rules_cli.MODULES:
-        put(tmp_path / "src/lingxingapi" / module / "api.py")
+        put(tmp_path / "src/lingxingapi" / module / "api.py", "from __future__ import annotations\n")
     assert rules_cli.scan_project(tmp_path)["issues"] == []
     (tmp_path / "src/lingxingapi/sales/api.py").unlink()
     put(tmp_path / "src/lingxingapi/new/api.py")
@@ -1193,8 +1211,7 @@ def test_git_and_directory_baselines_match(tmp_path: Path) -> None:
     assert issues == old
     for name in ("deleted.py", "api.py", "new.py"):
         assert any(name in issue and "SEMANTICS" in issue for issue in issues)
-    for name in rules_cli.GATES:
-        assert any(str(name) in issue and "ANNOTATION" in issue for issue in issues)
+    assert all("SEMANTICS" in issue for issue in issues)
     for directory, ref in (
         (root, "missing"),
         (tmp_path, "HEAD"),
@@ -1871,7 +1888,7 @@ def baseline_repo(tmp_path: Path) -> Path:
         Path("tests/support/source_checks.py"),
         Path("tests/response_contract.py"),
         Path("tests/documentation_contract.py"),
-        Path("tests/sb_entities_contract.py"),
+        Path("tests/sd_entities_contract.py"),
     ]:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, root / name)

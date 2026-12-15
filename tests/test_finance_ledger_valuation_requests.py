@@ -48,20 +48,24 @@ def exact(a: str,b: str) -> None:
     assert type(a) is type(b)
     assert a == b
     if isinstance(a,list):
-        for x,y in zip(a,b): exact(x,y)
+        for x,y in zip(a,b, strict=True):
+            exact(x,y)
 
 @pytest.mark.parametrize("field,value,expected",CASES)
 def test_model_and_public_api(field: str,value: object,expected: int | list[bool | int | str] | str) -> None:
     inputs=BASE|{field:value}
     spy=Spy()
     if expected == REJECT:
-        with pytest.raises(ValidationError): param.LedgerValuation.model_validate(inputs)
-        with pytest.raises(errors.InvalidParametersError): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
+        with pytest.raises(ValidationError):
+            param.LedgerValuation.model_validate(inputs)
+        with pytest.raises(errors.InvalidParametersError):
+            asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
         assert spy.calls == []
     else:
         output=param.LedgerValuation.model_validate(inputs).model_dump_params()
         exact(output.get(ALIASES[field],OMIT),expected)
-        with pytest.raises(Captured): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
+        with pytest.raises(Captured):
+            asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
         assert spy.calls == [(("POST","/cost/center/api/cost/stream"),{"body":output})]
         exact(json.loads(json.dumps(output)).get(ALIASES[field],OMIT), expected)
 
@@ -69,7 +73,8 @@ def test_model_and_public_api(field: str,value: object,expected: int | list[bool
 def test_cross_field_dates_currently_not_restricted(start: str,end: str) -> None:
     inputs=BASE|dict(start_date=start,end_date=end)
     spy=Spy()
-    with pytest.raises(Captured): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
+    with pytest.raises(Captured):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
     assert spy.calls==[(("POST","/cost/center/api/cost/stream"),{"body":{"start_date":start,"end_date":end,"query_type":"01"}})]
 
 def test_complete_body_and_none_omission() -> None:
@@ -77,7 +82,8 @@ def test_complete_body_and_none_omission() -> None:
     expected=dict(start_date="2026-10-01",end_date="2026-10-31",query_type="01",business_types=[1,10],business_numbers=["T"],origin_accounts=["S"],wh_names=["W"],shop_names=["N"],mskus=["M"],skus=["L"],disposition_types=[1,2],offset=0,length=200)
     assert param.LedgerValuation.model_validate(inputs).model_dump_params()==expected
     spy=Spy()
-    with pytest.raises(Captured): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
+    with pytest.raises(Captured):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
     assert spy.calls==[(("POST","/cost/center/api/cost/stream"),{"body":expected})]
     assert param.LedgerValuation.model_validate(BASE).model_dump_params()==dict(start_date="2026-10-01",end_date="2026-10-31",query_type="01")
 
@@ -90,10 +96,13 @@ def test_alias_name_parity(field: str) -> None:
 
 @pytest.mark.parametrize("field",["start_date","end_date","date_type"])
 def test_required_fields(field: str) -> None:
-    inputs=BASE.copy(); inputs.pop(field)
-    with pytest.raises(ValidationError): param.LedgerValuation.model_validate(inputs)
+    inputs=BASE.copy()
+    inputs.pop(field)
+    with pytest.raises(ValidationError):
+        param.LedgerValuation.model_validate(inputs)
     spy=Spy()
-    with pytest.raises(TypeError): asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
+    with pytest.raises(TypeError):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**inputs))
     assert spy.calls==[]
 
 
@@ -106,7 +115,8 @@ def test_strings_trim_before_date_type_mapping_without_new_enum(value: str, expe
     model=param.LedgerValuation.model_validate(BASE | {"date_type":value})
     assert model.date_type==expected
     spy=Spy()
-    with pytest.raises(Captured):asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
+    with pytest.raises(Captured):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
     assert spy.calls==[(("POST","/cost/center/api/cost/stream"),{"body":{"start_date":"2026-10-01","end_date":"2026-10-31","query_type":expected}})]
 
 
@@ -125,9 +135,11 @@ def test_boolean_and_float_rejection_is_local_and_never_sends(value: bool | floa
 def test_existing_invalid_types_remain_rejected(
     value: dict[str, object] | int | list[int] | str | None,
 ) -> None:
-    with pytest.raises(ValidationError):param.LedgerValuation.model_validate(BASE | {"date_type":value})
+    with pytest.raises(ValidationError):
+        param.LedgerValuation.model_validate(BASE | {"date_type":value})
     spy=Spy()
-    with pytest.raises(errors.InvalidParametersError):asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
+    with pytest.raises(errors.InvalidParametersError):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
     assert spy.calls==[]
 
 
@@ -148,7 +160,8 @@ def test_required_default_annotation_and_request_header_contract() -> None:
     assert "headers" not in sig.parameters
     for value in (1,2,"1","2","01","02"):
         spy=Spy()
-        with pytest.raises(Captured):asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
+        with pytest.raises(Captured):
+            asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":value})))
         assert set(spy.calls[0][1])=={"body"}
         assert type(spy.calls[0][1]["body"]["query_type"]) is str
         assert spy.calls[0][1]["body"]["query_type"] in ("01","02")
@@ -156,7 +169,8 @@ def test_required_default_annotation_and_request_header_contract() -> None:
 
 
 def test_target_docs_format_current_example_shape_and_confirmed_semantics() -> None:
-    import ast,inspect
+    import ast
+    import inspect
     from documentation_contract import documentation_example,validate_output_structure
     from lingxingapi.finance import schema
     doc=inspect.getdoc(FinanceAPI.LedgerValuation)
@@ -176,7 +190,8 @@ def test_target_docs_format_current_example_shape_and_confirmed_semantics() -> N
     assert list(shown["data"][0]) == list(VALUATION_RESPONSE_NAMES.values())
     output=doc.split(".. code-block:: python")[2].splitlines()
     for i,line in enumerate(output):
-        if line.lstrip().startswith('"') and '":' in line:assert output[i-1].lstrip().startswith("#")
+        if line.lstrip().startswith('"') and '":' in line:
+            assert output[i-1].lstrip().startswith("#")
     field=param.LedgerValuation.model_fields["date_type"]
     assert field.examples==["01"] and field.description and "\n" not in field.description
     assert "不增加本地枚举限制" in field.description
@@ -190,7 +205,8 @@ def test_date_type_whitespace_normalization_and_wire_alias(whitespace: str,value
     by_alias=param.LedgerValuation.model_validate({"start_date":BASE["start_date"],"end_date":BASE["end_date"],"query_type":padded}).model_dump_params()
     assert by_name==by_alias=={"start_date":"2026-10-01","end_date":"2026-10-31","query_type":expected}
     spy=Spy()
-    with pytest.raises(Captured):asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":padded})))
+    with pytest.raises(Captured):
+        asyncio.run(FinanceAPI.LedgerValuation(spy,**(BASE | {"date_type":padded})))
     assert spy.calls==[(("POST","/cost/center/api/cost/stream"),{"body":by_name})]
 
 

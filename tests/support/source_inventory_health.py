@@ -2,9 +2,8 @@
 from __future__ import annotations
 from collections import Counter
 from copy import deepcopy
-from hashlib import sha256
 from lingxingapi.source.schema import FbaInventoryHealth, FbaInventoryHealthItem
-from response_contract import ContractError, load_json_bytes
+from response_contract import ContractError
 
 ENDPOINT = "source.FbaInventoryHealth"
 
@@ -68,7 +67,8 @@ def validate_collection(manifest, raw):
     records = {r["label"]: r["request"] for r in manifest["samples"]}
     if sum(r.response_count for r in result.values()) != 218:
         fail("集合行数变化")
-    a = str(records["single-a"]["sid"]); b = str(records["single-b-20"]["sid"])
+    a = str(records["single-a"]["sid"])
+    b = str(records["single-b-20"]["sid"])
     ids = {n: list(map(_row_id, rows(raw[n]))) for n in LABELS}
     if (a == b or records["both"]["sid"] != f"{a},{b}" or ids["repeat"] != ids["baseline"]
             or ids["first"] + ids["next"] != ids["baseline"] or ids["past-end"]

@@ -20,12 +20,16 @@ def test_independent_video_model_uses_existing_blank_converter_and_required_fiel
     assert not hasattr(schema,'SpProductVideo')
     for name in ('name','url'):
         assert schema.SpProductVideoDetail.model_fields[name].rebuild_annotation() == StrOrNone2Blank
-    raw=synthetic_video();before=deepcopy(raw);parsed=schema.SpProductVideoDetail.model_validate(raw)
+    raw=synthetic_video()
+    before=deepcopy(raw)
+    parsed=schema.SpProductVideoDetail.model_validate(raw)
     assert raw==before and parsed.name==parsed.url==''
     for field in schema.SpProductVideoDetail.model_fields:
         assert schema.SpProductVideoDetail.model_fields[field].is_required()
-        missing=deepcopy(raw);del missing[field]
-        with pytest.raises(ValidationError):schema.SpProductVideoDetail.model_validate(missing)
+        missing=deepcopy(raw)
+        del missing[field]
+        with pytest.raises(ValidationError):
+            schema.SpProductVideoDetail.model_validate(missing)
 
 
 @pytest.mark.parametrize('name,url',[('synthetic.mp4','https://example.test/synthetic.mp4'),('',''),('  name  ','  url  ')])
@@ -36,12 +40,15 @@ def test_synthetic_nonnull_name_and_url_are_preserved_by_existing_type(name: str
 
 @pytest.mark.parametrize('key',['asset_id','asset_version','headline','description'])
 def test_four_video_strings_do_not_accept_null(key: str) -> None:
-    with pytest.raises(ValidationError):schema.SpProductVideoDetail.model_validate(synthetic_video()|{key:None})
+    with pytest.raises(ValidationError):
+        schema.SpProductVideoDetail.model_validate(synthetic_video()|{key:None})
 
 
 def test_real_complete_frozen_video_page_checks_all_five_hundred_rows_and_twelve_elements() -> None:
     p=Path(__file__).with_name('fixtures')/'ads/basic/sp/sp_products-video-evidence.json'
-    wrapper=json.loads(p.read_bytes());raw=wrapper['response'];before=deepcopy(raw)
+    wrapper=json.loads(p.read_bytes())
+    raw=wrapper['response']
+    before=deepcopy(raw)
     assert wrapper['source']=='local_raw' and wrapper['endpoint']=='ads.SpProducts'
     parsed=validate_sp_entity_response(raw,schema.SpProducts)
     assert raw==before and len(parsed.data)==parsed.response_count==500

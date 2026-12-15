@@ -7,7 +7,8 @@ from pathlib import Path
 from lingxingapi.basic.api import BasicAPI
 from lingxingapi.basic import schema
 
-from response_contract import load_json_bytes, validate_rename_sellers_fixture
+from response_contract import load_json_bytes
+from basic_contract import rename_empty_detail, validate_rename_sellers_fixture
 from documentation_contract import validate_documentation, validate_field_examples
 
 FIXTURES = Path(__file__).with_name('fixtures') / 'basic'
@@ -28,7 +29,7 @@ def test_RenameSellers_返回失败() -> None:
 
 
 def test_rename_documentation_uses_success_and_preserves_separate_failure_examples() -> None:
-    shown = validate_documentation(BasicAPI.RenameSellers, schema.RenameSellersResult)
+    shown = validate_documentation(BasicAPI.RenameSellers, schema.RenameSellersResult, allow_empty=rename_empty_detail)
     expected = validate_rename_sellers_fixture(FIXTURES / 'rename_sellers_success.json', scenario='success')
     assert shown == expected.model_dump()
     failure = validate_rename_sellers_fixture(FIXTURES / 'rename_sellers_failure.json', scenario='failure')

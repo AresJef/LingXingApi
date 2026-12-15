@@ -74,7 +74,8 @@ def collection_evidence(
             label + "/ad-type",
             not types or all(row["ads_type"] in types for row in rows(raw)),
         )
-    rr = lambda label: rows(raws[label])
+    def rr(label):
+        return rows(raws[label])
     base = rr("raw-reference-full")
     compare("raw-final-reread", rr("raw-reference-repeat"), base, strict=True)
     for label, start, end in (

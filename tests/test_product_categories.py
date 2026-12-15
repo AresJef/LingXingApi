@@ -6,8 +6,6 @@ from support.collections.product_categories import public_evidence
 
 import ast
 import asyncio
-import inspect
-import textwrap
 from hashlib import sha256
 from pathlib import Path
 from unittest.mock import AsyncMock
@@ -92,19 +90,6 @@ def test_product_categories_formal_fixtures() -> None:
     from sample_collection import validate_fixture_inventory
 
     ENDPOINT = "product.ProductCategories"
-    LABELS = ('first-two',
-     'length-one',
-     'offset-one',
-     'omitted',
-     'explicit-none',
-     'length-zero',
-     'tail',
-     'wire-parent',
-     'wire-child-and-absent',
-     'wire-disjoint-reverse',
-     'wire-disjoint-filtered-page',
-     'public-child',
-     'first-two-repeat')
 
     manifest_name = "product_categories-manifest.json"
     manifest = load_json_bytes((_DIR / manifest_name).read_bytes())

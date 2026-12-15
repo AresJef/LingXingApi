@@ -101,7 +101,7 @@ def _value_issues(expected: object, actual: object, path: str) -> list[str]:
     if type(expected) is list:
         if len(expected) != len(actual):
             return [f"{path}: SDK 解析改变元素数量"]
-        return [issue for index, (before, after) in enumerate(zip(expected, actual))
+        return [issue for index, (before, after) in enumerate(zip(expected, actual, strict=True))
                 for issue in _value_issues(before, after, f"{path}[{index}]")]
     return [] if _same_json(expected, actual) else [f"{path}: SDK 解析类型或值与实际字段 Schema 不一致"]
 

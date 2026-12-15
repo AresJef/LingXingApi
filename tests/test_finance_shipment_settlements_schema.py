@@ -271,10 +271,7 @@ def test_all_detail_descriptions_are_single_line_and_keep_required_fields() -> N
 
 
 def test_static_output_example_uses_current_public_field_names() -> None:
-    import ast
-    import inspect
 
-    doc = inspect.getdoc(FinanceAPI.ShipmentSettlements)
     from documentation_contract import documentation_example
 
     _, displayed = documentation_example(FinanceAPI.ShipmentSettlements)

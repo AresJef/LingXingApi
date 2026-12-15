@@ -31,21 +31,26 @@ DIRECTORY=Path(__file__).parent/'fixtures/fba/shipments'
 def load_collection() -> tuple[dict[str, object], dict[str, object]]:
     p=DIRECTORY/'shipments-manifest.json'
     assert p.is_file() and not p.is_symlink()
-    manifest=load_json_bytes(p.read_bytes());assert manifest['format']=='api-fixtures-v1' and manifest['source']=='local_raw'
+    manifest=load_json_bytes(p.read_bytes())
+    assert manifest['format']=='api-fixtures-v1' and manifest['source']=='local_raw'
     assert re.fullmatch('[0-9a-f]{64}',manifest['source_sha256'])
     raws={}
     for record in manifest['samples']:
         assert record['fixture']==f"shipments-{record['label']}.json"
-        path=DIRECTORY/record['fixture'];assert path.is_file() and not path.is_symlink()
-        data=path.read_bytes();assert hashlib.sha256(data).hexdigest()==record['sha256']
-        fixture=load_json_bytes(data);assert set(fixture)=={'source','endpoint','response'}
+        path=DIRECTORY/record['fixture']
+        assert path.is_file() and not path.is_symlink()
+        data=path.read_bytes()
+        assert hashlib.sha256(data).hexdigest()==record['sha256']
+        fixture=load_json_bytes(data)
+        assert set(fixture)=={'source','endpoint','response'}
         assert fixture['source']=='local_raw' and fixture['endpoint']=='fba.Shipments'
         raws[record['label']]=fixture['response']
     return manifest,raws
 
 
 def test_real_full_collection_has_complete_pages_filters_and_repeat() -> None:
-    manifest,raws=load_collection();before=deepcopy((manifest,raws))
+    manifest,raws=load_collection()
+    before=deepcopy((manifest,raws))
     bodies = checked_request_bindings(manifest, raws, "18210aa0b2eefacf76df44b6f99ac643e147a15066e8b07ea7c99f5a5aa674be")
     checks, coverage = evaluate_public(raws, bodies)
     check_public_relationships(manifest, checks, coverage)
@@ -71,7 +76,9 @@ def test_real_full_collection_has_complete_pages_filters_and_repeat() -> None:
 
 @pytest.mark.parametrize('label',FIXTURE_LABELS)
 def test_every_real_record_keeps_full_aliases_types_counts_and_ignored_wire_zid(label: str) -> None:
-    manifest,raws=load_collection();raw=raws[label];before=deepcopy(raw)
+    manifest,raws=load_collection()
+    raw=raws[label]
+    before=deepcopy(raw)
     parsed=validate_shipments_response(raw,scenario="empty_expected" if not raw["data"]["list"] else None)
     assert raw==before and parsed.response_count==len(raw["data"]["list"])
     assert parsed.total_count==raw['total']
@@ -91,7 +98,8 @@ def test_every_real_record_keeps_full_aliases_types_counts_and_ignored_wire_zid(
 
 def test_observed_coverage_is_recomputed_without_claiming_synthetic_null_as_live() -> None:
     manifest,raws=load_collection()
-    bodies={r['label']:r['request'] for r in manifest['samples']}
+    bodies = {record["label"]: record["request"] for record in manifest["samples"]}
+    assert bodies.keys() == raws.keys()
     rows = raws["reference"]["data"]["list"] + raws["account-B"]["data"]["list"]
     items = [item for row in rows for item in row["item_list"]]
     coverage = {

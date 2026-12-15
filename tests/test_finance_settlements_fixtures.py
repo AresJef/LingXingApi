@@ -12,7 +12,6 @@ from lingxingapi.finance import param
 import hashlib
 from pathlib import Path
 
-import pytest
 
 from finance_settlements_contract import validate_settlements_response
 from response_contract import load_json_bytes

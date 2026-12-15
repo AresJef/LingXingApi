@@ -18,7 +18,7 @@ INTERNAL_WORDING = re.compile(
 )
 
 
-def validator_cls_issues(source: str) -> list[str]:
+def validator_cls_issues(source: str | ast.Module) -> list[str]:
     """只读识别 Pydantic 装饰器及导入别名，拒绝首 cls 的类型注解。"""
     issues = []
 
@@ -58,23 +58,26 @@ def validator_cls_issues(source: str) -> list[str]:
         for child in ast.iter_child_nodes(node):
             visit(child, names)
 
-    visit(ast.parse(source), {})
+    visit(ast.parse(source) if isinstance(source, str) else source, {})
     return issues
 
 
 def validator_sources(root: Path) -> list[Path]:
-    """覆盖三个板块所有 schema/parameter 文件及其包，不依赖接口登记。"""
-    paths = []
-    for module in ("ads", "basic", "fba"):
-        folder = root / "src/lingxingapi" / module
-        for path in folder.rglob("*.py"):
-            parts = path.relative_to(folder).parts
-            if path.stem.startswith(("schema", "param")) or any(
-                part in {"schema", "schemas", "param", "params", "parameter", "parameters"}
-                for part in parts[:-1]
-            ):
-                paths.append(path)
-    return sorted(paths)
+    return sorted((root / "src/lingxingapi").rglob("*.py"))
+
+
+def sdk_source_issues(source: str) -> list[str]:
+    tree = ast.parse(source)
+    issues = validator_cls_issues(tree)
+    if not any(
+        isinstance(node, ast.ImportFrom) and node.module == "__future__"
+        and not node.level and any(alias.name == "annotations" for alias in node.names)
+        for node in tree.body
+    ):
+        issues.append("ANNOTATION 缺少 from __future__ import annotations")
+    for line, switch, _ in _fmt_controls(source):
+        issues.append(f"{line}: FMT_CONTROL 禁止 fmt: {switch}")
+    return issues
 
 
 def example_gap_issues(before: str, after: str) -> list[str]:
@@ -138,16 +141,27 @@ def _wording(text: str, line: int) -> list[str]:
     )
 
 
-def model_source_issues(source: str, names: set[str] | None = None, *, source_path: str | None = None) -> list[str]:
-    """核对选中模型的 Field 元数据、参数区、换行和 formatter 注释。"""
-    tree = ast.parse(source)
-    lines = source.splitlines()
+def _fmt_controls(source: str) -> list[tuple[int, str, int]]:
     controls = []
     for token in tokenize.generate_tokens(io.StringIO(source).readline):
         if token.type == tokenize.COMMENT:
             match = re.match(r"#\s*fmt:\s*(off|on)\b", token.string)
             if match:
                 controls.append((token.start[0], match.group(1), token.start[1]))
+    return controls
+
+
+def model_source_issues(
+    source: str,
+    names: set[str] | None = None,
+    *,
+    source_path: str | None = None,
+    default_fields: dict[tuple[str, str, str], tuple[str, str, str]] | None = None,
+) -> list[str]:
+    """核对选中模型的 Field 元数据、参数区、换行和 formatter 注释。"""
+    tree = ast.parse(source)
+    lines = source.splitlines()
+    controls = _fmt_controls(source)
     class_vars = {"ClassVar"}
     for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.module in {
@@ -218,28 +232,26 @@ def model_source_issues(source: str, names: set[str] | None = None, *, source_pa
                 issues.append(
                     f"{field.lineno}: FIELD_REDUNDANT_METADATA 不增加冗余文档元数据"
                 )
-            if (
-                source_path == "src/lingxingapi/ads/schema.py"
-                and cls.name == "SdCampaign"
-                and isinstance(field.target, ast.Name)
-                and field.target.id == "bidding"
-            ):
+            key = (source_path, cls.name, field.target.id) if isinstance(field.target, ast.Name) else None
+            if default_fields and key in default_fields:
+                field_type, text, expected_default = default_fields[key]
+                label = f"{cls.name}.{field.target.id}"
                 if [kw.arg for kw in keywords] != ["description", "default"]:
-                    issues.append(f"{field.lineno}: FIELD_METADATA SdCampaign.bidding 按已批准配置不设 examples")
+                    issues.append(f"{field.lineno}: FIELD_METADATA {label} 按已批准配置不设 examples")
                     continue
                 description, default = keywords
                 if (
-                    ast.unparse(field.annotation) != "StrOrNone2Blank"
+                    ast.unparse(field.annotation) != field_type
                     or not isinstance(description.value, ast.Constant)
-                    or description.value.value != "SD 广告活动的竞价配置（JSON 字符串）"
+                    or description.value.value != text
                     or not isinstance(default.value, ast.Constant)
-                    or default.value.value != ""
+                    or default.value.value != expected_default
                     or call.lineno == description.lineno
                     or description.lineno == default.lineno
                     or any(kw.col_offset != field.col_offset + 4 for kw in keywords)
                     or SEPARATOR not in (line.strip() for line in lines[description.value.end_lineno : default.lineno - 1])
                 ):
-                    issues.append(f"{field.lineno}: FIELD_METADATA SdCampaign.bidding 不符合已批准的无示例字段配置")
+                    issues.append(f"{field.lineno}: FIELD_METADATA {label} 不符合已批准的无示例字段配置")
                 continue
             if [kw.arg for kw in keywords[:2]] != ["description", "examples"]:
                 issues.append(

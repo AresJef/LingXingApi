@@ -4,7 +4,6 @@ from __future__ import annotations
 from pydantic import BaseModel
 from copy import deepcopy
 import inspect
-from pydantic import TypeAdapter
 from lingxingapi.finance import schema, param
 from lingxingapi.finance.api import FinanceAPI
 from documentation_contract import (

@@ -18,16 +18,6 @@ from pathlib import Path
 from typing import get_args, get_type_hints
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "src")]
-from support.hygiene_checks import hygiene_issues, linked, validate_dist_dir
-from support.source_checks import (
-    docstring_issues,
-    example_gap_issues,
-    model_source_issues,
-    validator_cls_issues,
-    validator_sources,
-)
-from support.source_semantics import annotation_issues, documentation_only_changes
 
 MODULES = {
     "basic": "BasicAPI",
@@ -54,6 +44,7 @@ def fixture_inventory(
     root: Path, issues: list[str]
 ) -> tuple[set[str], dict[str, object]]:
     from response_contract import load_json_bytes
+    from support.hygiene_checks import linked
 
     manifests = {}
     envelopes = {}
@@ -229,6 +220,8 @@ def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type
 
 
 def _sources(root: Path) -> dict[Path, str]:
+    from support.hygiene_checks import linked
+
     if not root.is_dir() or linked(root, Path("src/lingxingapi")):
         raise ValueError("missing or linked SDK directory")
     paths = {
@@ -272,6 +265,9 @@ def compare_sources(
     example_gaps_only: bool,
     issues: list[str],
 ) -> tuple[list[str], str]:
+    from support.source_checks import example_gap_issues
+    from support.source_semantics import documentation_only_changes
+
     compared = []
     docs_only = docs_only or example_gaps_only
     if baseline is None and baseline_ref is None:
@@ -304,9 +300,6 @@ def compare_sources(
             if docs_only and path not in GATES:
                 issues.append(f"{path}: SEMANTICS 纯文档核查不允许删除 SDK 文件")
             continue
-        issues.extend(
-            f"{path}: ANNOTATION {issue}" for issue in annotation_issues(source, before)
-        )
         if not docs_only or path in GATES or source == before:
             continue
         if before is None:
@@ -331,7 +324,12 @@ def scan_project(
     docs_only: bool = False,
     example_gaps_only: bool = False,
 ) -> dict[str, object]:
-    """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于渐进注解及可选源码对照。"""
+    """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于可选源码对照，常规注解规范由 Ruff 检查。"""
+    from support.hygiene_checks import hygiene_issues
+    from support.source_checks import (
+        docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
+    )
+
     if example_gaps_only:
         docs_only = True
     root = root.resolve()
@@ -368,6 +366,15 @@ def scan_project(
 
     # SDK imports may fail after deletion. Keep the static comparison in JSON.
     try:
+        from lingxingapi.base.route import Route
+        from sd_entities_contract import DEFAULT_FIELDS
+
+        for module in sorted(MODULES):
+            routes = importlib.import_module(f"lingxingapi.{module}.route")
+            for name, value in vars(routes).items():
+                if name.isupper() and not name.startswith("_") and not isinstance(value, Route):
+                    issues.append(f"{module}/route.py: ROUTE_TYPE {name} 必须为 Route 实例")
+
         registered, counts = fixture_inventory(root, issues)
         methods, models = _resolve(registered)
         from documentation_contract import (
@@ -385,7 +392,7 @@ def scan_project(
     for path in validator_paths:
         issues.extend(
             f"{path.relative_to(root)}:{issue}"
-            for issue in validator_cls_issues(path.read_text())
+            for issue in sdk_source_issues(path.read_text())
         )
     for model in models:
         by_file[root / Path(inspect.getfile(model)).relative_to(ROOT)].add(
@@ -395,7 +402,8 @@ def scan_project(
         issues.extend(
             f"{path.relative_to(root)}:{issue}"
             for issue in model_source_issues(
-                path.read_text(), names, source_path=path.relative_to(root).as_posix()
+                path.read_text(), names, source_path=path.relative_to(root).as_posix(),
+                default_fields=DEFAULT_FIELDS,
             )
         )
     endpoints = set()
@@ -449,15 +457,7 @@ def scan_project(
         "models": sorted(model.__module__ + "." + model.__name__ for model in models),
         "unconnected_methods": unconnected,
         "issues": sorted(issues),
-        "annotation_check": (
-            "incremental_with_baseline"
-            if mode in {"directory", "git_commit"}
-            else "initial_import"
-            if mode == "empty_tree_initial_import"
-            else "input_error"
-            if mode == "input_error"
-            else "not_run_without_baseline"
-        ),
+        "annotation_check": "static_future_annotations",
         "documentation_only_files_compared": compared,
         "validator_cls_sources_checked": [
             str(path.relative_to(root)) for path in validator_paths
@@ -489,8 +489,12 @@ def main() -> int:
     )
     args = parser.parse_args()
     if args.check_dist is not None:
+        sys.path.insert(0, str(ROOT / "tests"))
+        from support.hygiene_checks import validate_dist_dir
+
         result = {"issues": validate_dist_dir(args.check_dist)}
     else:
+        sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "src")]
         result = scan_project(
             baseline=args.baseline,
             baseline_ref=args.baseline_ref,

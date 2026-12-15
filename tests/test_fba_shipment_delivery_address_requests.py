@@ -8,8 +8,6 @@ import asyncio
 from contextlib import asynccontextmanager
 from copy import deepcopy
 import json
-from pathlib import Path
-import sys
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -17,8 +15,6 @@ import pytest
 from aiohttp import ClientSession
 from pydantic import ValidationError
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / part) for part in ("src", "tests")]
 from lingxingapi import API, errors, utils
 from lingxingapi.fba import param, route, schema
 from lingxingapi.fba.api import FbaAPI
@@ -33,7 +29,7 @@ INVALID = (None, -1, "", 1.5, {}, [], "synthetic-invalid")
 def response() -> dict[str, object]:
     return {"code": 0, "message": "synthetic", "error_details": [], "request_id": "synthetic",
             "response_time": "2001-01-01 00:00:00", "total": 0,
-            "data": dict(zip(MAPPING, ("GB", "", "Synthetic Town", "1 Synthetic Way", "AA1 1AA", "Synthetic recipient")))}
+            "data": dict(zip(MAPPING, ("GB", "", "Synthetic Town", "1 Synthetic Way", "AA1 1AA", "Synthetic recipient"), strict=True))}
 
 
 @pytest.mark.parametrize("value,expected", [(0, 0), (42, 42), ("42", 42), (42.0, 42), (False, 0)])

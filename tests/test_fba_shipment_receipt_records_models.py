@@ -41,7 +41,8 @@ def dedicated(raw: dict[str, object], **kwargs: object) -> schema.ShipmentReceip
 
 
 def test_synthetic_explicit_null_local_becomes_blank_in_all_dumps() -> None:
-    raw = synthetic_response();raw["data"][0]["received_date_locale"] = None
+    raw = synthetic_response()
+    raw["data"][0]["received_date_locale"] = None
     before = deepcopy(raw)
     parsed = schema.ShipmentReceiptRecords.model_validate(deepcopy(raw))
     assert parsed.data[0].received_time_local == ""
@@ -54,7 +55,8 @@ def test_synthetic_explicit_null_local_becomes_blank_in_all_dumps() -> None:
 
 @pytest.mark.parametrize("wire", ["received_date_locale", "unique_index"])
 def test_synthetic_missing_new_key_rejected_without_default(wire: str) -> None:
-    raw = synthetic_row();raw.pop(wire)
+    raw = synthetic_row()
+    raw.pop(wire)
     with pytest.raises(ValidationError) as caught:
         schema.ShipmentReceiptRecord.model_validate(raw)
     assert [(e["loc"], e["type"]) for e in caught.value.errors()] == [((wire,), "missing")]
@@ -63,7 +65,8 @@ def test_synthetic_missing_new_key_rejected_without_default(wire: str) -> None:
 @pytest.mark.parametrize("value", ["2026-09-03T00:00:00+00:00", "2026-09-03T00:00:00+08:00",
                                   "  unparsed local text  ", "not-a-date", ""])
 def test_synthetic_strings_preserved_without_date_parsing_strip_or_timezone_correction(value: str) -> None:
-    raw = synthetic_row();raw["received_date_locale"] = value
+    raw = synthetic_row()
+    raw["received_date_locale"] = value
     parsed = schema.ShipmentReceiptRecord.model_validate(raw)
     assert type(parsed.received_time_local) is str and parsed.received_time_local == value
     assert parsed.received_time_utc == raw["received_date"]
@@ -75,7 +78,8 @@ def test_synthetic_index_retains_plain_integer_schema_conversions(
     value: bool | float | int | str,
     expected: int,
 ) -> None:
-    raw = synthetic_row();raw["unique_index"] = value
+    raw = synthetic_row()
+    raw["unique_index"] = value
     actual = schema.ShipmentReceiptRecord.model_validate(raw).uid_idx
     assert type(actual) is int and actual == expected
 
@@ -84,7 +88,8 @@ def test_synthetic_index_retains_plain_integer_schema_conversions(
 def test_synthetic_index_null_or_invalid_input_rejected_not_converted_to_zero(
     value: dict[str, object] | float | list[object] | str | None,
 ) -> None:
-    raw = synthetic_row();raw["unique_index"] = value
+    raw = synthetic_row()
+    raw["unique_index"] = value
     with pytest.raises(ValidationError):
         schema.ShipmentReceiptRecord.model_validate(raw)
 
@@ -92,7 +97,8 @@ def test_synthetic_index_null_or_invalid_input_rejected_not_converted_to_zero(
 @pytest.mark.parametrize("public,wire,expected_type", [("received_time_local", "received_date_locale", StrOrNone2Blank),
                                                      ("uid_idx", "unique_index", int)])
 def test_exact_alias_required_type_and_no_default(public: str, wire: str, expected_type: type[object]) -> None:
-    model = schema.ShipmentReceiptRecord;field = model.model_fields[public]
+    model = schema.ShipmentReceiptRecord
+    field = model.model_fields[public]
     assert get_type_hints(model, include_extras=True)[public] == expected_type
     assert field.is_required() and field.default is PydanticUndefined and field.default_factory is None
     assert field.validation_alias == wire and field.alias is field.serialization_alias is None
@@ -117,8 +123,10 @@ def test_joint_index_order_and_both_field_descriptions_are_explicit() -> None:
 
 @pytest.mark.parametrize("ignored", [1, 0, None, "synthetic-other", {"synthetic_nested": True}])
 def test_precise_record_input_ignore_keeps_original_new_source_and_all_rows(ignored: dict[str, bool] | int | str | None) -> None:
-    raw = synthetic_response();raw["data"][0]["new_source"] = ignored
-    raw["data"].append({**deepcopy(raw["data"][0]), "unique_index": 3});raw["total"] = 2
+    raw = synthetic_response()
+    raw["data"][0]["new_source"] = ignored
+    raw["data"].append({**deepcopy(raw["data"][0]), "unique_index": 3})
+    raw["total"] = 2
     before = deepcopy(raw)
     parsed = dedicated(raw)
     assert len(parsed.data) == parsed.response_count == parsed.total_count == 2
@@ -132,19 +140,26 @@ def test_precise_record_input_ignore_keeps_original_new_source_and_all_rows(igno
 @pytest.mark.parametrize("location", ["root-new-source", "other-row-field", "nested-new-source"])
 def test_other_unknown_fields_or_paths_still_block(location: str) -> None:
     raw = synthetic_response()
-    if location == "root-new-source":raw["new_source"] = 1
-    elif location == "other-row-field":raw["data"][0]["other_unknown"] = 1
-    else:raw["data"][0]["unexpected_object"] = {"new_source": 1}
+    if location == "root-new-source":
+        raw["new_source"] = 1
+    elif location == "other-row-field":
+        raw["data"][0]["other_unknown"] = 1
+    else:
+        raw["data"][0]["unexpected_object"] = {"new_source": 1}
     before = deepcopy(raw)
-    with pytest.raises(ContractError):dedicated(raw)
+    with pytest.raises(ContractError):
+        dedicated(raw)
     assert raw == before
 
 
 def test_output_extra_new_source_and_wrong_endpoint_model_are_not_ignored() -> None:
     parsed = schema.ShipmentReceiptRecords.model_validate(synthetic_response())
-    dumped = parsed.model_dump();dumped["data"][0]["new_source"] = 1
-    with pytest.raises(ContractError):dedicated(dumped, direction="output")
-    with pytest.raises(ContractError):dedicated(synthetic_response(), model=schema.Shipments)
+    dumped = parsed.model_dump()
+    dumped["data"][0]["new_source"] = 1
+    with pytest.raises(ContractError):
+        dedicated(dumped, direction="output")
+    with pytest.raises(ContractError):
+        dedicated(synthetic_response(), model=schema.Shipments)
 
 
 def test_synthetic_null_response_time_does_not_require_two_parses_in_the_same_second(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -159,7 +174,8 @@ def test_synthetic_null_response_time_does_not_require_two_parses_in_the_same_se
             return datetime.datetime(2026, 10, 21) + datetime.timedelta(seconds=cls.calls)
 
     monkeypatch.setattr(response_fields, "datetime", SimpleNamespace(datetime=AdvancingClock))
-    raw = synthetic_response();raw["response_time"] = None
+    raw = synthetic_response()
+    raw["response_time"] = None
     before = deepcopy(raw)
     parsed = dedicated(raw)
     assert parsed.response_time in {"2026-10-21 00:00:01", "2026-10-21 00:00:02"}

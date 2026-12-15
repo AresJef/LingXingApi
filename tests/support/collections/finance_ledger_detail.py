@@ -495,7 +495,7 @@ def collection_evidence(
             "Receipts",
             "VendorReturns",
             "Adjustments",
-        ),
+        ), strict=True,
     ):
         left, right = sets["event-" + code + "-name"], sets["event-" + code + "-code"]
         check(

@@ -5,7 +5,6 @@ from __future__ import annotations
 from datetime import date
 from datetime import datetime
 import asyncio
-from copy import deepcopy
 import datetime as dt
 from types import SimpleNamespace
 

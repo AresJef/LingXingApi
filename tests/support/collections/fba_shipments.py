@@ -60,7 +60,7 @@ def evaluate(
     def check(ok: bool) -> dict[str, object]:
         return {"status": "proved" if ok else "failed"}
 
-    ref, end = rows(raws["reference"]), rows(raws["control-end"])
+    ref = rows(raws["reference"])
     stable = (
         same_data(raws["reference"]["data"], raws["control-end"]["data"])
         and raws["reference"]["total"] == raws["control-end"]["total"]

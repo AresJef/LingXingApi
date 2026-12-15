@@ -85,12 +85,16 @@ def test_unexposed_filters_are_never_silently_accepted(method: str, key: str) ->
 def test_explicit_empty_checks_all_outer_fields_and_never_relaxes_unexpected_fields(method: str) -> None:
     model = MODELS['ads.'+method]
     assert validate_sd_entity_response(empty_response(), model, scenario='empty_expected').response_count == 0
-    with pytest.raises(ContractError):validate_sd_entity_response(empty_response(), model)
+    with pytest.raises(ContractError):
+        validate_sd_entity_response(empty_response(), model)
     for patch in ({'unknown': []}, {'code': False}, {'data': None}, {'error_details': ['bad']}, {'response_count': 1}):
-        with pytest.raises(ContractError):validate_sd_entity_response(empty_response() | patch, model, scenario='empty_expected')
+        with pytest.raises(ContractError):
+            validate_sd_entity_response(empty_response() | patch, model, scenario='empty_expected')
     for key in ('request_id','response_time','total','next_token','message','error_details'):
-        raw = empty_response();del raw[key]
-        with pytest.raises(ContractError):validate_sd_entity_response(raw, model, scenario='empty_expected')
+        raw = empty_response()
+        del raw[key]
+        with pytest.raises(ContractError):
+            validate_sd_entity_response(raw, model, scenario='empty_expected')
 
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
@@ -109,7 +113,8 @@ def test_real_fourteen_windows_preserve_fields_scalar_types_order_ids_and_pagina
         assert same_data(responses[left]['data'],responses[right]['data'])
     for state in ('enabled','paused','archived'):
         assert all(row['state'] == state for row in responses['state-'+state]['data'])
-    rel = manifest['relationships'];reference = responses[rel['reference']]['data']
+    rel = manifest['relationships']
+    reference = responses[rel['reference']]['data']
     for mode in ('offset','token'):
         assert same_data([row for label in rel[mode+'_pages'] for row in responses[label]['data']],reference)
     assert same_data(responses[rel['token_control']]['data'],responses[rel['token_conflict']]['data'])
@@ -118,7 +123,8 @@ def test_real_fourteen_windows_preserve_fields_scalar_types_order_ids_and_pagina
 
 @pytest.mark.parametrize('method', tuple(COMPLETED))
 def test_static_public_docs_and_field_examples_are_independent_valid_output(method: str) -> None:
-    function = getattr(AdsAPI,method);doc = inspect.getdoc(function)
+    function = getattr(AdsAPI,method)
+    doc = inspect.getdoc(function)
     assert doc.index('## Docs') < doc.index('Args:') < doc.index('Returns:') < doc.index('Examples:')
     assert all(word not in doc for word in ('本次','实测','采集','样本'))
     call, _ = documentation_example(function)
@@ -135,6 +141,7 @@ def test_documented_field_examples_are_independent_valid_output(method: str) -> 
         return
     from documentation_contract import validate_public_example
 
+    validate_field_examples(model, defaults={"bidding": ""})
     bidding = model.model_fields["bidding"]
     assert bidding.description == "SD 广告活动的竞价配置（JSON 字符串）"
     assert bidding.examples is None and bidding.default == ""
@@ -188,8 +195,10 @@ def test_unknown_fields_are_hard_errors_in_every_completed_sd_model(method: str)
     prefix,_ = COMPLETED[method]
     _,_,responses=load_collection(Path(__file__).with_name('fixtures')/'ads/basic/sd'/(prefix+'-manifest.json'),'ads.'+method)
     for key in (('future_field',) if method == 'SdCampaigns' else ('tags','lastOverBudgetAt','future_field')):
-        raw=deepcopy(responses['account-A-profile-only']);raw['data'][0][key]=[]
-        with pytest.raises(ContractError):validate_sd_entity_response(raw,MODELS['ads.'+method])
+        raw=deepcopy(responses['account-A-profile-only'])
+        raw['data'][0][key]=[]
+        with pytest.raises(ContractError):
+            validate_sd_entity_response(raw,MODELS['ads.'+method])
 
 
 @pytest.mark.parametrize('label', ('account-A-profile-only', 'account-B-profile-only'))

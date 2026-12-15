@@ -106,7 +106,7 @@ def test_complete_synthetic_response_keeps_records_aliases_and_serialization() -
     assert dump == json.loads(result.model_dump_json())
     assert dump == result.model_dump(by_alias=True)
     for wire, shipment, public in zip(
-        payload["data"]["list"], result.data, dump["data"]
+        payload["data"]["list"], result.data, dump["data"], strict=True
     ):
         assert type(shipment) is schema.Shipment
         assert shipment.is_awd == wire["is_awd"] == 0
@@ -127,7 +127,7 @@ def test_complete_synthetic_response_keeps_records_aliases_and_serialization() -
         )
         assert len(shipment.items) == len(wire["item_list"])
         for wire_item, item, public_item in zip(
-            wire["item_list"], shipment.items, public["items"]
+            wire["item_list"], shipment.items, public["items"], strict=True
         ):
             assert type(item) is schema.ShipmentItem
             assert item.asin == wire_item["asin"]

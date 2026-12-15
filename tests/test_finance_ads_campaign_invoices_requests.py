@@ -37,30 +37,39 @@ for short,full in SHORT.items():
                 expected=full
                 add('ads_type',[(repr(v)+str(list_input),[v] if list_input else v,[expected])])
 add('ads_type',[('none',None,OMIT),('full','SPONSORED PRODUCTS',['SPONSORED PRODUCTS']),('unknown','UNKNOWN',['UNKNOWN']),('mixed-list',['SP','sb'],['SPONSORED PRODUCTS','SPONSORED BRANDS']),('full-list',list(SHORT.values()),list(SHORT.values())),('duplicate',['SP','SP'],['SPONSORED PRODUCTS','SPONSORED PRODUCTS']),('empty-list',[],[]),('empty','',REJECT),('blank',' ',REJECT),('none-item',[None],REJECT),('empty-item',[''],REJECT),('blank-item',[' '],REJECT),('nested-list',[['SP']],REJECT),('tuple',('SP','SB'),REJECT),('empty-tuple',(),REJECT),('set',{'SP'},REJECT),('int',1,REJECT),('bool',True,REJECT),('dict',{},REJECT),('bytes',b'SP',['SP'])])
-class Captured(Exception): pass
+class Captured(Exception):
+    pass
 class Spy:
-    def __init__(self,response: _JSONValue=None) -> None: self.calls: list[tuple[tuple[object, ...], dict[str, object]]]=[]; self.response: _JSONValue=response
+    def __init__(self,response: _JSONValue=None) -> None:
+        self.calls: list[tuple[tuple[object, ...], dict[str, object]]]=[]
+        self.response: _JSONValue=response
     async def _request_with_sign(self,*args: object,**kwargs: object) -> _JSONValue:
         self.calls.append((args,kwargs))
-        if self.response is None: raise Captured()
+        if self.response is None:
+            raise Captured()
         return self.response
 @pytest.fixture(autouse=True)
 def deny_network(monkeypatch: pytest.MonkeyPatch) -> None:
     def blocked(*a: object,**kw: object) -> NoReturn: raise AssertionError('NETWORK FORBIDDEN')
-    for name in ('create_connection','getaddrinfo'): monkeypatch.setattr(socket,name,blocked)
-    for name in ('connect','connect_ex','sendto'): monkeypatch.setattr(socket.socket,name,blocked)
+    for name in ('create_connection','getaddrinfo'):
+        monkeypatch.setattr(socket,name,blocked)
+    for name in ('connect','connect_ex','sendto'):
+        monkeypatch.setattr(socket.socket,name,blocked)
 def exact(a: dict[str, object] | int | list[str] | str,b: dict[str, object] | int | list[str] | str) -> None:
     assert type(a) is type(b)
     assert a==b
     if isinstance(b,dict):
-        for k in b: exact(a[k],b[k])
+        for k in b:
+            exact(a[k],b[k])
     if isinstance(b,list):
-        for x,y in zip(a,b): exact(x,y)
+        for x,y in zip(a,b, strict=True):
+            exact(x,y)
 def check(inputs: dict[str, bytes | int | str],body: dict[str, object]) -> None:
     original=deepcopy(inputs)
     exact(param.AdsCampaignInvoices.model_validate(inputs).model_dump_params(),body)
     spy=Spy()
-    with pytest.raises(Captured): asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
+    with pytest.raises(Captured):
+        asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
     assert spy.calls==[(('POST',ROUTE),{'body':body})]
     exact(spy.calls[0][1]['body'],body)
     assert inputs==original
@@ -68,26 +77,33 @@ def check(inputs: dict[str, bytes | int | str],body: dict[str, object]) -> None:
 def test_param_and_transport(field: str,value: object,expected: object) -> None:
     inputs=BASE|{field:value}
     if expected is REJECT:
-        with pytest.raises(ValidationError): param.AdsCampaignInvoices.model_validate(inputs)
+        with pytest.raises(ValidationError):
+            param.AdsCampaignInvoices.model_validate(inputs)
         spy=Spy()
-        with pytest.raises(errors.InvalidParametersError): asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
+        with pytest.raises(errors.InvalidParametersError):
+            asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
         assert spy.calls==[]
     else:
         body=BASE.copy()
-        if expected is not OMIT: body['search_type' if field=='search_field' else field]=expected
+        if expected is not OMIT:
+            body['search_type' if field=='search_field' else field]=expected
         check(inputs,body)
 @pytest.mark.parametrize('missing',[('sid',),('invoice_id',),('sid','invoice_id')])
 def test_missing_required(missing: tuple[str, ...]) -> None:
     inputs={k:v for k,v in BASE.items() if k not in missing}
-    with pytest.raises(ValidationError): param.AdsCampaignInvoices.model_validate(inputs)
+    with pytest.raises(ValidationError):
+        param.AdsCampaignInvoices.model_validate(inputs)
     spy=Spy()
-    with pytest.raises(TypeError): asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
+    with pytest.raises(TypeError):
+        asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**inputs))
     assert spy.calls==[]
 @pytest.mark.parametrize('field,value',[(None,None),('campaign_name',None),(None,'ABC'),('campaign_name','ABC'),('item','ABC'),('msku','ABC')])
 def test_independent_search_pair(field: str | None,value: str | None) -> None:
     body=BASE.copy()
-    if field is not None: body['search_type']='ads_campaign' if field=='campaign_name' else field
-    if value is not None: body['search_value']=value
+    if field is not None:
+        body['search_type']='ads_campaign' if field=='campaign_name' else field
+    if value is not None:
+        body['search_value']=value
     check(BASE|dict(search_field=field,search_value=value),body)
 def test_all_seven() -> None:
     check(dict(sid='2',invoice_id=' ONE,TWO ',ads_type='SP',search_field='campaign_name',search_value=' ABC ',offset=0,length=20),dict(sid=2,invoice_id='ONE,TWO',ads_type=['SPONSORED PRODUCTS'],search_type='ads_campaign',search_value='ABC',offset=0,length=20))
@@ -101,7 +117,8 @@ def test_alias_direct() -> None:
 @pytest.mark.parametrize('extra',[{'unknown':'X'},{'search_type':'item'}])
 def test_public_rejects_alias_or_extra(extra: dict[str, str]) -> None:
     spy=Spy()
-    with pytest.raises(TypeError): asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**BASE,**extra))
+    with pytest.raises(TypeError):
+        asyncio.run(FinanceAPI.AdsCampaignInvoices(spy,**BASE,**extra))
     assert spy.calls==[]
 def test_model_extra_ignored() -> None:
     exact(param.AdsCampaignInvoices.model_validate(BASE|{'unknown':'X'}).model_dump_params(),BASE)
@@ -212,7 +229,6 @@ def test_only_approved_field_metadata_migrated_and_valid() -> None:
     param.AdsCampaignInvoices.model_validate(values)
 
 def test_approved_field_format_and_method_documentation() -> None:
-    import ast
     from pathlib import Path
     from support.source_checks import model_source_issues, docstring_issues
     source = (Path(__file__).resolve().parents[1] / "src/lingxingapi/finance/param.py").read_text()

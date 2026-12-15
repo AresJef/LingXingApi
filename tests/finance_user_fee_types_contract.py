@@ -57,7 +57,7 @@ def validate_user_fee_types_response(
     try:
         generated = datetime.datetime.strptime(parsed.response_time, "%Y-%m-%d %H:%M:%S")
     except (TypeError, ValueError):
-        raise ContractError("difference", ["UserFeeTypes缺失响应时间未按SDK默认生成"])
+        raise ContractError("difference", ["UserFeeTypes缺失响应时间未按SDK默认生成"]) from None
     if not min(lower, upper) <= generated <= max(lower, upper):
         raise ContractError("difference", ["UserFeeTypes默认响应时间不在本次解析窗口"])
     # The full public model retains every normal output key and all business checks.

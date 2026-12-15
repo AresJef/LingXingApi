@@ -131,7 +131,6 @@ def test_create_product_code_public_collection_and_examples() -> None:
     from documentation_contract import documentation_example
     from lingxingapi.product.param import CreateProductCode
     from sample_collection import load_collection
-    from response_contract import load_json_bytes
 
     from pathlib import Path
 

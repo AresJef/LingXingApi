@@ -73,7 +73,8 @@ def collection_evidence(
             body.get("disposition") not in ("01", "02")
             or all(row["disposition"] == body["disposition"] for row in records),
         )
-    getrows = lambda name: rows(raws[name])
+    def getrows(name):
+        return rows(raws[name])
     month, day = getrows("target-month-reference"), getrows("target-day-reference")
     check(
         "initial-all-equals-omitted",

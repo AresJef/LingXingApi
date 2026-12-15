@@ -7,6 +7,12 @@ from pydantic import ValidationError
 from lingxingapi.ads import schema
 from response_contract import ContractError, contract_issues, parsed_value_issues, validate_response
 
+DEFAULT_FIELDS = {
+    ("src/lingxingapi/ads/schema.py", "SdCampaign", "bidding"): (
+        "StrOrNone2Blank", "SD 广告活动的竞价配置（JSON 字符串）", ""
+    )
+}
+
 MODELS = {'ads.' + name: getattr(schema, name) for name in (
     'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets')}
 

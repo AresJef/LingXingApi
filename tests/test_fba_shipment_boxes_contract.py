@@ -537,31 +537,56 @@ def test_corrupted_parsed_fields_shapes_types_order_and_counts_fail_safely(
     def parse(cls, value: object, **kwargs: object) -> schema.ShipmentBoxes:
         parsed = original(value, **kwargs)
         row, box = parsed.data[0], parsed.data[0].boxes[0]
-        if corruption in {"code", "response_count", "total_count"}: setattr(parsed, corruption, 99)
-        elif corruption in {"message", "request_id", "response_time"}: setattr(parsed, corruption, "private-parse-sentinel")
-        elif corruption == "errors": parsed.errors = ["private-parse-sentinel"]
-        elif corruption == "count_bool": parsed.response_count = True
-        elif corruption == "total_bool": parsed.total_count = True
-        elif corruption == "data_type": parsed.data = {}
-        elif corruption == "shipment_value": row.shipment_id = "private-parse-sentinel"
-        elif corruption == "shipment_type": parsed.data[0] = row.model_dump()
-        elif corruption == "box_value": box.box_item_qty = 99
-        elif corruption == "box_type": row.boxes[0] = box.model_dump()
-        elif corruption == "item_value": box.items[0].item_qty = 99
-        elif corruption == "item_type": box.items[0].item_qty = False
-        elif corruption == "pallet_value": row.pallets[0].pallet_qty = 99
-        elif corruption == "pallet_type": row.pallets[0] = None
-        elif corruption == "shipment_empty": parsed.data = []
-        elif corruption == "box_empty": row.boxes = []
-        elif corruption == "item_empty": box.items = []
-        elif corruption == "pallet_empty": row.pallets = []
-        elif corruption == "shipment_order": parsed.data.reverse()
-        elif corruption == "box_order": row.boxes.reverse()
-        elif corruption == "item_order": box.items.reverse()
-        elif corruption == "pallet_order": row.pallets.reverse()
-        elif corruption == "item_tuple": box.items = tuple(box.items)
-        elif corruption == "missing_pallets": delattr(row, "pallets")
-        elif corruption == "missing_item_field": delattr(box.items[0], "asin")
+        if corruption in {"code", "response_count", "total_count"}:
+            setattr(parsed, corruption, 99)
+        elif corruption in {"message", "request_id", "response_time"}:
+            setattr(parsed, corruption, "private-parse-sentinel")
+        elif corruption == "errors":
+            parsed.errors = ["private-parse-sentinel"]
+        elif corruption == "count_bool":
+            parsed.response_count = True
+        elif corruption == "total_bool":
+            parsed.total_count = True
+        elif corruption == "data_type":
+            parsed.data = {}
+        elif corruption == "shipment_value":
+            row.shipment_id = "private-parse-sentinel"
+        elif corruption == "shipment_type":
+            parsed.data[0] = row.model_dump()
+        elif corruption == "box_value":
+            box.box_item_qty = 99
+        elif corruption == "box_type":
+            row.boxes[0] = box.model_dump()
+        elif corruption == "item_value":
+            box.items[0].item_qty = 99
+        elif corruption == "item_type":
+            box.items[0].item_qty = False
+        elif corruption == "pallet_value":
+            row.pallets[0].pallet_qty = 99
+        elif corruption == "pallet_type":
+            row.pallets[0] = None
+        elif corruption == "shipment_empty":
+            parsed.data = []
+        elif corruption == "box_empty":
+            row.boxes = []
+        elif corruption == "item_empty":
+            box.items = []
+        elif corruption == "pallet_empty":
+            row.pallets = []
+        elif corruption == "shipment_order":
+            parsed.data.reverse()
+        elif corruption == "box_order":
+            row.boxes.reverse()
+        elif corruption == "item_order":
+            box.items.reverse()
+        elif corruption == "pallet_order":
+            row.pallets.reverse()
+        elif corruption == "item_tuple":
+            box.items = tuple(box.items)
+        elif corruption == "missing_pallets":
+            delattr(row, "pallets")
+        elif corruption == "missing_item_field":
+            delattr(box.items[0], "asin")
         return parsed
 
     monkeypatch.setattr(schema.ShipmentBoxes, "model_validate", classmethod(parse))
@@ -588,28 +613,50 @@ def test_all_dump_modes_check_every_field_value_type_order_and_count(
         if kwargs.get("by_alias", False) != by_alias or kwargs.get("mode", "python") != mode:
             return value
         row, box = value["data"][0], value["data"][0]["boxes"][0]
-        if corruption == "missing": del box["items"][0]["asin"]
-        elif corruption == "unknown": box["private-output-key-sentinel"] = "private-output-value-sentinel"
-        elif corruption == "wire_alias": box["productList"] = box.pop("items")
-        elif corruption == "count_bool": value["response_count"] = True
-        elif corruption == "metadata": value["request_id"] = "private-output-value-sentinel"
-        elif corruption == "errors_null": value["errors"] = None
-        elif corruption == "box_value": box["box_item_qty"] = 99
-        elif corruption == "box_type": row["boxes"][0] = None
-        elif corruption == "item_value": box["items"][0]["item_qty"] = 99
-        elif corruption == "item_type": box["items"][0]["item_qty"] = False
-        elif corruption == "pallet_value": row["pallets"][0]["pallet_qty"] = 99
-        elif corruption == "pallet_type": row["pallets"][0] = None
-        elif corruption == "shipment_empty": value["data"] = []
-        elif corruption == "box_empty": row["boxes"] = []
-        elif corruption == "item_empty": box["items"] = []
-        elif corruption == "pallet_empty": row["pallets"] = []
-        elif corruption == "shipment_order": value["data"].reverse()
-        elif corruption == "box_order": row["boxes"].reverse()
-        elif corruption == "item_order": box["items"].reverse()
-        elif corruption == "pallet_order": row["pallets"].reverse()
-        elif corruption == "nan": value["errors"] = [float("nan")]
-        elif corruption == "root_null": return None
+        if corruption == "missing":
+            del box["items"][0]["asin"]
+        elif corruption == "unknown":
+            box["private-output-key-sentinel"] = "private-output-value-sentinel"
+        elif corruption == "wire_alias":
+            box["productList"] = box.pop("items")
+        elif corruption == "count_bool":
+            value["response_count"] = True
+        elif corruption == "metadata":
+            value["request_id"] = "private-output-value-sentinel"
+        elif corruption == "errors_null":
+            value["errors"] = None
+        elif corruption == "box_value":
+            box["box_item_qty"] = 99
+        elif corruption == "box_type":
+            row["boxes"][0] = None
+        elif corruption == "item_value":
+            box["items"][0]["item_qty"] = 99
+        elif corruption == "item_type":
+            box["items"][0]["item_qty"] = False
+        elif corruption == "pallet_value":
+            row["pallets"][0]["pallet_qty"] = 99
+        elif corruption == "pallet_type":
+            row["pallets"][0] = None
+        elif corruption == "shipment_empty":
+            value["data"] = []
+        elif corruption == "box_empty":
+            row["boxes"] = []
+        elif corruption == "item_empty":
+            box["items"] = []
+        elif corruption == "pallet_empty":
+            row["pallets"] = []
+        elif corruption == "shipment_order":
+            value["data"].reverse()
+        elif corruption == "box_order":
+            row["boxes"].reverse()
+        elif corruption == "item_order":
+            box["items"].reverse()
+        elif corruption == "pallet_order":
+            row["pallets"].reverse()
+        elif corruption == "nan":
+            value["errors"] = [float("nan")]
+        elif corruption == "root_null":
+            return None
         return value
 
     monkeypatch.setattr(schema.ShipmentBoxes, "model_dump", dump)

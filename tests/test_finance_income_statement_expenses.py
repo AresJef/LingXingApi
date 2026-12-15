@@ -957,7 +957,7 @@ def test_foreign_exchange_gain_loss_through_all_five_public_queries(
                 original = deepcopy(raw)
 
                 with monkeypatch.context() as patch:
-                    sends = capture_transport(patch, lambda _: raw)
+                    sends = capture_transport(patch, lambda _, raw=raw: raw)
                     parsed = await getattr(client.finance, "IncomeStatement" + method)(
                         "2026-10-01", "2026-10-02",
                     )

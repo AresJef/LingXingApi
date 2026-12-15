@@ -41,41 +41,52 @@ def test_nonempty_contract_keeps_full_original_response_and_required_fields(
     endpoint: str,
     model: type[BaseModel],
 ) -> None:
-    raw=synthetic_response(endpoint.split('.')[1]);before=deepcopy(raw)
+    raw=synthetic_response(endpoint.split('.')[1])
+    before=deepcopy(raw)
     parsed=validate_sp_entity_response(raw,model)
     assert raw==before and parsed.response_count==1 and parsed.total_count==1
     for key in ("profile_id","campaign_id","ad_group_id"):
         assert getattr(parsed.data[0],key)==raw['data'][0][key]
     for key in tuple(raw['data'][0]):
-        bad=deepcopy(raw);del bad['data'][0][key]
-        with pytest.raises(ContractError):validate_sp_entity_response(bad,model)
+        bad=deepcopy(raw)
+        del bad['data'][0][key]
+        with pytest.raises(ContractError):
+            validate_sp_entity_response(bad,model)
 
 
 @pytest.mark.parametrize("extra",["tags","bid_optimization","video_details","other"])
 @pytest.mark.parametrize("endpoint,model",tuple(MODELS.items()))
 def test_no_sp_campaigns_field_exemption_is_applied(endpoint: str,model: type[BaseModel],extra: str) -> None:
-    raw=synthetic_response(endpoint.split('.')[1]);raw['data'][0][extra]=[]
+    raw=synthetic_response(endpoint.split('.')[1])
+    raw['data'][0][extra]=[]
     if model is schema.SpProducts and extra=='video_details':
         raw['data'][0][extra]=[{'asset_id':'synthetic','asset_version':'version_v1','headline':'Synthetic',
                               'description':'Synthetic','name':None,'url':None,'other':True}]
-    with pytest.raises(ContractError) as caught:validate_sp_entity_response(raw,model)
+    with pytest.raises(ContractError) as caught:
+        validate_sp_entity_response(raw,model)
     assert caught.value.status=='difference' and any('多字段' in item for item in caught.value.issues)
 
 
 @pytest.mark.parametrize("endpoint,model",tuple(MODELS.items()))
 def test_explicit_empty_case_only_waives_element_coverage(endpoint: str,model: type[BaseModel]) -> None:
-    raw=synthetic_response(endpoint.split('.')[1]);raw.update(data=[],total=0)
+    raw=synthetic_response(endpoint.split('.')[1])
+    raw.update(data=[],total=0)
     assert validate_sp_entity_response(raw,model,scenario='empty_expected').response_count==0
-    with pytest.raises(ContractError):validate_response(raw,model)
+    with pytest.raises(ContractError):
+        validate_response(raw,model)
     for patch in ({'tags':[]},{'code':1},{'next_token':[]},{'error_details':['failure']},{'response_count':1}):
-        with pytest.raises(ContractError):validate_sp_entity_response(raw|patch,model,scenario='empty_expected')
+        with pytest.raises(ContractError):
+            validate_sp_entity_response(raw|patch,model,scenario='empty_expected')
     for key in ('request_id','response_time','message','error_details','next_token','total'):
-        bad=deepcopy(raw);del bad[key]
-        with pytest.raises(ContractError):validate_sp_entity_response(bad,model,scenario='empty_expected')
+        bad=deepcopy(raw)
+        del bad[key]
+        with pytest.raises(ContractError):
+            validate_sp_entity_response(bad,model,scenario='empty_expected')
 
 
 def test_unregistered_schema_is_rejected() -> None:
-    with pytest.raises(ContractError):validate_sp_entity_response({},schema.SpCampaigns)
+    with pytest.raises(ContractError):
+        validate_sp_entity_response({},schema.SpCampaigns)
 
 
 @pytest.mark.parametrize('method,key', [('SpNegativeKeywords','negative_type'),('SpNegativeTargets','negative_match_type')])
@@ -85,11 +96,14 @@ def test_negative_branch_exemption_keeps_missing_invalid_and_independent_semanti
     key: str,
     invalid: bool | dict[str, object] | int | list[object] | str | None,
 ) -> None:
-    raw=synthetic_response(method);before=deepcopy(raw);model=MODELS['ads.'+method]
+    raw=synthetic_response(method)
+    before=deepcopy(raw)
+    model=MODELS['ads.'+method]
     parsed=validate_sp_entity_response(raw,model)
     assert raw==before and key not in parsed.data[0].model_dump()
     raw['data'][0][key]=invalid
-    with pytest.raises(ContractError):validate_sp_entity_response(raw,model)
+    with pytest.raises(ContractError):
+        validate_sp_entity_response(raw,model)
 
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
@@ -103,7 +117,8 @@ def test_negative_campaign_id_correct_name_preserves_parameter_rules(
     signed=AsyncMock(return_value=synthetic_response(method))
     asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,62609628290910,campaign_id=campaign))
     body={'profile_id':62609628290910,'target_type':target_type}
-    if expected is not None:body['campaign_id']=expected
+    if expected is not None:
+        body['campaign_id']=expected
     signed.assert_awaited_once_with('POST','/pb/openapi/newad/spNegativeTargetsOrKeywords',body=body,headers={'X-API-VERSION':'2'})
 
 
@@ -136,12 +151,15 @@ def test_six_sdk_methods_exact_identifiers_pagination_and_optional_key_omission(
 ) -> None:
     signed=AsyncMock(return_value=synthetic_response(method))
     extra={'next_token':' cursor ','offset':'2','length':0}
-    if 'Negative' not in method:extra['state']=' enabled '
+    if 'Negative' not in method:
+        extra['state']=' enabled '
     args={**identifiers,**extra}
     asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),**args))
     body={**expected,'next_token':'cursor','offset':2,'length':0}
-    if 'Negative' in method:body['target_type']='keyword' if method=='SpNegativeKeywords' else 'target'
-    else:body['state']='enabled'
+    if 'Negative' in method:
+        body['target_type']='keyword' if method=='SpNegativeKeywords' else 'target'
+    else:
+        body['state']='enabled'
     assert signed.await_args.kwargs=={'body':body,'headers':{'X-API-VERSION':'2'}}
 
 
@@ -159,7 +177,8 @@ def test_six_sdk_methods_omit_none_options_and_reject_missing_both_identifiers(m
     signed=AsyncMock(return_value=synthetic_response(method))
     asyncio.run(getattr(AdsAPI,method)(SimpleNamespace(_request_with_sign=signed),None,2))
     expected={'profile_id':2}
-    if 'Negative' in method:expected['target_type']='keyword' if method=='SpNegativeKeywords' else 'target'
+    if 'Negative' in method:
+        expected['target_type']='keyword' if method=='SpNegativeKeywords' else 'target'
     assert signed.await_args.kwargs['body']==expected
     signed.reset_mock()
     with pytest.raises(errors.InvalidParametersError):
@@ -198,7 +217,8 @@ def test_real_completed_entity_fixtures_keep_full_data_relations(method: str,pre
     assert same_data(responses['account-B-sid-A-profile']['data'],responses['account-A-profile-only']['data'])
     for state in (() if 'Negative' in method else ('enabled','paused','archived')):
         assert all(row['state']==state for row in responses['state-'+state]['data'])
-    relationships=manifest['relationships'];reference=responses[relationships['reference']]['data']
+    relationships=manifest['relationships']
+    reference=responses[relationships['reference']]['data']
     for mode in ('offset','token'):
         assert same_data([row for label in relationships[mode+'_pages'] for row in responses[label]['data']],reference)
     assert same_data(responses[relationships['token_control']]['data'],responses[relationships['token_conflict']]['data'])
@@ -212,12 +232,13 @@ def test_completed_entity_public_documentation_and_current_fixture_have_separate
     row_model: type[BaseModel],
 ) -> None:
     path=Path(__file__).with_name('fixtures')/'ads/basic/sp'/f'{prefix}-account-A-profile-only.json'
-    wrapper=json.loads(path.read_bytes());parsed=validate_sp_entity_response(wrapper['response'],MODELS['ads.'+method])
+    wrapper=json.loads(path.read_bytes())
+    parsed=validate_sp_entity_response(wrapper['response'],MODELS['ads.'+method])
     assert wrapper['source']=='local_raw' and wrapper['endpoint']=='ads.'+method
     field_values = validate_field_examples(row_model)
     if method == 'SpProducts':
         assert len(field_values['video_details']) == 1
-    for name,field in row_model.model_fields.items():
+    for _name,field in row_model.model_fields.items():
         assert field.description and '\n' not in field.description
     doc=inspect.getdoc(getattr(AdsAPI,method))
     assert doc.count('.. code-block:: python')==2

@@ -24,21 +24,32 @@ def current_collection() -> tuple[dict[str, object], ...]:
 def test_non_paging_errors_and_inconsistent_evidence_remain_hard_failures_without_warning(change: str) -> None:
     manifest, records, responses = current_collection()
     label = next(iter(records))
-    if change == 'endpoint':manifest['endpoint'] = 'ads.SbAdGroups'
-    elif change == 'schema_extra':responses[label]['unapproved_root'] = True
-    elif change == 'schema_type':responses[label]['data'][0]['campaign_id'] = 'invalid-int'
-    elif change == 'code_type':responses[label]['code'] = '0'
-    elif change == 'parameter':records[label]['request']['length'] = -1
-    elif change == 'unknown_check':manifest['checks']['unknown_error'] = {'status': 'failed'}
-    elif change == 'identifier_failure':manifest['checks']['identifiers']['status'] = 'failed'
-    elif change == 'unknown_paging_state':manifest['checks']['offset_concat']['status'] = 'unknown'
-    elif change == 'unapproved_inconclusive':manifest['checks']['token_priority'] = {'status': 'inconclusive', 'complete_data_equal': True}
+    if change == 'endpoint':
+        manifest['endpoint'] = 'ads.SbAdGroups'
+    elif change == 'schema_extra':
+        responses[label]['unapproved_root'] = True
+    elif change == 'schema_type':
+        responses[label]['data'][0]['campaign_id'] = 'invalid-int'
+    elif change == 'code_type':
+        responses[label]['code'] = '0'
+    elif change == 'parameter':
+        records[label]['request']['length'] = -1
+    elif change == 'unknown_check':
+        manifest['checks']['unknown_error'] = {'status': 'failed'}
+    elif change == 'identifier_failure':
+        manifest['checks']['identifiers']['status'] = 'failed'
+    elif change == 'unknown_paging_state':
+        manifest['checks']['offset_concat']['status'] = 'unknown'
+    elif change == 'unapproved_inconclusive':
+        manifest['checks']['token_priority'] = {'status': 'inconclusive', 'complete_data_equal': True}
     elif change == 'false_equality_claim':
         manifest['checks']['offset_concat']['complete_data_equal'] = not manifest['checks']['offset_concat']['complete_data_equal']
     elif change == 'validation_claim':
         manifest['validation']['pagination'] = 'proved' if manifest['validation']['pagination'] == 'accepted_upstream_limit' else 'accepted_upstream_limit'
-    elif change == 'missing_page':del responses[manifest['relationships']['token_control']]
-    else:responses[manifest['relationships']['end_reference']]['data'][0]['name'] = 'constructed-reference-change'
+    elif change == 'missing_page':
+        del responses[manifest['relationships']['token_control']]
+    else:
+        responses[manifest['relationships']['end_reference']]['data'][0]['name'] = 'constructed-reference-change'
     with warnings.catch_warnings(record=True) as emitted:
         warnings.simplefilter('always')
         with pytest.raises((AssertionError, ValidationError, TypeError)):
@@ -50,7 +61,8 @@ def test_fixture_byte_tampering_fails_before_any_pagination_warning(tmp_path: Pa
     source = Path(__file__).with_name('fixtures')/'ads/basic/sb/sb_creatives-manifest.json'
     manifest, _, _ = current_collection()
     shutil.copyfile(source, tmp_path/source.name)
-    for record in manifest['samples']:shutil.copyfile(source.parent/record['fixture'], tmp_path/record['fixture'])
+    for record in manifest['samples']:
+        shutil.copyfile(source.parent/record['fixture'], tmp_path/record['fixture'])
     changed = tmp_path/manifest['samples'][0]['fixture']
     changed.write_bytes(changed.read_bytes()+b'\n')
     with warnings.catch_warnings(record=True) as emitted:

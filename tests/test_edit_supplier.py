@@ -85,14 +85,15 @@ def test_signed_supplier_collection_replays_all_receipts_offline() -> None:
         parsed = EditSupplier.model_validate(request)
         args = {k: v for k, v in parsed.model_dump().items() if k in signature}
 
-        class Frozen(_SigningBoundary):
-            async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object]) -> dict[str, object]:
-                self.sent.append((method, url, deepcopy(body)))
-                return parse_response_data(url, content_response, False)
-
         import json
 
         content_response = json.dumps(raw).encode()
+
+        class Frozen(_SigningBoundary):
+            async def _request_with_sign(self, method: str, url: str, *, body: dict[str, object], content_response=content_response) -> dict[str, object]:
+                self.sent.append((method, url, deepcopy(body)))
+                return parse_response_data(url, content_response, False)
+
         session = Frozen()
         if raw["code"] == 500:
             with pytest.raises(errors.InternalServerError):

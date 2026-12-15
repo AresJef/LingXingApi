@@ -20,18 +20,21 @@ def response(failure: bool=False) -> dict[str, object]:
 
 @pytest.mark.parametrize("failure", [False, True])
 def test_only_explicit_contract_accepts_observed_scenarios_without_mutation(failure: bool) -> None:
-    raw = response(failure); before = deepcopy(raw)
+    raw = response(failure)
+    before = deepcopy(raw)
     parsed = validate_edit_exchange_rate_response(raw, scenario="failure" if failure else "success")
     assert raw == before and parsed.code == (100 if failure else 0) and parsed.data is None
     assert parsed.errors == (["操作失败"] if failure else []) and not hasattr(parsed, "total")
     assert parsed.model_dump(mode="json", by_alias=True)["code"] == raw["code"]
-    with pytest.raises(ContractError): validate_response(raw, ResponseResult)
+    with pytest.raises(ContractError):
+        validate_response(raw, ResponseResult)
 
 
 @pytest.mark.parametrize("failure", [False, True])
 @pytest.mark.parametrize("field", ["code", "message", "error_details", "request_id", "response_time", "data"])
 def test_missing_sdk_fields_are_never_filled_silently(failure: bool, field: str) -> None:
-    raw = response(failure); del raw[field]
+    raw = response(failure)
+    del raw[field]
     with pytest.raises(ContractError):
         validate_edit_exchange_rate_response(raw, scenario="failure" if failure else "success")
 
@@ -39,7 +42,8 @@ def test_missing_sdk_fields_are_never_filled_silently(failure: bool, field: str)
 @pytest.mark.parametrize("value", [None, "0", False, 0.0, -1, 1, {}, []])
 @pytest.mark.parametrize("failure", [False, True])
 def test_total_allowance_is_only_exact_integer_zero(value: object, failure: bool) -> None:
-    raw = response(failure); raw["total"] = value
+    raw = response(failure)
+    raw["total"] = value
     with pytest.raises(ContractError):
         validate_edit_exchange_rate_response(raw, scenario="failure" if failure else "success")
 
@@ -52,14 +56,19 @@ def test_total_allowance_is_only_exact_integer_zero(value: object, failure: bool
     ("data", {}), ("data", []), ("data", ""), ("data", 0),
 ])
 def test_failure_is_exact_observed_error_not_any_nonzero_business_code(field: str, value: object) -> None:
-    raw = response(True); raw[field] = value
-    with pytest.raises(ContractError): validate_edit_exchange_rate_response(raw, scenario="failure")
+    raw = response(True)
+    raw[field] = value
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_response(raw, scenario="failure")
 
 
 def test_failure_total_is_required_and_success_without_extra_total_keeps_existing_contract() -> None:
-    raw = response(True); del raw["total"]
-    with pytest.raises(ContractError): validate_edit_exchange_rate_response(raw, scenario="failure")
-    raw = response(); del raw["total"]
+    raw = response(True)
+    del raw["total"]
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_response(raw, scenario="failure")
+    raw = response()
+    del raw["total"]
     assert validate_edit_exchange_rate_response(raw, scenario="success").code == 0
 
 
@@ -67,10 +76,14 @@ def test_failure_total_is_required_and_success_without_extra_total_keeps_existin
 @pytest.mark.parametrize("damage", ["unknown", "duplicate_alias", "wrong_id_type", "wrong_time_type"])
 def test_other_fields_aliases_and_full_sdk_types_remain_strict(failure: bool, damage: str) -> None:
     raw = response(failure)
-    if damage == "unknown": raw["extra"] = 1
-    elif damage == "duplicate_alias": raw["errors"] = raw["error_details"]
-    elif damage == "wrong_id_type": raw["request_id"] = {"bad": 1}
-    else: raw["response_time"] = []
+    if damage == "unknown":
+        raw["extra"] = 1
+    elif damage == "duplicate_alias":
+        raw["errors"] = raw["error_details"]
+    elif damage == "wrong_id_type":
+        raw["request_id"] = {"bad": 1}
+    else:
+        raw["response_time"] = []
     with pytest.raises(ContractError):
         validate_edit_exchange_rate_response(raw, scenario="failure" if failure else "success")
 
@@ -80,7 +93,8 @@ def test_scenarios_cannot_be_exchanged_or_implicitly_guessed(
     scenario: str | None,
     raw: dict[str, int | list[str] | str | None],
 ) -> None:
-    with pytest.raises(ContractError): validate_edit_exchange_rate_response(raw, scenario=scenario)
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_response(raw, scenario=scenario)
 
 
 @pytest.mark.parametrize("failure", [False, True])
@@ -98,12 +112,16 @@ def test_fixture_checks_endpoint_origin_and_preserves_exact_bytes(tmp_path: Path
 def test_fixture_rejects_other_sources_or_endpoints(tmp_path: Path, source: str, endpoint: str) -> None:
     path = tmp_path/"unit-only.json"
     path.write_text(json.dumps({"source": source, "endpoint": endpoint, "response": response()}))
-    with pytest.raises(ContractError): validate_edit_exchange_rate_fixture(path, scenario="success")
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_fixture(path, scenario="success")
 
 
 def test_fixture_missing_or_symlink_is_not_accepted(tmp_path: Path) -> None:
     path = tmp_path/"missing.json"
-    with pytest.raises(ContractError): validate_edit_exchange_rate_fixture(path, scenario="success")
-    target = tmp_path/"target.json"; target.write_text("{}")
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_fixture(path, scenario="success")
+    target = tmp_path/"target.json"
+    target.write_text("{}")
     path.symlink_to(target)
-    with pytest.raises(ContractError): validate_edit_exchange_rate_fixture(path, scenario="success")
+    with pytest.raises(ContractError):
+        validate_edit_exchange_rate_fixture(path, scenario="success")

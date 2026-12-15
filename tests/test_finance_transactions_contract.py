@@ -5,9 +5,8 @@ from __future__ import annotations
 from copy import deepcopy
 
 import pytest
-from pydantic import ValidationError
 
-from lingxingapi.finance.schema import Transaction, Transactions
+from lingxingapi.finance.schema import Transaction
 from finance_transactions_contract import (
     IGNORED_RECORD_KEYS,
     WIRE_FIELDS,

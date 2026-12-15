@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 
 from finance_income_statement_sellers_contract import (
-    IGNORED_FIELDS, PAGE_KEYS, ROOT_KEYS, WIRE_FIELDS,
+    IGNORED_FIELDS, WIRE_FIELDS,
     validate_income_statement_sellers_output,
     validate_income_statement_sellers_response,
 )

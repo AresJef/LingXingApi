@@ -103,7 +103,8 @@ def test_new_and_legacy_sort_names_replay_saved_complete_requests_and_ordered_ro
     reference = load_json_bytes((FIXTURES / baseline["fixture"]).read_bytes())[
         "response"
     ]
-    bag = lambda rows: Counter(json.dumps(row, sort_keys=True) for row in rows)
+    def bag(rows):
+        return Counter(json.dumps(row, sort_keys=True) for row in rows)
     assert bag(raw["data"]) == bag(reference["data"])
     assert entry["request"]["sortField"] == wire
     expected = validate_receivables_response(raw).model_dump()
@@ -115,7 +116,7 @@ def test_new_and_legacy_sort_names_replay_saved_complete_requests_and_ordered_ro
         arguments.update(sort_type=direction, sort_field=name)
         calls = []
 
-        async def send(*args: object, **kwargs: object) -> dict[str, object]:
+        async def send(*args: object, calls=calls, **kwargs: object) -> dict[str, object]:
             calls.append((args, kwargs))
             return deepcopy(raw)
 

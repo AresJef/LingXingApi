@@ -19,7 +19,6 @@ def collection_evidence(
     for label in raws:
         raw, body = raws[label], bodies[label]
         validate_settlements_response(raw)
-        page = raw["data"]
         # Observed wrapper current stays 1; size describes returned rows on short pages.
         # Verify actual offset/length via distinct bills and the full fixed historical window below.
         if "length" in body and len(rows(raw)) > body["length"]:
@@ -47,8 +46,7 @@ def collection_evidence(
         last = raws["sdk-live-page-offset-0-end-reread"]["data"]
         if (
             not same_data(first, last)
-            or rows(raws["sdk-live-page-offset-0-length-1"])[0]["id"]
-            == rows(raws["sdk-live-page-offset-1-length-1"])[0]["id"]
+            or first["records"][0]["id"] == second["records"][0]["id"]
         ):
             raise ContractError(
                 "difference", ["Settlements实调offset切页或末尾完整data复读不符"]

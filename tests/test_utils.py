@@ -289,7 +289,6 @@ def test_public_annotations_and_google_sections(name: str) -> None:
 @pytest.mark.parametrize("name", FUNCTION_NAMES)
 def test_google_examples_execute_offline(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     import doctest
-    import inspect
 
     monkeypatch.setattr(utils, "_unix_time", lambda: 100)
     tests = doctest.DocTestFinder().find(getattr(utils, name), name=name, globs=vars(utils))

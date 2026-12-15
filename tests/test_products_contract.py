@@ -71,12 +71,15 @@ def test_attachments_missing_default_empty_not_null() -> None:
         validate_products_response(raw)
 
 def test_native_numeric_and_empty_id_conversions() -> None:
-    raw=complete();row=raw["data"][0]
+    raw=complete()
+    row=raw["data"][0]
     row["id"]="123"
     row["cg_price"]="12.50"
     row["aux_relation_list"][0].update(aux_qty="2",sku_qty=1.0)
-    qc=row["new_qc_standard"];qc["pqt_id"]=None
-    template=qc["system_qc_template"];template["pqt_id"]=""
+    qc=row["new_qc_standard"]
+    qc["pqt_id"]=None
+    template=qc["system_qc_template"]
+    template["pqt_id"]=""
     template["qc_image"][0]["file_id"]="45"
     template["template_item"][0].update(pqti_id="",sort=None)
     result=validate_products_response(raw).data[0]
@@ -89,20 +92,31 @@ def test_native_numeric_and_empty_id_conversions() -> None:
 
 def test_fractional_quantity_and_bad_file_id_rejected() -> None:
     for key,value in (("aux_qty",1.5),("sku_qty","bad")):
-        raw=complete();raw["data"][0]["aux_relation_list"][0][key]=value
-        with pytest.raises(ContractError):validate_products_response(raw)
-    raw=complete();raw["data"][0]["new_qc_standard"]["system_qc_template"]["qc_image"][0]["file_id"]="bad"
-    with pytest.raises(ContractError):validate_products_response(raw)
+        raw=complete()
+        raw["data"][0]["aux_relation_list"][0][key]=value
+        with pytest.raises(ContractError):
+            validate_products_response(raw)
+    raw=complete()
+    raw["data"][0]["new_qc_standard"]["system_qc_template"]["qc_image"][0]["file_id"]="bad"
+    with pytest.raises(ContractError):
+        validate_products_response(raw)
 
 def test_ignores_not_allowed_elsewhere_and_output_strict() -> None:
-    raw=complete();raw["data"][0]["new_qc_standard"]["br_invoice_list"]=[]
-    with pytest.raises(ContractError):validate_products_response(raw)
+    raw=complete()
+    raw["data"][0]["new_qc_standard"]["br_invoice_list"]=[]
+    with pytest.raises(ContractError):
+        validate_products_response(raw)
     output=validate_products_response(complete()).model_dump()
     output["data"][0]["lsku_id"]="1"
-    with pytest.raises(ContractError):validate_products_output(output)
+    with pytest.raises(ContractError):
+        validate_products_output(output)
 
 def test_nonzero_code_and_missing_outer_rejected() -> None:
-    raw=complete();raw["code"]=1
-    with pytest.raises(ContractError):validate_products_response(raw)
-    raw=complete();del raw["total"]
-    with pytest.raises(ContractError):validate_products_response(raw)
+    raw=complete()
+    raw["code"]=1
+    with pytest.raises(ContractError):
+        validate_products_response(raw)
+    raw=complete()
+    del raw["total"]
+    with pytest.raises(ContractError):
+        validate_products_response(raw)

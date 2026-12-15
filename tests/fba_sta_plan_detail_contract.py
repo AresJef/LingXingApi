@@ -95,7 +95,7 @@ def _data_value_issues(wire: object, parsed: object, annotation: object, path: s
             return [f"{path}: SDK 解析数组类型与原始字段不一致"]
         if len(wire) != len(parsed):
             return [f"{path}: SDK 解析改变元素数量"]
-        return [issue for index, (before, after) in enumerate(zip(wire, parsed))
+        return [issue for index, (before, after) in enumerate(zip(wire, parsed, strict=True))
                 for issue in _data_value_issues(before, after, get_args(annotation)[0], f"{path}[{index}]")]
     expected = wire
     if annotation == StrOrNone2Blank:
