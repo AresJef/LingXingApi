@@ -151,3 +151,31 @@ def test_public_output_rejects_hidden_mutations(case: str) -> None:
         row["custom_other_fees"] = [{"fee_id": 1, "fee_name": "合成", "fee_amt": -1.0, "unknown": None}]
     with pytest.raises(ContractError):
         validate_income_statement_sellers_output(out)
+
+
+@pytest.mark.parametrize(
+    "msg, expected",
+    [(None, "success"), ("success", "success"), ("操作成功", "操作成功"), ("", "")],
+)
+def test_response_message_round_trip(msg: str | None, expected: str) -> None:
+    raw = complete()
+    raw["msg"] = msg
+    parsed = validate_income_statement_sellers_response(raw)
+    output = parsed.model_dump()
+    assert parsed.message == output["message"] == expected
+    assert validate_income_statement_sellers_response(output, direction="output").message == expected
+
+
+def test_reject_invalid_message_and_root_keys() -> None:
+    raw = complete()
+    for change in ({"msg": 123}, {"message": "success"}, {"unknown": 0}):
+        with pytest.raises(ContractError):
+            validate_income_statement_sellers_response({**raw, **change})
+    output = validate_income_statement_sellers_response(raw).model_dump()
+    for value in (None, 123):
+        output["message"] = value
+        with pytest.raises(ContractError):
+            validate_income_statement_sellers_response(output, direction="output")
+    del raw["msg"]
+    with pytest.raises(ContractError):
+        validate_income_statement_sellers_response(raw)

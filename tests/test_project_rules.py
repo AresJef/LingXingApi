@@ -7,12 +7,14 @@ import importlib.util
 import io
 import json
 import shutil
+import socket
 import subprocess
 import sys
 import tarfile
 import textwrap
 import zipfile
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from support import hygiene_checks as hygiene
@@ -2007,3 +2009,37 @@ text](tools/nowhere.md)
         f"README.md: BROKEN_LINK {name}"
         for name in ("tools/nowhere.md", "tools/outer.md", "inner.png", "after.md")
     ]
+
+
+def test_collection_network_guard_and_cleanup(monkeypatch: pytest.MonkeyPatch) -> None:
+    from conftest import pytest_configure
+
+    entries = (
+        (socket.socket, "connect"),
+        (socket.socket, "connect_ex"),
+        (socket.socket, "sendto"),
+        (socket, "create_connection"),
+        (socket, "getaddrinfo"),
+        (socket, "gethostbyname"),
+        (socket, "gethostbyname_ex"),
+        (socket, "gethostbyaddr"),
+        (socket, "getnameinfo"),
+    )
+    # 外层会话已经封网，用独立替身验证本次配置确实拦截并逐一恢复。
+    originals = {entry: Mock() for entry in entries}
+    for (target, name), original in originals.items():
+        monkeypatch.setattr(target, name, original)
+
+    config = Mock(spec=pytest.Config)
+    pytest_configure(config)
+    config.add_cleanup.assert_called_once()
+    cleanup = config.add_cleanup.call_args.args[0]
+    try:
+        for target, name in entries:
+            with pytest.raises(pytest.fail.Exception, match="正式回归禁止网络和 DNS"):
+                getattr(target, name)()
+    finally:
+        cleanup()
+    for (target, name), original in originals.items():
+        original.assert_not_called()
+        assert getattr(target, name) is original

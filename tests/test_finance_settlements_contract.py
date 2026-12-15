@@ -94,3 +94,31 @@ def test_zero_sized_empty_wrapper_retains_nonzero_total_without_dividing_by_zero
     assert (
         parsed.data == [] and parsed.response_count == 0 and parsed.total_count == 1742
     )
+
+
+@pytest.mark.parametrize(
+    "msg, expected",
+    [(None, "success"), ("success", "success"), ("操作成功", "操作成功"), ("", "")],
+)
+def test_response_message_round_trip(msg: str | None, expected: str) -> None:
+    raw = synthetic_response()
+    raw["msg"] = msg
+    parsed = validate_settlements_response(raw)
+    output = parsed.model_dump()
+    assert parsed.message == output["message"] == expected
+    assert validate_settlements_response(output, direction="output").message == expected
+
+
+def test_reject_invalid_message_and_root_keys() -> None:
+    raw = synthetic_response()
+    for change in ({"msg": 123}, {"message": "success"}, {"unknown": 0}):
+        with pytest.raises(ContractError):
+            validate_settlements_response({**raw, **change})
+    output = validate_settlements_response(raw).model_dump()
+    for value in (None, 123):
+        output["message"] = value
+        with pytest.raises(ContractError):
+            validate_settlements_response(output, direction="output")
+    del raw["msg"]
+    with pytest.raises(ContractError):
+        validate_settlements_response(raw)

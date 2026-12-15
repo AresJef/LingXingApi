@@ -197,13 +197,11 @@ def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type
 
     for endpoint in sorted(endpoints):
         module, name = endpoint.split(".")
-        # Published fixture endpoints use the SDK accessor, not the legacy module spelling.
-        package = module
-        api = importlib.import_module(f"lingxingapi.{package}.api")
+        api = importlib.import_module(f"lingxingapi.{module}.api")
         method = getattr(getattr(api, MODULES[module]), name)
         methods[endpoint] = method
         visit(get_type_hints(method)["return"])
-        parameters = importlib.import_module(f"lingxingapi.{package}.param")
+        parameters = importlib.import_module(f"lingxingapi.{module}.param")
         for node in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(method)))):
             if (
                 isinstance(node, ast.Attribute)

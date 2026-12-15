@@ -195,3 +195,31 @@ def test_full_container_and_nested_shape_are_checked(
         raw["data"]["records"][0]["otherFeeStr"] = value
     with pytest.raises(ContractError):
         diagnostic(raw)
+
+
+@pytest.mark.parametrize(
+    "msg, expected",
+    [(None, "success"), ("success", "success"), ("操作成功", "操作成功"), ("", "")],
+)
+def test_response_message_round_trip(msg: str | None, expected: str) -> None:
+    raw = complete()
+    raw["msg"] = msg
+    parsed = validate_income_statement_parent_asins_response(raw)
+    output = parsed.model_dump()
+    assert parsed.message == output["message"] == expected
+    assert validate_income_statement_parent_asins_response(output, direction="output").message == expected
+
+
+def test_reject_invalid_message_and_root_keys() -> None:
+    raw = complete()
+    for change in ({"msg": 123}, {"message": "success"}, {"unknown": 0}):
+        with pytest.raises(ContractError):
+            validate_income_statement_parent_asins_response({**raw, **change})
+    output = validate_income_statement_parent_asins_response(raw).model_dump()
+    for value in (None, 123):
+        output["message"] = value
+        with pytest.raises(ContractError):
+            validate_income_statement_parent_asins_response(output, direction="output")
+    del raw["msg"]
+    with pytest.raises(ContractError):
+        validate_income_statement_parent_asins_response(raw)

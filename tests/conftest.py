@@ -58,5 +58,10 @@ def pytest_configure(config: pytest.Config) -> None:
         (socket.socket, "connect_ex"),
         (socket, "create_connection"),
         (socket, "getaddrinfo"),
+        (socket, "gethostbyname"),
+        (socket, "gethostbyname_ex"),
+        (socket, "gethostbyaddr"),
+        (socket, "getnameinfo"),
+        (socket.socket, "sendto"),
     ):
         monkeypatch.setattr(target, name, blocked)

@@ -26,6 +26,15 @@ class ContractError(AssertionError):
         super().__init__("\n".join(self.issues))
 
 
+def expected_response_message(value: object) -> str:
+    """按原文独立计算公开消息，只有 null 使用默认值。"""
+    if value is None:
+        return "success"
+    if type(value) is str:
+        return value
+    raise ContractError("difference", ["msg 必须为字符串或 null"])
+
+
 def has_model(annotation: object) -> bool:
     return isinstance(annotation, type) and issubclass(annotation, BaseModel) or any(has_model(arg) for arg in get_args(annotation))
 

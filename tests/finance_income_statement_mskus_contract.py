@@ -13,7 +13,7 @@ import datetime
 import json
 
 from lingxingapi.finance.schema import IncomeStatementMsku, IncomeStatementMskus
-from response_contract import ContractError, _validation_input
+from response_contract import ContractError, _validation_input, expected_response_message
 
 ENDPOINT = "finance.IncomeStatementMskus"
 ROUTE = "/bd/profit/report/open/report/msku/list"
@@ -303,7 +303,7 @@ def validate_income_statement_mskus_output(raw: object) -> IncomeStatementMskus:
         _fail("IncomeStatementMskus 公开外层字段缺失或未知")
     if type(raw["code"]) is not int or raw["code"] != 0:
         _fail("IncomeStatementMskus 公开code不是成功整数")
-    if raw["message"] != "success" or raw["request_id"] != "" or type(raw["errors"]) is not list or raw["errors"]:
+    if type(raw["message"]) is not str or raw["request_id"] != "" or type(raw["errors"]) is not list or raw["errors"]:
         _fail("IncomeStatementMskus 原始缺省元信息的公开结果不符")
     if type(raw["data"]) is not list:
         _fail("IncomeStatementMskus 公开data不是列表")
@@ -348,8 +348,7 @@ def validate_income_statement_mskus_response(
         _fail("IncomeStatementMskus 原始外层字段缺失或未知")
     if type(raw["code"]) is not int or raw["code"] != 0:
         _fail("IncomeStatementMskus 不是成功业务响应")
-    if raw["msg"] is not None and type(raw["msg"]) is not str:
-        _fail("IncomeStatementMskus msg出现未支持的结构类型")
+    expected_message = expected_response_message(raw["msg"])
     page = raw["data"]
     if type(page) is not dict or set(page) != PAGE_KEYS:
         _fail("IncomeStatementMskus 分页包装字段缺失或未知")
@@ -388,7 +387,13 @@ def validate_income_statement_mskus_response(
     upper = datetime.datetime.now().replace(microsecond=0)
     if not _same(dump["data"], expected):
         _fail("IncomeStatementMskus 原文到公开记录转换不符")
-    if parsed.code != 0 or parsed.message != "success" or parsed.errors != [] or parsed.request_id != "":
+    if (
+        parsed.code != 0
+        or parsed.message != expected_message
+        or dump["message"] != expected_message
+        or parsed.errors != []
+        or parsed.request_id != ""
+    ):
         _fail("IncomeStatementMskus SDK缺省元信息不符")
     if type(parsed.response_count) is not int or parsed.response_count != len(expected) or type(parsed.total_count) is not int or parsed.total_count != page["total"]:
         _fail("IncomeStatementMskus 展平计数不符")

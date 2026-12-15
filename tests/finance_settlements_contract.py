@@ -12,7 +12,7 @@ import re
 from pydantic import TypeAdapter, ValidationError
 
 from lingxingapi.finance.schema import Settlement, Settlements
-from response_contract import ContractError, _validation_input, contract_issues
+from response_contract import ContractError, _validation_input, contract_issues, expected_response_message
 
 ENDPOINT = "finance.Settlements"
 IGNORED_RECORD_KEYS = frozenset({"customerCountryCode"})
@@ -92,6 +92,8 @@ def check_record(row: object, prefix: str) -> None:
 
 def validate_settlements_output(raw: object) -> Settlements:
     """Validate public data:list[Settlement] through the unchanged flattening model."""
+    if type(raw) is not dict or type(raw.get("message")) is not str:
+        fail("公开输出 message 必须为字符串")
     issues = contract_issues(raw, Settlements, direction="output")
     # Required Optional accountInfo is legitimately null; its sparse object coverage is tracked separately.
     issues = [
@@ -138,8 +140,7 @@ def validate_settlements_response(
         fail("Settlements原文外层必须为code、msg、data")
     if type(raw["code"]) is not int or raw["code"] != 0:
         fail("Settlements不是成功业务响应")
-    if raw["msg"] is not None and type(raw["msg"]) is not str:
-        fail("Settlements.msg类型不符")
+    expected_message = expected_response_message(raw["msg"])
     page = raw["data"]
     if type(page) is not dict or set(page) != PAGE_KEYS:
         fail("Settlements.data分页对象缺失或出现未知字段")
@@ -199,7 +200,8 @@ def validate_settlements_response(
         fail("Settlements完整记录的字段转换或序列化不符")
     if (
         parsed.code != 0
-        or parsed.message != "success"
+        or parsed.message != expected_message
+        or dumped["message"] != expected_message
         or parsed.errors != []
         or parsed.request_id != ""
         or parsed.response_count != len(expected)

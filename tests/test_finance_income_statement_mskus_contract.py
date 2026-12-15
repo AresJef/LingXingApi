@@ -208,7 +208,29 @@ def test_cost_detail_strings_remain_opaque(wire: str, public: str, value: str | 
     assert raw["data"]["records"][0][wire] == value
 
 
+@pytest.mark.parametrize(
+    "msg, expected",
+    [(None, "success"), ("success", "success"), ("操作成功", "操作成功"), ("", "")],
+)
+def test_response_message_round_trip(msg: str | None, expected: str) -> None:
+    raw = complete()
+    raw["msg"] = msg
+    parsed = validate_income_statement_mskus_response(raw)
+    output = parsed.model_dump()
+    assert parsed.message == output["message"] == expected
+    assert validate_income_statement_mskus_response(output, direction="output").message == expected
 
 
-
-
+def test_reject_invalid_message_and_root_keys() -> None:
+    raw = complete()
+    for change in ({"msg": 123}, {"message": "success"}, {"unknown": 0}):
+        with pytest.raises(ContractError):
+            validate_income_statement_mskus_response({**raw, **change})
+    output = validate_income_statement_mskus_response(raw).model_dump()
+    for value in (None, 123):
+        output["message"] = value
+        with pytest.raises(ContractError):
+            validate_income_statement_mskus_response(output, direction="output")
+    del raw["msg"]
+    with pytest.raises(ContractError):
+        validate_income_statement_mskus_response(raw)
