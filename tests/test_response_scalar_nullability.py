@@ -12,6 +12,26 @@ from lingxingapi.fields import ListOrNone2Empty
 from lingxingapi.finance import schema as finance
 from lingxingapi.product import schema as product
 from lingxingapi.purchase import schema as purchase
+from lingxingapi.sales import schema as sales
+
+
+@pytest.mark.parametrize("model,shop_key,reason", [
+    (sales.EditListingPriceFailureDetail, "sid", "价格超出范围"),
+    (sales.EditListingFbmFailureDetail, "storeId", "库存不足"),
+])
+def test_listing_failure_detail_keeps_required_message(
+    model: type[sales.EditListingPriceFailureDetail | sales.EditListingFbmFailureDetail],
+    shop_key: str,
+    reason: str,
+) -> None:
+    item = {shop_key: 1, "asin": "B001", "msku": "M1"}
+    result = model.model_validate({**item, "msg": reason})
+    assert result.message == reason
+    assert result.model_dump() == {"sid": 1, "asin": "B001", "msku": "M1", "message": reason}
+    for invalid in (item, {**item, "msg": None}):
+        with pytest.raises(ValidationError) as caught:
+            model.model_validate(invalid)
+        assert caught.value.errors()[0]["loc"] == ("msg",)
 
 
 @pytest.mark.parametrize("item", [ads.SpCampaign, ads.SbCampaign, ads.SdCampaign])

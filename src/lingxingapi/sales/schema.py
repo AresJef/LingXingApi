@@ -261,6 +261,7 @@ class EditListingPriceFailureDetail(BaseModel):
     # 亚马逊卖家SKU (Listing.msku)
     msku: str
     # 错误信息 [原字段 'msg']
+    message: str = Field(validation_alias="msg")
 
 
 class EditListingPrice(BaseModel):
@@ -368,6 +369,7 @@ class EditListingFbmFailureDetail(BaseModel):
     # 亚马逊卖家SKU (Listing.msku)
     msku: str
     # 错误信息 [原字段 'msg']
+    message: str = Field(validation_alias="msg")
 
 
 class EditListingFbm(BaseModel):
