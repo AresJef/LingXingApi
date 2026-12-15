@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from lingxingapi import errors
 from lingxingapi.ads import param, route, schema
 from lingxingapi.ads.api import AdsAPI
-from sb_entities_contract import MODELS, validate_sb_entity_response
+from sb_entities_contract import MODELS, sb_creative_empty_default, validate_sb_entity_response
 from response_contract import ContractError
 from documentation_contract import documentation_example, validate_documentation, validate_field_examples
 
@@ -185,14 +185,14 @@ def test_real_completed_collections_preserve_rows_paging_and_state_relationships
 @pytest.mark.parametrize('method', tuple(COMPLETED))
 def test_static_sb_docs_have_their_own_output_contract_independent_of_current_fixtures(method: str) -> None:
     _, row_model = COMPLETED[method]
-    validate_field_examples(row_model)
+    validate_field_examples(row_model, allow_empty=sb_creative_empty_default)
     function = getattr(AdsAPI, method)
     doc = inspect.getdoc(function)
     assert doc.index('## Docs') < doc.index('Args:') < doc.index('Returns:') < doc.index('Examples:')
     assert all(word not in doc for word in ('本次', '实测', '采集', '样本'))
     call, _ = documentation_example(function)
     args = {item.arg: ast.literal_eval(item.value) for item in call.keywords}
-    shown = validate_documentation(function, MODELS['ads.' + method])
+    shown = validate_documentation(function, MODELS['ads.' + method], allow_empty=sb_creative_empty_default)
     if method in {"SbKeywords", "SbTargets"}:
         assert args == {"profile_id": 90000000000009, "ad_type": "SB", "offset": 0, "length": 2}
     else:

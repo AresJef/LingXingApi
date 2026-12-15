@@ -30,6 +30,17 @@ CREATIVE_DEFAULT_FIELDS = {
 }
 
 
+def sb_creative_empty_default(model: type[BaseModel], name: str, value: dict) -> bool:
+    """只允许已批准的创意字段展示缺键时的 None 默认值。"""
+    if not (
+        model is schema.SbCreativeConfig and name in CREATIVE_DEFAULT_FIELDS.values()
+        or model is schema.SbCreativeLandingPage and name == "page_url"
+    ):
+        return False
+    field = model.model_fields[name]
+    return not field.is_required() and field.default is None and value[name] is None
+
+
 def validate_creatives(raw: object) -> schema.SbCreatives:
     """直接解析原检查视图；精确豁免获准的缺键/空元素覆盖，不填充或改写原文。"""
     try:

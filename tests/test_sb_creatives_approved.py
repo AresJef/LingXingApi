@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from lingxingapi.ads import schema
 from response_contract import ContractError, validate_response
-from sb_entities_contract import validate_sb_entity_response
+from sb_entities_contract import sb_creative_empty_default, validate_sb_entity_response
 from test_sb_approved_fields import response
 
 DEFAULTS = {
@@ -104,10 +104,10 @@ def test_documentation_roundtrip_retains_landing_url_missing_default_without_rel
     from documentation_contract import validate_public_example
     shown = schema.SbCreativeLandingPage.model_validate({'pageType': 'STORE'}).model_dump()
     assert shown == {'page_type': 'STORE', 'page_url': None}
-    assert validate_public_example(shown, schema.SbCreativeLandingPage) == shown
+    assert validate_public_example(shown, schema.SbCreativeLandingPage, allow_empty=sb_creative_empty_default) == shown
     del shown['page_type']
     with pytest.raises(AssertionError):
-        validate_public_example(shown, schema.SbCreativeLandingPage)
+        validate_public_example(shown, schema.SbCreativeLandingPage, allow_empty=sb_creative_empty_default)
 
 
 @pytest.mark.parametrize('wire,public', [('customImages', 'custom_images'), ('creativePropertiesToOptimize', 'optimize_properties'), ('asins', 'asins')])
@@ -192,10 +192,10 @@ def test_documentation_roundtrip_keeps_missing_string_defaults_as_none_and_requi
     from documentation_contract import validate_public_example
     model = schema.SbCreativeConfig
     shown = model.model_validate({'type': 'VIDEO', 'creativeStatus': 'PUBLISHED', 'creativeVersion': '1', 'asins': ['SYNTHETIC-ONLY']}).model_dump()
-    assert validate_public_example(shown, model)['brand_name'] is None
+    assert validate_public_example(shown, model, allow_empty=sb_creative_empty_default)['brand_name'] is None
     shown['creative_type'] = None
     with pytest.raises((AssertionError, TypeError, ValueError)):
-        validate_public_example(shown, model)
+        validate_public_example(shown, model, allow_empty=sb_creative_empty_default)
 
 
 def test_both_exact_asins_paths_accept_empty_lists_and_keep_nonempty_types_strict() -> None:
@@ -223,11 +223,11 @@ def test_creative_static_documentation_uses_public_fields_and_retains_pagination
     from lingxingapi.ads.api import AdsAPI
     from documentation_contract import validate_documentation, validate_field_examples
     for model in (schema.SbCreative, schema.SbCreativeConfig, schema.SbCreativeCustomImage, schema.SbCreativeLandingPage, schema.SbCreativeSubpage):
-        validate_field_examples(model)
+        validate_field_examples(model, allow_empty=sb_creative_empty_default)
     doc = inspect.getdoc(AdsAPI.SbCreatives)
     assert all(text in doc for text in ('offset/length', 'next_token', '重复或遗漏', '去重不能补回遗漏项'))
     assert all(text not in doc for text in ('本次', '实测', '样本', '采集'))
-    validate_documentation(AdsAPI.SbCreatives, schema.SbCreatives)
+    validate_documentation(AdsAPI.SbCreatives, schema.SbCreatives, allow_empty=sb_creative_empty_default)
     videos = schema.SbCreative.model_fields["video_creatives"].examples[0]
     assert isinstance(videos, list) and len(videos) == 1 and videos[0]
     assert schema.SbCreative.model_fields['video_creatives'].description == '视频创意列表'

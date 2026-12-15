@@ -23,12 +23,15 @@ from documentation_contract import (
 )
 import test_sp_campaigns
 from basic_contract import rename_empty_detail
+from sb_entities_contract import sb_creative_empty_default
 from lingxingapi.product.schema import EditProductGlobalAttributeResult
 
 
 def approved_empty(model: type, name: str, value: dict) -> bool:
-    return rename_empty_detail(model, name, value) or (
-        model is EditProductGlobalAttributeResult and name == "data" and value[name] == []
+    return (
+        rename_empty_detail(model, name, value)
+        or sb_creative_empty_default(model, name, value)
+        or (model is EditProductGlobalAttributeResult and name == "data" and value[name] == [])
     )
 
 
@@ -36,6 +39,32 @@ def approved_empty(model: type, name: str, value: dict) -> bool:
 BASIC_METHODS = ('Marketplaces', 'States', 'Sellers', 'ConceptSellers', 'Accounts', 'ExchangeRates', 'RenameSellers', 'EditExchangeRate')
 ADS_METHODS = ('AdProfiles', 'Portfolios', 'SpCampaigns', 'SpAdGroups', 'SpProducts', 'SpKeywords', 'SpTargets', 'SpNegativeKeywords', 'SpNegativeTargets', 'SbCampaigns', 'SbAdGroups', 'SbCreatives', 'SbKeywords', 'SbTargets', 'SbNegativeKeywords', 'SbNegativeTargets', 'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets', 'AdsOperationLogs')
 METHODS = [*(getattr(BasicAPI, name) for name in BASIC_METHODS), *(getattr(AdsAPI, name) for name in ADS_METHODS)]
+
+
+def test_nonempty_example_cannot_be_omitted_as_an_optional_default() -> None:
+    class Example(BaseModel):
+        note: str | None = Field(default=None, examples=["visible"])
+
+    assert validate_output_structure({"note": None}, Example) == {}
+    with pytest.raises(AssertionError, match="note: 已有非空静态示例"):
+        validate_public_example({"note": None}, Example)
+
+
+@pytest.mark.parametrize(
+    "model, name",
+    [
+        (ads_schema.SbCreative, "landing_page"),
+        (ads_schema.SbCreative, "asins"),
+        (ads_schema.SbCreativeSubpage, "asin"),
+        (ads_schema.SbCreativeSubpage, "page_title"),
+    ],
+)
+def test_sb_default_exceptions_do_not_cover_other_optional_fields(model: type[BaseModel], name: str) -> None:
+    shown = {key: field.examples[0] for key, field in model.model_fields.items()}
+    validate_public_example(shown, model, allow_empty=approved_empty)
+    shown[name] = None
+    with pytest.raises(AssertionError, match=f"{name}: 已有非空静态示例"):
+        validate_public_example(shown, model, allow_empty=approved_empty)
 
 
 def test_string_alias_choices_replay_first_key_and_require_public_names() -> None:

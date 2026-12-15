@@ -64,8 +64,6 @@ def _wire(
                 ), f"{path}.{name}: 未支持的输入别名"
                 alias = alias.choices[0]
             assert isinstance(alias, str), f"{path}.{name}: 未支持的输入别名"
-            if not field.is_required() and field.default is None and value[name] is None:
-                continue  # 真实SDK缺键默认None；不能补成显式null后误转为空字符串。
             if (
                 require_information
                 and field.examples
@@ -75,6 +73,8 @@ def _wire(
                 assert expected_empty or has_information(value[name]), (
                     f"{path}.{name}: 已有非空静态示例，文档不能仅展示空值"
                 )
+            if not field.is_required() and field.default is None and value[name] is None:
+                continue  # 真实SDK缺键默认None；不能补成显式null后误转为空字符串。
             wire[alias] = _wire(
                 value[name], field.annotation, path + "." + name, require_information, allow_empty
             )
@@ -154,7 +154,10 @@ def validate_public_example(
 
 
 def validate_field_examples(
-    model: type[BaseModel], *, defaults: dict[str, object] | None = None
+    model: type[BaseModel],
+    *,
+    defaults: dict[str, object] | None = None,
+    allow_empty: EmptyRule | None = None,
 ) -> dict[str, object]:
     """静态Field.examples组装成公开记录，按完整模型检查其类型和关联转换。"""
     record = {}
@@ -167,7 +170,7 @@ def validate_field_examples(
         assert isinstance(field.examples, list) and len(field.examples) == 1
         record[name] = field.examples[0]
     json.dumps(record)  # Field.examples必须可序列化，不允许文档展示用的省略号。
-    validate_public_example(record, model)
+    validate_public_example(record, model, allow_empty=allow_empty)
     return record
 
 

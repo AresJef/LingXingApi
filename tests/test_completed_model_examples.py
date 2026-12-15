@@ -14,6 +14,7 @@ import pytest
 from lingxingapi.ads import param as ads_param, schema as ads_schema
 from lingxingapi.basic import param as basic_param
 from documentation_contract import validate_field_examples
+from sb_entities_contract import sb_creative_empty_default
 
 
 PARAMETERS = (basic_param.CountryCode, basic_param.RenameSeller, basic_param.RenameSellers,
@@ -70,7 +71,7 @@ def test_completed_own_fields_have_serializable_single_element_examples(model: t
         check(field.examples[0])  # 表达式仍为不透明字符串，不解析或截断内部条件。
     if model not in PARAMETERS and model.model_fields.keys() <= model.__annotations__.keys():
         defaults = {"bidding": ""} if model is ads_schema.SdCampaign else None
-        validate_field_examples(model, defaults=defaults)
+        validate_field_examples(model, defaults=defaults, allow_empty=sb_creative_empty_default)
 
 
 @pytest.mark.parametrize("model", PARAMETERS, ids=lambda model: model.__name__)
