@@ -1,51 +1,62 @@
-## An async API client for LingXing (领星) ERP
+# LingXingApi
 
-Created to be used in a project, this package is published to github for ease of management and installation across different modules.
+LingXingApi 是领星 ERP 的异步 Python 客户端。你可以按业务板块查询店铺、订单、广告和库存等数据，用返回模型的 `model_dump()` 查看结果。
 
-## Development
+## 安装
 
-安装测试依赖后，从仓库根目录运行：
-
-```bash
-python -m pip install -e '.[test]'
-python -m pytest
-```
-
-测试使用仓库中的脱敏或合成样本，不需要领星凭证，也不会调用领星接口。
-
-## Installation
-
-Install from `PyPi`
+需要 Python 3.12 或更高版本。以下命令分别从 PyPI 和 GitHub 安装，任选一种。
 
 ```bash
-pip install lingxingapi
+python -m pip install lingxingapi
+python -m pip install git+https://github.com/AresJef/LingXingApi.git
 ```
 
-Install from `github`
+## 查询店铺
 
-```bash
-pip install git+https://github.com/AresJef/LingXingApi.git
-```
-
-## Requirements
-
-- Python 3.12 or higher.
-
-## Example
+将示例中的两个占位值替换为从安全配置读取的应用凭据，切勿把真实密钥写进源码。示例会向领星发起真实查询。异步上下文退出时会自动关闭客户端。
 
 ```python
+import asyncio
+
 from lingxingapi import API
 
-# Context Manager
-async def test(self, app_id: str, app_secret: str) -> None:
-    async with API(app_id, app_secret) as api:
-        sellers = await api.basic.Sellers()
 
-# Close Manually
-async def test(self, app_id: str, app_secret: str) -> None:
-    api = API(app_id, app_secret)
-    sellers = await api.basic.Sellers()
-    await api.close()
+async def main() -> None:
+    app_id = "your_app_id"
+    app_secret = "your_app_secret"
+    async with API(app_id, app_secret) as client:
+        sellers = await client.basic.Sellers()
+        print(sellers.model_dump())
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### 配置只读请求重试
+
+默认情况下，限流、服务端错误和网络错误各自的重试次数都是零。如需在遇到限流时等待两秒、最多重试一次，可将上例中创建客户端和查询的部分替换为以下代码，放在 `main()` 内。
+
+```python
+from lingxingapi import RetryConfig, RetryRule
+
+retry = RetryConfig(rate_limit=RetryRule(max_retries=1, wait_seconds=2.0))
+async with API(app_id, app_secret, retry=retry) as client:
+    sellers = await client.basic.Sellers()
+    print(sellers.model_dump())
+```
+
+### 通过 SSH 隧道连接（可选）
+
+准备好 `AsyncSshSocksTunnelConfig` 实例 `config` 和已知主机文件。在异步函数中先启动隧道，再创建客户端。退出时会先关闭客户端，再停止隧道。
+
+```python
+from lingxingapi import AsyncSshSocksTunnel
+
+async with AsyncSshSocksTunnel(config) as tunnel:
+    async with API(app_id, app_secret, proxy_connector=tunnel.create_connector()) as client:
+        sellers = await client.basic.Sellers()
+        print(sellers.model_dump())
 ```
 
 ## 使用指南
@@ -87,12 +98,31 @@ if first_page.next_token:
 
 `AdsOperationLogs` 单独处理：SDK 允许同时传入 `next_token` 和 `offset`，两者都会发送。不要把其他广告接口的「游标优先」当作操作日志的服务端规则。
 
-## Acknowledgements
+## v3.0.0 迁移说明
 
-LingXingApi is based on several open-source repositories.
+1. 将导入路径 `lingxingapi.warehourse` 改为 `lingxingapi.warehouse`，通过 `client.warehouse` 访问仓库板块。
+2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。
+3. `API` 只接受六个参数。只有 `app_id` 和 `app_secret` 可以按位置传入，`timeout`、`retry`、`max_tcp_connections`、`proxy_connector` 必须按关键字传入。删除旧的 12 个 `ignore_*` 参数，改用不可变的 `RetryConfig` 和 `RetryRule`，为每类错误指定非负重试次数。取消 `-1` 无限重试。
+4. 写入和动作接口声明 `Route(readonly=False)`，SDK 禁止自动业务重试。令牌或签名过期引起的重发单独受 `auth_max_retries` 限制，默认最多两次。写入必须单发时传入 `retry=RetryConfig(auth_max_retries=0)`。
+5. 子板块不再暴露 `close()`、`__aenter__`、`__aexit__`、`_AccessToken` 或内部凭据。统一由顶层客户端管理会话。执行 `await client.close()` 后无法重新打开，需要继续调用时请新建 `API` 实例。
+6. `AsyncSshSocksTunnelConfig` 默认启用 `verify_host_key=True`。请提前配置已知主机文件，文件缺失或主机密钥校验失败时连接会中止。默认健康检查地址全部使用 HTTPS，检查时禁止跳转。自定义地址也请使用 HTTPS。
+7. 自定义接入代码请将 `BaseAPI._handle_response_data` 改为调用 `lingxingapi.base.api` 的无状态函数 `parse_response_data(url, res_data, extract_data=False)`，传入响应字节。`utils.py` 已移除未使用的函数和外网 TCP 探活逻辑，请清理相关引用。
+8. 运行时依赖显式加入 `multidict`，移除对 `numpy` 和 `typing-extensions` 的直接依赖。如果应用本身使用后两者，请在应用中自行声明。
 
-- [aiohttp](https://github.com/aio-libs/aiohttp)
-- [`rsTimes>=1.1.1`](https://github.com/AresJef/rsTimes) (imported as `rstimes`)
-- [numpy](https://github.com/numpy/numpy)
-- [orjson](https://github.com/ijl/orjson)
-- [pydantic](https://github.com/pydantic/pydantic)
+## 开发与测试
+
+在仓库根目录激活独立虚拟环境后执行以下命令。测试使用脱敏或合成样本，无需领星凭据，也不会调用领星服务。完整流程见[贡献指南](docs/contributing.md)。
+
+```bash
+python -m pip install -e '.[test]'
+ruff check src tests scripts
+python -m pytest
+python -B scripts/check_project_rules.py
+```
+
+## 致谢
+
+感谢以下开源项目为本库提供支持。
+
+- 网络与代理依赖 `aiohttp`、`aiohttp-socks`、`asyncssh` 和 `multidict`。
+- 数据处理、加密与校验依赖 `orjson`、`pycryptodome`、`pydantic` 和 `rsTimes>=1.1.1`（导入名为 `rstimes`）。

@@ -5,18 +5,20 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 # 让读者能选对入口并预测结果
 
+先遵守 [AGENTS.md](../../../AGENTS.md) 最高工程原则与 3 条 SDK 不变式。
+
 从读者手里的对象和要完成的动作写起。首句说明用途，紧邻参数写清会改变结果的单位、日期口径、缺失行为、默认值和限制。相近方法点明差异。错误要说明触发条件、发生阶段和下一步。遮住输出，先按文案预测调用结果，再用同版公开入口和离线样本核对。
 
-从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。先查[专用决定](../../references/approved-exceptions.md)。
+从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。先查[专用决定](../../references/approved-exceptions.md)。基石 B 将 `sdk-conventions.md` 挂载到 `.agents/references/` 后，全仓命名与类型规范以该手册为准。面向最终使用者以简体中文编写说明，逐项核对 `description`、`examples` 和 `api.py` 的 docstring 三方一致。
 
 ## 字段与类型
 
 - 逐字段对照旧说明与可靠来源，保留准确信息，纠正未证实说法。Schema/Parameter 的 `Field.description` 单行，既无实际换行也无字面 `\n`。迁完删除字段上方旧重复说明，保留分区、实现原因、validator 说明、参数分隔线、输出示例注释和既有元数据。
 - `Field` 先 `description`，再 `examples`。有其他原参数才另起一行 `# - - - - - - - - - -`，其后保留原配置。不擅加 title、default、约束或 sdk_doc、unit、source_declaration、ordinal 等冗余元数据。
-- 已完成接口的 schema、param 和业务嵌套模型区域移除 fmt 控制标记，保留未完成区域和跨区控制边界。沿用已有排版，双引号优先，适当使用尾逗号，不全文件重排或批量改名。
-- Python 3.12+ 新增或实改的类字段、类及模块常量、函数和方法参数与返回值须完整准确注解，含 `-> None`、容器元素、键和值。难推断的关键中间值显式注解，未知输入先用 object 再验证，避免无必要的 Any。沿用 self、cls 的省略惯例，不为注解改变行为。
-- Ads（含全部子板块）、Basic、FBA 的 Schema/Parameter 中，Pydantic validator 首个 `cls` 不加类型注解，保留其余参数和返回注解。此专项规则不扩大到 self 或普通 classmethod。
-- 改注解时渐进采用 `from __future__ import annotations`，放在编码声明、可选模块 docstring 之后及其他导入之前。前向引用直接写类型名，运行时基类、别名赋值、Literal 和数据字符串不机械去引号。用 `typing.get_type_hints` 解析并保证命名空间可用，单列原始 annotations 字符串化差异，核对模型重建、输出和 Schema，记录实测解释器及依赖版本。
+- 全仓统一使用 `from __future__ import annotations`，放在可选模块 docstring 后、其他导入前。禁用编码头、`Optional`、`typing_extensions` 和 `# fmt: off`。前向引用直接写类型名，运行时别名、Literal 和数据字符串保留语义。核对 `typing.get_type_hints`、模型重建与序列化结果。
+- 十个板块统一执行 `validator_cls` 规则。Pydantic validator 的首个 `cls` 不加类型注解，其余参数和返回值完整注解。字段、常量、函数和方法明确类型，含容器元素、键值与 `-> None`。未知输入优先用 object 再验证。
+- 参数校验统一走静态方法 `BaseAPI._validate_params`。按传输格式和空值语义优先复用 `fields.py` 的 `NonNegativeIntList`、`CsvNonNegativeInts`、`NonEmptyStrList`、`RawStrList`、`DateStr`、`MonthStr`、`DateTimeStr`。
+- 响应按契约选 `IntOrNone2Zero`、`FloatOrNone2Zero`、`StrOrNone2Blank`、`ListOrNone2Empty`。需要保留 null 时才声明可空，避免机械套用 `X | None`。嵌套列表用 `FlattenDataMixin` 非变异展平，消息字段沿用 `BaseResponse.message` 的 `AliasChoices("message", "msg")`。
 
 ## API 方法 docstring
 
@@ -33,7 +35,7 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 - 区分大小写比较 SDK 公开名和实际 wire 名。完全相同去掉冗余原名，不同补准确原名。响应核对别名、生成器、validator、实态和官方说明。请求沿转换、序列化和传输位置核实，不能把 `validation_alias` 直接当发送键。展平写明完整路径，兼容别名、多来源和派生值分别解释，不伪造一一映射。
 - 以当前 Schema 及完整校验链判断合法输入。不前置精确 Python 类型过滤，不强设 `strict=False`，不把 Literal 提示升级成运行时枚举。保持 required、default/default_factory、别名、约束与转换。nullable 不等于允许缺键。
 - 独立核对每条记录的缺键、额外键、实际嵌套分支、映射、序列化和数量。可空不放宽完整 data 复读，解析成功不能排除忽略字段。元数据修改用同一冻结样本比对逐字段类型、值、dump、JSON 和两种 by_alias 下的验证及序列化 Schema，仅允许目标 description/examples 差异。
-- 沿用业务命名。SD 三项新客字段和 Basic schema 的 `parse as _parse` 限原范围。不擅加严格月份格式或枚举限制。逐接口核对日期时间 helper，发现不安全后缀拼接先报位置、触发输入和后果，待明确决定再处理。
+- 沿用业务命名。不擅加严格月份格式或枚举限制。逐接口核对日期时间 helper，发现不安全后缀拼接先报位置、触发输入和后果，待明确决定再处理。
 
 ## 示例取值与缩略
 
@@ -44,7 +46,7 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 ## 示例空缺与历史回补
 
-1. 逐接口、逐路径查空列表、空串、null 和未实例化嵌套结构。0 和 False 有效。成功空只说明当次数据为空，不能推断永久为空、非空结构已验或删除已有来源的示例。
+1. 逐接口、逐路径查空列表、空串、null 和未实例化嵌套结构。0 和 False 有效。保留已有可靠来源的示例。
 2. 按[只读限额](../lingxing-read-only-api/SKILL.md)规划不同有效对象、有依据的参数、必要轮次和间隔复读。不得为文档扩大联网、自动重试成功空、修改 SDK 重试或沿用历史专项预算。有真实非空证据则追加完整 raw → pass → 显式脱敏 fixture 链，补示例和验证。仍空则保留空并记录实际范围及未覆盖原因。
 3. 获明确授权后才从 Git 原版 docstring 回补缺失、空列表、空串或 null。只填空，不覆盖已有值或关联身份，沿用新命名与映射，不恢复忽略或移除字段。仍须每层单项并适配当前模型，不兼容就报告。
 4. 逐路径留原版来源、SHA、映射和脱敏依据。历史回补不改 raw/pass/fixture，不计新增实采覆盖。真实、合成、历史和未验分别记录，组合示例不冒充同一实采记录。

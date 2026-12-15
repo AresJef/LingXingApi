@@ -1,18 +1,18 @@
 # 在独立工作树验证改动
 
-先读[协作规则](../AGENTS.md)，确认允许修改的接口和文件。在 feature worktree 根目录操作，保留已有修改。按[架构说明](architecture.md)确定入口、共享依赖和对应测试。
+先遵守 [AGENTS.md](../AGENTS.md) 的最高工程原则与禁止局部补丁的纪律，确认允许修改的接口和文件。在 feature worktree 根目录操作，保留已有修改。按[架构说明](architecture.md)确定入口、共享依赖和对应测试。
 
 ## 安装 Python 3.12 或更新版本
 
-Orca 会等待初始化完成。手动搭建或重跑时执行下列命令。
+构建、依赖与测试配置统一维护在 [pyproject.toml](../pyproject.toml)，源码树不另设 `setup.cfg` 或 `requirements.txt`。Orca 会等待初始化完成。手动搭建或重跑时执行下列命令。
 
 ```bash
 ./scripts/orca_setup.sh
 source .venv/bin/activate
-python -c "import lingxingapi, pytest; print(lingxingapi.__file__)"
+python -I -c "import lingxingapi, pytest, yaml; print(lingxingapi.__file__)"
 ```
 
-[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.12+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。最后一行应指向本树的 `src/lingxingapi/__init__.py`。
+[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.12+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。脚本核验本树环境、SDK 来源和 pytest、PyYAML 的导入。最后一行应指向本树的 `src/lingxingapi/__init__.py`。
 若脚本拒绝已有环境，先核对 `.venv` 是否为软链、解释器能否运行及 `sys.prefix` 的物理路径。保留其他树的环境，在自己的工作树使用独立环境再运行脚本。
 
 ## 修改接口与说明
@@ -27,6 +27,7 @@ python -c "import lingxingapi, pytest; print(lingxingapi.__file__)"
 
 ```bash
 BASELINE=$(git rev-parse HEAD)
+ruff check src tests scripts
 python -m pytest
 python -B scripts/check_project_rules.py
 python -B scripts/check_project_rules.py --baseline-ref "$BASELINE"
@@ -36,11 +37,12 @@ python -B scripts/check_project_rules.py --baseline-ref "$BASELINE"
 
 ## 审查与发布
 
-从包含完整 Git 历史且无私有目录的干净克隆检出候选 SHA，重复安装与离线门禁。使用空的 dist 输出目录运行下面两步。没有 uv 时，可安装 build 后用 `python -m build` 替代第一步。
+从包含完整 Git 历史且无私有目录的干净克隆检出候选 SHA，核对基线可达。用预缓存依赖离线初始化并重复以上门禁，基线仍用评审范围之前的 SHA。确保 `dist/` 为空，用 `uv build` 构建两包，也可用 `python -m build`。离线时启用 uv 离线模式或为 pip 指定本地包源并禁用索引，缺依赖时停止。
+
+构建后切换到独立的纯 Python 解释器。可在仓外用 `python -m venv --without-pip` 加目标目录创建新环境并激活，确认没有安装 SDK、其依赖或 PyYAML。`-I` 本身不会排除当前环境已安装的包。回到克隆根目录执行下列命令。
 
 ```bash
-uv build
-python -B scripts/check_project_rules.py --check-dist dist
+python -I -B scripts/check_project_rules.py --check-dist dist
 ```
 
-核对 sdist 和 wheel 成员白名单，排除测试、治理和私有文件。按[复核与发布流程](../.agents/skills/lingxing-review-and-ship/SKILL.md)完成独立异构盲审，分列功能、格式和来源覆盖结论。合并 main、推送、打 tag 或发布 PyPI 前分别取得维护者明确授权。
+逐项核对 sdist 和 wheel 成员白名单。仅允许 sdist 根级由构建器生成的 `setup.cfg` 包含 `[egg_info]` 配置，wheel 禁止夹带 `setup.cfg`。两包都排除测试、治理和私有文件。按[复核与发布流程](../.agents/skills/lingxing-review-and-ship/SKILL.md)完成独立异构盲审，分列功能、格式和来源覆盖结论。每项 L3 动作单独取得维护者事前明确授权。

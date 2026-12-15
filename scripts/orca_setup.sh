@@ -54,6 +54,7 @@ assert Path(sys.prefix).resolve() == root / ".venv", "wrong environment"
 
 import lingxingapi
 import pytest
+import yaml
 
 source = Path(lingxingapi.__file__).resolve()
 assert source.is_relative_to(root / "src" / "lingxingapi"), "wrong SDK source"
