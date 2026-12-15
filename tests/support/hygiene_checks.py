@@ -676,7 +676,6 @@ METADATA = {
     "LICENSE",
     "README.md",
     "pyproject.toml",
-    "setup.cfg",
     "MANIFEST.in",
     "PKG-INFO",
 }
@@ -724,7 +723,7 @@ def _sdk_member(parts: list[str], directory: bool) -> bool:
     module, _, extension = parts[-1].rpartition(".")
     stem = module.casefold()
     return (
-        extension in {"py", "pyi", "pxd", "pyx"}
+        extension in {"py", "pyi"}
         and module.isidentifier()
         and stem not in {"conftest", "test", "tests"}
         and not stem.startswith("test_")
@@ -753,7 +752,28 @@ def _allowed(name: str, directory: bool, prefix: str | None) -> bool:
     return parts[0] == "lingxingapi" and _sdk_member(parts[1:], directory)
 
 
-def validate_dist_dir(dist_dir: Path) -> list[str]:
+def validate_dist_dir(
+    dist_dir: Path, root: Path | None = None
+) -> list[str]:
+    import configparser
+
+    def valid_setup_cfg(content: bytes) -> bool:
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.optionxform = str
+        try:
+            text = content.decode("utf-8")
+            parser.read_string(text)
+        except (UnicodeDecodeError, configparser.Error):
+            return False
+        # ConfigParser accepts DEFAULT sections, header suffixes and continuations.
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        return (
+            parser.sections() == ["egg_info"]
+            and lines[0] == "[egg_info]"
+            and len(lines) == len(parser["egg_info"]) + 1
+            and parser["egg_info"].keys() <= {"tag_build", "tag_date", "tag_svn_revision"}
+        )
+
     if dist_dir.is_symlink() or not dist_dir.is_dir():
         return ["DIST: missing or unsafe directory"]
     paths = list(dist_dir.iterdir())
@@ -777,30 +797,71 @@ def validate_dist_dir(dist_dir: Path) -> list[str]:
         or sum(p.suffix == ".whl" for p in paths) != 1
     ):
         return invalid_layout
+    if root is None:
+        root = Path(__file__).resolve().parents[2]
+    sdk = root / "src" / "lingxingapi"
+    expected = {
+        file.relative_to(sdk).as_posix()
+        for file in sdk.rglob("*")
+        if file.is_file() and file.suffix in {".py", ".pyi"}
+    }
+    if not expected:
+        return ["DIST: missing SDK source files"]
+
     issues = []
-    for path in paths:
+
+    def check_archive(path: Path) -> None:
+        seen = set()
+        actual = set()
+        kind = "wheel" if path.suffix == ".whl" else "sdist"
+
+        def check_member(name: str, directory: bool, prefix: str | None) -> None:
+            normalized = name.removesuffix("/")
+            if normalized in seen:
+                issues.append(f"DIST: duplicate {kind} member {normalized}")
+            seen.add(normalized)
+            if not _allowed(name, directory, prefix):
+                issues.append(f"DIST: invalid {kind} member {name}")
+                return
+            base = "lingxingapi/" if prefix is None else f"{prefix}/src/lingxingapi/"
+            if not directory and name.startswith(base):
+                actual.add(name.removeprefix(base))
+
         try:
-            if path.suffix == ".whl":
+            if kind == "wheel":
                 with zipfile.ZipFile(path) as wheel:
-                    if not any(not item.is_dir() for item in wheel.infolist()):
-                        issues.append("DIST: empty wheel")
                     for item in wheel.infolist():
-                        if stat.S_ISLNK(item.external_attr >> 16) or not _allowed(
-                            item.filename, item.is_dir(), None
-                        ):
+                        mode = stat.S_IFMT(item.external_attr >> 16)
+                        expected_mode = stat.S_IFDIR if item.is_dir() else stat.S_IFREG
+                        if mode not in (0, expected_mode):
                             issues.append(f"DIST: invalid wheel member {item.filename}")
+                        else:
+                            check_member(item.filename, item.is_dir(), None)
             else:
                 with tarfile.open(path, "r:gz") as archive:
                     prefix = path.name.removesuffix(".tar.gz")
-                    if not re.fullmatch(r"lingxingapi-[\w.+-]+", prefix) or not any(
-                        item.isfile() for item in archive.getmembers()
-                    ):
+                    if not re.fullmatch(r"lingxingapi-[\w.+-]+", prefix):
                         issues.append("DIST: invalid sdist")
                     for member in archive:
-                        if not (member.isfile() or member.isdir()) or not _allowed(
-                            member.name, member.isdir(), prefix
-                        ):
+                        if member.isfile() and member.name == f"{prefix}/setup.cfg":
+                            if member.name in seen:
+                                issues.append(f"DIST: duplicate sdist member {member.name}")
+                            seen.add(member.name)
+                            with archive.extractfile(member) as stream:
+                                if not valid_setup_cfg(stream.read()):
+                                    issues.append("DIST: invalid sdist setup.cfg")
+                        elif member.isfile() or member.isdir():
+                            check_member(member.name, member.isdir(), prefix)
+                        else:
                             issues.append(f"DIST: invalid sdist member {member.name}")
         except (OSError, EOFError, tarfile.TarError, zipfile.BadZipFile):
             issues.append(f"DIST: cannot read {path.name}")
+            return
+        for name in sorted(expected - actual):
+            issues.append(f"DIST: missing {kind} SDK file {name}")
+        for name in sorted(actual - expected):
+            issues.append(f"DIST: extra {kind} SDK file {name}")
+
+    for path in paths:
+        check_archive(path)
     return issues

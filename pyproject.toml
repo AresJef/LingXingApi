@@ -4,3 +4,53 @@ requires = [
     "wheel>=0.41.0",
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "lingxingapi"
+version = "3.0.0"
+requires-python = ">=3.12"
+description = "An async API client for LingXing (领星) ERP"
+readme = "README.md"
+authors = [{ name = "Jiefu Chen", email = "keppa1991@163.com" }]
+keywords = ["async", "api", "lingxing", "erp"]
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Unix",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+    "aiohttp>=3.8.4",
+    "aiohttp_socks>=0.11.0",
+    "asyncssh>=2.23.1",
+    "multidict>=6.0.0",
+    "orjson>=3.10.2",
+    "pycryptodome>=3.23.0",
+    "pydantic>=2.7.4",
+    "rsTimes>=1.1.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/AresJef/LingXingApi"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "PyYAML>=6.0", "ruff>=0.8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["FA", "UP007", "UP035", "UP037", "UP045", "F", "E", "B"]
+ignore = ["E501"]

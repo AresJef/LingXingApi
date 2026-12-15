@@ -1218,14 +1218,20 @@ def test_git_and_directory_baselines_match(tmp_path: Path) -> None:
     "bad", ["", "tests/a.py", "AGENTS.md", ".agents/x", "src/lingxingapi/../../secret"]
 )
 def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
+    sdk_files = [
+        file.relative_to(ROOT / "src").as_posix()
+        for file in (ROOT / "src/lingxingapi").rglob("*")
+        if file.is_file() and file.suffix in {".py", ".pyi"}
+    ]
     with tarfile.open(tmp_path / "lingxingapi-1.tar.gz", "w:gz") as archive:
-        for name in ("LICENSE", "src/lingxingapi/api.py", bad):
+        for name in ("LICENSE", *("src/" + file for file in sdk_files), bad):
             if name:
                 archive.addfile(tarfile.TarInfo("lingxingapi-1/" + name), io.BytesIO())
     assert hygiene.validate_dist_dir(tmp_path)
     wheel = tmp_path / "lingxingapi-1-py3-none-any.whl"
     with zipfile.ZipFile(wheel, "w") as archive:
-        archive.writestr("lingxingapi/api.py", "")
+        for file in sdk_files:
+            archive.writestr(file, "")
         archive.writestr("lingxingapi-1.dist-info/METADATA", "")
     assert bool(hygiene.validate_dist_dir(tmp_path)) == bool(bad)
     command = [
@@ -1241,27 +1247,107 @@ def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
     assert any("wheel" in issue for issue in hygiene.validate_dist_dir(tmp_path))
 
 
-@pytest.fixture
-def clean_dist(tmp_path: Path) -> Path:
-    dist = tmp_path / "dist"
+def make_dist(
+    root: Path,
+    *,
+    sdist_files: tuple[str, ...] = ("api.py", "api.pyi"),
+    wheel_files: tuple[str, ...] = ("api.py", "api.pyi"),
+    configs: tuple[bytes, ...] = (),
+    link: bytes | None = None,
+) -> Path:
+    sdk = root / "src/lingxingapi"
+    sdk.mkdir(parents=True)
+    for file in ("api.py", "api.pyi"):
+        (sdk / file).touch()
+    dist = root / "dist"
     dist.mkdir()
     with tarfile.open(dist / "lingxingapi-1.tar.gz", "w:gz") as archive:
-        archive.addfile(tarfile.TarInfo("lingxingapi-1/src/lingxingapi/api.py"))
+        for file in sdist_files:
+            archive.addfile(tarfile.TarInfo("lingxingapi-1/src/lingxingapi/" + file))
+        for content in configs:
+            config = tarfile.TarInfo("lingxingapi-1/setup.cfg")
+            config.size = len(content)
+            archive.addfile(config, io.BytesIO(content))
+        if link:
+            config = tarfile.TarInfo("lingxingapi-1/setup.cfg")
+            config.type = link
+            config.linkname = "lingxingapi-1/src/lingxingapi/api.py"
+            archive.addfile(config)
     with zipfile.ZipFile(dist / "lingxingapi-1-py3-none-any.whl", "w") as archive:
-        archive.writestr("lingxingapi/api.py", "")
+        for file in wheel_files:
+            archive.writestr("lingxingapi/" + file, "")
     return dist
+
+
+@pytest.fixture
+def clean_dist(tmp_path: Path) -> Path:
+    return make_dist(tmp_path)
+
+
+@pytest.mark.parametrize("kind", ["sdist", "wheel"])
+@pytest.mark.parametrize(
+    "files, issue",
+    [
+        (("api.py",), "missing"),
+        (("api.py", "api.pyi", "extra.py"), "extra"),
+        (("api.py", "api.pyi", "api.py"), "duplicate"),
+    ],
+)
+def test_dist_sdk_inventory(tmp_path: Path, kind: str, files: tuple[str, ...], issue: str) -> None:
+    if kind == "wheel" and issue == "duplicate":
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            dist = make_dist(tmp_path, wheel_files=files)
+    else:
+        dist = make_dist(tmp_path, **{f"{kind}_files": files})
+    problems = hygiene.validate_dist_dir(dist, root=tmp_path)
+    assert len(problems) == 1 and f"{issue} {kind}" in problems[0]
+
+
+EGG_CONFIG = b"[egg_info]\ntag_build = \ntag_date = 0\n"
+
+
+@pytest.mark.parametrize(
+    "configs, link, valid",
+    [
+        ((EGG_CONFIG,), None, True),
+        ((EGG_CONFIG + b"tag_svn_revision = 0",), None, True),
+        ((EGG_CONFIG, EGG_CONFIG), None, False),
+        ((EGG_CONFIG + b"[options]\n",), None, False),
+        ((EGG_CONFIG + b"other = 1",), None, False),
+        ((EGG_CONFIG + b"tag_date = 1",), None, False),
+        ((b"[DEFAULT]\n" + EGG_CONFIG,), None, False),
+        ((b"[egg_info] garbage",), None, False),
+        ((b"not ini",), None, False),
+        ((b"\xff",), None, False),
+        ((), tarfile.SYMTYPE, False),
+        ((), tarfile.LNKTYPE, False),
+    ],
+)
+def test_dist_setup_cfg(tmp_path: Path, configs: tuple[bytes, ...], link: bytes | None, valid: bool) -> None:
+    dist = make_dist(tmp_path, configs=configs, link=link)
+    problems = hygiene.validate_dist_dir(dist, root=tmp_path)
+    assert (not problems) == valid
+    assert all("setup.cfg" in problem for problem in problems)
+
+
+def test_wheel_root_setup_cfg(clean_dist: Path) -> None:
+    with zipfile.ZipFile(next(clean_dist.glob("*.whl")), "a") as archive:
+        archive.writestr("setup.cfg", EGG_CONFIG)
+    assert hygiene.validate_dist_dir(clean_dist, root=clean_dist.parent) == [
+        "DIST: invalid wheel member setup.cfg"
+    ]
 
 
 @pytest.mark.parametrize("content", ["*", "# Automatically created by uv.\n*\n", "\n*\n\n"])
 def test_dist_uv_ignore(clean_dist: Path, content: str) -> None:
     (clean_dist / ".gitignore").write_text(content, encoding="utf-8")
-    assert hygiene.validate_dist_dir(clean_dist) == []
+    assert hygiene.validate_dist_dir(clean_dist, root=clean_dist.parent) == []
 
 
 @pytest.mark.parametrize("content", [b"", b"*.py", b"*\n*.py", b"*\n*", b"\xff"])
 def test_dist_invalid_ignore(clean_dist: Path, content: bytes) -> None:
     (clean_dist / ".gitignore").write_bytes(content)
-    assert hygiene.validate_dist_dir(clean_dist) == [
+    assert hygiene.validate_dist_dir(clean_dist, root=clean_dist.parent) == [
         "DIST: expected exactly one sdist and one wheel"
     ]
 
@@ -1270,7 +1356,7 @@ def test_dist_ignore_symlink(clean_dist: Path) -> None:
     target = clean_dist.parent / "ignore"
     target.write_text("*", encoding="utf-8")
     (clean_dist / ".gitignore").symlink_to(target)
-    assert hygiene.validate_dist_dir(clean_dist) == [
+    assert hygiene.validate_dist_dir(clean_dist, root=clean_dist.parent) == [
         "DIST: expected exactly one sdist and one wheel"
     ]
 
@@ -1279,7 +1365,7 @@ def test_dist_ignore_symlink(clean_dist: Path) -> None:
 def test_dist_extra_file(clean_dist: Path, name: str) -> None:
     (clean_dist / ".gitignore").write_text("*", encoding="utf-8")
     (clean_dist / name).touch()
-    assert hygiene.validate_dist_dir(clean_dist) == [
+    assert hygiene.validate_dist_dir(clean_dist, root=clean_dist.parent) == [
         "DIST: expected exactly one sdist and one wheel"
     ]
 
@@ -1562,6 +1648,9 @@ def test_rules_loaded_from_this_checkout() -> None:
         "keys.txt",
         "tools/tests/check.py",
         "metadata/notes.md",
+        "tools/api.pxd",
+        "tools/api.pyx",
+        "nested/setup.cfg",
     ],
 )
 def test_distribution_member_policy(
@@ -1573,20 +1662,26 @@ def test_distribution_member_policy(
     else:
         sdist_bad = wheel_bad = "lingxingapi/" + payload
     allowed = [
-        "lingxingapi/tools/api." + suffix for suffix in ("py", "pyi", "pyx", "pxd")
+        "lingxingapi/tools/api." + suffix for suffix in ("py", "pyi")
     ]
-    with tarfile.open(tmp_path / "lingxingapi-1.tar.gz", "w:gz") as archive:
+    for name in allowed:
+        source = tmp_path / "src" / name
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.touch()
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    with tarfile.open(dist / "lingxingapi-1.tar.gz", "w:gz") as archive:
         members = [*allowed, "lingxingapi.egg-info/PKG-INFO"]
         if archive_kind == "sdist":
             members.append(sdist_bad)
         for name in members:
             archive.addfile(tarfile.TarInfo("lingxingapi-1/src/" + name))
-    with zipfile.ZipFile(tmp_path / "lingxingapi-1-py3-none-any.whl", "w") as archive:
+    with zipfile.ZipFile(dist / "lingxingapi-1-py3-none-any.whl", "w") as archive:
         for name in [*allowed, "lingxingapi-1.dist-info/licenses/LICENSE"]:
             archive.writestr(name, "")
         if archive_kind == "wheel":
             archive.writestr(wheel_bad, "")
-    problems = hygiene.validate_dist_dir(tmp_path)
+    problems = hygiene.validate_dist_dir(dist, root=tmp_path)
     assert len(problems) == 1 and f"invalid {archive_kind} member" in problems[0]
     assert problems[0].endswith(sdist_bad if archive_kind == "sdist" else wheel_bad)
 

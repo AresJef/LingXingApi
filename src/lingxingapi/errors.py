@@ -4,6 +4,43 @@ from collections.abc import Mapping
 from aiohttp import ClientPayloadError, ClientConnectionError
 from aiohttp_socks import ProxyConnectionError, ProxyTimeoutError
 
+__all__ = [
+    "ClientPayloadError",
+    "ClientConnectionError",
+    "ProxyConnectionError",
+    "ProxyTimeoutError",
+    "BaseApiError",
+    "ApiSettingsError",
+    "RequestError",
+    "InternetConnectionError",
+    "ApiTimeoutError",
+    "ServerError",
+    "InternalServerError",
+    "AuthorizationError",
+    "UnauthorizedApiError",
+    "UnauthorizedRequestIpError",
+    "TokenError",
+    "TokenExpiredError",
+    "AccessTokenExpiredError",
+    "RefreshTokenExpiredError",
+    "InvalidTokenError",
+    "InvalidAccessTokenError",
+    "InvalidRefreshTokenError",
+    "AppIdOrSecretError",
+    "SignatureError",
+    "SignatureExpiredError",
+    "InvalidSignatureError",
+    "ParametersError",
+    "InvalidApiUrlError",
+    "InvalidParametersError",
+    "ApiLimitError",
+    "TooManyRequestsError",
+    "BusinessOperationError",
+    "UnknownRequestError",
+    "ResponseError",
+    "ResponseDataError",
+]
+
 _SENSITIVE = frozenset(
     {
         "app_secret",

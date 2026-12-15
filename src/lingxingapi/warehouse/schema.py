@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import Any
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, FlattenDataList

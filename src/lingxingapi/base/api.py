@@ -116,7 +116,7 @@ def parse_response_data(
         except ValueError:
             raise errors.ResponseDataError(
                 "响应数据错误, code 字段不是整数", url, data, code
-            )
+            ) from None
 
         # 常见错误码
         if errno == 2001003:
@@ -259,7 +259,7 @@ def _extract_data(
     except KeyError:
         raise errors.ResponseDataError(
             "响应数据错误, 缺少 data 字段", url, res_data, code
-        )
+        ) from None
 
 
 def _parse_token(url: str, raw: bytes) -> schema.Token:
@@ -327,7 +327,7 @@ class _Transport:
 
     def _session(self) -> ClientSession:
         self.ensure_open()
-        self.state.token_lock  # 检查事件循环归属
+        _ = self.state.token_lock  # 检查事件循环归属
         if self.state.session is None or self.state.session.closed:
             connector = self._proxy_connector or TCPConnector(
                 limit=self._max_tcp_connections
@@ -484,7 +484,7 @@ class _Transport:
                 errors.SignatureExpiredError,
             ) as exc:
                 if auth_count >= self.retry.auth_max_retries:
-                    raise self._add_request_notes(exc, params, body, attempt)
+                    raise self._add_request_notes(exc, params, body, attempt) from None
                 auth_count += 1
                 if isinstance(exc, errors.AccessTokenExpiredError):
                     await self._UpdateToken(expected_version=version)
@@ -498,10 +498,10 @@ class _Transport:
                 ):
                     key = "network"
                 else:
-                    raise self._add_request_notes(exc, params, body, attempt)
+                    raise self._add_request_notes(exc, params, body, attempt) from None
                 rule = getattr(self.retry, key)
                 if not readonly or counts[key] >= rule.max_retries:
-                    raise self._add_request_notes(exc, params, body, attempt)
+                    raise self._add_request_notes(exc, params, body, attempt) from None
                 counts[key] += 1
                 await asyncio.sleep(rule.wait_seconds)
         raise AssertionError("retry budget exhausted")

@@ -1,6 +1,4 @@
 include LICENSE
 include README.md
-
-recursive-include src/lingxingapi *.py *.pxd *.pyx *.pyi
+recursive-include src/lingxingapi *.py *.pyi
 prune tests
-prune test
