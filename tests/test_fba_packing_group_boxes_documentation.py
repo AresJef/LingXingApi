@@ -87,7 +87,7 @@ def test_static_documentation_succeeds_when_mutable_data_reads_are_blocked(mutab
     assert mutable_data_reads == []
 
 
-@pytest.mark.parametrize("directory", ("tools/data_raw", "tools/data_pass", "tests/fixtures"))
+@pytest.mark.parametrize("directory", ("external/data_raw", "external/data_pass", "tests/fixtures"))
 def test_mutable_data_read_guard_still_allows_source_reads(directory: str) -> None:
     with pytest.raises(AssertionError, match="must not read mutable data"):
         (Path(__file__).parents[1] / directory / "not-read.json").read_bytes()

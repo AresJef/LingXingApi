@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import ast
-import json
 import os
 import re
 import shlex
@@ -11,7 +10,6 @@ import stat
 import subprocess
 import tarfile
 import zipfile
-from collections import Counter
 from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -32,19 +30,6 @@ REQUIRED = (
     "docs/architecture.md",
     "docs/contributing.md",
     *(f".agents/skills/{skill}/SKILL.md" for skill in SKILLS),
-)
-TUNNEL_LINES = {
-    '# client_keys=["/ho' + 'me/app/.ssh/id_ed25519"]',
-    '# known_hosts="/ho' + 'me/app/.ssh/known_hosts"',
-}
-FBA_FILES = {
-    f"tests/test_fba_{name}_documentation.py"
-    for name in ("packing_group_boxes", "packing_groups", "placement_options")
-}
-FBA_LINE = (
-    '@pytest.mark.parametrize("directory", ("tools/'
-    'data_raw", "tools/'
-    'data_pass", "tests/fixtures"))'
 )
 PRIVATE = re.compile(
     r"/(?:Users|home)/|[Cc]:[\\/]+[Uu]sers[\\/]+|Mac[\s_-]*mini|Mac[B]ook|Resilio[S]ync|lingxing-air[-]sync"
@@ -248,16 +233,7 @@ def _text_issues(relative: Path, text: str) -> list[str]:
         number += text.count("\n", offset, match.start())
         offset = match.start()
         credential_lines.add(number)
-    allowed = Counter()
-    if name == "src/lingxingapi/tunnel.py":
-        allowed.update(TUNNEL_LINES)
-    if name in FBA_FILES:
-        allowed[FBA_LINE] = 1
     for number, line in enumerate(text.splitlines(), 1):
-        stripped = line.strip()
-        if allowed[stripped]:
-            allowed[stripped] -= 1
-            continue
         if PRIVATE.search(line) or number in credential_lines:
             issues.append(f"{name}:{number}: PRIVATE_TEXT")
         if check_private_references and re.search(r"tools/data_(?:raw|pass)", line):
@@ -350,182 +326,40 @@ def _links(root: Path, relative: Path, text: str) -> list[str]:
 
 # Deliberately restrict YAML to the public configuration and frontmatter
 # grammar. Unsupported constructs (including tags and aliases) fail closed.
-_QUOTED = re.compile(r"""'(?:[^']|'')*'|"(?:[^"\\]|\\.)*" """.strip())
-_KEY = re.compile(r"""([\w.-]+|"[\w.-]+"|'[\w.-]+'):(?:\s+(.*)|$)""")
-
-
-def _yaml_content(line: str) -> str:
-    """Strip a trailing comment outside quoted values."""
-    index = 0
-    while index < len(line):
-        if line[index] == "#" and (not index or line[index - 1].isspace()):
-            return line[:index].rstrip()
-        if line[index] in "'\"" and (not index or line[index - 1] in " \t[{,"):
-            quoted = _QUOTED.match(line, index)
-            if quoted:
-                index = quoted.end()
-                continue
-        index += 1
-    return line.rstrip()
-
-
-def _yaml_value(value: str, *, flow: bool = False) -> object:
-    if not value:
-        raise ValueError
-    if value[0] in "'\"":
-        if not _QUOTED.fullmatch(value):
-            raise ValueError
-        if value.startswith("'"):
-            return value[1:-1].replace("''", "'")
-        return json.loads(value)
-    if value[0] in "[{":
-        if not value.endswith("]" if value[0] == "[" else "}"):
-            raise ValueError
-        # Split flow entries only at commas outside quotes or nested collections.
-        body = value[1:-1].strip()
-        fields = []
-        closing = []
-        start = index = 0
-        while index < len(body):
-            quoted = _QUOTED.match(body, index)
-            if quoted:
-                index = quoted.end()
-                continue
-            if body[index] in "[{":
-                closing.append("]" if body[index] == "[" else "}")
-            elif body[index] in "]}":
-                if not closing or closing.pop() != body[index]:
-                    raise ValueError
-            elif body[index] == "," and not closing:
-                fields.append(body[start:index].strip())
-                start = index + 1
-            index += 1
-        if closing:
-            raise ValueError
-        if body[start:].strip():
-            fields.append(body[start:].strip())
-        if value[0] == "[":
-            return [_yaml_value(field, flow=True) for field in fields]
-        mapping = {}
-        for field in fields:
-            key, raw = _yaml_pair(field)
-            if key in mapping:
-                raise ValueError
-            mapping[key] = _yaml_value(raw, flow=True)
-        return mapping
-    if flow and any(ch in value for ch in "[]{},"):
-        raise ValueError
-    if value[0] in "]},!&*#|>@%`" or re.search(r":(?:\s|$)|^[-?](?:\s|$)", value):
-        raise ValueError
-    if re.fullmatch(
-        r"null|~|true|false|yes|no|on|off|[-+]?(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.\d+)(?:e[+-]?\d+)?|[-+]?\.(?:inf|nan)|0[xob][0-9a-f_]+|\d{4}-\d\d-\d\d",
-        value,
-        re.IGNORECASE,
-    ):
-        # Only string values are accepted for the public fields.
-        return None
-    return value
-
-
-def _yaml_pair(line: str) -> tuple[str, str]:
-    match = _KEY.fullmatch(line)
-    if not match:
-        raise ValueError
-    return match[1].strip("'\""), match[2] or ""
-
-
 def _yaml_mapping(text: str) -> dict[str, object]:
     if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f]", text):
         raise ValueError
-    lines: list[str] = text.splitlines()
-    index: int = 0
+    # Distribution checks must also run in a standard-library-only environment.
+    import yaml
 
-    def peek() -> tuple[int, str]:
-        nonlocal index
-        while index < len(lines):
-            line = lines[index]
-            if line.lstrip(" ").startswith("\t"):
+    class StrictLoader(yaml.SafeLoader):
+        def compose_node(self, parent, index):
+            # Composition resolves implicit tags and discards anchors.
+            event = self.peek_event()
+            if event.anchor is not None or event.tag is not None:
                 raise ValueError
-            content = _yaml_content(line)
-            if content:
-                return len(content) - len(content.lstrip(" ")), content.lstrip(" ")
-            index += 1
-        return -1, ""
+            return super().compose_node(parent, index)
 
-    def value(raw: str, indent: int) -> object:
-        nonlocal index
-        if not raw:
-            child_depth, _ = peek()
-            if child_depth <= indent:
-                raise ValueError
-            return block(child_depth)
-        if raw not in {"|", ">", "|-", ">-"}:
-            return _yaml_value(raw)
+        def construct_mapping(self, node, deep=False):
+            # Inspect keys before SafeLoader can flatten merges or overwrite duplicates.
+            mapping = {}
+            for key_node, value_node in node.value:
+                if key_node.tag != "tag:yaml.org,2002:str":
+                    raise ValueError
+                key = self.construct_object(key_node, deep=deep)
+                if key == "<<" or key in mapping:
+                    raise ValueError
+                mapping[key] = self.construct_object(value_node, deep=deep)
+            return mapping
 
-        values: list[str] = []
-        width: int | None = None
-        max_leading_spaces: int = 0
-        while index < len(lines):
-            part: str = lines[index]
-            if part.lstrip(" ").startswith("\t"):
-                raise ValueError
-            spaces: int = len(part) - len(part.lstrip(" "))
-            if part.strip():
-                if spaces <= indent:
-                    break
-                if width is None:
-                    if spaces < max_leading_spaces:
-                        raise ValueError
-                    width = spaces
-                if spaces < width:
-                    raise ValueError
-            elif width is None:
-                max_leading_spaces = max(max_leading_spaces, spaces)
-            values.append(part[width:] if width else "")
-            index += 1
-        # Without content, the implicit indentation is one beyond the parent.
-        if width is None and max_leading_spaces > indent + 1:
-            raise ValueError
-        separator: str = " " if raw.startswith(">") else "\n"
-        return separator.join(values).rstrip("\n") + ("" if raw.endswith("-") else "\n")
-
-    def block(indent: int, first: str = "") -> dict[str, object] | list[object]:
-        nonlocal index
-        mapping: dict[str, object] = {}
-        sequence: list[object] = []
-        while True:
-            if first:
-                line, first = first, ""
-            else:
-                depth, line = peek()
-                if depth < indent:
-                    break
-                if depth != indent:
-                    raise ValueError
-                index += 1
-            if line == "-" or line.startswith("- "):
-                if mapping:
-                    raise ValueError
-                item: str = line[1:].lstrip(" ")
-                if item.startswith("\t"):
-                    raise ValueError
-                if _KEY.fullmatch(item) or item == "-" or item.startswith("- "):
-                    # The first key or dash fixes the column for sibling entries.
-                    column: int = indent + len(line) - len(item)
-                    sequence.append(block(column, item))
-                else:
-                    sequence.append(value(item, indent))
-                continue
-            key, raw = _yaml_pair(line)
-            if sequence or key in mapping:
-                raise ValueError
-            mapping[key] = value(raw, indent)
-        return sequence or mapping
-
-    result = block(0)
-    if not isinstance(result, dict):
-        raise TypeError
-    return result
+    try:
+        # load() requires a single document.
+        config = yaml.load(text, Loader=StrictLoader)
+    except yaml.YAMLError:
+        raise ValueError from None
+    if not isinstance(config, dict):
+        raise ValueError
+    return config
 
 
 def _shared_tools(config: object) -> bool:
@@ -534,7 +368,7 @@ def _shared_tools(config: object) -> bool:
     if not isinstance(config, dict):
         return False
     for key, value in config.items():
-        if key in {"sharedDirectories", "worktree.sharedDirectories"}:
+        if key.casefold() in {"shareddirectories", "worktree.shareddirectories"}:
             if _private_mount(value):
                 return True
         elif _shared_tools(value):
@@ -552,7 +386,7 @@ def _private_mount(shared: object) -> bool:
             raise TypeError
         normalized: str = directory.strip().replace("\\", "/")
         path: Path = Path(os.path.normpath(normalized))
-        if path.is_absolute() or re.match(r"^[A-Za-z]:/", normalized):
+        if path.is_absolute() or re.match(r"^[A-Za-z]:", normalized):
             return True
         if path.parts and path.parts[0].casefold() in {"tools", ".."}:
             return True
@@ -589,11 +423,15 @@ def _governance(name: str, text: str) -> list[str]:
     try:
         if name == "orca.yaml":
             config = _yaml_mapping(text)
-            setup = config["scripts"]["setup"]
+            scripts = config["scripts"]
+            if not isinstance(scripts, dict):
+                raise TypeError
+            setup = scripts["setup"]
             worktree = config.get("worktree", {})
             if (
                 not isinstance(worktree, dict)
                 or not isinstance(setup, str)
+                or not setup.strip()
                 or _shared_tools(config)
                 or not _calls_setup(setup)
                 or config.get("setupAgentStartupPolicy") != "wait-for-setup"
@@ -611,7 +449,7 @@ def _governance(name: str, text: str) -> list[str]:
                 or not meta["description"].strip()
             ):
                 raise ValueError
-    except (RecursionError, ValueError, KeyError, TypeError, IndexError):
+    except (RecursionError, OverflowError, ValueError, KeyError, TypeError, IndexError):
         return [f"{name}: invalid YAML or required fields"]
     return []
 

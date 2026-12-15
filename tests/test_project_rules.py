@@ -856,25 +856,29 @@ def test_symlinks_rejected_before_read(
     assert hygiene.hygiene_issues(tmp_path) == ["AGENTS.md: SYMLINK"]
 
 
-def test_exact_exceptions_are_single_use(tmp_path: Path) -> None:
+def test_private_paths_have_no_file_exemptions(tmp_path: Path) -> None:
     governance(tmp_path)
-    tunnel = put(
-        tmp_path / "src/lingxingapi/tunnel.py", "\n".join(hygiene.TUNNEL_LINES)
-    )
-    for name in hygiene.FBA_FILES:
-        put(tmp_path / name, hygiene.FBA_LINE + "\ndef case(): pass")
-    assert hygiene.hygiene_issues(tmp_path) == []
+    tunnel = "src/lingxingapi/tunnel.py"
     put(
-        tunnel,
-        tunnel.read_text() + "\n" + tunnel.read_text() + "\n# /ho" + "me/app/other",
+        tmp_path / tunnel,
+        '# client_keys=["/ho' 'me/app/.ssh/id_ed25519"]\n'
+        '# known_hosts="/ho' 'me/app/.ssh/known_hosts"',
     )
-    for name in hygiene.FBA_FILES:
+    expected = [f"{tunnel}:1: PRIVATE_TEXT", f"{tunnel}:2: PRIVATE_TEXT"]
+    for name in ("packing_group_boxes", "packing_groups", "placement_options"):
+        file = f"tests/test_fba_{name}_documentation.py"
         put(
-            tmp_path / name,
-            hygiene.FBA_LINE + "\n" + hygiene.FBA_LINE + "\ndef case(): pass",
+            tmp_path / file,
+            '@pytest.mark.parametrize("directory", ("tools/'
+            'data_raw", "tools/' 'data_pass", "tests/fixtures"))\n'
+            'def case(): pass',
         )
-    problems = hygiene.hygiene_issues(tmp_path)
-    assert len(problems) == 6
+        expected.append(f"{file}:1: PRIVATE_DATA")
+        for directory in ("data_raw", "data_pass"):
+            assert hygiene._text_issues(Path(file), f'# tools/{directory}') == [
+                f"{file}:1: PRIVATE_DATA"
+            ]
+    assert hygiene.hygiene_issues(tmp_path) == expected
 
 
 @pytest.mark.parametrize(
@@ -1236,6 +1240,8 @@ def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
     assert bool(hygiene.validate_dist_dir(tmp_path)) == bool(bad)
     command = [
         sys.executable,
+        "-I",
+        "-S",
         "-B",
         str(ROOT / "scripts/check_project_rules.py"),
         "--check-dist",
@@ -1421,6 +1427,88 @@ def test_yaml_accepts_unicode_and_line_breaks(newline: str) -> None:
     assert hygiene._governance(".agents/skills/demo/SKILL.md", meta.replace("\n", newline)) == []
 
 
+VALID_ORCA = (
+    "scripts: {setup: scripts/orca_setup.sh}\n"
+    "setupAgentStartupPolicy: wait-for-setup\n"
+)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "scripts: {setup: scripts/orca_setup.sh}",
+        "extra: [{key: first, 'key': second}]",
+        'extra: {"key": first, "k\\u0065y": second}',
+        "extra: !!str text",
+        "extra: !!map {}",
+        "extra: !custom text",
+        "extra: ! text",
+        "extra: !!python/object:builtins.object {}",
+        "extra: &a text",
+        "extra: *a",
+        "extra: [&a text, *a]",
+        "extra: {<<: {key: value}}",
+        "extra: {'<<': {key: value}}",
+        "---\n{}",
+        "extra: {1: text}",
+        "extra: {true: text}",
+        "extra: {null: text}",
+        "extra: {[key]: text}",
+        "extra: {{key: value}: text}",
+        "sharedDirectories: null",
+        "sharedDirectories: [cache, 42]",
+        "worktree: {sharedDirectories: {path: cache}}",
+    ],
+)
+def test_reject_unsafe_yaml_without_echoing_input(extra: str) -> None:
+    assert hygiene._governance("orca.yaml", VALID_ORCA + extra) == [
+        "orca.yaml: invalid YAML or required fields"
+    ]
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        "[]",
+        "scalar",
+        VALID_ORCA.replace("{setup: scripts/orca_setup.sh}", "[]"),
+        VALID_ORCA.replace("scripts/orca_setup.sh", "true"),
+        VALID_ORCA.replace("scripts/orca_setup.sh", "'  '"),
+        VALID_ORCA.replace("wait-for-setup", "other"),
+        VALID_ORCA + "worktree: []",
+    ],
+)
+def test_invalid_orca_shape(config: str) -> None:
+    assert hygiene._governance("orca.yaml", config)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "name: demo\ndescription: valid\n---",
+        "---\nname: demo\ndescription: valid\n--- ",
+        "---\n[]\n---",
+        "---\nname: other\ndescription: valid\n---",
+        "---\nname: demo\ndescription: !!str valid\n---",
+        "---\nname: demo\ndescription: '  '\n---",
+    ],
+)
+def test_invalid_skill_frontmatter(text: str) -> None:
+    skill = ".agents/skills/demo/SKILL.md"
+    assert hygiene._governance(skill, text) == [f"{skill}: invalid YAML or required fields"]
+
+
+@pytest.mark.parametrize(
+    "item", ["title: |-\n      \tcontent", "key with spaces: Agent", "title: # empty"]
+)
+def test_optional_tab_fields_allow_yaml_syntax(item: str) -> None:
+    config = VALID_ORCA + f"defaultTabs:\n  - {item}\n"
+    assert hygiene._governance("orca.yaml", config) == []
+    assert hygiene._governance("orca.yaml", config + "    sharedDirectories: [tools]") == [
+        "orca.yaml: invalid setup or sharedDirectories"
+    ]
+
+
 @pytest.mark.parametrize("style", ["|", "|-", ">", ">-"])
 def test_yaml_leading_blank_indentation(style: str) -> None:
     header: str = (
@@ -1439,10 +1527,9 @@ def test_yaml_leading_blank_indentation(style: str) -> None:
         assert hygiene._governance("orca.yaml", config.replace("[cache]", "[tools]")) == [
             "orca.yaml: invalid setup or sharedDirectories"
         ]
-    assert hygiene._governance("orca.yaml", header + "        \n") == [
-        "orca.yaml: invalid YAML or required fields"
-    ]
-    assert hygiene._governance("orca.yaml", header + "     \n") == []
+    # A block with only blank lines is a valid optional command.
+    for blank in ("        \n", "     \n"):
+        assert hygiene._governance("orca.yaml", header + blank) == []
     skill: str = ".agents/skills/demo/SKILL.md"
     meta: str = f"---\nname: demo\ndescription: {style}\n \n---\n"
     assert hygiene._governance(skill, meta) == [f"{skill}: invalid YAML or required fields"]
@@ -1508,10 +1595,7 @@ environmentRecipes:
         "title: Agent\n  command: mixed",
         "title: Agent\n\tcommand: tab",
         "\ttitle: Agent",
-        "title: |-\n      \tbad",
-        "bad key: Agent",
         ": Agent",
-        "title: # missing",
         "title: !tag Agent",
         "title: &anchor Agent",
         "title: *alias",
@@ -1534,6 +1618,9 @@ def test_invalid_orca_sequence_mapping(tmp_path: Path, item: str) -> None:
         "worktree:\n  sharedDirectories:\n    - ../private",
         "worktree.sharedDirectories: [/private]",
         "sharedDirectories: [C:/private]",
+        r"worktree: {sharedDirectories: ['D:\private']}",
+        "nested: [{WORKTREE.SHAREDDIRECTORIES: [./ToOlS]}]",
+        "nested: [{SharedDirectories: [../private]}]",
         "environmentRecipes:\n  - name: local\n    worktree: {sharedDirectories: [tools]}",
         "environmentRecipes:\n  - sharedDirectories:\n      - |-\n        ../private",
     ],
