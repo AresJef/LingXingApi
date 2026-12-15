@@ -9,17 +9,62 @@ from pathlib import Path
 from typing import Any, get_type_hints
 
 import pytest
+from pydantic import AliasChoices, AliasPath, BaseModel, Field
 
 from lingxingapi.basic.api import BasicAPI
 from lingxingapi.ads.api import AdsAPI
 from lingxingapi.ads import schema as ads_schema
 from lingxingapi.basic import schema
-from documentation_contract import documentation_example, validate_documentation, validate_public_example
+from documentation_contract import (
+    documentation_example,
+    validate_documentation,
+    validate_output_structure,
+    validate_public_example,
+)
 import test_sp_campaigns
 
 BASIC_METHODS = ('Marketplaces', 'States', 'Sellers', 'ConceptSellers', 'Accounts', 'ExchangeRates', 'RenameSellers', 'EditExchangeRate')
 ADS_METHODS = ('AdProfiles', 'Portfolios', 'SpCampaigns', 'SpAdGroups', 'SpProducts', 'SpKeywords', 'SpTargets', 'SpNegativeKeywords', 'SpNegativeTargets', 'SbCampaigns', 'SbAdGroups', 'SbCreatives', 'SbKeywords', 'SbTargets', 'SbNegativeKeywords', 'SbNegativeTargets', 'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets', 'AdsOperationLogs')
 METHODS = [*(getattr(BasicAPI, name) for name in BASIC_METHODS), *(getattr(AdsAPI, name) for name in ADS_METHODS)]
+
+
+def test_string_alias_choices_replay_first_key_and_require_public_names() -> None:
+    class Example(BaseModel):
+        message: str = Field(validation_alias=AliasChoices("message", "msg"))
+        key: int = Field(validation_alias=AliasChoices("primary_key", "fallback_key"))
+
+    shown = {"message": "ok", "key": 7}
+    assert validate_output_structure(shown, Example) == {"message": "ok", "primary_key": 7}
+    assert validate_public_example(shown, Example) == shown
+
+    for name, alias in (("message", "msg"), ("key", "primary_key"), ("key", "fallback_key")):
+        invalid = shown.copy()
+        invalid[alias] = invalid.pop(name)
+        with pytest.raises(AssertionError, match="使用了输入别名"):
+            validate_public_example(invalid, Example)
+
+
+@pytest.mark.parametrize("alias", [
+    AliasPath("nested", "key"),
+    AliasChoices("primary_key", AliasPath("nested", "key")),
+    AliasChoices("primary_key", ""),
+])
+def test_unsupported_input_aliases_are_rejected(alias: AliasChoices | AliasPath) -> None:
+    class Example(BaseModel):
+        key: int = Field(validation_alias=alias)
+
+    with pytest.raises(AssertionError, match=r"Example\.key: 未支持的输入别名"):
+        validate_output_structure({"key": 7}, Example)
+
+
+def test_empty_alias_choices_are_rejected() -> None:
+    class Example(BaseModel):
+        key: int = Field(validation_alias=AliasChoices("primary_key"))
+
+    # AliasChoices 构造时必须传入首项，建模后清空以覆盖空列表。
+    Example.model_fields["key"].validation_alias.choices.clear()
+    with pytest.raises(AssertionError, match=r"Example\.key: 未支持的输入别名"):
+        validate_output_structure({"key": 7}, Example)
 
 
 @pytest.mark.parametrize('method', METHODS, ids=lambda method: method.__name__)

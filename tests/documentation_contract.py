@@ -11,10 +11,8 @@ from typing import Any, Union, get_args, get_origin
 
 from pydantic import AliasChoices, BaseModel, TypeAdapter
 from lingxingapi.ads.schema import SbCreativeConfig, SbCreativeLandingPage, SdCampaign
-from lingxingapi.finance.schema import UserFeeTypes, ShipmentSettlements, LedgerDetail, LedgerSummary, LedgerValuation
 from lingxingapi.basic.schema import RenameSellers
 from lingxingapi.product.schema import EditProductGlobalAttributeResult
-from lingxingapi.product.schema import ProductBrand, ProductCategory, CreateProductCodeResult, ProductCodes
 from sb_entities_contract import CREATIVE_DEFAULT_FIELDS
 
 
@@ -56,14 +54,10 @@ def _wire(value: object, annotation: object, path: str, require_information: boo
         wire = {}
         for name, field in annotation.model_fields.items():
             alias = field.validation_alias or field.alias or name
-            if annotation in {UserFeeTypes, ShipmentSettlements, LedgerDetail, LedgerSummary, LedgerValuation, ProductCodes, CreateProductCodeResult} and name == "message" and isinstance(alias, AliasChoices):
-                assert alias.choices == ["message", "msg"]
-                alias = alias.choices[0]
-            if annotation is ProductCategory and name == "category_id" and isinstance(alias, AliasChoices):
-                assert alias.choices == ["cid", "id"]
-                alias = alias.choices[0]
-            if annotation is ProductBrand and name == "brand_id" and isinstance(alias, AliasChoices):
-                assert alias.choices == ["bid", "id"]
+            if isinstance(alias, AliasChoices):
+                assert alias.choices and all(
+                    isinstance(choice, str) and choice for choice in alias.choices
+                ), f"{path}.{name}: 未支持的输入别名"
                 alias = alias.choices[0]
             assert isinstance(alias, str), f"{path}.{name}: 未支持的输入别名"
             if ((annotation is SbCreativeConfig and name in CREATIVE_DEFAULT_FIELDS.values()
