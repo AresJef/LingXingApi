@@ -68,6 +68,7 @@ lost+found
 # Python #
 ######################
 __pycache__
+.mypy_cache/
 /build
 /dist
 *.egg-info

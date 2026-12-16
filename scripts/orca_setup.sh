@@ -53,10 +53,12 @@ root = Path(sys.argv[1]).resolve()
 assert Path(sys.prefix).resolve() == root / ".venv", "wrong environment"
 
 import lingxingapi
+import mypy
+import mypy.version
 import pytest
 import yaml
 
 source = Path(lingxingapi.__file__).resolve()
 assert source.is_relative_to(root / "src" / "lingxingapi"), "wrong SDK source"
-print(f"Ready: Python {sys.version.split()[0]}, pytest {pytest.__version__}, {source}")
+print(f"Ready: Python {sys.version.split()[0]}, pytest {pytest.__version__}, mypy {mypy.version.__version__}, {source}")
 PY

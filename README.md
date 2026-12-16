@@ -35,12 +35,24 @@ if __name__ == "__main__":
 
 ### 配置只读请求重试
 
-默认情况下，限流、服务端错误和网络错误各自的重试次数都是零。如需在遇到限流时等待两秒、最多重试一次，可将上例中创建客户端和查询的部分替换为以下代码，放在 `main()` 内。
+默认的 `RetryConfig()` 不自动重试业务请求。限流、超时、连接错误、服务内部错误、其他 HTTP 错误、响应解析错误和未知错误分别计次，未指定的分类使用 `fallback`，默认重试次数均为 0。`Route(readonly=False)` 的写入和动作路由始终禁止自动业务重试，鉴权重发另计。
+
+交互查询可传入 `retry=RetryConfig.recommended()`，采用有限次重试。长期后台任务可用 `retry=RetryConfig.persistent()`，遇到限流、超时、连接错误或服务内部错误时会无限重试。
+
+如需只对限流重试，可在上例的 `main()` 中替换创建客户端和查询的部分。下例最多重试 3 次，等待上限从 2 秒逐次翻倍，封顶 8 秒。`jitter=True` 让实际等待时间在当次上限的一半到上限之间随机取值。
 
 ```python
 from lingxingapi import RetryConfig, RetryRule
 
-retry = RetryConfig(rate_limit=RetryRule(max_retries=1, wait_seconds=2.0))
+retry = RetryConfig(
+    rate_limit=RetryRule(
+        max_retries=3,
+        wait_seconds=2.0,
+        backoff_factor=2.0,
+        max_wait_seconds=8.0,
+        jitter=True,
+    )
+)
 async with API(app_id, app_secret, retry=retry) as client:
     sellers = await client.basic.Sellers()
     print(sellers.model_dump())
@@ -101,9 +113,15 @@ if first_page.next_token:
 ## v3.0.0 迁移说明
 
 1. 将导入路径 `lingxingapi.warehourse` 改为 `lingxingapi.warehouse`，通过 `client.warehouse` 访问仓库板块。
-2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。
-3. `API` 只接受六个参数。只有 `app_id` 和 `app_secret` 可以按位置传入，`timeout`、`retry`、`max_tcp_connections`、`proxy_connector` 必须按关键字传入。删除旧的 12 个 `ignore_*` 参数，改用不可变的 `RetryConfig` 和 `RetryRule`，为每类错误指定非负重试次数。取消 `-1` 无限重试。
-4. 写入和动作接口声明 `Route(readonly=False)`，SDK 禁止自动业务重试。令牌或签名过期引起的重发单独受 `auth_max_retries` 限制，默认最多两次。写入必须单发时传入 `retry=RetryConfig(auth_max_retries=0)`。
+2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。 代理协议或认证被拒时捕获新增的 `ApiProxyError`。`errors.py` 不再重导出第三方异常。如需使用，请从 `aiohttp` 导入 `ClientPayloadError`、`ClientConnectionError`，从 `aiohttp_socks` 导入 `ProxyConnectionError`、`ProxyTimeoutError`。
+
+   构造 `BaseApiError` 时，`message` 之后的 `url`、`err_code`、`data` 只能按关键字传入。四个同名属性均只读，每次读取 `data` 都会得到脱敏快照的深拷贝。
+
+3. `API` 只接受六个参数。只有 `app_id` 和 `app_secret` 可以按位置传入，`timeout`、`retry`、`max_tcp_connections`、`proxy_connector` 必须按关键字传入。旧的 12 个 `ignore_*` 参数已删除。改用不可变的 `RetryConfig` 和 `RetryRule`，分别配置七类业务错误、兜底规则 `fallback` 和鉴权规则 `auth`，也可选用 `recommended()` 或 `persistent()` 预设。业务规则支持 `max_retries=-1` 无限重试，此时 `wait_seconds` 必须为正，启用指数退避时还须指定 `max_wait_seconds`。
+4. 鉴权重发由 `auth`（`RetryRule`）控制。令牌过期（`2001003`）、令牌失效（`2001005`，如多个服务共享账号导致旧令牌失效）触发令牌更新，签名过期（`2001007`）触发重签。三者共享重发额度，默认最多 2 次，上限 10 次，写接口也适用。
+
+   写入必须单发时，创建客户端请传入 `retry=RetryConfig(auth=RetryRule(max_retries=0))`。无缓存令牌时，首次业务发送前仍需请求 OAuth 令牌。当前写路由全部使用 `POST`，不受 `aiohttp` 在本 SDK 的只读 `GET` 请求遇到 keep-alive 断连时可能执行的内部重发影响。
+
 5. 子板块不再暴露 `close()`、`__aenter__`、`__aexit__`、`_AccessToken` 或内部凭据。统一由顶层客户端管理会话。执行 `await client.close()` 后无法重新打开，需要继续调用时请新建 `API` 实例。
 6. `AsyncSshSocksTunnelConfig` 默认启用 `verify_host_key=True`。请提前配置已知主机文件，文件缺失或主机密钥校验失败时连接会中止。默认健康检查地址全部使用 HTTPS，检查时禁止跳转。自定义地址也请使用 HTTPS。
 7. 自定义接入代码请将 `BaseAPI._handle_response_data` 改为调用 `lingxingapi.base.api` 的无状态函数 `parse_response_data(url, res_data, extract_data=False)`，传入响应字节。`utils.py` 已移除未使用的函数和外网 TCP 探活逻辑，请清理相关引用。
@@ -116,6 +134,7 @@ if first_page.next_token:
 ```bash
 python -m pip install -e '.[test]'
 ruff check src tests scripts
+python -m mypy --config-file pyproject.toml
 python -m pytest
 python -B scripts/check_project_rules.py
 ```

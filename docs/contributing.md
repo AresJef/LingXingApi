@@ -9,10 +9,10 @@
 ```bash
 ./scripts/orca_setup.sh
 source .venv/bin/activate
-python -I -c "import lingxingapi, pytest, yaml; print(lingxingapi.__file__)"
+python -I -c "import lingxingapi, mypy, mypy.version, pytest, yaml; print(mypy.version.__version__, lingxingapi.__file__)"
 ```
 
-[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.13+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。脚本核验本树环境、SDK 来源和 pytest、PyYAML 的导入。最后一行应指向本树的 `src/lingxingapi/__init__.py`。
+[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.13+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。脚本核验本树环境、SDK 来源和 mypy、pytest、PyYAML 的导入。确认输出包含 mypy 版本，且 SDK 路径指向本树的 `src/lingxingapi/__init__.py`。
 若脚本拒绝已有环境，先核对 `.venv` 是否为软链、解释器能否运行及 `sys.prefix` 的物理路径。保留其他树的环境，在自己的工作树使用独立环境再运行脚本。
 
 ## 修改接口与说明
@@ -28,6 +28,7 @@ python -I -c "import lingxingapi, pytest, yaml; print(lingxingapi.__file__)"
 ```bash
 BASELINE=$(git rev-parse HEAD)
 ruff check src tests scripts
+python -m mypy --config-file pyproject.toml
 python -m pytest
 python -B scripts/check_project_rules.py
 python -B scripts/check_project_rules.py --baseline-ref "$BASELINE"
