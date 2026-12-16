@@ -35,7 +35,7 @@ BaseApiError
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence, Set
 from copy import deepcopy
 
 __all__ = [
@@ -89,15 +89,43 @@ _SENSITIVE = frozenset(
 )
 
 
-def _has_sensitive_key(value: object) -> bool:
-    if isinstance(value, Mapping):
-        return any(
-            str(key).casefold() in _SENSITIVE or _has_sensitive_key(item)
-            for key, item in value.items()
-        )
-    if isinstance(value, (list, tuple)):
-        return any(_has_sensitive_key(item) for item in value)
-    return False
+def _is_sensitive_key(key: object) -> bool:
+    # 字符串枚举的展示名可能与实际键值不同。
+    name = str.casefold(key) if isinstance(key, str) else str(key).casefold()
+    return name in _SENSITIVE
+
+
+def _is_container(value: object) -> bool:
+    return isinstance(value, (Mapping, Set)) or (
+        isinstance(value, Sequence)
+        and not isinstance(value, (str, bytes, bytearray, memoryview, range))
+    )
+
+
+def _has_sensitive_key(obj: object) -> bool:
+    seen: set[int] = set()
+
+    def inspect(value: object) -> bool:
+        if not _is_container(value):
+            return False
+        identity = id(value)
+        if identity in seen:
+            return False
+        seen.add(identity)
+        try:
+            if isinstance(value, Mapping):
+                return any(
+                    _is_sensitive_key(key) or inspect(item)
+                    for key, item in value.items()
+                )
+            return any(inspect(item) for item in value)
+        finally:
+            seen.remove(identity)
+
+    try:
+        return inspect(obj)
+    except Exception:
+        return True
 
 
 def _safe_copy(value: object) -> object:
@@ -111,7 +139,7 @@ def _snapshot(obj: object) -> object:
     seen: set[int] = set()
 
     def clean(value: object) -> object:
-        if not isinstance(value, (Mapping, list, tuple)):
+        if not _is_container(value):
             return _safe_copy(value)
         identity = id(value)
         if identity in seen:
@@ -119,13 +147,22 @@ def _snapshot(obj: object) -> object:
         seen.add(identity)
         try:
             if isinstance(value, Mapping):
-                return {
-                    deepcopy(key): "***" if str(key).casefold() in _SENSITIVE else clean(item)
-                    for key, item in value.items()
-                }
-            if isinstance(value, list):
-                return [clean(item) for item in value]
-            return tuple(clean(item) for item in value)
+                result = {}
+                for key, item in value.items():
+                    # JSON 对象键使用底层字符串，避免保留子类的展示行为。
+                    copied_key = str.__str__(key) if isinstance(key, str) else deepcopy(key)
+                    result[copied_key] = "***" if _is_sensitive_key(key) else clean(item)
+                return result
+            if isinstance(value, tuple):
+                return tuple(clean(item) for item in value)
+            items = [clean(item) for item in value]
+            if isinstance(value, Set):
+                try:
+                    return frozenset(items) if isinstance(value, frozenset) else set(items)
+                except TypeError:
+                    # 映射等成员清洗后可能不再可哈希。
+                    return items
+            return items
         finally:
             seen.remove(identity)
 

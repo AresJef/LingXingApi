@@ -6,7 +6,7 @@ from aiohttp.payload import Payload
 from collections.abc import AsyncIterator
 from collections.abc import Awaitable
 from collections.abc import Callable
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from lingxingapi.base.api import _JSONValue, _Transport, parse_response_data
 from lingxingapi.base.schema import Token as TokenResponse
 from typing import NoReturn
@@ -15,7 +15,8 @@ import traceback
 import pickle
 import threading
 import orjson
-from collections import defaultdict
+from collections import UserList, defaultdict, deque
+from enum import Enum
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from inspect import isawaitable
@@ -1486,6 +1487,7 @@ def test_error_diagnostics_fail_closed() -> None:
         def __repr__(self):
             raise ValueError(TOKEN)
 
+    assert errors._has_sensitive_key({BadKey(): TOKEN})
     error = errors.BaseApiError("summary", data={BadKey(): TOKEN})
     assert error.data == "***"
     assert str(error) == "summary\n数据信息: '***'"
@@ -1525,3 +1527,100 @@ def test_business_response_parse_failure_is_detached(raw: bytes) -> None:
     assert_detached(caught.value)
     assert "synthetic-sensitive-sentinel" not in repr(vars(caught.value))
     assert "synthetic-sensitive-sentinel" not in str(caught.value)
+
+
+class CredentialKey(str, Enum):
+    LOWER = "token"
+    UPPER = "TOKEN"
+
+
+class DisguisedKey(str):
+    def __str__(self):
+        return "visible"
+
+    def casefold(self):
+        return "visible"
+
+
+class EventSequence(Sequence):
+    def __len__(self):
+        return 1
+
+    def __getitem__(self, index):
+        return ({"token": TOKEN},)[index]
+
+
+class HashableMapping(dict):
+    __hash__ = object.__hash__
+
+
+def invalid_offset(monkeypatch: pytest.MonkeyPatch, raw: object) -> errors.InvalidParametersError:
+    api = make_api()
+    send = AsyncMock(side_effect=AssertionError("unexpected request"))
+    monkeypatch.setattr(api._transport, "_send", send)
+    with pytest.raises(errors.InvalidParametersError) as caught:
+        asyncio.run(api.product.Products(offset=raw))
+    send.assert_not_called()
+    return caught.value
+
+
+@pytest.mark.parametrize(("events", "safe"), [
+    ({CredentialKey.LOWER: TOKEN}, {"token": "***"}),
+    ({CredentialKey.UPPER: TOKEN}, {"TOKEN": "***"}),
+    ({DisguisedKey("Token"): TOKEN}, {"Token": "***"}),
+    (EventSequence(), [{"token": "***"}]),
+    (deque([{"token": TOKEN}], maxlen=8), [{"token": "***"}]),
+    (UserList([{"token": TOKEN}]), [{"token": "***"}]),
+    ({HashableMapping(token=TOKEN)}, [{"token": "***"}]),
+    (frozenset([HashableMapping(token=TOKEN)]), [{"token": "***"}]),
+])
+def test_sensitive_diagnostic_containers(monkeypatch, events, safe) -> None:
+    raw = {"events": events, "next_token": "cursor", "code": 100}
+    expected = {**raw, "events": safe}
+    error = errors.BaseApiError("summary", data=raw)
+    assert error.data == expected
+    assert orjson.loads(dumps(error.data)) == expected
+    assert orjson.loads(orjson.dumps(error.data)) == expected
+    assert TOKEN not in str(error) + repr(error)
+    assert TOKEN.encode() not in pickle.dumps(error)
+    _Transport._add_request_notes(error, raw, raw, 0)
+    assert len(error.__notes__) == 2
+    for note in error.__notes__:
+        assert TOKEN not in note
+        assert "***" in note and "cursor" in note
+    validation = invalid_offset(monkeypatch, events)
+    assert_detached(validation)
+    assert TOKEN not in "".join(traceback.format_exception(validation))
+
+
+def test_enum_key_display_uses_original_none() -> None:
+    error = errors.BaseApiError("summary", data={CredentialKey.LOWER: None, "code": 100})
+    assert error.data == {"token": "***", "code": 100}
+    assert str(error) == "summary\n数据信息: {'code': 100}"
+
+
+@pytest.mark.parametrize("factory", [deque, UserList])
+def test_diagnostic_cycle_and_large_range(monkeypatch, factory) -> None:
+    from pydantic import ValidationError
+
+    events = factory([range(10**9), {"next_token": "cursor"}])
+    events.append([events])
+    assert isinstance(invalid_offset(monkeypatch, events).__cause__, ValidationError)
+    events.append({"token": TOKEN})
+    error = errors.BaseApiError("summary", data=events)
+    assert error.data == [range(10**9), {"next_token": "cursor"}, ["..."], {"token": "***"}]
+    assert TOKEN not in str(error)
+    assert TOKEN.encode() not in pickle.dumps(error)
+    _Transport._add_request_notes(error, {"events": events}, None, 0)
+    assert TOKEN not in error.__notes__[0]
+    validation = invalid_offset(monkeypatch, events)
+    assert_detached(validation)
+    assert TOKEN not in "".join(traceback.format_exception(validation))
+
+
+def test_snapshot_preserves_ordinary_containers() -> None:
+    raw = {None: ([1], {2}, frozenset({3}))}
+    snapshot = errors.BaseApiError("summary", data=raw).data
+    assert snapshot == raw
+    assert type(snapshot[None]) is tuple
+    assert tuple(map(type, snapshot[None])) == (list, set, frozenset)
