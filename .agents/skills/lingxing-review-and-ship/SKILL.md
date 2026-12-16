@@ -5,7 +5,7 @@ description: 对领星 SDK 候选提交做独立盲审、干净克隆离线验�
 
 # 按候选提交验收
 
-先遵守 [AGENTS.md](../../../AGENTS.md) 最高工程原则与 3 条 SDK 不变式。
+先按 [AGENTS.md](../../../AGENTS.md) 核对平台约束、授权和隔离要求，再按[项目蓝图](../../../docs/project-blueprint.md)确认设计原则。
 
 先固定候选完整 SHA、树、基线、文件范围和未提交状态。交由未参与实现的审查者独立盲审，先提供需求、边界、候选和复现入口，暂不展示作者结论。审查者只读查代码与证据，独立记录位置、触发条件、影响和复现结果，再对照作者自查。改动后重新绑定候选并复验。
 
@@ -13,7 +13,7 @@ description: 对领星 SDK 候选提交做独立盲审、干净克隆离线验�
 
 1. 用 `git clone --no-local --no-checkout <repo> <tmp>`，进入克隆后 `git checkout --detach <candidate-sha>`。核对 HEAD、完整 `.git` 对象库和索引、基线可达、工作树干净、无本地私有目录及凭据。archive 只能另测无 Git 消费场景。
 2. 按[贡献指南](../../../docs/contributing.md)安装并激活当前树环境。离线运行 `ruff check src tests scripts`、`python -m pytest`、`python -B scripts/check_project_rules.py` 和 `python -B scripts/check_project_rules.py --baseline-ref <ref>`。纯文档或补空再分别加 `--docs-only` 或 `--example-gaps-only`。测试不得访问生产或依赖私有工具。
-3. 在空输出目录下用缓存依赖离线执行 `uv build` 或 `python -m build`，再切换至未安装 SDK、SDK 依赖和 PyYAML 的独立纯 Python 解释器，运行 `python -I -B scripts/check_project_rules.py --check-dist dist`。按成员白名单检查 sdist 的 `src/lingxingapi/` 和 wheel 的 `lingxingapi/` 及必要构建、许可和元数据，禁止测试、治理、私有资产混入。仅 sdist 根级允许构建生成的 `[egg_info]` 配置文件 `setup.cfg`，wheel 严禁夹带。记录两包摘要。
+3. 在空输出目录下用缓存依赖离线执行 `uv build` 或 `python -m build`，再切换至未安装 SDK、SDK 依赖和 PyYAML 的独立纯 Python 解释器，运行 `python -I -B scripts/check_project_rules.py --check-dist dist`。按成员白名单检查 sdist 的 `src/lingxingapi/` 和 wheel 的 `lingxingapi/` 及必要构建、许可和元数据，禁止测试、治理、私有资产混入。`setup.cfg` 的限制见[贡献指南](../../../docs/contributing.md#审查与发布)。记录两包摘要。
 4. 记录执行者、时间、输入摘要、版本、命令、数量、退出码和最终状态。pytest 的 setup、call、teardown 与会话退出均须核实。只收集、零测试、跳过、xfail/xpass、取消或启动错误都不能证明相应契约通过。
 
 ## 每个接口与场景独立填写三维矩阵

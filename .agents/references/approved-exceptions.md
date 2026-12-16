@@ -2,6 +2,7 @@
 
 仅在表内列明的接口、字段路径、触发条件和场景应用。不得跨接口类推，未列出的差异仍须核验。
 详细原始验收证据存于本地非公开档案。历史采集范围只说明当时的证据，不授予新请求额度。
+表中“不改共享 base、局部兼容 `msg`”仅指 v2 的历史审批范围，现行消息读键见[架构说明](../../docs/architecture.md)，原始样本和证据键仍按各接口既有契约核验。
 
 ## 既有 38 条
 
@@ -36,7 +37,7 @@
 | ShipmentTransports | 用户批准新增必填无默认的`ShipmentTransport.transport_alias: StrOrNone2Blank`，validation_alias为alphaAliasName；显式null转空串、缺键拒绝，其余五字段及查询参数行为保持。官方将该字段列为可选，SDK必填是本接口明确批准的策略，不称官方要求。只复用已存1份原文，精确身份叶子脱敏，承运名称/别名/运输类型/解决方案原值保留。 |
 | ShipmentReceiptRecords | 日期与货件号至少一种，允许同时提供；保留原日期位置参数，未提供日期时货件号不能为空。`received_time_local: StrOrNone2Blank`对应received_date_locale，null转空串、缺键拒绝；`uid_idx: int`对应unique_index，紧接uid_md5，两者共同组成唯一索引，缺键/null拒绝、无默认。仅输入data.*.new_source忽略建模，原文与fixture保留；返回sid仅为入参回显，不能据此确认货件实际归属。不改任何时间原值或推断时区。只复用已存3份成功响应（1空、2份同记录对照），不新增请求；覆盖限声明窗口，分页等缺口保留。 |
 | ShipFromAddresses | 仅输入`data.*.type`明确忽略建模；不新增address_type，其他位置/接口及未知字段仍阻断。完整raw、脱敏样本和fixture保留type的实际类型和值，既有18字段/查询行为保持。仅离线复用已存8次只读响应；空响应保留私有覆盖诊断，7份完整非空响应进入pass/fixture，不放宽空列表覆盖。 |
-| RenameSellers | 成功/失败独立场景，保留已批准total和空明细边界；固定失败一次POST，不能混入只读采集或把其他错误当预期失败。[契约](../../tests/response_contract.py) |
+| RenameSellers | 成功/失败独立场景，保留已批准total和空明细边界；固定失败一次POST，不能混入只读采集或把其他错误当预期失败。[契约](../../tests/basic_contract.py) |
 | EditExchangeRate | 专用成功允许整数total=0；失败严格限定整数code=100、message=未知异常、error_details=[操作失败]、data=null、整数total=0，其余复用完整Schema；通用checker不放行非零码，SDK仍抛InternalServerError，不称修改成功。 |
 | StaPlans | length无本地上限，保留既有非负整数转换；statuses与date_type限制仍在，服务端length上限仍为200；不改共享helper/base。 |
 | Ads 响应字段与游标 | ResponseV1Token 的非空分页游标原样保留。不扩展其他接口的正式采样覆盖。仅 SdCampaign.bidding 明确不设 Field.examples，保留批准的说明和空字符串默认；其他字段仍按原规则。 |

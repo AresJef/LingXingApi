@@ -1,6 +1,6 @@
 # 在独立工作树验证改动
 
-先遵守 [AGENTS.md](../AGENTS.md) 的最高工程原则与禁止局部补丁的纪律，确认允许修改的接口和文件。在 feature worktree 根目录操作，保留已有修改。按[架构说明](architecture.md)确定入口、共享依赖和对应测试。
+先遵守 [AGENTS.md](../AGENTS.md)  与[项目蓝图](project-blueprint.md)中的工程原则，确认允许修改的接口和文件。在 feature worktree 根目录操作，保留已有修改。按[架构说明](architecture.md)确定入口、共享依赖和对应测试。
 
 ## 安装 Python 3.13 或更新版本
 

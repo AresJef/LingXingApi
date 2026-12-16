@@ -5,13 +5,13 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 # 让读者能选对入口并预测结果
 
-先遵守 [AGENTS.md](../../../AGENTS.md) 最高工程原则与 3 条 SDK 不变式。
+先按 [AGENTS.md](../../../AGENTS.md) 核对平台约束、授权和隔离要求，再按[项目蓝图](../../../docs/project-blueprint.md)确认设计原则。
 
 从读者手里的对象和要完成的动作写起。首句说明用途，紧邻参数写清会改变结果的单位、日期口径、缺失行为、默认值和限制。相近方法点明差异。错误要说明触发条件、发生阶段和下一步。遮住输出，先按文案预测调用结果，再用同版公开入口和离线样本核对。
 
 从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。面向最终使用者以简体中文编写说明，逐项核对 `description`、`examples` 和 `api.py` 的 docstring 三方一致。
 
-[特例台账](../../references/approved-exceptions.md)中“不改共享 base、局部兼容 `msg`”是 v2 的批准范围。v3.0.0 由 `BaseResponse.message` 统一用 `AliasChoices("message", "msg")` 读取消息，原始样本和证据键仍按各接口既有契约核验，不扩大特例范围。`RenameSellers` 专用契约已迁至 [tests/basic_contract.py](../../../tests/basic_contract.py)。基石 B 迁移台账后，全仓命名与类型规范以 `.agents/references/sdk-conventions.md` 为准。
+按[特例台账](../../references/approved-exceptions.md)核对原始样本和证据键。命名与类型手册的适用条件见[项目蓝图](../../../docs/project-blueprint.md#sdk-命名与类型规范手册)。
 
 ## 字段与类型
 
