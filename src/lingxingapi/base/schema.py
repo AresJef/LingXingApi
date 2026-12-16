@@ -1,11 +1,16 @@
 from __future__ import annotations
 
-from typing import Any
-from typing import ClassVar, Self
+from typing import Any, ClassVar, Self
+
 from pydantic import AliasChoices, BaseModel, Field, model_validator
+
 from lingxingapi import errors
 from lingxingapi.fields import (
-    ListOrNone2Empty, ResponseMessage, ResponseTime, StrOrNone2Blank, default_response_time,
+    ListOrNone2Empty,
+    ResponseMessage,
+    ResponseTime,
+    StrOrNone2Blank,
+    default_response_time,
 )
 
 

@@ -2,14 +2,22 @@ from __future__ import annotations
 
 import datetime
 from typing import Annotated, TypeAlias, TypeVar
-from pydantic import BeforeValidator, Field, StringConstraints, TypeAdapter
+
+from pydantic import (
+    BeforeValidator,
+    Field,
+    NonNegativeFloat,
+    NonNegativeInt,
+    StringConstraints,
+    TypeAdapter,
+)
+
 from lingxingapi.utils import parse_datetime
-from pydantic import NonNegativeInt, NonNegativeFloat
 
 # Custom Field -----------------------------------------------------------------------------------------------------------------
-NonEmptyStr = Annotated[str, Field(min_length=1)]  # 非空字符串
-CountryCode = Annotated[str, Field(min_length=2, max_length=2)]  # 国家代码, 2位字符
-CurrencyCode = Annotated[str, Field(min_length=3, max_length=3)]  # 货币代码, 3位字符
+NonEmptyStr: TypeAlias = Annotated[str, Field(min_length=1)]  # 非空字符串
+CountryCode: TypeAlias = Annotated[str, Field(min_length=2, max_length=2)]  # 国家代码, 2位字符
+CurrencyCode: TypeAlias = Annotated[str, Field(min_length=3, max_length=3)]  # 货币代码, 3位字符
 
 
 def _int_or_none_to_zero(value: object) -> object:
@@ -57,7 +65,7 @@ ResponseMessage: TypeAlias = Annotated[str, BeforeValidator(_response_message)]
 ResponseTime: TypeAlias = Annotated[str, BeforeValidator(_response_time)]
 
 
-def _as_list(value: object) -> list | tuple:
+def _as_list(value: object) -> list[object] | tuple[object, ...]:
     """仅接受单个值或列表、元组，元素类型由各字段严格校验。"""
     if isinstance(value, (list, tuple)):
         return value

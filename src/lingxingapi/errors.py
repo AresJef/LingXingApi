@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from aiohttp import ClientPayloadError, ClientConnectionError
+
+from aiohttp import ClientConnectionError, ClientPayloadError
 from aiohttp_socks import ProxyConnectionError, ProxyTimeoutError
 
 __all__ = [
@@ -90,9 +91,9 @@ def _redact_diagnostic(obj: object, *, max_chars: int = 1000) -> object:
     return safe if len(rendered) <= max_chars else rendered[:max_chars]
 
 
-# Base errors -----------------------------------------------------------------------------------------------------------
+# 异常基类
 class BaseApiError(Exception):
-    """The base class for all API errors."""
+    """领星 SDK 自定义异常的基类。"""
 
     def __init__(
         self,
@@ -114,132 +115,132 @@ class BaseApiError(Exception):
         super().__init__(msg)
 
 
-# API Settings errors ---------------------------------------------------------------------------------------------------
+# 客户端配置
 class ApiSettingsError(BaseApiError):
-    """Raised when there is an error with the API settings."""
+    """客户端配置无效。"""
 
 
-# Request errors --------------------------------------------------------------------------------------------------------
+# 请求失败
 class RequestError(BaseApiError):
-    """Raised when a request to the API fails."""
+    """请求失败。"""
 
 
-# Internet Error
+# 网络连接
 class InternetConnectionError(RequestError):
-    """Raised when there is an internet connectivity issue."""
+    """连接、代理连接或响应载荷传输失败。"""
 
 
-# Timeout
+# 超时
 class ApiTimeoutError(RequestError, TimeoutError):
-    """Raise when the API request times out."""
+    """请求或代理连接超时。"""
 
 
-# Server
+# 服务端错误
 class ServerError(RequestError):
-    """Raised when the API server deos not return proper response."""
+    """服务端返回异常 HTTP 状态或平台报告服务错误。"""
 
 
 class InternalServerError(ServerError):
-    """Raised when the API server returns a 500 error."""
+    """HTTP 5xx 或平台响应表明服务内部错误。"""
 
 
-# Authrization
+# 访问授权
 class AuthorizationError(RequestError):
-    """Raised when the API server returns a 4xx error related to authorization."""
+    """平台拒绝授权访问。"""
 
 
 class UnauthorizedApiError(AuthorizationError):
-    """Raised when the API is not authorized for the app ID or secret."""
+    """应用未获接口授权，或授权已禁用或失效。"""
 
 
 class UnauthorizedRequestIpError(AuthorizationError):
-    """Raised when the IP address is not whitelisted for API access."""
+    """请求来源 IP 未加入白名单。"""
 
 
-# Token
+# 令牌
 class TokenError(RequestError):
-    """Raised when the access token has expired."""
+    """令牌过期或无效。"""
 
 
 class TokenExpiredError(TokenError):
-    """Raised when the access token has expired."""
+    """访问令牌或刷新令牌已过期。"""
 
 
 class AccessTokenExpiredError(TokenExpiredError):
-    """Raised when the access token has expired."""
+    """访问令牌已过期。"""
 
 
 class RefreshTokenExpiredError(TokenExpiredError):
-    """Raised when the refresh token has expired."""
+    """刷新令牌已过期。"""
 
 
 class InvalidTokenError(TokenError):
-    """Raised when the token is invalid or malformed."""
+    """访问令牌或刷新令牌无效。"""
 
 
 class InvalidAccessTokenError(InvalidTokenError):
-    """Raised when the access token is invalid."""
+    """访问令牌无效。"""
 
 
 class InvalidRefreshTokenError(InvalidTokenError):
-    """Raised when the refresh token is invalid."""
+    """刷新令牌无效。"""
 
 
-# App ID or Secret
+# 应用凭据
 class AppIdOrSecretError(RequestError):
-    """Raised when the app ID or secret is invalid or missing."""
+    """应用标识或密钥有误，或应用认证失败。"""
 
 
-# Signature errors
+# 请求签名
 class SignatureError(RequestError):
-    """Raised when the signature is invalid or missing."""
+    """请求签名校验失败。"""
 
 
 class SignatureExpiredError(SignatureError):
-    """Raised when the signature has expired."""
+    """请求签名已过期。"""
 
 
 class InvalidSignatureError(SignatureError):
-    """Raised when the signature is invalid."""
+    """请求签名不正确。"""
 
 
-# Parameter
+# 请求参数
 class ParametersError(RequestError):
-    """Raised when the request parameters are invalid or missing."""
+    """请求地址或参数有误。"""
 
 
 class InvalidApiUrlError(ParametersError):
-    """Raised when the API server returns an error response."""
+    """平台报告请求地址或参数不正确。"""
 
 
 class InvalidParametersError(ParametersError):
-    """Raised when a required parameter is missing."""
+    """请求参数缺失、不合法或响应中的成功标志为假值。"""
 
 
-# API Limit
+# 限流
 class ApiLimitError(RequestError):
-    """Raised when the API limit has been reached."""
+    """HTTP 429 或平台错误码表明请求被限流。"""
 
 
 class TooManyRequestsError(ApiLimitError):
-    """Raised when too many requests have been made to the API."""
+    """平台报告接口请求过于频繁。"""
 
 
-# Business operation
+# 业务处理
 class BusinessOperationError(RequestError):
-    """Raised when LingXing rejects a business operation with code 1000."""
+    """响应码命中当前路由声明的业务失败码。"""
 
 
-# Unknown
+# 未知错误
 class UnknownRequestError(RequestError):
-    """Raised when an unknown error occurs during the request."""
+    """请求失败且未匹配已知错误分类。"""
 
 
-# Response errors -------------------------------------------------------------------------------------------------------
+# 响应错误
 class ResponseError(BaseApiError):
-    """Raised when the data returned by the API is invalid or malformed."""
+    """响应解析或校验失败。"""
 
 
-# Response data
+# 响应数据
 class ResponseDataError(ResponseError):
-    """Raised when the response data is not in the expected format."""
+    """响应无法解析或数据结构不符合预期。"""

@@ -390,3 +390,17 @@ def test_flatten_is_non_mutating(key: str, inner: int, outer: int, total: int) -
     with pytest.raises(errors.ResponseDataError, match="original"):
         Page.model_validate(bad)
     assert bad == {"data": "original"}
+
+
+def test_sign_uses_string_conversion_without_custom_formatting() -> None:
+    class Value:
+        def __str__(self) -> str:
+            return "canonical"
+
+        def __format__(self, spec: str) -> str:
+            raise AssertionError("签名不应调用 __format__")
+
+    cipher = AES.new(b"0" * 16, AES.MODE_ECB)
+    assert utils.generate_sign({"value": Value()}, cipher) == utils.generate_sign(
+        {"value": "canonical"}, cipher
+    )

@@ -29,7 +29,7 @@ from multidict import CIMultiDict
 from lingxingapi import API, RetryConfig, RetryRule, errors, utils
 from lingxingapi.ads import route as ads_route
 from lingxingapi.base import route
-from lingxingapi.base.api import BaseAPI
+from lingxingapi.base.api import BaseAPI, _parse_token
 from lingxingapi.basic import route as basic_route
 from lingxingapi.product import route as product_route
 
@@ -950,8 +950,6 @@ def assert_detached(error: BaseException) -> None:
 def test_token_diagnostics(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture,
                            entry: str, response: object) -> None:
 
-    from lingxingapi.base.api import _parse_token
-
     def reply(send: dict[str, object]) -> object:
         if send["url"] == BUSINESS_URL:
             return {"code": 2001003}
@@ -1221,3 +1219,161 @@ def test_close_before_network_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
         assert len(sends) == 1
 
     asyncio.run(run())
+
+
+_FIXED_ERRORS = [
+    (2001003, errors.AccessTokenExpiredError, "access token 过期, 请重新获取"),
+    (2001008, errors.RefreshTokenExpiredError, "refresh token过期, 请重新获取"),
+    (2001007, errors.SignatureExpiredError, "签名过期, 请重新发起请求"),
+    (3001008, errors.TooManyRequestsError, "接口请求太频繁触发限流"),
+    (103, errors.ApiLimitError, "请求速率过高导致被限流拦截"),
+    (400, errors.InvalidApiUrlError, "请求 url 或 params 不正确"),
+    (405, errors.InvalidApiUrlError, "请求 url 或 params 不正确"),
+    (100, errors.InternalServerError, "领星 API 服务器发生内部错误"),
+    (500, errors.InternalServerError, "领星 API 服务器发生内部错误"),
+    (2001001, errors.AppIdOrSecretError, "appId 不存在, 请检查值有效性"),
+    (1001, errors.AppIdOrSecretError, "appSecret 中可能有特殊字符"),
+    (2001002, errors.AppIdOrSecretError, "appSecret 不正确, 请检查值有效性"),
+    (
+        2001013,
+        errors.AppIdOrSecretError,
+        "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。",
+    ),
+    (2001004, errors.UnauthorizedApiError, "请求的 api 被未授权, 请联系领星确认"),
+    (401, errors.UnauthorizedApiError, "api 授权被禁用, 请检查授权状态"),
+    (403, errors.UnauthorizedApiError, "api 授权失效, 请检查授权状态"),
+    (2001005, errors.InvalidAccessTokenError, "access token 不正确, 请检查有效性"),
+    (2001009, errors.InvalidRefreshTokenError, "refresh token 不正确, 请检查有效性"),
+    (2001006, errors.InvalidSignatureError, "接口签名不正确, 请检查生成签名的正确性"),
+    (102, errors.InvalidParametersError, "参数不合法"),
+    (
+        3001001,
+        errors.InvalidParametersError,
+        "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
+    ),
+    (
+        3001022,
+        errors.InvalidParametersError,
+        "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
+    ),
+    (
+        3001025,
+        errors.InvalidParametersError,
+        "Authorization 必须为单个有效的 Bearer 凭据",
+    ),
+    (3001002, errors.UnauthorizedRequestIpError, "发起请求的 ip 未加入领星 api 白名单"),
+    (104, errors.InternalServerError, "领星 API 服务器发生内部错误: 非法请求"),
+    (3001004, errors.InternalServerError, "领星 API 服务器发生内部错误: app 不存在"),
+]
+
+
+@pytest.mark.parametrize("number,error_type,message", _FIXED_ERRORS)
+@pytest.mark.parametrize("as_string", [False, True])
+def test_fixed_response_errors(
+    number: int, error_type: type[errors.BaseApiError], message: str, as_string: bool
+) -> None:
+    code = str(number) if as_string else number
+    url = route.Route("/synthetic/conflict", business_error_codes=[number])
+    payload = {"code": code, "message": "请求listing服务失败 synthetic"}
+    raw = dumps(payload).encode()
+    with pytest.raises(error_type) as business:
+        parse_response_data(url, raw)
+    assert type(business.value) is error_type
+    assert str(business.value) == (
+        f"{message}\n请求路径: {url}\n数据信息: {payload!r}\n错误代码: {code!r}"
+    )
+
+    with pytest.raises(error_type) as token:
+        _parse_token(route.AUTH_GET_TOKEN, raw)
+    assert type(token.value) is error_type
+    assert str(token.value) == (
+        f"token extract HTTP 200\n请求路径: {route.AUTH_GET_TOKEN}\n错误代码: {number}"
+    )
+
+
+@pytest.mark.parametrize(
+    "payload,error_type",
+    [
+        (
+            {"code": 1, "success": True, "msg": "服务内部错误"},
+            errors.InternalServerError,
+        ),
+        ({"code": 1, "success": 1}, errors.UnknownRequestError),
+        (
+            {"code": 1000, "message": "请求listing服务失败: x"},
+            errors.InternalServerError,
+        ),
+        ({"code": 1000}, errors.BusinessOperationError),
+        ({"code": "0", "success": True}, errors.UnknownRequestError),
+        ({"code": "1", "success": True}, errors.UnknownRequestError),
+        ({"code": 200, "success": True}, errors.UnknownRequestError),
+    ],
+)
+def test_response_policy_priority(
+    payload: dict[str, object], error_type: type[errors.BaseApiError]
+) -> None:
+    url = route.Route(
+        "/synthetic/policy", allow_code1=True, business_error_codes=[1000]
+    )
+    with pytest.raises(error_type) as caught:
+        parse_response_data(url, dumps(payload).encode())
+    assert type(caught.value) is error_type
+
+
+@pytest.mark.parametrize("code", [0, "200"])
+@pytest.mark.parametrize(
+    "success", [{}, *[{"success": v} for v in (False, None, 0, 0.0, "", [], {})]]
+)
+def test_success_flag_and_token_state(
+    monkeypatch: pytest.MonkeyPatch, code: int | str, success: dict[str, object]
+) -> None:
+    data = {
+        "access_token": NEXT_TOKEN,
+        "refresh_token": "synthetic-new",
+        "expires_in": 10,
+    }
+    payload = {"code": code, "data": data, **success}
+    raw = dumps(payload).encode()
+    api = make_api()
+    monkeypatch.setattr(api._transport, "_send", AsyncMock(return_value=raw))
+    state = api._state
+    state.token_version = 7
+    before = vars(state).copy()
+    if "success" not in payload:
+        assert parse_response_data(BUSINESS_URL, raw) == payload
+        assert asyncio.run(api._transport._AccessToken()) == TokenResponse(**data)
+        assert state.token_version == 8
+        return
+
+    with pytest.raises(errors.InvalidParametersError, match="^参数不合法"):
+        parse_response_data(BUSINESS_URL, raw)
+    with pytest.raises(errors.InvalidParametersError) as caught:
+        asyncio.run(api._transport._AccessToken())
+    assert str(caught.value) == (
+        f"token extract HTTP 200\n请求路径: {route.AUTH_GET_TOKEN}\n错误代码: {int(code)}"
+    )
+    assert api._state is api.basic._state is state
+    assert vars(state) == before
+
+
+def test_module_registry_matches_client() -> None:
+    from importlib import import_module
+    from types import MappingProxyType
+
+    from lingxingapi.api import API_MODULES
+
+    assert isinstance(API_MODULES, MappingProxyType)
+    assert len(API_MODULES) == 10
+    assert set(API_MODULES) == {
+        name
+        for name, prop in vars(API).items()
+        if isinstance(prop, property) and not name.startswith("_")
+    }
+    client = make_api()
+    for name, cls in API_MODULES.items():
+        module = import_module(f"lingxingapi.{name}.api")
+        assert cls is getattr(module, cls.__name__)
+        section = getattr(client, name)
+        assert type(section) is cls
+        assert section is getattr(client, name)
+        assert section._transport is client._transport

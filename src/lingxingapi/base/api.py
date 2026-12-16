@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
 from copy import deepcopy
-from pydantic import BaseModel, ConfigDict, SecretStr, Field, ValidationError
+from dataclasses import dataclass, field
 from typing import Literal, TypeAlias, TypeVar
-from orjson import loads as _orjson_loads
-from Crypto.Cipher._mode_ecb import EcbMode
+
+from aiohttp import ClientSession, ClientTimeout, FormData, TCPConnector
 from aiohttp_socks import ProxyConnector
-from aiohttp import TCPConnector, ClientTimeout, ClientSession, FormData
+from Crypto.Cipher._mode_ecb import EcbMode
 from multidict import CIMultiDict
-from lingxingapi import utils, errors
+from orjson import loads as _orjson_loads
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
+
+from lingxingapi import errors, utils
 from lingxingapi.base import route, schema
 from lingxingapi.base.route import Route
 
@@ -71,6 +73,48 @@ class _Credentials:
     app_secret: SecretStr = field(repr=False)
 
 
+_ERROR_CODE_MAP: dict[int, tuple[type[errors.BaseApiError], str]] = {
+    100: (errors.InternalServerError, "领星 API 服务器发生内部错误"),
+    102: (errors.InvalidParametersError, "参数不合法"),
+    103: (errors.ApiLimitError, "请求速率过高导致被限流拦截"),
+    104: (errors.InternalServerError, "领星 API 服务器发生内部错误: 非法请求"),
+    400: (errors.InvalidApiUrlError, "请求 url 或 params 不正确"),
+    401: (errors.UnauthorizedApiError, "api 授权被禁用, 请检查授权状态"),
+    403: (errors.UnauthorizedApiError, "api 授权失效, 请检查授权状态"),
+    405: (errors.InvalidApiUrlError, "请求 url 或 params 不正确"),
+    500: (errors.InternalServerError, "领星 API 服务器发生内部错误"),
+    1001: (errors.AppIdOrSecretError, "appSecret 中可能有特殊字符"),
+    2001001: (errors.AppIdOrSecretError, "appId 不存在, 请检查值有效性"),
+    2001002: (errors.AppIdOrSecretError, "appSecret 不正确, 请检查值有效性"),
+    2001003: (errors.AccessTokenExpiredError, "access token 过期, 请重新获取"),
+    2001004: (errors.UnauthorizedApiError, "请求的 api 被未授权, 请联系领星确认"),
+    2001005: (errors.InvalidAccessTokenError, "access token 不正确, 请检查有效性"),
+    2001006: (errors.InvalidSignatureError, "接口签名不正确, 请检查生成签名的正确性"),
+    2001007: (errors.SignatureExpiredError, "签名过期, 请重新发起请求"),
+    2001008: (errors.RefreshTokenExpiredError, "refresh token过期, 请重新获取"),
+    2001009: (errors.InvalidRefreshTokenError, "refresh token 不正确, 请检查有效性"),
+    2001013: (
+        errors.AppIdOrSecretError,
+        "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。",
+    ),
+    3001001: (
+        errors.InvalidParametersError,
+        "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
+    ),
+    3001002: (errors.UnauthorizedRequestIpError, "发起请求的 ip 未加入领星 api 白名单"),
+    3001004: (errors.InternalServerError, "领星 API 服务器发生内部错误: app 不存在"),
+    3001008: (errors.TooManyRequestsError, "接口请求太频繁触发限流"),
+    3001022: (
+        errors.InvalidParametersError,
+        "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
+    ),
+    3001025: (
+        errors.InvalidParametersError,
+        "Authorization 必须为单个有效的 Bearer 凭据",
+    ),
+}
+
+
 def parse_response_data(
     url: str,
     res_data: bytes,
@@ -78,10 +122,14 @@ def parse_response_data(
 ) -> _JSONValue:
     """解析并验证响应，按需提取 `data` 字段。
 
-    :param url `<'str'>`: 对应业务请求路径, 用于构建错误信息
-    :param res_data `<'bytes'>`: 原始响应数据
-    :param extract_data `<'bool'>`: 是否提取响应数据中的 `data` 字段
-    :returns `<'dict/list'>`: 返回解析并验证后的响应数据中的 `data` 字段
+    Args:
+        url: 请求路径，路由对象还提供响应分类策略。
+        res_data: 原始 JSON 响应字节。
+        extract_data: 是否仅返回 `data` 字段。
+
+    Returns:
+        默认返回完整响应封套。指定 `extract_data=True` 时返回 `data`，
+        其值可以是任意 JSON 值。
     """
     # 解析响应数据
     try:
@@ -127,77 +175,9 @@ def _response_error(
         return errors.UnknownRequestError, "未知的 api 错误"
 
     if code not in (0, "200"):
-        # 常见错误码
-        if errno == 2001003:
-            return errors.AccessTokenExpiredError, "access token 过期, 请重新获取"
-        if errno == 2001008:
-            return errors.RefreshTokenExpiredError, "refresh token过期, 请重新获取"
-        if errno == 2001007:
-            return errors.SignatureExpiredError, "签名过期, 请重新发起请求"
-        if errno == 3001008:
-            return errors.TooManyRequestsError, "接口请求太频繁触发限流"
-        if errno == 103:
-            return errors.ApiLimitError, "请求速率过高导致被限流拦截"
-
-        # 其他错误码
-        if errno in (400, 405):
-            return errors.InvalidApiUrlError, "请求 url 或 params 不正确"
-        if errno in (100, 500):
-            return errors.InternalServerError, "领星 API 服务器发生内部错误"
-        if errno == 2001001:
-            return errors.AppIdOrSecretError, "appId 不存在, 请检查值有效性"
-        if errno == 1001:
-            return errors.AppIdOrSecretError, "appSecret 中可能有特殊字符"
-        if errno == 2001002:
-            return errors.AppIdOrSecretError, "appSecret 不正确, 请检查值有效性"
-        if errno == 2001013:
-            return (
-                errors.AppIdOrSecretError,
-                "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。",
-            )
-        if errno == 2001004:
-            return errors.UnauthorizedApiError, "请求的 api 被未授权, 请联系领星确认"
-        if errno == 401:
-            return errors.UnauthorizedApiError, "api 授权被禁用, 请检查授权状态"
-        if errno == 403:
-            return errors.UnauthorizedApiError, "api 授权失效, 请检查授权状态"
-        if errno == 2001005:
-            return errors.InvalidAccessTokenError, "access token 不正确, 请检查有效性"
-        if errno == 2001009:
-            return errors.InvalidRefreshTokenError, "refresh token 不正确, 请检查有效性"
-        if errno == 2001006:
-            return (
-                errors.InvalidSignatureError,
-                "接口签名不正确, 请检查生成签名的正确性",
-            )
-        if errno == 102:
-            return errors.InvalidParametersError, "参数不合法"
-        if errno == 3001001:
-            return (
-                errors.InvalidParametersError,
-                "必传鉴权参数缺失；URL Query 需包含 app_key、timestamp、sign，请求头需为 Authorization: Bearer <access_token>",
-            )
-        if errno == 3001022:
-            return (
-                errors.InvalidParametersError,
-                "鉴权请求头与 Query token 不一致，请仅通过 Authorization: Bearer 传递 token",
-            )
-        if errno == 3001025:
-            return (
-                errors.InvalidParametersError,
-                "Authorization 必须为单个有效的 Bearer 凭据",
-            )
-        if errno == 3001002:
-            return (
-                errors.UnauthorizedRequestIpError,
-                "发起请求的 ip 未加入领星 api 白名单",
-            )
-        # 非法请求?
-        if errno == 104:
-            return errors.InternalServerError, "领星 API 服务器发生内部错误: 非法请求"
-        # app not exist?
-        if errno == 3001004:
-            return errors.InternalServerError, "领星 API 服务器发生内部错误: app 不存在"
+        failure = _ERROR_CODE_MAP.get(errno)
+        if failure is not None:
+            return failure
         # listing 服务相关错误码
         if isinstance(msg := data.get("message"), str) and msg.startswith(
             "请求listing服务失败"
@@ -221,12 +201,18 @@ def _response_error(
 def _extract_data(
     res_data: dict[str, _JSONValue], url: str, code: object = None
 ) -> _JSONValue:
-    """(internal) 提取响应数据中的 `data` 字段
+    """从响应封套提取 `data` 字段。
 
-    :param res_data `<'dict'>`: 原始响应数据
-    :param url `<'str'>`: 对应业务请求路径, 用于构建错误信息
-    :param code `<'int'>`: 可选的状态码, 用于构建错误信息
-    :returns `<'dict'>`: 返回解析并验证后的响应数据中的 `data` 字段
+    Args:
+        res_data: 已解析的响应封套。
+        url: 用于错误诊断的请求路径。
+        code: 用于错误诊断的原始响应码。
+
+    Returns:
+        `data` 字段的值，可以是任意 JSON 值。
+
+    Raises:
+        errors.ResponseDataError: 响应缺少 `data` 字段。
     """
     try:
         return res_data["data"]
@@ -398,11 +384,11 @@ class _Transport:
         """向异常对象添加请求上下文信息。"""
 
         if include_params_in_notes and params is not None:
-            err.add_note("请求参数: %r" % (errors._redact_diagnostic(params),))
+            err.add_note(f"请求参数: {errors._redact_diagnostic(params)!r}")
         if body is not None:
-            err.add_note("请求实体: %r" % (errors._redact_diagnostic(body),))
+            err.add_note(f"请求实体: {errors._redact_diagnostic(body)!r}")
         if retry_count > 0:
-            err.add_note("重试次数: %d" % retry_count)
+            err.add_note(f"重试次数: {retry_count:d}")
         return err
 
     async def _request_with_sign(

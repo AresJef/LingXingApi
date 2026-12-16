@@ -1,15 +1,17 @@
 from __future__ import annotations
 
-from Crypto.Util.Padding import pad
 import datetime
-from time import time as _unix_time
-from hashlib import md5 as _hashlib_md5
 from base64 import b64encode as _b64encode
+from hashlib import md5 as _hashlib_md5
+from time import time as _unix_time
 from urllib.parse import quote_plus as _urllib_quote
-from rstimes import Pydt
+
 from Crypto.Cipher import AES
 from Crypto.Cipher._mode_ecb import EcbMode
-from orjson import dumps as _orjson_dumps, OPT_SORT_KEYS
+from Crypto.Util.Padding import pad
+from orjson import OPT_SORT_KEYS
+from orjson import dumps as _orjson_dumps
+from rstimes import Pydt
 
 # Constants ------------------------------------------------------------------------------------------------------------
 __all__ = ["md5_encrypt", "generate_sign", "now_ts", "DEFAULT_DATE", "parse_datetime"]
@@ -68,7 +70,7 @@ def generate_sign(params: dict[str, object], app_cipher: EcbMode) -> str:
             continue
         if isinstance(val, (dict, list, tuple)):
             val = _orjson_dumps(val, option=OPT_SORT_KEYS).decode("utf-8")
-        items.append("%s=%s" % (key, val))
+        items.append(f"{key!s}={val!s}")
     canonical: str = "&".join(items)
 
     # 4: 使用 hashlib.md5 计算字符串的 MD5 值, 并转换为大写十六进制字符串
@@ -112,10 +114,10 @@ def parse_datetime(dt: object, param_name: str = "date") -> Pydt:
     if isinstance(dt, bool):
         raise ValueError(f"{param_name} 不接受布尔值")
     if dt is None:
-        raise ValueError("%s 参数不能为 None." % param_name)
+        raise ValueError(f"{param_name!s} 参数不能为 None.")
     try:
         return Pydt.parse(dt, default=DEFAULT_DATE)
     except Exception as err:
         raise ValueError(
-            "%s 参数值 %r 无法被解析为日期对象." % (param_name, dt)
+            f"{param_name!s} 参数值 {dt!r} 无法被解析为日期对象."
         ) from err

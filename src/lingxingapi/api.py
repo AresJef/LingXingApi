@@ -2,31 +2,53 @@ from __future__ import annotations
 
 import math
 import sys
-from types import TracebackType
+from collections.abc import Mapping
+from types import MappingProxyType, TracebackType
 from typing import Self
-from pydantic import SecretStr
-from Crypto.Cipher import AES
+
 from aiohttp import ClientTimeout
 from aiohttp_socks import ProxyConnector
+from Crypto.Cipher import AES
+from pydantic import SecretStr
+
 from lingxingapi import errors
+from lingxingapi.ads.api import AdsAPI
 from lingxingapi.base import schema
-from lingxingapi.base.api import RetryConfig, _ClientState, _Credentials, _Transport
+from lingxingapi.base.api import (
+    BaseAPI,
+    RetryConfig,
+    _ClientState,
+    _Credentials,
+    _Transport,
+)
 from lingxingapi.basic.api import BasicAPI
-from lingxingapi.sales.api import SalesAPI
 from lingxingapi.fba.api import FbaAPI
+from lingxingapi.finance.api import FinanceAPI
 from lingxingapi.product.api import ProductAPI
 from lingxingapi.purchase.api import PurchaseAPI
-from lingxingapi.warehouse.api import WarehouseAPI
-from lingxingapi.ads.api import AdsAPI
-from lingxingapi.finance.api import FinanceAPI
-from lingxingapi.tools.api import ToolsAPI
+from lingxingapi.sales.api import SalesAPI
 from lingxingapi.source.api import SourceAPI
+from lingxingapi.tools.api import ToolsAPI
+from lingxingapi.warehouse.api import WarehouseAPI
+
+API_MODULES: Mapping[str, type[BaseAPI]] = MappingProxyType(
+    {
+        "basic": BasicAPI,
+        "sales": SalesAPI,
+        "fba": FbaAPI,
+        "product": ProductAPI,
+        "purchase": PurchaseAPI,
+        "warehouse": WarehouseAPI,
+        "ads": AdsAPI,
+        "finance": FinanceAPI,
+        "tools": ToolsAPI,
+        "source": SourceAPI,
+    }
+)
 
 
 class API:
-    """领星客户端，提供 basic、sales、fba、product、purchase、warehouse、
-    ads、finance、tools 和 source 十个业务板块。关闭后不可复用。
-    """
+    """领星客户端，统一管理各业务板块的连接和令牌。关闭后不可复用。"""
 
     def __init__(
         self,
