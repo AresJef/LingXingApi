@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -2125,6 +2126,57 @@ def incomplete_report(mode: str) -> dict[str, object]:
         "documentation_only_files_compared": [],
         "validator_cls_sources_checked": [],
     }
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_gate_runpy_paths(tmp_path: Path, linked: bool) -> None:
+    probe = 'import runpy; runpy.run_path("scripts/check_project_rules.py", run_name="__main__")'
+    if linked:
+        link = tmp_path / "repo"
+        link.symlink_to(ROOT, target_is_directory=True)
+        # Preload the SDK from its physical path before loading the gate via the link.
+        probe = (
+            "import runpy, lingxingapi; "
+            f"runpy.run_path({str(link / 'scripts/check_project_rules.py')!r}, run_name='__main__')"
+        )
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", probe],
+        cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[-1] == "PASS"
+
+
+def test_gate_import_does_not_resolve_paths(monkeypatch: pytest.MonkeyPatch) -> None:
+    forbidden = Mock(side_effect=AssertionError("resolved path during import"))
+    monkeypatch.setattr(Path, "resolve", forbidden)
+    assert spec is not None and spec.loader is not None
+    spec.loader.exec_module(importlib.util.module_from_spec(spec))
+    forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize("annotation, issue", [
+    ("MissingClass", "SDK_IMPORT: NameError"),
+    ("schema.BasicAPI", "SDK_IMPORT: AttributeError"),
+    ("BasicAPI[int]", "SDK_IMPORT: TypeError"),
+    ("SalesAPI", "MODULE_SCOPE: API.basic class mismatch"),
+])
+def test_property_annotation_cli_json(tmp_path: Path, annotation: str, issue: str) -> None:
+    root = baseline_repo(tmp_path)
+    api = root / "src/lingxingapi/api.py"
+    signature = "def basic(self) -> BasicAPI:"
+    assert api.read_text().count(signature) == 1
+    api.write_text(api.read_text().replace(signature, f"def basic(self) -> {annotation}:"))
+    result = subprocess.run(
+        [sys.executable, "-B", "-W", "ignore:DSA is deprecated:Warning:asyncssh.crypto.misc",
+         "-W", "ignore:DSA is deprecated:Warning:asyncssh.crypto.dsa",
+         "scripts/check_project_rules.py", "--json"],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1
+    assert result.stderr == ""
+    assert json.loads(result.stdout) == {**incomplete_report("none"), "issues": [issue]}
 
 
 def test_top_level_deletion_keeps_complete_json(tmp_path: Path) -> None:

@@ -466,11 +466,14 @@ def scan_project(
         for name, class_name in modules.items():
             section = importlib.import_module(f"lingxingapi.{name}.api")
             cls = API_MODULES[name]
-            if (
-                not isinstance(cls, type)
-                or getattr(section, class_name, None) is not cls
-                or get_type_hints(properties[name].fget).get("return") is not cls
-            ):
+            valid_class = isinstance(cls, type) and getattr(section, class_name, None) is cls
+            if valid_class:
+                try:
+                    valid_class = get_type_hints(properties[name].fget).get("return") is cls
+                except (NameError, AttributeError, TypeError) as error:
+                    issues.append(f"SDK_IMPORT: {type(error).__name__}")
+                    return incomplete()
+            if not valid_class:
                 issues.append(f"MODULE_SCOPE: API.{name} class mismatch")
                 return incomplete()
 
@@ -502,10 +505,10 @@ def scan_project(
             f"{path.relative_to(root)}:{issue}"
             for issue in sdk_source_issues(path.read_text())
         )
+    resolved_root = ROOT.resolve()
     for model in models:
-        by_file[root / Path(inspect.getfile(model)).relative_to(ROOT)].add(
-            model.__name__
-        )
+        source = Path(inspect.getfile(model)).resolve().relative_to(resolved_root)
+        by_file[root / source].add(model.__name__)
     for path, names in sorted(by_file.items()):
         issues.extend(
             f"{path.relative_to(root)}:{issue}"
@@ -519,7 +522,7 @@ def scan_project(
         module = method.__module__.split(".")[-2]
         endpoint = module + "." + method.__name__
         endpoints.add(endpoint)
-        source = Path(inspect.getfile(method)).relative_to(ROOT)
+        source = Path(inspect.getfile(method)).resolve().relative_to(resolved_root)
         signature = inspect.signature(method)
         parameters = tuple(name for name in signature.parameters if name != "self")
         return_model = get_type_hints(method)["return"]
