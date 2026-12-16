@@ -386,6 +386,18 @@ def test_flatten_is_non_mutating(key: str, inner: int, outer: int, total: int) -
     page = Page.model_validate(raw)
     assert page.total_count == total and page.response_count == 2
     assert raw == before
+    for inner_data, masked in (
+        (None, None),
+        ([{"token": "synthetic"}], [{"token": "***"}]),
+        ({"total": "bad", "token": "synthetic"}, {"total": "bad", "token": "***"}),
+    ):
+        invalid = {"data": inner_data, "total": outer}
+        before = deepcopy(invalid)
+        with pytest.raises(errors.ResponseDataError) as caught:
+            Page.model_validate(invalid)
+        assert caught.value.__context__ is caught.value.__cause__ is None
+        assert caught.value.data == {"data": masked, "total": outer}
+        assert invalid == before
     bad = {"data": "original"}
     with pytest.raises(errors.ResponseDataError, match="original"):
         Page.model_validate(bad)

@@ -916,6 +916,7 @@ def test_route_policies() -> None:
 @pytest.mark.parametrize("failure", [103, 3001008, 429, 503, 500, TimeoutError, ClientConnectionError])
 def test_writes_send_once(monkeypatch: pytest.MonkeyPatch, url: str, failure: int | type[Exception]) -> None:
     def reply(send: dict[str, object]) -> int | dict[str, int] | Exception:
+        assert len(sends) == 1, "写请求发生重发"
         if failure in (429, 503):
             return failure
         return {"code": failure} if isinstance(failure, int) else failure()
@@ -924,6 +925,9 @@ def test_writes_send_once(monkeypatch: pytest.MonkeyPatch, url: str, failure: in
 
     async def run() -> None:
         async with make_api(RetryConfig.persistent()) as api:
+            monkeypatch.setattr(
+                api._transport, "_backoff", AsyncMock(side_effect=AssertionError("写请求进入退避"))
+            )
             with pytest.raises(errors.RequestError):
                 await api.sales._request_with_sign("POST", url)
 
@@ -1026,15 +1030,6 @@ def test_token_diagnostics(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCa
     rendered += repr(getattr(error, "__notes__", [])) + caplog.text
     assert "synthetic-sensitive-sentinel" not in rendered
     assert NEXT_TOKEN not in rendered
-
-
-@pytest.mark.parametrize("key", ["access_token", "refresh_token", "sign"])
-@pytest.mark.parametrize("location", ["params", "body"])
-def test_reserved_fields_never_send(monkeypatch: pytest.MonkeyPatch, location: str, key: str) -> None:
-    sends = capture_transport(monkeypatch, lambda _: SUCCESS)
-    with pytest.raises(errors.InvalidParametersError):
-        asyncio.run(send_business(make_api(), **{location: {key: "hidden"}}))
-    assert not sends
 
 
 def test_client_contract_and_static_validation(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1645,6 +1640,23 @@ class DisguisedKey(str):
         return "visible"
 
 
+class ReservedKey(str, Enum):
+    ACCESS = "access_token"
+    REFRESH = "refresh_token"
+    SIGN = "sign"
+
+
+@pytest.mark.parametrize(
+    "key", [key for field in ReservedKey for key in (field.value, field, DisguisedKey(field.value))]
+)
+@pytest.mark.parametrize("location", ["params", "body"])
+def test_reserved_fields_never_send(monkeypatch: pytest.MonkeyPatch, location: str, key: str) -> None:
+    sends = capture_transport(monkeypatch, lambda _: SUCCESS)
+    with pytest.raises(errors.InvalidParametersError):
+        asyncio.run(send_business(make_api(), **{location: {key: "hidden"}}))
+    assert not sends
+
+
 class EventSequence(Sequence):
     def __len__(self):
         return 1
@@ -2054,3 +2066,104 @@ def test_positive_backoff_expires_normally(monkeypatch: pytest.MonkeyPatch) -> N
     api = make_api(RetryConfig(timeout=RetryRule(max_retries=1, wait_seconds=0.001)))
     assert asyncio.run(send_business(api)) == SUCCESS
     assert len(sends) == 2
+
+
+@pytest.mark.parametrize("url", [product_route.EDIT_PRODUCT, str(BUSINESS_URL)])
+@pytest.mark.parametrize(
+    "failure,expected",
+    [
+        (408, errors.ApiTimeoutError),
+        (404, errors.ServerError),
+        (b"invalid", errors.ResponseDataError),
+        ({"code": -1}, errors.UnknownRequestError),
+    ],
+)
+def test_write_fallback_sends_once(
+    monkeypatch: pytest.MonkeyPatch, url: str, failure: object, expected: type[errors.BaseApiError]
+) -> None:
+    sends = capture_transport(monkeypatch, lambda _: failure)
+
+    async def run() -> None:
+        async with make_api(RetryConfig(fallback=RULE)) as api:
+            await api.product._request_with_sign("POST", url)
+
+    with pytest.raises(expected) as caught:
+        asyncio.run(run())
+    assert type(caught.value) is expected
+    assert len(sends) == 1
+
+
+def test_extract_data_missing_distinct_from_falsey_values() -> None:
+    with pytest.raises(errors.ResponseDataError) as caught:
+        parse_response_data(BUSINESS_URL, b'{"code":0}', extract_data=True)
+    assert caught.value.__context__ is caught.value.__cause__ is None
+    for value in (None, 0, []):
+        raw = dumps({"code": 0, "data": value}).encode()
+        result = parse_response_data(BUSINESS_URL, raw, extract_data=True)
+        assert type(result) is type(value) and result == value
+
+
+def test_public_flatten_success(monkeypatch: pytest.MonkeyPatch) -> None:
+    payload = {"code": 0, "data": {"list": [], "total": 4}, "total": 1}
+    sends = capture_transport(monkeypatch, lambda _: payload)
+
+    async def run() -> None:
+        async with make_api(RetryConfig(response_error=RULE)) as api:
+            page = await api.product.ProductGlobalTags()
+            assert page.data == [] and page.total_count == 4
+
+    asyncio.run(run())
+    assert len(sends) == 1
+
+
+@pytest.mark.parametrize("inner", [None, [{"token": "synthetic"}], {"total": "bad", "token": "synthetic"}])
+def test_public_flatten_failure_never_retries(monkeypatch: pytest.MonkeyPatch, inner: object) -> None:
+    payload = {"code": 0, "data": inner, "total": 1}
+    sends = capture_transport(monkeypatch, lambda _: payload)
+
+    async def run() -> None:
+        async with make_api(RetryConfig(response_error=RULE)) as api:
+            await api.product.ProductGlobalTags()
+
+    with pytest.raises(errors.ResponseDataError) as caught:
+        asyncio.run(run())
+    assert len(sends) == 1
+    assert caught.value.__context__ is caught.value.__cause__ is None
+    assert "synthetic" not in repr(caught.value.data)
+    if inner is not None:
+        assert "***" in repr(caught.value.data)
+
+
+@pytest.mark.parametrize("token", [False, True])
+@pytest.mark.parametrize("already_sent", [0, 1])
+def test_cancel_in_flight(
+    monkeypatch: pytest.MonkeyPatch, token: bool, already_sent: int
+) -> None:
+    api = make_api(RetryConfig(timeout=RULE))
+    sending = asyncio.Event()
+
+    async def reply(send: dict[str, object]) -> int:
+        if len(sends) <= already_sent:
+            return 408
+        sending.set()
+        await asyncio.Event().wait()
+        raise AssertionError("在途请求应被取消")
+
+    sends = capture_transport(monkeypatch, reply)
+
+    async def run() -> None:
+        async with api:
+            task = asyncio.create_task(api.AccessToken() if token else api.basic.Marketplaces())
+            await asyncio.wait_for(sending.wait(), timeout=1)
+            assert api._state.token_lock.locked() is token
+            task.cancel("external")
+            with pytest.raises(asyncio.CancelledError) as caught:
+                await task
+            assert caught.value.args == ("external",)
+            assert getattr(caught.value, "__notes__", []) == (
+                ["重试次数: 1"] if already_sent else []
+            )
+            assert not api._state.token_lock.locked()
+
+    asyncio.run(run())
+    assert len(sends) == already_sent + 1

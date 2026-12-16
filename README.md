@@ -113,7 +113,7 @@ if first_page.next_token:
 ## v3.0.0 迁移说明
 
 1. 将导入路径 `lingxingapi.warehourse` 改为 `lingxingapi.warehouse`，通过 `client.warehouse` 访问仓库板块。
-2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。 代理协议或认证被拒时捕获新增的 `ApiProxyError`。`errors.py` 不再重导出第三方异常。如需使用，请从 `aiohttp` 导入 `ClientPayloadError`、`ClientConnectionError`，从 `aiohttp_socks` 导入 `ProxyConnectionError`、`ProxyTimeoutError`。
+2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。代理协议或认证被拒时捕获新增的 `ApiProxyError`。`errors.py` 不再重导出第三方异常。如需使用，请从 `aiohttp` 导入 `ClientPayloadError`、`ClientConnectionError`，从 `aiohttp_socks` 导入 `ProxyConnectionError`、`ProxyTimeoutError`。
 
    构造 `BaseApiError` 时，`message` 之后的 `url`、`err_code`、`data` 只能按关键字传入。四个同名属性均只读，每次读取 `data` 都会得到脱敏快照的深拷贝。
 

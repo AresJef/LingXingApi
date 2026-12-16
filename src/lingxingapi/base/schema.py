@@ -171,7 +171,9 @@ class FlattenDataMixin(BaseModel):
                 )
             return result
         except (AttributeError, TypeError, ValueError):
-            raise errors.ResponseDataError(cls.__name__, data=data) from None
+            # 退出异常处理后再抛出，避免上下文持有原始响应。
+            pass
+        raise errors.ResponseDataError(cls.__name__, data=data)
 
 
 class FlattenDataRecords(FlattenDataMixin):

@@ -533,12 +533,11 @@ def _extract_data(
     Raises:
         errors.ResponseDataError: 响应缺少 `data` 字段。
     """
-    try:
+    if "data" in res_data:
         return res_data["data"]
-    except KeyError:
-        raise errors.ResponseDataError(
-            "响应数据错误, 缺少 data 字段", url=url, data=res_data, err_code=code
-        ) from None
+    raise errors.ResponseDataError(
+        "响应数据错误, 缺少 data 字段", url=url, data=res_data, err_code=code
+    )
 
 
 def _decode_token(url: str, raw: bytes) -> _JSONValue:
@@ -577,6 +576,11 @@ def _parse_token(url: str, raw: bytes) -> schema.Token:
     except ValidationError as exc:
         locations = [item["loc"] for item in exc.errors(include_input=False)]
     raise errors.ResponseDataError("token validate HTTP 200", url=url, data=locations, err_code=number)
+
+
+def _add_retry_note(exc: BaseException, sent_retries: int) -> None:
+    if sent_retries > 0:
+        exc.add_note(f"重试次数: {sent_retries:d}")
 
 
 class _Transport:
@@ -731,8 +735,7 @@ class _Transport:
         try:
             await self._sleep_or_closed(wait)
         except (RuntimeError, asyncio.CancelledError) as exc:
-            if sent_retries:
-                exc.add_note(f"重试次数: {sent_retries:d}")
+            _add_retry_note(exc, sent_retries)
             raise
 
     async def _request_token(self, url: str, key: str, value: str) -> schema.Token:
@@ -754,11 +757,13 @@ class _Transport:
                     headers={"Content-Type": payload.content_type},
                 )
                 token = _parse_token(url, raw)
+            except asyncio.CancelledError as exc:
+                _add_retry_note(exc, retries)
+                raise
             except errors.BaseApiError as exc:
                 wait = self._plan_retry(url, exc, counts, token=True)
                 if wait is None:
-                    if retries:
-                        exc.add_note(f"重试次数: {retries:d}")
+                    _add_retry_note(exc, retries)
                     raise
             else:
                 break
@@ -811,8 +816,7 @@ class _Transport:
             err.add_note(f"请求参数: {errors._redact_diagnostic(params)!r}")
         if body is not None:
             err.add_note(f"请求实体: {errors._redact_diagnostic(body)!r}")
-        if retry_count > 0:
-            err.add_note(f"重试次数: {retry_count:d}")
+        _add_retry_note(err, retry_count)
         return err
 
     async def _request_with_sign(
@@ -830,7 +834,7 @@ class _Transport:
         headers = CIMultiDict(headers or {})
         for values in (params, body or {}):
             if any(
-                str(key).casefold() in {"access_token", "refresh_token", "sign"}
+                errors._normalize_key(key) in {"access_token", "refresh_token", "sign"}
                 for key in values
             ):
                 raise errors.InvalidParametersError("业务参数包含鉴权字段", url=url)
@@ -869,6 +873,9 @@ class _Transport:
                     headers=request_headers,
                 )
                 result = parse_response_data(url, raw, extract_data)
+            except asyncio.CancelledError as exc:
+                _add_retry_note(exc, sent_retries)
+                raise
             except (
                 errors.AccessTokenExpiredError,
                 errors.InvalidAccessTokenError,
@@ -942,9 +949,7 @@ class BaseAPI:
             ]
             try:
                 sensitive = errors._has_sensitive_key(args) or any(
-                    str(part).casefold() in errors._SENSITIVE
-                    for loc, _ in details
-                    for part in loc
+                    errors._is_sensitive_key(part) for loc, _ in details for part in loc
                 )
             except Exception:
                 sensitive = True

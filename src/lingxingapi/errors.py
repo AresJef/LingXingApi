@@ -90,10 +90,13 @@ _SENSITIVE = frozenset(
 )
 
 
-def _is_sensitive_key(key: object) -> bool:
+def _normalize_key(key: object) -> str:
     # 字符串枚举的展示名可能与实际键值不同。
-    name = str.casefold(key) if isinstance(key, str) else str(key).casefold()
-    return name in _SENSITIVE
+    return str.casefold(key) if isinstance(key, str) else str(key).casefold()
+
+
+def _is_sensitive_key(key: object) -> bool:
+    return _normalize_key(key) in _SENSITIVE
 
 
 def _is_container(value: object) -> TypeGuard[Mapping[object, object] | Sequence[object] | Set[object]]:
