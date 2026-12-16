@@ -17,7 +17,7 @@
 
 ## 板块职责与请求链路
 
-板块用 `__init__.py` 导出 API 类，`api.py` 提供公开方法与调用说明。其余三个文件分别定义入参、路由和响应。
+板块的 `__init__.py` 标识 Python 包，`api.py` 定义板块 API 类、公开方法与调用说明。例如，顶层客户端用 `from lingxingapi.sales.api import SalesAPI` 导入销售板块类。其余三个文件分别定义入参、路由和响应。
 
 1. 板块 `api.py` 的方法通过 `_validate_params` 校验 `param.py` 的 [Parameter](../src/lingxingapi/base/param.py) 模型。模型复用 [fields.py](../src/lingxingapi/fields.py) 中的列表、日期等声明式参数原语，由 `model_dump_params()` 生成发送数据。核对实际 Query、JSON 和版本头才能确认传输内容。
 2. 板块 `route.py` 用不可变的 [Route(str)](../src/lingxingapi/base/route.py) 声明策略。默认按 Fail-Closed 处理，`readonly` 和 `allow_code1` 默认关闭，`business_error_codes` 默认为空集。普通字符串不继承策略，共享层无需反向导入板块。
