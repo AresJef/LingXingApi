@@ -11,6 +11,12 @@ from pathlib import Path
 import inspect
 import json
 
+DEFAULT_FIELDS = {
+    ("src/lingxingapi/ads/schema.py", "SdCampaign", "bidding"): (
+        "StrOrNone2Blank", "SD 广告活动的竞价配置（JSON 字符串）", ""
+    )
+}
+
 SEPARATOR = "# - - - - - - - - - -"
 PYDANTIC_VALIDATORS = {"field_validator", "model_validator", "validator", "root_validator"}
 INTERNAL_WORDING = re.compile(

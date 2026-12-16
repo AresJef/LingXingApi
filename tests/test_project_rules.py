@@ -146,7 +146,7 @@ def test_cls_scan_covers_nested_schema_parameter_files_without_api_registration(
 ) -> None:
     files = [
         tmp_path / "src/lingxingapi" / module / child
-        for module in (*rules_cli.MODULES, "base")
+        for module in (*rules_cli._load_api_modules(ROOT), "base")
         for child in ("sub/schema.py", "sub/parameters/models.py", "other.py")
     ]
     for path in files:
@@ -488,7 +488,7 @@ def test_sd_campaign_bidding_no_example_exception_is_exactly_scoped() -> None:
         default="",
     )
 """
-    from sd_entities_contract import DEFAULT_FIELDS
+    from support.source_checks import DEFAULT_FIELDS
 
     path = "src/lingxingapi/ads/schema.py"
     assert not rules.model_source_issues(source, default_fields=DEFAULT_FIELDS, source_path=path)
@@ -653,6 +653,15 @@ def put(path: Path, content: str = "") -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
     return path
+
+
+def synthetic_sdk(root: Path) -> None:
+    modules = rules_cli._load_api_modules(ROOT)
+    entries = ", ".join(f"{name!r}: {cls}" for name, cls in modules.items())
+    future = "from __future__ import annotations\n"
+    put(root / "src/lingxingapi/api.py", future + f"API_MODULES = MappingProxyType({{{entries}}})\n")
+    for module in modules:
+        put(root / "src/lingxingapi" / module / "api.py", future)
 
 
 def governance(root: Path) -> None:
@@ -1108,8 +1117,7 @@ def test_project_guards_apply_without_a_baseline(tmp_path: Path, monkeypatch: py
     from lingxingapi.basic import route
 
     governance(tmp_path)
-    for module in rules_cli.MODULES:
-        put(tmp_path / "src/lingxingapi" / module / "api.py", "from __future__ import annotations\n")
+    synthetic_sdk(tmp_path)
     put(tmp_path / "src/lingxingapi/base/other.py", '\"from __future__ import annotations\"\n# fmt: off\n# fmt: on\n')
     monkeypatch.setattr(route, "MARKETPLACES", "/bad")
     result = rules_cli.scan_project(tmp_path)
@@ -1122,10 +1130,9 @@ def test_project_guards_apply_without_a_baseline(tmp_path: Path, monkeypatch: py
 
 def test_scope_tracks_all_modules(tmp_path: Path) -> None:
     governance(tmp_path)
-    assert len(rules_cli.MODULES) == 10
-    assert rules_cli.MODULES["sales"] == "SalesAPI"
-    for module in rules_cli.MODULES:
-        put(tmp_path / "src/lingxingapi" / module / "api.py", "from __future__ import annotations\n")
+    assert len(rules_cli._load_api_modules(ROOT)) == 10
+    assert rules_cli._load_api_modules(ROOT)["sales"] == "SalesAPI"
+    synthetic_sdk(tmp_path)
     assert rules_cli.scan_project(tmp_path)["issues"] == []
     (tmp_path / "src/lingxingapi/sales/api.py").unlink()
     put(tmp_path / "src/lingxingapi/new/api.py")
@@ -1137,6 +1144,7 @@ def test_scope_tracks_all_modules(tmp_path: Path) -> None:
 
 def test_fixture_inventory(tmp_path: Path) -> None:
     folder = tmp_path / "tests/fixtures"
+    modules = {"basic": "BasicAPI"}
     endpoint = "basic.States"
     official = "lingxing_official_example_adapted_offline"
     for name, source in (
@@ -1161,7 +1169,7 @@ def test_fixture_inventory(tmp_path: Path) -> None:
     put(folder / "index.json", json.dumps(manifest))
     put(folder / "other.json", "{}")
     issues = []
-    methods, counts = rules_cli.fixture_inventory(tmp_path, issues)
+    methods, counts = rules_cli.fixture_inventory(tmp_path, issues, modules)
     assert issues == [] and methods == {endpoint}
     assert counts == {
         "manifest_files": 1,
@@ -1180,7 +1188,7 @@ def test_fixture_inventory(tmp_path: Path) -> None:
     put(folder / "bad.json", '{"response":1,"response":2}')
     put(folder / "broken.json", "{")
     put(folder / "unknown.json", '{"endpoint":"basic.NoSuchMethod","response":{}}')
-    rules_cli.fixture_inventory(tmp_path, issues)
+    rules_cli.fixture_inventory(tmp_path, issues, modules)
     assert sum("invalid JSON" in issue for issue in issues) == 2
     assert any("unknown endpoint" in issue for issue in issues)
     assert any("missing envelope" in issue for issue in issues)
@@ -1799,8 +1807,7 @@ def test_source_links_rejected_before_runtime(
 ) -> None:
     root = tmp_path / "repo"
     governance(root)
-    for module in rules_cli.MODULES:
-        put(root / "src/lingxingapi" / module / "api.py")
+    synthetic_sdk(root)
     git(root, "init", "-q")
     git(root, "add", "-f", ".")
     target = put(tmp_path / "outside/param_link.py", "VALUE = 1")
@@ -1864,15 +1871,16 @@ def test_metadata_endpoints_are_checked_without_registering_methods(
     relative = Path(
         "tests/fixtures/ads/reports/sd/sd_matched_target_reports-evidence-source.json"
     )
+    modules = {"ads": "AdsAPI"}
     data = json.loads((ROOT / relative).read_bytes())
     issues = []
     put(tmp_path / relative, json.dumps(data))
-    methods, counts = rules_cli.fixture_inventory(tmp_path, issues)
+    methods, counts = rules_cli.fixture_inventory(tmp_path, issues, modules)
     assert not issues and not methods
     assert counts["other_json_files"] == 1 and counts["envelope_files"] == 0
     data["endpoint"] = "ads.NoSuchMethod"
     put(tmp_path / relative, json.dumps(data))
-    assert rules_cli.fixture_inventory(tmp_path, issues) == (methods, counts)
+    assert rules_cli.fixture_inventory(tmp_path, issues, modules) == (methods, counts)
     assert issues == ["FIXTURE unknown endpoint ads.NoSuchMethod"]
 
 
@@ -1887,10 +1895,8 @@ def baseline_repo(tmp_path: Path) -> Path:
     for name in [
         *rules_cli.GATES,
         Path("tests/support/__init__.py"),
-        Path("tests/support/source_checks.py"),
         Path("tests/response_contract.py"),
         Path("tests/documentation_contract.py"),
-        Path("tests/sd_entities_contract.py"),
     ]:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, root / name)
@@ -2043,3 +2049,152 @@ def test_collection_network_guard_and_cleanup(monkeypatch: pytest.MonkeyPatch) -
     for (target, name), original in originals.items():
         original.assert_not_called()
         assert getattr(target, name) is original
+
+
+def test_blueprint_is_required(tmp_path: Path) -> None:
+    governance(tmp_path)
+    (tmp_path / "docs/project-blueprint.md").unlink()
+    assert "docs/project-blueprint.md: MISSING_FILE" in hygiene.hygiene_issues(tmp_path)
+
+
+@pytest.mark.parametrize("assignment", [
+    "",
+    "API_MODULES = (",
+    "API_MODULES = MappingProxyType({})",
+    "API_MODULES = MappingProxyType({'a': A, 'a': B})",
+    "API_MODULES = MappingProxyType({**entries})",
+    "API_MODULES = MappingProxyType({k: v for k, v in entries})",
+    "API_MODULES = MappingProxyType({1: A})",
+    "API_MODULES = MappingProxyType({key: A})",
+    "API_MODULES = MappingProxyType({'a': mod.A})",
+    "API_MODULES = MappingProxyType({'a': factory()})",
+    "API_MODULES = MappingProxyType({'a': classes[0]})",
+    "API_MODULES = MappingProxyType(dict(a=A))",
+    "API_MODULES = MappingProxyType({'a': A}, other)",
+    "API_MODULES = MappingProxyType(mapping={'a': A})",
+    "API_MODULES = {'a': A}",
+    "API_MODULES = alias = MappingProxyType({'a': A})",
+    "API_MODULES = MappingProxyType({'a': A})\nAPI_MODULES: T = MappingProxyType({'b': B})",
+    "if True:\n    API_MODULES = MappingProxyType({'a': A})",
+])
+def test_invalid_registry_fails_closed(tmp_path: Path, assignment: str) -> None:
+    governance(tmp_path)
+    put(tmp_path / "src/lingxingapi/api.py", assignment)
+    result = rules_cli.scan_project(tmp_path)
+    assert "MODULE_SCOPE: invalid or missing API_MODULES" in result["issues"]
+    assert result["annotation_check"] == "incomplete"
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "wrong", "writable", "unknown"])
+def test_client_registry_mismatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    from lingxingapi.api import API
+
+    governance(tmp_path)
+    synthetic_sdk(tmp_path)
+    if change == "missing":
+        monkeypatch.delattr(API, "basic")
+    elif change == "extra":
+        monkeypatch.setattr(API, "other", API.basic, raising=False)
+    elif change == "wrong":
+        monkeypatch.setattr(API, "basic", API.sales)
+    elif change == "writable":
+        monkeypatch.setattr(API, "basic", API.basic.setter(lambda self, value: None))
+    else:
+        monkeypatch.setattr(API, "basic", property(lambda self: None))
+        monkeypatch.setitem(API.basic.fget.__annotations__, "return", "UnknownSection")
+    result = rules_cli.scan_project(tmp_path)
+    assert result["annotation_check"] == "incomplete"
+    if change == "unknown":
+        assert result["issues"] == ["SDK_IMPORT: NameError"]
+    else:
+        assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
+
+
+def test_top_level_deletion_keeps_complete_json(tmp_path: Path) -> None:
+    root = baseline_repo(tmp_path)
+    missing = "src/lingxingapi/api.py"
+    (root / missing).unlink()
+    for option, baseline, mode in [
+        ("--baseline", str(ROOT), "directory"),
+        ("--baseline-ref", "HEAD", "git_commit"),
+    ]:
+        result = subprocess.run(
+            [sys.executable, "-B", "scripts/check_project_rules.py", "--json",
+             "--docs-only", option, baseline],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+        assert result.returncode == 1
+        report = json.loads(result.stdout)
+        issues = report.pop("issues")
+        assert any(issue.startswith(missing + ": SEMANTICS") for issue in issues)
+        assert any(issue.startswith("MODULE_SCOPE:") for issue in issues)
+        assert report == {
+            "baseline_mode": mode,
+            "registered_scenes": 0,
+            "registered_methods": 0,
+            "methods": [],
+            "models": [],
+            "unconnected_methods": {},
+            "annotation_check": "incomplete",
+            "example_gap_check": "not_run",
+            "documentation_only_files_compared": [],
+            "validator_cls_sources_checked": [],
+        }
+
+
+@pytest.mark.parametrize("relative", ["src/lingxingapi/api.py", "src/lingxingapi"])
+def test_cli_rejects_registry_links_before_open(tmp_path: Path, relative: str) -> None:
+    root = baseline_repo(tmp_path)
+    link = root / relative
+    target = link.rename(tmp_path / "outside")
+    link.symlink_to(target, target_is_directory=target.is_dir())
+    probe = """
+import runpy
+import sys
+from pathlib import Path
+
+target = Path(sys.argv.pop(1)).resolve()
+
+def guard(event, args):
+    if event == "open" and isinstance(args[0], str):
+        if Path(args[0]).resolve().is_relative_to(target):
+            raise AssertionError("opened linked source")
+
+sys.addaudithook(guard)
+runpy.run_path("scripts/check_project_rules.py", run_name="__main__")
+"""
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", probe, str(target), "--baseline-ref", "HEAD", "--json"],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1
+    report = json.loads(result.stdout)
+    assert relative + ": SYMLINK" in report["issues"]
+    assert report["baseline_mode"] == "none"
+    assert report["annotation_check"] == "incomplete"
+    with pytest.raises(ValueError):
+        rules_cli.registered_scope(root)
+    with pytest.raises(ValueError):
+        rules_cli._load_api_modules(root)
+
+
+def test_dist_never_loads_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    forbidden = Mock(side_effect=AssertionError("registry accessed"))
+    monkeypatch.setattr(rules_cli, "_load_api_modules", forbidden)
+    monkeypatch.setattr(sys, "argv", ["gate", "--check-dist", str(tmp_path)])
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    assert rules_cli.main() == 1  # Empty distribution directory.
+    forbidden.assert_not_called()
+
+
+def test_syntax_error_skips_example_parser(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    governance(tmp_path)
+    put(tmp_path / "src/lingxingapi/api.py", "API_MODULES = (")
+    forbidden = Mock(side_effect=AssertionError("parsed invalid source twice"))
+    monkeypatch.setattr(rules, "example_gap_issues", forbidden)
+    result = rules_cli.scan_project(tmp_path, baseline=ROOT, example_gaps_only=True)
+    assert any("SEMANTICS after: invalid Python syntax" in issue for issue in result["issues"])
+    assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
+    forbidden.assert_not_called()

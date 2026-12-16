@@ -28,6 +28,7 @@ REQUIRED = (
     "scripts/orca_setup.sh",
     EXCEPTIONS,
     "docs/architecture.md",
+    "docs/project-blueprint.md",
     "docs/contributing.md",
     *(f".agents/skills/{skill}/SKILL.md" for skill in SKILLS),
 )

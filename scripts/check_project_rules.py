@@ -17,31 +17,70 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import get_args, get_type_hints
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).parents[1]
 
-MODULES = {
-    "basic": "BasicAPI",
-    "ads": "AdsAPI",
-    "fba": "FbaAPI",
-    "finance": "FinanceAPI",
-    "product": "ProductAPI",
-    "purchase": "PurchaseAPI",
-    "sales": "SalesAPI",
-    "source": "SourceAPI",
-    "tools": "ToolsAPI",
-    "warehouse": "WarehouseAPI",
-}
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 GATES = {
     Path("scripts/check_project_rules.py"),
     Path("tests/test_project_rules.py"),
     Path("tests/support/source_semantics.py"),
+    Path("tests/support/source_checks.py"),
     Path("tests/support/hygiene_checks.py"),
 }
 
 
+def _load_api_modules(root: Path) -> dict[str, str]:
+    """仅解析被检树的注册声明，不执行 SDK 代码。"""
+    from support.hygiene_checks import linked
+
+    relative = Path("src/lingxingapi/api.py")
+    if root.is_symlink() or linked(root, relative) or not (root / relative).is_file():
+        raise ValueError("missing or linked api.py")
+    tree = ast.parse((root / relative).read_text(encoding="utf-8"))
+    registry = None
+    for node in tree.body:
+        if not isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            continue
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        if not any(
+            isinstance(part, ast.Name) and part.id == "API_MODULES"
+            and isinstance(part.ctx, ast.Store)
+            for target in targets for part in ast.walk(target)
+        ):
+            continue
+        if (
+            registry is not None or isinstance(node, ast.AugAssign)
+            or len(targets) != 1 or not isinstance(targets[0], ast.Name)
+            or node.value is None
+        ):
+            raise ValueError("invalid API_MODULES assignment")
+        registry = node.value
+    if not (
+        isinstance(registry, ast.Call)
+        and isinstance(registry.func, ast.Name)
+        and registry.func.id == "MappingProxyType"
+        and not registry.keywords
+        and len(registry.args) == 1
+        and isinstance(registry.args[0], ast.Dict)
+        and registry.args[0].keys
+    ):
+        raise ValueError("expected nonempty API_MODULES mapping")
+    mapping = registry.args[0]
+    modules = {}
+    for key, value in zip(mapping.keys, mapping.values, strict=True):
+        if (
+            not isinstance(key, ast.Constant)
+            or not isinstance(key.value, str)
+            or key.value in modules
+            or not isinstance(value, ast.Name)
+        ):
+            raise ValueError("invalid API_MODULES entry")
+        modules[key.value] = value.id
+    return modules
+
+
 def fixture_inventory(
-    root: Path, issues: list[str]
+    root: Path, issues: list[str], modules: dict[str, str]
 ) -> tuple[set[str], dict[str, object]]:
     from response_contract import load_json_bytes
     from support.hygiene_checks import linked
@@ -130,9 +169,9 @@ def fixture_inventory(
             sources["undetermined"] += 1
     for endpoint in sorted(declared):
         module, _, name = endpoint.partition(".")
-        if module in MODULES and name and not name.startswith("_"):
+        if module in modules and name and not name.startswith("_"):
             api = importlib.import_module(f"lingxingapi.{module}.api")
-            owner = getattr(api, MODULES[module], None)
+            owner = getattr(api, modules[module], None)
             if owner and callable(vars(owner).get(name)):
                 continue
         issues.append(f"FIXTURE unknown endpoint {endpoint}")
@@ -150,21 +189,26 @@ def fixture_inventory(
 def registered_scope(
     root: Path = ROOT,
 ) -> tuple[list[Callable[..., object]], set[type], int]:
+    from support.hygiene_checks import _source_links
+
+    if root.is_symlink() or _source_links(root):
+        raise ValueError("linked source")
+    modules = _load_api_modules(root)
     issues = []
-    endpoints, counts = fixture_inventory(root, issues)
+    endpoints, counts = fixture_inventory(root, issues, modules)
     if issues:
         raise ValueError(issues)
-    methods, models = _resolve(endpoints)
+    methods, models = _resolve(endpoints, modules)
     return methods, models, counts["envelope_files"]
 
 
-def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type]]:
+def _resolve(endpoints: set[str], modules: dict[str, str]) -> tuple[list[Callable[..., object]], set[type]]:
     from pydantic import BaseModel
 
     methods: dict[str, Callable[..., object]] = {}
     models: set[type[BaseModel]] = set()
     business_prefixes = tuple(
-        f"lingxingapi.{module}." for module in MODULES
+        f"lingxingapi.{module}." for module in modules
     )
 
     def visit(annotation: object) -> None:
@@ -198,7 +242,7 @@ def _resolve(endpoints: set[str]) -> tuple[list[Callable[..., object]], set[type
     for endpoint in sorted(endpoints):
         module, name = endpoint.split(".")
         api = importlib.import_module(f"lingxingapi.{module}.api")
-        method = getattr(getattr(api, MODULES[module]), name)
+        method = getattr(getattr(api, modules[module]), name)
         methods[endpoint] = method
         visit(get_type_hints(method)["return"])
         parameters = importlib.import_module(f"lingxingapi.{module}.param")
@@ -304,10 +348,13 @@ def compare_sources(
             issues.append(f"{path}: SEMANTICS 纯文档核查不允许新增 SDK 文件")
             continue
         compared.append(str(path))
+        changes = documentation_only_changes(before, source)
         issues.extend(
             f"{path}: SEMANTICS {issue}"
-            for issue in documentation_only_changes(before, source)
+            for issue in changes
         )
+        if any(change.endswith(": invalid Python syntax") for change in changes):
+            continue
         if example_gaps_only and path.name == "api.py":
             issues.extend(
                 f"{path}: {issue}" for issue in example_gap_issues(before, source)
@@ -325,16 +372,14 @@ def scan_project(
     """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于可选源码对照，常规注解规范由 Ruff 检查。"""
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
-        docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
+        DEFAULT_FIELDS, docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
     )
 
     if example_gaps_only:
         docs_only = True
     root = root.resolve()
+    compared, mode = [], "none"
     issues = hygiene_issues(root)
-    compared, mode = compare_sources(
-        root, baseline, baseline_ref, docs_only, example_gaps_only, issues
-    )
 
     def incomplete() -> dict[str, object]:
         return {
@@ -353,9 +398,18 @@ def scan_project(
 
     if any(issue.endswith(": SYMLINK") for issue in issues):
         return incomplete()
+    compared, mode = compare_sources(
+        root, baseline, baseline_ref, docs_only, example_gaps_only, issues
+    )
+
+    try:
+        modules = _load_api_modules(root)
+    except (OSError, SyntaxError, ValueError, RecursionError):
+        issues.append("MODULE_SCOPE: invalid or missing API_MODULES")
+        return incomplete()
     paths = sorted((root / "src/lingxingapi").glob("*/api.py"))
     actual = {p.parent.name for p in paths if p.parent.name != "base"}
-    expected = {module for module in MODULES}
+    expected = set(modules)
     if actual != expected:
         issues.append(
             f"MODULE_SCOPE: missing={sorted(expected - actual)} extra={sorted(actual - expected)}"
@@ -365,20 +419,42 @@ def scan_project(
     # SDK imports may fail after deletion. Keep the static comparison in JSON.
     try:
         from lingxingapi.base.route import Route
-        from sd_entities_contract import DEFAULT_FIELDS
+        from lingxingapi.api import API, API_MODULES
 
-        for module in sorted(MODULES):
+        properties = {
+            name: prop for name, prop in inspect.getmembers(API)
+            if not name.startswith("_") and isinstance(prop, property)
+            and prop.fget is not None and prop.fset is None and prop.fdel is None
+        }
+        if properties.keys() != modules.keys() or API_MODULES.keys() != modules.keys():
+            issues.append("MODULE_SCOPE: API properties and registry differ")
+            return incomplete()
+        for name, class_name in modules.items():
+            section = importlib.import_module(f"lingxingapi.{name}.api")
+            cls = API_MODULES[name]
+            if (
+                not isinstance(cls, type)
+                or getattr(section, class_name, None) is not cls
+                or get_type_hints(properties[name].fget).get("return") is not cls
+            ):
+                issues.append(f"MODULE_SCOPE: API.{name} class mismatch")
+                return incomplete()
+
+        for module in sorted(modules):
             routes = importlib.import_module(f"lingxingapi.{module}.route")
             for name, value in vars(routes).items():
                 if name.isupper() and not name.startswith("_") and not isinstance(value, Route):
                     issues.append(f"{module}/route.py: ROUTE_TYPE {name} 必须为 Route 实例")
 
-        registered, counts = fixture_inventory(root, issues)
-        methods, models = _resolve(registered)
+        registered, counts = fixture_inventory(root, issues, modules)
+        methods, models = _resolve(registered, modules)
         from documentation_contract import (
             documentation_example,
             validate_output_structure,
         )
+    except NameError:
+        issues.append("SDK_IMPORT: NameError")
+        return incomplete()
     except (ImportError, SyntaxError) as error:
         issues.append(
             f"SDK_IMPORT: {type(error).__name__} {getattr(error, 'name', None) or ''}".rstrip()
