@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import gc
 import traceback
+import warnings
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
@@ -131,3 +133,59 @@ def test_password_and_custom_probe() -> None:
     assert config.server_password.get_secret_value() == "synthetic-password-marker"
     assert "server_password" not in repr(config)
     assert config.health_check_urls == (url,)
+
+
+def test_invalid_local_port_timeout_leaves_no_unawaited_coroutine() -> None:
+    instance = Tunnel(Config("example.invalid", "synthetic"))
+    cases = (
+        (0, ValueError),
+        (-1, ValueError),
+        (True, TypeError),
+        (float("inf"), ValueError),
+        (10**400, OverflowError),
+    )
+    with warnings.catch_warnings(record=True) as recorded:
+        warnings.simplefilter("always")
+        for timeout, expected in cases:
+            with pytest.raises(expected) as caught:
+                asyncio.run(instance.check_local_port(timeout))
+            assert caught.type is expected
+            del caught
+        gc.collect()
+    leaks = [
+        warning.message
+        for warning in recorded
+        if issubclass(warning.category, RuntimeWarning)
+        and "was never awaited" in str(warning.message)
+    ]
+    assert leaks == []
+
+
+def test_outbound_probe_owns_separate_connector(monkeypatch: pytest.MonkeyPatch) -> None:
+    class SharedTunnel(Tunnel):
+        shared: tunnel.ProxyConnector
+
+        def create_connector(self) -> tunnel.ProxyConnector:
+            return self.shared
+
+    url = "https://example.invalid/check"
+    instance = SharedTunnel(Config("example.invalid", "synthetic", health_check_urls=url))
+    instance._local_port = 1080
+    get = MagicMock()
+    response = get.return_value.__aenter__.return_value
+    response.raise_for_status = MagicMock()
+    response.text = AsyncMock(return_value="192.0.2.10")
+    monkeypatch.setattr(tunnel.aiohttp.ClientSession, "get", get)
+
+    async def check() -> None:
+        instance.shared = Tunnel.create_connector(instance)
+        connector = instance.create_connector()
+        async with tunnel.aiohttp.ClientSession(connector=connector) as session:
+            assert await instance.check_outbound_ip() == "192.0.2.10"
+            get.assert_called_once_with(url, allow_redirects=False)
+            assert instance.shared.closed is False
+            assert session.closed is False
+        assert instance.shared.closed is True
+        assert session.closed is True
+
+    asyncio.run(check())

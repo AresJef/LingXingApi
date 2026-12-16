@@ -8,14 +8,21 @@ import math
 import re
 from pathlib import Path
 from types import TracebackType
+from typing import Self
 from urllib.parse import urlparse
 
 import aiohttp
 import asyncssh
 from aiohttp_socks import ProxyConnector
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, field_validator
-from typing import Self
-from pydantic import model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 _IPV4_PATTERN = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _IPV6_PATTERN = re.compile(
@@ -26,10 +33,16 @@ _IPV6_PATTERN = re.compile(
 def _validate_timeout(value: float) -> float:
     """校验一次性操作的超时时间。
 
-    :param value: 超时时间，单位为秒。
-    :returns: 转换后的浮点数秒数。
-    :raises TypeError: 当超时时间不是整数或浮点数时抛出。
-    :raises ValueError: 当超时时间不是有限正数时抛出。
+    Args:
+        value: 超时时间，单位为秒。
+
+    Returns:
+        转换后的浮点数秒数。
+
+    Raises:
+        TypeError: 超时时间为布尔值或非 int、float 类型。
+        ValueError: 超时时间不是有限正数。
+        OverflowError: 整数超出浮点数范围。
     """
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         raise TypeError(f"timeout must be int or float, not {type(value).__name__}")
@@ -57,9 +70,14 @@ def _extract_ip_address(text: str) -> str:
     - JSON：例如 `{"ip": "1.2.3.4"}`。
     - 纯文本：例如 `当前 IP：1.2.3.4 来自于：中国 ...`。
 
-    :param text: 健康检查接口返回的响应文本。
-    :returns: 解析出的 IPv4 或 IPv6 地址。
-    :raises ValueError: 当响应中无法识别 IP 地址时抛出。
+    Args:
+        text: 健康检查接口返回的响应文本。
+
+    Returns:
+        解析出的 IPv4 或 IPv6 地址。
+
+    Raises:
+        ValueError: 当响应中无法识别 IP 地址时抛出。
     """
     with contextlib.suppress(json.JSONDecodeError):
         data = json.loads(text)
@@ -152,8 +170,7 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     keepalive_interval: float = Field(default=30.0, ge=0, allow_inf_nan=False)
     keepalive_count_max: int = Field(default=3, ge=1, strict=True)
 
-    # Optional health check targets.
-    # These should return your tunnel/server public IP.
+    # 默认仅使用 HTTPS。自定义地址兼容 HTTP，强烈建议使用 HTTPS。所有探针均禁止重定向。
     health_check_urls: tuple[str, ...] = (
         "https://ip.3322.net",
         "https://api.ipify.org?format=json",
@@ -168,29 +185,21 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     ) -> None:
         """初始化隧道配置。
 
-        支持两种调用方式：
-        - `AsyncSshSocksTunnelConfig(server_host="host", server_user="user")`
-        - `AsyncSshSocksTunnelConfig("host", "user")`
-        - `AsyncSshSocksTunnelConfig("host", "user", "password")`
+        主机、用户名和密码可按位置或关键字传入。
 
-        :param server_host: SSH 服务器主机名或 IP 地址。
-        :param server_user: SSH 登录用户名。
-        :param server_password: SSH 登录密码；若使用密钥认证，可保持为 `None`。
-        :param data: 其他配置字段，例如端口、密钥路径和超时时间。
+        Args:
+            server_host: SSH 服务器主机名或 IP 地址。
+            server_user: SSH 登录用户名。
+            server_password: SSH 登录密码。使用密钥认证时可设为 `None`。
+            **data: 其他配置字段，例如端口、密钥路径和超时时间。
         """
         if server_host is not None:
-            if "server_host" in data:
-                raise TypeError("server_host was provided twice")
             data["server_host"] = server_host
 
         if server_user is not None:
-            if "server_user" in data:
-                raise TypeError("server_user was provided twice")
             data["server_user"] = server_user
 
         if server_password is not None:
-            if "server_password" in data:
-                raise TypeError("server_password was provided twice")
             data["server_password"] = server_password
 
         try:
@@ -274,9 +283,14 @@ class AsyncSshSocksTunnelConfig(BaseModel):
     def _normalize_path_value(value: object) -> str:
         """将路径值转换为非空字符串。
 
-        :param value: 字符串路径或 `pathlib.Path` 对象。
-        :returns: 去除首尾空白后的字符串路径。
-        :raises ValueError: 当路径类型不支持或路径为空时抛出。
+        Args:
+            value: 字符串路径或 `pathlib.Path` 对象。
+
+        Returns:
+            去除首尾空白后的字符串路径。
+
+        Raises:
+            ValueError: 当路径类型不支持或路径为空时抛出。
         """
         if not isinstance(value, (str, Path)):
             raise ValueError("path values must be str or Path")
@@ -302,7 +316,8 @@ class AsyncSshSocksTunnel:
         初始化不会立即建立 SSH 连接；连接会在调用 `start()` 或进入异步
         上下文管理器时创建。
 
-        :param config: 已通过 Pydantic 校验的隧道配置。
+        Args:
+            config: 已通过 Pydantic 校验的隧道配置。
         """
         self.config: AsyncSshSocksTunnelConfig = config
 
@@ -315,7 +330,8 @@ class AsyncSshSocksTunnel:
     async def __aenter__(self) -> Self:
         """进入异步上下文并启动隧道。
 
-        :returns: 已启动的隧道实例。
+        Returns:
+            已启动的隧道实例。
         """
         await self.start()
         return self
@@ -353,7 +369,8 @@ class AsyncSshSocksTunnel:
         当配置 `local_port=0` 时，端口由操作系统自动分配；该属性会在
         隧道启动后返回最终绑定的端口。
 
-        :raises RuntimeError: 当隧道尚未启动时抛出。
+        Raises:
+            RuntimeError: 当隧道尚未启动时抛出。
         """
         if self._local_port is None:
             raise RuntimeError("SSH SOCKS tunnel has not been started")
@@ -469,17 +486,16 @@ class AsyncSshSocksTunnel:
         放在 SSH 连接处理之后，并同样设置上限，避免退出异步上下文后进程
         仍被后台连接挂住。
 
-        :param listener: 可选的本地 SOCKS 监听器。
-        :param conn: 可选的 SSH 客户端连接。
-        :param timeout: 等待资源关闭的最大时间，单位为秒。
+        Args:
+            listener: 可选的本地 SOCKS 监听器。
+            conn: 可选的 SSH 客户端连接。
+            timeout: 分别等待连接和监听器关闭的时限，单位为秒。
         """
         if listener is not None:
             listener.close()
 
         if conn is not None:
             conn.close()
-
-        if conn is not None:
             try:
                 await asyncio.wait_for(conn.wait_closed(), timeout=timeout)
             except Exception:
@@ -496,15 +512,19 @@ class AsyncSshSocksTunnel:
 
         该方法只验证本机端口是否能建立 TCP 连接，不验证代理转发是否可用。
 
-        :param timeout: 最大等待时间，单位为秒。
-        :raises RuntimeError: 当隧道尚未启动时抛出。
-        :raises TimeoutError: 当连接检查超时时抛出。
-        :raises OSError: 当本地端口无法连接时抛出。
+        Args:
+            timeout: 最大等待时间，单位为秒。
+
+        Raises:
+            TypeError: 超时时间为布尔值或非 int、float 类型。
+            ValueError: 超时时间不是有限正数。
+            OverflowError: 整数超出浮点数范围。
+            RuntimeError: 隧道尚未启动。
+            TimeoutError: 当连接检查超时时抛出。
+            OSError: 当本地端口无法连接时抛出。
         """
-        await asyncio.wait_for(
-            self._check_local_port_once(),
-            timeout=_validate_timeout(timeout),
-        )
+        timeout = _validate_timeout(timeout)
+        await asyncio.wait_for(self._check_local_port_once(), timeout=timeout)
 
     async def _check_local_port_once(self) -> None:
         """执行一次本地监听端口 TCP 连接检查。"""
@@ -519,15 +539,21 @@ class AsyncSshSocksTunnel:
     async def check_outbound_ip(self, timeout: float = 5.0) -> str:
         """通过 SOCKS 隧道请求健康检查地址并返回出口 IP。
 
-        默认按顺序请求 `health_check_urls` 中的地址。该方法同时支持
-        `{"ip": "1.2.3.4"}` 这类 JSON 响应，以及包含 IP 地址的纯文本
-        响应，可用于确认请求确实经由 SSH 隧道转发。
+        按配置顺序尝试各地址，从 JSON 或纯文本中提取首个有效 IP。
+        默认地址均使用 HTTPS，自定义地址强烈建议使用 HTTPS。所有请求均禁止重定向。
 
-        :param timeout: 整个健康检查流程的总超时时间，单位为秒。
-        :returns: 健康检查服务返回的出口 IP 字符串。
-        :raises RuntimeError: 当隧道尚未启动时抛出。
-        :raises ValueError: 当健康检查响应中没有 `ip` 字段时抛出。
-        :raises aiohttp.ClientError: 当 HTTP 请求失败时抛出。
+        Args:
+            timeout: 全部探测共用的超时时间，单位为秒。
+
+        Returns:
+            健康检查服务返回的出口 IP。
+
+        Raises:
+            TypeError: 超时时间为布尔值或非 int、float 类型。
+            ValueError: 超时时间不是有限正数。
+            OverflowError: 整数超出浮点数范围。
+            TimeoutError: 整体探测超时。
+            RuntimeError: 所有探测均失败，例如隧道未启动或响应均无有效 IP。
         """
         timeout = _validate_timeout(timeout)
         return await asyncio.wait_for(
@@ -538,9 +564,14 @@ class AsyncSshSocksTunnel:
     async def _check_outbound_ip_with_fallback(self, timeout: float) -> str:
         """按顺序尝试所有健康检查地址并返回第一个成功解析的出口 IP。
 
-        :param timeout: 整个健康检查流程的总超时时间，单位为秒。
-        :returns: 解析出的出口 IP。
-        :raises RuntimeError: 当所有健康检查地址都失败时抛出。
+        Args:
+            timeout: 整个健康检查流程的总超时时间，单位为秒。
+
+        Returns:
+            解析出的出口 IP。
+
+        Raises:
+            RuntimeError: 当所有健康检查地址都失败时抛出。
         """
         urls = self._health_check_urls()
         deadline = asyncio.get_running_loop().time() + timeout
@@ -565,20 +596,20 @@ class AsyncSshSocksTunnel:
     def _health_check_urls(self) -> tuple[str, ...]:
         """返回去重后的健康检查地址列表。
 
-        :returns: 按优先级排序的健康检查地址元组。
+        Returns:
+            按优先级排序的健康检查地址元组。
         """
-        urls: list[str] = []
-        for url in self.config.health_check_urls:
-            if url not in urls:
-                urls.append(url)
-        return tuple(urls)
+        return tuple(dict.fromkeys(self.config.health_check_urls))
 
     async def _fetch_outbound_ip(self, url: str, timeout: float) -> str:
         """请求单个健康检查地址并解析出口 IP。
 
-        :param url: 健康检查地址。
-        :param timeout: 单个请求的超时时间，单位为秒。
-        :returns: 解析出的出口 IP。
+        Args:
+            url: 健康检查地址。
+            timeout: 单个请求的超时时间，单位为秒。
+
+        Returns:
+            解析出的出口 IP。
         """
         timeout_config = aiohttp.ClientTimeout(total=timeout)
         connector = ProxyConnector.from_url(self.proxy_url, rdns=True)
@@ -599,7 +630,10 @@ class AsyncSshSocksTunnel:
         调用方负责将连接器交给 `aiohttp.ClientSession` 使用，并按 aiohttp
         的资源管理规则关闭会话。
 
-        :returns: 指向当前 SOCKS 代理的 `ProxyConnector`。
-        :raises RuntimeError: 当隧道尚未启动时抛出。
+        Returns:
+            指向当前 SOCKS 代理的 `ProxyConnector`。
+
+        Raises:
+            RuntimeError: 当隧道尚未启动时抛出。
         """
         return ProxyConnector.from_url(self.proxy_url, rdns=True)
