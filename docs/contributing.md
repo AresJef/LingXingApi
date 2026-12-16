@@ -45,4 +45,4 @@ python -B scripts/check_project_rules.py --baseline-ref "$BASELINE"
 python -I -B scripts/check_project_rules.py --check-dist dist
 ```
 
-逐项核对 sdist 和 wheel 成员白名单。仅允许 sdist 根级由构建器生成的 `setup.cfg` 包含 `[egg_info]` 配置，wheel 禁止夹带 `setup.cfg`。两包都排除测试、治理和私有文件。按[复核与发布流程](../.agents/skills/lingxing-review-and-ship/SKILL.md)完成独立异构盲审，分列功能、格式和来源覆盖结论。每项 L3 动作单独取得维护者事前明确授权。
+逐项核对 sdist 和 wheel 成员白名单。仅允许 sdist 根级由构建器生成的 `setup.cfg` 包含 `[egg_info]` 配置，wheel 禁止夹带 `setup.cfg`。两包都排除测试、治理和私有文件。按[复核与发布流程](../.agents/skills/lingxing-review-and-ship/SKILL.md)完成独立盲审，分列功能、格式和来源覆盖结论。每项 L3 动作单独取得维护者事前明确授权。
