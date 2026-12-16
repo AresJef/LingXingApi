@@ -1,16 +1,22 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+import math
+import random
+import re
+import sys
 from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Literal, TypeAlias, TypeVar
+from typing import Literal, Self, TypeAlias, TypeVar
+from urllib.parse import urlsplit
 
 from aiohttp import ClientConnectionError, ClientPayloadError, ClientSession, ClientTimeout, FormData, TCPConnector
 from aiohttp_socks import ProxyConnectionError, ProxyConnector, ProxyError, ProxyTimeoutError
 from Crypto.Cipher._mode_ecb import EcbMode
 from multidict import CIMultiDict
 from orjson import loads as _orjson_loads
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, model_validator
 
 from lingxingapi import errors, utils
 from lingxingapi.base import route, schema
@@ -35,35 +41,333 @@ class _ClientState:
         self.token_version: int = 0
         self._token_lock: asyncio.Lock | None = None
         self._token_loop: asyncio.AbstractEventLoop | None = None
+        self._close_event: asyncio.Event | None = None
 
-    @property
-    def token_lock(self) -> asyncio.Lock:
-        """令牌操作在当前事件循环内共用一把锁。"""
+    def _bind_loop(self) -> None:
         loop = asyncio.get_running_loop()
         if self._token_loop is not loop:
             if self._token_loop is not None and (
                 self._token_loop.is_running()
-                or self._token_lock.locked()
+                or (self._token_lock is not None and self._token_lock.locked())
                 or (self.session is not None and not self.session.closed)
             ):
                 raise RuntimeError("API 客户端仍在其他事件循环中使用，请先关闭会话")
             self._token_lock = asyncio.Lock()
             self._token_loop = loop
+            self._close_event = asyncio.Event()
+            if self.closed:
+                self._close_event.set()
+
+    @property
+    def token_lock(self) -> asyncio.Lock:
+        self._bind_loop()
+        assert self._token_lock is not None
         return self._token_lock
+
+    @property
+    def close_event(self) -> asyncio.Event:
+        self._bind_loop()
+        assert self._close_event is not None
+        return self._close_event
+
+    def mark_closed(self) -> None:
+        self.closed = True
+        if self._close_event is not None:
+            self._close_event.set()
 
 
 class RetryRule(BaseModel):
+    """单类故障的不可变重试规则，次数不含首次发送。
+
+    max_retries 为 0 时关闭重试，-1 表示无限。首次等待 wait_seconds 秒，
+    之后按 backoff_factor 倍增（None 或 1 表示固定），由 max_wait_seconds
+    封顶。无限重试必须有正等待，指数退避还必须指定上限。有限次固定等待可为零。
+    jitter 在每次等待上限的半值到全值间均匀取样，不改变下一轮的计算基数。
+    超过 error_log_after 次后告警升级为错误，None 表示不升级。
+    """
+
     model_config = ConfigDict(frozen=True, extra="forbid")
-    max_retries: int = Field(default=0, strict=True, ge=0)
+    max_retries: int = Field(default=0, strict=True, ge=-1)
     wait_seconds: float = Field(default=1.0, strict=True, ge=0, allow_inf_nan=False)
+    backoff_factor: float | None = Field(
+        default=None, strict=True, ge=1.0, allow_inf_nan=False
+    )
+    max_wait_seconds: float | None = Field(
+        default=None, strict=True, ge=0, allow_inf_nan=False
+    )
+    jitter: bool = Field(default=False, strict=True)
+    error_log_after: int | None = Field(default=20, strict=True, ge=1)
+
+    @model_validator(mode="after")
+    def _validate_wait(self) -> Self:
+        if (
+            self.max_wait_seconds is not None
+            and self.max_wait_seconds < self.wait_seconds
+        ):
+            raise ValueError("等待上限不能小于初始等待")
+        if self.max_retries == -1 and self.wait_seconds == 0:
+            raise ValueError("无限重试需要正等待时间")
+        if self.backoff_factor is None or self.backoff_factor == 1:
+            return self
+        if self.wait_seconds == 0:
+            raise ValueError("指数退避需要正等待时间")
+        if self.max_wait_seconds is None:
+            if self.max_retries == -1:
+                raise ValueError("无限指数退避必须设置等待上限")
+            if self.max_retries > 1:
+                try:
+                    last = self.wait_seconds * self.backoff_factor ** (
+                        self.max_retries - 1
+                    )
+                except OverflowError:
+                    last = math.inf
+                if not math.isfinite(last):
+                    raise ValueError("指数退避溢出，请设置等待上限")
+        return self
+
+    def _cap(self, retry_index: int) -> float:
+        """从零开始计算本轮未抖动的等待上限。"""
+        if self.wait_seconds == 0:
+            return 0.0
+        if self.backoff_factor is None or self.backoff_factor == 1:
+            return self.wait_seconds
+        limit = (
+            self.max_wait_seconds
+            if self.max_wait_seconds is not None
+            else sys.float_info.max
+        )
+        try:
+            return min(limit, self.wait_seconds * self.backoff_factor**retry_index)
+        except OverflowError:
+            return limit
+
+    def _wait(self, retry_index: int) -> float:
+        cap = self._cap(retry_index)
+        return random.uniform(cap / 2, cap) if self.jitter else cap
+
+
+class _Unset:
+    """区分省略预设参数和显式指定 None。"""
+
+
+_UNSET = _Unset()
+_LOG = logging.getLogger("lingxingapi")
+_TRANSIENT: dict[type[errors.BaseApiError], str] = {
+    errors.ApiLimitError: "rate_limit",
+    errors.ApiTimeoutError: "timeout",
+    errors.InternetConnectionError: "connection",
+    errors.InternalServerError: "server_error",
+}
+_BUSINESS: dict[type[errors.BaseApiError], str] = {
+    **_TRANSIENT,
+    errors.ServerError: "http_error",
+    errors.ResponseDataError: "response_error",
+    errors.UnknownRequestError: "unknown_error",
+}
 
 
 class RetryConfig(BaseModel):
+    """客户端共享的不可变重试配置，默认业务重试全部关闭。
+
+    只读路由按限流、超时（含 HTTP 408）、连接、服务内部错误、其他 HTTP
+    错误、传输循环内的响应解析错误和未知错误独立计次。外层模型校验、
+    参数错误（含 3001022、3001025）、代理配置、权限和业务操作错误均不重试。
+    令牌请求仅使用前四类，每类最多重试 3 次。推荐交互查询用 recommended，
+    长期后台任务用 persistent。写路由和普通路径不做业务重试。
+
+    auth 独立控制 2001003、2001005 的刷新和 2001007 的重签，三者共享
+    0 到 10 次额度，默认 2 次。首次立即重发，第二次起退避。写接口若要求
+    业务单发，请传 auth=RetryRule(max_retries=0)，冷启动仍可能请求令牌。
+    """
+
     model_config = ConfigDict(frozen=True, extra="forbid")
-    rate_limit: RetryRule = RetryRule()
-    server_error: RetryRule = RetryRule()
-    network: RetryRule = RetryRule()
-    auth_max_retries: int = Field(default=2, strict=True, ge=0, le=10)
+    rate_limit: RetryRule | None = None
+    timeout: RetryRule | None = None
+    connection: RetryRule | None = None
+    server_error: RetryRule | None = None
+    http_error: RetryRule | None = None
+    response_error: RetryRule | None = None
+    unknown_error: RetryRule | None = None
+    fallback: RetryRule = RetryRule()
+    auth: RetryRule = RetryRule(max_retries=2, wait_seconds=1.0)
+
+    @model_validator(mode="after")
+    def _validate_auth(self) -> Self:
+        if not 0 <= self.auth.max_retries <= 10:
+            raise ValueError("鉴权重试次数必须在 0 到 10 之间")
+        return self
+
+    def resolve(self, category: str) -> RetryRule:
+        """解析七个业务分类或 auth，未知分类抛出 ValueError。
+
+        fallback 仅作用于值为 None 的业务分类，不覆盖显式关闭的规则或 auth。
+        """
+        if category == "auth":
+            return self.auth
+        if category not in _BUSINESS.values():
+            raise ValueError("未知重试分类")
+        rule: RetryRule | None = getattr(self, category)
+        return self.fallback if rule is None else rule
+
+    @classmethod
+    def recommended(
+        cls,
+        *,
+        rate_limit: RetryRule | None | _Unset = _UNSET,
+        timeout: RetryRule | None | _Unset = _UNSET,
+        connection: RetryRule | None | _Unset = _UNSET,
+        server_error: RetryRule | None | _Unset = _UNSET,
+        http_error: RetryRule | None | _Unset = _UNSET,
+        response_error: RetryRule | None | _Unset = _UNSET,
+        unknown_error: RetryRule | None | _Unset = _UNSET,
+        auth: RetryRule | _Unset = _UNSET,
+        fallback: RetryRule | _Unset = _UNSET,
+    ) -> Self:
+        """适合交互查询。限流最多重试 10 次，超时、连接和服务内部错误各 5 次。
+
+        解析错误最多重试 3 次，鉴权共享 3 次额度。开启的规则使用封顶指数退避和抖动。
+        其他 HTTP 错误及未知错误显式关闭。省略参数保留预设，业务分类传 None
+        才继承 fallback。写请求仍只允许鉴权重发，令牌传输每类最多重试 3 次。
+        """
+        transient = RetryRule(
+            max_retries=5,
+            wait_seconds=1.0,
+            backoff_factor=2.0,
+            max_wait_seconds=30.0,
+            jitter=True,
+        )
+        return cls(
+            rate_limit=RetryRule(
+                max_retries=10, backoff_factor=1.5, max_wait_seconds=10.0, jitter=True
+            )
+            if isinstance(rate_limit, _Unset)
+            else rate_limit,
+            timeout=transient if isinstance(timeout, _Unset) else timeout,
+            connection=transient if isinstance(connection, _Unset) else connection,
+            server_error=transient
+            if isinstance(server_error, _Unset)
+            else server_error,
+            http_error=RetryRule() if isinstance(http_error, _Unset) else http_error,
+            response_error=RetryRule(
+                max_retries=3, backoff_factor=2.0, max_wait_seconds=10.0, jitter=True
+            )
+            if isinstance(response_error, _Unset)
+            else response_error,
+            unknown_error=RetryRule()
+            if isinstance(unknown_error, _Unset)
+            else unknown_error,
+            auth=RetryRule(
+                max_retries=3, backoff_factor=2.0, max_wait_seconds=5.0, jitter=True
+            )
+            if isinstance(auth, _Unset)
+            else auth,
+            fallback=RetryRule() if isinstance(fallback, _Unset) else fallback,
+        )
+
+    @classmethod
+    def persistent(
+        cls,
+        *,
+        rate_limit: RetryRule | None | _Unset = _UNSET,
+        timeout: RetryRule | None | _Unset = _UNSET,
+        connection: RetryRule | None | _Unset = _UNSET,
+        server_error: RetryRule | None | _Unset = _UNSET,
+        http_error: RetryRule | None | _Unset = _UNSET,
+        response_error: RetryRule | None | _Unset = _UNSET,
+        unknown_error: RetryRule | None | _Unset = _UNSET,
+        auth: RetryRule | _Unset = _UNSET,
+        fallback: RetryRule | _Unset = _UNSET,
+    ) -> Self:
+        """适合允许长期等待的后台只读任务。限流、超时、连接和服务内部错误无限重试。
+
+        解析错误最多重试 5 次，鉴权共享 5 次额度。开启的规则使用封顶指数退避和抖动。
+        其他 HTTP 错误及未知错误显式关闭。省略参数保留预设，业务分类传 None
+        才继承 fallback。写请求仍只允许鉴权重发，令牌传输每类最多重试 3 次。
+        """
+        transient = RetryRule(
+            max_retries=-1,
+            wait_seconds=2.0,
+            backoff_factor=2.0,
+            max_wait_seconds=30.0,
+            jitter=True,
+        )
+        return cls(
+            rate_limit=RetryRule(
+                max_retries=-1,
+                backoff_factor=1.5,
+                max_wait_seconds=10.0,
+                jitter=True,
+                error_log_after=30,
+            )
+            if isinstance(rate_limit, _Unset)
+            else rate_limit,
+            timeout=transient if isinstance(timeout, _Unset) else timeout,
+            connection=RetryRule(
+                max_retries=-1,
+                wait_seconds=2.0,
+                backoff_factor=2.0,
+                max_wait_seconds=60.0,
+                jitter=True,
+            )
+            if isinstance(connection, _Unset)
+            else connection,
+            server_error=transient
+            if isinstance(server_error, _Unset)
+            else server_error,
+            http_error=RetryRule() if isinstance(http_error, _Unset) else http_error,
+            response_error=RetryRule(
+                max_retries=5,
+                wait_seconds=2.0,
+                backoff_factor=2.0,
+                max_wait_seconds=30.0,
+                jitter=True,
+            )
+            if isinstance(response_error, _Unset)
+            else response_error,
+            unknown_error=RetryRule()
+            if isinstance(unknown_error, _Unset)
+            else unknown_error,
+            auth=RetryRule(
+                max_retries=5, backoff_factor=2.0, max_wait_seconds=10.0, jitter=True
+            )
+            if isinstance(auth, _Unset)
+            else auth,
+            fallback=RetryRule() if isinstance(fallback, _Unset) else fallback,
+        )
+
+
+def _log_retry(
+    url: str,
+    exc: errors.BaseApiError,
+    category: str,
+    rule: RetryRule,
+    count: int,
+    limit: int,
+    wait: float,
+) -> None:
+    code = exc.err_code
+    if (
+        code is not None
+        and type(code) is not int
+        and not (type(code) is str and re.fullmatch(r"[+-]?[0-9]+", code))
+    ):
+        code = "<invalid>"
+    level = logging.WARNING
+    if category == "auth" and count == 1:
+        level = logging.DEBUG
+    elif rule.error_log_after is not None and count > rule.error_log_after:
+        level = logging.ERROR
+    progress = f"第 {count} 次/无限" if limit == -1 else f"第 {count}/{limit} 次"
+    _LOG.log(
+        level,
+        "请求重试 %s %s %s err_code=%s %s 等待 %g 秒",
+        category,
+        urlsplit(url).path,
+        type(exc).__name__,
+        code,
+        progress,
+        wait,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -284,7 +588,7 @@ class _Transport:
             raise RuntimeError("API client is closed")
 
     async def close(self) -> None:
-        self.state.closed = True
+        self.state.mark_closed()
         session = self.state.session
         if session is not None:
             self.state.session = None
@@ -314,6 +618,8 @@ class _Transport:
                 method, url, allow_redirects=False, **options
             ) as response:
                 status = response.status
+                if status == 408:
+                    raise errors.ApiTimeoutError("领星API请求超时", url=url, err_code=status)
                 if status == 429:
                     raise errors.ApiLimitError(
                         "领星API请求被限流", url=url, err_code=status
@@ -327,6 +633,9 @@ class _Transport:
                         "领星API服务器响应错误", url=url, err_code=status
                     )
                 return await response.read()
+        except errors.ApiTimeoutError:
+            # HTTP 408 已有状态码，不能被下方 TimeoutError 分支重新包装。
+            raise
         except (TimeoutError, ProxyTimeoutError) as exc:
             exc_name = type(exc).__name__
             error_type, message = errors.ApiTimeoutError, "请求超时"
@@ -351,19 +660,83 @@ class _Transport:
             route.AUTH_REFRESH_TOKEN, "refreshToken", refresh_token
         )
 
+    def _plan_retry(
+        self,
+        url: str,
+        exc: errors.BaseApiError,
+        counts: dict[str, int],
+        *,
+        token: bool = False,
+    ) -> float | None:
+        categories = _TRANSIENT if token else _BUSINESS
+        for error_type, category in categories.items():
+            if isinstance(exc, error_type):
+                rule = self.retry.resolve(category)
+                limit = rule.max_retries
+                if token and (limit == -1 or limit > 3):
+                    limit = 3
+                index = counts.get(category, 0)
+                if limit != -1 and index >= limit:
+                    return None
+                counts[category] = index + 1
+                wait = rule._wait(index)
+                _log_retry(url, exc, category, rule, index + 1, limit, wait)
+                return wait
+        return None
+
+    async def _sleep_or_closed(self, wait: float) -> None:
+        self.ensure_open()
+        if wait <= 0:
+            await asyncio.sleep(0)
+        else:
+            try:
+                await asyncio.wait_for(self.state.close_event.wait(), timeout=wait)
+            except TimeoutError:
+                pass
+        self.ensure_open()
+
+    async def _backoff(self, wait: float, sent_retries: int) -> None:
+        try:
+            await self._sleep_or_closed(wait)
+        except (RuntimeError, asyncio.CancelledError) as exc:
+            if sent_retries:
+                exc.add_note(f"重试次数: {sent_retries:d}")
+            raise
+
     async def _request_token(self, url: str, key: str, value: str) -> schema.Token:
-        form = FormData()
-        form.add_field("appId", self.credentials.app_id, content_type="text/plain")
-        form.add_field(key, value, content_type="text/plain")
-        payload = form()
-        raw = await self._send(
-            "POST", url, data=payload, headers={"Content-Type": payload.content_type}
-        )
-        token = _parse_token(url, raw)
+        counts: dict[str, int] = {}
+        retries = 0
+        while True:
+            self.ensure_open()
+            form = FormData()
+            form.add_field("appId", self.credentials.app_id, content_type="text/plain")
+            form.add_field(key, value, content_type="text/plain")
+            payload = form()
+            if counts:
+                retries += 1
+            try:
+                raw = await self._send(
+                    "POST",
+                    url,
+                    data=payload,
+                    headers={"Content-Type": payload.content_type},
+                )
+                token = _parse_token(url, raw)
+            except errors.BaseApiError as exc:
+                wait = self._plan_retry(url, exc, counts, token=True)
+                if wait is None:
+                    if retries:
+                        exc.add_note(f"重试次数: {retries:d}")
+                    raise
+            else:
+                break
+            await self._backoff(wait, retries)
         self.ensure_open()
         self.state.access_token = token.access_token
         self.state.refresh_token = token.refresh_token
         self.state.token_version += 1
+        if retries:
+            _LOG.info("令牌请求恢复成功 %s 重试次数 %d", urlsplit(url).path, retries)
         return token
 
     async def _UpdateToken(self, *, expected_version: int) -> None:
@@ -372,12 +745,23 @@ class _Transport:
             self.ensure_open()
             if self.state.token_version != expected_version:
                 return
-            if self.state.refresh_token is not None:
+            refresh_token = self.state.refresh_token
+            if refresh_token:
                 try:
-                    await self._RefreshToken(self.state.refresh_token)
+                    await self._RefreshToken(refresh_token)
                     return
-                except errors.TokenError:
-                    pass
+                except errors.TokenError as exc:
+                    if (
+                        isinstance(
+                            exc,
+                            (
+                                errors.RefreshTokenExpiredError,
+                                errors.InvalidRefreshTokenError,
+                            ),
+                        )
+                        and self.state.refresh_token == refresh_token
+                    ):
+                        self.state.refresh_token = None
             await self._AccessToken()
 
     @staticmethod
@@ -422,12 +806,10 @@ class _Transport:
             await self._UpdateToken(expected_version=self.state.token_version)
 
         readonly = isinstance(url, Route) and url.readonly
-        counts = {"network": 0, "server_error": 0, "rate_limit": 0}
+        counts: dict[str, int] = {}
         auth_count = 0
-        budget = self.retry.auth_max_retries
-        if readonly:
-            budget += sum(getattr(self.retry, key).max_retries for key in counts)
-        for attempt in range(budget + 1):
+        sent_retries = 0
+        while True:
             self.ensure_open()
             version = self.state.token_version
             token = self.state.access_token
@@ -441,6 +823,10 @@ class _Transport:
             query["sign"] = utils.generate_sign(sign_input, self.credentials.app_cipher)
             request_headers = headers.copy()
             request_headers["Authorization"] = f"Bearer {token}"
+            if counts or auth_count:
+                sent_retries += 1
+            wait: float | None
+            refresh = False
             try:
                 raw = await self._send(
                     method,
@@ -449,37 +835,42 @@ class _Transport:
                     json=request_body,
                     headers=request_headers,
                 )
-                return parse_response_data(url, raw, extract_data)
+                result = parse_response_data(url, raw, extract_data)
             except (
                 errors.AccessTokenExpiredError,
+                errors.InvalidAccessTokenError,
                 errors.SignatureExpiredError,
             ) as exc:
-                if auth_count >= self.retry.auth_max_retries:
-                    raise self._add_request_notes(exc, params, body, attempt) from None
+                rule = self.retry.auth
+                if auth_count >= rule.max_retries:
+                    raise self._add_request_notes(
+                        exc, params, body, sent_retries
+                    ) from None
                 auth_count += 1
-                if isinstance(exc, errors.SignatureExpiredError):
-                    continue
+                refresh = not isinstance(exc, errors.SignatureExpiredError)
+                wait = 0.0 if auth_count == 1 else rule._wait(auth_count - 2)
+                _log_retry(url, exc, "auth", rule, auth_count, rule.max_retries, wait)
+                if auth_count == 1:
+                    wait = None
             except errors.BaseApiError as exc:
-                if isinstance(exc, errors.ApiLimitError):
-                    key = "rate_limit"
-                elif isinstance(exc, errors.InternalServerError):
-                    key = "server_error"
-                elif isinstance(
-                    exc, (errors.InternetConnectionError, errors.ApiTimeoutError)
-                ):
-                    key = "network"
-                else:
-                    raise self._add_request_notes(exc, params, body, attempt) from None
-                rule = getattr(self.retry, key)
-                if not readonly or counts[key] >= rule.max_retries:
-                    raise self._add_request_notes(exc, params, body, attempt) from None
-                counts[key] += 1
-                self.ensure_open()
-                await asyncio.sleep(rule.wait_seconds)
-                continue
+                wait = self._plan_retry(url, exc, counts) if readonly else None
+                if wait is None:
+                    raise self._add_request_notes(
+                        exc, params, body, sent_retries
+                    ) from None
+            else:
+                if counts or auth_count >= 2:
+                    _LOG.info(
+                        "业务请求恢复成功 %s 重试次数 %d",
+                        urlsplit(url).path,
+                        sent_retries,
+                    )
+                return result
+            if wait is not None:
+                await self._backoff(wait, sent_retries)
             # 刷新失败时不关联触发刷新的业务响应。
-            await self._UpdateToken(expected_version=version)
-        raise AssertionError("retry budget exhausted")
+            if refresh:
+                await self._UpdateToken(expected_version=version)
 
 
 _Model = TypeVar("_Model", bound=BaseModel)

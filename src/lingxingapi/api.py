@@ -60,6 +60,23 @@ class API:
         max_tcp_connections: int = 100,
         proxy_connector: ProxyConnector | None = None,
     ) -> None:
+        """创建共享会话和令牌的异步客户端，首次请求时按需获取令牌。
+
+        Args:
+            app_id: 领星应用 ID，编码后须满足 AES 密钥长度要求。
+            app_secret: 非空应用密钥。
+            timeout: 每次请求的总超时秒数，默认 60 秒，不含后续退避。
+            retry: 默认 RetryConfig() 关闭业务重试。交互查询可选
+                RetryConfig.recommended()，后台任务可选 RetryConfig.persistent()。
+                fallback 仅补齐为 None 的业务分类，参数、权限等硬错不重试。
+            max_tcp_connections: 最大并发 TCP 连接数，默认 100。
+            proxy_connector: 可选代理连接器，提供后由它管理连接限制。
+
+        写接口和普通路径不做业务重试，但默认仍可能因 2001003、2001005
+        刷新令牌或因 2001007 重签，三者共享 2 次鉴权重试。若要求业务单发，
+        请指定 retry=RetryConfig(auth=RetryRule(max_retries=0))。冷启动
+        OAuth 请求独立计次，每类瞬时故障最多重试 3 次。关闭客户端可中止退避。
+        """
         if (
             not isinstance(app_id, str)
             or not isinstance(app_secret, str)

@@ -11,6 +11,7 @@ from lingxingapi.base.api import _JSONValue, _Transport, parse_response_data
 from lingxingapi.base.schema import Token as TokenResponse
 from typing import NoReturn
 import asyncio
+import logging
 import traceback
 import pickle
 import threading
@@ -42,7 +43,7 @@ TOKEN = "synthetic-bearer-token-0"
 NEXT_TOKEN = "synthetic-bearer-token-1"
 BUSINESS_URL = route.Route("/synthetic/business", readonly=True)
 RULE = RetryRule(max_retries=3, wait_seconds=0)
-RETRY = RetryConfig(network=RULE, rate_limit=RULE, server_error=RULE)
+RETRY = RetryConfig(timeout=RULE, connection=RULE, rate_limit=RULE, server_error=RULE)
 SUCCESS = {"code": 0, "data": []}
 
 
@@ -474,7 +475,7 @@ def test_bearer_request_errors_never_refresh_retry_fallback_or_expose_token(
     sends = capture_transport(
         monkeypatch, lambda send: {"code": code, "message": "synthetic rejection"}
     )
-    api = make_api()
+    api = make_api(RetryConfig(fallback=RULE))
     update = AsyncMock(side_effect=AssertionError("request rejection must not refresh"))
     monkeypatch.setattr(api._transport, "_UpdateToken", update)
     with pytest.raises(errors.RequestError) as caught:
@@ -645,30 +646,45 @@ def test_successful_token_request_does_not_build_error_notes(
 
 @pytest.mark.parametrize("refresh", [False, True])
 @pytest.mark.parametrize("branch", ["limit", "internal", "offline", "timeout"])
-def test_token_endpoints_do_not_inherit_business_retries(
+@pytest.mark.parametrize("enabled", [False, True])
+def test_token_transient_retries_rebuild_form(
+    enabled: bool,
+    caplog: pytest.LogCaptureFixture,
     monkeypatch: pytest.MonkeyPatch,
     branch: str,
     refresh: bool,
 ) -> None:
+    caplog.set_level(logging.INFO, logger="lingxingapi")
     count = 0
 
-    def reply(send: dict[str, object]) -> dict[str, object]:
+    def reply(send: dict[str, object]) -> dict[str, object] | Exception:
         nonlocal count
         count += 1
+        if count == 1 and branch == "offline":
+            return ClientConnectionError()
         if count == 1:
             return {"code": 103 if branch == "limit" else 500} if branch in {"limit", "internal"} else TimeoutError("synthetic")
         return token_response()
 
     sends = capture_transport(monkeypatch, reply)
-    api = make_api(RETRY)
+    api = make_api(RETRY if enabled else None)
 
     async def run() -> TokenResponse:
         async with api:
             return await api.RefreshToken(api._state.refresh_token) if refresh else await api.AccessToken()
 
-    with pytest.raises(errors.RequestError):
-        asyncio.run(run())
-    assert len(sends) == 1
+    if enabled:
+        assert asyncio.run(run()).access_token == NEXT_TOKEN
+        assert len(sends) == 2
+        assert sends[0]["multipart_payload"] is not sends[1]["multipart_payload"]
+        assert sends[0]["form"] == sends[1]["form"]
+        assert sends[0]["headers"]["Content-Type"] != sends[1]["headers"]["Content-Type"]
+        assert "令牌请求恢复成功" in caplog.text
+        assert "synthetic-bearer" not in caplog.text
+    else:
+        with pytest.raises(errors.RequestError):
+            asyncio.run(run())
+        assert len(sends) == 1
     assert sends[0]["query"] is None and sends[0]["body"] is None
     assert sends[0]["form"]["appId"] == APP_ID
     assert sends[0]["url"] == (route.AUTH_REFRESH_TOKEN if refresh else route.AUTH_GET_TOKEN)
@@ -907,7 +923,7 @@ def test_writes_send_once(monkeypatch: pytest.MonkeyPatch, url: str, failure: in
     sends = capture_transport(monkeypatch, reply)
 
     async def run() -> None:
-        async with make_api(RETRY) as api:
+        async with make_api(RetryConfig.persistent()) as api:
             with pytest.raises(errors.RequestError):
                 await api.sales._request_with_sign("POST", url)
 
@@ -915,11 +931,11 @@ def test_writes_send_once(monkeypatch: pytest.MonkeyPatch, url: str, failure: in
     assert [item["url"] for item in sends] == [url]
 
 
-@pytest.mark.parametrize("code", [2001003, 2001007])
+@pytest.mark.parametrize("code", [2001003, 2001005, 2001007])
 @pytest.mark.parametrize("limit", [0, 1, 2])
 @pytest.mark.parametrize("peer_refresh", [True, False])
 def test_auth_budget(monkeypatch: pytest.MonkeyPatch, code: int, limit: int, peer_refresh: bool) -> None:
-    api = make_api(RetryConfig(auth_max_retries=limit, network=RULE))
+    api = make_api(RetryConfig(auth=RetryRule(max_retries=limit, wait_seconds=0), timeout=RULE, connection=RULE))
     url = product_route.EDIT_PRODUCT
 
     def reply(send: dict[str, object]) -> dict[str, object]:
@@ -933,12 +949,17 @@ def test_auth_budget(monkeypatch: pytest.MonkeyPatch, code: int, limit: int, pee
 
     async def run() -> None:
         async with api:
-            with pytest.raises(errors.AccessTokenExpiredError if code == 2001003 else errors.SignatureExpiredError):
+            expected = {
+                2001003: errors.AccessTokenExpiredError,
+                2001005: errors.InvalidAccessTokenError,
+                2001007: errors.SignatureExpiredError,
+            }
+            with pytest.raises(expected[code]):
                 await api.product._request_with_sign("POST", url)
 
     asyncio.run(run())
     assert sum(item["url"] == url for item in sends) == limit + 1
-    assert sum(item["url"] != url for item in sends) == (limit if code == 2001003 and not peer_refresh else 0)
+    assert sum(item["url"] != url for item in sends) == (limit if code != 2001007 and not peer_refresh else 0)
 
 
 @pytest.mark.parametrize("data", [None, [], 1, "x", *[{"code": value} for value in
@@ -1051,18 +1072,18 @@ def test_reject_invalid_settings(value: object) -> None:
             API(APP_ID, "synthetic", **{name: value})
     for name in ("wait_seconds", "max_retries"):
         with pytest.raises(ValueError):
-            RetryRule(**{name: value})
+            RetryRule(**{name: -2 if name == "max_retries" and value == -1 else value})
     with pytest.raises(ValueError):
-        RetryConfig(auth_max_retries=value)
+        RetryConfig(auth=RetryRule(max_retries=value))
 
 
 def test_immutable_retry_and_constructor_limits() -> None:
     with pytest.raises(ValueError):
-        RETRY.network.max_retries = 10
+        RETRY.connection.max_retries = 10
     with pytest.raises(ValueError):
-        RETRY.network = RetryRule()
+        RETRY.connection = RetryRule()
     with pytest.raises(ValueError):
-        RetryConfig(auth_max_retries=11)
+        RetryConfig(auth=RetryRule(max_retries=11))
     for app_id in (None, "short"):
         with pytest.raises(errors.ApiSettingsError):
             API(app_id, "synthetic")
@@ -1213,7 +1234,7 @@ def test_unexpected_validation_error_is_detached(monkeypatch: pytest.MonkeyPatch
 
 
 def test_close_before_network_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
-    api = make_api(RetryConfig(network=RetryRule(max_retries=1, wait_seconds=0.2)))
+    api = make_api(RetryConfig(connection=RetryRule(max_retries=1, wait_seconds=0.2)))
     sleep = AsyncMock()
 
     async def run() -> None:
@@ -1624,3 +1645,330 @@ def test_snapshot_preserves_ordinary_containers() -> None:
     assert snapshot == raw
     assert type(snapshot[None]) is tuple
     assert tuple(map(type, snapshot[None])) == (list, set, frozenset)
+
+
+@pytest.mark.parametrize(
+    ("category", "failure", "expected"),
+    [
+        ("timeout", 408, errors.ApiTimeoutError),
+        ("rate_limit", 429, errors.ApiLimitError),
+        ("rate_limit", {"code": 3001008}, errors.TooManyRequestsError),
+        ("connection", ClientConnectionError(), errors.InternetConnectionError),
+        ("server_error", 503, errors.InternalServerError),
+        ("http_error", 404, errors.ServerError),
+        ("response_error", b"invalid", errors.ResponseDataError),
+        ("unknown_error", {"code": -1}, errors.UnknownRequestError),
+    ],
+)
+def test_exact_retry_bucket(
+    monkeypatch: pytest.MonkeyPatch,
+    category: str,
+    failure: object,
+    expected: type[errors.BaseApiError],
+) -> None:
+    sends = capture_transport(monkeypatch, lambda _: failure)
+    api = make_api(RetryConfig(**{category: RULE}))
+    with pytest.raises(expected) as caught:
+        asyncio.run(send_business(api))
+    assert type(caught.value) is expected
+    if isinstance(failure, int):
+        assert caught.value.err_code == failure
+    assert len(sends) == 4
+    assert caught.value.__notes__[-1] == "重试次数: 3"
+
+
+@pytest.mark.parametrize(
+    "hard",
+    [
+        errors.ApiProxyError,
+        errors.ApiSettingsError,
+        errors.InvalidParametersError,
+        errors.AppIdOrSecretError,
+        errors.UnauthorizedApiError,
+        errors.UnauthorizedRequestIpError,
+        errors.InvalidApiUrlError,
+        errors.BusinessOperationError,
+        errors.InvalidSignatureError,
+    ],
+)
+def test_no_fallback_for_hard_errors(
+    monkeypatch: pytest.MonkeyPatch, hard: type[errors.BaseApiError]
+) -> None:
+    sends = capture_transport(monkeypatch, lambda _: hard("synthetic"))
+    with pytest.raises(hard):
+        asyncio.run(send_business(make_api(RetryConfig(fallback=RULE))))
+    assert len(sends) == 1
+
+
+def test_outer_validation_never_retries(monkeypatch: pytest.MonkeyPatch) -> None:
+    from pydantic import ValidationError
+
+    sends = capture_transport(monkeypatch, lambda _: {"code": 0, "data": [{}]})
+
+    async def run() -> None:
+        async with make_api(RetryConfig(response_error=RULE)) as api:
+            await api.basic.Marketplaces()
+
+    with pytest.raises(ValidationError):
+        asyncio.run(run())
+    assert len(sends) == 1
+
+
+def test_independent_buckets(monkeypatch: pytest.MonkeyPatch) -> None:
+    shared = RetryRule(max_retries=2, backoff_factor=2)
+    api = make_api(RetryConfig(timeout=shared, server_error=shared))
+    responses = iter([408, 503, 408, 503, SUCCESS])
+    capture_transport(monkeypatch, lambda _: next(responses))
+    sleep = AsyncMock()
+    monkeypatch.setattr(api._transport, "_sleep_or_closed", sleep)
+    assert asyncio.run(send_business(api)) == SUCCESS
+    assert [call.args for call in sleep.await_args_list] == [(1,), (1,), (2,), (2,)]
+
+
+@pytest.mark.parametrize("first_only", [True, False])
+def test_shared_auth_progress(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, first_only: bool
+) -> None:
+    caplog.set_level(logging.DEBUG, logger="lingxingapi")
+    api = make_api(
+        RetryConfig(auth=RetryRule(max_retries=3, backoff_factor=2, error_log_after=2))
+    )
+    responses = iter([2001005, 0] if first_only else [2001005, 2001007, 2001003, 0])
+    sends = capture_transport(
+        monkeypatch,
+        lambda send: (
+            token_response()
+            if send["url"] == route.AUTH_REFRESH_TOKEN
+            else {"code": next(responses)}
+        ),
+    )
+    sleep = AsyncMock()
+    monkeypatch.setattr(api._transport, "_sleep_or_closed", sleep)
+    assert asyncio.run(send_business(api)) == {"code": 0}
+    assert [call.args for call in sleep.await_args_list] == (
+        [] if first_only else [(1,), (2,)]
+    )
+    assert_signed_send(api, sends[2], NEXT_TOKEN)
+    levels = [
+        record.levelname for record in caplog.records if record.name == "lingxingapi"
+    ]
+    assert levels == (
+        ["DEBUG"] if first_only else ["DEBUG", "WARNING", "ERROR", "INFO"]
+    )
+
+
+def test_auth_budget_survives_business_retry(monkeypatch: pytest.MonkeyPatch) -> None:
+    responses = iter([{"code": 2001007}, 408, {"code": 2001005}, {"code": 2001003}])
+    sends = capture_transport(
+        monkeypatch,
+        lambda send: (
+            token_response()
+            if send["url"] == route.AUTH_REFRESH_TOKEN
+            else next(responses)
+        ),
+    )
+    api = make_api(
+        RetryConfig(timeout=RULE, auth=RetryRule(max_retries=2, wait_seconds=0))
+    )
+    with pytest.raises(errors.AccessTokenExpiredError) as caught:
+        asyncio.run(send_business(api))
+    assert len(sends) == 5
+    assert caught.value.__notes__[-1] == "重试次数: 3"
+
+
+@pytest.mark.parametrize("threshold", [2, None])
+def test_safe_retry_logs(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    threshold: int | None,
+) -> None:
+    caplog.set_level(logging.INFO, logger="lingxingapi")
+    rule = RetryRule(max_retries=-1, error_log_after=threshold)
+    api = make_api(RetryConfig(fallback=rule))
+    monkeypatch.setattr(api._transport, "_sleep_or_closed", AsyncMock())
+    responses = iter(
+        [
+            {"code": "private-code", "message": "private-message"},
+            {"code": "１２x"},
+            {"code": "oops"},
+            *([429] * 40),
+            SUCCESS,
+        ]
+    )
+    sends = capture_transport(monkeypatch, lambda _: next(responses))
+    url = route.Route("/safe?private-query#private-fragment", readonly=True)
+
+    async def run() -> None:
+        async with api:
+            await api.basic._request_with_sign(
+                "POST", url, {"id": "private-param"}, {"name": "private-body"}
+            )
+
+    asyncio.run(run())
+    assert len(sends) == 44
+    records = [record for record in caplog.records if record.name == "lingxingapi"]
+    assert len(records) == 44
+    assert all(not record.exc_info for record in records)
+    assert all("/safe " in record.message for record in records)
+    assert all(
+        secret not in caplog.text
+        for secret in ("private", TOKEN, "１２", "oops", APP_ID)
+    )
+    assert caplog.text.count("err_code=<invalid>") == 3
+    assert "第 40 次/无限" in caplog.text
+    assert "ApiLimitError err_code=429" in caplog.text
+    assert records[1].levelno == logging.WARNING
+    assert records[2].levelno == (logging.ERROR if threshold else logging.WARNING)
+    assert records[-2].levelno == records[2].levelno
+    assert records[-1].levelno == logging.INFO
+
+
+@pytest.mark.parametrize("failure", [408, 429, 503, ClientConnectionError()])
+@pytest.mark.parametrize("limit", [-1, 8, 1])
+def test_token_retry_bound(
+    monkeypatch: pytest.MonkeyPatch, failure: object, limit: int
+) -> None:
+    api = make_api(RetryConfig(fallback=RetryRule(max_retries=limit)))
+    monkeypatch.setattr(api._transport, "_sleep_or_closed", AsyncMock())
+    sends = capture_transport(
+        monkeypatch,
+        lambda send: {"code": 2001005} if send["url"] == BUSINESS_URL else failure,
+    )
+    with pytest.raises(errors.RequestError) as caught:
+        asyncio.run(
+            send_business(api, params={"id": "private"}, body={"name": "private"})
+        )
+    retries = 1 if limit == 1 else 3
+    assert len(sends) == retries + 2
+    assert caught.value.__notes__ == [f"重试次数: {retries}"]
+    assert len({id(send["multipart_payload"]) for send in sends[1:]}) == retries + 1
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        404,
+        {"code": -1},
+        {"code": 0, "data": {}},
+        b"invalid",
+        errors.ApiProxyError("proxy"),
+        {"code": 3001025},
+    ],
+)
+def test_token_exclusions(monkeypatch: pytest.MonkeyPatch, failure: object) -> None:
+    sends = capture_transport(monkeypatch, lambda _: failure)
+
+    async def run() -> None:
+        async with make_api(RetryConfig(fallback=RULE)) as api:
+            await api.AccessToken()
+
+    with pytest.raises(errors.BaseApiError):
+        asyncio.run(run())
+    assert len(sends) == 1
+
+
+@pytest.mark.parametrize("code", [2001008, 2001009, 2001003])
+@pytest.mark.parametrize("changed", [True, False])
+def test_refresh_cleanup_and_context(
+    monkeypatch: pytest.MonkeyPatch, changed: bool, code: int
+) -> None:
+    api = make_api()
+    original = api._state.refresh_token
+
+    def reply(send: dict[str, object]) -> dict[str, int]:
+        if send["url"] == route.AUTH_REFRESH_TOKEN:
+            if changed:
+                api._state.refresh_token = "synthetic-new-cache"
+            return {"code": code}
+        return {"code": 2001002}
+
+    sends = capture_transport(monkeypatch, reply)
+
+    async def run() -> None:
+        async with api:
+            await api._transport._UpdateToken(expected_version=0)
+
+    with pytest.raises(errors.AppIdOrSecretError) as caught:
+        asyncio.run(run())
+    assert len(sends) == 2
+    assert caught.value.__context__ is None
+    assert api._state.refresh_token == (
+        "synthetic-new-cache" if changed else original if code == 2001003 else None
+    )
+
+
+@pytest.mark.parametrize("token", [False, True])
+@pytest.mark.parametrize("cancel", [False, True])
+@pytest.mark.parametrize("already_sent", [0, 1])
+def test_interrupt_long_wait(
+    monkeypatch: pytest.MonkeyPatch, token: bool, cancel: bool, already_sent: int
+) -> None:
+    api = make_api(
+        RetryConfig(
+            timeout=RULE, rate_limit=RetryRule(max_retries=-1, wait_seconds=3600)
+        )
+    )
+    waiting = asyncio.Event()
+
+    def reply(send: dict[str, object]) -> int:
+        if len(sends) <= already_sent:
+            return 408
+        waiting.set()
+        return 429
+
+    sends = capture_transport(monkeypatch, reply)
+
+    async def run() -> None:
+        async with api:
+            task = asyncio.create_task(
+                api.AccessToken()
+                if token
+                else api.basic._request_with_sign("GET", BUSINESS_URL)
+            )
+            await asyncio.wait_for(waiting.wait(), timeout=1)
+            assert api._state.token_lock.locked() is token
+            if cancel:
+                task.cancel()
+            else:
+                await api.close()
+            with pytest.raises(
+                asyncio.CancelledError if cancel else RuntimeError
+            ) as caught:
+                await asyncio.wait_for(task, timeout=1)
+            if not cancel:
+                assert str(caught.value) == "API client is closed"
+            assert getattr(caught.value, "__notes__", []) == (
+                ["重试次数: 1"] if already_sent else []
+            )
+            assert not api._state.token_lock.locked()
+
+    asyncio.run(run())
+    assert len(sends) == already_sent + 1
+
+
+def test_persistent_token_buckets_are_independently_bounded(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    api = make_api(RetryConfig.persistent())
+    sleep = AsyncMock()
+    monkeypatch.setattr(api._transport, "_sleep_or_closed", sleep)
+    responses = iter([408, 429, 500, ClientConnectionError()] * 3 + [408])
+    sends = capture_transport(monkeypatch, lambda _: next(responses))
+
+    async def run() -> None:
+        async with api:
+            await api.AccessToken()
+
+    with pytest.raises(errors.ApiTimeoutError) as caught:
+        asyncio.run(run())
+    assert caught.value.__notes__ == ["重试次数: 12"]
+    assert len(sends) == 13
+    assert sleep.await_count == 12
+
+
+def test_positive_backoff_expires_normally(monkeypatch: pytest.MonkeyPatch) -> None:
+    responses = iter([408, SUCCESS])
+    sends = capture_transport(monkeypatch, lambda _: next(responses))
+    api = make_api(RetryConfig(timeout=RetryRule(max_retries=1, wait_seconds=0.001)))
+    assert asyncio.run(send_business(api)) == SUCCESS
+    assert len(sends) == 2

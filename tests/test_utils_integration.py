@@ -213,7 +213,7 @@ def test_actual_exchange_rate_error_keeps_positive_number_wording(value: str) ->
 
 
 def make_api(request: pytest.FixtureRequest) -> BaseAPI:
-    api = API("0" * 16, "synthetic", retry=RetryConfig(network=RetryRule(max_retries=1, wait_seconds=0))).basic
+    api = API("0" * 16, "synthetic", retry=RetryConfig(timeout=RetryRule(max_retries=1, wait_seconds=0))).basic
     api._state.session = SimpleNamespace(closed=False, request=request)
     api._state.access_token = "synthetic-token-0"
     return api
@@ -352,3 +352,132 @@ def test_transport_classification(failure: type[Exception], expected: type[Excep
     assert error.message == f"{message} ({failure.__name__})"
     assert "private-network-detail" not in str(error)
     assert "private-network-detail" not in repr(vars(error))
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"max_retries": -2},
+        {"max_retries": -1, "wait_seconds": 0},
+        {"wait_seconds": 0, "backoff_factor": 1.1},
+        {"max_retries": -1, "backoff_factor": 2},
+        {"max_retries": 1025, "backoff_factor": 2},
+        {"max_retries": 2, "wait_seconds": 1e308, "backoff_factor": 2},
+        {"max_wait_seconds": 0.9},
+        {"backoff_factor": 0.9},
+        {"error_log_after": 0},
+        {"jitter": 1},
+        {"jitter": "true"},
+        {"extra": 1},
+    ],
+)
+def test_invalid_retry_rule(options: dict[str, object]) -> None:
+    with pytest.raises(ValidationError):
+        RetryRule(**options)
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "max_retries",
+        "wait_seconds",
+        "backoff_factor",
+        "max_wait_seconds",
+        "error_log_after",
+    ],
+)
+@pytest.mark.parametrize("value", [True, "2", float("nan"), float("inf")])
+def test_retry_numeric_strictness(key: str, value: object) -> None:
+    with pytest.raises(ValidationError):
+        RetryRule(**{key: value})
+
+
+def test_retry_saturation_and_jitter(monkeypatch: pytest.MonkeyPatch) -> None:
+    for factor in (None, 1.0):
+        assert RetryRule(wait_seconds=0, backoff_factor=factor)._wait(10000) == 0
+        assert RetryRule(wait_seconds=2, backoff_factor=factor)._wait(10000) == 2
+    rule = RetryRule(max_retries=-1, backoff_factor=2, max_wait_seconds=10, jitter=True)
+    assert rule._cap(10_000) == 10
+    for index in range(12):
+        cap = min(2**index, 10)
+        assert cap / 2 <= rule._wait(index) <= cap
+    uniform = Mock(side_effect=lambda low, high: low)
+    monkeypatch.setattr("random.uniform", uniform)
+    assert [rule._wait(i) for i in range(5)] == [0.5, 1, 2, 4, 5]
+    assert uniform.call_args.args == (5.0, 10.0)
+
+
+def test_retry_resolution_and_overrides() -> None:
+    default = RetryConfig()
+    for name in (
+        "rate_limit",
+        "timeout",
+        "connection",
+        "server_error",
+        "http_error",
+        "response_error",
+        "unknown_error",
+    ):
+        assert getattr(default, name) is None
+        assert default.resolve(name) is default.fallback
+    assert default.fallback == RetryRule(max_retries=0)
+    assert default.resolve("auth") == RetryRule(max_retries=2)
+    for name in ("network", "fallback", "auth_max_retries", "invalid"):
+        with pytest.raises(ValueError):
+            default.resolve(name)
+    for limit in (0, 10):
+        assert RetryConfig(auth=RetryRule(max_retries=limit)).auth.max_retries == limit
+    fallback = RetryRule(max_retries=7)
+    for preset in (RetryConfig.recommended, RetryConfig.persistent):
+        config = preset(
+            timeout=None, fallback=fallback, auth=RetryRule(), unknown_error=fallback
+        )
+        assert config.resolve("timeout") is fallback
+        assert config.resolve("unknown_error") is fallback
+        assert config.resolve("auth") == config.resolve("http_error") == RetryRule()
+        assert config.resolve("server_error") != fallback
+        for limit in (-1, 11):
+            with pytest.raises(ValidationError):
+                preset(auth=RetryRule(max_retries=limit))
+        with pytest.raises(ValidationError):
+            preset(connection={"max_retries": "1"})
+        with pytest.raises(ValidationError):
+            preset(fallback=None)
+    for name in ("network", "auth_max_retries"):
+        with pytest.raises(ValidationError):
+            RetryConfig(**{name: 1})
+
+
+def test_retry_presets() -> None:
+    def rule(
+        n: int, wait: float, factor: float, cap: float, threshold: int = 20
+    ) -> RetryRule:
+        return RetryRule(
+            max_retries=n,
+            wait_seconds=wait,
+            backoff_factor=factor,
+            max_wait_seconds=cap,
+            jitter=True,
+            error_log_after=threshold,
+        )
+
+    assert RetryConfig.recommended() == RetryConfig(
+        rate_limit=rule(10, 1, 1.5, 10),
+        timeout=rule(5, 1, 2, 30),
+        connection=rule(5, 1, 2, 30),
+        server_error=rule(5, 1, 2, 30),
+        response_error=rule(3, 1, 2, 10),
+        http_error=RetryRule(),
+        unknown_error=RetryRule(),
+        auth=rule(3, 1, 2, 5),
+    )
+    assert RetryConfig.persistent() == RetryConfig(
+        rate_limit=rule(-1, 1, 1.5, 10, 30),
+        timeout=rule(-1, 2, 2, 30),
+        connection=rule(-1, 2, 2, 60),
+        server_error=rule(-1, 2, 2, 30),
+        response_error=rule(5, 2, 2, 30),
+        http_error=RetryRule(),
+        unknown_error=RetryRule(),
+        auth=rule(5, 1, 2, 10),
+    )
