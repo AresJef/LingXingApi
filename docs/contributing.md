@@ -2,7 +2,7 @@
 
 先遵守 [AGENTS.md](../AGENTS.md) 的最高工程原则与禁止局部补丁的纪律，确认允许修改的接口和文件。在 feature worktree 根目录操作，保留已有修改。按[架构说明](architecture.md)确定入口、共享依赖和对应测试。
 
-## 安装 Python 3.12 或更新版本
+## 安装 Python 3.13 或更新版本
 
 构建、依赖与测试配置统一维护在 [pyproject.toml](../pyproject.toml)，源码树不另设 `setup.cfg` 或 `requirements.txt`。Orca 会等待初始化完成。手动搭建或重跑时执行下列命令。
 
@@ -12,7 +12,7 @@ source .venv/bin/activate
 python -I -c "import lingxingapi, pytest, yaml; print(lingxingapi.__file__)"
 ```
 
-[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.12+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。脚本核验本树环境、SDK 来源和 pytest、PyYAML 的导入。最后一行应指向本树的 `src/lingxingapi/__init__.py`。
+[初始化脚本](../scripts/orca_setup.sh) 优先使用 uv，否则用 Python 3.13+ 的 `python3 -m venv` 和 pip 安装 `-e '.[test]'`。脚本核验本树环境、SDK 来源和 pytest、PyYAML 的导入。最后一行应指向本树的 `src/lingxingapi/__init__.py`。
 若脚本拒绝已有环境，先核对 `.venv` 是否为软链、解释器能否运行及 `sys.prefix` 的物理路径。保留其他树的环境，在自己的工作树使用独立环境再运行脚本。
 
 ## 修改接口与说明

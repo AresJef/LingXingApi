@@ -4,7 +4,7 @@ LingXingApi 是领星 ERP 的异步 Python 客户端。你可以按业务板块�
 
 ## 安装
 
-需要 Python 3.12 或更高版本。以下命令分别从 PyPI 和 GitHub 安装，任选一种。
+需要 Python 3.13 或更高版本。以下命令分别从 PyPI 和 GitHub 安装，任选一种。
 
 ```bash
 python -m pip install lingxingapi
@@ -107,7 +107,7 @@ if first_page.next_token:
 5. 子板块不再暴露 `close()`、`__aenter__`、`__aexit__`、`_AccessToken` 或内部凭据。统一由顶层客户端管理会话。执行 `await client.close()` 后无法重新打开，需要继续调用时请新建 `API` 实例。
 6. `AsyncSshSocksTunnelConfig` 默认启用 `verify_host_key=True`。请提前配置已知主机文件，文件缺失或主机密钥校验失败时连接会中止。默认健康检查地址全部使用 HTTPS，检查时禁止跳转。自定义地址也请使用 HTTPS。
 7. 自定义接入代码请将 `BaseAPI._handle_response_data` 改为调用 `lingxingapi.base.api` 的无状态函数 `parse_response_data(url, res_data, extract_data=False)`，传入响应字节。`utils.py` 已移除未使用的函数和外网 TCP 探活逻辑，请清理相关引用。
-8. 运行时依赖显式加入 `multidict`，移除对 `numpy` 和 `typing-extensions` 的直接依赖。如果应用本身使用后两者，请在应用中自行声明。
+8. 最低支持的 Python 版本提升至 3.13。运行时依赖显式加入 `multidict`，移除对 `numpy` 和 `typing-extensions` 的直接依赖。如果应用本身使用后两者，请在应用中自行声明。
 
 ## 开发与测试
 

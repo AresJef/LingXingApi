@@ -17,12 +17,12 @@ fail() {
 if command -v uv >/dev/null 2>&1; then
     installer=uv
     if [[ ! -e "$venv" ]]; then
-        uv venv --python ">=3.12" "$venv"
+        uv venv --python ">=3.13" "$venv"
     fi
 else
     installer=pip
-    python3 -I -c 'import sys; sys.exit(sys.version_info < (3, 12))' ||
-        fail "python3 >= 3.12 is required without uv"
+    python3 -I -c 'import sys; sys.exit(sys.version_info < (3, 13))' ||
+        fail "python3 >= 3.13 is required without uv"
     if [[ ! -e "$venv" ]]; then
         python3 -m venv "$venv"
     fi
@@ -33,8 +33,8 @@ fi
 from pathlib import Path
 import sys
 
-if sys.version_info < (3, 12):
-    raise SystemExit(".venv requires Python >= 3.12")
+if sys.version_info < (3, 13):
+    raise SystemExit(".venv requires Python >= 3.13")
 if Path(sys.prefix).resolve() != Path(sys.argv[1]) / ".venv":
     raise SystemExit("refusing to install into another environment")
 PY
