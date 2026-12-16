@@ -15,6 +15,7 @@ import textwrap
 from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path
+from types import MappingProxyType
 from typing import get_args, get_type_hints
 
 ROOT = Path(__file__).parents[1]
@@ -29,6 +30,39 @@ GATES = {
 }
 
 
+def _check_registry_bindings(node: ast.AST, declaration: ast.Name) -> None:
+    """拒绝模块作用域内除声明目标外的注册表绑定和删除。"""
+    if node is declaration:
+        return
+    match node:
+        case ast.Name(id=name, ctx=ast.Store() | ast.Del()):
+            binding = name
+        case ast.alias(name=name, asname=alias):
+            binding = alias or name.partition(".")[0]
+        case ast.FunctionDef() | ast.AsyncFunctionDef() | ast.ClassDef():
+            binding = node.name
+        case ast.ExceptHandler() | ast.MatchAs() | ast.MatchStar():
+            binding = node.name
+        case ast.MatchMapping():
+            binding = node.rest
+        case _:
+            binding = None
+    if binding == "API_MODULES":
+        raise ValueError("unexpected API_MODULES binding")
+
+    for child in ast.iter_child_nodes(node):
+        # 定义头仍在外层求值，函数和类的语句体、lambda 的表达式体另有作用域。
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if isinstance(child, ast.stmt):
+                continue
+        if isinstance(node, ast.Lambda) and child is node.body:
+            continue
+        # 推导式循环变量是局部的，但赋值表达式绑定到外层作用域。
+        if isinstance(node, ast.comprehension) and child is node.target:
+            continue
+        _check_registry_bindings(child, declaration)
+
+
 def _load_api_modules(root: Path) -> dict[str, str]:
     """仅解析被检树的注册声明，不执行 SDK 代码。"""
     from support.hygiene_checks import linked
@@ -37,24 +71,20 @@ def _load_api_modules(root: Path) -> dict[str, str]:
     if root.is_symlink() or linked(root, relative) or not (root / relative).is_file():
         raise ValueError("missing or linked api.py")
     tree = ast.parse((root / relative).read_text(encoding="utf-8"))
-    registry = None
     for node in tree.body:
-        if not isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        elif isinstance(node, ast.AnnAssign):
+            target = node.target
+        else:
             continue
-        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-        if not any(
-            isinstance(part, ast.Name) and part.id == "API_MODULES"
-            and isinstance(part.ctx, ast.Store)
-            for target in targets for part in ast.walk(target)
-        ):
-            continue
-        if (
-            registry is not None or isinstance(node, ast.AugAssign)
-            or len(targets) != 1 or not isinstance(targets[0], ast.Name)
-            or node.value is None
-        ):
-            raise ValueError("invalid API_MODULES assignment")
-        registry = node.value
+        if isinstance(target, ast.Name) and target.id == "API_MODULES":
+            _check_registry_bindings(tree, target)
+            registry = node.value
+            break
+    else:
+        raise ValueError("missing direct API_MODULES declaration")
+
     if not (
         isinstance(registry, ast.Call)
         and isinstance(registry.func, ast.Name)
@@ -426,7 +456,11 @@ def scan_project(
             if not name.startswith("_") and isinstance(prop, property)
             and prop.fget is not None and prop.fset is None and prop.fdel is None
         }
-        if properties.keys() != modules.keys() or API_MODULES.keys() != modules.keys():
+        if (
+            not isinstance(API_MODULES, MappingProxyType)
+            or properties.keys() != modules.keys()
+            or API_MODULES.keys() != modules.keys()
+        ):
             issues.append("MODULE_SCOPE: API properties and registry differ")
             return incomplete()
         for name, class_name in modules.items():

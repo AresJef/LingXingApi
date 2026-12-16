@@ -2112,6 +2112,21 @@ def test_client_registry_mismatch(
         assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
 
 
+def incomplete_report(mode: str) -> dict[str, object]:
+    return {
+        "baseline_mode": mode,
+        "registered_scenes": 0,
+        "registered_methods": 0,
+        "methods": [],
+        "models": [],
+        "unconnected_methods": {},
+        "annotation_check": "incomplete",
+        "example_gap_check": "not_run",
+        "documentation_only_files_compared": [],
+        "validator_cls_sources_checked": [],
+    }
+
+
 def test_top_level_deletion_keeps_complete_json(tmp_path: Path) -> None:
     root = baseline_repo(tmp_path)
     missing = "src/lingxingapi/api.py"
@@ -2130,18 +2145,7 @@ def test_top_level_deletion_keeps_complete_json(tmp_path: Path) -> None:
         issues = report.pop("issues")
         assert any(issue.startswith(missing + ": SEMANTICS") for issue in issues)
         assert any(issue.startswith("MODULE_SCOPE:") for issue in issues)
-        assert report == {
-            "baseline_mode": mode,
-            "registered_scenes": 0,
-            "registered_methods": 0,
-            "methods": [],
-            "models": [],
-            "unconnected_methods": {},
-            "annotation_check": "incomplete",
-            "example_gap_check": "not_run",
-            "documentation_only_files_compared": [],
-            "validator_cls_sources_checked": [],
-        }
+        assert report == incomplete_report(mode)
 
 
 @pytest.mark.parametrize("relative", ["src/lingxingapi/api.py", "src/lingxingapi"])
@@ -2198,3 +2202,88 @@ def test_syntax_error_skips_example_parser(tmp_path: Path, monkeypatch: pytest.M
     assert any("SEMANTICS after: invalid Python syntax" in issue for issue in result["issues"])
     assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
     forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize("value", ["MappingProxyType(dict(sorted(API_MODULES.items())))", "None"])
+def test_cli_rejects_conditional_registry_before_sdk_import(tmp_path: Path, value: str) -> None:
+    root = baseline_repo(tmp_path)
+    package = root / "src/lingxingapi"
+    put(package / "__init__.py", 'raise AssertionError("unexpected SDK import")\n')
+    with (package / "api.py").open("a", encoding="utf-8") as source:
+        source.write(f"\nif sys.version_info >= (3, 13):\n    API_MODULES = {value}\n")
+    result = subprocess.run(
+        [sys.executable, "-B", "scripts/check_project_rules.py", "--json"],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1
+    assert result.stderr == ""
+    assert json.loads(result.stdout) == {
+        **incomplete_report("none"),
+        "issues": ["MODULE_SCOPE: invalid or missing API_MODULES"],
+    }
+
+
+@pytest.mark.parametrize("binding", [
+    "if flag:\n    API_MODULES: T = other",
+    "while flag:\n    API_MODULES |= other",
+    "for _, API_MODULES in entries: pass",
+    "async for API_MODULES in entries: pass",
+    "with manager as API_MODULES: pass",
+    "async with manager as API_MODULES: pass",
+    "try:\n    if flag: del API_MODULES\nfinally: pass",
+    "try: pass\nexcept Error as API_MODULES: pass",
+    "try: pass\nexcept* Error as API_MODULES: pass",
+    "if (API_MODULES := other): pass",
+    "import pkg as API_MODULES",
+    "import API_MODULES.submodule",
+    "from pkg import other as API_MODULES",
+    "from pkg import API_MODULES",
+    "match obj:\n    case API_MODULES: pass",
+    "match obj:\n    case [*API_MODULES]: pass",
+    "match obj:\n    case {**API_MODULES}: pass",
+    "def API_MODULES(): pass",
+    "async def API_MODULES(): pass",
+    "class API_MODULES: pass",
+    "@(API_MODULES := decorator)\ndef f(): pass",
+    "def f(x=(API_MODULES := other)): pass",
+    "def f() -> (API_MODULES := other): pass",
+    "class C((API_MODULES := base)): pass",
+    "f = lambda x=(API_MODULES := other): x",
+    "items = [(API_MODULES := x) for x in entries]",
+])
+def test_module_registry_rebinding(tmp_path: Path, binding: str) -> None:
+    put(tmp_path / "src/lingxingapi/api.py", "API_MODULES = MappingProxyType({'a': A})\n" + binding)
+    with pytest.raises(ValueError):
+        rules_cli._load_api_modules(tmp_path)
+
+
+def test_local_registry_names_do_not_rebind_module(tmp_path: Path) -> None:
+    put(tmp_path / "src/lingxingapi/api.py", """
+API_MODULES: T = MappingProxyType({'a': A})
+def f():
+    API_MODULES = None
+async def g(API_MODULES):
+    del API_MODULES
+class C:
+    API_MODULES = other
+local = lambda: (API_MODULES := other)
+items = [API_MODULES for API_MODULES in entries]
+obj.API_MODULES = API_MODULES
+""")
+    assert rules_cli._load_api_modules(tmp_path) == {"a": "A"}
+
+
+@pytest.mark.parametrize("replacement", [None, {}])
+def test_runtime_registry_requires_mapping_proxy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, replacement: object
+) -> None:
+    from lingxingapi import api
+
+    governance(tmp_path)
+    synthetic_sdk(tmp_path)
+    if isinstance(replacement, dict):
+        replacement = dict(api.API_MODULES)
+    monkeypatch.setattr(api, "API_MODULES", replacement)
+    result = rules_cli.scan_project(tmp_path)
+    assert result["annotation_check"] == "incomplete"
+    assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
