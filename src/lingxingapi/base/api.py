@@ -43,15 +43,21 @@ class _ClientState:
         self._token_loop: asyncio.AbstractEventLoop | None = None
         self._close_event: asyncio.Event | None = None
 
-    def _bind_loop(self) -> None:
+    def _bind_loop(self, closing: asyncio.Task[None] | None = None) -> None:
         loop = asyncio.get_running_loop()
-        if self._token_loop is not loop:
-            if self._token_loop is not None and (
+        if (
+            closing is not None and not closing.done() and closing.get_loop() is not loop
+        ) or (
+            self._token_loop is not None
+            and self._token_loop is not loop
+            and (
                 self._token_loop.is_running()
                 or (self._token_lock is not None and self._token_lock.locked())
                 or (self.session is not None and not self.session.closed)
-            ):
-                raise RuntimeError("API 客户端仍在其他事件循环中使用，请先关闭会话")
+            )
+        ):
+            raise RuntimeError("API 客户端仍在其他事件循环中使用，请先关闭会话")
+        if self._token_loop is not loop:
             self._token_lock = asyncio.Lock()
             self._token_loop = loop
             self._close_event = asyncio.Event()
@@ -70,7 +76,8 @@ class _ClientState:
         assert self._close_event is not None
         return self._close_event
 
-    def mark_closed(self) -> None:
+    def mark_closed(self, closing: asyncio.Task[None] | None) -> None:
+        self._bind_loop(closing)
         self.closed = True
         if self._close_event is not None:
             self._close_event.set()
@@ -588,13 +595,16 @@ class _Transport:
             raise RuntimeError("API client is closed")
 
     async def close(self) -> None:
-        self.state.mark_closed()
+        self.state.mark_closed(self._closing)
         session = self.state.session
         if session is not None:
             self.state.session = None
             self._closing = asyncio.create_task(session.close())
         if self._closing is not None:
-            await asyncio.shield(self._closing)
+            if self._closing.done():
+                self._closing.result()
+            else:
+                await asyncio.shield(self._closing)
 
     def _session(self) -> ClientSession:
         self.ensure_open()

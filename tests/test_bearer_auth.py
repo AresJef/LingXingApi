@@ -1182,17 +1182,99 @@ def test_cancelled_close_is_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
         session = api._state.session
         closing = asyncio.create_task(api.close())
         await started.wait()
+        concurrent = asyncio.create_task(api.close())
+        await asyncio.sleep(0)
         closing.cancel()
         with pytest.raises(asyncio.CancelledError):
             await closing
         with pytest.raises(RuntimeError, match="closed"):
             await api.basic._request_with_sign("GET", BUSINESS_URL)
+        assert not concurrent.done()
         release.set()
+        await asyncio.wait_for(concurrent, timeout=1)
         await api.close()
         assert session.closed and api._state.session is None
 
     asyncio.run(run())
+    asyncio.run(api.close())
     assert len(sends) == 1
+
+
+LOOP_ERROR = "^API 客户端仍在其他事件循环中使用，请先关闭会话$"
+
+
+@pytest.mark.parametrize("token", [False, True])
+def test_foreign_close_during_backoff(monkeypatch: pytest.MonkeyPatch, token: bool) -> None:
+    api = make_api(RetryConfig(rate_limit=RetryRule(max_retries=-1, wait_seconds=3600)))
+    waiting = asyncio.Event()
+
+    def reply(send: dict[str, object]) -> int:
+        waiting.set()
+        return 429
+
+    sends = capture_transport(monkeypatch, reply)
+
+    async def run() -> None:
+        async with api:
+            request = asyncio.create_task(
+                api.AccessToken() if token else api.basic.Marketplaces()
+            )
+            await asyncio.wait_for(waiting.wait(), timeout=1)
+            state = api._state
+            event = state.close_event
+            lock = state.token_lock
+            session = state.session
+            assert lock.locked() is token
+            with pytest.raises(RuntimeError, match=LOOP_ERROR):
+                await asyncio.wait_for(asyncio.to_thread(asyncio.run, api.close()), timeout=1)
+            assert not state.closed and state._close_event is event and not event.is_set()
+            assert state.session is session and session is not None and not session.closed
+            assert api._transport._closing is None and not request.done()
+            assert state._token_lock is lock and lock.locked() is token
+            await asyncio.wait_for(api.close(), timeout=1)
+            with pytest.raises(RuntimeError, match="^API client is closed$"):
+                await asyncio.wait_for(request, timeout=1)
+            assert event.is_set() and session.closed and not lock.locked()
+
+    asyncio.run(run())
+    assert len(sends) == 1
+
+
+def test_stopped_loop_with_pending_close(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = make_api()
+    capture_transport(monkeypatch, lambda _: SUCCESS)
+    original = ClientSession.close
+    started = asyncio.Event()
+    release = asyncio.Event()
+
+    async def delayed_close(session: ClientSession) -> None:
+        started.set()
+        await release.wait()
+        await original(session)
+
+    async def start_close() -> asyncio.Task[None]:
+        await api.basic.Marketplaces()
+        closing = asyncio.create_task(api.close())
+        await started.wait()
+        return closing
+
+    async def finish_close(closing: asyncio.Task[None]) -> None:
+        release.set()
+        await asyncio.wait_for(closing, timeout=1)
+
+    monkeypatch.setattr(ClientSession, "close", delayed_close)
+    with asyncio.Runner() as owner:
+        closing = owner.run(start_close())
+        pending = api._transport._closing
+        event = api._state._close_event
+        assert pending is not None and not pending.done()
+        with pytest.raises(RuntimeError, match=LOOP_ERROR):
+            asyncio.run(api.close())
+        assert api._transport._closing is pending and api._state._close_event is event
+        assert api._state._token_loop is owner.get_loop()
+        owner.run(finish_close(closing))
+    asyncio.run(api.close())
+
 
 @pytest.mark.parametrize("key", ["token", "Secret", "password", "Authorization", "sign", "AppSecret"])
 def test_sensitive_validation_error_does_not_expose_inputs(key: str) -> None:
