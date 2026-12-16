@@ -13,7 +13,7 @@
 
 新增板块在[顶层 api.py](../src/lingxingapi/api.py) 的只读注册表 `API_MODULES` 登记板块名和 API 类。在同一文件中显式构造板块实例并提供同名强类型只读属性，重复访问返回同一实例。
 
-顶层 `API` 通过组合持有各板块，独占客户端生命周期。每个客户端只创建一个 [`_Transport`](../src/lingxingapi/base/api.py)，由它独占 `_ClientState`、`_Credentials`、不可变的 `RetryConfig` 和会话配置。`API` 和板块基类 `BaseAPI` 都用只读属性 `_state` 委托访问同一状态。除状态访问外，`BaseAPI` 只转交 `_request_with_sign` 并提供静态方法 `_validate_params`。退出顶层上下文或调用 `API.close()` 后，已取得的板块也无法继续发送请求。
+顶层 `API` 通过组合持有各板块，独占客户端生命周期。每个客户端只创建一个 [`_Transport`](../src/lingxingapi/base/api.py)，由它独占 `_ClientState`、`_Credentials` 和会话配置，并持有不可变的 `RetryConfig`。`API` 和板块基类 `BaseAPI` 都用只读属性 `_state` 委托访问同一状态。除状态访问外，`BaseAPI` 只转交 `_request_with_sign` 并提供静态方法 `_validate_params`。退出顶层上下文或调用 `API.close()` 后，已取得的板块也无法继续发送请求。
 
 ## 板块职责与请求链路
 
@@ -22,7 +22,7 @@
 1. 板块 `api.py` 的方法通过 `_validate_params` 校验 `param.py` 的 [Parameter](../src/lingxingapi/base/param.py) 模型。模型复用 [fields.py](../src/lingxingapi/fields.py) 中的列表、日期等声明式参数原语，由 `model_dump_params()` 生成发送数据。核对实际 Query、JSON 和版本头才能确认传输内容。
 2. 板块 `route.py` 用不可变的 [Route(str)](../src/lingxingapi/base/route.py) 声明策略。默认按 Fail-Closed 处理，`readonly` 和 `allow_code1` 默认关闭，`business_error_codes` 默认为空集。普通字符串不继承策略，共享层无需反向导入板块。
 3. 每次发送前，传输层用当次令牌、时间戳、应用标识和业务参数计算签名。只读路由按限流、服务端错误和网络错误分别计次，鉴权重发另计。[utils.py](../src/lingxingapi/utils.py) 只提供 `md5_encrypt`、`generate_sign`、`now_ts`、`DEFAULT_DATE`、`parse_datetime`。
-4. 无状态函数 `parse_response_data(url, res_data, extract_data=False)` 解析响应字节，按路由策略判断返回码，按需提取 `data`。接受成功码 1 还要求 `success` 为真。异常类型见 [errors.py](../src/lingxingapi/errors.py)。
+4. 无状态函数 `parse_response_data(url, res_data, extract_data=False)` 解析响应字节，按路由策略判断返回码，按需提取 `data`。接受成功码 1 还要求 `success is True`。异常类型见 [errors.py](../src/lingxingapi/errors.py)。
 5. 板块 `schema.py` 复用响应原语和[共享响应模型](../src/lingxingapi/base/schema.py)。v3.0.0 由 `BaseResponse.message` 读取 `message` 或 `msg`。`FlattenDataMixin` 在校验前复制外层映射，按配置提取嵌套列表并决定是否提升总数，不改写原始输入。核对 `model_dump()` 时另查原始记录的缺键、额外键和数量。
 
 ## 可选 SSH 隧道
