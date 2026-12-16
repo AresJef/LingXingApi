@@ -37,6 +37,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence, Set
 from copy import deepcopy
+from typing import TypeGuard
 
 __all__ = [
     "BaseApiError",
@@ -95,7 +96,7 @@ def _is_sensitive_key(key: object) -> bool:
     return name in _SENSITIVE
 
 
-def _is_container(value: object) -> bool:
+def _is_container(value: object) -> TypeGuard[Mapping[object, object] | Sequence[object] | Set[object]]:
     return isinstance(value, (Mapping, Set)) or (
         isinstance(value, Sequence)
         and not isinstance(value, (str, bytes, bytearray, memoryview, range))

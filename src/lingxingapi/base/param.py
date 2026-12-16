@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Literal
+from typing import Literal, TypedDict
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.main import IncEx
 from lingxingapi.fields import NonNegativeInt
+
+
+class _DumpOptions(TypedDict, total=False):
+    fallback: Callable[[object], object]
 
 
 def _sort_parameter_value(value: object) -> object:
@@ -43,7 +47,7 @@ class Parameter(BaseModel):
 
         非 None 的 fallback 转交给 Pydantic 的 BaseModel.model_dump，需该版本支持此参数。
         """
-        dump_kwargs = {"fallback": fallback} if fallback is not None else {}
+        dump_kwargs: _DumpOptions = {"fallback": fallback} if fallback is not None else {}
         res = self.model_dump(
             mode="python",
             include=include,

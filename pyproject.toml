@@ -33,7 +33,7 @@ dependencies = [
 Homepage = "https://github.com/AresJef/LingXingApi"
 
 [project.optional-dependencies]
-test = ["pytest>=8", "PyYAML>=6.0", "ruff>=0.8"]
+test = ["pytest>=8", "PyYAML>=6.0", "ruff>=0.8", "mypy>=2.4.1"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -51,3 +51,46 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["FA", "UP007", "UP035", "UP037", "UP045", "F", "E", "B"]
 ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+files = [
+    "src/lingxingapi/__init__.py",
+    "src/lingxingapi/api.py",
+    "src/lingxingapi/errors.py",
+    "src/lingxingapi/fields.py",
+    "src/lingxingapi/tunnel.py",
+    "src/lingxingapi/utils.py",
+    "src/lingxingapi/base/__init__.py",
+    "src/lingxingapi/base/api.py",
+    "src/lingxingapi/base/param.py",
+    "src/lingxingapi/base/route.py",
+    "src/lingxingapi/base/schema.py",
+]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+# Keep defensive runtime checks for dynamically supplied values.
+warn_unreachable = false
+
+[[tool.mypy.overrides]]
+module = [
+    "lingxingapi.ads.*",
+    "lingxingapi.basic.*",
+    "lingxingapi.fba.*",
+    "lingxingapi.finance.*",
+    "lingxingapi.product.*",
+    "lingxingapi.purchase.*",
+    "lingxingapi.sales.*",
+    "lingxingapi.source.*",
+    "lingxingapi.tools.*",
+    "lingxingapi.warehouse.*",
+]
+ignore_errors = true
+
+[tool.pydantic-mypy]
+init_typed = true
+init_forbid_extra = true

@@ -6,9 +6,10 @@ import ipaddress
 import json
 import math
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from types import TracebackType
-from typing import Self
+from typing import Self, cast
 from urllib.parse import urlparse
 
 import aiohttp
@@ -23,6 +24,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+from pydantic_core import InitErrorDetails
 
 _IPV4_PATTERN = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _IPV6_PATTERN = re.compile(
@@ -209,7 +211,12 @@ class AsyncSshSocksTunnelConfig(BaseModel):
             if server_password is None:
                 raise
             # 缺字段和模型级错误会捕获整个输入字典，隐藏文本仍会在 errors() 中泄漏。
-            details = exc.errors(include_input=False, include_url=False)
+            details: list[InitErrorDetails] = []
+            for error in exc.errors(include_input=False, include_url=False):
+                detail = InitErrorDetails(type=error["type"], loc=error["loc"], input=None)
+                if "ctx" in error:
+                    detail["ctx"] = error["ctx"]
+                details.append(detail)
         raise ValidationError.from_exception_data(
             type(self).__name__, details, hide_input=True
         )
@@ -226,11 +233,13 @@ class AsyncSshSocksTunnelConfig(BaseModel):
         if value is None:
             return None
 
+        # 直接迭代也兼容仅实现 __getitem__ 的序列，非可迭代值沿用 TypeError 转换。
+        keys: tuple[str, ...]
         if isinstance(value, (str, Path)):
             keys = (cls._normalize_path_value(value),)
         else:
             try:
-                keys = tuple(cls._normalize_path_value(item) for item in value)
+                keys = tuple(cls._normalize_path_value(item) for item in cast(Iterable[object], value))
             except TypeError as exc:
                 raise ValueError(
                     "client_keys must be a path or sequence of paths"
@@ -265,11 +274,12 @@ class AsyncSshSocksTunnelConfig(BaseModel):
         健康检查地址可以传入单个字符串，也可以传入字符串序列。地址会按
         顺序尝试，第一个成功返回可解析 IP 的地址会作为结果来源。
         """
+        urls: tuple[str, ...]
         if isinstance(value, str):
             urls = (_normalize_url(value),)
         else:
             try:
-                urls = tuple(_normalize_url(url) for url in value)
+                urls = tuple(_normalize_url(url) for url in cast(Iterable[object], value))
             except TypeError as exc:
                 raise ValueError(
                     "health_check_urls must be a URL or sequence of URLs"

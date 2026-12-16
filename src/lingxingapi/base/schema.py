@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, ClassVar, Self
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
 
 from pydantic import AliasChoices, BaseModel, Field, model_validator
 
@@ -12,6 +13,13 @@ from lingxingapi.fields import (
     StrOrNone2Blank,
     default_response_time,
 )
+
+
+if TYPE_CHECKING:
+    _ResponseErrors = ListOrNone2Empty[object]
+else:
+    # 离线契约检查用未绑定的元素类型识别尚无非空结构证据的错误列表。
+    _ResponseErrors = ListOrNone2Empty
 
 
 # Token 令牌 --------------------------------------------------------------------------------------------------------------------
@@ -76,7 +84,7 @@ class BaseResponse(BaseModel):
     # 提示信息
     message: ResponseMessage = Field(default="success", validation_alias=AliasChoices("message", "msg"))
     # 错误信息
-    errors: ListOrNone2Empty = Field(default_factory=list, validation_alias="error_details")
+    errors: _ResponseErrors = Field(default_factory=list, validation_alias="error_details")
     # 请求链路id
     request_id: StrOrNone2Blank = ""
     # 响应时间
@@ -128,7 +136,7 @@ class ResponseV2(ResponseV1):
     """响应数据 - 驼峰命名"""
 
     # 错误信息
-    errors: ListOrNone2Empty = Field(default_factory=list, validation_alias="errorDetails")
+    errors: _ResponseErrors = Field(default_factory=list, validation_alias="errorDetails")
     # 请求链路id
     request_id: StrOrNone2Blank = Field("", validation_alias="requestId")
     # 响应时间
@@ -154,10 +162,13 @@ class FlattenDataMixin(BaseModel):
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
         """复制响应并提取嵌套列表，仅按配置提升总数。"""
         try:
-            inner = data.get("data", {})
+            # 模型校验前只取值和比较，不强转原始 total 或改变异常路径。
+            inner = cast(Mapping[str, object], data.get("data", {}))
             result = {**data, "data": inner.get(cls._flatten_key, [])}
             if cls._hoist_total:
-                result["total"] = max(inner.get("total", 0), data.get("total", 0))
+                result["total"] = max(
+                    cast(int, inner.get("total", 0)), cast(int, data.get("total", 0))
+                )
             return result
         except (AttributeError, TypeError, ValueError):
             raise errors.ResponseDataError(cls.__name__, data=data) from None

@@ -4,6 +4,7 @@ import datetime
 from base64 import b64encode as _b64encode
 from hashlib import md5 as _hashlib_md5
 from time import time as _unix_time
+from typing import TYPE_CHECKING, cast
 from urllib.parse import quote_plus as _urllib_quote
 
 from Crypto.Cipher import AES
@@ -12,6 +13,9 @@ from Crypto.Util.Padding import pad
 from orjson import OPT_SORT_KEYS
 from orjson import dumps as _orjson_dumps
 from rstimes import Pydt
+
+if TYPE_CHECKING:
+    from numpy import datetime64
 
 # Constants ------------------------------------------------------------------------------------------------------------
 __all__ = ["md5_encrypt", "generate_sign", "now_ts", "DEFAULT_DATE", "parse_datetime"]
@@ -116,7 +120,9 @@ def parse_datetime(dt: object, param_name: str = "date") -> Pydt:
     if dt is None:
         raise ValueError(f"{param_name!s} 参数不能为 None.")
     try:
-        return Pydt.parse(dt, default=DEFAULT_DATE)
+        # 由 rsTimes 判定输入是否可解析，保留原始解析异常作为原因。
+        value = cast("str | datetime.date | int | float | datetime64", dt)
+        return Pydt.parse(value, default=DEFAULT_DATE)
     except Exception as err:
         raise ValueError(
             f"{param_name!s} 参数值 {dt!r} 无法被解析为日期对象."

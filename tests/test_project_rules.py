@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tarfile
 import textwrap
+import tomllib
 import zipfile
 from pathlib import Path
 from unittest.mock import Mock
@@ -739,9 +740,30 @@ def test_invalid_governance(tmp_path: Path, name: str, content: str) -> None:
     assert hygiene.hygiene_issues(tmp_path)
 
 
-def test_pytest_cache_ignored_only_without_git(tmp_path: Path) -> None:
+def test_mypy_core_scope() -> None:
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["tool"]
+    mypy = config["mypy"]
+    package = ROOT / "src/lingxingapi"
+    core = [*package.glob("*.py"), *(package / "base").glob("*.py")]
+    assert len(core) == 11
+    assert sorted(mypy["files"]) == sorted(path.relative_to(ROOT).as_posix() for path in core)
+    assert mypy["plugins"] == ["pydantic.mypy"]
+    assert config["pydantic-mypy"] == {"init_typed": True, "init_forbid_extra": True}
+    modules = sorted(
+        f"lingxingapi.{path.parent.name}.*"
+        for path in package.glob("*/__init__.py")
+        if path.parent.name != "base"
+    )
+    assert len(modules) == 10
+    assert mypy["overrides"] == [{"module": modules, "ignore_errors": True}]
+
+
+@pytest.mark.parametrize("cache", [
+    Path(".pytest_cache/v/cache/nodeids"),
+    Path(".mypy_cache/3.13/example.meta.json"),
+])
+def test_local_cache_ignored_only_without_git(tmp_path: Path, cache: Path) -> None:
     governance(tmp_path)
-    cache = Path(".pytest_cache/v/cache/nodeids")
     nodeids = ["test_example[/Us" + "ers/alice]", "test_example[Mac" + "Book]"]
     put(tmp_path / cache, json.dumps(nodeids))
     assert hygiene.hygiene_issues(tmp_path) == []

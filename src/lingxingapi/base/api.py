@@ -8,10 +8,11 @@ import re
 import sys
 from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Literal, Self, TypeAlias, TypeVar
+from typing import TYPE_CHECKING, Literal, Self, TypeAlias, TypeVar, cast
 from urllib.parse import urlsplit
 
 from aiohttp import ClientConnectionError, ClientPayloadError, ClientSession, ClientTimeout, FormData, TCPConnector
+from aiohttp.payload import Payload
 from aiohttp_socks import ProxyConnectionError, ProxyConnector, ProxyError, ProxyTimeoutError
 from Crypto.Cipher._mode_ecb import EcbMode
 from multidict import CIMultiDict
@@ -21,6 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, m
 from lingxingapi import errors, utils
 from lingxingapi.base import route, schema
 from lingxingapi.base.route import Route
+
+if TYPE_CHECKING:
+    from yarl import Query
 
 # Type Aliases ---------------------------------------------------------------------------------------------------------
 REQUEST_METHOD = Literal["GET", "POST", "PUT", "DELETE"]
@@ -456,7 +460,7 @@ def parse_response_data(
     if not isinstance(data, dict):
         raise errors.ResponseDataError("响应根必须为对象", url=url)
     code = data.get("code")
-    if type(code) not in (int, str):
+    if isinstance(code, bool) or not isinstance(code, (int, str)):
         raise errors.ResponseDataError("响应数据错误, code 字段不是整数", url=url, data=data)
 
     try:
@@ -514,7 +518,7 @@ def _response_error(
 
 
 def _extract_data(
-    res_data: dict[str, _JSONValue], url: str, code: object = None
+    res_data: dict[str, _JSONValue], url: str, code: int | str | None = None
 ) -> _JSONValue:
     """从响应封套提取 `data` 字段。
 
@@ -552,8 +556,10 @@ def _parse_token(url: str, raw: bytes) -> schema.Token:
     if not isinstance(payload, dict):
         raise errors.ResponseDataError("token extract HTTP 200", url=url)
     code = payload.get("code")
+    if isinstance(code, bool) or not isinstance(code, (int, str)):
+        raise errors.ResponseDataError("token extract HTTP 200 code", url=url)
     try:
-        number = int(code) if type(code) in (int, str) else None
+        number = int(code)
     except ValueError:
         number = None
     if number is None:
@@ -621,12 +627,28 @@ class _Transport:
             )
         return self.state.session
 
-    async def _send(self, method: REQUEST_METHOD, url: str, **options: object) -> bytes:
+    async def _send(
+        self,
+        method: REQUEST_METHOD,
+        url: str,
+        *,
+        headers: dict[str, str] | CIMultiDict[str],
+        params: Query = None,
+        json: dict[str, object] | None = None,
+        data: Payload | None = None,
+    ) -> bytes:
         error_type: type[errors.RequestError]
         try:
-            async with self._session().request(
-                method, url, allow_redirects=False, **options
-            ) as response:
+            session = self._session()
+            if data is not None:
+                request = session.request(
+                    method, url, allow_redirects=False, headers=headers, data=data
+                )
+            else:
+                request = session.request(
+                    method, url, allow_redirects=False, headers=headers, params=params, json=json
+                )
+            async with request as response:
                 status = response.status
                 if status == 408:
                     raise errors.ApiTimeoutError("领星API请求超时", url=url, err_code=status)
@@ -841,7 +863,8 @@ class _Transport:
                 raw = await self._send(
                     method,
                     url,
-                    params=query,
+                    # 保留原始签名参数，由 yarl 在编码时校验查询值。
+                    params=cast("Query", query),
                     json=request_body,
                     headers=request_headers,
                 )

@@ -111,7 +111,7 @@ def _inventory(root: Path) -> list[Path]:
     for directory, dirs, files in root.walk():
         dirs[:] = [
             name for name in dirs
-            if name not in {".git", ".venv", "__pycache__", ".pytest_cache"}
+            if name not in {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache"}
         ]
         for name in dirs.copy():
             relative = (directory / name).relative_to(root)
