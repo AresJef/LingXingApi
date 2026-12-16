@@ -17,6 +17,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
+from aiohttp import ClientConnectionError, ClientPayloadError
+from aiohttp_socks import ProxyConnectionError, ProxyError, ProxyTimeoutError
 from pydantic import ValidationError
 
 from lingxingapi import errors, utils
@@ -323,16 +325,30 @@ def test_body_overrides_other_common_values_only_in_sign_input(monkeypatch: pyte
 
 @pytest.mark.parametrize("failure,expected", [
     (TimeoutError, errors.ApiTimeoutError),
-    (errors.ProxyTimeoutError, errors.ApiTimeoutError),
-    (errors.ClientConnectionError, errors.InternetConnectionError),
-    (errors.ClientPayloadError, errors.InternetConnectionError),
-    (errors.ProxyConnectionError, errors.InternetConnectionError),
+    (ProxyTimeoutError, errors.ApiTimeoutError),
+    (ClientConnectionError, errors.InternetConnectionError),
+    (ClientPayloadError, errors.InternetConnectionError),
+    (ProxyConnectionError, errors.InternetConnectionError),
+    (ProxyError, errors.ApiProxyError),
 ])
 def test_transport_classification(failure: type[Exception], expected: type[Exception]) -> None:
     @asynccontextmanager
     async def request(*args: object, **kwargs: object) -> AsyncIterator[None]:
-        raise failure("synthetic")
+        raise failure("private-network-detail")
         yield
 
-    with pytest.raises(expected):
+    with pytest.raises(expected) as caught:
         asyncio.run(make_api(request)._request_with_sign("GET", "/synthetic"))
+    error = caught.value
+    assert type(error) is expected
+    assert error.__context__ is None
+    assert error.__cause__ is None
+    assert error.url == "/synthetic"
+    message = {
+        errors.ApiTimeoutError: "请求超时",
+        errors.InternetConnectionError: "网络连接错误",
+        errors.ApiProxyError: "代理请求失败",
+    }[expected]
+    assert error.message == f"{message} ({failure.__name__})"
+    assert "private-network-detail" not in str(error)
+    assert "private-network-detail" not in repr(vars(error))

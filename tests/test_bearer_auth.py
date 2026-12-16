@@ -12,6 +12,9 @@ from lingxingapi.base.schema import Token as TokenResponse
 from typing import NoReturn
 import asyncio
 import traceback
+import pickle
+import threading
+import orjson
 from collections import defaultdict
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -22,7 +25,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from aiohttp import ClientSession
+from aiohttp import ClientConnectionError, ClientSession
 from Crypto.Cipher import AES
 from multidict import CIMultiDict
 
@@ -707,19 +710,22 @@ def test_app_credential_error_mapping_preserves_original_arguments(
     observed = []
     original = errors.AppIdOrSecretError.__init__
 
-    def capture(self, *args: object) -> None:
-        observed.append(args)
-        original(self, *args)
+    def capture(self, message: object, **kwargs: object) -> None:
+        observed.append((message, kwargs))
+        original(self, message, **kwargs)
 
     monkeypatch.setattr(errors.AppIdOrSecretError, "__init__", capture)
-    with pytest.raises(errors.AppIdOrSecretError):
+    with pytest.raises(errors.AppIdOrSecretError) as caught:
         parse_response_data(url, dumps(payload).encode(), False)
     message = (
         "领星应用认证失败，请检查 App ID 和 App Secret 是否有效或已过期。"
         if int(code) == 2001013 else "appSecret 不正确, 请检查值有效性"
     )
-    assert observed == [(message, url, payload, code)]
-    assert type(observed[0][3]) is type(code)
+    assert observed == [(message, {"url": url, "data": payload, "err_code": code})]
+    assert type(observed[0][1]["err_code"]) is type(code)
+    error = caught.value
+    assert (error.message, error.url, error.data, error.err_code) == (message, url, payload, code)
+    assert type(error.err_code) is type(code)
 
 
 @pytest.mark.parametrize("code", [2001013, "2001013"])
@@ -769,7 +775,18 @@ def test_business_operation_error_from_public_category_request(
     error = caught.value
     assert isinstance(error, errors.RequestError)
     assert type(error).__init__ is errors.RequestError.__init__
-    assert set(vars(error)) == {"__notes__"}
+    assert set(vars(error)) == {"__notes__", "_message", "_url", "_err_code", "_data"}
+    assert error.data == raw
+    assert error.err_code == code
+    assert type(error.url) is str
+    for name in ("message", "url", "err_code", "data"):
+        with pytest.raises(AttributeError):
+            setattr(error, name, None)
+        with pytest.raises(AttributeError):
+            delattr(error, name)
+    for secret in (TOKEN, "synthetic-bearer-secret"):
+        assert secret not in repr(vars(error))
+        assert secret not in repr(error)
     assert str(error).splitlines() == [
         "业务处理失败",
         f"请求路径: {sends[0]['url']}",
@@ -879,7 +896,7 @@ def test_route_policies() -> None:
 
 
 @pytest.mark.parametrize("url", [r for r in all_routes() if not r.readonly] + [BUSINESS_URL + ""])
-@pytest.mark.parametrize("failure", [103, 3001008, 429, 503, 500, TimeoutError, errors.ClientConnectionError])
+@pytest.mark.parametrize("failure", [103, 3001008, 429, 503, 500, TimeoutError, ClientConnectionError])
 def test_writes_send_once(monkeypatch: pytest.MonkeyPatch, url: str, failure: int | type[Exception]) -> None:
     def reply(send: dict[str, object]) -> int | dict[str, int] | Exception:
         if failure in (429, 503):
@@ -1205,7 +1222,7 @@ def test_close_before_network_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
         async def reply(send: dict[str, object]) -> Exception:
             started.set()
             await release.wait()
-            return errors.InternetConnectionError("offline", BUSINESS_URL)
+            return errors.InternetConnectionError("offline", url=BUSINESS_URL)
 
         sends = capture_transport(monkeypatch, reply)
         task = asyncio.create_task(api.ads._request_with_sign("GET", BUSINESS_URL))
@@ -1377,3 +1394,134 @@ def test_module_registry_matches_client() -> None:
         assert type(section) is cls
         assert section is getattr(client, name)
         assert section._transport is client._transport
+
+
+def test_error_exports_are_local_sdk_exceptions() -> None:
+    local = {
+        name for name, value in vars(errors).items()
+        if isinstance(value, type) and value.__module__ == errors.__name__
+        and issubclass(value, errors.BaseApiError)
+    }
+    assert len(errors.__all__) == len(local) == 31
+    assert set(errors.__all__) == local
+    assert errors.ApiProxyError.__bases__ == (errors.RequestError,)
+    for name in ("ClientPayloadError", "ClientConnectionError", "ProxyConnectionError", "ProxyTimeoutError"):
+        assert not hasattr(errors, name)
+
+
+def test_error_constructor_and_repr() -> None:
+    with pytest.raises(TypeError):
+        errors.BaseApiError("summary", "/path")
+    with pytest.raises(TypeError):
+        errors.BaseApiError(msg="summary")
+    assert repr(errors.BaseApiError(42)) == "BaseApiError(message='42')"
+    error = errors.ApiLimitError(
+        "领星API请求被限流", url=route.Route("/erp/path"), err_code=429,
+        data={"password": TOKEN, "message": "large diagnostic"},
+    )
+    assert type(error.url) is str
+    assert repr(error) == "ApiLimitError(message='领星API请求被限流', url='/erp/path', err_code=429)"
+    invalid = (1, 2)
+    assert errors.BaseApiError("summary", err_code=invalid).err_code is invalid
+
+
+@pytest.mark.parametrize("code", ["2001002", 2001002])
+def test_token_endpoint_normalizes_error_code(code: str | int) -> None:
+    with pytest.raises(errors.AppIdOrSecretError) as caught:
+        _parse_token(route.AUTH_GET_TOKEN, dumps({"code": code}).encode())
+    assert caught.value.err_code == 2001002
+    assert type(caught.value.err_code) is int
+    assert caught.value.data is None
+
+
+def test_error_snapshot_is_independent_and_json_safe() -> None:
+    shared = {"AppSecret": TOKEN, "message": "detail", "optional": None}
+    raw = {
+        "error_details": [shared, shared], "request_id": "id", "next_token": "cursor",
+        "authorization": TOKEN, "optional": None,
+    }
+    error = errors.ResponseDataError("summary", data=raw)
+    shared["message"] = "changed input"
+    first = error.data
+    first["error_details"][0]["message"] = "changed copy"
+    safe = {"AppSecret": "***", "message": "detail", "optional": None}
+    expected = {
+        "error_details": [safe, safe], "request_id": "id", "next_token": "cursor",
+        "authorization": "***", "optional": None,
+    }
+    assert error.data == expected
+    assert orjson.loads(dumps(error.data)) == expected
+    assert orjson.loads(orjson.dumps(error.data)) == expected
+    assert TOKEN not in repr(vars(error))
+    assert TOKEN not in str(error)
+    assert TOKEN not in repr(error)
+
+
+def test_error_display_filters_original_none_and_limits_only_text() -> None:
+    error = errors.BaseApiError("summary", data={"access_token": None, "code": 100})
+    assert error.data == {"access_token": "***", "code": 100}
+    assert str(error) == "summary\n数据信息: {'code': 100}"
+    data = {"message": "x" * 1500}
+    error = errors.BaseApiError("summary", data=data)
+    assert error.data == data
+    assert str(error) == f"summary\n数据信息: {repr(data)[:1000]!r}"
+
+
+def test_error_snapshot_cycles_and_uncopyable_leaf() -> None:
+    items = []
+    items.append(items)
+    data = {"items": items, "lock": threading.Lock()}
+    data["self"] = data
+    error = errors.BaseApiError("summary", data=data)
+    assert error.data == {"items": ["..."], "lock": "***", "self": "..."}
+    assert str(error) == f"summary\n数据信息: {error.data!r}"
+
+
+def test_error_diagnostics_fail_closed() -> None:
+    class BadKey:
+        def __str__(self):
+            raise ValueError(TOKEN)
+
+    class ExplosiveRepr:
+        def __repr__(self):
+            raise ValueError(TOKEN)
+
+    error = errors.BaseApiError("summary", data={BadKey(): TOKEN})
+    assert error.data == "***"
+    assert str(error) == "summary\n数据信息: '***'"
+    error = errors.BaseApiError("summary", data=[ExplosiveRepr()], err_code=ExplosiveRepr())
+    assert str(error) == "summary\n数据信息: '***'\n错误代码: '***'"
+    assert repr(error) == "BaseApiError(message='summary', err_code='***')"
+
+
+@pytest.mark.parametrize("error_type", [errors.ApiLimitError, errors.ApiTimeoutError])
+def test_structured_error_pickle_round_trip(error_type: type[errors.BaseApiError]) -> None:
+    error = error_type(
+        "summary", url=route.Route("/erp/path"), err_code="429",
+        data={"token": TOKEN, "detail": [None, 1]},
+    )
+    error.add_note("diagnostic note")
+    encoded = pickle.dumps(error)
+    assert TOKEN.encode() not in encoded
+    restored = pickle.loads(encoded)
+    assert type(restored) is error_type
+    assert isinstance(restored, TimeoutError) == (error_type is errors.ApiTimeoutError)
+    assert restored.message == error.message
+    assert restored.url == error.url
+    assert restored.err_code == error.err_code
+    assert restored.data == error.data
+    assert restored.args == error.args
+    assert str(restored) == str(error)
+    assert restored.__notes__ == error.__notes__
+
+
+@pytest.mark.parametrize("raw", [
+    b'{"access_token":"synthetic-sensitive-sentinel"',
+    b'{"code":"bad-code","access_token":"synthetic-sensitive-sentinel"}',
+])
+def test_business_response_parse_failure_is_detached(raw: bytes) -> None:
+    with pytest.raises(errors.ResponseDataError) as caught:
+        parse_response_data(BUSINESS_URL, raw)
+    assert_detached(caught.value)
+    assert "synthetic-sensitive-sentinel" not in repr(vars(caught.value))
+    assert "synthetic-sensitive-sentinel" not in str(caught.value)

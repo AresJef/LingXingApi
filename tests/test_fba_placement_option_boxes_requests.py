@@ -171,7 +171,7 @@ def test_business_error_envelopes_keep_context_use_one_post_and_never_enter_succ
 
 
 def test_transport_errors_propagate_unchanged_without_retry_or_success_parse(monkeypatch: pytest.MonkeyPatch) -> None:
-    failure = errors.InternetConnectionError("synthetic-only-transport-error", URL)
+    failure = errors.InternetConnectionError("synthetic-only-transport-error", url=URL)
     signed, parser = AsyncMock(side_effect=failure), Mock()
     monkeypatch.setattr(schema.PlacementOptionBoxes, "model_validate", parser)
     with pytest.raises(errors.InternetConnectionError) as caught:

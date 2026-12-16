@@ -1,19 +1,49 @@
+"""领星 SDK 异常继承树。
+
+BaseApiError
+├── ApiSettingsError
+├── RequestError
+│   ├── InternetConnectionError
+│   ├── ApiProxyError
+│   ├── ApiTimeoutError（同时继承 TimeoutError）
+│   ├── ServerError
+│   │   └── InternalServerError
+│   ├── AuthorizationError
+│   │   ├── UnauthorizedApiError
+│   │   └── UnauthorizedRequestIpError
+│   ├── TokenError
+│   │   ├── TokenExpiredError
+│   │   │   ├── AccessTokenExpiredError
+│   │   │   └── RefreshTokenExpiredError
+│   │   └── InvalidTokenError
+│   │       ├── InvalidAccessTokenError
+│   │       └── InvalidRefreshTokenError
+│   ├── AppIdOrSecretError
+│   ├── SignatureError
+│   │   ├── SignatureExpiredError
+│   │   └── InvalidSignatureError
+│   ├── ParametersError
+│   │   ├── InvalidApiUrlError
+│   │   └── InvalidParametersError
+│   ├── ApiLimitError
+│   │   └── TooManyRequestsError
+│   ├── BusinessOperationError
+│   └── UnknownRequestError
+└── ResponseError
+    └── ResponseDataError
+"""
+
 from __future__ import annotations
 
 from collections.abc import Mapping
-
-from aiohttp import ClientConnectionError, ClientPayloadError
-from aiohttp_socks import ProxyConnectionError, ProxyTimeoutError
+from copy import deepcopy
 
 __all__ = [
-    "ClientPayloadError",
-    "ClientConnectionError",
-    "ProxyConnectionError",
-    "ProxyTimeoutError",
     "BaseApiError",
     "ApiSettingsError",
     "RequestError",
     "InternetConnectionError",
+    "ApiProxyError",
     "ApiTimeoutError",
     "ServerError",
     "InternalServerError",
@@ -70,49 +100,123 @@ def _has_sensitive_key(value: object) -> bool:
     return False
 
 
-def _redact_diagnostic(obj: object, *, max_chars: int = 1000) -> object:
-    def clean(value: object) -> object:
-        if isinstance(value, Mapping):
-            return {
-                key: "***" if str(key).casefold() in _SENSITIVE else clean(item)
-                for key, item in value.items()
-            }
-        if isinstance(value, list):
-            return [clean(item) for item in value]
-        if isinstance(value, tuple):
-            return tuple(clean(item) for item in value)
-        return value
-
+def _safe_copy(value: object) -> object:
     try:
-        safe = clean(obj)
-        rendered = repr(safe)
+        return deepcopy(value)
     except Exception:
         return "***"
-    return safe if len(rendered) <= max_chars else rendered[:max_chars]
 
 
-# 异常基类
+def _snapshot(obj: object) -> object:
+    seen: set[int] = set()
+
+    def clean(value: object) -> object:
+        if not isinstance(value, (Mapping, list, tuple)):
+            return _safe_copy(value)
+        identity = id(value)
+        if identity in seen:
+            return "..."
+        seen.add(identity)
+        try:
+            if isinstance(value, Mapping):
+                return {
+                    deepcopy(key): "***" if str(key).casefold() in _SENSITIVE else clean(item)
+                    for key, item in value.items()
+                }
+            if isinstance(value, list):
+                return [clean(item) for item in value]
+            return tuple(clean(item) for item in value)
+        finally:
+            seen.remove(identity)
+
+    try:
+        return clean(obj)
+    except Exception:
+        return "***"
+
+
+def _display(snapshot: object, max_chars: int = 1000) -> object:
+    rendered = repr(snapshot)
+    return snapshot if len(rendered) <= max_chars else rendered[:max_chars]
+
+
+def _redact_diagnostic(obj: object, *, max_chars: int = 1000) -> object:
+    try:
+        return _display(_snapshot(obj), max_chars)
+    except Exception:
+        return "***"
+
+
+def _data_text(data: object, snapshot: object) -> str:
+    try:
+        if isinstance(data, dict) and isinstance(snapshot, dict):
+            # 敏感键的 None 已在快照中变为掩码，展示时仍按原值过滤。
+            snapshot = {key: item for key, item in snapshot.items() if data[key] is not None}
+        return repr(_display(snapshot))
+    except Exception:
+        return repr("***")
+
+
+def _code_text(code: object) -> str:
+    try:
+        return repr(code)
+    except Exception:
+        return repr("***")
+
+
 class BaseApiError(Exception):
-    """领星 SDK 自定义异常的基类。"""
+    """领星 SDK 自定义异常的基类，提供四个只读属性。
+
+    message 是不含诊断后缀的摘要，url 是完整请求路径字符串或 None。
+    err_code 保留业务响应的 int 或 str 原码，令牌端点统一为 int，
+    无错误码时为 None。data 每次读取均返回脱敏快照的深拷贝副本，
+    保留值为 None 的字段。多次使用时建议先赋给局部变量。
+    """
 
     def __init__(
         self,
-        msg: object,
+        message: object,
+        *,
         url: str | None = None,
+        err_code: int | str | None = None,
         data: object = None,
-        err_code: object = None,
     ) -> None:
-        if not isinstance(msg, str):
-            msg = str(msg)
-        if url is not None:
-            msg += "\n请求路径: %s" % url
+        self._message = str(message)
+        self._url = str(url) if url is not None else None
+        self._err_code = err_code
+        self._data = _snapshot(data)
+        msg = self._message
+        if self._url is not None:
+            msg += f"\n请求路径: {self._url}"
         if data is not None:
-            if isinstance(data, dict):
-                data = {k: v for k, v in data.items() if v is not None}
-            msg += "\n数据信息: %r" % (_redact_diagnostic(data),)
+            msg += f"\n数据信息: {_data_text(data, self._data)}"
         if err_code is not None:
-            msg += "\n错误代码: %r" % err_code
+            msg += f"\n错误代码: {_code_text(err_code)}"
         super().__init__(msg)
+
+    @property
+    def message(self) -> str:
+        return self._message
+
+    @property
+    def url(self) -> str | None:
+        return self._url
+
+    @property
+    def err_code(self) -> int | str | None:
+        return self._err_code
+
+    @property
+    def data(self) -> object:
+        return _safe_copy(self._data)
+
+    def __repr__(self) -> str:
+        fields = [f"message={self.message!r}"]
+        if self.url is not None:
+            fields.append(f"url={self.url!r}")
+        if self.err_code is not None:
+            fields.append(f"err_code={_code_text(self.err_code)}")
+        return f"{type(self).__name__}({', '.join(fields)})"
 
 
 # 客户端配置
@@ -130,6 +234,10 @@ class InternetConnectionError(RequestError):
     """连接、代理连接或响应载荷传输失败。"""
 
 
+class ApiProxyError(RequestError):
+    """代理协议错误或代理认证失败导致连接被拒绝。"""
+
+
 # 超时
 class ApiTimeoutError(RequestError, TimeoutError):
     """请求或代理连接超时。"""
@@ -137,7 +245,7 @@ class ApiTimeoutError(RequestError, TimeoutError):
 
 # 服务端错误
 class ServerError(RequestError):
-    """服务端返回异常 HTTP 状态或平台报告服务错误。"""
+    """HTTP 非 200 状态（408、429、5xx 除外），子类也表示平台服务内部错误。"""
 
 
 class InternalServerError(ServerError):

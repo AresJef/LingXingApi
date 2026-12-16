@@ -5,8 +5,8 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Literal, TypeAlias, TypeVar
 
-from aiohttp import ClientSession, ClientTimeout, FormData, TCPConnector
-from aiohttp_socks import ProxyConnector
+from aiohttp import ClientConnectionError, ClientPayloadError, ClientSession, ClientTimeout, FormData, TCPConnector
+from aiohttp_socks import ProxyConnectionError, ProxyConnector, ProxyError, ProxyTimeoutError
 from Crypto.Cipher._mode_ecb import EcbMode
 from multidict import CIMultiDict
 from orjson import loads as _orjson_loads
@@ -133,30 +133,34 @@ def parse_response_data(
     """
     # 解析响应数据
     try:
-        data: dict = _orjson_loads(res_data)
+        data = _orjson_loads(res_data)
     except ValueError:
+        data = ...
+    if data is ...:
         raise errors.ResponseDataError(
-            "响应数据解析错误, 可能不是有效的JSON格式", url
-        ) from None
+            "响应数据解析错误, 可能不是有效的JSON格式", url=url
+        )
 
     # 验证响应数据
     if not isinstance(data, dict):
-        raise errors.ResponseDataError("响应根必须为对象", url)
+        raise errors.ResponseDataError("响应根必须为对象", url=url)
     code = data.get("code")
     if type(code) not in (int, str):
-        raise errors.ResponseDataError("响应数据错误, code 字段不是整数", url, data)
+        raise errors.ResponseDataError("响应数据错误, code 字段不是整数", url=url, data=data)
 
     try:
         errno = int(code)
     except ValueError:
+        errno = None
+    if errno is None:
         raise errors.ResponseDataError(
-            "响应数据错误, code 字段不是整数", url, data, code
-        ) from None
+            "响应数据错误, code 字段不是整数", url=url, data=data, err_code=code
+        )
 
     failure = _response_error(url, data, code, errno)
     if failure is not None:
         error_type, message = failure
-        raise error_type(message, url, data, code)
+        raise error_type(message, url=url, data=data, err_code=code)
 
     # 返回响应数据
     return data if not extract_data else _extract_data(data, url, code)
@@ -218,7 +222,7 @@ def _extract_data(
         return res_data["data"]
     except KeyError:
         raise errors.ResponseDataError(
-            "响应数据错误, 缺少 data 字段", url, res_data, code
+            "响应数据错误, 缺少 data 字段", url=url, data=res_data, err_code=code
         ) from None
 
 
@@ -228,34 +232,34 @@ def _decode_token(url: str, raw: bytes) -> _JSONValue:
     except ValueError:
         pass
     # 离开异常处理块再抛出，避免 __context__ 留下原始响应。
-    raise errors.ResponseDataError("token decode HTTP 200", url)
+    raise errors.ResponseDataError("token decode HTTP 200", url=url)
 
 
 def _parse_token(url: str, raw: bytes) -> schema.Token:
     # 令牌端点不回显任何服务端文本，包括错误消息和校验器的 input。
     payload = _decode_token(url, raw)
     if not isinstance(payload, dict):
-        raise errors.ResponseDataError("token extract HTTP 200", url)
+        raise errors.ResponseDataError("token extract HTTP 200", url=url)
     code = payload.get("code")
     try:
         number = int(code) if type(code) in (int, str) else None
     except ValueError:
         number = None
     if number is None:
-        raise errors.ResponseDataError("token extract HTTP 200 code", url)
+        raise errors.ResponseDataError("token extract HTTP 200 code", url=url)
     failure = _response_error(url, payload, code, number)
     if failure is not None:
         error_type, _ = failure
-        raise error_type("token extract HTTP 200", url, err_code=number)
+        raise error_type("token extract HTTP 200", url=url, err_code=number)
     if "data" not in payload:
         raise errors.ResponseDataError(
-            "token extract HTTP 200 data", url, err_code=number
+            "token extract HTTP 200 data", url=url, err_code=number
         )
     try:
         return schema.Token.model_validate(payload["data"])
     except ValidationError as exc:
         locations = [item["loc"] for item in exc.errors(include_input=False)]
-    raise errors.ResponseDataError("token validate HTTP 200", url, locations, number)
+    raise errors.ResponseDataError("token validate HTTP 200", url=url, data=locations, err_code=number)
 
 
 class _Transport:
@@ -304,6 +308,7 @@ class _Transport:
         return self.state.session
 
     async def _send(self, method: REQUEST_METHOD, url: str, **options: object) -> bytes:
+        error_type: type[errors.RequestError]
         try:
             async with self._session().request(
                 method, url, allow_redirects=False, **options
@@ -311,25 +316,28 @@ class _Transport:
                 status = response.status
                 if status == 429:
                     raise errors.ApiLimitError(
-                        "领星API请求被限流", url, err_code=status
+                        "领星API请求被限流", url=url, err_code=status
                     )
                 if 500 <= status < 600:
                     raise errors.InternalServerError(
-                        "领星API服务器内部错误", url, err_code=status
+                        "领星API服务器内部错误", url=url, err_code=status
                     )
                 if status != 200:
                     raise errors.ServerError(
-                        "领星API服务器响应错误", url, err_code=status
+                        "领星API服务器响应错误", url=url, err_code=status
                     )
                 return await response.read()
-        except (TimeoutError, errors.ProxyTimeoutError):
-            raise errors.ApiTimeoutError("请求超时", url) from None
-        except (
-            errors.ClientConnectionError,
-            errors.ProxyConnectionError,
-            errors.ClientPayloadError,
-        ):
-            raise errors.InternetConnectionError("网络连接错误", url) from None
+        except (TimeoutError, ProxyTimeoutError) as exc:
+            exc_name = type(exc).__name__
+            error_type, message = errors.ApiTimeoutError, "请求超时"
+        except (ClientConnectionError, ProxyConnectionError, ClientPayloadError) as exc:
+            exc_name = type(exc).__name__
+            error_type, message = errors.InternetConnectionError, "网络连接错误"
+        except ProxyError as exc:
+            exc_name = type(exc).__name__
+            error_type, message = errors.ApiProxyError, "代理请求失败"
+        # 离开异常处理块，避免通过 __context__ 保留底层诊断。
+        raise error_type(f"{message} ({exc_name})", url=url)
 
     async def _AccessToken(self) -> schema.Token:
         return await self._request_token(
@@ -409,7 +417,7 @@ class _Transport:
                 str(key).casefold() in {"access_token", "refresh_token", "sign"}
                 for key in values
             ):
-                raise errors.InvalidParametersError("业务参数包含鉴权字段", url)
+                raise errors.InvalidParametersError("业务参数包含鉴权字段", url=url)
         if self.state.access_token is None:
             await self._UpdateToken(expected_version=self.state.token_version)
 
@@ -518,8 +526,8 @@ class BaseAPI:
                 sensitive = True
             if not sensitive:
                 raise errors.InvalidParametersError(
-                    "参数校验失败", url, details
+                    "参数校验失败", url=url, data=details
                 ) from exc
         except Exception:
             pass
-        raise errors.InvalidParametersError("参数校验失败", url)
+        raise errors.InvalidParametersError("参数校验失败", url=url)

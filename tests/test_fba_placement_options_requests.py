@@ -163,7 +163,7 @@ def test_business_errors_keep_sdk_mapping_route_body_and_code_without_retry(
 
 
 def test_transport_exceptions_propagate_with_the_same_context_and_no_success_parse(monkeypatch: pytest.MonkeyPatch) -> None:
-    failure = errors.InternetConnectionError("synthetic-only-transport-error", route.PLACEMENT_OPTIONS)
+    failure = errors.InternetConnectionError("synthetic-only-transport-error", url=route.PLACEMENT_OPTIONS)
     signed = AsyncMock(side_effect=failure)
     parser = Mock()
     monkeypatch.setattr(schema.PlacementOptions, "model_validate", parser)
