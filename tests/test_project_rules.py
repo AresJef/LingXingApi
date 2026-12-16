@@ -772,6 +772,35 @@ def test_local_cache_ignored_only_without_git(tmp_path: Path, cache: Path) -> No
     git(tmp_path, "add", "-f", str(cache))
     assert hygiene.hygiene_issues(tmp_path) == [f"{cache}:1: PRIVATE_TEXT"]
 
+    put(tmp_path / cache, json.dumps(["test_example"]))
+    git(tmp_path, "add", "-f", str(cache))
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
+@pytest.mark.parametrize("cache", [
+    Path(".mypy_cache/3.13/cache.0.db"),
+    Path("nested/.PYTEST_CACHE/v/cache/data.bin"),
+    Path("src/__pycache__/mod.cpython-313.pyc"),
+])
+def test_tracked_binary_cache_rejected_by_path(tmp_path: Path, cache: Path) -> None:
+    governance(tmp_path)
+    database = b"SQLite format 3\x00" + b"/Us" + b"ers/alice/project"
+    put(tmp_path / cache).write_bytes(database)
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-f", str(cache))
+    assert hygiene.hygiene_issues(tmp_path) == [f"{cache}: FORBIDDEN_PATH"]
+
+
+def test_tracked_binary_outside_cache_is_skipped(tmp_path: Path) -> None:
+    governance(tmp_path)
+    asset = Path("assets/example.bin")
+    put(tmp_path / asset).write_bytes(b"\x00/Us" + b"ers/alice/project")
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", str(asset))
+    assert hygiene.hygiene_issues(tmp_path) == []
+
 
 def test_local_files_rejected_before_read_only_in_public_inventory(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch

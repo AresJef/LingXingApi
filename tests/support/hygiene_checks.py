@@ -14,6 +14,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+LOCAL_CACHES = frozenset({".mypy_cache", ".pytest_cache", "__pycache__"})
 SKILLS = (
     "lingxing-read-only-api",
     "lingxing-write-api",
@@ -111,7 +112,7 @@ def _inventory(root: Path) -> list[Path]:
     for directory, dirs, files in root.walk():
         dirs[:] = [
             name for name in dirs
-            if name not in {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache"}
+            if name not in {".git", ".venv"} and name.casefold() not in LOCAL_CACHES
         ]
         for name in dirs.copy():
             relative = (directory / name).relative_to(root)
@@ -498,6 +499,8 @@ def hygiene_issues(root: Path) -> list[str]:
                 and relative not in required
                 and relative not in documents
             ):
+                if any(part.casefold() in LOCAL_CACHES for part in relative.parts):
+                    issues.append(f"{relative}: FORBIDDEN_PATH")
                 continue
             else:
                 text = data.decode("utf-8", errors="replace")
