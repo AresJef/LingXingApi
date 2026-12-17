@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+from collections.abc import Iterator
 import io
 import re
 import textwrap
@@ -66,9 +67,12 @@ def validator_sources(root: Path) -> list[Path]:
     return sorted((root / "src/lingxingapi").rglob("*.py"))
 
 
-def sdk_source_issues(source: str) -> list[str]:
-    tree = ast.parse(source)
+def sdk_source_issues(source: str, path: Path = Path("src/lingxingapi/schema.py"), index: SourceIndex | None = None) -> list[str]:
+    index = index or SourceIndex({path: source})
+    tree = index.trees.get(path) or ast.parse(source)
     issues = validator_cls_issues(tree)
+    if path in index.trees:
+        issues.extend(_type_issues(index, path))
     if not any(
         isinstance(node, ast.ImportFrom) and node.module == "__future__"
         and not node.level and any(alias.name == "annotations" for alias in node.names)
@@ -398,3 +402,457 @@ def docstring_issues(
                         f"{key.lineno}: DOC_FIELD_COMMENT 字段说明须独占字段上一行"
                     )
     return issues
+
+
+BARE_CONTAINERS = {
+    "list",
+    "dict",
+    "set",
+    "tuple",
+    "ListOrNone2Empty",
+    "CommaSeparatedList",
+}
+SCALARS = {
+    "int",
+    "float",
+    "str",
+    "bool",
+    "NonNegativeInt",
+    "NonNegativeFloat",
+    "FiniteFloat",
+    "StrOrNone2Blank",
+    "IntOrNone2Zero",
+    "FloatOrNone2Zero",
+}
+
+
+def _name(node: ast.AST) -> str:
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return _name(node.value) + "." + node.attr
+    if isinstance(node, ast.Subscript):
+        return _name(node.value)
+    return ""
+
+
+def _forward(node: ast.expr) -> ast.expr:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        try:
+            return ast.parse(node.value, mode="eval").body
+        except SyntaxError:
+            pass
+    return node
+
+
+def _arguments(node: ast.Subscript) -> list[ast.expr]:
+    return node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
+
+
+class SourceIndex:
+    """解析本树导入、类型别名和继承关系，不导入被检模块。"""
+
+    def __init__(self, sources: dict[Path, str]) -> None:
+        self.trees = {}
+        self.imports = {}
+        self.classes = {}
+        self.aliases = {}
+        self.orders = {}
+        for path, source in sources.items():
+            if path.parts[:2] != ("src", "lingxingapi") or path.suffix != ".py":
+                continue
+            module = ".".join(path.with_suffix("").parts[1:])
+            tree = self.trees[path] = ast.parse(source)
+            names = self.imports[module] = {}
+            for node in tree.body:
+                if isinstance(node, ast.ImportFrom):
+                    prefix = node.module or ""
+                    if node.level:
+                        prefix = ".".join(
+                            module.split(".")[: -node.level]
+                            + ([prefix] if prefix else [])
+                        )
+                    for item in node.names:
+                        names[item.asname or item.name] = prefix + "." + item.name
+                elif isinstance(node, ast.Import):
+                    for item in node.names:
+                        if item.asname:
+                            names[item.asname] = item.name
+                elif isinstance(node, ast.ClassDef):
+                    self.classes[module + "." + node.name] = node
+                elif isinstance(node, (ast.TypeAlias, ast.AnnAssign, ast.Assign)):
+                    if isinstance(node, ast.Assign):
+                        target = node.targets[0]
+                    else:
+                        target = (
+                            node.name
+                            if isinstance(node, ast.TypeAlias)
+                            else node.target
+                        )
+                    if isinstance(target, ast.Name) and node.value is not None:
+                        self.aliases[module + "." + target.id] = node.value
+
+    def resolve(self, module: str, node: ast.AST) -> str:
+        name = _name(node)
+        first, _, tail = name.partition(".")
+        prefix = self.imports[module].get(first, module + "." + first)
+        return prefix + ("." + tail if tail else "")
+
+    def order(self, key: str) -> list[str]:
+        """按 Python 的 C3 顺序找到实际继承的首个同名字段。"""
+        if key in self.orders:
+            return self.orders[key]
+        if key not in self.classes:
+            return [key]
+        module = key.rpartition(".")[0]
+        parents = [self.resolve(module, base) for base in self.classes[key].bases]
+        queues = [self.order(parent)[:] for parent in parents] + [parents]
+        result = [key]
+        while any(queues):
+            head = next(
+                q[0]
+                for q in queues
+                if q and all(q[0] not in other[1:] for other in queues)
+            )
+            result.append(head)
+            for queue in queues:
+                if queue and queue[0] == head:
+                    queue.pop(0)
+        self.orders[key] = result
+        return result
+
+    def members(
+        self, module: str, node: ast.expr, seen: frozenset[str] = frozenset()
+    ) -> set[str]:
+        node = _forward(node)
+        if isinstance(node, ast.Constant) and node.value is None:
+            return {"None"}
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+            return self.members(module, node.left, seen) | self.members(
+                module, node.right, seen
+            )
+        key = self.resolve(module, node)
+        name = key.split(".")[-1]
+        if isinstance(node, ast.Subscript):
+            args = _arguments(node)
+            if name == "Annotated":
+                return self.members(module, args[0], seen)
+            if name == "Optional":
+                return {"None"} | self.members(module, args[0], seen)
+            if name == "Union":
+                return set().union(*(self.members(module, arg, seen) for arg in args))
+        elif key in self.aliases and key not in seen:
+            return self.members(key.rpartition(".")[0], self.aliases[key], seen | {key})
+        return {name}
+
+    def bare(self, module: str, node: ast.expr) -> Iterator[str]:
+        node = _forward(node)
+        name = self.resolve(module, node).split(".")[-1]
+        if isinstance(node, ast.Subscript):
+            if name != "Literal":
+                args = _arguments(node)
+                for arg in args[:1] if name == "Annotated" else args:
+                    yield from self.bare(module, arg)
+        elif isinstance(node, (ast.Name, ast.Attribute)):
+            if name in BARE_CONTAINERS:
+                yield name
+        elif isinstance(node, (ast.BinOp, ast.List, ast.Tuple)):
+            for child in ast.iter_child_nodes(node):
+                yield from self.bare(module, child)
+
+
+def _field_options(field: ast.AnnAssign) -> dict[str, ast.expr]:
+    value = field.value
+    options = {}
+    annotation = _forward(field.annotation)
+    while (
+        isinstance(annotation, ast.Subscript)
+        and _name(annotation).split(".")[-1] == "Annotated"
+    ):
+        inner, *metadata = _arguments(annotation)
+        for item in metadata:
+            if (
+                isinstance(item, ast.Call)
+                and _name(item.func).split(".")[-1] == "Field"
+            ):
+                options.update({kw.arg: kw.value for kw in item.keywords})
+        annotation = _forward(inner)
+    if isinstance(value, ast.Call) and _name(value.func).split(".")[-1] == "Field":
+        options.update({kw.arg: kw.value for kw in value.keywords})
+        if value.args:
+            options["default"] = value.args[0]
+    elif value is not None:
+        options["default"] = value
+    return options
+
+
+def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
+    module = ".".join(path.with_suffix("").parts[1:])
+    for node in ast.walk(index.trees[path]):
+        annotations = []
+        if isinstance(node, (ast.arg, ast.AnnAssign)):
+            annotations.append(node.annotation)
+            if isinstance(node, ast.AnnAssign) and index.resolve(
+                module, node.annotation
+            ).endswith(".TypeAlias"):
+                annotations.append(node.value)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            annotations.append(node.returns)
+        elif isinstance(node, ast.TypeAlias):
+            annotations.append(node.value)
+        for annotation in annotations:
+            if annotation is None:
+                continue
+            for name in index.bare(module, annotation):
+                yield f"{node.lineno}: BARE_CONTAINER {name} 缺少泛型参数"
+        if not isinstance(node, ast.ClassDef):
+            continue
+        order = index.order(module + "." + node.name)
+        if not any(base.endswith(".BaseModel") for base in order):
+            continue
+        for field in node.body:
+            if not isinstance(field, ast.AnnAssign) or not isinstance(
+                field.target, ast.Name
+            ):
+                continue
+            types = index.members(module, field.annotation)
+            if "ClassVar" in types or field.target.id.startswith("_"):
+                continue
+            default = _field_options(field).get("default")
+            if (
+                isinstance(default, ast.Constant)
+                and default.value is None
+                and not types & {"None", "Any", "object"}
+            ):
+                yield f"{field.lineno}: NONE_DEFAULT {field.target.id} 非可选字段默认值为 None"
+            if path.name == "schema.py" and "None" in types and types & SCALARS:
+                yield f"{field.lineno}: OPTIONAL_SCALAR {field.target.id} 响应标量不可选"
+
+
+_SECTION_TITLES = {
+    "主键与联合索引",
+    "店铺、站点、仓库与关联实体",
+    "商品标识与描述属性",
+    "业务状态、分类与标志",
+    "业务日期与时间范围",
+    "数量、金额、费用与派生指标",
+    "备注、创建更新信息与其他辅助字段",
+}
+_PROCESS = re.compile(
+    r"盲审|双盲|自治\s*L[0-3](?![a-z0-9_])|(?<![a-z0-9_])"
+    r"(?:phase\s*\d+|stage\s*\d+|S\d+[a-z]?|wave\s+[a-z]|spec\s+gate|approved-exceptions)"
+    r"(?![a-z0-9_])",
+    re.I,
+)
+_PLACEHOLDER = re.compile(
+    r"A{4,}|a{4,}|0{4,}|示{2,}|TESTASIN|SDK-DEMO|FXAMPLE|12345|\btest_\w+"
+)
+_ORIGINAL = re.compile(r"""\[原字段\s*['"]([^'"]+)['"]\]""")
+
+
+def _prose(text: str) -> Iterator[str]:
+    text = re.sub(r"```.*?```|`[^`\n]*`", " ", text, flags=re.S)
+    indent = None
+    for line in text.splitlines():
+        depth = len(line) - len(line.lstrip())
+        if indent is not None:
+            if not line.strip() or depth > indent:
+                continue
+            indent = None
+        if line.lstrip().startswith(".. code-block::"):
+            indent = depth
+        else:
+            yield line
+
+
+def _literal_strings(node, path=()):
+    if isinstance(node, ast.Dict):
+        for key, value in zip(node.keys, node.values, strict=True):
+            yield from _literal_strings(value, (*path, ast.dump(key) if key else "**"))
+    elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+        yield path, node.value
+    elif node is not None:
+        for position, child in enumerate(ast.iter_child_nodes(node)):
+            yield from _literal_strings(child, (*path, position))
+
+
+def _example_strings(doc: str):
+    match = re.search(r"(?m)^\s*Examples?:\s*", doc)
+    if not match:
+        return
+    examples = doc[match.end() :]
+    blocks = re.split(r"\.\. code-block::\s*python\b|```(?:python|py)?", examples)
+    for position, block in enumerate(blocks):
+        try:
+            tree = ast.parse(textwrap.dedent(block).strip())
+        except SyntaxError:
+            for i, value in enumerate(
+                re.findall(r"""(?:'[^'\n]*'|"[^"\n]*")""", block)
+            ):
+                yield (position, i), value[1:-1]
+        else:
+            yield from _literal_strings(tree, (position,))
+
+
+def _new_placeholder(old, new):
+    prior = dict(old)
+    return any(
+        value != prior.get(key) and _PLACEHOLDER.search(value) for key, value in new
+    )
+
+
+def _leaves(value, path=()):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from _leaves(item, (*path, key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from _leaves(item, (*path, index))
+    elif isinstance(value, str):
+        yield path, value
+
+
+def _declarations(tree: ast.Module, source: str):
+    lines = source.splitlines()
+    for owner in tree.body:
+        if isinstance(owner, ast.ClassDef):
+            body = owner.body
+            cls = owner.name
+        elif isinstance(owner, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = [owner]
+            cls = ""
+        else:
+            continue
+        for node in body:
+            if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                name = node.target.id
+                options = _field_options(node)
+                properties = {key: ast.dump(value) for key, value in options.items()}
+                description = options.get("description")
+                properties["text"] = (
+                    description.value if isinstance(description, ast.Constant) else ""
+                )
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                name = node.name
+                options = {}
+                properties = {"doc": ast.get_docstring(node) or ""}
+            else:
+                continue
+            start = min(
+                [node.lineno, *(d.lineno for d in getattr(node, "decorator_list", []))]
+            )
+            comments = []
+            for number in range(start - 2, -1, -1):
+                line = lines[number]
+                if not line.strip().startswith("#"):
+                    break
+                comments.append(line.strip()[1:].strip())
+            if (
+                comments
+                and comments[-1] in _SECTION_TITLES
+                and not lines[start - len(comments) - 2].strip()
+            ):
+                comments.pop()
+            properties["comment"] = "\n".join(reversed(comments))
+            yield (cls, name), (node.lineno, properties, options)
+
+
+def _wire_names(options, name):
+    alias = options.get("validation_alias") or options.get("alias")
+    if isinstance(alias, ast.Call) and _name(alias.func).endswith("AliasChoices"):
+        return {arg.value for arg in alias.args if isinstance(arg, ast.Constant)}
+    return {alias.value} if isinstance(alias, ast.Constant) else {name}
+
+
+def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
+    for key in index.order(module + "." + cls)[1:]:
+        if key not in index.classes:
+            continue
+        for field in index.classes[key].body:
+            if isinstance(field, ast.AnnAssign) and _name(field.target) == name:
+                return _wire_names(_field_options(field), name) != {name}
+    return False
+
+
+def incremental_issues(
+    previous: dict[Path, str], current: dict[Path, str], renames: dict[Path, Path]
+) -> Iterator[str]:
+    """按同名声明的被检属性和样本叶子对照，忽略无关的源码变化。"""
+    index = SourceIndex(current)
+    for path, source in sorted(current.items()):
+        old_path = renames.get(path, path)
+        before = previous.get(old_path)
+        if source == before:
+            continue
+        if path.suffix == ".json" and path.parts[:2] == ("tests", "fixtures"):
+            prior = dict(_leaves(json.loads(before))) if before is not None else {}
+            for key, value in _leaves(json.loads(source)):
+                if value != prior.get(key) and _PLACEHOLDER.search(value):
+                    yield f"{path}: PLACEHOLDER {key} 样本含机械占位"
+            continue
+        if path not in index.trees:
+            continue
+        module = ".".join(path.with_suffix("").parts[1:])
+        old = dict(_declarations(ast.parse(before or ""), before or ""))
+        declarations = dict(_declarations(index.trees[path], source))
+        for (cls, name), (line, props, options) in declarations.items():
+            label = f"{path}:{line}: {cls}.{name}"
+            previous_field = old.get((cls, name))
+            if not previous_field and cls and "doc" not in props:
+                # 提取共享父类时，子类原有的同名字段仍由该父类提供。
+                for (child, field), record in old.items():
+                    if (
+                        field == name
+                        and (child, field) not in declarations
+                        and module + "." + cls in index.order(module + "." + child)[1:]
+                    ):
+                        previous_field = record
+                        break
+            _, prior, old_options = previous_field or (None, {}, {})
+            changed = {
+                key
+                for key in props.keys() | prior.keys()
+                if props.get(key) != prior.get(key)
+            }
+            for key in changed & {"text", "doc", "comment"}:
+                if any(
+                    _PROCESS.search(row) or INTERNAL_WORDING.search(row)
+                    for row in _prose(props.get(key) or "")
+                ):
+                    yield f"{label} INTERNAL_TERM 公开文案含内部术语"
+            if "doc" in props:
+                if "doc" in changed and _new_placeholder(
+                    _example_strings(prior.get("doc", "")),
+                    _example_strings(props["doc"]),
+                ):
+                    yield f"{label} PLACEHOLDER 方法示例含机械占位"
+                continue
+            if "examples" in changed and "examples" in options:
+                if _new_placeholder(
+                    _literal_strings(old_options.get("examples")),
+                    _literal_strings(options["examples"]),
+                ):
+                    yield f"{label} PLACEHOLDER 字段示例含机械占位"
+            for key in changed & {"alias", "validation_alias"}:
+                alias = options.get(key)
+                if (
+                    isinstance(alias, ast.Constant)
+                    and alias.value == name
+                    and not _overrides(index, module, cls, name)
+                ):
+                    yield f"{label} REDUNDANT_ALIAS {key} 与字段名重复"
+            if path.name != "schema.py":
+                continue
+            description = props["text"] or ""
+            if changed & {"description", "validation_alias", "alias"}:
+                if any(
+                    wire not in _wire_names(options, name)
+                    for wire in _ORIGINAL.findall(description)
+                ):
+                    yield f"{label} ORIGINAL_FIELD 原字段与输入映射不符"
+            if "comment" in changed and any(
+                note in (name, description)
+                for note in props["comment"].splitlines()
+                if note
+            ):
+                yield f"{label} DUPLICATE_COMMENT 注释与字段重复"

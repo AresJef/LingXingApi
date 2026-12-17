@@ -291,7 +291,7 @@ def _resolve(endpoints: set[str], modules: dict[str, str]) -> tuple[list[Callabl
     return list(methods.values()), business
 
 
-def _sources(root: Path) -> dict[Path, str]:
+def _sources(root: Path, unchanged: set[Path] | None = None) -> dict[Path, str]:
     from support.hygiene_checks import linked
 
     if not root.is_dir() or linked(root, Path("src/lingxingapi")):
@@ -299,8 +299,20 @@ def _sources(root: Path) -> dict[Path, str]:
     paths = {
         p.relative_to(root) for p in (root / "src/lingxingapi").rglob("*.py")
     } | GATES
+    fixtures = Path("tests/fixtures")
+    if root.is_symlink() or linked(root, fixtures):
+        raise ValueError("linked snapshot")
+    for folder, _, files in (root / fixtures).walk():
+        for name in files:
+            file = folder / name
+            if file.is_symlink():
+                raise ValueError(f"symlink {file.relative_to(root)}")
+            if file.suffix == ".json":
+                paths.add(file.relative_to(root))
     sources = {}
     for path in paths:
+        if unchanged and path in unchanged:
+            continue
         if linked(root, path):
             raise ValueError(f"symlink {path}")
         if (root / path).is_file():
@@ -308,7 +320,9 @@ def _sources(root: Path) -> dict[Path, str]:
     return sources
 
 
-def _git_sources(root: Path, ref: str) -> dict[Path, str]:
+def _git_sources(
+    root: Path, ref: str
+) -> tuple[dict[Path, str], set[Path], dict[Path, Path]]:
     def git(*args: str) -> str:
         return subprocess.check_output(
             ["git", *args], cwd=root, stderr=subprocess.PIPE
@@ -318,15 +332,62 @@ def _git_sources(root: Path, ref: str) -> dict[Path, str]:
         raise ValueError("not the repository root")
     if ref == EMPTY_TREE:
         git("cat-file", "-e", EMPTY_TREE)
-        return {}
+        return {}, set(), {}
     sha = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
-    names = git("ls-tree", "-r", "--name-only", "-z", sha).split("\0")
-    return {
-        Path(name): git("show", f"{sha}:{name}")
-        for name in names
-        if Path(name) in GATES
-        or (name.startswith("src/lingxingapi/") and name.endswith(".py"))
-    }
+    changes = iter(git("diff", "--name-status", "-M", "-z", sha, "--").split("\0")[:-1])
+    renames = {}
+    for status in changes:
+        old = Path(next(changes))
+        if status.startswith("R"):
+            new = Path(next(changes))
+            renames[new] = old
+
+    # 只在基线与索引的 blob 相同且工作树无改动时省略样本内容。
+    # 未跟踪文件和索引删除后重新创建的文件仍由实际目录清单发现。
+    dirty = set(
+        git("diff-files", "--name-only", "-z", "--", "tests/fixtures").split("\0")
+    )
+    clean = {}
+    for entry in git("ls-files", "--stage", "-z", "--", "tests/fixtures").split("\0")[
+        :-1
+    ]:
+        metadata, name = entry.split("\t", 1)
+        _, oid, stage = metadata.split()
+        if stage == "0" and name not in dirty:
+            clean[name] = oid
+    unchanged = set()
+    blobs = {}
+    for entry in git("ls-tree", "-r", "-z", sha).split("\0")[:-1]:
+        metadata, name = entry.split("\t", 1)
+        mode, _, oid = metadata.split()
+        path = Path(name)
+        sample = name.startswith("tests/fixtures/") and name.endswith(".json")
+        if not (
+            sample
+            or path in GATES
+            or (name.startswith("src/lingxingapi/") and name.endswith(".py"))
+        ):
+            continue
+        if mode == "120000":
+            raise ValueError(f"symlink {path}")
+        if sample and clean.get(name) == oid:
+            unchanged.add(path)
+        else:
+            blobs[path] = oid
+    output = subprocess.check_output(
+        ["git", "cat-file", "--batch"],
+        cwd=root,
+        stderr=subprocess.PIPE,
+        input="".join(oid + "\n" for oid in blobs.values()).encode(),
+    )
+    sources = {}
+    offset = 0
+    for path in blobs:
+        end = output.index(b"\n", offset)
+        size = int(output[offset:end].split()[-1])
+        sources[path] = output[end + 1 : end + 1 + size].decode()
+        offset = end + size + 2
+    return sources, unchanged, renames
 
 
 def compare_sources(
@@ -337,7 +398,7 @@ def compare_sources(
     example_gaps_only: bool,
     issues: list[str],
 ) -> tuple[list[str], str]:
-    from support.source_checks import example_gap_issues
+    from support.source_checks import example_gap_issues, incremental_issues
     from support.source_semantics import documentation_only_changes
 
     compared = []
@@ -352,20 +413,23 @@ def compare_sources(
         if baseline_ref is not None:
             if baseline is not None:
                 raise ValueError("mutually exclusive baselines")
-            previous = _git_sources(root, baseline_ref)
+            previous, unchanged, renames = _git_sources(root, baseline_ref)
             mode = (
                 "empty_tree_initial_import"
                 if baseline_ref == EMPTY_TREE
                 else "git_commit"
             )
         else:
+            unchanged, renames = set(), {}
             previous = _sources(baseline)
             mode = "directory"
-        current = _sources(root)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        current = _sources(root, unchanged)
+    except (OSError, SyntaxError, ValueError, subprocess.CalledProcessError) as error:
         issues.append(f"BASELINE: INPUT_ERROR {error}")
         return [], "input_error"
     for path in sorted(current.keys() | previous.keys()):
+        if path.suffix == ".json":
+            continue
         before = previous.get(path)
         source = current.get(path)
         if source is None:
@@ -379,16 +443,19 @@ def compare_sources(
             continue
         compared.append(str(path))
         changes = documentation_only_changes(before, source)
-        issues.extend(
-            f"{path}: SEMANTICS {issue}"
-            for issue in changes
-        )
+        issues.extend(f"{path}: SEMANTICS {issue}" for issue in changes)
         if any(change.endswith(": invalid Python syntax") for change in changes):
             continue
         if example_gaps_only and path.name == "api.py":
             issues.extend(
                 f"{path}: {issue}" for issue in example_gap_issues(before, source)
             )
+    if baseline_ref != EMPTY_TREE:
+        try:
+            issues.extend(incremental_issues(previous, current, renames))
+        except (SyntaxError, ValueError) as error:
+            issues.append(f"BASELINE: INPUT_ERROR {error}")
+            return compared, "input_error"
     return compared, mode
 
 
@@ -402,7 +469,7 @@ def scan_project(
     """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于可选源码对照，常规注解规范由 Ruff 检查。"""
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
-        docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
+        SourceIndex, docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
     )
 
     if example_gaps_only:
@@ -500,10 +567,12 @@ def scan_project(
 
     by_file = defaultdict(set)
     validator_paths = validator_sources(root)
-    for path in validator_paths:
+    sources = {path.relative_to(root): path.read_text() for path in validator_paths}
+    index = SourceIndex(sources)
+    for path, source in sources.items():
         issues.extend(
-            f"{path.relative_to(root)}:{issue}"
-            for issue in sdk_source_issues(path.read_text())
+            f"{path}:{issue}"
+            for issue in sdk_source_issues(source, path, index)
         )
     resolved_root = ROOT.resolve()
     for model in models:

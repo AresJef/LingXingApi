@@ -534,6 +534,7 @@ def test_gap_comparison_is_opt_in_and_implies_documentation_only(
     tmp_path: Path,
 ) -> None:
     before = tmp_path / "before"
+    shutil.copytree(ROOT / "tests/fixtures", before / "tests/fixtures")
     shutil.copytree(
         ROOT / "src/lingxingapi",
         before / "src/lingxingapi",
@@ -731,22 +732,13 @@ def test_invalid_governance(tmp_path: Path, name: str, content: str) -> None:
     assert hygiene.hygiene_issues(tmp_path)
 
 
-def test_mypy_core_scope() -> None:
+def test_mypy_sdk_scope() -> None:
     config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["tool"]
     mypy = config["mypy"]
-    package = ROOT / "src/lingxingapi"
-    core = [*package.glob("*.py"), *(package / "base").glob("*.py")]
-    assert len(core) == 11
-    assert sorted(mypy["files"]) == sorted(path.relative_to(ROOT).as_posix() for path in core)
+    assert mypy["files"] == ["src/lingxingapi"]
+    assert "overrides" not in mypy
     assert mypy["plugins"] == ["pydantic.mypy"]
     assert config["pydantic-mypy"] == {"init_typed": True, "init_forbid_extra": True}
-    modules = sorted(
-        f"lingxingapi.{path.parent.name}.*"
-        for path in package.glob("*/__init__.py")
-        if path.parent.name != "base"
-    )
-    assert len(modules) == 10
-    assert mypy["overrides"] == [{"module": modules, "ignore_errors": True}]
 
 
 @pytest.mark.parametrize("cache", [
@@ -3015,3 +3007,156 @@ def test_offline_hotpath_cli(tmp_path: Path) -> None:
     snapshot.write_text(json.dumps(data))
     failure = subprocess.run([*compare, "--fail-on-regression"], **options)
     assert failure.returncode == 1 and "regressions=" in failure.stdout
+
+
+@pytest.mark.parametrize(
+    "case",
+    (*RULE4_FROZEN_CASES, *RULE5_FROZEN_CASES, *RULE6_FROZEN_CASES),
+    ids=lambda case: case.case_id,
+)
+def test_public_declaration_rules(case: FrozenCase) -> None:
+    issues = list(rules.incremental_issues({}, {Path(case.path): case.source}, {}))
+    assert bool(issues) == (case.verdict == "violation"), issues
+
+
+@pytest.mark.parametrize(
+    "case", INCREMENTAL_H6_FROZEN_CASES, ids=lambda case: case.case_id
+)
+def test_incremental_snapshots(tmp_path: Path, case: IncrementalCase) -> None:
+    root = tmp_path / "repo"
+    root.mkdir()
+    directory = tmp_path / "before" if case.mode == "directory" else None
+    for name, source in case.before.items():
+        put(root / name, source)
+    if directory:
+        shutil.copytree(root, directory)
+        ref = None
+    else:
+        git(root, "init", "-q")
+        git(root, "add", ".")
+        git(root, "commit", "--allow-empty", "-qm", "before")
+        ref = rules_cli.EMPTY_TREE if case.mode == "empty_tree" else "HEAD"
+    for name in case.before.keys() - case.current.keys():
+        (root / name).unlink()
+    for name, source in case.current.items():
+        put(root / name, source)
+    if case.mode == "git":
+        git(root, "add", "-A")
+        git(root, "commit", "--allow-empty", "-qm", "after")
+        ref = "HEAD^"
+    issues = []
+    _, mode = rules_cli.compare_sources(
+        root,
+        directory,
+        ref,
+        "--docs-only" in case.flags,
+        "--example-gaps-only" in case.flags,
+        issues,
+    )
+    assert mode != "input_error", issues
+    if case.mode == "empty_tree":
+        assert mode == "empty_tree_initial_import" and not issues
+        for name, source in case.current.items():
+            if name.endswith(".py"):
+                issues.extend(
+                    issue
+                    for issue in rules.sdk_source_issues(source, Path(name))
+                    if "BARE_CONTAINER" in issue
+                )
+    assert bool(issues) == (case.verdict == "violation"), issues
+
+
+def test_model_nullability() -> None:
+    source = """from __future__ import annotations
+from typing import Annotated as Mark
+type Count = Mark[Mark[int, 1], 2]
+class Child(BaseModel):
+    value: str
+class Row(Child):
+    count: Count = Field(default=None)
+    text: str = None
+    items: list[int | None] = None
+    n: Count | None
+    other: Mark[Optional[StrOrNone2Blank], 1]
+    child: Child | None = None
+    data: object = None
+    anything: Any = None
+class Plain:
+    x: int = None
+"""
+    issues = rules.sdk_source_issues(source, Path(_SCHEMA))
+    assert sum("NONE_DEFAULT" in issue for issue in issues) == 3
+    assert sum("OPTIONAL_SCALAR" in issue for issue in issues) == 2
+    assert len(issues) == 5
+    assert len(rules.sdk_source_issues(source, Path(_PARAM))) == 3
+
+
+@pytest.mark.parametrize("name", sorted(rules.BARE_CONTAINERS))
+def test_bare_container_positions(name: str) -> None:
+    source = f"""from __future__ import annotations
+class Row:
+    a: {name}
+def query(a: {name}, /, *args: {name}, b: {name}, **kwargs: {name}) -> {name}:
+    value: dict[str, '{name} | None']
+Alias: TypeAlias = Annotated[{name}, Field(default_factory=list)]
+type Another = tuple[{name}, ...]
+"""
+    assert len(rules.sdk_source_issues(source, Path(_API))) == 9
+    for path in ("tests/test_reader.py", "scripts/check.py"):
+        assert rules.sdk_source_issues(source, Path(path)) == []
+    assert not rules.sdk_source_issues(
+        "from __future__ import annotations\n"
+        "v: Annotated[tuple[list[object], dict[str, object], set[str], "
+        "ListOrNone2Empty[str], CommaSeparatedList[int]], list]\nx: Literal['dict']"
+    )
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["asin", "asins", "transitions", "transition_rules", "shipment_plan_numbers"],
+)
+def test_type_only_changes_preserve_existing_metadata(name: str) -> None:
+    source = _row(
+        f'validation_alias="{name}", description="说明", examples=["AAAA"]', "说明"
+    )
+    source = source.replace("value:", name + ":")
+    path = Path(_SCHEMA)
+    current = source.replace(": str", ": list[object]").replace(
+        "Field(", "Field(default_factory=list, "
+    )
+    assert not list(rules.incremental_issues({path: source}, {path: current}, {}))
+
+
+def test_incremental_property_boundaries() -> None:
+    path = Path(_SCHEMA)
+    source = _row(
+        'validation_alias=AliasChoices("a", "b"), description="金额 [原字段 \'b\']", examples=["AAAA", 1]'
+    )
+    assert not list(
+        rules.incremental_issues({}, {path: source.replace("AAAA", "UK")}, {})
+    )
+    for changed in (
+        source.replace('"b"', '"c"'),
+        source.replace(", 1]", ', "test_sku"]'),
+    ):
+        assert list(rules.incremental_issues({path: source}, {path: changed}, {}))
+    assert not list(
+        rules.incremental_issues(
+            {path: source}, {path: source.replace(", 1]", ", 2]")}, {}
+        )
+    )
+    for text in (
+        "审核状态与阶段结算",
+        "`Spec Gate`",
+        "```python\nlabel='双盲'\n```",
+        "my_S" + "1a_flag",
+    ):
+        assert not list(rules.incremental_issues({}, {Path(_API): _method(text)}, {}))
+    for text in (
+        "双盲",
+        "Phase " + "1",
+        "Wave " + "A",
+        "自治 L2",
+        "approved-exceptions",
+    ):
+        assert list(rules.incremental_issues({}, {Path(_API): _method(text)}, {}))
