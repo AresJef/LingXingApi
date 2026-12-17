@@ -127,3 +127,16 @@ def parse_datetime(dt: object, param_name: str = "date") -> Pydt:
         raise ValueError(
             f"{param_name!s} 参数值 {dt!r} 无法被解析为日期对象."
         ) from err
+
+
+# 部分平台的 strftime 不会把不足四位的年份补零。直接读取墙钟字段，保留本地日期和时间。
+def _format_month(dt: datetime.date) -> str:
+    return f"{dt.year:04d}-{dt.month:02d}"
+
+
+def _format_date(dt: datetime.date) -> str:
+    return f"{_format_month(dt)}-{dt.day:02d}"
+
+
+def _format_datetime(dt: datetime.datetime) -> str:
+    return f"{_format_date(dt)} {dt.hour:02d}:{dt.minute:02d}:{dt.second:02d}"

@@ -12,7 +12,7 @@ from pydantic import (
     TypeAdapter,
 )
 
-from lingxingapi.utils import parse_datetime
+from lingxingapi.utils import _format_date, _format_datetime, _format_month, parse_datetime
 
 # Custom Field -----------------------------------------------------------------------------------------------------------------
 NonEmptyStr: TypeAlias = Annotated[str, Field(min_length=1)]  # 非空字符串
@@ -54,7 +54,7 @@ def _response_message(value: object) -> object:
 
 
 def default_response_time() -> str:
-    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return _format_datetime(datetime.datetime.now())
 
 
 def _response_time(value: object) -> object:
@@ -104,15 +104,15 @@ def _csv_strings(value: object) -> str:
 
 
 def _date(value: object) -> str:
-    return parse_datetime(value).strftime("%Y-%m-%d")
+    return _format_date(parse_datetime(value))
 
 
 def _month(value: object) -> str:
-    return parse_datetime(value).strftime("%Y-%m")
+    return _format_month(parse_datetime(value))
 
 
 def _datetime(value: object) -> str:
-    return parse_datetime(value).strftime("%Y-%m-%d %H:%M:%S")
+    return _format_datetime(parse_datetime(value))
 
 
 CsvNonNegativeInts: TypeAlias = Annotated[str, BeforeValidator(_csv_ints)]

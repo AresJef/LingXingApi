@@ -416,3 +416,67 @@ def test_sign_uses_string_conversion_without_custom_formatting() -> None:
     assert utils.generate_sign({"value": Value()}, cipher) == utils.generate_sign(
         {"value": "canonical"}, cipher
     )
+
+
+@pytest.fixture
+def forbid_strftime(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time
+
+    def forbidden(*args: object, **kwargs: object) -> str:
+        raise AssertionError("日期格式化不能依赖平台 strftime")
+
+    # rsTimes 参数和标准库 datetime 响应分别走这两个入口。
+    monkeypatch.setattr(Pydt, "strftime", forbidden)
+    monkeypatch.setattr(time, "strftime", forbidden)
+
+
+@pytest.mark.usefixtures("forbid_strftime")
+@pytest.mark.parametrize("day", ["0001-01-01", "0099-01-01", "0999-12-31"])
+@pytest.mark.parametrize("field", ["DateStr", "MonthStr", "DateTimeStr", "default_response_time"])
+def test_portable_date_fields(day: str, field: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    from pydantic import TypeAdapter
+    from lingxingapi import fields
+
+    value = datetime.datetime.fromisoformat(day + "T05:06:07.123456+08:00")
+    expected = day + " 05:06:07"
+    if field == "default_response_time":
+        clock = Mock()
+        clock.datetime.now.return_value = value
+        monkeypatch.setattr(fields, "datetime", clock)
+        assert fields.default_response_time() == expected
+    else:
+        outputs = {"DateStr": day, "MonthStr": day[:7], "DateTimeStr": expected}
+        assert TypeAdapter(getattr(fields, field)).validate_python(value) == outputs[field]
+
+
+@pytest.mark.usefixtures("forbid_strftime")
+@pytest.mark.parametrize("date_type,suffix", [(1, ""), (3, " 05:06:07")])
+def test_portable_date_purchase(date_type: int, suffix: str) -> None:
+    from lingxingapi.purchase.param import PurchasePlans
+
+    value = datetime.datetime.fromisoformat("0099-01-01T05:06:07+08:00")
+    plans = PurchasePlans.model_validate(dict(date_type=date_type, start_date=value, end_date=value))
+    assert plans.start_date == plans.end_date == "0099-01-01" + suffix
+
+
+@pytest.mark.usefixtures("forbid_strftime")
+def test_portable_date_responses() -> None:
+    from lingxingapi.basic.schema import ExchangeRate
+    from lingxingapi.finance.schema import IncomeStatement, LedgerSummaryItem, Receivable, Settlement, SettlementReconciliation
+
+    day = "0099-01-01"
+    assert ExchangeRate._validate_date(day) == day
+    assert Receivable._validate_settlement_date(day) == day
+    assert LedgerSummaryItem._validate_summary_date(day) == day
+    assert IncomeStatement._validate_report_date_loc(day) == day
+    entry = SettlementReconciliation.model_construct()
+    assert Settlement._validate_reconciliation_result_map({day: entry}) == {day: entry}
+
+
+@pytest.mark.usefixtures("forbid_strftime")
+@pytest.mark.parametrize("day", ["0001-01-07", "0001-01-08"])
+def test_portable_date_ads(day: str) -> None:
+    from lingxingapi.ads.param import DownloadAbaReport
+
+    report = DownloadAbaReport.model_validate({"country_code": "US", "start_date": day})
+    assert report.start_date == "0001-01-07"

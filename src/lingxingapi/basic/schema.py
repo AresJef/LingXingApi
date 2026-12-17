@@ -487,7 +487,7 @@ class ExchangeRate(BaseModel):
     @classmethod
     def _validate_date(cls, v: str) -> str:
         """格式化为 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class ExchangeRates(ResponseV1):

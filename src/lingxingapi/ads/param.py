@@ -399,7 +399,7 @@ class DownloadAbaReport(Parameter):
         # rsTimes 的周从周一开始；ABA的周从周日开始。
         if not dt.is_weekday("Sun"):
             dt = dt.to_prev_weekday("Sun")
-        return "%04d-%02d-%02d" % (dt.year, dt.month, dt.day)
+        return utils._format_date(dt)
 
 
 # 操作日志 ----------------------------------------------------------------------------------------------------------------------

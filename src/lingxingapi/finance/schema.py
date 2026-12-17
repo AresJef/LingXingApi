@@ -1279,7 +1279,7 @@ class Settlement(BaseModel):
         """对账键采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。转换后日期键不得重复。"""
         result: dict[str, SettlementReconciliation] = {}
         for key, value in v.items():
-            date = _parse_str(key, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+            date = utils._format_date(_parse_str(key, default=utils.DEFAULT_DATE))
             if date in result:
                 raise ValueError("对账月份键格式化后重复，无法保留全部月份项")
             result[date] = value
@@ -1898,7 +1898,7 @@ class Receivable(BaseModel):
     @classmethod
     def _validate_settlement_date(cls, v: str) -> str:
         """结算日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class Receivables(ResponseV1):
@@ -2248,7 +2248,7 @@ class LedgerSummaryItem(BaseModel):
     @classmethod
     def _validate_summary_date(cls, v: str) -> str:
         """汇总日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return _parse_str(v, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class LedgerSummary(ResponseV1TraceId, FlattenDataRecords):
@@ -4503,7 +4503,7 @@ class IncomeStatement(BaseModel):
     @classmethod
     def _validate_report_date_loc(cls, value: str) -> str:
         """报告日期使用完整日期。"""
-        return _parse_str(value, default=utils.DEFAULT_DATE).strftime("%Y-%m-%d")
+        return utils._format_date(_parse_str(value, default=utils.DEFAULT_DATE))
 
 
 # . Income Statement Sellers

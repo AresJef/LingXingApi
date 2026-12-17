@@ -291,7 +291,9 @@ class PurchasePlans(PageOffsetAndLength):
     @classmethod
     def _validate_date(cls, v: object, info: ValidationInfo) -> str:
         dt = utils.parse_datetime(v, "查询日期 %s" % info.field_name)
-        return dt.strftime("%Y-%m-%d %H:%M:%S" if info.data.get("date_type") == "update_time" else "%Y-%m-%d")
+        if info.data.get("date_type") == "update_time":
+            return utils._format_datetime(dt)
+        return utils._format_date(dt)
 
     @field_validator("date_type", mode="before")
     @classmethod
