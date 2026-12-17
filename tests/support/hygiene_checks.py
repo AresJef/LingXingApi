@@ -771,7 +771,16 @@ def validate_dist_dir(
         root = Path(__file__).resolve().parents[2]
     sdk = root / "src" / "lingxingapi"
     marker = sdk / "py.typed"
-    if linked(root, marker.relative_to(root)) or not marker.is_file():
+    try:
+        # On case-insensitive volumes only the directory entry gives the actual spelling.
+        valid_marker = (
+            not linked(root, marker.relative_to(root))
+            and marker.is_file()
+            and any(entry.name == marker.name for entry in sdk.iterdir())
+        )
+    except OSError:
+        valid_marker = False
+    if not valid_marker:
         return ["DIST: missing or unsafe SDK source file py.typed"]
     expected = {
         file.relative_to(sdk).as_posix()
@@ -780,7 +789,7 @@ def validate_dist_dir(
     }
     if not expected:
         return ["DIST: missing SDK source files"]
-    expected.add("py.typed")
+    expected.add(marker.name)
 
     issues = []
 

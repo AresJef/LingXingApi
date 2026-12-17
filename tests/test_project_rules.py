@@ -1412,6 +1412,13 @@ def assert_marker_check(dist: Path, expected: str) -> None:
     assert result.stdout.splitlines() == (problems or ["PASS"])
 
 
+@pytest.mark.parametrize("name", ["PY.TYPED", "Py.Typed"])
+def test_dist_source_marker_case(clean_dist: Path, name: str) -> None:
+    marker = clean_dist.parent / "src/lingxingapi/py.typed"
+    marker.rename(marker.with_name(name))
+    assert_marker_check(clean_dist, "DIST: missing or unsafe SDK source file py.typed")
+
+
 @pytest.mark.parametrize("state", ["regular", "missing", "directory", "symlink"])
 def test_dist_source_marker(clean_dist: Path, state: str) -> None:
     marker = clean_dist.parent / "src/lingxingapi/py.typed"
