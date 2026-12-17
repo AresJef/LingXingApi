@@ -1,7 +1,8 @@
 """SB 严格契约；仅在用户批准的接口与路径移除检查视图中的字段。"""
 from __future__ import annotations
 
-from pydantic import BaseModel
+from pydantic import BaseModel, BeforeValidator
+from lingxingapi.fields import _list_or_none_to_empty
 from response_contract import _Model
 from copy import deepcopy
 from pydantic import ValidationError
@@ -59,10 +60,29 @@ def validate_creatives(raw: object) -> schema.SbCreatives:
             for path in (input_path, output_path):
                 allowed.add(path + ": 覆盖不足，空列表无法观察元素结构")
 
+    def null_list(
+        model: schema.SbCreative | schema.SbCreativeConfig,
+        output: dict,
+        name: str,
+        input_path: str,
+        output_path: str,
+    ) -> None:
+        field = type(model).model_fields[name]
+        if BeforeValidator(_list_or_none_to_empty) not in field.metadata:
+            return
+        if getattr(model, name) != [] or output.get(name) != []:
+            return
+        allowed.add(input_path + ": JSON 类型应为 array，实际 NoneType")
+        # 子模型仍须通过非空元素证明结构覆盖。
+        if field.annotation == list[str]:
+            allowed.add(output_path + ": 覆盖不足，空列表无法观察元素结构")
+
     for index, row in enumerate(raw.get("data", [])):
         if type(row) is not dict:
             continue
         prefix = f"$.data[{index}]"
+        if "asin" in row and row["asin"] is None:
+            null_list(parsed.data[index], dumped["data"][index], "asins", prefix + ".asin", prefix + ".asins")
         empty_list(row.get("asin"), prefix + ".asin", prefix + ".asins")
         if type(landing_page := row.get("landing_page")) is dict and "url" not in landing_page:
             field = schema.SbCreativeLandingPage.model_fields["page_url"]
@@ -80,6 +100,14 @@ def validate_creatives(raw: object) -> schema.SbCreatives:
                     allowed.add(prefix + ".creative." + wire + ": 模型字段在样本中缺失")
                     if expected == []:
                         allowed.add(prefix + ".creative_config." + name + ": 覆盖不足，空列表无法观察元素结构")
+                elif config[wire] is None:
+                    null_list(
+                        parsed.data[index].creative_config,
+                        dumped["data"][index]["creative_config"],
+                        name,
+                        prefix + ".creative." + wire,
+                        prefix + ".creative_config." + name,
+                    )
             for wire, name in (("customImages", "custom_images"), ("creativePropertiesToOptimize", "optimize_properties"), ("asins", "asins")):
                 empty_list(config.get(wire), prefix + ".creative." + wire, prefix + ".creative_config." + name)
         videos = row.get("video_creatives")

@@ -121,7 +121,71 @@ def test_three_exact_config_arrays_accept_empty_and_keep_empty(wire: str, public
         validate_response(raw, schema.SbCreatives)
 
 
-@pytest.mark.parametrize('change', ['required', 'unknown', 'bad_bool', 'bad_image', 'other_empty_array', 'missing_outer'])
+@pytest.mark.parametrize('wire', [
+    'asin', 'asins', 'asinExclusions', 'creativePropertiesToOptimize', 'headlines',
+    'originalHeadlines', 'videoAssetIds', 'originalVideoAssetIds',
+])
+def test_explicit_null_string_lists_normalize_without_changing_input(wire: str) -> None:
+    raw = raw_creative()
+    row = raw['data'][0]
+    target = row if wire == 'asin' else row['creative']
+    target[wire] = None
+    before = deepcopy(raw)
+    parsed = validate_sb_entity_response(raw, schema.SbCreatives)
+    dumped = parsed.model_dump(mode='json', by_alias=True)['data'][0]
+    if wire == 'asin':
+        assert parsed.data[0].asins == dumped['asins'] == []
+    else:
+        name = DEFAULTS[wire][0]
+        assert getattr(parsed.data[0].creative_config, name) == dumped['creative_config'][name] == []
+    assert raw == before
+
+
+@pytest.mark.parametrize('wire', ['customImages', 'subpages'])
+def test_explicit_null_model_lists_still_need_element_coverage(wire: str) -> None:
+    raw = raw_creative()
+    raw['data'][0]['creative'][wire] = None
+    before = deepcopy(raw)
+    name = DEFAULTS[wire][0]
+    parsed = schema.SbCreatives.model_validate(raw)
+    assert getattr(parsed.data[0].creative_config, name) == []
+    assert parsed.model_dump(mode='json', by_alias=True)['data'][0]['creative_config'][name] == []
+    with pytest.raises(ContractError) as error:
+        validate_sb_entity_response(raw, schema.SbCreatives)
+    assert error.value.status == 'coverage'
+    assert error.value.issues == (f'$.data[0].creative_config.{name}: 覆盖不足，空列表无法观察元素结构',)
+    assert raw == before
+
+
+@pytest.mark.parametrize('wire', [
+    'asinExclusions', 'headlines', 'originalHeadlines', 'videoAssetIds', 'originalVideoAssetIds', 'subpages',
+])
+def test_explicit_empty_arrays_outside_approved_paths_need_coverage(wire: str) -> None:
+    raw = raw_creative()
+    raw['data'][0]['creative'][wire] = []
+    with pytest.raises(ContractError) as error:
+        validate_sb_entity_response(raw, schema.SbCreatives)
+    assert error.value.status == 'coverage'
+
+
+@pytest.mark.parametrize('value', ['B001', 123, [123]])
+def test_invalid_asin_scalars_and_elements_remain_differences(value: object) -> None:
+    raw = raw_creative()
+    raw['data'][0]['asin'] = value
+    with pytest.raises(ContractError) as error:
+        validate_sb_entity_response(raw, schema.SbCreatives)
+    assert error.value.status == 'difference'
+
+
+def test_missing_outer_asin_is_not_explicit_null() -> None:
+    raw = raw_creative()
+    del raw['data'][0]['asin']
+    with pytest.raises(ContractError) as error:
+        validate_sb_entity_response(raw, schema.SbCreatives)
+    assert error.value.status == 'difference'
+
+
+@pytest.mark.parametrize('change', ['required', 'unknown', 'bad_bool', 'bad_image', 'missing_outer'])
 def test_creative_exemptions_do_not_weaken_other_required_types_fields_or_paths(change: str) -> None:
     raw = raw_creative()
     config = raw['data'][0]['creative']
@@ -133,12 +197,11 @@ def test_creative_exemptions_do_not_weaken_other_required_types_fields_or_paths(
         config['consentToTranslate'] = None
     elif change == 'bad_image':
         config['customImages'] = [{'assetId': 'synthetic-only'}]
-    elif change == 'other_empty_array':
-        config['headlines'] = []
     else:
         del raw['data'][0]['campaign_id']
-    with pytest.raises(ContractError):
+    with pytest.raises(ContractError) as error:
         validate_sb_entity_response(raw, schema.SbCreatives)
+    assert error.value.status == 'difference'
 
 
 @pytest.mark.parametrize('value', [[], None])
