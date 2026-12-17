@@ -2490,6 +2490,57 @@ def test_assignment_credential_boundaries(field: str) -> None:
         assert hygiene._text_issues(path, f"{field} = {other}") == [f"{path}:1: PRIVATE_TEXT"]
 
 
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("access_token", "abc1234"),
+        ("accessToken", "abc1234"),
+        ("app_secret", "real_secret_1234"),
+        ("appSecret", "real_secret_1234"),
+    ],
+)
+@pytest.mark.parametrize(
+    "suffix", [".strip()", ".encode()", " + suffix", ' + "5678"', " or fallback", " if flag else other"]
+)
+def test_credential_literal_in_expression(field: str, value: str, suffix: str) -> None:
+    path = Path("tests/sample.py")
+    source = f'{field} = "{value}"{suffix}'
+    assert hygiene._text_issues(path, source) == [f"{path}:1: PRIVATE_TEXT"]
+
+
+@pytest.mark.parametrize("field", ["AppSecret", "appSecret", "app_secret"])
+def test_python_bare_credential_context(field: str) -> None:
+    path = Path("tests/sample.py")
+    for reference in ("NEXT_TOKEN", "self.app_secret", "config.app_secret", 'os.getenv("APP_SECRET")'):
+        for source in (
+            f"{field} = {reference}",
+            f'd = {{"{field}": {reference}}}',
+            f"Client({field}={reference})",
+            f"return_value = [Client(\n    {field}={reference}\n)]",
+        ):
+            assert hygiene._text_issues(path, source) == []
+    assert hygiene._text_issues(path, f"a, {field} = config.pair") == []
+    bare = f"{field}=abcdefghijk123"
+    for source in (
+        f"# {bare}",
+        f's = "{bare}"',
+        f's = f"{{name}} {bare}"',
+        f"中文 = Client({field}=config.app_secret)  # {bare}",
+    ):
+        assert hygiene._text_issues(path, source) == [f"{path}:1: PRIVATE_TEXT"]
+    assert hygiene._text_issues(path, f's = """\n{bare}\n"""') == [f"{path}:2: PRIVATE_TEXT"]
+
+
+@pytest.mark.parametrize("prefix", ["rf", "fr", "RF", "Fr"])
+def test_raw_fstring_root_path(prefix: str) -> None:
+    path = Path("tests/sample.py")
+    for tail in (r"\redaction\{x}.json", r"\test_{x}.py"):
+        source = f'path = {prefix}"tools{tail}"'
+        assert hygiene._text_issues(path, source) == [f"{path}:1: PRIVATE_DATA"]
+    escape = r"\test_{x}.py"
+    assert hygiene._text_issues(path, f'path = f"tools{escape}"') == []
+
+
 @pytest.mark.parametrize("name", ["docs/example.json", "docs/example.md", "tests/sample.py"])
 def test_complete_quoted_credentials(name: str) -> None:
     for value in ("hidden'more", 'hidden"more', "!abc12345", "***more", "hidden "):

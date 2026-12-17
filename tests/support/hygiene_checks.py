@@ -176,8 +176,8 @@ def _assignment_credentials(
         return
     if field not in CREDENTIAL_FIELDS:
         return
-    targets.append(target)
     if isinstance(value, ast.Constant) and isinstance(value.value, str):
+        targets.append(target)
         if _credential(field, value.value):
             lines.add(target.lineno)
 
@@ -187,10 +187,18 @@ def _path_lines(text: str, python: bool) -> list[str]:
     # Python escape sequences before treating separators uniformly.
     if python and "\\" in text and "tools" in text.casefold():
         lines = text.split("\n")
+        raw_fstrings: list[bool] = []
         for token in tokenize.generate_tokens(io.StringIO(text).readline):
-            if token.type not in {tokenize.STRING, tokenize.FSTRING_MIDDLE}:
+            if token.type == tokenize.FSTRING_START:
+                raw_fstrings.append("r" in token.string.casefold())
                 continue
-            if token.type == tokenize.STRING and re.match(r"(?i)[buf]*r", token.string):
+            elif token.type == tokenize.FSTRING_END:
+                raw_fstrings.pop()
+                continue
+            elif token.type == tokenize.FSTRING_MIDDLE:
+                if raw_fstrings[-1]:
+                    continue
+            elif token.type != tokenize.STRING or re.match(r"(?i)[buf]*r", token.string):
                 continue
             for index, part in enumerate(token.string.split("\n")):
                 row = token.start[0] - 1 + index
@@ -235,6 +243,18 @@ def _expression_spans(text: str, expressions: list[ast.expr]) -> list[tuple[int,
         start = offset(expr.lineno, expr.col_offset)
         end = offset(expr.end_lineno, expr.end_col_offset)
         spans.append((start, end))
+    return spans
+
+
+def _python_text_spans(text: str) -> list[tuple[int, int]]:
+    """Token columns already count characters, unlike AST byte offsets."""
+    starts = [0, *(match.end() for match in re.finditer("\n", text))]
+    spans = []
+    for token in tokenize.generate_tokens(io.StringIO(text).readline):
+        if token.type in {tokenize.COMMENT, tokenize.STRING, tokenize.FSTRING_MIDDLE}:
+            row, col = token.start
+            end_row, end_col = token.end
+            spans.append((starts[row - 1] + col, starts[end_row - 1] + end_col))
     return spans
 
 
@@ -297,11 +317,12 @@ def _text_issues(relative: Path, text: str) -> list[str]:
     spans = _expression_spans(text, annotations)
     # Only the final name of each assignment target belongs to the AST check.
     assigned = {end for _, end in _expression_spans(text, targets)}
+    text_spans = None
     offset = 0
     number = 1
     for match in CREDENTIAL.finditer(text):
         field = (match["field"] or "").casefold()
-        if field and match.end("field") in assigned:
+        if match["quoted"] is not None and match.end("field") in assigned:
             continue
         bare = match["bare"]
         if bare and not (
@@ -309,6 +330,12 @@ def _text_issues(relative: Path, text: str) -> list[str]:
             or re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", bare)
         ):
             continue
+        if bare and tree is not None:
+            if text_spans is None:
+                text_spans = _python_text_spans(text)
+            start, end = match.span("bare")
+            if not any(left <= start and end <= right for left, right in text_spans):
+                continue
         group = "quoted"
         if bare:
             group = "bare"
