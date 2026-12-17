@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import ast
+import hashlib
+import io
 import os
+import posixpath
 import re
 import shlex
 import stat
 import subprocess
 import tarfile
+import tokenize
 import zipfile
 from html import unescape
 from pathlib import Path
@@ -38,9 +42,24 @@ PRIVATE = re.compile(
     r"|-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",
     re.IGNORECASE,
 )
-ROOT_TOOLS = re.compile(r"(?<![a-zA-Z0-9_./-])(?:\.{1,2}/|/)*tools[/]")
-PRIVATE_DATA = re.compile(r"tools[/]data_(?:raw|pass)")
-# Frozen fixture manifests identify redaction inputs by their SHA-256 digest.
+ROOT_TOOLS = re.compile(
+    r"(?<![a-z0-9_./-])(?:\$(?:PWD|\{PWD\})/|/+)?(?P<prefix>(?:[\w.-]+/+)*?)tools[/]",
+    re.IGNORECASE,
+)
+PRIVATE_DATA = re.compile(r"tools[/]+data_(?:raw|pass)", re.IGNORECASE)
+# Pin the original documents, including the location and value of every digest.
+FROZEN_MANIFESTS = {
+    "tests/fixtures/fba/nonempty_coverage/PlacementOptions-manifest.json":
+        "682bd07f235612e596dcaebcb967cab05c2f3cb41ea25bc5dc8f168185693358",
+    "tests/fixtures/fba/nonempty_coverage/ShipmentBoxes-manifest.json":
+        "32d51940416ff1862d16eb18f1e82d705da4685e94eaaf581803d488884a31c9",
+    "tests/fixtures/fba/nonempty_coverage/ShipmentDetails-manifest.json":
+        "f1e06326ec52b8c4f6b13cd6da35ff949fbbf674efb7d029a4e35940055e9b2e",
+    "tests/fixtures/fba/nonempty_coverage/Shipments-manifest.json":
+        "54af90f530a66835bd881e7d905b1a579d50b5b4d1bcd111d74221cfe9ef2e5c",
+    "tests/fixtures/fba/sta/placement_options_history/manifest.json":
+        "3f7d701baaa2eef8b7a8ebb087a74ae5fc4f1003019646419522ff619fe0a843",
+}
 DIGEST_ENTRY = re.compile(
     r'\s*"tools[/]redaction(?:/(?:global|fba)\.json|(?:_formats)?\.py)": "[0-9a-f]{64}",?\s*'
 )
@@ -48,12 +67,10 @@ TOKEN_FIELDS = ("access_token", "refresh_token", "accesstoken", "refreshtoken")
 CREDENTIAL_FIELDS = {"app_secret", "appsecret", *TOKEN_FIELDS}
 TEST_TOKENS = {"offline-test", "unit-sdk-token", "refresh_token"}
 CREDENTIAL = re.compile(
-    r"""\b(?:authorization["']?\s*:\s*["']?bearer\s+|app_?secret["']?\s*[:=]\s*["']?)"""
-    r"""(?P<secret>[a-z0-9_./+=~-]{8,})"""
-    # Quoted literals, bare hex and hyphenated values, excluding variable references.
-    rf"""|\b(?P<field>{'|'.join(TOKEN_FIELDS)}|appsecret)["']?\s*[:=]\s*"""
-    r"""(?:["']|(?=[a-f0-9]{16,}\b)|(?=[a-z0-9_]+-[a-z0-9_]))"""
-    r"""(?P<token>[a-z0-9_./+=~-]+)""",
+    r"""(?=\bauthorization["']?\s*:\s*["']?bearer\s+(?P<secret>[a-z0-9_./+=~-]{8,})"""
+    rf"""|\b(?P<field>{'|'.join(TOKEN_FIELDS)}|app_?secret)["']?\s*[:=]\s*"""
+    r"""(?:(?P<quote>["'])(?P<quoted>(?:\\.|(?!(?P=quote))[^\\\r\n])*)(?P=quote)"""
+    r"""|(?P<bare>[a-z0-9_./+=~-]+)))""",
     re.IGNORECASE,
 )
 PLACEHOLDER = re.compile(
@@ -129,19 +146,7 @@ def _inventory(root: Path) -> list[Path]:
     return paths
 
 
-def _annotated_credential(node: ast.AnnAssign) -> bool:
-    if isinstance(node.target, ast.Name):
-        field = node.target.id
-    elif isinstance(node.target, ast.Attribute):
-        field = node.target.attr
-    else:
-        return False
-    field = field.casefold()
-    if field not in CREDENTIAL_FIELDS:
-        return False
-    if not isinstance(node.value, ast.Constant) or not isinstance(node.value.value, str):
-        return False
-    value = node.value.value
+def _credential(field: str, value: str) -> bool:
     return (
         bool(value.strip())
         and not (field == "appsecret" and value == "hidden")
@@ -150,9 +155,69 @@ def _annotated_credential(node: ast.AnnAssign) -> bool:
     )
 
 
-def _annotation_spans(text: str, annotations: list[ast.expr]) -> list[tuple[int, int]]:
+def _assignment_credentials(
+    target: ast.expr, value: ast.expr, targets: list[ast.expr], lines: set[int]
+) -> None:
+    if isinstance(target, (ast.Tuple, ast.List)):
+        if isinstance(value, (ast.Tuple, ast.List)):
+            position = 0
+            for index, item in enumerate(target.elts):
+                if isinstance(item, ast.Starred):
+                    position = len(value.elts) - (len(target.elts) - index - 1)
+                elif 0 <= position < len(value.elts):
+                    _assignment_credentials(item, value.elts[position], targets, lines)
+                    position += 1
+        return
+    if isinstance(target, ast.Name):
+        field = target.id.casefold()
+    elif isinstance(target, ast.Attribute):
+        field = target.attr.casefold()
+    else:
+        return
+    if field not in CREDENTIAL_FIELDS:
+        return
+    targets.append(target)
+    if isinstance(value, ast.Constant) and isinstance(value.value, str):
+        if _credential(field, value.value):
+            lines.add(target.lineno)
+
+
+def _path_lines(text: str, python: bool) -> list[str]:
+    # A backslash in a comment or raw string is literal. Protect ordinary
+    # Python escape sequences before treating separators uniformly.
+    if python and "\\" in text and "tools" in text.casefold():
+        lines = text.split("\n")
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type not in {tokenize.STRING, tokenize.FSTRING_MIDDLE}:
+                continue
+            if token.type == tokenize.STRING and re.match(r"(?i)[buf]*r", token.string):
+                continue
+            for index, part in enumerate(token.string.split("\n")):
+                row = token.start[0] - 1 + index
+                col = token.start[1] if not index else 0
+                cleaned = re.sub(
+                    r"""\\(\\|[abfnrtv'"0-7]|x[\da-fA-F]{2}|u[\da-fA-F]{4}|U[\da-fA-F]{8}|N\{[^}]+\})""",
+                    lambda m: "//" if m[1] == "\\" else " " * len(m[0]),
+                    part,
+                )
+                lines[row] = lines[row][:col] + cleaned + lines[row][col + len(part):]
+        text = "\n".join(lines)
+    return text.replace("\\", "/").splitlines()
+
+
+def _root_tools(line: str) -> bool:
+    if "tools" not in line.casefold():
+        return False
+    for match in ROOT_TOOLS.finditer(line):
+        prefix = posixpath.normpath(match["prefix"])
+        if all(part in {".", ".."} for part in prefix.split("/")):
+            return True
+    return False
+
+
+def _expression_spans(text: str, expressions: list[ast.expr]) -> list[tuple[int, int]]:
     """Convert AST UTF-8 byte columns to character offsets for regex matches."""
-    if not annotations:
+    if not expressions:
         return []
     starts = [0]
     starts.extend(match.end() for match in re.finditer(r"\r\n?|\n", text))
@@ -164,7 +229,7 @@ def _annotation_spans(text: str, annotations: list[ast.expr]) -> list[tuple[int,
         return start + len(encoded[:column].decode("utf-8"))
 
     spans = []
-    for expr in annotations:
+    for expr in expressions:
         if expr.end_lineno is None or expr.end_col_offset is None:
             continue
         start = offset(expr.lineno, expr.col_offset)
@@ -181,6 +246,7 @@ def _text_issues(relative: Path, text: str) -> list[str]:
     )
     credential_lines: set[int] = set()
     annotations: list[ast.expr] = []
+    targets: list[ast.expr] = []
     tree = None
     if relative.suffix == ".py":
         try:
@@ -194,8 +260,11 @@ def _text_issues(relative: Path, text: str) -> list[str]:
                 annotations.append(node.annotation)
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.returns:
                 annotations.append(node.returns)
-            if isinstance(node, ast.AnnAssign) and _annotated_credential(node):
-                credential_lines.add(node.lineno)
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    _assignment_credentials(target, node.value, targets, credential_lines)
+            elif isinstance(node, ast.AnnAssign) and node.value is not None:
+                _assignment_credentials(node.target, node.value, targets, credential_lines)
             if not check_private_references:
                 continue
             if isinstance(node, ast.Import):
@@ -225,42 +294,49 @@ def _text_issues(relative: Path, text: str) -> list[str]:
         ):
             return []
     # A JSON value can start on a different line from its key.
-    spans = _annotation_spans(text, annotations)
+    spans = _expression_spans(text, annotations)
+    # Only the final name of each assignment target belongs to the AST check.
+    assigned = {end for _, end in _expression_spans(text, targets)}
     offset = 0
     number = 1
     for match in CREDENTIAL.finditer(text):
-        token = match["token"]
         field = (match["field"] or "").casefold()
-        if (
-            field == "appsecret"
-            and token == "hidden"
-            and text[match.end():match.end() + 1] in {"'", '"'}
+        if field and match.end("field") in assigned:
+            continue
+        bare = match["bare"]
+        if bare and not (
+            (field in {"appsecret", "app_secret"} and len(bare) >= 8)
+            or re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", bare)
         ):
             continue
-        if field in TOKEN_FIELDS and token in TEST_TOKENS:
+        group = "quoted"
+        if bare:
+            group = "bare"
+        elif match["secret"]:
+            group = "secret"
+        # Public error snapshots contain the SDK's literal redaction mask.
+        if tree is not None and match["quoted"] == "***":
             continue
-        if PLACEHOLDER.fullmatch(token or match["secret"]):
+        if not _credential(field, match[group]):
             continue
-        # Only the value can be a mistaken type name. Keep credentials embedded
-        # in annotation metadata and other matches on the same line visible.
-        start, end = match.span("token" if token else "secret")
+        start, end = match.span(group)
         if any(match.start() < left <= start and end <= right for left, right in spans):
             continue
         number += text.count("\n", offset, match.start())
         offset = match.start()
         credential_lines.add(number)
+    frozen = name in FROZEN_MANIFESTS and (
+        hashlib.sha256(text.encode()).hexdigest() == FROZEN_MANIFESTS[name]
+    )
+    paths = _path_lines(text, tree is not None)
     for number, line in enumerate(text.splitlines(), 1):
         if PRIVATE.search(line) or number in credential_lines:
             issues.append(f"{name}:{number}: PRIVATE_TEXT")
-        normalized = line.replace("\\\\", "/") if tree else line.replace("\\", "/")
-        if ROOT_TOOLS.search(normalized) or (
+        normalized = paths[number - 1]
+        if _root_tools(normalized) or (
             check_private_references and PRIVATE_DATA.search(normalized)
         ):
-            if (
-                name.startswith("tests/fixtures/")
-                and name.endswith("manifest.json")
-                and DIGEST_ENTRY.fullmatch(line)
-            ):
+            if frozen and DIGEST_ENTRY.fullmatch(line):
                 continue
             issues.append(f"{name}:{number}: PRIVATE_DATA")
     return issues

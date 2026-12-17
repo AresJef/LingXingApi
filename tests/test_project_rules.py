@@ -1069,7 +1069,8 @@ def test_credential_annotation_offsets_and_independent_matches() -> None:
     public = f"# 注释\n{declaration}\n{signature}\n{multiline}"
     assert hygiene._text_issues(path, public) == []
     value = hashlib.sha256(b"sample").hexdigest()[:32]
-    credential = f'access_token = "{value}"'
+    token_field = "access_token"
+    credential = f'{token_field} = "{value}"'
     device = "# Demo-Mac" + "-mini.local"
     for other in [f"; {credential}", device, f"; {credential} {device}"]:
         assert hygiene._text_issues(path, f"{declaration} {other}") == [
@@ -1119,10 +1120,11 @@ def test_native_token_response(tmp_path: Path) -> None:
     put(path, json.dumps({"data": token.model_dump()}))
     assert hygiene.hygiene_issues(tmp_path) == ["docs/example.json:1: PRIVATE_TEXT"]
     path.unlink()
+    refresh_field = "refresh_token"
     put(
         tmp_path / "docs/example.md",
         f'{{"access_token":\n  "{token.access_token}",\n'
-        f' "refresh_token": "{token.refresh_token}"}}\n',
+        f' "{refresh_field}": "{token.refresh_token}"}}\n',
     )
     assert hygiene.hygiene_issues(tmp_path) == [
         "docs/example.md:1: PRIVATE_TEXT",
@@ -1904,17 +1906,18 @@ def test_case_insensitive_private_root_and_normalized_mounts(tmp_path: Path) -> 
     ):
         put(config, setup + f"worktree:\n  sharedDirectories: [{shared}]\n")
         assert hygiene.hygiene_issues(tmp_path) == []
-    for shared in ("Tools", "./tOoLs", "cache/../TOOLS", "./Tools/nested"):
+    for shared in ("Tools", "./tOoLs", "cache/../TOOLS", f"./{PRIVATE_ROOT.title()}nested"):
         put(config, setup + f"worktree:\n  sharedDirectories: [{shared}]\n")
-        assert hygiene.hygiene_issues(tmp_path) == [
-            "orca.yaml: invalid setup or sharedDirectories"
-        ]
+        expected = ["orca.yaml: invalid setup or sharedDirectories"]
+        if shared.endswith("/nested"):
+            expected.insert(0, "orca.yaml:5: PRIVATE_DATA")
+        assert hygiene.hygiene_issues(tmp_path) == expected
     put(config, setup)
-    put(tmp_path / "Tools/example.txt")
+    put(tmp_path / f"{PRIVATE_ROOT.title()}example.txt")
     put(tmp_path / "docs/.env.local")
     git(tmp_path, "add", "-f", ".")
     assert set(hygiene.hygiene_issues(tmp_path)) == {
-        "Tools/example.txt: FORBIDDEN_PATH",
+        f"{PRIVATE_ROOT.title()}example.txt: FORBIDDEN_PATH",
         "docs/.env.local: FORBIDDEN_PATH",
     }
 
@@ -2448,7 +2451,7 @@ def test_private_paths_and_frozen_digests() -> None:
     path = Path("tests/fixtures/example/manifest.json")
     digest = hashlib.sha256(b"example").hexdigest()
     entry = f'"{PRIVATE_ROOT}redaction/global.json": "{digest}"'
-    assert hygiene._text_issues(path, entry) == []
+    assert hygiene._text_issues(path, entry) == [f"{path}:1: PRIVATE_DATA"]
     for text in (entry.replace(digest, "invalid"), entry.replace("global", "private")):
         assert hygiene._text_issues(path, text) == [f"{path}:1: PRIVATE_DATA"]
     assert hygiene._text_issues(Path("docs/guide.md"), entry) == [
@@ -2459,3 +2462,110 @@ def test_private_paths_and_frozen_digests() -> None:
     assert hygiene._text_issues(source, f"# nested/{PRIVATE_ROOT}data_raw") == [
         "tests/sample.py:1: PRIVATE_DATA"
     ]
+
+
+@pytest.mark.parametrize("field", ["appSecret", "accessToken", "refresh_token", "app_secret"])
+def test_assignment_credential_boundaries(field: str) -> None:
+    path = Path("tests/sample.py")
+    value = '"abc" "1234"'
+    for source in (
+        f"{field} = ({value})",
+        f"self.{field} = (\n {value}\n)",
+        f"copy = self.{field} = {value}",
+        f"{field} = other = {value}",
+        f"first, [self.{field}, last] = (0, [{value}, 1])",
+        f"*rest, {field} = 1, 2, {value}",
+        f"{field}: str = ({value})",
+    ):
+        assert hygiene._text_issues(path, source) == [f"{path}:1: PRIVATE_TEXT"]
+    for rhs in ("variable", "config.app_secret", "self.app_secret", "os.getenv('APP_SECRET')"):
+        for annotation in ("", ": str"):
+            source = f"中文 = 1; self.{field}{annotation} = {rhs}"
+            assert hygiene._text_issues(path, source) == []
+    for other in (
+        f"read({field}='!abc12345')",
+        f"read({{{field!r}: 'abc1234'}})",
+        f"config.value  # {field}='abc1234'",
+    ):
+        assert hygiene._text_issues(path, f"{field} = {other}") == [f"{path}:1: PRIVATE_TEXT"]
+
+
+@pytest.mark.parametrize("name", ["docs/example.json", "docs/example.md", "tests/sample.py"])
+def test_complete_quoted_credentials(name: str) -> None:
+    for value in ("hidden'more", 'hidden"more', "!abc12345", "***more", "hidden "):
+        source = json.dumps({"AppSecret": value}, indent=2)
+        assert hygiene._text_issues(Path(name), source) == [f"{name}:2: PRIVATE_TEXT"]
+    assert hygiene._text_issues(Path(name), json.dumps({"AppSecret": "hidden"})) == []
+
+
+def test_root_path_file_boundaries(tmp_path: Path) -> None:
+    governance(tmp_path)
+    path = Path("tests/sample.py")
+    windows = PRIVATE_ROOT.replace("/", "\\") + "private.json"
+    for source in (f"# {windows}", f'path = r"{windows}"', f"path = {windows!r}"):
+        put(tmp_path / path, source)
+        assert hygiene.hygiene_issues(tmp_path) == [f"{path}:1: PRIVATE_DATA"]
+    private = "nested/" + windows.replace("private.json", "data_raw")
+    put(tmp_path / path, f"path = {private!r}")
+    assert hygiene.hygiene_issues(tmp_path) == [f"{path}:1: PRIVATE_DATA"]
+    for escape in (r"\n", r"\t", r"\r"):
+        put(tmp_path / path, f'value = "import tools{escape}"')
+        assert hygiene.hygiene_issues(tmp_path) == []
+    guide = Path("docs/example.md")
+    for prefix in ("$PWD/", "${PWD}/", "./", "/", "docs/../", "a/b/../../"):
+        put(tmp_path / guide, f'python "{prefix}{PRIVATE_ROOT.title()}private.py"')
+        assert hygiene.hygiene_issues(tmp_path) == [f"{guide}:1: PRIVATE_DATA"]
+    for prefix in ("my", "a/", "a/b/../", "src/lingxingapi/", "tests/fixtures/"):
+        put(tmp_path / guide, f"{prefix}{PRIVATE_ROOT}public.py")
+        assert hygiene.hygiene_issues(tmp_path) == []
+
+
+def test_frozen_digest_contexts(tmp_path: Path) -> None:
+    governance(tmp_path)
+    count = 0
+    assert len(hygiene.FROZEN_MANIFESTS) == 5
+    for name in hygiene.FROZEN_MANIFESTS:
+        text = (ROOT / name).read_text()
+        manifest = json.loads(text)
+        if "redaction_sha256" in manifest:
+            groups = [manifest["redaction_sha256"]]
+        else:
+            groups = [sample["config_sha256"] for sample in manifest["samples"]]
+        entries = [key for group in groups for key in group if key.startswith(PRIVATE_ROOT)]
+        assert len(entries) == text.count(PRIVATE_ROOT)
+        count += len(entries)
+        path = put(tmp_path / name, text)
+        assert hygiene.hygiene_issues(tmp_path) == []
+        for changed in (groups[0], {"business": groups[0]}, {entries[0]: "0" * 64}):
+            put(path, json.dumps(changed, indent=2))
+            assert any("PRIVATE_DATA" in issue for issue in hygiene.hygiene_issues(tmp_path))
+        path.unlink()
+        for copy in ("notmanifest.json", "new-manifest.json"):
+            other = put(tmp_path / "tests/fixtures/example" / copy, text)
+            assert len(hygiene.hygiene_issues(tmp_path)) == len(entries)
+            other.unlink()
+    assert count == 38
+
+
+def test_public_sample_contract() -> None:
+    for name in (hygiene.CONVENTIONS, ".agents/skills/lingxing-redaction/SKILL.md"):
+        text = (ROOT / name).read_text()
+        paragraph = next(line for line in text.splitlines() if "`endpoint`" in line)
+        for key in ("endpoint", "source", "arguments", "request", "response"):
+            assert f"`{key}`" in paragraph
+        assert "不含私有路径或原文" in paragraph
+
+
+def test_conventions_decisions() -> None:
+    text = (ROOT / hygiene.CONVENTIONS).read_text()
+    shared, naming = text.split("## 2.", 1)
+    assert all(term in shared for term in ("core_schema", "正常非空", "空值或稀疏", "均不得退化"))
+    dictionary = naming.split("## 3.")[0]
+    for term in ("category_id", "brand_id", "uid_md5", "uid_idx", "amount", "quantity",
+                 "_rate", "_ratio", "小数尺度", "_pct", "百分数尺度"):
+        assert term in dictionary
+    docs = text.split("## 6.")[1].split("## 7.")[0]
+    rows = [line for line in docs.splitlines() if line.startswith("| ")]
+    assert len(rows[2:]) == 10
+    assert any(rules.SEPARATOR in row and "无配置" in row for row in rows)
+    assert any("句号" in row and "不作硬门禁" in row for row in rows)
