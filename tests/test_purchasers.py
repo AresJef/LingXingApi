@@ -35,7 +35,7 @@ OMIT: object = object()
 REJECT: object = object()
 VALUES: tuple[tuple[object, object], ...] = (
     (OMIT, OMIT), (None, OMIT), (0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (500, 500),
-    (1000, 1000), (1001, 1001), (" 02 ", 2), (2.0, 2), (False, 0), (True, 1),
+    (1000, 1000), (1001, 1001), (" 02 ", 2), (2.0, 2), (False, REJECT), (True, REJECT),
     (-1, REJECT), (0.5, REJECT), ("x", REJECT), ("", REJECT), ([], REJECT), ({}, REJECT),
 )
 

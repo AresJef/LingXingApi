@@ -293,7 +293,7 @@ def test_spu_details_formal_fixture_collection_matches_manifest() -> None:
     ({"spu_id": None, "spu": " SPU0001 "}, {"spu": "SPU0001"}),
     ({"spu_id": " 10001 ", "spu": None}, {"ps_id": 10001}),
     ({"spu_id": 0}, {"ps_id": 0}),
-    ({"spu_id": False}, {"ps_id": 0}),
+    ({"spu_id": False}, None), ({"spu_id": True}, None),
     ({"spu_id": 10001.0}, {"ps_id": 10001}),
     ({}, None), ({"spu_id": None, "spu": None}, None),
     ({"spu_id": -1, "spu": "SPU0001"}, None),

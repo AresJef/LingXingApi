@@ -5,7 +5,7 @@ from orjson import dumps as _orjson_dumps
 from pydantic import Field, field_serializer, field_validator
 from lingxingapi import fields
 from lingxingapi.base.param import PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, NonNegativeInt
 
 
 INVENTORY_SEARCH_FIELD = Literal[
@@ -37,13 +37,13 @@ SELLER_INVENTORY_DATE_TYPE = Literal["transaction_time", "update_time"]
 class Warehouses(PageOffsetAndLength):
     """查询仓库参数"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，省略时领星默认使用 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，省略时领星默认使用 1000。",
         examples=[50],
         # - - - - - - - - - -
@@ -105,13 +105,13 @@ class WarehouseBins(PageOffsetAndLength):
         default=None,
         alias="type",
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数。 [原参数 'limit']",
         examples=[50],
         # - - - - - - - - - -
@@ -125,13 +125,13 @@ class WarehouseBins(PageOffsetAndLength):
 class FbaInventory(PageOffsetAndLength):
     """查询FBA库存参数"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，省略时使用 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，省略时使用 15。",
         examples=[4],
         # - - - - - - - - - -
@@ -199,7 +199,7 @@ class FbaInventoryDetails(PageOffsetAndLength):
         default=None,
         alias="asin_principal",
     )
-    attr_value_id: NonNegativeInt | None = Field(
+    attr_value_id: NonBoolNonNegativeInt | None = Field(
         description="SPU 产品属性值 ID。 [原参数 'attribute']",
         examples=[None],
         # - - - - - - - - - -
@@ -278,7 +278,7 @@ class FbaInventoryDetails(PageOffsetAndLength):
 class AwdInventory(PageOffsetAndLength):
     """查询AWD仓库库存参数"""
 
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，领星上限为 200。",
         examples=[20],
         # - - - - - - - - - -
@@ -325,7 +325,7 @@ class AwdInventory(PageOffsetAndLength):
         default=None,
         alias="asin_principal",
     )
-    attr_value_id: NonNegativeInt | None = Field(
+    attr_value_id: NonBoolNonNegativeInt | None = Field(
         description="SPU 商品属性值 ID。 [原参数 'attribute']",
         examples=[None],
         # - - - - - - - - - -

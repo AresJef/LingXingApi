@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field, field_validator, model_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
-from lingxingapi.fields import FloatOrNone2Zero, ListOrNone2Empty
+from lingxingapi.fields import FloatOrNone2Zero, ListOrNone2Empty, _comma_separated_list
 
 
 # 采购 --------------------------------------------------------------------------------------------------------------------------
@@ -297,11 +297,7 @@ class Supplier(BaseModel):
     @classmethod
     def _validate_purchase_staff_ids(cls, v: object) -> list[int]:
         """将领星的逗号分隔字符串转换为采购跟进人员 ID 列表"""
-        if not v:
-            return []
-        if not isinstance(v, str):
-            raise ValueError("采购跟进人员ID purchase_staff_ids 必须是字符串")
-        return [int(x) for x in v.split(",")]
+        return [int(x) for x in _comma_separated_list(v)]
 
 
 class Suppliers(ResponseV1):

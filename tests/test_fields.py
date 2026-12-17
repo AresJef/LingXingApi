@@ -417,3 +417,86 @@ def test_null_errors_require_converter():
     payload["errors"] = None
     assert contract_issues(payload, PlainErrors)
     assert contract_issues(payload, BaseResponse, direction="output")
+
+
+@pytest.mark.parametrize("invalid", [True, False, math.nan, math.inf, -math.inf, "NaN", " +inf ", "-Infinity"])
+def test_product_write_numbers_reject_invalid_values(invalid: object) -> None:
+    from lingxingapi.product.param import (
+        EditProductAdditionalBoxSpec, EditProductCustomsClearance, EditProductQuotePriceTier,
+        EditSpuProductAuxiliaryRelation,
+    )
+
+    for model, data in (
+        (EditProductQuotePriceTier, {"moq": 1, "price_with_tax": invalid}),
+        (EditProductCustomsClearance, {"unit_price": invalid}),
+        (EditProductAdditionalBoxSpec, {"spec_name": "A", "box_length": invalid}),
+        (EditSpuProductAuxiliaryRelation, {"aux_sku": "A", "aux_qty": invalid, "sku_qty": 1}),
+    ):
+        with pytest.raises(ValidationError):
+            model.model_validate_params(data)
+
+
+def test_product_decimal_strings_preserve_validation_and_serialization_types() -> None:
+    from lingxingapi.product.param import EditProductAdditionalBoxSpec, EditSpuProductAuxiliaryRelation
+
+    ratio = EditSpuProductAuxiliaryRelation
+    box = EditProductAdditionalBoxSpec
+    for model, key in ((ratio, "aux_qty"), (ratio, "sku_qty"), (box, "cg_box_length")):
+        validation = model.model_json_schema(mode="validation")["properties"][key]
+        serialization = model.model_json_schema(mode="serialization")["properties"][key]
+        types = {"integer", "number", "string"}
+        if model is box:
+            types.add("null")
+            assert {item["type"] for item in serialization["anyOf"]} == {"string", "null"}
+        else:
+            assert serialization["type"] == "string"
+        assert {item["type"] for item in validation["anyOf"]} == types
+    assert ratio.model_validate_params({"aux_sku": "A", "aux_qty": -1.5, "sku_qty": 2}) == {
+        "aux_sku": "A", "aux_qty": "-1.5", "sku_qty": "2",
+    }
+    assert box.model_validate_params({"spec_name": "A", "box_length": -1.5, "box_width": None}) == {
+        "spec_title": "A", "cg_box_length": "-1.5",
+    }
+
+
+def test_sales_list_conversions() -> None:
+    from lingxingapi.sales import schema
+
+    discount = {"discount_type": "A", "levels": []}
+    for value in (discount, [discount]):
+        assert schema.Listing._validate_b2b_discounts(value) == [schema.ListingB2BDiscount.model_validate(discount)]
+    for empty in (None, "", []):
+        assert schema.Listing._validate_b2b_discounts(empty) == []
+    for invalid in (0, False, {}, "bad"):
+        with pytest.raises(ValidationError) as error:
+            schema.Listing.model_validate({"b2b_price_discount": invalid})
+        assert any(e["loc"][0] == "b2b_price_discount" for e in error.value.errors())
+
+    for model in (
+        schema.PromotionCoupons, schema.PromotionDeals, schema.PromotionActivities,
+        schema.PromotionDiscounts, schema.PromotionOnListings, schema.EditListingPrice,
+    ):
+        key = "failure_detail" if model is schema.EditListingPrice else "data"
+        base = {"success_num": 1, "failure_num": 0} if model is schema.EditListingPrice else {}
+        for empty in (None, []):
+            assert getattr(model.model_validate({**base, key: empty}), key) == []
+        for invalid in (False, 0, {}, ""):
+            with pytest.raises(ValidationError) as error:
+                model.model_validate({**base, key: invalid})
+            assert error.value.errors()[0]["loc"] == (key,)
+
+
+@pytest.mark.parametrize("invalid", [True, False])
+def test_write_integer_constraints_reject_booleans(invalid: bool) -> None:
+    from lingxingapi.product.param import EditProductQuotePriceTier, EditProductAdditionalBoxSpec
+    from lingxingapi.purchase.param import CreatePurchasePlanItem
+
+    with pytest.raises(ValidationError):
+        EditProductQuotePriceTier.model_validate_params({"moq": invalid, "price_with_tax": 1})
+    with pytest.raises(ValidationError):
+        EditProductAdditionalBoxSpec.model_validate_params({"spec_name": "A", "box_unit_count": invalid})
+    with pytest.raises(ValidationError):
+        CreatePurchasePlanItem.model_validate_params({"sku": "A", "quantity_plan": 1, "sid": invalid})
+    assert CreatePurchasePlanItem.model_validate_params({"sku": "A", "quantity_plan": -1, "sid": -2}) == {
+        "sku": "A", "quantity_plan": -1, "sid": -2,
+    }

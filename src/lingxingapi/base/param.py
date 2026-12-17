@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Literal, TypedDict
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.main import IncEx
-from lingxingapi.fields import NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt
 
 
 class _DumpOptions(TypedDict, total=False):
@@ -74,13 +74,13 @@ class Parameter(BaseModel):
 
 # 公用参数 -----------------------------------------------------------------------------------------------------------------------
 class PageOffsetAndLength(Parameter):
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数。",
         examples=[2],
         # - - - - - - - - - -

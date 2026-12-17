@@ -4,7 +4,7 @@ import datetime
 from pydantic import Field, field_serializer, field_validator, model_validator
 from lingxingapi import fields, utils
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, CountryCode, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, CountryCode, NonNegativeInt
 
 
 # 基础数据 ----------------------------------------------------------------------------------------------------------------------
@@ -44,13 +44,13 @@ class AdEntities(PageOffsetAndLength):
         {'profile_id': 90000000000003, 'sid': 1212}
     """
 
-    sid: NonNegativeInt | None = Field(
+    sid: NonBoolNonNegativeInt | None = Field(
         description="领星店铺ID",
         examples=[1212],
         # - - - - - - - - - -
         default=None,
     )
-    profile_id: NonNegativeInt | None = Field(
+    profile_id: NonBoolNonNegativeInt | None = Field(
         description="广告账号ID（AdProfiles.profile_id）；与 sid 至少提供一项",
         examples=[90000000000003],
         # - - - - - - - - - -
@@ -96,7 +96,7 @@ class SpNegativeTargeting(AdEntities):
         description='否定投放类型 ("keyword", "target")',
         examples=["keyword"],
     )
-    campaign_id: NonNegativeInt | None = Field(
+    campaign_id: NonBoolNonNegativeInt | None = Field(
         description="广告活动ID",
         examples=[70000000000079],
         # - - - - - - - - - -
@@ -168,7 +168,7 @@ class AdHourData(Parameter):
         description="报告日期；允许的查询时间范围由所调用接口规定",
         examples=["2026-10-01"],
     )
-    campaign_id: NonNegativeInt = Field(
+    campaign_id: NonBoolNonNegativeInt = Field(
         description="广告活动ID",
         examples=[70000000000204],
     )
@@ -296,13 +296,13 @@ class DspReports(PageOffsetAndLength):
         description="报告结束日期，包含当日，输出为YYYY-MM-DD；接口要求查询间隔不超过90天",
         examples=["2022-12-01"],
     )
-    profile_id: NonNegativeInt | None = Field(
+    profile_id: NonBoolNonNegativeInt | None = Field(
         description="DSP账户ID，来源为AdProfiles.profile_id；与advertiser_id至少提供一项，输入按非负整数校验并发送为字符串；同时提供时接口优先使用advertiser_id",
         examples=[90000000000001],
         # - - - - - - - - - -
         default=None,
     )
-    advertiser_id: NonNegativeInt | None = Field(
+    advertiser_id: NonBoolNonNegativeInt | None = Field(
         description="广告主ID；与profile_id至少提供一项，同时提供时接口优先使用此标识；None省略请求键",
         examples=[80000000000001],
         # - - - - - - - - - -
@@ -419,7 +419,7 @@ class AdsOperationLogs(PageOffsetAndLength):
         {'end_date': '2026-10-16', 'length': 4, 'log_source': 'all', 'offset': 0, 'operate_type': 'campaigns', 'sid': 10105, 'sponsored_type': 'sp', 'start_date': '2026-10-01'}
     """
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID",
         examples=[10105],
     )

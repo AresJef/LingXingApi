@@ -11,12 +11,6 @@ from pathlib import Path
 import inspect
 import json
 
-DEFAULT_FIELDS = {
-    ("src/lingxingapi/ads/schema.py", "SdCampaign", "bidding"): (
-        "StrOrNone2Blank", "SD 广告活动的竞价配置（JSON 字符串）", ""
-    )
-}
-
 SEPARATOR = "# - - - - - - - - - -"
 PYDANTIC_VALIDATORS = {"field_validator", "model_validator", "validator", "root_validator"}
 INTERNAL_WORDING = re.compile(
@@ -160,9 +154,6 @@ def _fmt_controls(source: str) -> list[tuple[int, str, int]]:
 def model_source_issues(
     source: str,
     names: set[str] | None = None,
-    *,
-    source_path: str | None = None,
-    default_fields: dict[tuple[str, str, str], tuple[str, str, str]] | None = None,
 ) -> list[str]:
     """核对选中模型的 Field 元数据、参数区、换行和 formatter 注释。"""
     tree = ast.parse(source)
@@ -238,27 +229,6 @@ def model_source_issues(
                 issues.append(
                     f"{field.lineno}: FIELD_REDUNDANT_METADATA 不增加冗余文档元数据"
                 )
-            key = (source_path, cls.name, field.target.id) if isinstance(field.target, ast.Name) else None
-            if default_fields and key in default_fields:
-                field_type, text, expected_default = default_fields[key]
-                label = f"{cls.name}.{field.target.id}"
-                if [kw.arg for kw in keywords] != ["description", "default"]:
-                    issues.append(f"{field.lineno}: FIELD_METADATA {label} 按已批准配置不设 examples")
-                    continue
-                description, default = keywords
-                if (
-                    ast.unparse(field.annotation) != field_type
-                    or not isinstance(description.value, ast.Constant)
-                    or description.value.value != text
-                    or not isinstance(default.value, ast.Constant)
-                    or default.value.value != expected_default
-                    or call.lineno == description.lineno
-                    or description.lineno == default.lineno
-                    or any(kw.col_offset != field.col_offset + 4 for kw in keywords)
-                    or SEPARATOR not in (line.strip() for line in lines[description.value.end_lineno : default.lineno - 1])
-                ):
-                    issues.append(f"{field.lineno}: FIELD_METADATA {label} 不符合已批准的无示例字段配置")
-                continue
             if [kw.arg for kw in keywords[:2]] != ["description", "examples"]:
                 issues.append(
                     f"{field.lineno}: FIELD_ORDER {cls.name} 文档参数须依次为 description、examples"

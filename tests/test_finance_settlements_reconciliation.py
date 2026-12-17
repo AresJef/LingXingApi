@@ -10,7 +10,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from lingxingapi import utils
+from lingxingapi import fields, utils
 from lingxingapi.finance import schema
 from lingxingapi.finance.schema import (
     Settlement,
@@ -107,13 +107,13 @@ def test_month_keys_use_the_existing_date_parser(source: str, expected: str) -> 
 
 def test_parser_receives_the_shared_default_date(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = []
-    original = schema._parse_str
+    original = fields.parse_str
 
     def tracked(value: str, *, default: date) -> datetime:
         calls.append((value, default))
         return original(value, default=default)
 
-    monkeypatch.setattr(schema, "_parse_str", tracked)
+    monkeypatch.setattr(fields, "parse_str", tracked)
     Settlement.model_validate(settlement_values({"2026-11": month_values()}))
     assert calls == [("2026-11", utils.DEFAULT_DATE)]
     assert utils.DEFAULT_DATE.day == 1

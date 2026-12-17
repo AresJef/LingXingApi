@@ -125,7 +125,7 @@ def test_existing_unknown_values_collections_and_optional_behavior(
 @pytest.mark.parametrize("changes", [
     {"event_types": " "}, {"event_types": [""]}, {"event_types": 1},
     {"disposition": ""}, {"disposition": " "}, {"disposition": 1},
-    {"seller_ids": None}, {"start_date": "not-a-date"}, {"offset": -1}, {"length": -1},
+    {"seller_ids": None}, {"start_date": "not-a-date"}, {"offset": -1}, {"length": -1}, {"offset": False}, {"length": True},
 ])
 def test_existing_invalid_inputs_remain_rejected_without_transport(changes: dict[str, int | list[str] | str | None]) -> None:
     calls = []
@@ -148,7 +148,7 @@ def test_existing_invalid_inputs_remain_rejected_without_transport(changes: dict
     ({"start_date": dt.date(2026, 10, 2), "end_date": dt.datetime(2026, 10, 30, 12)}, {"startDate": "2026-10-02", "endDate": "2026-10-30"}),
     ({"offset": 0, "length": 0}, {"offset": 0, "length": 0}),
     ({"offset": "1", "length": "1001"}, {"offset": 1, "length": 1001}),
-    ({"offset": False, "length": 20.0}, {"offset": 0, "length": 20}),
+    ({"offset": 0.0, "length": 20.0}, {"offset": 0, "length": 20}),
 ])
 def test_other_detail_inputs_have_no_new_limits(
     changes: dict[str, object],
@@ -168,7 +168,7 @@ def test_summary_public_method_is_unchanged(dimension: int, dates: tuple[str, st
     assert "event_types" not in inspect.signature(FinanceAPI.LedgerSummary).parameters
 
 
-@pytest.mark.parametrize("value, expected", [(123, 123), ("00123", 123), (True, 1), (0, 0), (None, None)])
+@pytest.mark.parametrize("value, expected", [(123, 123), ("00123", 123), (0, 0), (None, None)])
 def test_summary_direct_parameter_retains_its_existing_reference_type(
     value: bool | int | str | None,
     expected: int | None,
@@ -182,7 +182,7 @@ def test_summary_direct_parameter_retains_its_existing_reference_type(
         assert parsed.model_dump_params()["referenceId"] == expected
 
 
-@pytest.mark.parametrize("value", ["FBA000ABC123", "", -1])
+@pytest.mark.parametrize("value", ["FBA000ABC123", "", -1, False, True])
 def test_summary_direct_parameter_does_not_inherit_new_detail_reference_acceptance(value: int | str) -> None:
     with pytest.raises(ValidationError):
         param.LedgerSummary.model_validate(BASE | {"query_dimension": 2, "reference_id": value})

@@ -26,7 +26,7 @@ for field in ("transaction_types", "dispositions"):
 for field in ("transaction_numbers","source_numbers","warehouse_names","seller_names","mskus","lskus"):
     add(field,[("scalar","A",["A"]),("multi",["A","B"],["A","B"]),("tuple",("A","B"),["A","B"]),("trim-duplicates",[" A ","A"],["A","A"]),("empty",[],[]),("none",None,OMIT),("blank"," ",REJECT),("empty-str","",REJECT),("blank-item",[" "],REJECT),("none-item",[None],REJECT),("number",1,REJECT),("number-item",[1],REJECT),("bool",True,REJECT),("dict",{},REJECT)])
 for field in ("offset", "length"):
-    add(field,[("zero",0,0),("positive",200,200),("large",100000,100000),("negative",-1,REJECT),("string","2",2),("string-float","2.0",2),("integral-float",2.0,2),("fraction",2.5,REJECT),("none",None,OMIT),("true",True,1),("false",False,0),("blank"," ",REJECT)])
+    add(field,[("zero",0,0),("positive",200,200),("large",100000,100000),("negative",-1,REJECT),("string","2",2),("string-float","2.0",2),("integral-float",2.0,2),("fraction",2.5,REJECT),("none",None,OMIT),("true",True,REJECT),("false",False,REJECT),("blank"," ",REJECT)])
 for field in ("start_date","end_date"):
     add(field,[("date",datetime.date(2026,10,15),"2026-10-15"),("datetime",datetime.datetime(2026,10,15,12,30),"2026-10-15"),("invalid","not-a-date",REJECT),("none",None,REJECT),("blank"," ",REJECT)])
 

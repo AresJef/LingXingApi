@@ -272,7 +272,7 @@ def test_no_new_rule_rejects_reversed_dates_or_a_long_date_range() -> None:
 
 
 @pytest.mark.parametrize(
-    "page,length", [(0, 0), (1, 1), (2, 200), ("0", "200"), (False, True)]
+    "page,length", [(0, 0), (1, 1), (2, 200), ("0", "200")]
 )
 def test_pagination_keeps_zero_and_integer_coercion_and_allows_maximum(
     page: bool | int | str,
@@ -348,6 +348,7 @@ def test_length_over_server_limit_reaches_http_and_propagates_existing_sdk_busin
         {"statuses": ["ACTIVE", "CLOSED"]},
         {"statuses": [""]},
         {"statuses": [None]},
+        {"length": True}, {"length": False}, {"page": True}, {"page": False},
         {"length": -1},
         {"length": None},
         {"page": -1},

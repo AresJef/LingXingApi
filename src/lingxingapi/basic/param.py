@@ -5,10 +5,10 @@ from pydantic import Field, field_validator
 from lingxingapi import fields
 from lingxingapi.base.param import Parameter
 from lingxingapi.fields import (
+    NonBoolNonNegativeInt,
     NonEmptyStr,
     CountryCode as CountryCodeField,
     CurrencyCode,
-    NonNegativeInt,
 )
 
 
@@ -75,7 +75,7 @@ class CountryCode(Parameter):
 class RenameSeller(Parameter):
     """单店改名参数；SID 允许为零，名称去除首尾空白后必须非空。"""
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID (Seller.sid)",
         examples=[10041],
     )

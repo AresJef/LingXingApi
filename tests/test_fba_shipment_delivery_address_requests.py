@@ -23,7 +23,7 @@ from response_contract import validate_response
 URL = "/basicOpen/openapi/fbaShipment/shoppingAddress"
 MAPPING = {"ship_to_country": "country", "ship_to_province_code": "state", "ship_to_city": "city",
            "ship_to_address": "address", "ship_to_postal_code": "postcode", "ship_to_name": "receiver_name"}
-INVALID = (None, -1, "", 1.5, {}, [], "synthetic-invalid")
+INVALID = (True, False, None, -1, "", 1.5, {}, [], "synthetic-invalid")
 
 
 def response() -> dict[str, object]:
@@ -32,7 +32,7 @@ def response() -> dict[str, object]:
             "data": dict(zip(MAPPING, ("GB", "", "Synthetic Town", "1 Synthetic Way", "AA1 1AA", "Synthetic recipient"), strict=True))}
 
 
-@pytest.mark.parametrize("value,expected", [(0, 0), (42, 42), ("42", 42), (42.0, 42), (False, 0)])
+@pytest.mark.parametrize("value,expected", [(0, 0), (42, 42), ("42", 42), (42.0, 42)])
 def test_existing_parameter_conversions_synthetic(value: bool | float | int | str, expected: int) -> None:
     assert param.ShipmentDeliveryAddress.model_validate_params({"id": value}) == {"id": expected}
 

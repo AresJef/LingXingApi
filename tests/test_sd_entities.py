@@ -136,17 +136,11 @@ def test_static_public_docs_and_field_examples_are_independent_valid_output(meth
 @pytest.mark.parametrize('method', tuple(COMPLETED))
 def test_documented_field_examples_are_independent_valid_output(method: str) -> None:
     model = COMPLETED[method][1]
-    if model is not schema.SdCampaign:
-        validate_field_examples(model)
-        return
-    from documentation_contract import validate_public_example
-
-    validate_field_examples(model, defaults={"bidding": ""})
-    bidding = model.model_fields["bidding"]
-    assert bidding.description == "SD 广告活动的竞价配置（JSON 字符串）"
-    assert bidding.examples is None and bidding.default == ""
-    row = {name: field.examples[0] for name, field in model.model_fields.items() if name != "bidding"}
-    validate_public_example({**row, "bidding": ""}, model)
+    validate_field_examples(model)
+    if model is schema.SdCampaign:
+        bidding = model.model_fields["bidding"]
+        assert bidding.description == "SD 广告活动的竞价配置（JSON 字符串）"
+        assert bidding.examples == [""] and bidding.default == ""
 
 
 @pytest.mark.parametrize('method', METHODS)
@@ -177,11 +171,6 @@ def test_every_sd_declared_field_has_ordered_metadata_and_original_options_after
         assert isinstance(field.value, ast.Call) and ast.unparse(field.value.func) == 'Field'
         keywords = field.value.keywords
         model_field = getattr(schema, name).model_fields[field.target.id]
-        if name == "SdCampaign" and field.target.id == "bidding":
-            assert [item.arg for item in keywords] == ["description", "default"]
-            assert model_field.examples is None and model_field.default == ""
-            assert "# - - - - - - - - - -" in lines[keywords[1].value.lineno - 2].strip()
-            continue
         assert [item.arg for item in keywords[:2]] == ['description', 'examples']
         assert ast.literal_eval(keywords[0].value) == model_field.description
         assert ast.literal_eval(keywords[1].value) == model_field.examples

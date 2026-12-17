@@ -485,7 +485,7 @@ def test_static_structure_still_rejects_wrong_public_fields_and_types(
         validate_output_structure(shown, Row)
 
 
-def test_sd_campaign_bidding_no_example_exception_is_exactly_scoped() -> None:
+def test_sd_campaign_bidding_requires_regular_examples() -> None:
     source = """class SdCampaign(BaseModel):
     bidding: StrOrNone2Blank = Field(
         description="SD 广告活动的竞价配置（JSON 字符串）",
@@ -493,21 +493,9 @@ def test_sd_campaign_bidding_no_example_exception_is_exactly_scoped() -> None:
         default="",
     )
 """
-    from support.source_checks import DEFAULT_FIELDS
-
-    path = "src/lingxingapi/ads/schema.py"
-    assert not rules.model_source_issues(source, default_fields=DEFAULT_FIELDS, source_path=path)
-    assert rules.model_source_issues(source, default_fields=DEFAULT_FIELDS, source_path="src/lingxingapi/ads/param.py")
-    assert rules.model_source_issues(
-        source.replace("SdCampaign", "SbCampaign"), default_fields=DEFAULT_FIELDS, source_path=path
-    )
-    assert rules.model_source_issues(
-        source.replace('default=""', 'default="x"'), default_fields=DEFAULT_FIELDS, source_path=path
-    )
-    assert rules.model_source_issues(
-        source.replace("        # -", '        examples=[""],\n        # -'),
-        default_fields=DEFAULT_FIELDS, source_path=path,
-    )
+    assert any("FIELD_ORDER" in issue for issue in rules.model_source_issues(source))
+    complete = source.replace("        # -", '        examples=[""],\n        # -')
+    assert not rules.model_source_issues(complete)
 
 
 def test_project_gate_rejects_cls_annotation_on_an_unregistered_ads_validator(
@@ -2943,12 +2931,11 @@ def test_csv_hotpath_rejections(path: str, monkeypatch: pytest.MonkeyPatch) -> N
     assert reject == [1, False, []]
     baseline = validator(adapter)
     for model in (IncomeStatementAsin, IncomeStatementMsku, IncomeStatementLsku):
-        original = BeforeValidator(model._validate_comma_separated_fields)
-        finance = validator(TypeAdapter(Annotated[list[str], original]))
+        finance = validator(TypeAdapter(model.model_fields["operator_names"].rebuild_annotation()))
         for value in dense + sparse:
             assert baseline(encode(value)) == finance(encode(value))
         for value in reject:
-            with pytest.raises(AttributeError):
+            with pytest.raises(ValidationError):
                 finance(encode(value))
             with pytest.raises(AttributeError):
                 baseline(encode(value))

@@ -842,13 +842,13 @@ class PlacementOptionExpirationOffsetRules(BaseModel):
     """亚马逊FBA货件计划分仓选项过期时间规则"""
 
     # 时区过渡列表
-    transitions: list = Field(
+    transitions: list[object] = Field(
         description="时区过渡列表",
         examples=[[]],
     )
 
     # 时区过渡规则列表 [原字段 'transitionRules']
-    transition_rules: list = Field(
+    transition_rules: list[object] = Field(
         description="时区过渡规则列表 [原字段 'transitionRules']",
         examples=[[]],
         # - - - - - - - - - -
@@ -2046,7 +2046,7 @@ class ShipmentItem(BaseModel):
         validation_alias="ware_house_storage_id",
     )
     # 发货计划单号列表 [原字段 'shipment_plan_list']
-    shipment_plan_numbers: list = Field(
+    shipment_plan_numbers: list[object] = Field(
         description="发货计划单号列表 [原字段 'shipment_plan_list']",
         examples=[[]],
         # - - - - - - - - - -

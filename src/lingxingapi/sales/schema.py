@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import FlattenDataMixin, ResponseV1, ResponseResult, FlattenDataRecords
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
@@ -217,13 +217,15 @@ class Listing(BaseModel):
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("b2b_discounts", mode="before")
-    def _validate_b2b_discounts(cls, v) -> list:
+    @classmethod
+    def _validate_b2b_discounts(cls, v: object) -> list[ListingB2BDiscount]:
         if isinstance(v, list):
             return [ListingB2BDiscount.model_validate(i) for i in v]
         elif isinstance(v, dict):
             return [ListingB2BDiscount.model_validate(v)]
-        else:
+        if v is None or (isinstance(v, str) and not v):
             return []
+        raise ValueError("B2B 折扣必须是列表或对象")
 
 
 class Listings(ResponseV1):
@@ -272,14 +274,7 @@ class EditListingPrice(BaseModel):
     # 更新失败个数 [原字段 'failure_num']
     failure: IntOrNone2Zero = Field(validation_alias="failure_num")
     # 更新失败的详情
-    failure_detail: list[EditListingPriceFailureDetail]
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("failure_detail", mode="before")
-    def _validate_failure_detail(cls, v):
-        if v is None:
-            return []
-        return [EditListingPriceFailureDetail.model_validate(i) for i in v]
+    failure_detail: ListOrNone2Empty[EditListingPriceFailureDetail]
 
 
 class EditListingPricesResult(ResponseResult):
@@ -1486,17 +1481,6 @@ class FbmOrderDetailData(ResponseV1):
 
 
 # 销售 - 促销管理 ----------------------------------------------------------------------------------------------------------------
-class _PromotionListResponse(ResponseV1):
-    """成功促销响应的显式空 data 按空列表解析。"""
-
-    @model_validator(mode="before")
-    @classmethod
-    def _empty_data(cls, value):
-        if isinstance(value, dict) and "data" in value and value["data"] is None:
-            return {**value, "data": []}
-        return value
-
-
 # . Promotion Coupon
 class PromotionCoupon(BaseModel):
     """促销 - 优惠券"""
@@ -1538,10 +1522,10 @@ class PromotionCoupon(BaseModel):
     last_sync_time: str
 
 
-class PromotionCoupons(_PromotionListResponse):
+class PromotionCoupons(ResponseV1):
     """促销 - 优惠券列表"""
 
-    data: list[PromotionCoupon]
+    data: ListOrNone2Empty[PromotionCoupon]
 
 
 # . Promotion Deal
@@ -1589,10 +1573,10 @@ class PromotionDeal(BaseModel):
     last_sync_time: str
 
 
-class PromotionDeals(_PromotionListResponse):
+class PromotionDeals(ResponseV1):
     """促销 - Deal 列表"""
 
-    data: list[PromotionDeal]
+    data: ListOrNone2Empty[PromotionDeal]
 
 
 # . Promotion Activity
@@ -1645,10 +1629,10 @@ class PromotionActivity(BaseModel):
     last_sync_time: str
 
 
-class PromotionActivities(_PromotionListResponse):
+class PromotionActivities(ResponseV1):
     """促销 - 活动列表"""
 
-    data: list[PromotionActivity]
+    data: ListOrNone2Empty[PromotionActivity]
 
 
 # . Promotion Discount
@@ -1680,10 +1664,10 @@ class PromotionDiscount(BaseModel):
     update_time: StrOrNone2Blank
 
 
-class PromotionDiscounts(_PromotionListResponse):
+class PromotionDiscounts(ResponseV1):
     """促销 - 价格折扣列表"""
 
-    data: list[PromotionDiscount]
+    data: ListOrNone2Empty[PromotionDiscount]
 
 
 # . Promotion On Listing
@@ -1761,7 +1745,7 @@ class PromotionOnListing(BaseModel):
     promotions: list[PromotionOnListingDetail] = Field(validation_alias="promotion_list")
 
 
-class PromotionOnListings(_PromotionListResponse):
+class PromotionOnListings(ResponseV1):
     """促销 - Listing的促销信息列表"""
 
-    data: list[PromotionOnListing]
+    data: ListOrNone2Empty[PromotionOnListing]

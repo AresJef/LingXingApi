@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Awaitable
-from collections.abc import Callable
-from lingxingapi.base.schema import BaseResponse
 from pydantic import BaseModel
 from copy import deepcopy
 import json
@@ -676,7 +673,7 @@ def test_asin_operator_names_list_conversion(raw: str | None, expected: list[str
 def test_asin_csv_validator_rejects_non_string_inputs(alias: str, raw: int | list[int]) -> None:
     payload = wire(schema.IncomeStatementAsin)
     payload[alias] = raw
-    with pytest.raises(AttributeError):
+    with pytest.raises(ValidationError):
         schema.IncomeStatementAsin.model_validate(payload)
 
 
@@ -844,23 +841,18 @@ def test_msku_comma_fields_missing_required(alias: str) -> None:
 def test_msku_comma_fields_do_not_accept_preparsed_lists(alias: str, value: list[str]) -> None:
     raw = wire(schema.IncomeStatementMsku)
     raw[alias] = value
-    with pytest.raises(AttributeError):
+    with pytest.raises(ValidationError):
         schema.IncomeStatementMsku.model_validate(raw)
 
 
-def test_msku_comma_validator_matches_asin_exact_body() -> None:
-    import ast
-    import inspect
-    import textwrap
-    def body(function: Callable[..., Awaitable[BaseResponse]]) -> list[str]:
-        node = ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
-        return [ast.dump(item, include_attributes=False) for item in node.body]
-    assert body(schema.IncomeStatementMsku._validate_comma_separated_fields) == body(
-        schema.IncomeStatementAsin._validate_comma_separated_fields
-    )
-    for name, expected in (("operator_names", list[str]), ("tag_ids", list[int])):
-        info = schema.IncomeStatementMsku.model_fields[name]
-        assert info.annotation == expected and info.is_required()
+def test_income_statement_comma_fields_share_validation() -> None:
+    from lingxingapi.fields import CommaSeparatedList
+
+    for model in (schema.IncomeStatementMsku, schema.IncomeStatementAsin, schema.IncomeStatementLsku):
+        for name, item_type in (("operator_names", str), ("tag_ids", int)):
+            info = model.model_fields[name]
+            assert info.rebuild_annotation() == CommaSeparatedList[item_type]
+            assert info.is_required()
 
 
 @pytest.mark.parametrize("field,alias", [
@@ -883,7 +875,7 @@ def test_lsku_csv_empty_and_required(field: str, alias: str, value: str | None) 
 def test_lsku_csv_rejects_non_string_input(alias: str, value: int | list[str]) -> None:
     raw = wire(schema.IncomeStatementLsku)
     raw[alias] = value
-    with pytest.raises(AttributeError):
+    with pytest.raises(ValidationError):
         schema.IncomeStatementLsku.model_validate(raw)
 
 

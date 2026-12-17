@@ -35,7 +35,7 @@ def test_shared_identifier_field_name_and_alias_keep_existing_normalization(valu
     assert values == before
 
 
-@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0, False, True])
+@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0])
 @pytest.mark.parametrize("plan", [PLAN, "not-a-plan-id", "  x  "])
 def test_nonempty_identifiers_and_shop_zero_only_normalize_before_the_signed_post(
     monkeypatch: pytest.MonkeyPatch,
@@ -86,7 +86,7 @@ def test_real_nested_schema_and_float_amounts_are_returned_by_the_existing_api()
 
 
 @pytest.mark.parametrize("changes", [
-    {"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []}, {"sid": "synthetic-only-shop"},
+    {"sid": False}, {"sid": True}, {"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []}, {"sid": "synthetic-only-shop"},
     {"inbound_plan_id": None}, {"inbound_plan_id": ""}, {"inbound_plan_id": "  "},
     {"inbound_plan_id": 123}, {"inbound_plan_id": []},
 ])

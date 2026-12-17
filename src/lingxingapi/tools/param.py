@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import Field
 from lingxingapi import fields
 from lingxingapi.base.param import PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr
 
 
 # 工具数据 ----------------------------------------------------------------------------------------------------------------------
@@ -11,19 +11,19 @@ from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 class MonitorKeywords(PageOffsetAndLength):
     """查询关键词监控的参数。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="从第几条记录开始返回，以跳过条数计，默认 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页返回的最大记录数，默认 20，可填 1 至 2000。",
         examples=[2000],
         # - - - - - - - - - -
         default=None,
     )
-    mid: NonNegativeInt | None = Field(
+    mid: NonBoolNonNegativeInt | None = Field(
         description="领星国家 ID，为单个整数；此接口可能不按国家筛选。",
         examples=[1],
         # - - - - - - - - - -
@@ -47,13 +47,13 @@ class MonitorKeywords(PageOffsetAndLength):
 class MonitorAsins(PageOffsetAndLength):
     """查询竞品监控列表的参数。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，默认 0，按整页定位；例如页长为 2 时，偏移量 2 和 3 均从第 3 条开始。",
         examples=[2],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页返回的最大记录数，默认 20，上限 200；设为 0 时只返回总数，不返回明细。",
         examples=[2],
         # - - - - - - - - - -

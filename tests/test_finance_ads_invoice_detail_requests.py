@@ -17,8 +17,8 @@ def forbid_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket.socket, "connect", blocked)
     monkeypatch.setattr(socket, "create_connection", blocked)
 
-VALID_SID = [(False,0),(True,1),(0,0),(1,1),(1.0,1),(-0.0,0),("1",1),(" 1 ",1),("001",1),("1.0",1),("+1",1),(b"12",12),(Decimal("1"),1)]
-INVALID_SID = [None,-1,1.2,float("nan"),float("inf"),""," ","1e2","-1",[],{},Decimal("1.2")]
+VALID_SID = [(0,0),(1,1),(1.0,1),(-0.0,0),("1",1),(" 1 ",1),("001",1),("1.0",1),("+1",1),(b"12",12),(Decimal("1"),1)]
+INVALID_SID = [False,True,None,-1,1.2,float("nan"),float("inf"),""," ","1e2","-1",[],{},Decimal("1.2")]
 VALID_INVOICE = [(" abc ","abc"),("\u3000abc\u3000","abc"),("a b","a b"),("a\nb","a\nb"),("000123","000123"),("a"*10000,"a"*10000),(b" abc ","abc"),(bytearray(b"abc"),"abc")]
 INVALID_INVOICE = [None,""," ","\t\r\n",0,1,False,1.0,[],{},["a"]]
 WIRE = dict(invoice_id="synthetic-id",payment_method="x",amount=1,currency_code="USD",currency_icon="$",address=None,from_date="2026-01-01",to_date="2026-01-02",invoice_date="2026-01-02")

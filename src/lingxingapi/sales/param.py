@@ -4,6 +4,7 @@ from pydantic import Field, field_validator
 from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
+    NonBoolNonNegativeInt,
     NonEmptyStr,
     NonNegativeInt,
     NonNegativeFloat,
@@ -54,7 +55,7 @@ class Listings(PageOffsetAndLength):
 # . Edit Listing Operators
 class EditListingOperator(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 商品ASIN码 (Listing.asin)
     asin: NonEmptyStr
     # 负责人姓名, 最多支持10个负责人, 传入 None 表示清空负责人
@@ -81,7 +82,7 @@ class EditListingOperators(Parameter):
 # . Edit Listing Prices
 class EditListingPrice(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
     # 商品标准价 (不包含促销, 运费, 积分) (Listing.standard_price)
@@ -145,7 +146,7 @@ class PairListingProducts(Parameter):
 # . Unpair Listing Products
 class UnpairListingProduct(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt = Field(alias="storeId")
+    sid: NonBoolNonNegativeInt = Field(alias="storeId")
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
 
@@ -190,7 +191,7 @@ class RemoveListingGlobalTag(Parameter):
 # . Listing Tags
 class ListingTags(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr = Field(alias="relation_id")
 
@@ -215,7 +216,7 @@ class ListingTagsMskus(Parameter):
 # . Edit Listing Tags
 class EditListingTag(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr = Field(alias="relationId")
 
@@ -263,7 +264,7 @@ class UnsetListingTag(Parameter):
 # . Listing FBA Fees
 class ListingFbaFees(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
 
@@ -288,13 +289,13 @@ class ListingFbaFeesMskus(Parameter):
 # . Edit Listing FBM
 class EditListingFbm(Parameter):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt = Field(alias="storeId")
+    sid: NonBoolNonNegativeInt = Field(alias="storeId")
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
     # FBM库存数量
-    qty: NonNegativeInt = Field(alias="fbmInventory")
+    qty: NonBoolNonNegativeInt = Field(alias="fbmInventory")
     # 发货/处理天数
-    ship_days: NonNegativeInt | None = Field(None, alias="shipDays")
+    ship_days: NonBoolNonNegativeInt | None = Field(None, alias="shipDays")
 
 
 class EditListingFbms(Parameter):
@@ -317,7 +318,7 @@ class EditListingFbms(Parameter):
 # . Listing Operate Logs
 class ListingOperationLogs(PageOffsetAndLength):
     # 领星店铺ID (Listing.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊卖家SKU (Listing.msku)
     msku: NonEmptyStr
     # 操作用户ID列表 (Account.user_id)
@@ -334,12 +335,12 @@ class ListingOperationLogs(PageOffsetAndLength):
 # . Amazon Categories
 class AmazonCategories(Parameter):
     # 店铺ID
-    sid: NonNegativeInt = Field(alias="storeId")
+    sid: NonBoolNonNegativeInt = Field(alias="storeId")
 
 
 class AmazonChildCategories(AmazonCategories):
     # 目唯一标识
-    category_uid: NonNegativeInt = Field(alias="categoryUniqueId")
+    category_uid: NonBoolNonNegativeInt = Field(alias="categoryUniqueId")
 
 
 # 销售 - 平台订单 ----------------------------------------------------------------------------------------------------------------
@@ -364,7 +365,7 @@ class Orders(PageOffsetAndLength):
 # . Edit Order Note
 class EditOrderNote(Parameter):
     # 领星店铺ID (Order.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 亚马逊订单ID (Order.amazon_order_id)
     amazon_order_id: NonEmptyStr = Field(alias="amazonOrderId")
     # 备注内容
@@ -404,15 +405,15 @@ class McfOrders(Parameter):
     # 查询时期类型 (1: 订购时间[站点时间], 2: 订单修改时间[北京时间]) [默认值: 1]
     date_type: NonNegativeInt | None = None
     # 分页偏移量
-    offset: NonNegativeInt
+    offset: NonBoolNonNegativeInt
     # 分页长度 [最大值 1000]
-    length: NonNegativeInt
+    length: NonBoolNonNegativeInt
 
 
 # . MCF Fulfillment Order IDs
 class McfFulfillmentOrderId(Parameter):
     # 领星店铺ID (McfOrder.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 多渠道订单配送ID (McfOrder.fulfillment_order_id)
     fulfillment_order_id: NonEmptyStr = Field(alias="seller_fulfillment_order_id")
 
@@ -439,7 +440,7 @@ class McfFulfillmentOrderIds(Parameter):
 # . MCF Order Transactions
 class McfOrderTransaction(Parameter):
     # 领星店铺ID (McfOrder.sid)
-    sid: NonNegativeInt
+    sid: NonBoolNonNegativeInt
     # 多渠道亚马逊订单ID (McfOrder.amazon_order_id)
     amazon_order_id: NonEmptyStr = Field(alias="amazonOrderId")
 
@@ -456,9 +457,9 @@ class FbmOrders(Parameter):
     # 订单状态 (1: 同步中, 2: 已发货, 3: 未付款, 4: 待审核, 5: 待发货, 6: 不发货)
     order_status: fields.CsvNonNegativeInts | None = None
     # 分页页码 [默认值 1]
-    page: NonNegativeInt | None = None
+    page: NonBoolNonNegativeInt | None = None
     # 分页长度 [默认值 100]
-    length: NonNegativeInt | None = None
+    length: NonBoolNonNegativeInt | None = None
 
 
 # . FBM Order Detail

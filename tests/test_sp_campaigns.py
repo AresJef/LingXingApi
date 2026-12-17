@@ -53,10 +53,10 @@ def test_required_scalar_nulls_remain_invalid(field: str) -> None:
         schema.SpCampaigns.model_validate(raw)
 
 
-def test_missing_end_date_is_sdk_default_none_but_strict_raw_difference() -> None:
+def test_missing_end_date_is_sdk_default_blank_but_strict_raw_difference() -> None:
     raw = response()
     del raw["data"][0]["end_date"]
-    assert schema.SpCampaigns.model_validate(raw).data[0].end_time is None
+    assert schema.SpCampaigns.model_validate(raw).data[0].end_time == ""
     with pytest.raises(ContractError) as caught:
         validate_sp_campaigns_response(raw)
     assert caught.value.status == "difference" and any("end_date" in text for text in caught.value.issues)

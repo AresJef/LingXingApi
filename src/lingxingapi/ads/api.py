@@ -1240,27 +1240,27 @@ class AdsAPI(BaseAPI):
                                 # 是否同意翻译 [原字段 'consentToTranslate']
                                 "consent_to_translate": False,
                                 # 品牌名称 [原字段 'brandName']
-                                "brand_name": None,
+                                "brand_name": "",
                                 # 品牌Logo素材ID [原字段 'brandLogoAssetID']
-                                "brand_logo_asset_id": None,
+                                "brand_logo_asset_id": "",
                                 # 品牌Logo链接 [原字段 'brandLogoUrl']
-                                "brand_logo_url": None,
+                                "brand_logo_url": "",
                                 # 头条
-                                "headline": None,
+                                "headline": "",
                                 # 头条列表
-                                "headlines": None,
+                                "headlines": [],
                                 # 原始头条 [原字段 'originalHeadline']
-                                "headline_original": None,
+                                "headline_original": "",
                                 # 原始头条列表 [原字段 'originalHeadlines']
-                                "headlines_original": None,
+                                "headlines_original": [],
                                 # 图片素材ID [原字段 'customImageAssetId']
-                                "custom_image_asset_id": None,
+                                "custom_image_asset_id": "",
                                 # 图片链接 [原字段 'customImageUrl']
-                                "custom_image_url": None,
+                                "custom_image_url": "",
                                 # 图片素材列表 [原字段 'customImages']
-                                "custom_images": None,
+                                "custom_images": [],
                                 # 优化属性列表 [原字段 'creativePropertiesToOptimize']
-                                "optimize_properties": None,
+                                "optimize_properties": [],
                                 # 视频素材ID列表 [原字段 'videoAssetIds']
                                 "video_asset_ids": [
                                     "amzn1.assetlibrary.asset1.0000a0000aaa0a00aaa0aaa000aa023s:version_v1",

@@ -53,7 +53,6 @@ class _SigningBoundary:
     ({"length": 1001}, {"length": 1001}), ({"offset": 1, "length": 2}, {"offset": 1, "length": 2}),
     ({"offset": " 002 ", "length": "020"}, {"offset": 2, "length": 20}),
     ({"offset": 2.0, "length": 20.0}, {"offset": 2, "length": 20}),
-    ({"offset": False, "length": True}, {"offset": 0, "length": 1}),
 ])
 def test_product_brands_signed_wire(arguments: dict[str, object], wire: dict[str, object]) -> None:
     stub = _SigningBoundary()
@@ -64,7 +63,7 @@ def test_product_brands_signed_wire(arguments: dict[str, object], wire: dict[str
 
 
 @pytest.mark.parametrize("key", ["offset", "length"])
-@pytest.mark.parametrize("value", [-1, 0.5, "", "invalid", [], {}])
+@pytest.mark.parametrize("value", [True, False, -1, 0.5, "", "invalid", [], {}])
 def test_product_brands_invalid_parameter_does_not_send(key: str, value: object) -> None:
     stub = _SigningBoundary()
     with pytest.raises(errors.InvalidParametersError):

@@ -189,7 +189,6 @@ ENTITY_MODELS = [
         ({"sid": 0}, {"sid": 0}),
         ({"profile_id": 0}, {"profile_id": 0}),
         ({"sid": 0, "profile_id": 0}, {"sid": 0, "profile_id": 0}),
-        ({"sid": False, "profile_id": True}, {"sid": 0, "profile_id": 1}),
     ],
 )
 def test_ad_entities_identifiers_across_derived_models(
@@ -224,7 +223,7 @@ def test_ad_entities_requires_at_least_one_identifier(
 
 @pytest.mark.parametrize("model,extra,wire", ENTITY_MODELS)
 @pytest.mark.parametrize("bad_key", ["sid", "profile_id"])
-@pytest.mark.parametrize("bad_value", [-1, 1.5, "invalid", "", []])
+@pytest.mark.parametrize("bad_value", [True, False, -1, 1.5, "invalid", "", []])
 def test_ad_entities_does_not_discard_invalid_identifier_when_other_is_valid(
     model: type[BaseModel],
     extra: dict[str, str],

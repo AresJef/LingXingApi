@@ -465,10 +465,15 @@ def test_portable_date_responses() -> None:
     from lingxingapi.finance.schema import IncomeStatement, LedgerSummaryItem, Receivable, Settlement, SettlementReconciliation
 
     day = "0099-01-01"
-    assert ExchangeRate._validate_date(day) == day
-    assert Receivable._validate_settlement_date(day) == day
-    assert LedgerSummaryItem._validate_summary_date(day) == day
-    assert IncomeStatement._validate_report_date_loc(day) == day
+    from pydantic import TypeAdapter
+
+    for model, name in (
+        (ExchangeRate, "date"), (Receivable, "settlement_date"),
+        (LedgerSummaryItem, "summary_date"), (IncomeStatement, "report_date_loc"),
+    ):
+        adapter = TypeAdapter(model.model_fields[name].rebuild_annotation())
+        assert adapter.validate_python(day) == day
+        assert adapter.validate_python("2026-09") == "2026-09-01"
     entry = SettlementReconciliation.model_construct()
     assert Settlement._validate_reconciliation_result_map({day: entry}) == {day: entry}
 

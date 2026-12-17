@@ -31,14 +31,14 @@ CREATIVE_DEFAULT_FIELDS = {
 
 
 def sb_creative_empty_default(model: type[BaseModel], name: str, value: dict) -> bool:
-    """只允许已批准的创意字段展示缺键时的 None 默认值。"""
+    """只允许已批准的创意字段展示缺键时的空默认值。"""
     if not (
         model is schema.SbCreativeConfig and name in CREATIVE_DEFAULT_FIELDS.values()
         or model is schema.SbCreativeLandingPage and name == "page_url"
     ):
         return False
     field = model.model_fields[name]
-    return not field.is_required() and field.default is None and value[name] is None
+    return not field.is_required() and value[name] == field.get_default(call_default_factory=True)
 
 
 def validate_creatives(raw: object) -> schema.SbCreatives:
@@ -66,20 +66,20 @@ def validate_creatives(raw: object) -> schema.SbCreatives:
         empty_list(row.get("asin"), prefix + ".asin", prefix + ".asins")
         if type(landing_page := row.get("landing_page")) is dict and "url" not in landing_page:
             field = schema.SbCreativeLandingPage.model_fields["page_url"]
-            if field.is_required() or field.default is not None or parsed.data[index].landing_page.page_url is not None:
+            if field.is_required() or field.default != "" or parsed.data[index].landing_page.page_url != "":
                 raise ContractError("difference", [prefix + ".landing_page.url: 已批准的SDK默认值不符"])
             allowed.add(prefix + ".landing_page.url: 模型字段在样本中缺失")
         if type(config := row.get("creative")) is dict:
             for wire, name in CREATIVE_DEFAULT_FIELDS.items():
                 if wire not in config:
                     field = schema.SbCreativeConfig.model_fields[name]
-                    expected = False if name == "consent_to_translate" else None
+                    expected = field.get_default(call_default_factory=True)
                     actual = getattr(parsed.data[index].creative_config, name)
-                    if field.is_required() or field.default is not expected or actual is not expected:
+                    if field.is_required() or type(actual) is not type(expected) or actual != expected:
                         raise ContractError("difference", [prefix + ".creative." + wire + ": 已批准的SDK默认值不符"])
                     allowed.add(prefix + ".creative." + wire + ": 模型字段在样本中缺失")
-                    if name in {"custom_images", "subpages"}:
-                        allowed.add(prefix + ".creative_config." + name + ": 覆盖不足，null 无法观察嵌套模型字段")
+                    if expected == []:
+                        allowed.add(prefix + ".creative_config." + name + ": 覆盖不足，空列表无法观察元素结构")
             for wire, name in (("customImages", "custom_images"), ("creativePropertiesToOptimize", "optimize_properties"), ("asins", "asins")):
                 empty_list(config.get(wire), prefix + ".creative." + wire, prefix + ".creative_config." + name)
         videos = row.get("video_creatives")

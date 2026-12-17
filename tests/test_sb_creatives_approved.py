@@ -13,16 +13,16 @@ from sb_entities_contract import sb_creative_empty_default, validate_sb_entity_r
 from test_sb_approved_fields import response
 
 DEFAULTS = {
-    "asins": ("asins", None),
-    'asinExclusions': ('asin_excluded', None), 'consentToTranslate': ('consent_to_translate', False),
-    'brandName': ('brand_name', None), 'brandLogoAssetID': ('brand_logo_asset_id', None),
-    'brandLogoUrl': ('brand_logo_url', None), 'headline': ('headline', None),
-    'headlines': ('headlines', None), 'originalHeadline': ('headline_original', None),
-    'originalHeadlines': ('headlines_original', None), 'customImageAssetId': ('custom_image_asset_id', None),
-    'customImageUrl': ('custom_image_url', None), 'customImages': ('custom_images', None),
-    'creativePropertiesToOptimize': ('optimize_properties', None), 'videoAssetIds': ('video_asset_ids', None),
-    'originalVideoAssetIds': ('video_original_asset_ids', None), 'collectionType': ('collection_type', None),
-    'subpages': ('subpages', None), 'title': ('title', None),
+    "asins": ('asins', []),
+    'asinExclusions': ('asin_excluded', []), 'consentToTranslate': ('consent_to_translate', False),
+    'brandName': ('brand_name', ''), 'brandLogoAssetID': ('brand_logo_asset_id', ''),
+    'brandLogoUrl': ('brand_logo_url', ''), 'headline': ('headline', ''),
+    'headlines': ('headlines', []), 'originalHeadline': ('headline_original', ''),
+    'originalHeadlines': ('headlines_original', []), 'customImageAssetId': ('custom_image_asset_id', ''),
+    'customImageUrl': ('custom_image_url', ''), 'customImages': ('custom_images', []),
+    'creativePropertiesToOptimize': ('optimize_properties', []), 'videoAssetIds': ('video_asset_ids', []),
+    'originalVideoAssetIds': ('video_original_asset_ids', []), 'collectionType': ('collection_type', ''),
+    'subpages': ('subpages', []), 'title': ('title', ''),
 }
 
 
@@ -36,7 +36,7 @@ def raw_creative() -> dict[str, object]:
 @pytest.mark.parametrize('wire,definition', tuple(DEFAULTS.items()))
 def test_only_approved_missing_config_fields_retain_existing_sdk_defaults(
     wire: str,
-    definition: tuple[str, bool | None],
+    definition: tuple[str, bool | str | list[object]],
 ) -> None:
     raw = raw_creative()
     del raw['data'][0]['creative'][wire]
@@ -50,16 +50,16 @@ def test_only_approved_missing_config_fields_retain_existing_sdk_defaults(
         validate_response(raw, schema.SbCreatives)  # 通用checker保持原严格覆盖。
 
 
-def test_missing_default_and_explicit_null_string_behavior_remains_distinct() -> None:
+def test_missing_default_and_explicit_null_string_both_use_blank() -> None:
     raw = raw_creative()
     del raw['data'][0]['creative']['brandName']
-    assert validate_sb_entity_response(raw, schema.SbCreatives).data[0].creative_config.brand_name is None
+    assert validate_sb_entity_response(raw, schema.SbCreatives).data[0].creative_config.brand_name == ''
     raw['data'][0]['creative']['brandName'] = None
     assert validate_sb_entity_response(raw, schema.SbCreatives).data[0].creative_config.brand_name == ''
 
 
 @pytest.mark.parametrize('landing_page,expected', [
-    ({'pageType': 'STORE'}, None),
+    ({'pageType': 'STORE'}, ''),
     ({'pageType': 'STORE', 'url': None}, ''),
     ({'pageType': 'STORE', 'url': 'https://example.test/store'}, 'https://example.test/store'),
 ])
@@ -75,7 +75,7 @@ def test_exact_landing_url_missing_null_and_value_keep_existing_sdk_semantics(
     assert parsed.data[0].landing_page.page_url == sdk.data[0].landing_page.page_url == expected
     assert raw == before
     field = schema.SbCreativeLandingPage.model_fields['page_url']
-    assert not field.is_required() and field.default is None
+    assert not field.is_required() and field.default == ''
     if 'url' not in landing_page:
         with pytest.raises(ContractError) as error:
             validate_response(raw, schema.SbCreatives)
@@ -103,7 +103,7 @@ def test_landing_url_missing_exception_does_not_extend_to_other_fields_paths_or_
 def test_documentation_roundtrip_retains_landing_url_missing_default_without_relaxing_public_structure() -> None:
     from documentation_contract import validate_public_example
     shown = schema.SbCreativeLandingPage.model_validate({'pageType': 'STORE'}).model_dump()
-    assert shown == {'page_type': 'STORE', 'page_url': None}
+    assert shown == {'page_type': 'STORE', 'page_url': ''}
     assert validate_public_example(shown, schema.SbCreativeLandingPage, allow_empty=sb_creative_empty_default) == shown
     del shown['page_type']
     with pytest.raises(AssertionError):
@@ -159,7 +159,6 @@ def test_video_creatives_required_empty_and_null_to_empty(value: list[object] | 
 
 @pytest.mark.parametrize('videos', [
     [{'unobserved': {'versions': [None, {}, [], '02', 12, False]}}],
-    [{}, [], None, 'constructed-only', 123456789012345678, False, 0.25],
     [{'creative_version': {'untyped': True}, 'videos': None, 'future': ['01', '02']},
      {'creative_version': {'untyped': True}, 'videos': None, 'future': ['01', '02']}],
 ])
@@ -176,9 +175,9 @@ def test_nonempty_video_lists_keep_arbitrary_json_content_types_order_and_duplic
     assert raw == before
 
 
-@pytest.mark.parametrize('value', ['', 'not-a-list', {}, {'videos': []}, 123, False, 0.25])
-def test_video_outer_non_list_values_remain_invalid(
-    value: bool | dict[str, list[object]] | float | int | str,
+@pytest.mark.parametrize('value', [[{}, []], [None], [False], [0], ['text'], '', 'not-a-list', {}, {'videos': []}, 123, False, 0.25])
+def test_invalid_video_lists_remain_invalid(
+    value: object,
 ) -> None:
     raw = raw_creative()
     raw['data'][0]['video_creatives'] = value
@@ -188,11 +187,11 @@ def test_video_outer_non_list_values_remain_invalid(
         validate_sb_entity_response(raw, schema.SbCreatives)
 
 
-def test_documentation_roundtrip_keeps_missing_string_defaults_as_none_and_required_types_strict() -> None:
+def test_documentation_roundtrip_keeps_missing_string_defaults_as_blank_and_required_types_strict() -> None:
     from documentation_contract import validate_public_example
     model = schema.SbCreativeConfig
     shown = model.model_validate({'type': 'VIDEO', 'creativeStatus': 'PUBLISHED', 'creativeVersion': '1', 'asins': ['SYNTHETIC-ONLY']}).model_dump()
-    assert validate_public_example(shown, model, allow_empty=sb_creative_empty_default)['brand_name'] is None
+    assert validate_public_example(shown, model, allow_empty=sb_creative_empty_default)['brand_name'] == ''
     shown['creative_type'] = None
     with pytest.raises((AssertionError, TypeError, ValueError)):
         validate_public_example(shown, model, allow_empty=sb_creative_empty_default)
@@ -265,7 +264,7 @@ def test_real_subpages_and_incidental_nonempty_evidence_cover_existing_fields() 
     row = subpages["data"][148]
     assert "asins" not in row["creative"]
     parsed = validate_sb_entity_response(subpages, schema.SbCreatives)
-    assert parsed.data[148].creative_config.asins is None
+    assert parsed.data[148].creative_config.asins == []
     assert len(row["creative"]["subpages"]) == 3
     for subpage in row["creative"]["subpages"]:
         assert set(subpage) == {"asin", "pageTitle", "url"}

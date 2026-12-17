@@ -48,7 +48,6 @@ class SignedStub:
     ({"offset": 0, "length": 0}, {"offset": 0, "length": 0}),
     ({"offset": " 2 ", "length": "05"}, {"offset": 2, "length": 5}),
     ({"offset": 2.0, "length": 20.0}, {"offset": 2, "length": 20}),
-    ({"offset": True, "length": False}, {"offset": 1, "length": 0}),
     ({"offset": 0, "length": 199}, {"offset": 0, "length": 199}),
     ({"offset": 0, "length": 200}, {"offset": 0, "length": 200}),
     ({"offset": 0, "length": 201}, {"offset": 0, "length": 201}),
@@ -62,7 +61,7 @@ def test_spu_products_signed_wire(arguments: dict[str, object], wire: dict[str, 
 
 
 @pytest.mark.parametrize("arguments", (
-    {"offset": 0.5}, {"offset": -1}, {"length": -1}, {"offset": ""},
+    {"offset": False}, {"length": True}, {"offset": 0.5}, {"offset": -1}, {"length": -1}, {"offset": ""},
     {"length": "abc"}, {"length": [1]},
 ))
 def test_spu_products_rejects_invalid_without_send(arguments: dict[str, object]) -> None:

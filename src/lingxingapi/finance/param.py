@@ -5,7 +5,7 @@ from pydantic import Field, FieldSerializationInfo, field_serializer, field_vali
 from pydantic.json_schema import WithJsonSchema
 from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt, CurrencyCode
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, NonNegativeInt, CurrencyCode
 
 
 # 公共参数 ----------------------------------------------------------------------------------------------------------------------
@@ -36,13 +36,13 @@ class Transactions(FinanceShare):
     搜索也须提供时间窗口。时间范围及七天限制由服务端核验。
     """
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求条数，服务端范围1至10000；None时省略并沿用服务端默认值。",
         examples=[20],
         # - - - - - - - - - -
@@ -139,13 +139,13 @@ class Transactions(FinanceShare):
 class Settlements(FinanceShare):
     """查询结算汇总；按站点筛选时省略sids，分页使用记录偏移量，日期限制由服务端校验。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求条数，0会原样发送，不表示使用默认值。",
         examples=[200],
         # - - - - - - - - - -
@@ -221,13 +221,13 @@ class ShipmentSettlement(FinanceShare):
 
     国家筛选使用 country_codes；继承的mids不是本接口公开参数。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="记录偏移量，从0开始；None时省略并使用服务端默认0，每次调用只取一页，按实际返回条数递增。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求条数，服务端范围1至1000；本地仅校验非负整数，0或超上限值交由服务端校验，服务端默认20。",
         examples=[20],
         # - - - - - - - - - -
@@ -368,13 +368,13 @@ class ShipmentSettlement(FinanceShare):
 class Receivables(FinanceShare):
     """月度应收报告查询参数。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="记录偏移量，从0开始；按实际返回条数递增，None时使用服务端默认0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求条数，None时使用服务端默认20。",
         examples=[20],
         # - - - - - - - - - -
@@ -484,13 +484,13 @@ class Receivables(FinanceShare):
 class LedgerDetail(PageOffsetAndLength):
     """查询亚马逊库存明细台账参数"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量；服务端默认 0",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="分页长度；服务端最大 1000，默认 20",
         examples=[1000],
         # - - - - - - - - - -
@@ -605,7 +605,7 @@ class LedgerSummary(LedgerDetail):
 
     event_types 与 reference_id 是兼容字段，公开汇总方法不接收，不能作为汇总筛选。"""
 
-    reference_id: NonNegativeInt | None = Field(
+    reference_id: NonBoolNonNegativeInt | None = Field(
         description="引用标识兼容字段，公开库存汇总方法不接收 [原字段 'referenceId']",
         examples=[None],
         # - - - - - - - - - -
@@ -726,13 +726,13 @@ class LedgerValuation(PageOffsetAndLength):
 class AdsInvoices(FinanceShare):
     """按开票日期查询广告发票；搜索字段与搜索值应成对使用，单边条件可能不产生筛选。"""
 
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="与length共同定位整页，不保证精确逐行偏移；建议固定length并按其倍数递增offset，None时省略并使用服务端默认0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求条数；None时省略并使用服务端默认20，0不代表默认值。",
         examples=[20],
         # - - - - - - - - - -
@@ -819,7 +819,7 @@ class AdsInvoices(FinanceShare):
 class AdsInvoiceDetail(Parameter):
     """查询亚马逊广告发票明细参数"""
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="发票所属的领星店铺ID (Seller.sid)，与 invoice_id 使用 AdsInvoices 返回的同一条发票记录",
         examples=[10001],
     )
@@ -837,7 +837,7 @@ class AdsCampaignInvoices(PageOffsetAndLength):
     对同一组发票和筛选条件统一分页，并通过invoice_id区分所属发票。
     """
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID (Seller.sid)，批量查询受该店铺限定，查询不同店铺发票应按店铺分别请求。",
         examples=[10002],
     )
@@ -864,13 +864,13 @@ class AdsCampaignInvoices(PageOffsetAndLength):
         # - - - - - - - - - -
         default=None,
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，服务端默认 0；与 length 共同定位整页，建议固定 length 并按其倍数递增 offset",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="分页长度，服务端默认 20；传 0 会返回空页",
         examples=[200],
         # - - - - - - - - - -

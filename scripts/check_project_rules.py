@@ -402,7 +402,7 @@ def scan_project(
     """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于可选源码对照，常规注解规范由 Ruff 检查。"""
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
-        DEFAULT_FIELDS, docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
+        docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
     )
 
     if example_gaps_only:
@@ -512,10 +512,7 @@ def scan_project(
     for path, names in sorted(by_file.items()):
         issues.extend(
             f"{path.relative_to(root)}:{issue}"
-            for issue in model_source_issues(
-                path.read_text(), names, source_path=path.relative_to(root).as_posix(),
-                default_fields=DEFAULT_FIELDS,
-            )
+            for issue in model_source_issues(path.read_text(), names)
         )
     endpoints = set()
     for method in methods:

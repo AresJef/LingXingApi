@@ -142,6 +142,10 @@ def test_model_missing_null_and_normalization_semantics() -> None:
             with pytest.raises(ValidationError) as explicit_null:
                 schema.SellerInventoryItem.model_validate(null)
             assert any(e["loc"] == (key,) for e in explicit_null.value.errors(include_input=False))
+    for invalid in (False, 0, "", [1]):
+        with pytest.raises(ValidationError) as error:
+            schema.SellerInventoryItem.model_validate({**sample, "third_inventory": invalid})
+        assert error.value.errors()[0]["loc"] == ("third_inventory",)
     for empty in ({}, []):
         assert schema.SellerInventoryItem.model_validate({**sample, "third_inventory": empty}).third_party_inventory.inventory_comparisons == []
     nested = deepcopy(sample["third_inventory"])

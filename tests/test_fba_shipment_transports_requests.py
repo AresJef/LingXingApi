@@ -27,7 +27,7 @@ VALUES = {"sid": 10001, "inbound_plan_id": "wf-synthetic", "shipment_id": "sh-sy
 BODY = {"sid": 10001, "inboundPlanId": "wf-synthetic", "shipmentId": "sh-synthetic"}
 
 
-@pytest.mark.parametrize("sid", [0, "0", False, True, 2.0])
+@pytest.mark.parametrize("sid", [0, "0", 2.0])
 def test_public_method_preserves_zero_and_existing_legal_parameter_conversions(sid: bool | float | int | str) -> None:
     values = {"sid": sid, "inbound_plan_id": " wf-synthetic ", "shipment_id": b" sh-synthetic "}
     before = deepcopy(values)
@@ -42,7 +42,7 @@ def test_public_method_preserves_zero_and_existing_legal_parameter_conversions(s
 
 
 @pytest.mark.parametrize("key,value", [
-    ("sid", None), ("sid", -1), ("sid", 1.5), ("sid", "synthetic"),
+    ("sid", True), ("sid", False), ("sid", None), ("sid", -1), ("sid", 1.5), ("sid", "synthetic"),
     *((name, value) for name in ("inbound_plan_id", "shipment_id")
       for value in (None, "", " ", 0, False, ["synthetic"], {"synthetic": "value"})),
 ])

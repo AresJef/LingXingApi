@@ -45,7 +45,7 @@ def test_nonempty_example_cannot_be_omitted_as_an_optional_default() -> None:
     class Example(BaseModel):
         note: str | None = Field(default=None, examples=["visible"])
 
-    assert validate_output_structure({"note": None}, Example) == {}
+    assert validate_output_structure({"note": None}, Example) == {"note": None}
     with pytest.raises(AssertionError, match="note: 已有非空静态示例"):
         validate_public_example({"note": None}, Example)
 

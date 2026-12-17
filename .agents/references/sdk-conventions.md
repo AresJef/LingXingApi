@@ -63,7 +63,7 @@
 | --- | --- |
 | 字段文档 | 留。公开实例字段用 `Field`，私有字段和 `ClassVar` 除外。 |
 | 冗余元数据 | 废。禁止另加 `sdk_doc`、`unit`、`source_declaration`、`ordinal`。 |
-| 参数顺序 | 留。先 `description` 再 `examples`，其后才是配置。仅已批无示例字段按登记类型、说明和默认值核对。 |
+| 参数顺序 | 留。先 `description` 再 `examples`，其后才是配置。每个字段均须提供示例。 |
 | 说明 | 留。使用非空、单行连续的静态字符串，禁止实际换行和字面换行标记。 |
 | 例值 | 留。`examples` 用静态列表，恰含一个可序列化为标准 JSON 的典型值。 |
 | 缩略 | 留。示例中每层非空列表只保留一个完整代表元素，对象列表展开换行。 |
@@ -127,7 +127,7 @@
 
 | 边界 | 适用决定及证据 |
 | --- | --- |
-| Ads 响应字段与游标 | ResponseV1Token 的非空分页游标原样保留。不扩展其他接口的正式采样覆盖。仅 SdCampaign.bidding 明确不设 Field.examples，保留批准的说明和空字符串默认；补齐示例并移除 DEFAULT_FIELDS 时一并退役该示例豁免，其他字段仍按原规则。 |
+| Ads 响应字段与游标 | ResponseV1Token 的非空分页游标原样保留。不扩展其他接口的正式采样覆盖。 |
 | 存量命名 | 如 Shipment.remark、ShipmentReceiptRecords 的 received_time_local，保留附录 A 的既有契约，重构时逐接口审批迁移。 |
 
 ## 附录 C 暂留技术债与官方形态缺口

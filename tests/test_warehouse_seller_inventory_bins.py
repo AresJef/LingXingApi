@@ -175,6 +175,10 @@ def test_bins_missing_and_explicit_null() -> None:
             with pytest.raises(ValidationError) as null:
                 schema.SellerInventoryBinItem.model_validate({**sample, key: None})
             assert any(e["loc"] == (key,) for e in null.value.errors(include_input=False))
+    for invalid in (False, 0, "", [1]):
+        with pytest.raises(ValidationError) as error:
+            schema.SellerInventoryBinItem.model_validate({**sample, "third_inventory": invalid})
+        assert error.value.errors()[0]["loc"] == ("third_inventory",)
     for value in (None, [], {}):
         model = schema.SellerInventoryBinItem.model_validate({**sample, "third_inventory": value})
         assert model.third_party_inventory.model_dump() == {

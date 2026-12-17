@@ -63,15 +63,11 @@ def test_completed_own_fields_have_serializable_single_element_examples(model: t
             continue
         field = model.model_fields[name]
         assert field.description
-        if model is ads_schema.SdCampaign and name == "bidding":
-            assert field.examples is None  # 项目规范明确要求此字段不设示例。
-            continue
         assert isinstance(field.examples, list) and len(field.examples) == 1
         json.dumps(field.examples)
         check(field.examples[0])  # 表达式仍为不透明字符串，不解析或截断内部条件。
     if model not in PARAMETERS and model.model_fields.keys() <= model.__annotations__.keys():
-        defaults = {"bidding": ""} if model is ads_schema.SdCampaign else None
-        validate_field_examples(model, defaults=defaults, allow_empty=sb_creative_empty_default)
+        validate_field_examples(model, allow_empty=sb_creative_empty_default)
 
 
 @pytest.mark.parametrize("model", PARAMETERS, ids=lambda model: model.__name__)

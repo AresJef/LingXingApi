@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from rstimes import parse_str as _parse_str
 from pydantic import BaseModel, Field, field_validator, model_validator
-from lingxingapi import utils
 from lingxingapi.base.schema import ResponseV1, ResponseV1TraceId, FlattenDataRecords
-from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank
+from lingxingapi.fields import (
+    CommaSeparatedList, FloatOrNone2Zero, IntOrNone2Zero, ResponseDateStr, StrOrNone2Blank,
+    parse_response_date,
+)
 
 
 # 用户自定义费用管理 --------------------------------------------------------------------------------------------------------------
@@ -1279,7 +1280,7 @@ class Settlement(BaseModel):
         """对账键采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。转换后日期键不得重复。"""
         result: dict[str, SettlementReconciliation] = {}
         for key, value in v.items():
-            date = utils._format_date(_parse_str(key, default=utils.DEFAULT_DATE))
+            date = parse_response_date(key)
             if date in result:
                 raise ValueError("对账月份键格式化后重复，无法保留全部月份项")
             result[date] = value
@@ -1782,7 +1783,7 @@ class Receivable(BaseModel):
     )
 
     # 账期及对账 -------------------------------------------------------
-    settlement_date: str = Field(
+    settlement_date: ResponseDateStr = Field(
         description="应收报告所属结算月，按站点时间统计；年月输入补1日，输出 YYYY-MM-DD [原字段 'settlementDate']",
         examples=["2026-10-01"],
         # - - - - - - - - - -
@@ -1893,12 +1894,6 @@ class Receivable(BaseModel):
         # - - - - - - - - - -
         validation_alias="remark",
     )
-
-    @field_validator("settlement_date", mode="after")
-    @classmethod
-    def _validate_settlement_date(cls, v: str) -> str:
-        """结算日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class Receivables(ResponseV1):
@@ -2237,18 +2232,12 @@ class LedgerSummaryItem(BaseModel):
     )
 
     # 汇总日期 ------------------------------------------------
-    summary_date: str = Field(
+    summary_date: ResponseDateStr = Field(
         description="汇总所属月份或日期，统一输出 YYYY-MM-DD；月维度补当月1日，日维度保留实际日期，不代表汇总结束日或时区。 [原字段 'date']",
         examples=["2026-10-01"],
         # - - - - - - - - - -
         validation_alias="date",
     )
-
-    @field_validator("summary_date", mode="after")
-    @classmethod
-    def _validate_summary_date(cls, v: str) -> str:
-        """汇总日期采用 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class LedgerSummary(ResponseV1TraceId, FlattenDataRecords):
@@ -4463,7 +4452,7 @@ class IncomeStatement(BaseModel):
     )
 
     # 报告时间 ---------------------------------------------------------------
-    report_date_loc: str = Field(
+    report_date_loc: ResponseDateStr = Field(
         description=(
             "领星返回的本地报表归属日期。合法完整日期保留原日期；原值仅有年月时，以该月第一天表示。不代表实际结算日，也不保证落在查询日期范围内 [原字段 'postedDateLocale']"
         ),
@@ -4497,13 +4486,6 @@ class IncomeStatement(BaseModel):
         if v is None:
             return []
         return [CustomOtherFee.model_validate(i) for i in v]
-
-
-    @field_validator("report_date_loc", mode="after")
-    @classmethod
-    def _validate_report_date_loc(cls, value: str) -> str:
-        """报告日期使用完整日期。"""
-        return utils._format_date(_parse_str(value, default=utils.DEFAULT_DATE))
 
 
 # . Income Statement Sellers
@@ -4759,7 +4741,7 @@ class IncomeStatementAsin(IncomeStatement):
         description="领星随该记录返回的单个店铺 ID；记录涉及多个店铺时，完整的店铺 ID 列表见 sids。",
         examples=[10001],
     )
-    sids: list[int] = Field(
+    sids: CommaSeparatedList[int] = Field(
         description="该记录涉及的领星店铺 ID 列表。",
         examples=[[10001]],
     )
@@ -4791,7 +4773,7 @@ class IncomeStatementAsin(IncomeStatement):
         # - - - - - - - - - -
         validation_alias="parentAsin",
     )
-    asins: list[str] = Field(
+    asins: CommaSeparatedList[str] = Field(
         description="领星返回的关联 ASIN 列表。",
         examples=[['A0AAA0AAAA']],
     )
@@ -4843,13 +4825,13 @@ class IncomeStatementAsin(IncomeStatement):
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
     )
-    operator_names: list[str] = Field(
+    operator_names: CommaSeparatedList[str] = Field(
         description="该商品的负责人姓名列表 [原字段 'principalRealname']",
         examples=[['白小白']],
         # - - - - - - - - - -
         validation_alias="principalRealname",
     )
-    tag_ids: list[int] = Field(
+    tag_ids: CommaSeparatedList[int] = Field(
         description="亚马逊 Listing 的标签 ID 列表 [原字段 'listingTagIds']",
         examples=[[10001]],
         # - - - - - - - - - -
@@ -4857,13 +4839,6 @@ class IncomeStatementAsin(IncomeStatement):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", "asins", "operator_names", "tag_ids", mode="before")
-    @classmethod
-    def _validate_comma_separated_fields(cls, v: str | None) -> list[str]:
-        if v is None or v == "":
-            return []
-        return v.split(",")
-
     @field_validator("seller_names", "countries", mode="before")
     @classmethod
     def _validate_to_list(cls, v: object) -> object:
@@ -5225,26 +5200,18 @@ class IncomeStatementMsku(IncomeStatement):
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
     )
-    operator_names: list[str] = Field(
+    operator_names: CommaSeparatedList[str] = Field(
         description="该商品的负责人姓名列表 [原字段 'principalRealname']",
         examples=[["白小白"]],
         # - - - - - - - - - -
         validation_alias="principalRealname",
     )
-    tag_ids: list[int] = Field(
+    tag_ids: CommaSeparatedList[int] = Field(
         description="亚马逊 Listing 的标签 ID 列表 [原字段 'listingTagIds']",
         examples=[[10001]],
         # - - - - - - - - - -
         validation_alias="listingTagIds",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("operator_names", "tag_ids", mode="before")
-    @classmethod
-    def _validate_comma_separated_fields(cls, v: str | None) -> list[str]:
-        if v is None or v == "":
-            return []
-        return v.split(",")
 
 
 class IncomeStatementMskus(ResponseV1, FlattenDataRecords):
@@ -5479,7 +5446,7 @@ class IncomeStatementLsku(IncomeStatement):
         description="记录 ID，不作为业务唯一键。",
         examples=['4054747431055313138302553600314408135829958994094830721719763773938826255100'],
     )
-    sids: list[int] = Field(
+    sids: CommaSeparatedList[int] = Field(
         description="关联的领星店铺 ID 列表；显式 null 或空字符串转为空列表。",
         examples=[[10001]],
     )
@@ -5501,7 +5468,7 @@ class IncomeStatementLsku(IncomeStatement):
         # - - - - - - - - - -
         validation_alias="countryCode",
     )
-    asins: list[str] = Field(
+    asins: CommaSeparatedList[str] = Field(
         description="关联的 ASIN 列表；显式 null 或空字符串转为空列表。",
         examples=[['A0AAA0AAAA']],
         # - - - - - - - - - -
@@ -5561,13 +5528,13 @@ class IncomeStatementLsku(IncomeStatement):
         # - - - - - - - - - -
         validation_alias="productDeveloperRealname",
     )
-    operator_names: list[str] = Field(
+    operator_names: CommaSeparatedList[str] = Field(
         description="商品负责人姓名列表；显式 null 或空字符串转为空列表 [原字段 'principalRealname']",
         examples=[['黑小黑']],
         # - - - - - - - - - -
         validation_alias="principalRealname",
     )
-    tag_ids: list[int] = Field(
+    tag_ids: CommaSeparatedList[int] = Field(
         description="商品标签 ID 列表；显式 null 或空字符串转为空列表 [原字段 'listingTagIds']",
         examples=[[10001]],
         # - - - - - - - - - -
@@ -5575,13 +5542,6 @@ class IncomeStatementLsku(IncomeStatement):
     )
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("sids", "asins", "operator_names", "tag_ids", mode="before")
-    @classmethod
-    def _validate_comma_separated_fields(cls, v: str | None) -> list[str]:
-        if v is None or v == "":
-            return []
-        return v.split(",")
-
     @field_validator("seller_names", "countries", "country_codes", mode="before")
     @classmethod
     def _validate_to_list(cls, v: object) -> object:

@@ -107,7 +107,7 @@ def test_negative_branch_exemption_keeps_missing_invalid_and_independent_semanti
 
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
-@pytest.mark.parametrize("campaign,expected",[(None,None),(0,0),(123,123),("123",123),(123.0,123),(True,1)])
+@pytest.mark.parametrize("campaign,expected",[(None,None),(0,0),(123,123),("123",123),(123.0,123)])
 def test_negative_campaign_id_correct_name_preserves_parameter_rules(
     method: str,
     campaign: bool | float | int | str | None,
@@ -131,7 +131,7 @@ def test_negative_campaign_old_spelling_is_rejected_without_request(method: str)
 
 
 @pytest.mark.parametrize("method",["SpNegativeKeywords","SpNegativeTargets"])
-@pytest.mark.parametrize("campaign",[-1,1.5,"bad",[],{}])
+@pytest.mark.parametrize("campaign",[True,False,-1,1.5,"bad",[],{}])
 def test_negative_campaign_invalid_values_fail_before_request(
     method: str,
     campaign: dict[str, object] | float | int | list[object] | str,

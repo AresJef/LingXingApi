@@ -203,7 +203,7 @@ class SpCampaign(BaseModel):
         description="结束时间 [原字段 'end_date']",
         examples=[""],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="end_date",
     )
     state: StrOrNone2Blank = Field(
@@ -863,7 +863,7 @@ class SbCampaign(BaseModel):
         description="结束时间 [原字段 'end_date']",
         examples=[""],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="end_date",
     )
     state: StrOrNone2Blank = Field(
@@ -1004,14 +1004,14 @@ class SbCreativeSubpage(BaseModel):
         description="子页面ASIN",
         examples=["A0000AAADB"],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="asin",
     )
     page_title: StrOrNone2Blank = Field(
         description="子页面标题 [原字段 'pageTitle']",
         examples=["aaa RT"],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="pageTitle",
     )
     page_url: str = Field(
@@ -1045,17 +1045,17 @@ class SbCreativeConfig(BaseModel):
         # - - - - - - - - - -
         validation_alias="creativeVersion",
     )
-    asins: list[str] | None = Field(
+    asins: ListOrNone2Empty[str] = Field(
         description="广告创意 ASIN 列表",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
     )
-    asin_excluded: list[str] | None = Field(
+    asin_excluded: ListOrNone2Empty[str] = Field(
         description="广告创意排除 ASIN 列表 [原字段 'asinExclusions']",
         examples=[["A0A0A0AAJN"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="asinExclusions",
     )
     consent_to_translate: bool = Field(
@@ -1069,7 +1069,7 @@ class SbCreativeConfig(BaseModel):
         description="品牌名称 [原字段 'brandName']",
         examples=["AaaaAaaal"],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="brandName",
     )
     brand_logo_asset_id: StrOrNone2Blank = Field(
@@ -1078,7 +1078,7 @@ class SbCreativeConfig(BaseModel):
             "amzn1.assetlibrary.asset1.0000000a00a0000000000a000a0a0167:version_v1"
         ],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="brandLogoAssetID",
     )
     brand_logo_url: StrOrNone2Blank = Field(
@@ -1087,33 +1087,33 @@ class SbCreativeConfig(BaseModel):
             "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/aa-aa-aa0000aa-a000/aa0a0a00-0a00-0aaa-0aa0-a0000000a0a0.afx"
         ],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="brandLogoUrl",
     )
     headline: StrOrNone2Blank = Field(
         description="头条",
         examples=["AaaaAaaaa 示示示示示示示示示示示示、示示示示示示示示店丙"],
         # - - - - - - - - - -
-        default=None,
+        default="",
     )
-    headlines: list[str] | None = Field(
+    headlines: ListOrNone2Empty[str] = Field(
         description="头条列表",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
     )
     headline_original: StrOrNone2Blank = Field(
         description="原始头条 [原字段 'originalHeadline']",
         examples=["示示00示示示示示示示示示色账！"],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="originalHeadline",
     )
-    headlines_original: list[str] | None = Field(
+    headlines_original: ListOrNone2Empty[str] = Field(
         description="原始头条列表 [原字段 'originalHeadlines']",
         examples=[["000AA Aaa Aaaaaaaaaa 000/000+ Aaaaa (Aaaaa/Aaaabf)"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="originalHeadlines",
     )
     custom_image_asset_id: StrOrNone2Blank = Field(
@@ -1122,7 +1122,7 @@ class SbCreativeConfig(BaseModel):
             "amzn1.assetlibrary.asset1.0aa0a0000000a00aaa00aa0a000a012g:version_v1"
         ],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="customImageAssetId",
     )
     custom_image_url: StrOrNone2Blank = Field(
@@ -1131,10 +1131,10 @@ class SbCreativeConfig(BaseModel):
             "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/aa-aa-aa0000aa-a000/aa0a000a-000a-0aaa-00aa-0a00aaa00a0a.aga"
         ],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="customImageUrl",
     )
-    custom_images: list[SbCreativeCustomImage] | None = Field(
+    custom_images: ListOrNone2Empty[SbCreativeCustomImage] = Field(
         description="图片素材列表 [原字段 'customImages']",
         examples=[
             [
@@ -1145,38 +1145,38 @@ class SbCreativeConfig(BaseModel):
             ]
         ],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="customImages",
     )
-    optimize_properties: list[str] | None = Field(
+    optimize_properties: ListOrNone2Empty[str] = Field(
         description="优化属性列表 [原字段 'creativePropertiesToOptimize']",
         examples=[["HEADLINE"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="creativePropertiesToOptimize",
     )
-    video_asset_ids: list[str] | None = Field(
+    video_asset_ids: ListOrNone2Empty[str] = Field(
         description="视频素材ID列表 [原字段 'videoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="videoAssetIds",
     )
-    video_original_asset_ids: list[str] | None = Field(
+    video_original_asset_ids: ListOrNone2Empty[str] = Field(
         description="原始素材ID列表 [原字段 'originalVideoAssetIds']",
         examples=[["aaaa0.aaaa.aaaaa0.0aaa00a0-000a-00aa-a0a0-0a00a0000053"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="originalVideoAssetIds",
     )
     collection_type: StrOrNone2Blank = Field(
         description="商品集类型 [原字段 'collectionType']",
         examples=["THEMED"],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="collectionType",
     )
-    subpages: list[SbCreativeSubpage] | None = Field(
+    subpages: ListOrNone2Empty[SbCreativeSubpage] = Field(
         description="子页面列表",
         examples=[
             [
@@ -1188,13 +1188,13 @@ class SbCreativeConfig(BaseModel):
             ]
         ],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
     )
     title: StrOrNone2Blank = Field(
         description="广告标题",
         examples=["000AA AA & AAA - 0000+ Aaaaao"],
         # - - - - - - - - - -
-        default=None,
+        default="",
     )
 
 
@@ -1213,7 +1213,7 @@ class SbCreativeLandingPage(BaseModel):
             "https://aaa.aaaaaa.aa.aa/aaaaaa/aaaa/A00A0000-A000-00A0-A000-00AAA00A0BM3"
         ],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="url",
     )
 
@@ -1263,13 +1263,13 @@ class SbCreative(BaseModel):
                 "brand_logo_asset_id": "amzn1.assetlibrary.asset1.0000000a00a0000000000a000a0a0167:version_v1",
                 "brand_logo_url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/aa-aa-aa0000aa-a000/aa0a0a00-0a00-0aaa-0aa0-a0000000a0a0.afx",
                 "headline": "AaaaAaaaa 示示示示示示示示示示示示、示示示示示示示示店丙",
-                "headlines": None,
-                "headline_original": None,
-                "headlines_original": None,
+                "headlines": [],
+                "headline_original": "",
+                "headlines_original": [],
                 "custom_image_asset_id": "amzn1.assetlibrary.asset1.0aa0a0000000a00aaa00aa0a000a012g:version_v1",
                 "custom_image_url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/aa-aa-aa0000aa-a000/aa0a000a-000a-0aaa-00aa-0a00aaa00a0a.aga",
-                "custom_images": None,
-                "optimize_properties": None,
+                "custom_images": [],
+                "optimize_properties": [],
                 "video_asset_ids": [
                     "amzn1.assetlibrary.asset1.0000a0000aaa0a00aaa0aaa000aa023s:version_v1"
                 ],
@@ -1290,7 +1290,7 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         validation_alias="creative",
     )
-    video_creatives: ListOrNone2Empty = Field(
+    video_creatives: ListOrNone2Empty[dict[str, object]] = Field(
         description="视频创意列表",
         examples=[
             [
@@ -1319,11 +1319,11 @@ class SbCreative(BaseModel):
         # - - - - - - - - - -
         default=None,
     )
-    asins: list[str] | None = Field(
+    asins: ListOrNone2Empty[str] = Field(
         description="广告创意 ASIN 列表 [原字段 'asin']",
         examples=[["A00AAAA0F5"]],
         # - - - - - - - - - -
-        default=None,
+        default_factory=list,
         validation_alias="asin",
     )
     state: StrOrNone2Blank = Field(
@@ -1371,17 +1371,17 @@ class SbCreatives(ResponseV1Token):
                         "asins": ["A0AAA0AA6O"],
                         "asin_excluded": ["A0A0A0AAJN"],
                         "consent_to_translate": False,
-                        "brand_name": None,
-                        "brand_logo_asset_id": None,
-                        "brand_logo_url": None,
-                        "headline": None,
-                        "headlines": None,
-                        "headline_original": None,
-                        "headlines_original": None,
-                        "custom_image_asset_id": None,
-                        "custom_image_url": None,
-                        "custom_images": None,
-                        "optimize_properties": None,
+                        "brand_name": "",
+                        "brand_logo_asset_id": "",
+                        "brand_logo_url": "",
+                        "headline": "",
+                        "headlines": [],
+                        "headline_original": "",
+                        "headlines_original": [],
+                        "custom_image_asset_id": "",
+                        "custom_image_url": "",
+                        "custom_images": [],
+                        "optimize_properties": [],
                         "video_asset_ids": [
                             "amzn1.assetlibrary.asset1.0000a0000aaa0a00aaa0aaa000aa023s:version_v1"
                         ],
@@ -1784,6 +1784,7 @@ class SdCampaign(BaseModel):
     )
     bidding: StrOrNone2Blank = Field(
         description="SD 广告活动的竞价配置（JSON 字符串）",
+        examples=[""],
         # - - - - - - - - - -
         default="",
     )
@@ -1811,7 +1812,7 @@ class SdCampaign(BaseModel):
         description="结束时间 [原字段 'end_date']",
         examples=[""],
         # - - - - - - - - - -
-        default=None,
+        default="",
         validation_alias="end_date",
     )
     state: StrOrNone2Blank = Field(

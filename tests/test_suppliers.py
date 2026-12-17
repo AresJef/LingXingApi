@@ -14,6 +14,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 from lingxingapi import errors
 from lingxingapi.purchase.api import PurchaseAPI
 from lingxingapi.purchase.schema import Supplier, SupplierPaymentAccount, Suppliers
@@ -27,7 +28,7 @@ _REJECT: object = object()
 _CASES: tuple[tuple[object, object], ...] = (
     (_MISSING, _MISSING), (None, _MISSING), (0, 0), (1, 1), (2, 2),
     (4, 4), (5, 5), (1000, 1000), (5000, 5000), (5001, 5001),
-    (" 002 ", 2), (2.0, 2), (True, 1), (False, 0), ("000", 0),
+    (" 002 ", 2), (2.0, 2), (True, _REJECT), (False, _REJECT), ("000", 0),
     (-1, _REJECT), (0.5, _REJECT), ("invalid", _REJECT), ([], _REJECT), ({}, _REJECT),
 )
 
@@ -298,3 +299,17 @@ def test_suppliers_supplement_public_samples_replay_and_preserve_relationships()
     assert found["associate-two-staff-read"][90002].purchase_staff_ids == [92001, 92002]
     assert not found["supplement-final"][90001].payment_accounts
     assert not found["supplement-final"][90002].purchase_staff_ids
+
+
+@pytest.mark.parametrize("value,expected", [(None, []), ("", []), ("１, ２,-3", [1, 2, -3])])
+def test_purchase_staff_csv_strict(value: object, expected: list[int]) -> None:
+    row = {**_raw("first-one")["data"][0], "prepay_percent": 0.0, "purchaser": value}
+    assert Supplier.model_validate(row, strict=True).purchase_staff_ids == expected
+
+
+@pytest.mark.parametrize("value", [False, 0, [], {}, "1.0,2", "1,,2"])
+def test_purchase_staff_csv_invalid(value: object) -> None:
+    row = {**_raw("first-one")["data"][0], "purchaser": value}
+    with pytest.raises(ValidationError) as error:
+        Supplier.model_validate(row)
+    assert error.value.errors()[0]["loc"] == ("purchaser",)

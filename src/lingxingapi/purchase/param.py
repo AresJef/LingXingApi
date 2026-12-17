@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import ValidationInfo, Field, field_validator
 from lingxingapi import fields, utils
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonBoolInt, NonEmptyStr, NonNegativeInt
 
 
 # 采购 --------------------------------------------------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ class EditSupplier(Parameter):
         description="供应商名称",
         examples=["SDK Test Supplier"],
     )
-    supplier_id: NonNegativeInt | None = Field(
+    supplier_id: NonBoolNonNegativeInt | None = Field(
         description="编辑时传领星供应商 ID；新建时省略 [原参数 'sys_supplier_id']",
         examples=[90001],
         # - - - - - - - - - -
@@ -367,14 +367,14 @@ class CreatePurchasePlanItem(Parameter):
         alias="sku",
     )
 
-    purchase_qty: int = Field(
+    purchase_qty: NonBoolInt = Field(
         description="计划采购数量 [原参数 'quantity_plan']",
         examples=[2],
         # - - - - - - - - - -
         alias="quantity_plan",
     )
 
-    sid: str | int | None = Field(
+    sid: str | NonBoolInt | None = Field(
         description="领星店铺 ID",
         examples=["1"],
         # - - - - - - - - - -
@@ -388,14 +388,14 @@ class CreatePurchasePlanItem(Parameter):
         default=None,
     )
 
-    supplier_id: int | None = Field(
+    supplier_id: NonBoolInt | None = Field(
         description="领星供应商 ID",
         examples=[9001],
         # - - - - - - - - - -
         default=None,
     )
 
-    warehouse_id: int | None = Field(
+    warehouse_id: NonBoolInt | None = Field(
         description="入库仓库 ID [原参数 'wid']",
         examples=[1],
         # - - - - - - - - - -
@@ -403,7 +403,7 @@ class CreatePurchasePlanItem(Parameter):
         alias="wid",
     )
 
-    purchasing_entity_id: int | None = Field(
+    purchasing_entity_id: NonBoolInt | None = Field(
         description="采购方主体（公司主体）ID [原参数 'purchaser_id']",
         examples=[9001],
         # - - - - - - - - - -
@@ -419,7 +419,7 @@ class CreatePurchasePlanItem(Parameter):
         alias="expect_arrive_time",
     )
 
-    purchase_staff_id: int | None = Field(
+    purchase_staff_id: NonBoolInt | None = Field(
         description="采购员 ID [原参数 'cg_uid']",
         examples=[1],
         # - - - - - - - - - -

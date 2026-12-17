@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import Field, field_validator, model_validator
 from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, NonNegativeInt
 
 
 # 共享参数 ---------------------------------------------------------------------------------------------------------------------
@@ -11,7 +11,7 @@ from lingxingapi.fields import NonEmptyStr, NonNegativeInt
 class StaID(Parameter):
     """查询STA计划ID参数"""
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID, 计划存在性和店铺归属行为以各接口服务端返回为准",
         examples=[10001],
     )
@@ -76,13 +76,13 @@ class StaPlans(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    page: NonNegativeInt = Field(
+    page: NonBoolNonNegativeInt = Field(
         description="分页页码",
         examples=[1],
         # - - - - - - - - - -
         default=1,
     )
-    length: NonNegativeInt = Field(
+    length: NonBoolNonNegativeInt = Field(
         description="分页大小，服务端上限200",
         examples=[200],
         # - - - - - - - - - -
@@ -333,7 +333,7 @@ class ShipmentReceiptRecords(PageOffsetAndLength):
     """
 
     # 领星店铺ID
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID",
         examples=[10058],
     )
@@ -367,7 +367,7 @@ class ShipmentDeliveryAddress(Parameter):
     """查询FBA货件收货地址参数"""
 
     # 货件唯一记录ID（Shipment.id）
-    id: NonNegativeInt = Field(
+    id: NonBoolNonNegativeInt = Field(
         description="货件唯一记录ID，来源为货件列表的id（Shipment.id）。",
         examples=[200001],
     )

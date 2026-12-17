@@ -35,7 +35,7 @@ def test_shared_identifier_name_and_alias_keep_existing_normalization(values: di
     assert list(result) == ["inboundPlanId", "sid"] and values == before
 
 
-@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0, False, True])
+@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0])
 @pytest.mark.parametrize("plan", [PLAN, "synthetic-only-nonempty-id", "  x  "])
 def test_existing_valid_conversions_and_shop_zero_reach_one_exact_signed_post(
     monkeypatch: pytest.MonkeyPatch,
@@ -77,7 +77,7 @@ def test_real_nested_schema_returns_separate_box_totals_product_quantities_and_c
 
 
 @pytest.mark.parametrize("changes", [
-    {"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []}, {"sid": "synthetic-only-shop"},
+    {"sid": False}, {"sid": True}, {"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []}, {"sid": "synthetic-only-shop"},
     {"inbound_plan_id": None}, {"inbound_plan_id": ""}, {"inbound_plan_id": "  "},
     {"inbound_plan_id": 123}, {"inbound_plan_id": []},
 ])

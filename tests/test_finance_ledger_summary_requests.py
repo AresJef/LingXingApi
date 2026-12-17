@@ -176,7 +176,7 @@ def test_unknown_nonempty_disposition_is_sent_without_new_enum_validation(value:
     (1, 20, (1, 20)), (19, 20, (19, 20)), (21, 20, (21, 20)),
     (20, 1000, (20, 1000)), (1000, 1000, (1000, 1000)),
     (1001, 1001, (1001, 1001)), ("1", "1001", (1, 1001)),
-    (False, 20.0, (0, 20)),
+    (0, 20.0, (0, 20)),
 ])
 def test_pagination_keeps_existing_integer_conversion_without_alignment_or_upper_limit(
     offset: bool | int | str,
@@ -191,7 +191,7 @@ INVALID = (
     + [{"seller_ids": None}]
     + [{key: value} for key in ("start_date", "end_date") for value in (None, "not-a-date", "2026-00-12", [], {})]
     + [{key: value} for key in ("query_dimension", "offset", "length") for value in (-1, 1.5, "bad", [], {})]
-    + [{"query_dimension": None}]
+    + [{"query_dimension": None}, {"offset": False}, {"length": True}]
     + [{"disposition": value} for value in ("", " ", 1, [], {})]
 )
 
@@ -254,7 +254,7 @@ def test_inherited_nonpublic_filters_cannot_be_sent_through_public_summary_metho
     assert "eventTypes" not in actual[0][1]["body"] and "referenceId" not in actual[0][1]["body"]
 
 
-@pytest.mark.parametrize("value,expected", [(123, 123), ("00123", 123), (True, 1), (0, 0), (None, None)])
+@pytest.mark.parametrize("value,expected", [(123, 123), ("00123", 123), (0, 0), (None, None)])
 def test_direct_summary_parameter_keeps_preexisting_hidden_reference_type(
     value: bool | int | str | None,
     expected: int | None,
@@ -267,7 +267,7 @@ def test_direct_summary_parameter_keeps_preexisting_hidden_reference_type(
         assert body["referenceId"] == expected
 
 
-@pytest.mark.parametrize("value", ["FBA000ABC123", "", -1])
+@pytest.mark.parametrize("value", ["FBA000ABC123", "", -1, False, True])
 def test_hidden_reference_does_not_inherit_detail_string_compatibility(value: int | str) -> None:
     with pytest.raises(ValidationError):
         param.LedgerSummary.model_validate(BASE | {"reference_id": value})

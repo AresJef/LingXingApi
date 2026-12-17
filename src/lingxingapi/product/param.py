@@ -15,6 +15,11 @@ from pydantic import (
 from lingxingapi import fields, utils
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 from lingxingapi.fields import (
+    NonBoolNonNegativeInt,
+    NonBool,
+    NonBoolInt,
+    FiniteNumber,
+    FiniteNumberOrStr,
     NonEmptyStr,
     CurrencyCode,
     NonNegativeInt,
@@ -175,7 +180,7 @@ class EditProductComboItem(Parameter):
         # - - - - - - - - - -
         alias="sku",
     )
-    product_qty: NonNegativeInt = Field(
+    product_qty: NonBoolNonNegativeInt = Field(
         description="子产品数量 [原参数 'quantity']",
         examples=[1],
         # - - - - - - - - - -
@@ -186,11 +191,9 @@ class EditProductComboItem(Parameter):
 class EditProductQuotePriceTier(Parameter):
     """编辑产品报价的数量阶梯参数。"""
 
-    moq: int = Field(
+    moq: Annotated[int, Field(gt=0), NonBool] = Field(
         description="阶梯报价的最小订购量，至少为 1",
         examples=[1],
-        # - - - - - - - - - -
-        gt=0,
     )
     price_with_tax: NonNegativeFloat = Field(
         description="该阶梯的含税单价",
@@ -239,7 +242,7 @@ class EditProductQuotePricing(Parameter):
 class EditProductSupplierQuote(Parameter):
     """编辑产品时的供应商报价参数。"""
 
-    supplier_id: NonNegativeInt = Field(
+    supplier_id: NonBoolNonNegativeInt = Field(
         description="领星 ERP 供应商 ID [原参数 'erp_supplier_id']",
         examples=[8701],
         # - - - - - - - - - -
@@ -427,7 +430,7 @@ class EditCustomsClearance(Parameter):
 class EditLocalProductSupplierQuote(EditProductSupplierQuote):
     """普通产品编辑所用的供应商报价。"""
 
-    supplier_id: NonNegativeInt | None = Field(
+    supplier_id: NonBoolNonNegativeInt | None = Field(
         description="领星 ERP 供应商 ID；领星文档要求与外部供应商 ID 至少提供一项 [原参数 'erp_supplier_id']",
         examples=[8701],
         # - - - - - - - - - -
@@ -435,14 +438,14 @@ class EditLocalProductSupplierQuote(EditProductSupplierQuote):
         alias="erp_supplier_id",
     )
 
-    external_supplier_id: NonNegativeInt | None = Field(
+    external_supplier_id: NonBoolNonNegativeInt | None = Field(
         description="已建立映射的客户系统供应商 ID；与领星 ERP 供应商 ID 属于不同编号体系 [原参数 'supplier_id']",
         examples=[9701],
         # - - - - - - - - - -
         default=None,
         serialization_alias="supplier_id",
     )
-    quote_lead_time: NonNegativeInt | None = Field(
+    quote_lead_time: NonBoolNonNegativeInt | None = Field(
         description="该供应商报价的交期 [原参数 'quote_cg_delivery']",
         examples=[9],
         # - - - - - - - - - -
@@ -489,7 +492,7 @@ class EditProductCustomsDeclaration(EditCustomsDeclaration):
         default=None,
         alias="customs_declaration_first_unit",
     )
-    first_legal_unit_rate: int | float | None = Field(
+    first_legal_unit_rate: FiniteNumber | None = Field(
         description="第一法定单位转换率；编辑省略保留，不能用 0 清空 [原参数 'customs_declaration_first_unit_rate']",
         examples=[0.76],
         # - - - - - - - - - -
@@ -503,7 +506,7 @@ class EditProductCustomsDeclaration(EditCustomsDeclaration):
         default=None,
         alias="customs_declaration_second_unit",
     )
-    second_legal_unit_rate: int | float | None = Field(
+    second_legal_unit_rate: FiniteNumber | None = Field(
         description="第二法定单位转换率；编辑省略保留 [原参数 'customs_declaration_second_unit_rate']",
         examples=[0.69],
         # - - - - - - - - - -
@@ -536,7 +539,7 @@ class EditProductCustomsClearance(EditCustomsClearance):
         default=None,
         alias="customs_clearance_en_usage",
     )
-    unit_price: int | float | None = Field(
+    unit_price: FiniteNumber | None = Field(
         description="默认清关单价 [原参数 'customs_clearance_price']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -557,7 +560,7 @@ class EditProductCustomsClearance(EditCustomsClearance):
         default=None,
         alias="customs_clearance_hs_code",
     )
-    tax_rate: str | int | float | None = Field(
+    tax_rate: FiniteNumberOrStr | None = Field(
         description="默认清关税率 [原参数 'customs_clearance_tax_rate']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -576,7 +579,7 @@ class EditProductCustomsClearance(EditCustomsClearance):
 class EditProductQcItem(Parameter):
     """新增或编辑自定义质检项。"""
 
-    item_id: str | int | None = Field(
+    item_id: str | NonBoolInt | None = Field(
         description="已有质检项 ID；新增时可省略或传空字符串 [原参数 'pqti_id']",
         examples=[210742283790577665],
         # - - - - - - - - - -
@@ -589,7 +592,7 @@ class EditProductQcItem(Parameter):
         # - - - - - - - - - -
         alias="qc_item",
     )
-    sort: int | None = Field(
+    sort: NonBoolInt | None = Field(
         description="质检项排序值",
         examples=[0],
         # - - - - - - - - - -
@@ -624,7 +627,7 @@ class EditProductQcStandard(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    system_template_id: str | int | None = Field(
+    system_template_id: str | NonBoolInt | None = Field(
         description="已有系统质检模板 ID [原参数 'pqt_id']",
         examples=[0],
         # - - - - - - - - - -
@@ -643,7 +646,7 @@ class EditProductQcStandard(Parameter):
 class EditProductCountryLogistics(Parameter):
     """普通商品在指定国家或地区的物流与清关参数。"""
 
-    purchase_transport_costs: str | int | float | None = Field(
+    purchase_transport_costs: FiniteNumberOrStr | None = Field(
         description="默认含税头程费用 [原参数 'cg_transport_costs']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -657,7 +660,7 @@ class EditProductCountryLogistics(Parameter):
         default=None,
         alias="currency",
     )
-    clearance_price: str | int | float | None = Field(
+    clearance_price: FiniteNumberOrStr | None = Field(
         description="指定国家或地区的清关价格",
         examples=[0.0],
         # - - - - - - - - - -
@@ -677,7 +680,7 @@ class EditProductCountryLogistics(Parameter):
         default=None,
         alias="bg_import_hs_code",
     )
-    customs_import_tax_rate: str | int | float | None = Field(
+    customs_import_tax_rate: FiniteNumberOrStr | None = Field(
         description="进口地使用的税率 [原参数 'bg_tax_rate']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -700,14 +703,14 @@ class EditProductAuxiliaryRelation(Parameter):
         description="已存在辅料的领星本地 SKU",
         examples=["AUX-DEMO000139"],
     )
-    aux_ratio_qty: int | None = Field(
+    aux_ratio_qty: NonBoolInt | None = Field(
         description="配比中的辅料数量 [原参数 'aux_qty']",
         examples=[2],
         # - - - - - - - - - -
         default=None,
         alias="aux_qty",
     )
-    sku_ratio_qty: int | None = Field(
+    sku_ratio_qty: NonBoolInt | None = Field(
         description="配比中的产品数量 [原参数 'sku_qty']",
         examples=[1],
         # - - - - - - - - - -
@@ -725,63 +728,63 @@ class EditProductAdditionalBoxSpec(Parameter):
         # - - - - - - - - - -
         alias="spec_title",
     )
-    product_gross_weight: str | int | float | None = Field(
+    product_gross_weight: FiniteNumberOrStr | None = Field(
         description="单品毛重（克） [原参数 'cg_product_gross_weight']",
         examples=[130.7],
         # - - - - - - - - - -
         default=None,
         alias="cg_product_gross_weight",
     )
-    package_length: str | int | float | None = Field(
+    package_length: FiniteNumberOrStr | None = Field(
         description="包装长度（厘米） [原参数 'cg_package_length']",
         examples=[12.1],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_length",
     )
-    package_width: str | int | float | None = Field(
+    package_width: FiniteNumberOrStr | None = Field(
         description="包装宽度（厘米） [原参数 'cg_package_width']",
         examples=[10.2],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_width",
     )
-    package_height: str | int | float | None = Field(
+    package_height: FiniteNumberOrStr | None = Field(
         description="包装高度（厘米） [原参数 'cg_package_height']",
         examples=[9.3],
         # - - - - - - - - - -
         default=None,
         alias="cg_package_height",
     )
-    box_weight: str | int | float | None = Field(
+    box_weight: FiniteNumberOrStr | None = Field(
         description="单箱重量（千克） [原参数 'cg_box_weight']",
         examples=[1.234],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_weight",
     )
-    box_length: str | int | float | None = Field(
+    box_length: FiniteNumberOrStr | None = Field(
         description="外箱长度（厘米） [原参数 'cg_box_length']",
         examples=[22.1],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_length",
     )
-    box_width: str | int | float | None = Field(
+    box_width: FiniteNumberOrStr | None = Field(
         description="外箱宽度（厘米） [原参数 'cg_box_width']",
         examples=[20.2],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_width",
     )
-    box_height: str | int | float | None = Field(
+    box_height: FiniteNumberOrStr | None = Field(
         description="外箱高度（厘米） [原参数 'cg_box_height']",
         examples=[19.3],
         # - - - - - - - - - -
         default=None,
         alias="cg_box_height",
     )
-    box_unit_count: int | None = Field(
+    box_unit_count: NonBoolInt | None = Field(
         description="单箱产品数量 [原参数 'cg_box_pcs']",
         examples=[6],
         # - - - - - - - - - -
@@ -802,7 +805,7 @@ class EditProductAdditionalBoxSpec(Parameter):
 class EditProductCustomField(Parameter):
     """写入已设置的商品自定义字段值。"""
 
-    field_id: str | int | None = Field(
+    field_id: str | NonBoolInt | None = Field(
         description="自定义字段 ID [原参数 'id']",
         examples=[9001],
         # - - - - - - - - - -
@@ -826,13 +829,13 @@ class EditProductCustomField(Parameter):
 class EditProductSpuAttribute(Parameter):
     """普通商品关联 SPU 时的属性及属性值标识。"""
 
-    attr_id: NonNegativeInt = Field(
+    attr_id: NonBoolNonNegativeInt = Field(
         description="产品全局属性 ID [原参数 'pa_id']",
         examples=[20001],
         # - - - - - - - - - -
         alias="pa_id",
     )
-    attr_value_id: NonNegativeInt = Field(
+    attr_value_id: NonBoolNonNegativeInt = Field(
         description="产品全局属性值 ID [原参数 'pai_id']",
         examples=["30001"],
         # - - - - - - - - - -
@@ -887,14 +890,14 @@ class EditProduct(Parameter):
         default=None,
         alias="is_related",
     )
-    unit_processing_fee: int | None = Field(
+    unit_processing_fee: NonBoolInt | None = Field(
         description="普通组合产品的单位加工费（人民币），可显式传 0；可在领星 ERP 编辑页核对 [原参数 'unit_process_fee']",
         examples=[7],
         # - - - - - - - - - -
         default=None,
         alias="unit_process_fee",
     )
-    category_id: NonNegativeInt | None = Field(
+    category_id: NonBoolNonNegativeInt | None = Field(
         description="领星本地产品分类ID （当ID与名称同时存在时, ID优先）",
         examples=[0],
         # - - - - - - - - - -
@@ -907,7 +910,7 @@ class EditProduct(Parameter):
         default=None,
         alias="category",
     )
-    brand_id: NonNegativeInt | None = Field(
+    brand_id: NonBoolNonNegativeInt | None = Field(
         description="领星本地产品品牌ID （当ID与名称同时存在时, ID优先）",
         examples=[10001],
         # - - - - - - - - - -
@@ -1059,7 +1062,7 @@ class EditProduct(Parameter):
         default=None,
         alias="cg_box_height",
     )
-    box_unit_count: NonNegativeInt | None = Field(
+    box_unit_count: NonBoolNonNegativeInt | None = Field(
         description="每个外箱可装入的商品件数 [原参数 'cg_box_pcs']",
         examples=[1],
         # - - - - - - - - - -
@@ -1088,14 +1091,14 @@ class EditProduct(Parameter):
         default=None,
         alias="spec_pack_list",
     )
-    creator_id: NonNegativeInt | None = Field(
+    creator_id: NonBoolNonNegativeInt | None = Field(
         description="产品创建人的领星账号 ID；新增时默认使用接口账号，编辑时可指定创建人 [原参数 'product_creator_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias="product_creator_uid",
     )
-    developer_id: NonNegativeInt | None = Field(
+    developer_id: NonBoolNonNegativeInt | None = Field(
         description="产品开发者用户ID （当ID与名称同时存在时, ID优先） [原参数 'product_developer_uid']",
         examples=[10001],
         # - - - - - - - - - -
@@ -1123,7 +1126,7 @@ class EditProduct(Parameter):
         default=None,
         alias="is_append_product_duty",
     )
-    purchase_staff_id: NonNegativeInt | None = Field(
+    purchase_staff_id: NonBoolNonNegativeInt | None = Field(
         description="产品采购人ID （当ID与名称同时存在时, ID优先） [原参数 'cg_opt_uid']",
         examples=[12345],
         # - - - - - - - - - -
@@ -1144,7 +1147,7 @@ class EditProduct(Parameter):
         default=None,
         alias="cg_price",
     )
-    purchase_lead_time: NonNegativeInt | None = Field(
+    purchase_lead_time: NonBoolNonNegativeInt | None = Field(
         description="采购交期 （单位: 天） [原参数 'cg_delivery']",
         examples=[0],
         # - - - - - - - - - -
@@ -1337,7 +1340,7 @@ class EditProduct(Parameter):
 class SpuProductDetail(Parameter):
     """查询 SPU 商品详情的标识参数。"""
 
-    spu_id: NonNegativeInt | None = Field(
+    spu_id: NonBoolNonNegativeInt | None = Field(
         description="领星 SPU ID，来自 SPU 商品列表 [原字段 'ps_id']",
         examples=[10001],
         # - - - - - - - - - -
@@ -1362,13 +1365,13 @@ class SpuProductDetail(Parameter):
 class EditSpuProductItemAttribute(Parameter):
     """编辑SPU多属性产品子项属性参数"""
 
-    attr_id: NonNegativeInt = Field(
+    attr_id: NonBoolNonNegativeInt = Field(
         description="领星全局属性 ID [原参数 'pa_id']",
         examples=[20001],
         # - - - - - - - - - -
         alias='pa_id',
     )
-    attr_value_id: NonNegativeInt = Field(
+    attr_value_id: NonBoolNonNegativeInt = Field(
         description="该属性下的属性值 ID [原参数 'pai_id']",
         examples=[30001],
         # - - - - - - - - - -
@@ -1428,14 +1431,14 @@ class EditSpuProductItem(Parameter):
 class EditSpuProductPurchaseInfo(Parameter):
     """编辑SPU多属性产品采购信息参数"""
 
-    purchase_staff_id: NonNegativeInt | None = Field(
+    purchase_staff_id: NonBoolNonNegativeInt | None = Field(
         description="领星采购员账号 ID [原参数 'cg_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias='cg_uid',
     )
-    purchase_lead_time: NonNegativeInt | None = Field(
+    purchase_lead_time: NonBoolNonNegativeInt | None = Field(
         description="采购交期（天） [原参数 'cg_delivery']",
         examples=[0],
         # - - - - - - - - - -
@@ -1540,7 +1543,7 @@ class EditSpuProductPurchaseInfo(Parameter):
         default=None,
         alias='cg_box_height',
     )
-    box_unit_count: NonNegativeInt | None = Field(
+    box_unit_count: NonBoolNonNegativeInt | None = Field(
         description="每个外箱内的产品件数 [原参数 'cg_box_pcs']",
         examples=[0],
         # - - - - - - - - - -
@@ -1571,7 +1574,7 @@ class EditSpuProductCustomsBaseInfo(Parameter):
 class EditSpuProductCountryLogistics(Parameter):
     """SPU 在指定国家或地区的物流与清关参数。"""
 
-    purchase_transport_costs: str | int | float | None = Field(
+    purchase_transport_costs: FiniteNumberOrStr | None = Field(
         description="默认含税头程费用 [原参数 'cg_transport_costs']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -1585,7 +1588,7 @@ class EditSpuProductCountryLogistics(Parameter):
         default=None,
         alias="currency",
     )
-    clearance_price: str | int | float | None = Field(
+    clearance_price: FiniteNumberOrStr | None = Field(
         description="指定国家或地区的清关价格",
         examples=[0.0],
         # - - - - - - - - - -
@@ -1605,7 +1608,7 @@ class EditSpuProductCountryLogistics(Parameter):
         default=None,
         alias="bg_import_hs_code",
     )
-    customs_import_tax_rate: str | int | float | None = Field(
+    customs_import_tax_rate: FiniteNumberOrStr | None = Field(
         description="进口地使用的税率 [原参数 'bg_tax_rate']",
         examples=[0.0],
         # - - - - - - - - - -
@@ -1697,13 +1700,13 @@ class EditSpuProductAuxiliaryRelation(Parameter):
         description="已存在辅料的领星本地 SKU",
         examples=["AUX-DEMO000139"],
     )
-    aux_ratio_qty: str | int | float = Field(
+    aux_ratio_qty: FiniteNumberOrStr = Field(
         description="配比中的辅料份数 [原参数 'aux_qty']",
         examples=["3"],
         # - - - - - - - - - -
         alias="aux_qty",
     )
-    sku_ratio_qty: str | int | float = Field(
+    sku_ratio_qty: FiniteNumberOrStr = Field(
         description="配比中的主料份数 [原参数 'sku_qty']",
         examples=["2"],
         # - - - - - - - - - -
@@ -1720,7 +1723,7 @@ class EditSpuProductAuxiliaryRelation(Parameter):
 class EditSpuProductAttributeSkc(Parameter):
     """指定 SPU 的属性 SKC 编码。"""
 
-    attr_id: NonNegativeInt = Field(
+    attr_id: NonBoolNonNegativeInt = Field(
         description="领星属性 ID [原参数 'pa_id']",
         examples=[20001],
         # - - - - - - - - - -
@@ -1756,14 +1759,14 @@ class EditSpuProduct(Parameter):
         default=None,
         alias='use_spu_template',
     )
-    category_id: NonNegativeInt | None = Field(
+    category_id: NonBoolNonNegativeInt | None = Field(
         description="领星商品分类 ID [原参数 'cid']",
         examples=[0],
         # - - - - - - - - - -
         default=None,
         alias='cid',
     )
-    brand_id: NonNegativeInt | None = Field(
+    brand_id: NonBoolNonNegativeInt | None = Field(
         description="领星商品品牌 ID [原参数 'bid']",
         examples=[0],
         # - - - - - - - - - -
@@ -1797,14 +1800,14 @@ class EditSpuProduct(Parameter):
         default=None,
         alias='description',
     )
-    creator_id: NonNegativeInt | None = Field(
+    creator_id: NonBoolNonNegativeInt | None = Field(
         description="领星创建人账号 ID [原参数 'create_uid']",
         examples=[12345],
         # - - - - - - - - - -
         default=None,
         alias='create_uid',
     )
-    developer_id: NonNegativeInt | None = Field(
+    developer_id: NonBoolNonNegativeInt | None = Field(
         description="领星开发人账号 ID [原参数 'developer_uid']",
         examples=[12345],
         # - - - - - - - - - -
@@ -1894,7 +1897,7 @@ class EditBundleProductItem(Parameter):
         default=None,
         alias="sku",
     )
-    bundle_qty: NonNegativeInt | None = Field(
+    bundle_qty: NonBoolNonNegativeInt | None = Field(
         description="每份捆绑产品包含的该子项数量 [原参数 'quantity']",
         examples=[2],
         # - - - - - - - - - -
@@ -1924,7 +1927,7 @@ class EditBundleProduct(Parameter):
         # - - - - - - - - - -
         alias="product_name",
     )
-    category_id: NonNegativeInt | None = Field(
+    category_id: NonBoolNonNegativeInt | None = Field(
         description="本地分类 ID；清除时传 0 且分类名称传空字符串",
         examples=[0],
         # - - - - - - - - - -
@@ -1937,7 +1940,7 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="category",
     )
-    brand_id: NonNegativeInt | None = Field(
+    brand_id: NonBoolNonNegativeInt | None = Field(
         description="本地品牌 ID；清除时传 0 且品牌名称传空字符串",
         examples=[0],
         # - - - - - - - - - -
@@ -1986,14 +1989,14 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="picture_list",
     )
-    creator_id: NonNegativeInt | None = Field(
+    creator_id: NonBoolNonNegativeInt | None = Field(
         description="捆绑产品创建人账号 ID；编辑时可指定新创建人 [原参数 'product_creator_uid']",
         examples=[870101],
         # - - - - - - - - - -
         default=None,
         alias="product_creator_uid",
     )
-    developer_id: NonNegativeInt | None = Field(
+    developer_id: NonBoolNonNegativeInt | None = Field(
         description="开发者账号 ID；清除时传 0 且开发者姓名传空字符串 [原参数 'product_developer_uid']",
         examples=[0],
         # - - - - - - - - - -
@@ -2055,7 +2058,7 @@ class EditBundleProduct(Parameter):
 class EditAuxiliarySupplierQuote(EditProductSupplierQuote):
     """编辑辅料时的供应商报价。"""
 
-    external_supplier_id: NonNegativeInt | None = Field(
+    external_supplier_id: NonBoolNonNegativeInt | None = Field(
         description="客户系统供应商 ID，领星在未填写或未匹配时使用 ERP 供应商 ID [原参数 'supplier_id']",
         examples=[9701],
         # - - - - - - - - - -
@@ -2277,7 +2280,7 @@ class UnsetProductTag(Parameter):
 class EditGlobalAttributeValue(Parameter):
     """添加或编辑产品全局属性值的参数。"""
 
-    attr_value_id: NonNegativeInt | None = Field(
+    attr_value_id: NonBoolNonNegativeInt | None = Field(
         description="已有属性值的 ID；新增属性值时省略 [原字段 'pai_id']",
         examples=[8711],
         # - - - - - - - - - -
@@ -2293,7 +2296,7 @@ class EditGlobalAttributeValue(Parameter):
 class EditProductGlobalAttribute(Parameter):
     """添加或编辑产品全局属性的参数。"""
 
-    attr_id: NonNegativeInt | None = Field(
+    attr_id: NonBoolNonNegativeInt | None = Field(
         description="全局属性的 ID；省略时新增属性 [原字段 'pa_id']",
         examples=[8701],
         # - - - - - - - - - -
@@ -2328,7 +2331,7 @@ class EditProductGlobalAttribute(Parameter):
 class EditProductBrand(Parameter):
     """添加或编辑单个产品品牌的参数。"""
 
-    brand_id: NonNegativeInt | None = Field(
+    brand_id: NonBoolNonNegativeInt | None = Field(
         description="领星本地品牌 ID；传有效 ID 编辑，省略时新增 [原字段 'id']",
         examples=[8612],
         # - - - - - - - - - -
@@ -2407,7 +2410,7 @@ class ProductCategories(PageOffsetAndLength):
 class EditProductCategory(Parameter):
     """更新产品分类参数"""
 
-    category_id: NonNegativeInt | None = Field(
+    category_id: NonBoolNonNegativeInt | None = Field(
         description="领星本地产品分类 ID，省略表示新增，提供已有 ID 表示编辑 [原参数 'id']",
         examples=[86001],
         # - - - - - - - - - -
@@ -2426,7 +2429,7 @@ class EditProductCategory(Parameter):
         # - - - - - - - - - -
         default="",
     )
-    parent_category_id: NonNegativeInt | None = Field(
+    parent_category_id: NonBoolNonNegativeInt | None = Field(
         description="父分类 ID，0 表示顶层；编辑时省略会将分类移至顶层；仅改名称时请传原父分类 ID [原参数 'parent_cid']",
         examples=[0],
         # - - - - - - - - - -

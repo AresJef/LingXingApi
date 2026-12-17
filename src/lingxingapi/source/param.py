@@ -4,7 +4,7 @@ from datetime import UTC
 from pydantic import ValidationInfo, Field, field_validator
 from rstimes import Pydt
 from lingxingapi import fields, utils
-from lingxingapi.fields import NonEmptyStr, NonNegativeInt
+from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, NonNegativeInt
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
 
 
@@ -12,7 +12,7 @@ from lingxingapi.base.param import Parameter, PageOffsetAndLength
 class Seller(PageOffsetAndLength):
     """店铺共享参数"""
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺 ID。",
         examples=[90001],
     )
@@ -57,13 +57,13 @@ class FbaOrders(Orders):
         # - - - - - - - - - -
         default=None,
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，不传时领星默认 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，不传时领星默认 1000；翻页时建议固定页长。返回零行不代表匹配总数为零。",
         examples=[1000],
         # - - - - - - - - - -
@@ -83,13 +83,13 @@ class FbaReplacementOrders(Seller):
         description="结束日期，不包含当天，格式为 YYYY-MM-DD。",
         examples=['2026-11-27'],
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，不传时领星默认 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，不传时领星默认 1000。",
         examples=[3],
         # - - - - - - - - - -
@@ -115,13 +115,13 @@ class FbaReturnOrders(Orders):
         # - - - - - - - - - -
         default=None,
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，不传时领星默认 0。",
         examples=[1],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，不传时领星默认 1000。",
         examples=[1],
         # - - - - - - - - - -
@@ -151,7 +151,7 @@ class FbaShipments(Seller):
 class FbmReturnOrders(Orders):
     """按领星店铺和日期口径查询 FBM 退货订单。"""
 
-    sid: NonNegativeInt = Field(
+    sid: NonBoolNonNegativeInt = Field(
         description="领星店铺 ID。",
         examples=[95002],
     )
@@ -170,13 +170,13 @@ class FbmReturnOrders(Orders):
         # - - - - - - - - - -
         default=None,
     )
-    offset: NonNegativeInt | None = Field(
+    offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量，不传时领星默认 0。",
         examples=[0],
         # - - - - - - - - - -
         default=None,
     )
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="每页请求的记录数，不传时领星默认 1000。",
         examples=[3],
         # - - - - - - - - - -
@@ -223,7 +223,7 @@ class FbaRemovalShipments(Orders):
         description="发货结束日期，不包含当天",
         examples=["2026-11-14"],
     )
-    sid: NonNegativeInt | None = Field(
+    sid: NonBoolNonNegativeInt | None = Field(
         description="领星店铺 ID。按该店铺对应的亚马逊卖家查询；与 seller_id 同传时，以 sid 为准",
         examples=[90003],
         # - - - - - - - - - -
@@ -253,7 +253,7 @@ class FbaInventoryHealth(PageOffsetAndLength):
 class FbaInventoryAdjustments(PageOffsetAndLength):
     """查询 FBA 库存调整参数"""
 
-    length: NonNegativeInt | None = Field(
+    length: NonBoolNonNegativeInt | None = Field(
         description="分页长度，领星接受 1–10000，不传时默认 20。",
         examples=[2],
         # - - - - - - - - - -

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, Field, field_validator
+from typing import Annotated
+from pydantic import BaseModel, BeforeValidator, Field
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, FlattenDataList
 from lingxingapi.fields import IntOrNone2Zero, FloatOrNone2Zero, StrOrNone2Blank, ListOrNone2Empty
@@ -1359,7 +1360,7 @@ class AwdInventoryItem(BaseModel):
         description="商品三级分类名称。",
         examples=[""],
     )
-    categories: list = Field(
+    categories: list[object] = Field(
         description="商品分类列表。 [原字段 'category_Arr']",
         examples=[[]],
         # - - - - - - - - - -
@@ -1395,7 +1396,7 @@ class AwdInventoryItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="attribute",
     )
-    operator_names: list = Field(
+    operator_names: list[object] = Field(
         description="ASIN 负责人名称列表。 [原字段 'asin_principal_list']",
         examples=[["示例负责人01"]],
         # - - - - - - - - - -
@@ -1738,6 +1739,15 @@ class SellerInventoryItemAge(BaseModel):
     )
 
 
+def _normalize_third_party_inventory(value: object) -> object:
+    if value is None or (isinstance(value, list) and not value):
+        return {}
+    return value
+
+
+_ThirdPartyInventoryField = Annotated[ThirdPartyInventory, BeforeValidator(_normalize_third_party_inventory)]
+
+
 class SellerInventoryItem(BaseModel):
     """卖家(本地/海外)仓库库存产品信息"""
 
@@ -1908,7 +1918,7 @@ class SellerInventoryItem(BaseModel):
     )
 
     # 第三方仓库存
-    third_party_inventory: ThirdPartyInventory = Field(
+    third_party_inventory: _ThirdPartyInventoryField = Field(
         description="第三方海外仓的库存汇总及对比明细，不作为额外库存计入 ERP 在库总量。 [原字段 'third_inventory']",
         examples=[{'fulfillable_qty': 0,
           'pending_qty': 0,
@@ -1935,13 +1945,6 @@ class SellerInventoryItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="third_inventory",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("third_party_inventory", mode="before")
-    @classmethod
-    def _validate_third_party_inventory(cls, v: object) -> object:
-        # 空海外仓对象沿用共享模型的汇总和对比列表默认值。
-        return {} if not v else v
 
 
 class SellerInventory(ResponseV1):
@@ -2095,7 +2098,7 @@ class SellerInventoryBinItem(BaseModel):
     )
 
     # 第三方库存
-    third_party_inventory: ThirdPartyInventory = Field(
+    third_party_inventory: _ThirdPartyInventoryField = Field(
         description="第三方海外仓的库存和对比明细。 [原字段 'third_inventory']",
         examples=[{'fulfillable_qty': 0,
           'pending_qty': 0,
@@ -2109,12 +2112,6 @@ class SellerInventoryBinItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="third_inventory",
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("third_party_inventory", mode="before")
-    @classmethod
-    def _validate_third_party_inventory(cls, v) -> dict:
-        return {} if not v else v
 
 
 class SellerInventoryBins(ResponseV1):

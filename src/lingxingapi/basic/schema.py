@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-from rstimes import parse_str as _parse_str
 from pydantic import BaseModel, Field, field_validator
-from lingxingapi import utils
-from lingxingapi.fields import IntOrNone2Zero
+from lingxingapi.fields import ResponseDateStr, IntOrNone2Zero
 from lingxingapi.base.schema import ResponseV1, ResponseResult
 
 
@@ -443,7 +441,7 @@ class Accounts(ResponseV1):
 class ExchangeRate(BaseModel):
     """货币汇率."""
 
-    date: str = Field(
+    date: ResponseDateStr = Field(
         description="汇率日期 (格式: YYYY-MM-DD)",
         examples=["2026-09-01"],
     )
@@ -481,13 +479,6 @@ class ExchangeRate(BaseModel):
         description="用户汇率修改时间 (北京时间)",
         examples=["2001-05-07 05:55:00"],
     )
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    @field_validator("date", mode="after")
-    @classmethod
-    def _validate_date(cls, v: str) -> str:
-        """格式化为 YYYY-MM-DD；年月以当月 1 日表示，完整日期保留原日。"""
-        return utils._format_date(_parse_str(v, default=utils.DEFAULT_DATE))
 
 
 class ExchangeRates(ResponseV1):

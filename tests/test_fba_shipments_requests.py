@@ -228,7 +228,7 @@ def test_reversed_dates_and_independent_sub_filters_keep_existing_behavior() -> 
 
 @pytest.mark.parametrize(
     "offset,length",
-    [(0, 0), (1, 1), (2, 1000), ("0", "1000"), (False, True), (1001, 1001)],
+    [(0, 0), (1, 1), (2, 1000), ("0", "1000"), (1001, 1001)],
 )
 def test_pagination_preserves_zero_integer_conversion_and_no_local_upper_bound(
     offset: bool | int | str, length: bool | int | str
@@ -268,6 +268,7 @@ def test_pagination_preserves_zero_integer_conversion_and_no_local_upper_bound(
         {"shipment_statuses": [""]},
         {"shipment_statuses": [None]},
         {"shipment_statuses": 1},
+        {"offset": False}, {"length": True},
         {"offset": -1},
         {"offset": 1.5},
         {"offset": "invalid"},

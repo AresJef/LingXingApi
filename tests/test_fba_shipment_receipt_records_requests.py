@@ -122,7 +122,7 @@ def test_existing_date_helper_keeps_partial_date_parsing() -> None:
     ) == {"sid": 101, "event_date": "2026-09-01"}
 
 
-@pytest.mark.parametrize("value,expected", [(0, 0), ("0", 0), (False, 0), (True, 1), (2.0, 2)])
+@pytest.mark.parametrize("value,expected", [(0, 0), ("0", 0), (2.0, 2)])
 def test_existing_nonnegative_integer_conversions_keep_zero(
     value: bool | float | int | str,
     expected: int,
@@ -153,13 +153,13 @@ def test_wire_alias_inputs_use_the_same_query_rules(
 @pytest.mark.parametrize("values", [
     {"sid": 101},
     {"sid": 101, "date": None, "shipment_ids": None},
-    *({"sid": value, "date": DATE} for value in (None, -1, 1.5, "synthetic", {}, [])),
+    *({"sid": value, "date": DATE} for value in (None, True, False, -1, 1.5, "synthetic", {}, [])),
     *({"sid": 101, "date": value, "shipment_ids": SHIPMENT}
       for value in ("synthetic-invalid-date", "", [], {})),
     *({"sid": 101, "date": DATE, "shipment_ids": value}
       for value in ("", " ", [""], [1], [None], b"FBA-SYNTHETIC", {}, {SHIPMENT})),
     *({"sid": 101, "date": DATE, key: value}
-      for key in ("offset", "length") for value in (-1, 1.5, "synthetic")),
+      for key in ("offset", "length") for value in (True, False, -1, 1.5, "synthetic")),
 ])
 def test_invalid_queries_do_not_reach_transport(values: dict[str, object]) -> None:
     before = deepcopy(values)

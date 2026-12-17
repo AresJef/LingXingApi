@@ -21,7 +21,7 @@ from lingxingapi.fba.api import FbaAPI
 PLAN = "wf00000000-0000-0000-0000-000000000001"
 
 
-@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0, False, True])
+@pytest.mark.parametrize("sid", [0, 10001, "10001", 10001.0])
 @pytest.mark.parametrize("plan", [PLAN, "not-a-plan-id", "  x  "])
 def test_basic_normalization_forwards_nonempty_ids_and_shop_zero(
     sid: bool | float | int | str,
@@ -41,7 +41,7 @@ def test_basic_normalization_forwards_nonempty_ids_and_shop_zero(
     parser.assert_called_once_with(payload)
 
 
-@pytest.mark.parametrize("changes", [{"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []},
+@pytest.mark.parametrize("changes", [{"sid": False}, {"sid": True}, {"sid": -1}, {"sid": None}, {"sid": 1.5}, {"sid": []},
                                       {"inbound_plan_id": None}, {"inbound_plan_id": ""},
                                       {"inbound_plan_id": "  "}, {"inbound_plan_id": 123}, {"inbound_plan_id": []}])
 def test_basic_format_errors_raise_before_the_http_request(

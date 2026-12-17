@@ -75,7 +75,6 @@ class SignedStub:
     ({"offset": 2**63}, {"offset": 2**63}),
     ({"offset": " 002 ", "length": "020"}, {"offset": 2, "length": 20}),
     ({"offset": 2.0, "length": 20.0}, {"offset": 2, "length": 20}),
-    ({"offset": False, "length": True}, {"offset": 0, "length": 1}),
 ))
 def test_auxiliary_materials_signed_wire(arguments: dict[str, object], wire: dict[str, object]) -> None:
     stub = SignedStub()
@@ -85,7 +84,7 @@ def test_auxiliary_materials_signed_wire(arguments: dict[str, object], wire: dic
 
 
 @pytest.mark.parametrize("key", ["offset", "length"])
-@pytest.mark.parametrize("invalid", [-1, 0.5, "", " ", "bad", [], {}])
+@pytest.mark.parametrize("invalid", [True, False, -1, 0.5, "", " ", "bad", [], {}])
 def test_auxiliary_materials_invalid_parameter_never_sends(key: str, invalid: object) -> None:
     stub = SignedStub()
     with pytest.raises(errors.InvalidParametersError):

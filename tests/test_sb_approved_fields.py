@@ -27,12 +27,14 @@ def response(method: str) -> dict[str, object]:
                    expression='[{"type":"asinSameAs","value":"B000000001"}]',
                    resolved_expression='[{"type":"asinSameAs","value":"B000000001"}]', target_bid=1.0, target_state='enabled')
     else:
-        creative = {field.validation_alias or name: field.default for name, field in schema.SbCreativeConfig.model_fields.items()
+        creative = {field.validation_alias or name: field.get_default(call_default_factory=True) for name, field in schema.SbCreativeConfig.model_fields.items()
                     if not field.is_required()}
-        creative.update(type='PRODUCT_COLLECTION', creativeStatus='PUBLISHED', creativeVersion='1')
+        creative.update(type='PRODUCT_COLLECTION', creativeStatus='PUBLISHED', creativeVersion='1',
+                        asinExclusions=['A'], headlines=['A'], originalHeadlines=['A'],
+                        videoAssetIds=['A'], originalVideoAssetIds=['A'])
         creative['subpages'] = [{'asin': None, 'pageTitle': None, 'url': 'https://example.test/page'}]
         row.update(ad_creative_id=678901234567890, name='Synthetic creative', creative_type='PRODUCT_COLLECTION',
-                   creative=creative, landing_page={'pageType': 'STORE', 'url': 'https://example.test/store'}, asin=None, state='enabled', serving_status='AD_STATUS_LIVE',
+                   creative=creative, landing_page={'pageType': 'STORE', 'url': 'https://example.test/store'}, asin=[], state='enabled', serving_status='AD_STATUS_LIVE',
                    creation_date=1, last_updated_date=2, video_creatives=[])
     return {'code': 0, 'message': 'success', 'error_details': [], 'request_id': 'synthetic-only',
             'response_time': '2001-05-07 00:00:00', 'total': 1, 'next_token': None, 'data': [row]}
