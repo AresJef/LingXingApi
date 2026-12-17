@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+from datetime import datetime, time
 from collections.abc import Iterator
 import io
 import re
@@ -417,12 +418,34 @@ SCALARS = {
     "float",
     "str",
     "bool",
-    "NonNegativeInt",
-    "NonNegativeFloat",
-    "FiniteFloat",
     "StrOrNone2Blank",
     "IntOrNone2Zero",
     "FloatOrNone2Zero",
+}
+# Pydantic 的公开 Annotated 标量别名，按完整导入路径识别，避免误判同名业务类。
+_PYDANTIC_SCALARS = {
+    f"{module}.{name}": base
+    for module in ("pydantic", "pydantic.types")
+    for base, names in {
+        "int": (
+            "PositiveInt",
+            "NegativeInt",
+            "NonPositiveInt",
+            "NonNegativeInt",
+            "StrictInt",
+        ),
+        "float": (
+            "PositiveFloat",
+            "NegativeFloat",
+            "NonPositiveFloat",
+            "NonNegativeFloat",
+            "StrictFloat",
+            "FiniteFloat",
+        ),
+        "str": ("StrictStr",),
+        "bool": ("StrictBool",),
+    }.items()
+    for name in names
 }
 
 
@@ -476,8 +499,8 @@ class SourceIndex:
                         names[item.asname or item.name] = prefix + "." + item.name
                 elif isinstance(node, ast.Import):
                     for item in node.names:
-                        if item.asname:
-                            names[item.asname] = item.name
+                        root = item.name.partition(".")[0]
+                        names[item.asname or root] = item.name if item.asname else root
                 elif isinstance(node, ast.ClassDef):
                     self.classes[module + "." + node.name] = node
                 elif isinstance(node, (ast.TypeAlias, ast.AnnAssign, ast.Assign)):
@@ -543,7 +566,9 @@ class SourceIndex:
                 return set().union(*(self.members(module, arg, seen) for arg in args))
         elif key in self.aliases and key not in seen:
             return self.members(key.rpartition(".")[0], self.aliases[key], seen | {key})
-        return {name}
+        if key in self.classes:
+            return {key}
+        return {_PYDANTIC_SCALARS.get(key, name)}
 
     def bare(self, module: str, node: ast.expr) -> Iterator[str]:
         node = _forward(node)
@@ -556,34 +581,46 @@ class SourceIndex:
         elif isinstance(node, (ast.Name, ast.Attribute)):
             if name in BARE_CONTAINERS:
                 yield name
-        elif isinstance(node, (ast.BinOp, ast.List, ast.Tuple)):
+        elif isinstance(node, (ast.BinOp, ast.List, ast.Tuple, ast.Starred)):
             for child in ast.iter_child_nodes(node):
                 yield from self.bare(module, child)
 
+    def field_options(self, module: str, field: ast.AnnAssign) -> dict[str, ast.expr]:
+        """先展开别名，按内层、外层、赋值侧的顺序逐属性合并。"""
+        options = {}
 
-def _field_options(field: ast.AnnAssign) -> dict[str, ast.expr]:
-    value = field.value
-    options = {}
-    annotation = _forward(field.annotation)
-    while (
-        isinstance(annotation, ast.Subscript)
-        and _name(annotation).split(".")[-1] == "Annotated"
-    ):
-        inner, *metadata = _arguments(annotation)
-        for item in metadata:
-            if (
-                isinstance(item, ast.Call)
-                and _name(item.func).split(".")[-1] == "Field"
-            ):
-                options.update({kw.arg: kw.value for kw in item.keywords})
-        annotation = _forward(inner)
-    if isinstance(value, ast.Call) and _name(value.func).split(".")[-1] == "Field":
-        options.update({kw.arg: kw.value for kw in value.keywords})
-        if value.args:
-            options["default"] = value.args[0]
-    elif value is not None:
-        options["default"] = value
-    return options
+        def merge(owner: str, item: ast.expr) -> bool:
+            if not isinstance(item, ast.Call) or not self.resolve(
+                owner, item.func
+            ).endswith(".Field"):
+                return False
+            values = {kw.arg: kw.value for kw in item.keywords if kw.arg}
+            if item.args:
+                values["default"] = item.args[0]
+            default = values.get("default")
+            if isinstance(default, ast.Constant) and default.value is Ellipsis:
+                del values["default"]
+            options.update(values)
+            return True
+
+        seen = set()
+
+        def collect(owner: str, annotation: ast.expr) -> None:
+            annotation = _forward(annotation)
+            key = self.resolve(owner, annotation)
+            if isinstance(annotation, ast.Subscript) and key.endswith(".Annotated"):
+                inner, *metadata = _arguments(annotation)
+                collect(owner, inner)
+                for item in metadata:
+                    merge(owner, item)
+            elif key in self.aliases and key not in seen:
+                seen.add(key)
+                collect(key.rpartition(".")[0], self.aliases[key])
+
+        collect(module, field.annotation)
+        if field.value is not None and not merge(module, field.value):
+            options["default"] = field.value
+        return options
 
 
 def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
@@ -593,13 +630,21 @@ def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
         if isinstance(node, (ast.arg, ast.AnnAssign)):
             annotations.append(node.annotation)
             if isinstance(node, ast.AnnAssign) and index.resolve(
-                module, node.annotation
+                module, _forward(node.annotation)
             ).endswith(".TypeAlias"):
                 annotations.append(node.value)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             annotations.append(node.returns)
         elif isinstance(node, ast.TypeAlias):
             annotations.append(node.value)
+        elif isinstance(node, ast.ClassDef):
+            annotations.extend(
+                base for base in node.bases if isinstance(base, ast.Subscript)
+            )
+        elif isinstance(node, ast.type_param):
+            if isinstance(node, ast.TypeVar):
+                annotations.append(node.bound)
+            annotations.append(node.default_value)
         for annotation in annotations:
             if annotation is None:
                 continue
@@ -618,7 +663,7 @@ def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
             types = index.members(module, field.annotation)
             if "ClassVar" in types or field.target.id.startswith("_"):
                 continue
-            default = _field_options(field).get("default")
+            default = index.field_options(module, field).get("default")
             if (
                 isinstance(default, ast.Constant)
                 and default.value is None
@@ -662,7 +707,33 @@ def _prose(text: str) -> Iterator[str]:
         if line.lstrip().startswith(".. code-block::"):
             indent = depth
         else:
-            yield line
+            line = re.sub(r"https?://[^\s，。；]+", " ", line, flags=re.I)
+            yield re.sub(
+                r"(?:Amazon|AWS)\s+S3(?![a-z0-9_])|S3(?=\s*(?:对象|存储|链接|地址|服务|桶|下载|上传|bucket|object))",
+                " ",
+                line,
+                flags=re.I,
+            )
+
+
+def _is_placeholder(value: str) -> bool:
+    if not _PLACEHOLDER.search(value):
+        return False
+    text = value.strip()
+    if re.fullmatch(r"[+-]?\d+\.\d+", text):
+        return False
+    if re.fullmatch(r"[1-9]\d{9}(?:\d{3})?", text):
+        return False
+    if ":" in text:
+        try:
+            if re.match(r"\d{4}-\d{2}-\d{2}[T ]", text):
+                datetime.fromisoformat(text)
+            else:
+                time.fromisoformat(text)
+        except ValueError:
+            return True
+        return False
+    return True
 
 
 def _literal_strings(node, path=()):
@@ -696,9 +767,7 @@ def _example_strings(doc: str):
 
 def _new_placeholder(old, new):
     prior = dict(old)
-    return any(
-        value != prior.get(key) and _PLACEHOLDER.search(value) for key, value in new
-    )
+    return any(value != prior.get(key) and _is_placeholder(value) for key, value in new)
 
 
 def _leaves(value, path=()):
@@ -712,7 +781,9 @@ def _leaves(value, path=()):
         yield path, value
 
 
-def _declarations(tree: ast.Module, source: str):
+def _declarations(index: SourceIndex, path: Path, source: str):
+    module = ".".join(path.with_suffix("").parts[1:])
+    tree = index.trees[path]
     lines = source.splitlines()
     for owner in tree.body:
         if isinstance(owner, ast.ClassDef):
@@ -726,7 +797,7 @@ def _declarations(tree: ast.Module, source: str):
         for node in body:
             if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
                 name = node.target.id
-                options = _field_options(node)
+                options = index.field_options(module, node)
                 properties = {key: ast.dump(value) for key, value in options.items()}
                 description = options.get("description")
                 properties["text"] = (
@@ -758,10 +829,14 @@ def _declarations(tree: ast.Module, source: str):
 
 
 def _wire_names(options, name):
-    alias = options.get("validation_alias") or options.get("alias")
+    alias = options.get("validation_alias")
+    if alias is None or (isinstance(alias, ast.Constant) and alias.value is None):
+        alias = options.get("alias")
     if isinstance(alias, ast.Call) and _name(alias.func).endswith("AliasChoices"):
         return {arg.value for arg in alias.args if isinstance(arg, ast.Constant)}
-    return {alias.value} if isinstance(alias, ast.Constant) else {name}
+    if isinstance(alias, ast.Constant) and isinstance(alias.value, str):
+        return {alias.value}
+    return {name}
 
 
 def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
@@ -770,7 +845,9 @@ def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
             continue
         for field in index.classes[key].body:
             if isinstance(field, ast.AnnAssign) and _name(field.target) == name:
-                return _wire_names(_field_options(field), name) != {name}
+                return _wire_names(
+                    index.field_options(key.rpartition(".")[0], field), name
+                ) != {name}
     return False
 
 
@@ -778,23 +855,28 @@ def incremental_issues(
     previous: dict[Path, str], current: dict[Path, str], renames: dict[Path, Path]
 ) -> Iterator[str]:
     """按同名声明的被检属性和样本叶子对照，忽略无关的源码变化。"""
+    old_index = SourceIndex(previous)
     index = SourceIndex(current)
     for path, source in sorted(current.items()):
         old_path = renames.get(path, path)
         before = previous.get(old_path)
-        if source == before:
+        if source == before and path not in index.trees:
             continue
         if path.suffix == ".json" and path.parts[:2] == ("tests", "fixtures"):
             prior = dict(_leaves(json.loads(before))) if before is not None else {}
             for key, value in _leaves(json.loads(source)):
-                if value != prior.get(key) and _PLACEHOLDER.search(value):
+                if value != prior.get(key) and _is_placeholder(value):
                     yield f"{path}: PLACEHOLDER {key} 样本含机械占位"
             continue
         if path not in index.trees:
             continue
         module = ".".join(path.with_suffix("").parts[1:])
-        old = dict(_declarations(ast.parse(before or ""), before or ""))
-        declarations = dict(_declarations(index.trees[path], source))
+        old = (
+            dict(_declarations(old_index, old_path, before))
+            if old_path in old_index.trees
+            else {}
+        )
+        declarations = dict(_declarations(index, path, source))
         for (cls, name), (line, props, options) in declarations.items():
             label = f"{path}:{line}: {cls}.{name}"
             previous_field = old.get((cls, name))

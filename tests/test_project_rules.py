@@ -3160,3 +3160,248 @@ def test_incremental_property_boundaries() -> None:
         "approved-exceptions",
     ):
         assert list(rules.incremental_issues({}, {Path(_API): _method(text)}, {}))
+
+
+def test_joint_declaration_probe() -> None:
+    path = Path(_SCHEMA)
+    source = """from __future__ import annotations
+from typing import Annotated as Mark
+from pydantic import BaseModel, Field as F, PositiveInt, StrictStr
+import lingxingapi.fields
+class Probe(BaseModel):
+    x: PositiveInt | None
+    y: StrictStr | None
+    z: Mark[int, F(default=None)]
+    a: Mark[str, F(alias="a", description="双盲", examples=["AAAA"])]
+    b: lingxingapi.fields.NonBoolInt | None
+type Batch[T: tuple] = list[T]
+"""
+    fields = Path("src/lingxingapi/fields.py")
+    sources = {path: source, fields: (ROOT / fields).read_text()}
+    issues = rules.sdk_source_issues(source, path, rules.SourceIndex(sources))
+    assert sorted(issue.split(": ")[1].split(" ")[:2] for issue in issues) == [
+        ["BARE_CONTAINER", "tuple"],
+        ["NONE_DEFAULT", "z"],
+        ["OPTIONAL_SCALAR", "b"],
+        ["OPTIONAL_SCALAR", "x"],
+        ["OPTIONAL_SCALAR", "y"],
+    ]
+    issues = list(rules.incremental_issues({}, sources, {}))
+    assert sorted(issue.split(" ")[2] for issue in issues) == [
+        "INTERNAL_TERM",
+        "PLACEHOLDER",
+        "REDUNDANT_ALIAS",
+    ]
+    assert all("Probe.a " in issue for issue in issues)
+
+
+@pytest.mark.parametrize(
+    ("statement", "prefix"),
+    [
+        ("import lingxingapi.finance.shared", "lingxingapi.finance.shared."),
+        ("import lingxingapi.finance.shared as mod", "mod."),
+        ("from lingxingapi.finance.shared import Row, Count", ""),
+    ],
+)
+@pytest.mark.parametrize("alias", ["id", "x", None])
+def test_import_bindings(statement: str, prefix: str, alias: str | None) -> None:
+    shared = Path("src/lingxingapi/finance/shared.py")
+    path = Path(_SCHEMA)
+    parent = f"""from typing import Annotated as A
+from pydantic import Field as Attr, BaseModel
+Count = A[int, Attr(gt=0)]
+Key = A[str, Attr(alias={alias!r})]
+class Row(BaseModel):
+    x: Key
+"""
+    source = f"""from __future__ import annotations
+{statement}
+class Child({prefix}Row):
+    x: str = Field(alias="x")
+    y: {prefix}Count | None
+"""
+    sources = {path: source, shared: parent}
+    issues = rules.sdk_source_issues(source, path, rules.SourceIndex(sources))
+    assert len(issues) == 1 and "OPTIONAL_SCALAR y" in issues[0]
+    issues = list(rules.incremental_issues({shared: parent}, sources, {}))
+    assert sum("REDUNDANT_ALIAS" in issue for issue in issues) == (alias != "id")
+
+
+def test_pydantic_scalar_origins() -> None:
+    names = """PositiveInt NegativeInt NonPositiveInt PositiveFloat NegativeFloat
+        NonPositiveFloat StrictInt StrictFloat StrictStr StrictBool NonNegativeInt
+        NonNegativeFloat FiniteFloat""".split()
+    source = """from __future__ import annotations
+import pydantic.types as pt
+from pydantic import StrictInt as Integer
+class StrictStr(BaseModel): pass
+class Row(BaseModel):
+    child: StrictStr | None
+    items: list[Integer] | None
+    count: Integer | None
+""" + "".join(f"    v{i}: pt.{name} | None\n" for i, name in enumerate(names))
+    issues = rules.sdk_source_issues(source, Path(_SCHEMA))
+    assert len(issues) == len(names) + 1
+    assert all("OPTIONAL_SCALAR" in issue for issue in issues)
+    assert not rules.sdk_source_issues(source, Path(_PARAM))
+
+
+@pytest.mark.parametrize(
+    ("declaration", "invalid"),
+    [
+        ("M[int, F(None)]", True),
+        ("M[int, F(...)]", False),
+        ("M[M[int, F(default=1)], F(default=None)]", True),
+        ("M[M[int, F(default=None)], F(default=1)]", False),
+        ("M[int, F(1)] = None", True),
+        ("M[int, F(None)] = 1", False),
+        ("M[int, F(None)] = F(...)", True),
+        ("M[int, F(None)] = ...", False),
+        ("M[int, F(None)] = F(default=1)", False),
+        ("M[int, F(1)] = F(None)", True),
+    ],
+)
+def test_field_default_precedence(declaration: str, invalid: bool) -> None:
+    source = f"""from __future__ import annotations
+from typing import Annotated as M
+from pydantic import Field as F, BaseModel
+class Row(BaseModel):
+    x: {declaration}
+"""
+    issues = rules.sdk_source_issues(source)
+    assert sum("NONE_DEFAULT" in issue for issue in issues) == invalid
+
+
+def test_metadata_precedence_across_modules() -> None:
+    shared = Path("src/lingxingapi/finance/shared.py")
+    path = Path(_SCHEMA)
+    bad = 'alias="x", description="双盲", examples=["AAAA"]'
+    good = 'alias="id", description="编号", examples=["UK"]'
+    parent = """from typing import Annotated as A
+from pydantic import Field as Attr
+Key = A[str, Attr({})]
+"""
+    source = """from typing import Annotated as M
+from pydantic import Field as F
+from .shared import Key
+class Row(BaseModel):
+    x: M[Key, F({})]
+"""
+    consumer = source.format("")
+    before = {shared: parent.format(good), path: consumer}
+    after = {shared: parent.format(bad), path: consumer}
+    assert len(list(rules.incremental_issues(before, after, {}))) == 3
+    for inner, outer in ((bad, good), (good, bad)):
+        sources = {shared: parent.format(inner), path: source.format(outer)}
+        issues = list(rules.incremental_issues({}, sources, {}))
+        assert len(issues) == (3 if outer == bad else 0)
+        assigned = {**sources, path: sources[path].rstrip() + f" = F({inner})"}
+        assert len(list(rules.incremental_issues({}, assigned, {}))) == (
+            3 if inner == bad else 0
+        )
+        changed = {
+            shared: sources[shared].replace("A[str", "A[int"),
+            path: sources[path].rstrip() + " = 1",
+        }
+        assert not list(rules.incremental_issues(sources, changed, {}))
+
+
+@pytest.mark.parametrize(
+    "template",
+    [
+        "type Batch[T: {}] = list[T]",
+        "def f[T: {}](x: T) -> T: return x",
+        "class X[T: (int, {})]: pass",
+        "class X(dict[str, {}]): pass",
+        "type Batch[T = {}] = list[T]",
+        "type Batch[**P = [{}]] = Callable[P, int]",
+        "type Batch[*Ts = *tuple[{}, ...]] = tuple[*Ts]",
+        'Batch: "TypeAlias" = {}',
+    ],
+)
+def test_generic_declarations(template: str) -> None:
+    source = "from __future__ import annotations\n" + template
+    issues = rules.sdk_source_issues(source.format("tuple"))
+    assert len(issues) == 1 and "BARE_CONTAINER tuple" in issues[0]
+    assert not rules.sdk_source_issues(source.format("tuple[int, ...]"))
+    for path in ("tests/test_reader.py", "scripts/check.py"):
+        assert not rules.sdk_source_issues(source.format("tuple"), Path(path))
+
+
+def test_public_service_names() -> None:
+    allowed = (
+        "返回 Amazon S3 对象的下载地址。",
+        "AWS S3",
+        "S3 对象",
+        "S3 存储桶",
+        "S3 链接",
+        "https://s3.amazonaws.com",
+        "https://example.org/S1a",
+    )
+    forbidden = (
+        "S1a",
+        "S2b",
+        "S3b",
+        "S4a",
+        "Stage 2",
+        "Phase 1",
+        "Wave A",
+        "Spec Gate",
+        "approved-exceptions",
+        "双盲",
+        "盲审",
+        "自治 L0",
+        "自治 L1",
+        "自治 L2",
+        "自治 L3",
+        "Amazon S3，Stage 2",
+    )
+    for text in (*allowed, *forbidden):
+        for source in (_method(text), _row(f"description={text!r}"), _row("", text)):
+            issues = list(rules.incremental_issues({}, {Path(_SCHEMA): source}, {}))
+            assert any("INTERNAL_TERM" in issue for issue in issues) == (
+                text in forbidden
+            ), text
+
+
+@pytest.mark.parametrize("name", [_SCHEMA, _API, _SAMPLE])
+def test_precision_and_padding(name: str) -> None:
+    path = Path(name)
+    for value in (
+        "0.0000",
+        "12.000000",
+        "-0.0000",
+        "+3.0000",
+        "00:00:00.000000",
+        "2026-12-01T00:00:00.000000Z",
+        "1700000000",
+        "1700000000000",
+        "0000",
+        "000000",
+        "SKU0000",
+        "12345",
+        "0.0000x",
+    ):
+        current = {path: _example(name, value)}
+        for previous in ({}, {path: _example(name, "1.7553")}):
+            issues = list(rules.incremental_issues(previous, current, {}))
+            assert bool(issues) == (
+                value in {"0000", "000000", "SKU0000", "12345", "0.0000x"}
+            )
+
+
+def test_git_rename_with_changed_leaf(tmp_path: Path) -> None:
+    git(tmp_path, "init", "-q")
+    data = {"unchanged": "AAAA", "price": "1.7553", "name": "UK", "currency": "GBP"}
+    put(tmp_path / _OLD_SAMPLE, json.dumps(data, indent=2))
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "before")
+    git(tmp_path, "mv", _OLD_SAMPLE, _SAMPLE)
+    put(tmp_path / _SAMPLE, json.dumps({**data, "name": "SKU0000"}, indent=2))
+    status = subprocess.check_output(
+        ["git", "diff", "--name-status", "-M", "HEAD"], cwd=tmp_path, text=True
+    )
+    assert status.startswith("R") and status.split()[1:] == [_OLD_SAMPLE, _SAMPLE]
+    issues = []
+    rules_cli.compare_sources(tmp_path, None, "HEAD", False, False, issues)
+    assert len(issues) == 1 and "PLACEHOLDER ('name',)" in issues[0]
