@@ -3227,6 +3227,80 @@ class Child({prefix}Row):
     assert sum("REDUNDANT_ALIAS" in issue for issue in issues) == (alias != "id")
 
 
+@pytest.mark.parametrize(
+    ("statement", "prefix"),
+    [
+        ("from lingxingapi.fields import NonNegativeInt, FiniteFloat", ""),
+        ("import lingxingapi.fields", "lingxingapi.fields."),
+        ("from lingxingapi import fields", "fields."),
+    ],
+)
+def test_reexported_scalars(statement: str, prefix: str) -> None:
+    path = Path(_SCHEMA)
+    source = f"""from __future__ import annotations
+{statement}
+class Row(BaseModel):
+    count: {prefix}NonNegativeInt | None
+    price: {prefix}FiniteFloat | None
+"""
+    sources = {
+        path: source,
+        Path(
+            "src/lingxingapi/fields.py"
+        ): "from pydantic import NonNegativeInt, FiniteFloat",
+    }
+    issues = rules.sdk_source_issues(source, path, rules.SourceIndex(sources))
+    assert [issue.split()[1:3] for issue in issues] == [
+        ["OPTIONAL_SCALAR", "count"],
+        ["OPTIONAL_SCALAR", "price"],
+    ]
+
+
+@pytest.mark.parametrize("alias", ["id", "x"])
+def test_package_reexports_and_inherited_alias(alias: str) -> None:
+    path = Path(_SCHEMA)
+    package = Path("src/lingxingapi/shared")
+    previous = {
+        package / "__init__.py": "from .bridge import Parent, types as public",
+        package / "bridge.py": "from . import types\nfrom .types import Row as Parent",
+        package / "types.py": f"""from pydantic import NonNegativeInt
+Count = NonNegativeInt
+class Row(BaseModel):
+    x: str = Field(alias={alias!r})
+""",
+    }
+    source = """from __future__ import annotations
+from lingxingapi.shared import Parent, public
+class Child(Parent):
+    x: str = Field(alias="x")
+    y: public.Count | None
+"""
+    sources = {**previous, path: source}
+    issues = rules.sdk_source_issues(source, path, rules.SourceIndex(sources))
+    assert len(issues) == 1 and "OPTIONAL_SCALAR y" in issues[0]
+    issues = list(rules.incremental_issues(previous, sources, {}))
+    assert sum("REDUNDANT_ALIAS" in issue for issue in issues) == (alias == "x")
+
+
+def test_circular_reexports() -> None:
+    path = Path(_SCHEMA)
+    source = """from __future__ import annotations
+from lingxingapi.left import Unknown, Count
+class Row(BaseModel):
+    x: Unknown | None
+    y: Count | None
+"""
+    sources = {
+        path: source,
+        Path("src/lingxingapi/left.py"): "from .right import Unknown, Count",
+        Path("src/lingxingapi/right.py"): (
+            "from .left import Unknown\nfrom pydantic import PositiveInt as Count"
+        ),
+    }
+    issues = rules.sdk_source_issues(source, path, rules.SourceIndex(sources))
+    assert len(issues) == 1 and "OPTIONAL_SCALAR y" in issues[0]
+
+
 def test_pydantic_scalar_origins() -> None:
     names = """PositiveInt NegativeInt NonPositiveInt PositiveFloat NegativeFloat
         NonPositiveFloat StrictInt StrictFloat StrictStr StrictBool NonNegativeInt
@@ -3337,6 +3411,7 @@ def test_public_service_names() -> None:
         "S3 链接",
         "https://s3.amazonaws.com",
         "https://example.org/S1a",
+        "详见[文档](https://example.org/S1a?q=S4a#S3b)下载说明",
     )
     forbidden = (
         "S1a",
@@ -3355,6 +3430,9 @@ def test_public_service_names() -> None:
         "自治 L2",
         "自治 L3",
         "Amazon S3，Stage 2",
+        "详见（https://example.org）双盲",
+        "详见[文档](https://example.org)双盲",
+        "https://example.org、Stage 2",
     )
     for text in (*allowed, *forbidden):
         for source in (_method(text), _row(f"description={text!r}"), _row("", text)):

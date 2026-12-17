@@ -472,6 +472,11 @@ def _arguments(node: ast.Subscript) -> list[ast.expr]:
     return node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
 
 
+def _module_name(path: Path) -> str:
+    module = path.parent if path.name == "__init__.py" else path.with_suffix("")
+    return ".".join(module.parts[1:])
+
+
 class SourceIndex:
     """解析本树导入、类型别名和继承关系，不导入被检模块。"""
 
@@ -484,7 +489,7 @@ class SourceIndex:
         for path, source in sources.items():
             if path.parts[:2] != ("src", "lingxingapi") or path.suffix != ".py":
                 continue
-            module = ".".join(path.with_suffix("").parts[1:])
+            module = _module_name(path)
             tree = self.trees[path] = ast.parse(source)
             names = self.imports[module] = {}
             for node in tree.body:
@@ -492,7 +497,7 @@ class SourceIndex:
                     prefix = node.module or ""
                     if node.level:
                         prefix = ".".join(
-                            module.split(".")[: -node.level]
+                            list(path.parts[1 : -node.level])
                             + ([prefix] if prefix else [])
                         )
                     for item in node.names:
@@ -519,7 +524,22 @@ class SourceIndex:
         name = _name(node)
         first, _, tail = name.partition(".")
         prefix = self.imports[module].get(first, module + "." + first)
-        return prefix + ("." + tail if tail else "")
+        key = prefix + ("." + tail if tail else "")
+        seen = set()
+        while key not in self.classes and key not in self.aliases:
+            owner = key.rpartition(".")[0]
+            # 模块别名后还可有属性，先定位最长的仓内模块前缀。
+            while owner and owner not in self.imports:
+                owner = owner.rpartition(".")[0]
+            if not owner:
+                break
+            attr, dot, tail = key[len(owner) + 1 :].partition(".")
+            target = self.imports[owner].get(attr)
+            if target is None or (owner, attr) in seen:
+                break
+            seen.add((owner, attr))
+            key = target + dot + tail
+        return key
 
     def order(self, key: str) -> list[str]:
         """按 Python 的 C3 顺序找到实际继承的首个同名字段。"""
@@ -624,7 +644,7 @@ class SourceIndex:
 
 
 def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
-    module = ".".join(path.with_suffix("").parts[1:])
+    module = _module_name(path)
     for node in ast.walk(index.trees[path]):
         annotations = []
         if isinstance(node, (ast.arg, ast.AnnAssign)):
@@ -707,7 +727,9 @@ def _prose(text: str) -> Iterator[str]:
         if line.lstrip().startswith(".. code-block::"):
             indent = depth
         else:
-            line = re.sub(r"https?://[^\s，。；]+", " ", line, flags=re.I)
+            line = re.sub(
+                r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'*+,;=%]+", " ", line, flags=re.I
+            )
             yield re.sub(
                 r"(?:Amazon|AWS)\s+S3(?![a-z0-9_])|S3(?=\s*(?:对象|存储|链接|地址|服务|桶|下载|上传|bucket|object))",
                 " ",
@@ -782,7 +804,7 @@ def _leaves(value, path=()):
 
 
 def _declarations(index: SourceIndex, path: Path, source: str):
-    module = ".".join(path.with_suffix("").parts[1:])
+    module = _module_name(path)
     tree = index.trees[path]
     lines = source.splitlines()
     for owner in tree.body:
@@ -870,7 +892,7 @@ def incremental_issues(
             continue
         if path not in index.trees:
             continue
-        module = ".".join(path.with_suffix("").parts[1:])
+        module = _module_name(path)
         old = (
             dict(_declarations(old_index, old_path, before))
             if old_path in old_index.trees
