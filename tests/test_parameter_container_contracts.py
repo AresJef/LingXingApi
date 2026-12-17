@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import asyncio
+from array import array
 from collections import UserDict, UserList
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import ValidationError
@@ -9,7 +12,17 @@ from pydantic import ValidationError
 from lingxingapi.base.param import Parameter
 from lingxingapi.fba.param import ShipmentBoxes, ShipmentDetails, ShipmentTransports, StaID
 from lingxingapi.finance.param import LedgerSummary
-from lingxingapi.product.param import EditLocalProductSupplierQuote, EditProduct
+from lingxingapi.errors import InvalidParametersError
+from lingxingapi.product.api import ProductAPI
+from lingxingapi.product.param import (
+    EditAuxiliaryMaterial,
+    EditBundleProduct,
+    EditLocalProductSupplierQuote,
+    EditProduct,
+    EditProductGlobalAttribute,
+    EditProductSupplierQuote,
+    EditSpuProduct,
+)
 from lingxingapi.sales.param import EditListingOperators
 from lingxingapi.source.param import FbaRemovalOrders, FbaRemovalShipments
 
@@ -54,6 +67,71 @@ def test_text_and_binary_values_are_not_product_batches(field: str, value: objec
     with pytest.raises(ValidationError) as error:
         EditProduct.model_validate({"lsku": "A", "product_name": "B", field: value})
     assert error.value.errors()[0]["loc"][0] == field
+
+
+PRODUCT = {"lsku": "L", "product_name": "N"}
+BUNDLE = {"bundle_sku": "B", "bundle_name": "N"}
+IMAGE = {"image_url": "https://example.test/image.jpg", "is_primary": 1}
+SUPPLIER = {"supplier_id": 1, "is_primary": 1, "quotes": []}
+SPU_ITEM = {"lsku": "L", "product_name": "N", "spu_attributes": [{"attr_id": 1, "attr_value_id": 2}]}
+
+
+@pytest.mark.parametrize(
+    "model, base, field, item",
+    [
+        (EditProduct, PRODUCT, "product_images", IMAGE),
+        (EditProduct, PRODUCT, "combo_items", {"lsku": "C", "product_qty": 1}),
+        (EditProduct, PRODUCT, "supplier_quotes", SUPPLIER),
+        (EditSpuProduct, {"spu": "S", "spu_name": "N"}, "items", SPU_ITEM),
+        (EditBundleProduct, BUNDLE, "items", {"lsku": "C", "bundle_qty": 1}),
+        (EditBundleProduct, BUNDLE, "product_images", IMAGE),
+        (EditAuxiliaryMaterial, {"aux_sku": "A", "aux_name": "N"}, "supplier_quotes", SUPPLIER),
+        (EditProductGlobalAttribute, {"attr_name": "A"}, "attr_values", {"attr_value": "V"}),
+    ],
+)
+def test_product_batch_boundaries(
+    model: type[Parameter], base: dict[str, str], field: str, item: dict[str, object]
+) -> None:
+    key = model.model_fields[field].alias or field
+    for empty in ([], ()):
+        assert model.model_validate_params({**base, field: empty})[key] == []
+    expected = model.model_validate_params({**base, field: [item]})
+    for valid in (MappingProxyType(item), UserDict(item), (item,), UserList([item])):
+        assert model.model_validate_params({**base, field: valid}) == expected
+
+    send = AsyncMock(side_effect=AssertionError("invalid batch reached transport"))
+    api = SimpleNamespace(_request_with_sign=send)
+    edit = getattr(ProductAPI, model.__name__)
+    for invalid in (memoryview(b""), memoryview(b"ab"), range(0), range(2), array("B"), array("i", [1])):
+        with pytest.raises(InvalidParametersError):
+            asyncio.run(edit(api, **base, **{field: invalid}))
+    send.assert_not_called()
+
+
+@pytest.mark.parametrize("model", [EditLocalProductSupplierQuote, EditProductSupplierQuote])
+@pytest.mark.parametrize("field", ["quotes", "price_tiers"])
+def test_nested_quote_batches_require_list_or_tuple(model: type[Parameter], field: str) -> None:
+    tier = {"moq": 1, "price_with_tax": 1.23}
+    pricing = {"currency_code": "CNY", "is_tax_inclusive": 1, "price_tiers": [tier]}
+
+    def payload(value: object) -> dict[str, object]:
+        quotes = value if field == "quotes" else [dict(pricing, price_tiers=value)]
+        return dict(SUPPLIER, quotes=quotes)
+
+    item = pricing if field == "quotes" else tier
+    expected = model.model_validate_params(payload([item]))
+    for valid in (item, (item,)):
+        assert model.model_validate_params(payload(valid)) == expected
+    send = AsyncMock(side_effect=AssertionError("invalid quote reached transport"))
+    api = SimpleNamespace(_request_with_sign=send)
+    edit = ProductAPI.EditProduct if model is EditLocalProductSupplierQuote else ProductAPI.EditAuxiliaryMaterial
+    base = PRODUCT if model is EditLocalProductSupplierQuote else {"aux_sku": "A", "aux_name": "N"}
+    for invalid in (UserList([item]), UserList(), memoryview(b""), range(0)):
+        with pytest.raises(ValidationError):
+            model.model_validate(payload(invalid))
+        with pytest.raises(InvalidParametersError):
+            asyncio.run(edit(api, **base, supplier_quotes=[payload(invalid)]))
+    send.assert_not_called()
 
 
 DATES = {"start_date": "2026-01-01", "end_date": "2026-01-02"}

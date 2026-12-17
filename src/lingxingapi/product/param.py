@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from array import array
 from collections.abc import Mapping, Sequence
 from decimal import Decimal
 from typing import Annotated, Self, TypeGuard
@@ -29,7 +30,7 @@ from lingxingapi.fields import (
 
 
 def _is_batch(v: object) -> TypeGuard[Sequence[object]]:
-    return isinstance(v, Sequence) and not isinstance(v, (str, bytes, bytearray))
+    return isinstance(v, Sequence) and not isinstance(v, (str, bytes, bytearray, memoryview, range, array))
 
 
 def _empty_ids(value: object) -> object:
@@ -238,7 +239,7 @@ class EditProductQuotePricing(Parameter):
     @field_validator("price_tiers", mode="before")
     @classmethod
     def _validate_price_tiers(cls, v: object) -> list[dict[str, object]]:
-        if not _is_batch(v):
+        if not isinstance(v, (list, tuple)):
             return [EditProductQuotePriceTier.model_validate_params(v)]
         else:
             return [EditProductQuotePriceTier.model_validate_params(i) for i in v]
@@ -291,7 +292,7 @@ class _QuoteTerms(Parameter):
     @field_validator("quotes", mode="before")
     @classmethod
     def _validate_quotes(cls, v: object) -> list[dict[str, object]]:
-        if not _is_batch(v):
+        if not isinstance(v, (list, tuple)):
             return [EditProductQuotePricing.model_validate_params(v)]
         else:
             return [EditProductQuotePricing.model_validate_params(i) for i in v]
