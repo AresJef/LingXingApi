@@ -1,0 +1,290 @@
+"""共享字段的输入、序列化和响应结构契约。"""
+
+import json
+import math
+from collections import UserDict
+from typing import Annotated, Any
+
+import pytest
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    ValidationError,
+    field_serializer,
+)
+from response_contract import contract_issues
+
+from lingxingapi import errors, fields
+from lingxingapi.base.schema import (
+    AttachmentFile,
+    BaseResponse,
+    CustomField,
+    FlattenDataList,
+    FlattenDataRecords,
+    ResponseResult,
+    ResponseV2,
+    SpuProductAttribute,
+    TagInfo,
+)
+
+NUMBERS = (
+    fields.NonBoolInt,
+    fields.NonBoolNonNegativeInt,
+    fields.NonNegativeFloat,
+    fields.FiniteNumber,
+    fields.FiniteNumberOrStr,
+)
+
+
+@pytest.mark.parametrize("annotation", NUMBERS)
+@pytest.mark.parametrize("strict", [None, True, False])
+@pytest.mark.parametrize("json_input", [True, False])
+def test_numeric_inputs(annotation, strict, json_input):
+    adapter = TypeAdapter(annotation | None)
+
+    def validate(value):
+        if json_input:
+            return adapter.validate_json(json.dumps(value), strict=strict)
+        return adapter.validate_python(value, strict=strict)
+
+    assert validate(None) is None
+    for value in (
+        True,
+        False,
+        math.nan,
+        math.inf,
+        -math.inf,
+        {},
+        [],
+        " NaN ",
+        "+nan",
+        "-NaN",
+        "inf",
+        "+inf",
+        "-inf",
+        "infinity",
+        "+INFINITY",
+        "-Infinity",
+    ):
+        with pytest.raises(ValidationError):
+            validate(value)
+    for value in (0, 1, 10001):
+        assert validate(value) == value
+    if annotation in (fields.NonBoolNonNegativeInt, fields.NonNegativeFloat):
+        with pytest.raises(ValidationError):
+            validate(-2)
+    else:
+        assert validate(-2) == -2
+    if annotation == fields.FiniteNumberOrStr:
+        for text in ("USD", "12.34", "-1.50", "info", "infinite", "", "1", "0"):
+            assert validate(text) == text
+    elif strict:
+        with pytest.raises(ValidationError):
+            validate("10001")
+    else:
+        assert validate("10001") == 10001
+        assert validate("0") == 0
+        if annotation == fields.FiniteNumber:
+            assert validate("-1.5") == -1.5
+        if annotation == fields.NonBoolInt:
+            assert validate("-2") == -2
+
+
+@pytest.mark.parametrize("annotation", NUMBERS)
+@pytest.mark.parametrize("scope", ["model", "field", "default"])
+def test_strict_scope(annotation, scope):
+    class Model(BaseModel):
+        model_config = ConfigDict(strict=scope == "model")
+        value: annotation = Field(strict=True) if scope == "field" else Field()
+
+    for validate in (
+        Model.model_validate,
+        lambda v: Model.model_validate_json(json.dumps(v)),
+    ):
+        assert validate({"value": 1}).value == 1
+        with pytest.raises(ValidationError):
+            validate({"value": True})
+        if annotation == fields.FiniteNumberOrStr:
+            assert validate({"value": "2"}).value == "2"
+        elif scope == "default":
+            assert validate({"value": "2"}).value == 2
+        else:
+            with pytest.raises(ValidationError):
+                validate({"value": "2"})
+
+
+class Ratio(BaseModel):
+    aux_ratio_qty: Annotated[int, Field(ge=0, le=10), fields.NonBool]
+    sku_ratio_qty: Annotated[int, Field(le=10), fields.NonBool]
+    box_qty: fields.NonBoolNonNegativeInt | None
+
+    @field_serializer(
+        "aux_ratio_qty", "sku_ratio_qty", "box_qty", when_used="unless-none"
+    )
+    def serialize_quantity(self, value: int) -> str:
+        return str(value)
+
+
+def test_quantity_schema_and_wire():
+    inputs = Ratio.model_json_schema(mode="validation")["properties"]
+    outputs = Ratio.model_json_schema(mode="serialization")["properties"]
+    for name in ("aux_ratio_qty", "sku_ratio_qty"):
+        assert inputs[name]["type"] == "integer"
+        assert inputs[name]["maximum"] == 10
+        assert outputs[name]["type"] == "string"
+        with pytest.raises(ValidationError):
+            Ratio.model_validate(
+                {"aux_ratio_qty": 1, "sku_ratio_qty": 1, "box_qty": None, name: 11}
+            )
+    assert inputs["aux_ratio_qty"]["minimum"] == 0
+    assert "minimum" not in inputs["sku_ratio_qty"]
+    assert inputs["box_qty"]["anyOf"] == [
+        {"minimum": 0, "type": "integer"},
+        {"type": "null"},
+    ]
+    assert outputs["box_qty"]["anyOf"] == [{"type": "null"}, {"type": "string"}]
+    for box in (None, 2):
+        model = Ratio(aux_ratio_qty=10, sku_ratio_qty=-2, box_qty=box)
+        assert model.model_dump(mode="json") == {
+            "aux_ratio_qty": "10",
+            "sku_ratio_qty": "-2",
+            "box_qty": None if box is None else "2",
+        }
+
+
+@pytest.mark.parametrize(
+    ("annotation", "value", "expected"),
+    [
+        (fields.NonNegativeInt, True, 1),
+        (fields.NonEmptyStr, "x", "x"),
+        (fields.CountryCode, "CN", "CN"),
+        (fields.CurrencyCode, "USD", "USD"),
+        (fields.IntOrNone2Zero, None, 0),
+        (fields.FloatOrNone2Zero, "", 0.0),
+        (fields.StrOrNone2Blank, None, ""),
+        (fields.ListOrNone2Empty[int], None, []),
+        (fields.ResponseMessage, None, "success"),
+        (fields.ResponseTime, "2024-02-01", "2024-02-01"),
+        (fields.AllowEmptyNonNegativeIntList, [], []),
+        (fields.NonNegativeIntList, 2, [2]),
+        (fields.IntList, (-1, 0), [-1, 0]),
+        (fields.NonEmptyStrList, " a ", ["a"]),
+        (fields.RawStrList, " a ", [" a "]),
+        (fields.CsvNonNegativeInts, [1, 2], "1,2"),
+        (fields.CsvNonEmptyStrs, [" a ", "b"], "a,b"),
+        (fields.DateStr, "2024-02-29", "2024-02-29"),
+        (fields.MonthStr, "2024-02-29", "2024-02"),
+        (fields.DateTimeStr, "2024-02-29", "2024-02-29 00:00:00"),
+        (fields.ResponseDateStr, "2024-02", "2024-02-01"),
+        (fields.ResponseDateStr, "2024-02-29", "2024-02-29"),
+        (fields.CommaSeparatedList[str], None, []),
+        (fields.CommaSeparatedList[str], "", []),
+        (fields.CommaSeparatedList[str], "a,, a,a", ["a", "", " a", "a"]),
+        (fields.CommaSeparatedList[int], "1.0,2", [1, 2]),
+    ],
+)
+def test_shared_fields(annotation, value, expected):
+    adapter = TypeAdapter(annotation)
+    assert adapter.validate_python(value) == expected
+    assert adapter.validate_json(json.dumps(value)) == expected
+
+
+@pytest.mark.parametrize("value", [False, {}, [], 1, "invalid"])
+def test_invalid_response_values(value):
+    for annotation in (fields.ResponseDateStr, fields.CommaSeparatedList[int]):
+        with pytest.raises(ValidationError):
+            TypeAdapter(annotation).validate_python(value)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        [],
+        {},
+        {"data": None},
+        {"data": []},
+        {"data": {}},
+        {"data": {"records": [], "total": "bad", "token": "private"}},
+    ],
+)
+def test_flatten_invalid(value):
+    with pytest.raises(errors.ResponseDataError) as caught:
+        FlattenDataRecords.model_validate(value)
+    assert caught.value.__context__ is None
+    assert "private" not in str(caught.value)
+
+
+def test_flatten_copy_and_total():
+    for value in (None, {"id": 1}, [1]):
+        data = UserDict(data=UserDict(list=value, total=3), total=2)
+        result = FlattenDataList._flatten_data(data)
+        assert result["data"] is value
+        assert result["total"] == 3
+        assert data["data"]["list"] is value and data["total"] == 2
+
+
+@pytest.mark.parametrize(
+    "model", [TagInfo, AttachmentFile, SpuProductAttribute, CustomField]
+)
+def test_common_metadata(model):
+    payload = {}
+    for name, field in model.model_fields.items():
+        assert field.description and len(field.examples) == 1
+        assert field.validation_alias != name
+        payload[field.validation_alias or name] = field.examples[0]
+    assert model.model_validate(payload).model_dump() == {
+        name: field.examples[0] for name, field in model.model_fields.items()
+    }
+    assert AttachmentFile(file_id=1, file_name="x").file_type == 0
+    assert AttachmentFile(file_id=1, file_name="x").file_url == ""
+    assert ResponseResult.model_fields["data"].annotation is object
+    assert ResponseResult().data is None
+
+
+@pytest.mark.parametrize("item", [{}, []])
+def test_unstructured_lists(item):
+    for annotation in (list, list[object], list[Any], fields.ListOrNone2Empty[object]):
+        assert contract_issues([item], annotation) == [
+            "$: 覆盖不足，模型未声明列表元素结构"
+        ]
+    for model, alias in ((BaseResponse, "error_details"), (ResponseV2, "errorDetails")):
+        payload = model().model_dump(by_alias=True)
+        raw = {
+            (field.validation_alias or name)
+            if isinstance(field.validation_alias, str)
+            else name: payload[name]
+            for name, field in model.model_fields.items()
+        }
+        raw[alias] = None
+        assert not contract_issues(raw, model)
+        assert model.model_validate(raw).errors == []
+        raw[alias] = [item]
+        assert contract_issues(raw, model) == [
+            f"$.{alias}: 覆盖不足，模型未声明列表元素结构"
+        ]
+
+
+def test_nullable_order_and_float_bounds():
+    with pytest.raises(TypeError, match="可空联合"):
+        TypeAdapter(Annotated[int | None, fields.NonBool])
+    bounded = TypeAdapter(
+        Annotated[float, Field(ge=0, le=5, allow_inf_nan=False), fields.NonBool]
+    )
+    assert bounded.validate_python("5") == 5.0
+    assert bounded.json_schema() == {"type": "number", "minimum": 0, "maximum": 5}
+    for value in (True, -1, 5.01):
+        with pytest.raises(ValidationError):
+            bounded.validate_python(value)
+
+
+def test_null_errors_require_converter():
+    class PlainErrors(BaseResponse):
+        errors: list[object]
+
+    payload = PlainErrors(errors=[]).model_dump()
+    payload["errors"] = None
+    assert contract_issues(payload, PlainErrors)
+    assert contract_issues(payload, BaseResponse, direction="output")

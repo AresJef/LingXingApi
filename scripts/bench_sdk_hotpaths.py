@@ -131,6 +131,8 @@ def scenarios():
             mode = response_mode
         else:
             target = getattr(fields, name, fallback)
+            if name == "CommaSeparatedList" and target.__parameters__:
+                target = target[str]
             mode = "baseline" if target is fallback else "candidate"
         yield name, mode, TypeAdapter(target), dense, sparse, reject
 

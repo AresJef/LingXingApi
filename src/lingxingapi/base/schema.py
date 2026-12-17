@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
+from typing import ClassVar, Self, cast
 
 from pydantic import AliasChoices, BaseModel, Field, model_validator
 
@@ -13,13 +13,6 @@ from lingxingapi.fields import (
     StrOrNone2Blank,
     default_response_time,
 )
-
-
-if TYPE_CHECKING:
-    _ResponseErrors = ListOrNone2Empty[object]
-else:
-    # 离线契约检查用未绑定的元素类型识别尚无非空结构证据的错误列表。
-    _ResponseErrors = ListOrNone2Empty
 
 
 # Token 令牌 --------------------------------------------------------------------------------------------------------------------
@@ -36,44 +29,87 @@ class Token(BaseModel):
 class TagInfo(BaseModel):
     """商品的标签信息."""
 
-    # 领星标签ID (GlobalTag.tag_id) [原字段 'global_tag_id']
-    tag_id: int = Field(validation_alias="global_tag_id")
-    # 领星标签名称 (GlobalTag.tag_name) [原字段 'tag_name']
-    tag_name: str = Field(validation_alias="tag_name")
-    # 领星标签颜色 (如: "#FF0000") [原字段 'color']
-    tag_color: str = Field(validation_alias="color")
+    tag_id: int = Field(
+        description="领星标签 ID [原字段 'global_tag_id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="global_tag_id",
+    )
+    tag_name: str = Field(
+        description="领星标签名称。",
+        examples=["示例"],
+    )
+    tag_color: str = Field(
+        description="领星标签颜色的十六进制色值 [原字段 'color']",
+        examples=["#00B51E"],
+        # - - - - - - - - - -
+        validation_alias="color",
+    )
 
 
 class AttachmentFile(BaseModel):
     """附件信息"""
 
-    # 文件ID
-    file_id: int
-    # 文件名称
-    file_name: str
-    # 文件类型 (0: 未知, 1: 图片, 2: 压缩包)
-    file_type: int = 0
-    # 文件链接
-    file_url: str = ""
+    file_id: int = Field(
+        description="文件 ID。",
+        examples=[10064],
+    )
+    file_name: str = Field(
+        description="文件名称。",
+        examples=["质检图片.jpg"],
+    )
+    file_type: int = Field(
+        description="文件类型，0 表示未知，1 表示图片，2 表示压缩包。",
+        examples=[1],
+        # - - - - - - - - - -
+        default=0,
+    )
+    file_url: str = Field(
+        description="文件链接。",
+        examples=["/api/file/previewimg/id/10064/type/0.html"],
+        # - - - - - - - - - -
+        default="",
+    )
 
 
 class SpuProductAttribute(BaseModel):
     """SPU 商品属性"""
 
-    attr_id: int = Field(description="商品属性 ID。")
-    attr_name: str = Field(description="商品属性名称。")
-    attr_value: str = Field(description="商品属性值。")
+    attr_id: int = Field(
+        description="商品属性 ID。",
+        examples=[10001],
+    )
+    attr_name: str = Field(
+        description="商品属性名称。",
+        examples=["示例"],
+    )
+    attr_value: str = Field(
+        description="商品属性值。",
+        examples=["示例"],
+    )
 
 
 class CustomField(BaseModel):
     """自定义字段"""
 
-    # 自定义字段ID
-    field_id: int = Field(validation_alias="id")
-    # 自定义字段名称
-    field_name: str = Field(validation_alias="name")
-    # 自定义字段值
-    field_value: str = Field(validation_alias="val_text")
+    field_id: int = Field(
+        description="自定义字段 ID [原字段 'id']",
+        examples=[10001],
+        # - - - - - - - - - -
+        validation_alias="id",
+    )
+    field_name: str = Field(
+        description="自定义字段名称 [原字段 'name']",
+        examples=["示例"],
+        # - - - - - - - - - -
+        validation_alias="name",
+    )
+    field_value: str = Field(
+        description="自定义字段值 [原字段 'val_text']",
+        examples=["示例"],
+        # - - - - - - - - - -
+        validation_alias="val_text",
+    )
 
 
 class BaseResponse(BaseModel):
@@ -84,7 +120,7 @@ class BaseResponse(BaseModel):
     # 提示信息
     message: ResponseMessage = Field(default="success", validation_alias=AliasChoices("message", "msg"))
     # 错误信息
-    errors: _ResponseErrors = Field(default_factory=list, validation_alias="error_details")
+    errors: ListOrNone2Empty[object] = Field(default_factory=list, validation_alias="error_details")
     # 请求链路id
     request_id: StrOrNone2Blank = ""
     # 响应时间
@@ -136,7 +172,7 @@ class ResponseV2(ResponseV1):
     """响应数据 - 驼峰命名"""
 
     # 错误信息
-    errors: _ResponseErrors = Field(default_factory=list, validation_alias="errorDetails")
+    errors: ListOrNone2Empty[object] = Field(default_factory=list, validation_alias="errorDetails")
     # 请求链路id
     request_id: StrOrNone2Blank = Field("", validation_alias="requestId")
     # 响应时间
@@ -147,7 +183,7 @@ class ResponseResult(BaseResponse):
     """响应结果"""
 
     # 响应结果
-    data: Any = None
+    data: object = None
 
 
 # 特殊 Schema -------------------------------------------------------------------------------------------------------------------
@@ -160,20 +196,25 @@ class FlattenDataMixin(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _flatten_data(cls, data: dict[str, object]) -> dict[str, object]:
-        """复制响应并提取嵌套列表，仅按配置提升总数。"""
+        """复制响应并提取嵌套记录，仅按配置提升总数。"""
+        result: dict[str, object] | None = None
         try:
-            # 模型校验前只取值和比较，不强转原始 total 或改变异常路径。
-            inner = cast(Mapping[str, object], data.get("data", {}))
-            result = {**data, "data": inner.get(cls._flatten_key, [])}
-            if cls._hoist_total:
-                result["total"] = max(
-                    cast(int, inner.get("total", 0)), cast(int, data.get("total", 0))
-                )
-            return result
-        except (AttributeError, TypeError, ValueError):
+            if isinstance(data, (dict, Mapping)) and "data" in data:
+                inner = data["data"]
+                if isinstance(inner, (dict, Mapping)) and cls._flatten_key in inner:
+                    result = {**data, "data": inner[cls._flatten_key]}
+                    if cls._hoist_total:
+                        result["total"] = max(
+                            cast(int, inner.get("total", 0)), cast(int, data.get("total", 0))
+                        )
+                    return result
+        except (AttributeError, KeyError, TypeError, ValueError):
             # 退出异常处理后再抛出，避免上下文持有原始响应。
             pass
-        raise errors.ResponseDataError(cls.__name__, data=data)
+        error = errors.ResponseDataError(cls.__name__, data=data)
+        del data
+        inner = result = None
+        raise error
 
 
 class FlattenDataRecords(FlattenDataMixin):

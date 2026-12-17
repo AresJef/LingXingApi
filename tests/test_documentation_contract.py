@@ -6,7 +6,7 @@ import ast
 from copy import deepcopy
 import json
 from pathlib import Path
-from typing import Any, get_type_hints
+from typing import get_type_hints
 
 import pytest
 from pydantic import AliasChoices, AliasPath, BaseModel, Field
@@ -113,7 +113,7 @@ def test_completed_response_data_metadata_and_single_element_example_match_publi
     model = get_type_hints(method)['return']
     shown = validate_documentation(method, model, allow_empty=approved_empty)
     if method is BasicAPI.EditExchangeRate:
-        assert model is ResponseResult and model.model_fields['data'].annotation is Any
+        assert model is ResponseResult and model.model_fields['data'].annotation is object
         assert model.model_fields['data'].default is None and shown['data'] is None
         return  # 共享base不改；成功/失败均无集合，不补造列表。
     field = model.model_fields['data']

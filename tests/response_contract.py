@@ -6,7 +6,7 @@ import copy
 import json
 import types
 from collections.abc import Callable, Iterable
-from typing import Any, NoReturn, TypeVar, Union, get_args, get_origin
+from typing import Annotated, Any, NoReturn, TypeVar, Union, get_args, get_origin
 
 from pydantic import AliasChoices, BaseModel, ValidationError
 from pydantic.fields import FieldInfo
@@ -68,6 +68,8 @@ def field_keys(model: type[BaseModel], direction: str = "input") -> dict[str, tu
 def contract_issues(value: object, annotation: object, path: str = "$", direction: str = "input") -> list[str]:
     """只核对字段及可观察的嵌套结构；类型、约束与转换由完整Schema验证。"""
     origin, args = get_origin(annotation), get_args(annotation)
+    if origin is Annotated:
+        return contract_issues(value, args[0], path, direction)
     if origin in (Union, types.UnionType):
         if value is None and has_model(annotation):
             return [f"{path}: 覆盖不足，null 无法观察嵌套模型字段"]
@@ -94,16 +96,12 @@ def contract_issues(value: object, annotation: object, path: str = "$", directio
                 key = present[0]
                 if name == "errors" and issubclass(annotation, BaseResponse):
                     value_at_key = value[key]
-                    uses_untyped_adapter = annotation.model_fields[name].rebuild_annotation() == ListOrNone2Empty
+                    converts_null = get_args(ListOrNone2Empty)[1] in annotation.model_fields[name].metadata
                     if _successful_response(value):
                         if type(value_at_key) is list and not value_at_key:
                             continue  # 仅豁免成功响应的空错误列表。
-                        if direction == "input" and value_at_key is None and uses_untyped_adapter:
+                        if direction == "input" and value_at_key is None and converts_null:
                             continue  # 完整注解明确将输入 null 转为 []。
-                    if (uses_untyped_adapter and type(value_at_key) is list
-                            and any(isinstance(item, (dict, list)) for item in value_at_key)):
-                        issues.append(f"{path}.{key}: 覆盖不足，模型未声明列表元素结构")
-                        continue
                 issues += contract_issues(value[key], keys[key][1], f"{path}.{key}", direction)
         return issues
     if origin is list or annotation is list:
@@ -111,7 +109,7 @@ def contract_issues(value: object, annotation: object, path: str = "$", directio
             return [f"{path}: JSON 类型应为 array，实际 {type(value).__name__}"]
         if not value:
             return [f"{path}: 覆盖不足，空列表无法观察元素结构"]
-        if not args and any(isinstance(item, (dict, list)) for item in value):
+        if (not args or args[0] in (object, Any)) and any(isinstance(item, (dict, list)) for item in value):
             return [f"{path}: 覆盖不足，模型未声明列表元素结构"]
         return [issue for index, item in enumerate(value) for issue in contract_issues(item, args[0], f"{path}[{index}]", direction)] if args else []
     if origin is dict or annotation is dict:

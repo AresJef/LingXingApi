@@ -1,23 +1,100 @@
 from __future__ import annotations
 
 import datetime
-from typing import Annotated, TypeAlias, TypeVar
+from typing import Annotated, TypeAlias, TypeVar, get_args
 
 from pydantic import (
     BeforeValidator,
     Field,
-    NonNegativeFloat,
+    FiniteFloat,
+    GetCoreSchemaHandler,
+    GetJsonSchemaHandler,
     NonNegativeInt,
     StringConstraints,
     TypeAdapter,
 )
+from pydantic.json_schema import JsonSchemaValue
+from pydantic_core import CoreSchema, core_schema
+from rstimes import parse_str
 
-from lingxingapi.utils import _format_date, _format_datetime, _format_month, parse_datetime
+from lingxingapi.utils import DEFAULT_DATE, _format_date, _format_datetime, _format_month, parse_datetime
 
 # Custom Field -----------------------------------------------------------------------------------------------------------------
 NonEmptyStr: TypeAlias = Annotated[str, Field(min_length=1)]  # 非空字符串
 CountryCode: TypeAlias = Annotated[str, Field(min_length=2, max_length=2)]  # 国家代码, 2位字符
 CurrencyCode: TypeAlias = Annotated[str, Field(min_length=3, max_length=3)]  # 货币代码, 3位字符
+
+
+class NonBool:
+    """在数值转换前拒绝布尔值。上下限放在此标记之前，可空联合放在外层。"""
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source: object, handler: GetCoreSchemaHandler
+    ) -> CoreSchema:
+        members = get_args(source)
+        if type(None) in members:
+            raise TypeError("可空联合必须放在 NonBool 守卫外层")
+        if members:
+            # 字段级 strict 约束必须分别施加在联合的每个分支上。
+            numeric: CoreSchema = core_schema.union_schema([handler(member) for member in members])
+            strict: CoreSchema = core_schema.union_schema([
+                {**choice, "strict": True} for choice in numeric["choices"]
+            ])
+        else:
+            numeric = handler(source)
+            strict = {**numeric, "strict": True}
+
+        # 仅把布尔值和非有限数文本转为 None，交由内层非空数值校验拒绝。
+        sentinel = core_schema.with_default_schema(
+            core_schema.none_schema(), on_error="default", default=None
+        )
+        guards: list[CoreSchema] = []
+        if str in members:
+            forbidden = core_schema.str_schema(
+                pattern=r"(?i)^\s*[+-]?(?:nan|inf(?:inity)?)\s*$"
+            )
+            guards.append(core_schema.chain_schema([forbidden, sentinel]))
+
+        # 调用级 strict=False 可覆盖严格设置。smart 联合让原始数字和字符串
+        # 优先于宽松布尔转换，在 Python 和 JSON 输入中都只拦截真正的布尔值。
+        boolean = core_schema.chain_schema([core_schema.bool_schema(strict=True), sentinel])
+        guard = core_schema.union_schema(
+            [boolean, *guards, core_schema.any_schema()],
+            metadata={
+                # chain 的输入文档取首步，守卫本身沿用内层数值约束。
+                "pydantic_js_annotation_functions": [
+                    lambda schema, generate: generate(numeric)
+                ]
+            },
+        )
+        return core_schema.lax_or_strict_schema(
+            core_schema.chain_schema([guard, numeric]),
+            core_schema.chain_schema([guard, strict]),
+        )
+
+    @classmethod
+    def __get_pydantic_json_schema__(
+        cls, schema: CoreSchema, handler: GetJsonSchemaHandler
+    ) -> JsonSchemaValue:
+        return handler(schema)
+
+
+NonBoolNonNegativeInt: TypeAlias = Annotated[int, Field(ge=0), NonBool]
+NonBoolInt: TypeAlias = Annotated[int, NonBool]
+NonNegativeFloat: TypeAlias = Annotated[FiniteFloat, Field(ge=0), NonBool]
+FiniteNumber: TypeAlias = Annotated[int | FiniteFloat, NonBool]
+FiniteNumberOrStr: TypeAlias = Annotated[str | int | FiniteFloat, NonBool]
+
+
+def parse_response_date(value: str) -> str:
+    """将响应日期格式化为 YYYY-MM-DD，年月取当月首日。"""
+    if not isinstance(value, str):
+        raise ValueError("响应日期必须是字符串")
+    return _format_date(parse_str(value, default=DEFAULT_DATE))
+
+
+ResponseDateStr: TypeAlias = Annotated[str, BeforeValidator(parse_response_date)]
 
 
 def _int_or_none_to_zero(value: object) -> object:
@@ -38,6 +115,17 @@ StrOrNone2Blank: TypeAlias = Annotated[str, BeforeValidator(_str_or_none_to_blan
 
 
 _T = TypeVar("_T")
+
+
+def _comma_separated_list(value: object) -> list[str]:
+    if value is None:
+        return []
+    if not isinstance(value, str):
+        raise ValueError("逗号分隔的列表必须是字符串")
+    return value.split(",") if value else []
+
+
+CommaSeparatedList: TypeAlias = Annotated[list[_T], BeforeValidator(_comma_separated_list)]
 
 
 def _list_or_none_to_empty(value: object) -> object:
@@ -122,6 +210,14 @@ MonthStr: TypeAlias = Annotated[str, BeforeValidator(_month)]
 DateTimeStr: TypeAlias = Annotated[str, BeforeValidator(_datetime)]
 
 __all__ = [
+    "NonBool",
+    "NonBoolNonNegativeInt",
+    "NonBoolInt",
+    "FiniteNumber",
+    "FiniteNumberOrStr",
+    "ResponseDateStr",
+    "parse_response_date",
+    "CommaSeparatedList",
     "NonNegativeInt",
     "NonNegativeFloat",
     "NonEmptyStr",
