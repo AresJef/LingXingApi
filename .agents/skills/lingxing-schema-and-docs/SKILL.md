@@ -11,7 +11,7 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 从实际 Parameter 和返回类型追到嵌套模型、容器、联合分支、业务父类和 validator。共享定义按接口上下文核对，引用不扩大改写权限。面向最终使用者以简体中文编写说明，逐项核对 `description`、`examples` 和 `api.py` 的 docstring 三方一致。
 
-按[特例台账](../../references/approved-exceptions.md)核对原始样本和证据键。命名与类型手册的适用条件见[项目蓝图](../../../docs/project-blueprint.md#sdk-命名与类型规范手册)。
+按[命名与类型手册](../../references/sdk-conventions.md)核对命名、类型、分区、单文件样本和附录中的证据键。
 
 ## 字段与类型
 
@@ -43,7 +43,7 @@ description: 编写和复核领星 Parameter、Schema、validator、API docstrin
 
 - 从核验脱敏来源经真实模型默认 `model_dump()` 取得公开字段和精确输出类型，不拿 wire JSON 代替，不为示例改验证或序列化模式。`Field.examples` 外层列表只装一个典型字段值，保留自然嵌套，须可 JSON 序列化，不写成 default，不解析或截断不透明 JSON 字符串。
 - docstring 和模型 examples 内每层非空列表只展示首个完整代表项，递归保留对象字段和说明，空列表仍空。旧合法尾省略号可留，不新增到真实数据或 Field.examples。单项展示与约束冲突时报告准确路径，勿造非法值。raw/pass/fixture 与运行输出保持完整，response_count、total_count、嵌套数量及汇总保留原值和含义。
-- 查完整 fixture 与合格补充证据，避免只看首条。优先有信息的非空值。data 子树可有据组合不同合格记录，保持 ID、枚举、表达式、数量和明细一致。广告指标必须整行取自连贯真实记录，禁止拼造或改数。仅根 request_id、response_time 可按既定风格虚构，其他外层业务字段与计数保持。
+- 查完整 fixture 与合格补充证据，避免只看首条。优先有信息的非空值。data 子树可有据组合不同合格记录，保持 ID、枚举、表达式、数量和明细一致。广告指标必须整行取自连贯真实记录，禁止拼造或改数。根 request_id、response_time 按[脱敏流程](../lingxing-redaction/SKILL.md)处理，其他外层业务字段与计数保持。
 - 静态示例逐字段留来源路径、对象路径和当时 SHA256。合法重采、虚构 ID 重分配或重排不强制重写。当前真实 fixture 另验完整契约，不为文档误报放宽 Schema。
 
 ## 示例空缺与历史回补

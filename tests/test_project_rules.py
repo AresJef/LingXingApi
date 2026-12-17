@@ -22,6 +22,7 @@ import pytest
 from support import hygiene_checks as hygiene
 from support import source_checks as rules
 
+PRIVATE_ROOT = "tools" + "/"
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
     "check_project_rules", ROOT / "scripts/check_project_rules.py"
@@ -712,11 +713,11 @@ def test_governance_requires_every_entry(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "name,content",
     [
-        (hygiene.EXCEPTIONS, "tools/private"),
+        (hygiene.CONVENTIONS, f"{PRIVATE_ROOT}private"),
         ("AGENTS.md", "\n" * 151),
         ("AGENTS.md", "[old](PROJECT_RULES.md)"),
         ("README.md", "[bad][ref]\n\n[ref]: missing.md"),
-        ("docs/guide.md", "[bad](../tools/private)"),
+        ("docs/guide.md", f"[bad](../{PRIVATE_ROOT}private)"),
         (".agents/more.md", "[missing](gone.md)"),
         (
             "orca.yaml",
@@ -865,7 +866,7 @@ def test_git_inventory_rejects_only_private_roots(tmp_path: Path) -> None:
         put(tmp_path / name)
     git(tmp_path, "add", "-f", ".")
     names = [
-        "tools/a.py",
+        f"{PRIVATE_ROOT}a.py",
         "tasks/note",
         "PROJECT_RULES.md",
         ".env",
@@ -934,13 +935,13 @@ def test_private_paths_have_no_file_exemptions(tmp_path: Path) -> None:
         file = f"tests/test_fba_{name}_documentation.py"
         put(
             tmp_path / file,
-            '@pytest.mark.parametrize("directory", ("tools/'
-            'data_raw", "tools/' 'data_pass", "tests/fixtures"))\n'
+            f'@pytest.mark.parametrize("directory", ("{PRIVATE_ROOT}data_raw", '
+            f'"{PRIVATE_ROOT}data_pass", "tests/fixtures"))\n'
             'def case(): pass',
         )
         expected.append(f"{file}:1: PRIVATE_DATA")
         for directory in ("data_raw", "data_pass"):
-            assert hygiene._text_issues(Path(file), f'# tools/{directory}') == [
+            assert hygiene._text_issues(Path(file), f'# {PRIVATE_ROOT}{directory}') == [
                 f"{file}:1: PRIVATE_DATA"
             ]
     assert hygiene.hygiene_issues(tmp_path) == expected
@@ -980,8 +981,9 @@ def test_platform_descriptions_are_public() -> None:
 
 
 def test_annotated_credentials_outside_sdk_and_gate_directories() -> None:
-    source = 'import tools\n# tools/data_' + 'raw\naccess_token: str = (\n    "x"\n)'
+    source = f'import tools\n# {PRIVATE_ROOT}data_raw\naccess_token: str = (\n    "x"\n)'
     assert hygiene._text_issues(Path("sample.py"), source) == [
+        "sample.py:2: PRIVATE_DATA",
         "sample.py:3: PRIVATE_TEXT"
     ]
 
@@ -1155,8 +1157,8 @@ def test_native_token_examples_and_references(tmp_path: Path) -> None:
         "imp" + "ort tools",
         "fro" + "m tools.x import y",
         "import os, tools.x",
-        'directory="tools/' + 'data_raw"',
-        'directory="tools/' + 'data_pass"',
+        f'directory="{PRIVATE_ROOT}data_raw"',
+        f'directory="{PRIVATE_ROOT}data_pass"',
     ],
 )
 def test_private_python_dependency(tmp_path: Path, source: str) -> None:
@@ -1783,9 +1785,9 @@ def test_markdown_code_links_and_images(tmp_path: Path) -> None:
     put(
         path,
         path.read_text()
-        + "`code` ![x](gone.png) [bad](%2e%2e/a) [ref]: test\n[bad]: tools/a\n",
+        + f"`code` ![x](gone.png) [bad](%2e%2e/a) [ref]: test\n[bad]: {PRIVATE_ROOT}a\n",
     )
-    assert len(hygiene.hygiene_issues(tmp_path)) == 3
+    assert len(hygiene.hygiene_issues(tmp_path)) == 4
     link = tmp_path / "alias.md"
     link.symlink_to(tmp_path / "docs/architecture.md")
     put(path, "[link](alias.md)")
@@ -1812,10 +1814,10 @@ def test_rules_loaded_from_this_checkout() -> None:
         "docs/example.py",
         ".agents/skills/example.py",
         "keys.txt",
-        "tools/tests/check.py",
+        f"{PRIVATE_ROOT}tests/check.py",
         "metadata/notes.md",
-        "tools/api.pxd",
-        "tools/api.pyx",
+        f"{PRIVATE_ROOT}api.pxd",
+        f"{PRIVATE_ROOT}api.pyx",
         "nested/setup.cfg",
     ],
 )
@@ -2050,12 +2052,12 @@ def test_wrapped_nested_and_quoted_markdown(tmp_path: Path) -> None:
     governance(tmp_path)
     put(
         tmp_path / "README.md",
-        """> ~~~md
+        f"""> ~~~md
 > [sample](missing.md)
 > ~~~
 [Long link
-text](tools/nowhere.md)
-[![badge](https://example.org/img)](tools/outer.md)
+text]({PRIVATE_ROOT}nowhere.md)
+[![badge](https://example.org/img)]({PRIVATE_ROOT}outer.md)
 > > ```python
 > > [sample](missing.md)
 > > ```
@@ -2064,8 +2066,11 @@ text](tools/nowhere.md)
 """,
     )
     assert hygiene.hygiene_issues(tmp_path) == [
+        "README.md:5: PRIVATE_DATA",
+        "README.md:6: PRIVATE_DATA",
+    ] + [
         f"README.md: BROKEN_LINK {name}"
-        for name in ("tools/nowhere.md", "tools/outer.md", "inner.png", "after.md")
+        for name in (f"{PRIVATE_ROOT}nowhere.md", f"{PRIVATE_ROOT}outer.md", "inner.png", "after.md")
     ]
 
 
@@ -2390,3 +2395,67 @@ def test_runtime_registry_requires_mapping_proxy(
     result = rules_cli.scan_project(tmp_path)
     assert result["annotation_check"] == "incomplete"
     assert any(issue.startswith("MODULE_SCOPE:") for issue in result["issues"])
+
+
+def test_conventions_replaces_old_register(tmp_path: Path) -> None:
+    assert hygiene.CONVENTIONS == ".agents/references/sdk-conventions.md"
+    assert not (ROOT / ".agents/references/approved-exceptions.md").exists()
+    governance(tmp_path)
+    (tmp_path / hygiene.CONVENTIONS).unlink()
+    assert hygiene.hygiene_issues(tmp_path) == [f"{hygiene.CONVENTIONS}: MISSING_FILE"]
+
+
+@pytest.mark.parametrize("field", [
+    "appSecret", "APPSECRET", "AccessToken", "refreshToken", "rEfReShToKeN",
+    "access_token", "refresh_token",
+])
+def test_short_credential_literals(field: str) -> None:
+    value = "abc1234"
+    for name, source in (
+        ("docs/example.json", json.dumps({field: value})),
+        ("tests/example.py", f'self.{field}: str = ("{value}")'),
+        ("tests/example.py", f'{field} = "{value}"'),
+    ):
+        assert hygiene._text_issues(Path(name), source) == [f"{name}:1: PRIVATE_TEXT"]
+    assert hygiene._text_issues(Path("tests/example.py"), f"{field}: str = state.value") == []
+
+
+def test_camel_placeholders() -> None:
+    path = Path("docs/example.json")
+    for field, value in (("AppSecret", "hidden"), ("accessToken", "synthetic-example")):
+        assert hygiene._text_issues(path, json.dumps({field: value})) == []
+    field = "AppSecret"
+    assert hygiene._text_issues(path, json.dumps({field: "hidden!more"})) == [
+        "docs/example.json:1: PRIVATE_TEXT"
+    ]
+    for field in ("accessToken", "refreshToken", "access_token"):
+        assert hygiene._text_issues(path, json.dumps({field: "hidden"})) == [
+            "docs/example.json:1: PRIVATE_TEXT"
+        ]
+
+
+@pytest.mark.parametrize("name", ["docs/guide.md", "scripts/example.py", "tests/example.json"])
+def test_root_tools_references(name: str) -> None:
+    for prefix in ("", "./", "../", "/"):
+        assert hygiene._text_issues(Path(name), f"# 引用 {prefix}{PRIVATE_ROOT}private") == [
+            f"{name}:1: PRIVATE_DATA"
+        ]
+    for directory in ("src/lingxingapi/tools/", "tests/fixtures/tools/", "mytools/"):
+        assert hygiene._text_issues(Path(name), f"# {directory}example") == []
+
+
+def test_private_paths_and_frozen_digests() -> None:
+    path = Path("tests/fixtures/example/manifest.json")
+    digest = hashlib.sha256(b"example").hexdigest()
+    entry = f'"{PRIVATE_ROOT}redaction/global.json": "{digest}"'
+    assert hygiene._text_issues(path, entry) == []
+    for text in (entry.replace(digest, "invalid"), entry.replace("global", "private")):
+        assert hygiene._text_issues(path, text) == [f"{path}:1: PRIVATE_DATA"]
+    assert hygiene._text_issues(Path("docs/guide.md"), entry) == [
+        "docs/guide.md:1: PRIVATE_DATA"
+    ]
+    source = Path("tests/sample.py")
+    assert hygiene._text_issues(source, 'value = "import tools' + r'\n"') == []
+    assert hygiene._text_issues(source, f"# nested/{PRIVATE_ROOT}data_raw") == [
+        "tests/sample.py:1: PRIVATE_DATA"
+    ]

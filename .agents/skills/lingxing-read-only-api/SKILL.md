@@ -17,7 +17,7 @@ description: 维护或首次接入领星只读接口，规划限额采样、一�
 
 ### 2. 定位入口并对照契约
 
-核对官方板块、方法、路径、版本头、同名冲突、返回对象和[已批特例](../../references/approved-exceptions.md)。已有入口从公开方法离线调用，拦截传输，逐项对比官方定义、SDK 与已核验证据的入参和返回差异。首次接入确认无重复入口，尚无方法时只做传输预检，不造占位 SDK。
+核对官方板块、方法、路径、版本头、同名冲突、返回对象和[已批特例](../../references/sdk-conventions.md)。已有入口从公开方法离线调用，拦截传输，逐项对比官方定义、SDK 与已核验证据的入参和返回差异。首次接入确认无重复入口，尚无方法时只做传输预检，不造占位 SDK。
 
 ### 3. 列场景与预算
 
@@ -63,7 +63,7 @@ description: 维护或首次接入领星只读接口，规划限额采样、一�
 
 ### 8. 实现与样本落盘
 
-按批准结论及[模型与文档规则](../lingxing-schema-and-docs/SKILL.md)同步实现与说明。遵循 raw → 核验 → [脱敏](../lingxing-redaction/SKILL.md) → `tests/fixtures/` 的顺序发布配对副本，歧义或未知结构立即阻断并升级 L2。
+按批准结论及[模型与文档规则](../lingxing-schema-and-docs/SKILL.md)同步实现与说明。遵循 raw → 核验 → [脱敏](../lingxing-redaction/SKILL.md) → `tests/fixtures/` 的顺序发布配对副本，新接或重构接口按[手册第六章](../../references/sdk-conventions.md)使用单文件样本，歧义或未知结构立即阻断并升级 L2。
 
 ### 9. 公开入口离线回放
 

@@ -48,8 +48,8 @@ SDK 统一处理鉴权、签名和多板块调用，支持可选的 SSH SOCKS �
 
 从全仓字段和真实业务语义提炼领域词根、类型决策、必填与默认规则、公式标注和分区排序。
 比较不同板块处理同一概念的理由，避免把任一旧板块当作全仓模板。
-手册经批准后挂载到 `.agents/references/sdk-conventions.md`。挂载前按[模型与文档规则](../.agents/skills/lingxing-schema-and-docs/SKILL.md)执行。
-已批差异的适用范围以[特例台账](../.agents/references/approved-exceptions.md)为准。
+新接与重构接口按[手册](../.agents/references/sdk-conventions.md)及[模型与文档规则](../.agents/skills/lingxing-schema-and-docs/SKILL.md)执行。
+已批差异的适用范围以[手册附录](../.agents/references/sdk-conventions.md)为准。
 
 ### 标准化 API 接入与脱敏流程
 
@@ -83,6 +83,7 @@ SDK 统一处理鉴权、签名和多板块调用，支持可选的 SSH SOCKS �
 ### 5. 采用成熟实现
 
 优先采用 Python 标准库和 Pydantic v2 的 `Annotated`、别名与类型原语，避免分散编写重复校验器。
+共享原语遵循[手册第一章](../.agents/references/sdk-conventions.md)的分层行为等价铁律。
 使用成熟库处理密码填充和配置解析。转换输入前复制必要的映射，避免原地删除调用方的键。
 
 ### 6. 默认安全

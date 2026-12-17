@@ -40,6 +40,6 @@
 
 ## 公开测试与私有证据
 
-`tests/` 用离线传输替身、已脱敏样本和单列的官方或合成样本验证契约。接口差异按[特例台账](../.agents/references/approved-exceptions.md)逐项核验。
+`tests/` 用离线传输替身、已脱敏样本和单列的官方或合成样本验证契约。接口差异按[手册附录](../.agents/references/sdk-conventions.md)逐项核验。
 
 公开测试不访问领星服务，也不依赖私有工具、原始请求响应、采集诊断或凭据。环境与检查命令见[贡献指南](contributing.md)。

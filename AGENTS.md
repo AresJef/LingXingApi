@@ -18,7 +18,7 @@ LingXingApi 是领星 ERP 开放平台的异步 Python SDK。[项目蓝图](docs
 
 ## 四级权威层级
 
-发生冲突时依次采用维护者明确裁决与[已批特例](.agents/references/approved-exceptions.md) > 实采非空证据 > 领星官方文档 > 亚马逊上游参考。
+发生冲突时依次采用维护者明确裁决与[已批特例](.agents/references/sdk-conventions.md) > 实采非空证据 > 领星官方文档 > 亚马逊上游参考。
 
 ## 3 条 SDK 不变式
 
@@ -47,7 +47,7 @@ LingXingApi 是领星 ERP 开放平台的异步 Python SDK。[项目蓝图](docs
 | 生成或替换公开样本之前 | [lingxing-redaction](.agents/skills/lingxing-redaction/SKILL.md) |
 | 复核、验收、远端同步或发布前 | [lingxing-review-and-ship](.agents/skills/lingxing-review-and-ship/SKILL.md) |
 
-`.agents/references/` 存放专项规范。专用映射、忽略键或证据缺口先查 [approved-exceptions.md](.agents/references/approved-exceptions.md) 的适用范围。后续全仓命名与类型手册 `sdk-conventions.md` 等规范挂载到该目录后同为依据。
+`.agents/references/` 存放专项规范。专用映射、忽略键或证据缺口先查 [sdk-conventions.md](.agents/references/sdk-conventions.md) 的适用范围。
 
 ## 工作树与隐私
 

@@ -22,12 +22,12 @@ SKILLS = (
     "lingxing-redaction",
     "lingxing-review-and-ship",
 )
-EXCEPTIONS = ".agents/references/approved-exceptions.md"
+CONVENTIONS = ".agents/references/sdk-conventions.md"
 REQUIRED = (
     "AGENTS.md",
     "orca.yaml",
     "scripts/orca_setup.sh",
-    EXCEPTIONS,
+    CONVENTIONS,
     "docs/architecture.md",
     "docs/project-blueprint.md",
     "docs/contributing.md",
@@ -38,14 +38,20 @@ PRIVATE = re.compile(
     r"|-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",
     re.IGNORECASE,
 )
-TOKEN_FIELDS = ("access_token", "refresh_token")
-CREDENTIAL_FIELDS = {"app_secret", *TOKEN_FIELDS}
+ROOT_TOOLS = re.compile(r"(?<![a-zA-Z0-9_./-])(?:\.{1,2}/|/)*tools[/]")
+PRIVATE_DATA = re.compile(r"tools[/]data_(?:raw|pass)")
+# Frozen fixture manifests identify redaction inputs by their SHA-256 digest.
+DIGEST_ENTRY = re.compile(
+    r'\s*"tools[/]redaction(?:/(?:global|fba)\.json|(?:_formats)?\.py)": "[0-9a-f]{64}",?\s*'
+)
+TOKEN_FIELDS = ("access_token", "refresh_token", "accesstoken", "refreshtoken")
+CREDENTIAL_FIELDS = {"app_secret", "appsecret", *TOKEN_FIELDS}
 TEST_TOKENS = {"offline-test", "unit-sdk-token", "refresh_token"}
 CREDENTIAL = re.compile(
-    r"""\b(?:authorization["']?\s*:\s*["']?bearer\s+|app_secret["']?\s*[:=]\s*["']?)"""
+    r"""\b(?:authorization["']?\s*:\s*["']?bearer\s+|app_?secret["']?\s*[:=]\s*["']?)"""
     r"""(?P<secret>[a-z0-9_./+=~-]{8,})"""
     # Quoted literals, bare hex and hyphenated values, excluding variable references.
-    rf"""|\b(?:{'|'.join(TOKEN_FIELDS)})["']?\s*[:=]\s*"""
+    rf"""|\b(?P<field>{'|'.join(TOKEN_FIELDS)}|appsecret)["']?\s*[:=]\s*"""
     r"""(?:["']|(?=[a-f0-9]{16,}\b)|(?=[a-z0-9_]+-[a-z0-9_]))"""
     r"""(?P<token>[a-z0-9_./+=~-]+)""",
     re.IGNORECASE,
@@ -138,6 +144,7 @@ def _annotated_credential(node: ast.AnnAssign) -> bool:
     value = node.value.value
     return (
         bool(value.strip())
+        and not (field == "appsecret" and value == "hidden")
         and not (field in TOKEN_FIELDS and value in TEST_TOKENS)
         and not PLACEHOLDER.fullmatch(value)
     )
@@ -212,8 +219,8 @@ def _text_issues(relative: Path, text: str) -> list[str]:
                 "lingxing-air",
                 "-----begin",
                 "authorization",
-                "app_secret",
-                *TOKEN_FIELDS,
+                "tools",
+                *CREDENTIAL_FIELDS,
             )
         ):
             return []
@@ -223,7 +230,14 @@ def _text_issues(relative: Path, text: str) -> list[str]:
     number = 1
     for match in CREDENTIAL.finditer(text):
         token = match["token"]
-        if token in TEST_TOKENS:
+        field = (match["field"] or "").casefold()
+        if (
+            field == "appsecret"
+            and token == "hidden"
+            and text[match.end():match.end() + 1] in {"'", '"'}
+        ):
+            continue
+        if field in TOKEN_FIELDS and token in TEST_TOKENS:
             continue
         if PLACEHOLDER.fullmatch(token or match["secret"]):
             continue
@@ -238,7 +252,16 @@ def _text_issues(relative: Path, text: str) -> list[str]:
     for number, line in enumerate(text.splitlines(), 1):
         if PRIVATE.search(line) or number in credential_lines:
             issues.append(f"{name}:{number}: PRIVATE_TEXT")
-        if check_private_references and re.search(r"tools/data_(?:raw|pass)", line):
+        normalized = line.replace("\\\\", "/") if tree else line.replace("\\", "/")
+        if ROOT_TOOLS.search(normalized) or (
+            check_private_references and PRIVATE_DATA.search(normalized)
+        ):
+            if (
+                name.startswith("tests/fixtures/")
+                and name.endswith("manifest.json")
+                and DIGEST_ENTRY.fullmatch(line)
+            ):
+                continue
             issues.append(f"{name}:{number}: PRIVATE_DATA")
     return issues
 
@@ -418,8 +441,6 @@ def _calls_setup(setup: str) -> bool:
 def _governance(name: str, text: str) -> list[str]:
     if name == "AGENTS.md" and len(text.splitlines()) > 150:
         return [f"{name}: over 150 lines"]
-    if name == EXCEPTIONS and "tools/" in text:
-        return [f"{name}: private reference"]
     if name != "orca.yaml" and not name.endswith("/SKILL.md"):
         return []
     try:

@@ -131,7 +131,7 @@ def test_sdk_ad_profiles_invalid_parameters_never_request(kwargs: dict[str, obje
 
 
 def test_ad_profiles_frozen_documentation_fixture_contract() -> None:
-    """冻结20条文档样例；无tools/raw/pass依赖，不代表当前四请求集合。"""
+    """冻结20条文档样例；不依赖私有采集数据，不代表当前四请求集合。"""
     path = Path(__file__).with_name("fixtures") / "ads/basic/common/ad_profiles.json"
     assert path.is_file() and not path.is_symlink()
     fixture = load_json_bytes(path.read_bytes())
