@@ -246,7 +246,7 @@ class FbaInventoryDetails(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return None
         if v == "msku":
@@ -349,7 +349,7 @@ class AwdInventory(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return None
         if v == "msku":
@@ -442,7 +442,7 @@ class SellerInventoryBatches(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return None
         if v == "seller_sku":
@@ -518,7 +518,7 @@ class SellerInventoryRecords(PageOffsetAndLength):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return None
         if v == "seller_sku":

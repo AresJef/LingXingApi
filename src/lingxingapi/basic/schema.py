@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.fields import ResponseDateStr, IntOrNone2Zero
 from lingxingapi.base.schema import ResponseV1, ResponseResult
@@ -305,7 +306,7 @@ class RenameSellers(BaseModel):
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("failure_detail", mode="before")
-    def _validate_failure_detail(cls, v: object) -> list[RenameSellersFailureDetail]:
+    def _validate_failure_detail(cls, v: Iterable[object] | None) -> list[RenameSellersFailureDetail]:
         """解析逐店失败详情。"""
         if v is None:
             return []

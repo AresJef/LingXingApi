@@ -282,7 +282,7 @@ def test_detail_validator_docs_describe_preserved_normalization_rules() -> None:
         "_validate_event_types": ("裁剪后映射", "重复项", "未知非空值"),
         "_validate_disposition": ("精确匹配", "不将带空白名称重新映射"),
     }
-    tree = ast.parse(textwrap.dedent(inspect.getsource(param.LedgerDetail)))
+    tree = ast.parse(textwrap.dedent(inspect.getsource(param.LedgerDetail.__base__)))
     for name, phrases in expected.items():
         method = getattr(param.LedgerDetail, name)
         doc = inspect.getdoc(method)

@@ -8,13 +8,18 @@ from lingxingapi.fields import NonBoolNonNegativeInt, NonEmptyStr, NonNegativeIn
 
 # 共享参数 ---------------------------------------------------------------------------------------------------------------------
 # . STA Plan ID
-class StaID(Parameter):
-    """查询STA计划ID参数"""
+class _StaSeller(Parameter):
+    """STA 计划所属店铺。"""
 
     sid: NonBoolNonNegativeInt = Field(
         description="领星店铺ID, 计划存在性和店铺归属行为以各接口服务端返回为准",
         examples=[10001],
     )
+
+
+class StaID(_StaSeller):
+    """查询STA计划ID参数"""
+
     inbound_plan_id: NonEmptyStr = Field(
         description="STA计划ID, 参数来源: StaPlan.inbound_plan_id, 部分接口可能对无效ID返回成功空结果 [原参数 'inboundPlanId']",
         examples=["wf00000000-0000-0000-0000-000000000001"],
@@ -214,7 +219,7 @@ class Shipments(PageOffsetAndLength):
 
 
 # . Shipment Details
-class ShipmentDetails(StaID):
+class ShipmentDetails(_StaSeller):
     """通过STA计划和货件ID，或独立货件单号查询货件详情。
 
     原方式同时提供 inbound_plan_id 和 shipment_ids；单号方式仅提供
@@ -261,7 +266,7 @@ class ShipmentDetails(StaID):
 
 
 # . Shipment Boxes
-class ShipmentBoxes(StaID):
+class ShipmentBoxes(_StaSeller):
     """通过STA计划和货件ID，或独立货件单号查询装箱信息。
 
     原方式同时提供 inbound_plan_id 和 shipment_ids；单号方式仅提供

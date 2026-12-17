@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+from collections.abc import Mapping, Sequence
 from typing import Literal
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base import param as base_param
@@ -706,14 +707,14 @@ class ProductAPI(BaseAPI):
         sku_identifier: str | None = None,
         spu: str | None = None,
         spu_attributes: list[dict[str, object]] | None = None,
-        combo_items: dict | list[dict] | None = None,
+        combo_items: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
         calculate_combo_purchase_price: int | None = None,
         unit_processing_fee: int | None = None,
         category_id: int | None = None,
         category_name: str | None = None,
         brand_id: int | None = None,
         brand_name: str | None = None,
-        product_images: dict | list[dict] | None = None,
+        product_images: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
         is_enabled: int | None = None,
         status: int | None = None,
         product_model: str | None = None,
@@ -734,7 +735,7 @@ class ProductAPI(BaseAPI):
         box_width: int | float | None = None,
         box_height: int | float | None = None,
         box_unit_count: int | None = None,
-        additional_box_specs: list[dict] | None = None,
+        additional_box_specs: Sequence[Mapping[str, object]] | None = None,
         creator_id: int | None = None,
         developer_id: int | None = None,
         developer_name: str | None = None,
@@ -745,18 +746,18 @@ class ProductAPI(BaseAPI):
         purchase_price: int | float | None = None,
         purchase_lead_time: int | None = None,
         purchase_note: str | None = None,
-        supplier_quotes: dict | list[dict] | None = None,
-        auxiliary_materials: list[dict] | None = None,
+        supplier_quotes: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
+        auxiliary_materials: Sequence[Mapping[str, object]] | None = None,
         declaration_name_cn: str | None = None,
         declaration_name_en: str | None = None,
         customs_export_hs_code: str | None = None,
         customs_import_price: int | float | None = None,
         customs_import_currency_code: str | None = None,
-        customs_declaration: dict | None = None,
-        customs_clearance: dict | None = None,
-        logistics_by_country: dict[str, dict] | None = None,
-        qc_standard: dict | None = None,
-        custom_fields: list[dict] | None = None,
+        customs_declaration: Mapping[str, object] | None = None,
+        customs_clearance: Mapping[str, object] | None = None,
+        logistics_by_country: Mapping[str, Mapping[str, object]] | None = None,
+        qc_standard: Mapping[str, object] | None = None,
+        custom_fields: Sequence[Mapping[str, object]] | None = None,
     ) -> schema.EditProductResult:
         """添加或编辑领星本地产品。
 
@@ -773,14 +774,14 @@ class ProductAPI(BaseAPI):
                 不接受仅含空白的编码。
             spu_attributes (list[dict[str, object]] | None): SPU 属性值列表，每项提供 attr_id 和 attr_value_id，属性值须存在于指定的 SPU 下。
                 两个关联参数可分别提交，是否生效由领星判定。
-            combo_items (dict | list[dict] | None): 组合商品的子项对象或对象列表；每项提供 lsku（子商品本地 SKU）和 product_qty（数量）。编辑时传 [] 解除现有子项关系。
+            combo_items (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 组合商品的子项对象或对象列表；每项提供 lsku（子商品本地 SKU）和 product_qty（数量）。编辑时传 [] 解除现有子项关系。
             calculate_combo_purchase_price (int | None): 0 不按子商品计算，1 按各子商品采购价 × 数量加总计算本次组合产品采购价。
             unit_processing_fee (int | None): 普通组合产品的单位加工费（人民币），可显式提交 0。写入响应和 ProductDetails 不返回该字段。
             category_id (int | None): 本地产品分类 ID；与分类名称同时提供时优先用有效 ID。
             category_name (str | None): 本地产品分类名称。
             brand_id (int | None): 本地品牌 ID；与品牌名称同时提供时优先用有效 ID。
             brand_name (str | None): 本地品牌名称。
-            product_images (dict | list[dict] | None): 图片对象或对象列表。每项提供 image_url（图片链接）和 is_primary（0 非主图、1 主图）。编辑时省略则保留，传 [] 清空图片。
+            product_images (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 图片对象或对象列表。每项提供 image_url（图片链接）和 is_primary（0 非主图、1 主图）。编辑时省略则保留，传 [] 清空图片。
             is_enabled (int | None): 启用状态（0 停用、1 启用）。
             status (int | None): 销售状态（0 停售、1 在售、2 开发中、3 清仓）；与 is_enabled 独立。
             product_model (str | None): 产品型号；编辑时传空字符串可清除。
@@ -801,7 +802,7 @@ class ProductAPI(BaseAPI):
             box_width (int | float | None): 外箱宽度（cm）。
             box_height (int | float | None): 外箱高度（cm）。
             box_unit_count (int | None): 每个外箱内的产品件数。
-            additional_box_specs (list[dict] | None): 默认箱规以外的箱规列表。每项提供 spec_name，可提供 product_gross_weight、package_length、package_width、
+            additional_box_specs (Sequence[Mapping[str, object]] | None): 默认箱规以外的箱规列表。每项提供 spec_name，可提供 product_gross_weight、package_length、package_width、
                 package_height、box_weight、box_length、box_width、box_height 和 box_unit_count。
                 空列表不保证移除已有箱规。
             creator_id (int | None): 领星 ERP 创建人账号 ID，可用于编辑已有产品的创建人。
@@ -814,36 +815,36 @@ class ProductAPI(BaseAPI):
             purchase_price (int | float | None): 采购价格。
             purchase_lead_time (int | None): 采购交期，单位为天。
             purchase_note (str | None): 采购备注。
-            supplier_quotes (dict | list[dict] | None): 供应商报价对象或对象列表。编辑时省略则保留，传 [] 清空原报价。领星文档要求每项至少提供 supplier_id（领星 ERP 供应商 ID）
+            supplier_quotes (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 供应商报价对象或对象列表。编辑时省略则保留，传 [] 清空原报价。领星文档要求每项至少提供 supplier_id（领星 ERP 供应商 ID）
                 或 external_supplier_id（已建立映射的客户系统供应商 ID）之一；两项均省略时由领星判定。
                 可提供 product_urls、quote_lead_time（该供应商报价的交期）和 quote_note，并填写 is_primary（0 否、1 是），
                 并提供 quotes（币种报价列表）。
                 每条币种报价提供 currency_code、is_tax_inclusive（0 否、1 是）和 price_tiers，
                 可提供百分数 tax_rate（5% 传 5）。每个阶梯提供 moq 和 price_with_tax。
-            auxiliary_materials (list[dict] | None): 关联辅料列表；每项提供 aux_sku，可提供 aux_ratio_qty（辅料数量）和 sku_ratio_qty（产品数量）。
+            auxiliary_materials (Sequence[Mapping[str, object]] | None): 关联辅料列表；每项提供 aux_sku，可提供 aux_ratio_qty（辅料数量）和 sku_ratio_qty（产品数量）。
                 编辑时可用空列表解除原辅料关联。
             declaration_name_cn (str | None): 出口报关申报品名。
             declaration_name_en (str | None): 进口报关申报品名。
             customs_export_hs_code (str | None): 出口报关 HS 编码。
             customs_import_price (int | float | None): 进口报关申报单价。
             customs_import_currency_code (str | None): 进口报关申报单价的币种代码。
-            customs_declaration (dict | None): 报关信息，按字段提交；编辑时空对象不清空现有报关信息。
+            customs_declaration (Mapping[str, object] | None): 报关信息，按字段提交；编辑时空对象不清空现有报关信息。
                 可提供 name_cn、name_en、hs_code、declared_unit、declared_unit_price、currency_code、
                 first_legal_unit、first_legal_unit_rate、second_legal_unit、second_legal_unit_rate、specification、
                 country_of_origin、source_from_inland、exemption、other_declared_elements、extra_quarantine_code、
                 production_or_sales_entity_name、production_or_sales_entity_code。
                 对已配置的法定单位转换率，省略会保留原值；不能用 0 清空第一法定单位转换率。
-            customs_clearance (dict | None): 清关信息，按字段提交；编辑时空对象不清空现有清关信息。
+            customs_clearance (Mapping[str, object] | None): 清关信息，按字段提交；编辑时空对象不清空现有清关信息。
                 可提供 material_cn、material_en、usage_cn、usage_en、internal_code、export_preference_status、brand_type、model、
                 image_url、allocation_note、weaving_method、unit_price、currency_code、tax_rate、hs_code、note。
-            logistics_by_country (dict[str, dict] | None): 以国家或地区代码为键的物流及清关信息。每个地区可提供 purchase_transport_costs、
+            logistics_by_country (Mapping[str, Mapping[str, object]] | None): 以国家或地区代码为键的物流及清关信息。每个地区可提供 purchase_transport_costs、
                 purchase_transport_currency_code、clearance_price、clearance_currency_code、customs_import_hs_code、
                 customs_import_tax_rate 和 clearance_note。
-            qc_standard (dict | None): 新版质检标准，不发送旧版质检标准。qc_method 为质检方式（1 抽检、2 全检、3 免检）；
+            qc_standard (Mapping[str, object] | None): 新版质检标准，不发送旧版质检标准。qc_method 为质检方式（1 抽检、2 全检、3 免检）；
                 system_template_id 为已有系统模板 ID。custom_template.items 为自定义质检项完整列表；
                 每项提供 item_name 和 content（检查要求列表），可提供 sort。更新已有项传 item_id，新增项可省略；
                 编辑时不在提交列表中的旧质检项会被删除；移除实际质检项后，读取结果仍可能含服务端空白占位项。
-            custom_fields (list[dict] | None): 自定义字段列表；每项提供 field_value，用 field_id 指定字段，可提供 character。
+            custom_fields (Sequence[Mapping[str, object]] | None): 自定义字段列表；每项提供 field_value，用 field_id 指定字段，可提供 character。
 
         Returns:
             product.schema.EditProductResult: 本次添加或编辑得到的产品标识。
@@ -1357,7 +1358,7 @@ class ProductAPI(BaseAPI):
         self,
         spu: str,
         spu_name: str,
-        items: dict | list[dict],
+        items: Mapping[str, object] | Sequence[Mapping[str, object]],
         *,
         apply_to_new_skus: int | None = None,
         category_id: int | None = None,
@@ -1369,9 +1370,9 @@ class ProductAPI(BaseAPI):
         creator_id: int | None = None,
         developer_id: int | None = None,
         operator_ids: int | list[int] | None = None,
-        purchase_info: dict | None = None,
+        purchase_info: Mapping[str, object] | None = None,
         auxiliary_materials: list[dict[str, object]] | None = None,
-        customs_info: dict | None = None,
+        customs_info: Mapping[str, object] | None = None,
         attr_skcs: list[dict[str, object]] | None = None,
     ) -> schema.EditSpuProductResult:
         """添加或编辑领星多属性产品及其子 SKU。
@@ -1382,7 +1383,7 @@ class ProductAPI(BaseAPI):
         Args:
             spu (str): 领星本地 SPU 编码；使用原编码定位已存在的多属性产品。
             spu_name (str): SPU 名称。
-            items (dict | list[dict]): 子产品对象或列表。各项给出 lsku 和 spu_attributes；创建尚不存在的子 SKU 时还须给出 product_name。
+            items (Mapping[str, object] | Sequence[Mapping[str, object]]): 子产品对象或列表。各项给出 lsku 和 spu_attributes；创建尚不存在的子 SKU 时还须给出 product_name。
                 spu_attributes 的每项使用 attr_id、attr_value_id；images 的每项使用 image_url、is_primary（0 非主图，1 主图）。
                 新建子 SKU 时可随请求设置图片。编辑已有子 SKU 的图片时，即使返回成功，也请通过详情确认保存结果。
                 编辑时请提交要保留的子 SKU 及其属性组合。
@@ -1397,11 +1398,11 @@ class ProductAPI(BaseAPI):
             developer_id (int | None): 领星开发人账号 ID。
             operator_ids (int | list[int] | None): 负责人账号 ID 或 ID 列表。编辑时省略不保证保留原负责人；
                 如要保留，请传当前完整负责人列表；传 [] 可清空。创建时领星可能将创建人加为负责人。
-            purchase_info (dict | None): 采购信息；可传 purchase_staff_id、purchase_lead_time（天）、purchase_note、product_material，
+            purchase_info (Mapping[str, object] | None): 采购信息；可传 purchase_staff_id、purchase_lead_time（天）、purchase_note、product_material，
                 单品及包装的长宽高（厘米）、单品净重和毛重（克），以及 box_length、box_width、box_height（厘米）、box_weight（千克）和 box_unit_count。
             auxiliary_materials (list[dict] | None): 与 SPU 关联的现有辅料。每项提供 aux_sku、aux_ratio_qty 和 sku_ratio_qty；
                 请使用整数份数，例如 2 和 3；不要传带小数点的字符串（如 "2.0"）。传 [] 可解除现有辅料关联。
-            customs_info (dict | None): 物流、报关及清关信息。base_info 可含 special_attr_ids（产品特殊属性 ID 列表）及 customs_export_hs_code；
+            customs_info (Mapping[str, object] | None): 物流、报关及清关信息。base_info 可含 special_attr_ids（产品特殊属性 ID 列表）及 customs_export_hs_code；
                 declaration 提供 name_cn、name_en、declared_unit、declared_unit_price 等报关字段；
                 clearance 提供 material_cn、usage_cn、export_preference_status、weaving_method 等清关字段。
                 logistics_by_country 以地区代码（如 US）为键，
@@ -1589,13 +1590,13 @@ class ProductAPI(BaseAPI):
         product_unit: str | None = None,
         status: int | None = None,
         product_description: str | None = None,
-        product_images: dict | list[dict] | None = None,
+        product_images: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
         creator_id: int | None = None,
         developer_id: int | None = None,
         developer_name: str | None = None,
         operator_ids: int | list[int] | None = None,
         operator_edit_mode: int | None = None,
-        items: dict | list[dict] | None = None,
+        items: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
     ) -> schema.EditBundleProductResult:
         """按 SKU 新增或编辑领星本地捆绑产品。
 
@@ -1616,7 +1617,7 @@ class ProductAPI(BaseAPI):
             status (int | None): 捆绑产品状态：0 停售，1 在售，2 开发中，3 清仓。新增时领星默认在售。
                 可通过 ProductDetails 的 status 或 BundleProducts 的 status_desc 回查。
             product_description (str | None): 产品描述；传空字符串清除。
-            product_images (dict | list[dict] | None): 产品图片；每项填写 image_url 和 is_primary（0 否，1 是）。
+            product_images (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 产品图片；每项填写 image_url 和 is_primary（0 否，1 是）。
                 编辑时省略则保留，传空列表清除。
             creator_id (int | None): 产品创建人账号 ID。编辑可传新创建人 ID；
                 若同时设置负责人模式，应分别回查创建人与负责人。
@@ -1627,7 +1628,7 @@ class ProductAPI(BaseAPI):
                 编辑时传空列表且更新模式为 0 可清空负责人。
             operator_edit_mode (int | None): 编辑时是否在本次提交的负责人列表中追加创建人：0 不追加，1 追加；
                 领星默认 1。模式 1 不表示保留所有原负责人。
-            items (dict | list[dict] | None): 捆绑子项；新增需提交子项，编辑时传入则整组替换，省略时保留原子项。
+            items (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 捆绑子项；新增需提交子项，编辑时传入则整组替换，省略时保留原子项。
                 每项填写 lsku（子产品本地 SKU）和 bundle_qty（捆绑数量）。cost_ratio（成本比例）可以全部省略；
                 如指定比例，每项均须填写且总和为 1，不可混合有比例和无比例的子项。
 
@@ -1823,7 +1824,7 @@ class ProductAPI(BaseAPI):
         aux_net_weight: int | float | None = None,
         operator_ids: int | list[int] | None = None,
         purchase_price: int | float | None = None,
-        supplier_quotes: dict | list[dict] | None = None,
+        supplier_quotes: Mapping[str, object] | Sequence[Mapping[str, object]] | None = None,
     ) -> schema.EditAuxiliaryMaterialResult:
         """按 SKU 新增或编辑领星本地辅料。
 
@@ -1842,7 +1843,7 @@ class ProductAPI(BaseAPI):
             operator_ids (int | list[int] | None): 辅料负责人账号 ID 或 ID 列表；编辑时省略保留原值，
                 传账号 ID 或 ID 列表更新负责人，传 [] 清空。领星文档上限为 50 人。
             purchase_price (int | float | None): 采购成本（人民币）；编辑时省略或传 0 均归零。
-            supplier_quotes (dict | list[dict] | None): 供应商报价；编辑时省略或传 [] 均清空原报价。
+            supplier_quotes (Mapping[str, object] | Sequence[Mapping[str, object]] | None): 供应商报价；编辑时省略或传 [] 均清空原报价。
                 每个供应商填写 supplier_id（领星 ERP 供应商 ID），也可传 external_supplier_id
                 （客户系统供应商 ID，领星在未填写或未匹配时使用 ERP ID）。另须填写 is_primary 和 quotes，
                 可传 product_urls（采购链接，领星文档上限为 20 条；没有链接时在 SDK 中省略，不传空列表）
@@ -2169,7 +2170,7 @@ class ProductAPI(BaseAPI):
     async def SetProductTag(
         self,
         mode: int,
-        *product_tags: dict,
+        *product_tags: Mapping[str, object],
     ) -> base_schema.ResponseResult:
         """为指定本地商品追加或覆盖产品标签。
 
@@ -2178,7 +2179,7 @@ class ProductAPI(BaseAPI):
 
         Args:
             mode (int): 1 追加标签；2 将目标商品的标签覆盖为所传列表。
-            *product_tags (dict): 每个字典填写本地 SKU（lsku）和全局标签名称列表（tag_names）。
+            *product_tags (Mapping[str, object]): 每个字典填写本地 SKU（lsku）和全局标签名称列表（tag_names）。
                 使用领星本地 SKU，不传商品 ID。按领星文档，每次最多 200 个商品，每个商品最多 10 个标签。
                 模式 1 中，商品和标签都须已存在；该接口不会自动创建全局标签。
 
@@ -2232,7 +2233,7 @@ class ProductAPI(BaseAPI):
     async def UnsetProductTag(
         self,
         mode: int,
-        *product_tags: dict,
+        *product_tags: Mapping[str, object],
     ) -> base_schema.ResponseResult:
         """解除指定本地商品与标签的关联，不删除全局标签定义。
 
@@ -2242,7 +2243,7 @@ class ProductAPI(BaseAPI):
         Args:
             mode (int): 1 解除指定标签；2 清空目标商品所有标签。清空时只传存在的本地 SKU，每个目标显式传 tag_names=[]。
                 不要传 None 或 False：SDK 也会将它们转换为空列表，可能清空该商品的所有标签。
-            *product_tags (dict): 每个字典填写本地 SKU（lsku）和全局标签名称列表（tag_names）。
+            *product_tags (Mapping[str, object]): 每个字典填写本地 SKU（lsku）和全局标签名称列表（tag_names）。
                 使用领星本地 SKU，不传商品 ID。按领星文档，每次最多 200 个商品，每个商品最多 10 个标签。
                 模式 1 中，商品和标签都须已存在；标签存在但未与该商品关联时，返回成功且关联不变。
 
@@ -2378,7 +2379,7 @@ class ProductAPI(BaseAPI):
     async def EditProductGlobalAttribute(
         self,
         attr_name: str,
-        attr_values: str | dict | list[str | dict],
+        attr_values: str | Mapping[str, object] | Sequence[str | Mapping[str, object]],
         *,
         attr_id: int | None = None,
     ) -> schema.EditProductGlobalAttributeResult:
@@ -2389,7 +2390,7 @@ class ProductAPI(BaseAPI):
 
         Args:
             attr_name (str): 全局属性名称。
-            attr_values (str | dict | list[str | dict]): 单个属性值或属性值列表。新增值可直接传字符串，
+            attr_values (str | Mapping[str, object] | Sequence[str | Mapping[str, object]]): 单个属性值或属性值列表。新增值可直接传字符串，
                 或传含 attr_value 的字典，不传 attr_value_id。保留或编辑已有值时，在字典中传
                 attr_value_id 和 attr_value。编辑属性时，attr_values 必须包含所有要保留的旧值及其 ID。
                 如果列表里漏掉了已被商品引用的旧值，领星会拒绝整个请求（业务码 301016），
@@ -2513,7 +2514,7 @@ class ProductAPI(BaseAPI):
 
     async def EditProductBrands(
         self,
-        *brand: str | dict,
+        *brand: str | Mapping[str, object],
     ) -> schema.ProductBrands:
         """添加或编辑领星本地的产品品牌，支持批量操作。
 
@@ -2521,7 +2522,7 @@ class ProductAPI(BaseAPI):
         领星接口文档: 产品.[添加/编辑产品品牌](https://apidoc.lingxing.com/new/api-docs/Product/SetBrand/)
 
         Args:
-            *brand (str | dict): 每项为新增品牌的名称字符串，或含必填品牌名称 brand_name 的字典。
+            *brand (str | Mapping[str, object]): 每项为新增品牌的名称字符串，或含必填品牌名称 brand_name 的字典。
                 字典可传有效 brand_id 编辑现有品牌；省略 ID 或传 None 都会新增。
                 brand_code 可选；名称和编码都不接受空字符串。
                 建议将 ASCII 品牌名称控制在 32 个字符以内，超长可能由领星拒绝。
@@ -2657,7 +2658,7 @@ class ProductAPI(BaseAPI):
 
     async def EditProductCategories(
         self,
-        *category: str | dict,
+        *category: str | Mapping[str, object],
     ) -> schema.ProductCategories:
         """添加或编辑领星本地产品分类。
 
@@ -2665,7 +2666,7 @@ class ProductAPI(BaseAPI):
         领星接口文档: 产品.[添加/编辑产品分类](https://apidoc.lingxing.com/new/api-docs/Product/SetCategory/)
 
         Args:
-            *category (str | dict): 可传一项或多项分类。字符串表示新增分类；字典必须提供 category_name，
+            *category (str | Mapping[str, object]): 可传一项或多项分类。字符串表示新增分类；字典必须提供 category_name，
                 仅修改简码或父分类时也要传原分类名称。省略 category_id 时新增，提供已有分类 ID 时编辑。
                 category_code 为分类简码，非空时最多 10 个英文字母或数字；编辑时省略或传空字符串会清空原简码。
                 parent_category_id 为父分类 ID；编辑时省略或传 0 会将分类移到顶层。

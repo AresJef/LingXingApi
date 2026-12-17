@@ -186,7 +186,7 @@ class FbmReturnOrders(Orders):
 
 # FBA 库存数据 -------------------------------------------------------------------------------------------------------------------
 # . FBA Removal Orders ---------------------------------------------------------------------------------------------------------
-class FbaRemovalOrders(Orders):
+class FbaRemovalOrders(Seller):
     """按亚马逊卖家和选定日期口径查询 FBA 移除订单。"""
 
     start_date: fields.DateStr = Field(
@@ -207,14 +207,20 @@ class FbaRemovalOrders(Orders):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("date_type", mode="before")
     @classmethod
-    def _validate_date_type(cls, v) -> str:
+    def _validate_date_type(cls, v: object) -> object:
         return "last_updated_date" if v == "update_date" else v
 
 
 # . FBA Removal Shipments ------------------------------------------------------------------------------------------------------
-class FbaRemovalShipments(Orders):
+class FbaRemovalShipments(PageOffsetAndLength):
     """查询 FBA 移除货件参数"""
 
+    sid: NonBoolNonNegativeInt | None = Field(
+        description="领星店铺 ID。按该店铺对应的亚马逊卖家查询；与 seller_id 同传时，以 sid 为准",
+        examples=[90003],
+        # - - - - - - - - - -
+        default=None,
+    )
     start_date: fields.DateStr = Field(
         description="发货开始日期，包含当天",
         examples=["2026-11-04"],
@@ -223,9 +229,9 @@ class FbaRemovalShipments(Orders):
         description="发货结束日期，不包含当天",
         examples=["2026-11-14"],
     )
-    sid: NonBoolNonNegativeInt | None = Field(
-        description="领星店铺 ID。按该店铺对应的亚马逊卖家查询；与 seller_id 同传时，以 sid 为准",
-        examples=[90003],
+    date_type: NonNegativeInt | None = Field(
+        description="日期口径：1 为下单日期，2 为亚马逊订单更新时间；不传时由领星默认按 1 查询。",
+        examples=[1],
         # - - - - - - - - - -
         default=None,
     )
@@ -289,7 +295,7 @@ class FbaInventoryAdjustments(PageOffsetAndLength):
 
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return v
         if v == "title":

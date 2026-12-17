@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from decimal import Decimal
-from typing import Annotated, Self
+from typing import Annotated, Self, TypeGuard
 from pydantic import (
     BeforeValidator,
     Field,
@@ -25,6 +26,10 @@ from lingxingapi.fields import (
     NonNegativeInt,
     NonNegativeFloat,
 )
+
+
+def _is_batch(v: object) -> TypeGuard[Sequence[object]]:
+    return isinstance(v, Sequence) and not isinstance(v, (str, bytes, bytearray))
 
 
 def _empty_ids(value: object) -> object:
@@ -222,7 +227,7 @@ class EditProductQuotePricing(Parameter):
         # - - - - - - - - - -
         default=0,
     )
-    price_tiers: list = Field(
+    price_tiers: list[dict[str, object]] = Field(
         description="该币种的阶梯报价列表 [原参数 'step_prices']",
         examples=[[{"moq": 1, "price_with_tax": 1.23}]],
         # - - - - - - - - - -
@@ -232,22 +237,23 @@ class EditProductQuotePricing(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("price_tiers", mode="before")
     @classmethod
-    def _validate_price_tiers(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_price_tiers(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             return [EditProductQuotePriceTier.model_validate_params(v)]
         else:
             return [EditProductQuotePriceTier.model_validate_params(i) for i in v]
 
 
-class EditProductSupplierQuote(Parameter):
-    """编辑产品时的供应商报价参数。"""
-
+class _QuoteSupplier(Parameter):
     supplier_id: NonBoolNonNegativeInt = Field(
         description="领星 ERP 供应商 ID [原参数 'erp_supplier_id']",
         examples=[8701],
         # - - - - - - - - - -
         alias="erp_supplier_id",
     )
+
+
+class _QuoteTerms(Parameter):
     is_primary: NonNegativeInt = Field(
         description="是否为首选供应商：0 否，1 是",
         examples=[1],
@@ -266,7 +272,7 @@ class EditProductSupplierQuote(Parameter):
         default=None,
         alias="quote_remark",
     )
-    quotes: list = Field(
+    quotes: list[dict[str, object]] = Field(
         description="该供应商的各币种报价列表",
         examples=[
             [
@@ -284,12 +290,15 @@ class EditProductSupplierQuote(Parameter):
 
     @field_validator("quotes", mode="before")
     @classmethod
-    def _validate_quotes(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_quotes(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             return [EditProductQuotePricing.model_validate_params(v)]
         else:
             return [EditProductQuotePricing.model_validate_params(i) for i in v]
 
+
+class EditProductSupplierQuote(_QuoteTerms, _QuoteSupplier):
+    """编辑产品时的供应商报价参数。"""
 
 class EditCustomsDeclaration(Parameter):
     """编辑产品报关申报参数"""
@@ -427,9 +436,7 @@ class EditCustomsClearance(Parameter):
     )
 
 
-class EditLocalProductSupplierQuote(EditProductSupplierQuote):
-    """普通产品编辑所用的供应商报价。"""
-
+class _LocalQuoteSupplier(Parameter):
     supplier_id: NonBoolNonNegativeInt | None = Field(
         description="领星 ERP 供应商 ID；领星文档要求与外部供应商 ID 至少提供一项 [原参数 'erp_supplier_id']",
         examples=[8701],
@@ -437,6 +444,10 @@ class EditLocalProductSupplierQuote(EditProductSupplierQuote):
         default=None,
         alias="erp_supplier_id",
     )
+
+
+class EditLocalProductSupplierQuote(_QuoteTerms, _LocalQuoteSupplier):
+    """普通产品编辑所用的供应商报价。"""
 
     external_supplier_id: NonBoolNonNegativeInt | None = Field(
         description="已建立映射的客户系统供应商 ID；与领星 ERP 供应商 ID 属于不同编号体系 [原参数 'supplier_id']",
@@ -876,7 +887,7 @@ class EditProduct(Parameter):
         default=None,
         alias="api_spu_attribute",
     )
-    combo_items: list | None = Field(
+    combo_items: list[dict[str, object]] | None = Field(
         description="组合产品的子项列表；编辑时可传空列表解除子项关系 [原参数 'group_list']",
         examples=[[{"lsku": "LOCAL0079", "product_qty": 1}]],
         # - - - - - - - - - -
@@ -923,7 +934,7 @@ class EditProduct(Parameter):
         default=None,
         alias="brand",
     )
-    product_images: list | None = Field(
+    product_images: list[dict[str, object]] | None = Field(
         description="产品图片列表；编辑时省略则保留，传空列表清空 [原参数 'picture_list']",
         examples=[[{"image_url": "https://example.test/product-image-01.jpg", "is_primary": 1}]],
         # - - - - - - - - - -
@@ -1161,7 +1172,7 @@ class EditProduct(Parameter):
         default=None,
         alias="purchase_remark",
     )
-    supplier_quotes: list | None = Field(
+    supplier_quotes: list[dict[str, object]] | None = Field(
         description="供应商报价列表；编辑时省略则保留，传空列表清空原报价 [原参数 'supplier_quote']",
         examples=[
             [
@@ -1225,7 +1236,7 @@ class EditProduct(Parameter):
         default=None,
         alias="currency",
     )
-    customs_declaration: dict | None = Field(
+    customs_declaration: dict[str, object] | None = Field(
         description="报关信息 [原参数 'declaration']",
         examples=[
             {
@@ -1240,7 +1251,7 @@ class EditProduct(Parameter):
         default=None,
         alias="declaration",
     )
-    customs_clearance: dict | None = Field(
+    customs_clearance: dict[str, object] | None = Field(
         description="清关信息 [原参数 'clearance']",
         examples=[{"material_cn": "棉", "usage_cn": "日常收纳", "model": "DEMO-01"}],
         # - - - - - - - - - -
@@ -1271,44 +1282,44 @@ class EditProduct(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("product_images", mode="before")
     @classmethod
-    def _validate_product_images(cls, v) -> list[dict] | None:
+    def _validate_product_images(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditProductImage.model_validate_params(v)]
         else:
             return [EditProductImage.model_validate_params(i) for i in v]
 
     @field_validator("combo_items", mode="before")
     @classmethod
-    def _validate_combo_items(cls, v) -> list[dict] | None:
+    def _validate_combo_items(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditProductComboItem.model_validate_params(v)]
         else:
             return [EditProductComboItem.model_validate_params(i) for i in v]
 
     @field_validator("supplier_quotes", mode="before")
     @classmethod
-    def _validate_supplier_quotes(cls, v) -> list[dict] | None:
+    def _validate_supplier_quotes(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditLocalProductSupplierQuote.model_validate_params(v)]
         else:
             return [EditLocalProductSupplierQuote.model_validate_params(i) for i in v]
 
     @field_validator("customs_declaration", mode="before")
     @classmethod
-    def _validate_customs_declaration(cls, v) -> dict | None:
+    def _validate_customs_declaration(cls, v: object) -> dict[str, object] | None:
         if v is None:
             return None
         return EditProductCustomsDeclaration.model_validate_params(v)
 
     @field_validator("customs_clearance", mode="before")
     @classmethod
-    def _validate_customs_clearance(cls, v) -> dict | None:
+    def _validate_customs_clearance(cls, v: object) -> dict[str, object] | None:
         if v is None:
             return None
         return EditProductCustomsClearance.model_validate_params(v)
@@ -1326,7 +1337,7 @@ class EditProduct(Parameter):
         value: dict[str, EditProductCountryLogistics],
         handler: SerializerFunctionWrapHandler,
         info: FieldSerializationInfo,
-    ) -> dict[str, object]:
+    ) -> Mapping[str, object]:
         regions: dict[str, dict[str, object]] = handler(value)
         if not info.by_alias:
             return regions
@@ -1394,13 +1405,13 @@ class EditSpuProductItem(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    spu_attributes: list = Field(
+    spu_attributes: list[dict[str, object]] = Field(
         description="子产品使用的 SPU 属性及属性值 ID [原参数 'attribute']",
         examples=[[{'attr_id': 20001, 'attr_value_id': 30001}]],
         # - - - - - - - - - -
         alias='attribute',
     )
-    images: list | None = Field(
+    images: list[dict[str, object]] | None = Field(
         description="子产品图片及主图标记；新建子 SKU 时可一起设置，编辑已有子 SKU 后请通过详情确认保存结果 [原参数 'picture_list']",
         examples=[[{"image_url": "https://example.test/product-image-01.jpg", "is_primary": 1}]],
         # - - - - - - - - - -
@@ -1412,7 +1423,7 @@ class EditSpuProductItem(Parameter):
     @field_validator("spu_attributes", mode="before")
     @classmethod
     def _validate_attributes(cls, v: object) -> list[dict[str, object]]:
-        if not isinstance(v, (list, tuple)):
+        if not _is_batch(v):
             return [EditSpuProductItemAttribute.model_validate_params(v)]
         else:
             return [EditSpuProductItemAttribute.model_validate_params(i) for i in v]
@@ -1422,7 +1433,7 @@ class EditSpuProductItem(Parameter):
     def _validate_images(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditProductImage.model_validate_params(v)]
         else:
             return [EditProductImage.model_validate_params(i) for i in v]
@@ -1620,14 +1631,14 @@ class EditSpuProductCountryLogistics(Parameter):
 class EditSpuProductCustomsInfo(Parameter):
     """编辑SPU多属性产品报关信息参数"""
 
-    base_info: dict | None = Field(
+    base_info: dict[str, object] | None = Field(
         description="物流与报关基础信息 [原参数 'base']",
         examples=[{"special_attr_ids": [1], "customs_export_hs_code": "4202920000"}],
         # - - - - - - - - - -
         default=None,
         alias='base',
     )
-    declaration: dict | None = Field(
+    declaration: dict[str, object] | None = Field(
         description="报关申报信息",
         examples=[
             {
@@ -1641,7 +1652,7 @@ class EditSpuProductCustomsInfo(Parameter):
         # - - - - - - - - - -
         default=None,
     )
-    clearance: dict | None = Field(
+    clearance: dict[str, object] | None = Field(
         description="默认清关信息",
         examples=[{"material_cn": "棉", "usage_cn": "日常收纳", "model": "DEMO-01"}],
         # - - - - - - - - - -
@@ -1661,7 +1672,7 @@ class EditSpuProductCustomsInfo(Parameter):
         self,
         value: dict[str, EditSpuProductCountryLogistics],
         info: FieldSerializationInfo,
-    ) -> dict[str, object]:
+    ) -> Mapping[str, object]:
         if not info.by_alias:
             return value
         return {
@@ -1746,7 +1757,7 @@ class EditSpuProduct(Parameter):
         description="SPU 名称",
         examples=['示例款式'],
     )
-    items: list = Field(
+    items: list[dict[str, object]] = Field(
         description="SPU 的子产品及属性组合 [原参数 'sku_list']",
         examples=[[{'lsku': 'DEMO-SPU-SKU-01', 'product_name': '示例子款', 'spu_attributes': [{'attr_id': 20001, 'attr_value_id': 30001}]}]],
         # - - - - - - - - - -
@@ -1821,7 +1832,7 @@ class EditSpuProduct(Parameter):
         default=None,
         alias='product_duty_uids',
     )
-    purchase_info: dict | None = Field(
+    purchase_info: dict[str, object] | None = Field(
         description="SPU 的采购信息",
         examples=[{"purchase_staff_id": 12345, "purchase_lead_time": 7, "product_material": "棉"}],
         # - - - - - - - - - -
@@ -1834,7 +1845,7 @@ class EditSpuProduct(Parameter):
         default=None,
         alias="aux_relation_list",
     )
-    customs_info: dict | None = Field(
+    customs_info: dict[str, object] | None = Field(
         description="SPU 的物流、报关与清关信息 [原参数 'logistics']",
         examples=[
             {
@@ -1867,7 +1878,7 @@ class EditSpuProduct(Parameter):
     @field_validator("items", mode="before")
     @classmethod
     def _validate_items(cls, v: object) -> list[dict[str, object]]:
-        if not isinstance(v, (list, tuple)):
+        if not _is_batch(v):
             return [EditSpuProductItem.model_validate_params(v)]
         else:
             return [EditSpuProductItem.model_validate_params(i) for i in v]
@@ -1980,7 +1991,7 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="description",
     )
-    product_images: list | None = Field(
+    product_images: list[dict[str, object]] | None = Field(
         description="产品图片列表；编辑时省略保留，传空列表清除 [原参数 'picture_list']",
         examples=[
             [{"image_url": "https://example.test/bundle-image-01.jpg", "is_primary": 1}]
@@ -2024,7 +2035,7 @@ class EditBundleProduct(Parameter):
         default=None,
         alias="is_append_product_duty",
     )
-    items: list | None = Field(
+    items: list[dict[str, object]] | None = Field(
         description="捆绑产品的子项列表；新增需提交子项，编辑时按提交内容替换，省略保留 [原参数 'group_list']",
         examples=[[{"lsku": "LOCAL0001", "bundle_qty": 2}]],
         # - - - - - - - - - -
@@ -2035,20 +2046,20 @@ class EditBundleProduct(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("product_images", mode="before")
     @classmethod
-    def _validate_product_images(cls, v) -> list[dict] | None:
+    def _validate_product_images(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditProductImage.model_validate_params(v)]
         else:
             return [EditProductImage.model_validate_params(i) for i in v]
 
     @field_validator("items", mode="before")
     @classmethod
-    def _validate_items(cls, v) -> list[dict] | None:
+    def _validate_items(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditBundleProductItem.model_validate_params(v)]
         else:
             return [EditBundleProductItem.model_validate_params(i) for i in v]
@@ -2131,7 +2142,7 @@ class EditAuxiliaryMaterial(Parameter):
         default=None,
         alias="cg_price",
     )
-    supplier_quotes: list | None = Field(
+    supplier_quotes: list[dict[str, object]] | None = Field(
         description="供应商报价；编辑时省略或传空列表均清空 [原参数 'supplier_quote']",
         examples=[
             [
@@ -2159,10 +2170,10 @@ class EditAuxiliaryMaterial(Parameter):
 
     @field_validator("supplier_quotes", mode="before")
     @classmethod
-    def _validate_supplier_quotes(cls, v) -> list[dict] | None:
+    def _validate_supplier_quotes(cls, v: object) -> list[dict[str, object]] | None:
         if v is None:
             return None
-        elif not isinstance(v, (list, tuple)):
+        elif not _is_batch(v):
             return [EditAuxiliarySupplierQuote.model_validate_params(v)]
         else:
             return [EditAuxiliarySupplierQuote.model_validate_params(i) for i in v]
@@ -2232,7 +2243,7 @@ class SetProductTag(Parameter):
         # - - - - - - - - - -
         alias="type",
     )
-    product_tags: list = Field(
+    product_tags: list[dict[str, object]] = Field(
         description="待追加或覆盖标签的本地商品和标签列表；按官方文档最多 200 个商品 [原字段 'detail_list']",
         examples=[[{"sku": "SDK-DEMO-SKU-1", "label_list": ["示例标签A"]}]],
         # - - - - - - - - - -
@@ -2242,8 +2253,8 @@ class SetProductTag(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("product_tags", mode="before")
     @classmethod
-    def _validate_product_tags(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_product_tags(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             return [MapOfProductAndTags.model_validate_params(v)]
         else:
             return [MapOfProductAndTags.model_validate_params(i) for i in v]
@@ -2259,7 +2270,7 @@ class UnsetProductTag(Parameter):
         # - - - - - - - - - -
         alias="type",
     )
-    product_tags: list = Field(
+    product_tags: list[dict[str, object]] = Field(
         description="待解除标签关联的本地商品和标签列表；按官方文档最多 200 个商品。模式 2 应显式用 tag_names=[]，不要用 None 或 False，它们也会被 SDK 转为空列表，可能清空该商品的所有标签 [原字段 'detail_list']",
         examples=[[{"sku": "SDK-DEMO-SKU-1", "label_list": ["示例标签A"]}]],
         # - - - - - - - - - -
@@ -2269,8 +2280,8 @@ class UnsetProductTag(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("product_tags", mode="before")
     @classmethod
-    def _validate_product_tags(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_product_tags(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             return [MapOfProductAndTags.model_validate_params(v)]
         else:
             return [MapOfProductAndTags.model_validate_params(i) for i in v]
@@ -2307,7 +2318,7 @@ class EditProductGlobalAttribute(Parameter):
         description="全局属性的名称",
         examples=["示例属性02"],
     )
-    attr_values: list = Field(
+    attr_values: list[dict[str, object]] = Field(
         description="此次提交的完整属性值列表。编辑属性时，attr_values 必须包含所有要保留的旧值及其 ID。如果列表里漏掉了已被商品引用的旧值，领星会拒绝整个请求（业务码 301016），原属性值和商品关联都保持不变。遗漏未被引用的旧值会删除该值；空列表也会被领星拒绝（业务码 300000），原属性值不变",
         examples=[[{"pai_id": 8711, "attr_value": "示例值02"}]],
     )
@@ -2315,12 +2326,10 @@ class EditProductGlobalAttribute(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("attr_values", mode="before")
     @classmethod
-    def _validate_attr_values(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
-            v = [v]
-
-        res: list = []
-        for i in v:
+    def _validate_attr_values(cls, v: object) -> list[dict[str, object]]:
+        values = v if _is_batch(v) else [v]
+        res: list[dict[str, object]] = []
+        for i in values:
             if isinstance(i, str):
                 i = {"attr_value": i}
             res.append(EditGlobalAttributeValue.model_validate_params(i))
@@ -2355,7 +2364,7 @@ class EditProductBrand(Parameter):
 class EditProductBrands(Parameter):
     """批量添加或编辑产品品牌的参数。"""
 
-    brands: list = Field(
+    brands: list[dict[str, object]] = Field(
         description="待添加或编辑的品牌列表 [原字段 'data']",
         examples=[
             [
@@ -2373,12 +2382,10 @@ class EditProductBrands(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("brands", mode="before")
     @classmethod
-    def _validate_brands(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
-            v = [v]
-
-        res: list = []
-        for i in v:
+    def _validate_brands(cls, v: object) -> list[dict[str, object]]:
+        values = v if _is_batch(v) else [v]
+        res: list[dict[str, object]] = []
+        for i in values:
             if isinstance(i, str):
                 i = {"title": i}
             res.append(EditProductBrand.model_validate_params(i))
@@ -2441,7 +2448,7 @@ class EditProductCategory(Parameter):
 class EditProductCategories(Parameter):
     """批量更新产品分类参数"""
 
-    categories: list = Field(
+    categories: list[dict[str, object]] = Field(
         description="一次提交的一项或多项本地产品分类 [原参数 'data']",
         examples=[
             [
@@ -2460,12 +2467,10 @@ class EditProductCategories(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("categories", mode="before")
     @classmethod
-    def _validate_categories(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
-            v = [v]
-
-        res: list = []
-        for i in v:
+    def _validate_categories(cls, v: object) -> list[dict[str, object]]:
+        values = v if _is_batch(v) else [v]
+        res: list[dict[str, object]] = []
+        for i in values:
             if isinstance(i, str):
                 i = {"title": i, "category_code": ""}
             res.append(EditProductCategory.model_validate_params(i))

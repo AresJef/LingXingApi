@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+from collections.abc import Mapping
 from typing import Literal
 from lingxingapi.base.api import BaseAPI
 from lingxingapi.base import schema as base_schema
@@ -36,10 +37,10 @@ class SalesAPI(BaseAPI):
         search_value: str | list[str] | None = None,
         is_deleted: int | None = None,
         is_paired: int | None = None,
-        pair_start_time: str | datetime.date | datetime.datetime = None,
-        pair_end_time: str | datetime.date | datetime.datetime = None,
-        update_start_time: str | datetime.date | datetime.datetime = None,
-        update_end_time: str | datetime.date | datetime.datetime = None,
+        pair_start_time: str | datetime.date | datetime.datetime | None = None,
+        pair_end_time: str | datetime.date | datetime.datetime | None = None,
+        update_start_time: str | datetime.date | datetime.datetime | None = None,
+        update_end_time: str | datetime.date | datetime.datetime | None = None,
         product_type: int | None = None,
         offset: int | None = None,
         length: int | None = None,
@@ -331,14 +332,14 @@ class SalesAPI(BaseAPI):
 
     async def EditListingOperators(
         self,
-        *operator: dict,
+        *operator: Mapping[str, object],
     ) -> schema.EditListingResult:
         """批量更新Listing的负责人
 
         ## Docs:
         - 销售 - Listing: [批量分配Listing负责人](https://apidoc.lingxing.com/new/api-docs/Sale/UpdatePrincipal/)
 
-        :params *operator `<'dict'>`: 支持最多200个Listing的负责人分配信息
+        :params *operator `<'Mapping[str, object]'>`: 支持最多200个Listing的负责人分配信息
 
             - 每个字典必须包含 `sid`, `asin`, `name` 字段, 如:
               `{'sid': 1, 'asin': 'B0XXXXXXXX', 'name': ['白小白']}`
@@ -383,14 +384,14 @@ class SalesAPI(BaseAPI):
 
     async def EditListingPrices(
         self,
-        *price: dict,
+        *price: Mapping[str, object],
     ) -> schema.EditListingPricesResult:
         """批量修改Listing的价格
 
         ## Docs:
         - 销售 - Listing: [批量修改Listing价格](https://apidoc.lingxing.com/new/api-docs/Sale/pricingSubmit/)
 
-        :params *prices `<'dict'>`: 支持多个Listing的价格修改信息
+        :params *prices `<'Mapping[str, object]'>`: 支持多个Listing的价格修改信息
 
             - 每个字典必须包含 `sid`, `msku`, `standard_price` 字段, 如:
               `{"sid": 1, "msku": "SKU*******", "standard_price": 42.98}`
@@ -449,14 +450,14 @@ class SalesAPI(BaseAPI):
 
     async def PairListingProducts(
         self,
-        *pair_product: dict,
+        *pair_product: Mapping[str, object],
     ) -> schema.EditListingResult:
         """批量添加Listing与领星本地SKU的配对关系
 
         ## Docs:
         - 销售 - Listing: [批量添加/编辑Listing配对](https://apidoc.lingxing.com/new/api-docs/Sale/Productlink/)
 
-        :params *pair_product `<'dict'>`: 支持添加多个Listing与领星本地SKU的配对关系
+        :params *pair_product `<'Mapping[str, object]'>`: 支持添加多个Listing与领星本地SKU的配对关系
 
             - 每个字典必须包含 `msku`, `lsku`, `sync_pic` 字段, 如:
               `{"msku": "SKU*******", "lsku": "LOCAL*******", "sync_pic": 1}`
@@ -502,14 +503,14 @@ class SalesAPI(BaseAPI):
 
     async def UnpairListingProducts(
         self,
-        *unpair_product: dict,
+        *unpair_product: Mapping[str, object],
     ) -> base_schema.ResponseResult:
         """批量解除Listing与领星本地SKU的配对关系
 
         ## Docs:
         - 销售 - Listing: [解除Listing配对](https://apidoc.lingxing.com/new/api-docs/Sale/UnlinkListing/)
 
-        :params *unpair_product `<'dict'>`: 支持解除多个Listing与领星本地SKU的配对关系
+        :params *unpair_product `<'Mapping[str, object]'>`: 支持解除多个Listing与领星本地SKU的配对关系
 
             - 每个字典必须包含 `sid` 和 `msku` 字段, 如:
               `{“sid”: 1, "msku": "SKU*******"}`
@@ -685,13 +686,13 @@ class SalesAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return base_schema.ResponseResult.model_validate(data)
 
-    async def ListingTags(self, *msku: dict) -> schema.ListingTags:
+    async def ListingTags(self, *msku: Mapping[str, object]) -> schema.ListingTags:
         """查询指定Listing当前标记的标签
 
         ## Docs:
         - 销售 - Listing: [查询Listing标记标签列表](https://apidoc.lingxing.com/new/api-docs/Sale/queryListingRelationTagList/)
 
-        :param *msku `<'dict'>`: 支持最多查询100个Listing当前标记的标签
+        :param *msku `<'Mapping[str, object]'>`: 支持最多查询100个Listing当前标记的标签
 
             - 每个字典必须包含 `sid` 和 `msku` 字段, 如:
               `{"sid": 1, "msku": "SKU*******"}`
@@ -752,7 +753,7 @@ class SalesAPI(BaseAPI):
     async def SetListingTag(
         self,
         tag_ids: int | list[int],
-        *msku: dict,
+        *msku: Mapping[str, object],
     ) -> base_schema.ResponseResult:
         """批量给指定Listing设置标签
 
@@ -760,7 +761,7 @@ class SalesAPI(BaseAPI):
         - 销售 - Listing: [Listing新增商品标签](https://apidoc.lingxing.com/new/api-docs/Sale/AddGoodsTag/)
 
         :param tag_ids `<'int/list[int]'>`: 单个领星标签ID或ID列表, 参数来源: `ListingGlolbalTag.tag_id`
-        :param *msku `<'dict'>`: 需要设置对应标签的Listing信息
+        :param *msku `<'Mapping[str, object]'>`: 需要设置对应标签的Listing信息
 
             - 每个字典必须包含 `sid` 和 `msku` 字段, 如:
               `{"sid": 1, "msku": "SKU*******"}`
@@ -797,7 +798,7 @@ class SalesAPI(BaseAPI):
     async def UnsetListingTag(
         self,
         tag_ids: int | list[int],
-        *msku: dict,
+        *msku: Mapping[str, object],
     ) -> base_schema.ResponseResult:
         """批量给指定Listing移除标签
 
@@ -805,7 +806,7 @@ class SalesAPI(BaseAPI):
         - 销售 - Listing: [Listing删除商品标签](https://apidoc.lingxing.com/new/api-docs/Sale/DeleteGoodsTag/)
 
         :param tag_ids `<'int/list[int]'>`: 单个领星标签ID或ID列表, 参数来源: `ListingGlolbalTag.tag_id`
-        :param *msku `<'dict'>`: 需要移除对应标签的Listing信息
+        :param *msku `<'Mapping[str, object]'>`: 需要移除对应标签的Listing信息
 
             - 每个字典必须包含 `sid` 和 `msku` 字段, 如:
               `{"sid": 1, "msku": "SKU*******"}`
@@ -839,13 +840,13 @@ class SalesAPI(BaseAPI):
         data = await self._request_with_sign("POST", url, body=p.model_dump_params())
         return base_schema.ResponseResult.model_validate(data)
 
-    async def ListingFbaFees(self, *msku: dict) -> schema.ListingFbaFees:
+    async def ListingFbaFees(self, *msku: Mapping[str, object]) -> schema.ListingFbaFees:
         """批量获取Listing的预估FBA费用
 
         ## Docs:
         - 销售 - Listing: [批量获取Listing费用](https://apidoc.lingxing.com/new/api-docs/Sale/GetPrices/)
 
-        :param *msku `<'dict'>`: 支持最多500个Listing的FBA费用查询
+        :param *msku `<'Mapping[str, object]'>`: 支持最多500个Listing的FBA费用查询
 
             - 每个字典必须包含 `sid` 和 `msku` 字段, 如:
               `{"sid": 1, "msku": "SKU*******"}`
@@ -899,14 +900,14 @@ class SalesAPI(BaseAPI):
 
     async def EditListingFbms(
         self,
-        *msku: dict,
+        *msku: Mapping[str, object],
     ) -> schema.EditListingFbmsResult:
         """批量修改FBM库存和处理时间
 
         ## Docs:
         - 销售 - Listing: [修改FBM库存&处理时间](https://apidoc.lingxing.com/new/api-docs/Sale/UpdateFbmInventory/)
 
-        :params *msku `<'dict'>`: 支持最多200个Listing的FBM库存修改
+        :params *msku `<'Mapping[str, object]'>`: 支持最多200个Listing的FBM库存修改
 
             - 每个字典必须包含 `sid`, `msku`, `qty` 字段, 如:
               `{"sid": 1, "msku": "SKU*******", "qty": 100}`
@@ -1678,7 +1679,7 @@ class SalesAPI(BaseAPI):
         *,
         date_type: int | None = None,
         service_type: int | list[int] | None = None,
-        sids: int | list[int] = None,
+        sids: int | list[int] | None = None,
         amazon_order_ids: str | list[str] | None = None,
         offset: int | None = None,
         length: int | None = None,
@@ -1982,14 +1983,14 @@ class SalesAPI(BaseAPI):
 
     async def McfOrderDetails(
         self,
-        *fulfillment_order_id: dict,
+        *fulfillment_order_id: Mapping[str, object],
     ) -> schema.McfOrderDetails:
         """查询亚马逊多渠道订单的商品信息详情
 
         ## Docs:
         - 销售 - 平台订单: [查询亚马逊多渠道订单详情-商品信息](https://apidoc.lingxing.com/new/api-docs/Sale/ProductInformation/)
 
-        :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
+        :param *fulfillment_order_id `<'Mapping[str, object]'>`: 支持最多查询200个订单详情
 
             - 每个字典必须包含 `sid` 和 `fulfillment_order_id` 字段, 如:
               `{"sid": 1, "fulfillment_order_id": "RE028-*******-*******"}`
@@ -2096,14 +2097,14 @@ class SalesAPI(BaseAPI):
 
     async def McfAfterSalesOrders(
         self,
-        *fulfillment_order_id: dict,
+        *fulfillment_order_id: Mapping[str, object],
     ) -> schema.McfAfterSalesOrders:
         """查询亚马逊多渠道订单的退货换货信息详情
 
         ## Docs:
         - 销售 - 平台订单: [查询亚马逊多渠道订单详情-退货换货信息](https://apidoc.lingxing.com/new/api-docs/Sale/ReturnInfomation/)
 
-        :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
+        :param *fulfillment_order_id `<'Mapping[str, object]'>`: 支持最多查询200个订单详情
 
             - 每个字典必须包含 `sid` 和 `fulfillment_order_id` 字段, 如:
               `{"sid": 1, "fulfillment_order_id": "RE028-*******-*******"}`
@@ -2229,14 +2230,14 @@ class SalesAPI(BaseAPI):
 
     async def McfOrderLogistics(
         self,
-        *fulfillment_order_id: dict,
+        *fulfillment_order_id: Mapping[str, object],
     ) -> schema.McfOrderLogisticsData:
         """查询亚马逊多渠道订单的物流信息详情
 
         ## Docs:
         - 销售 - 平台订单: [查询亚马逊多渠道订单详情-物流信息](https://apidoc.lingxing.com/new/api-docs/Sale/LogisticsInformation/)
 
-        :param *fulfillment_order_id `<'dict'>`: 支持最多查询200个订单详情
+        :param *fulfillment_order_id `<'Mapping[str, object]'>`: 支持最多查询200个订单详情
 
             - 每个字典必须包含 `sid` 和 `fulfillment_order_id` 字段, 如:
               `{"sid": 1, "fulfillment_order_id": "RE028-*******-*******"}`

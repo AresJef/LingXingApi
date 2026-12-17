@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import cast
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import ResponseV1, ResponseResult, FlattenDataList
@@ -1566,7 +1567,7 @@ class ProductDetail(BaseModel):
                 details[suffix] = field_value
             if country_code in logistics_by_country:
                 raise ValueError("同一个国家或地区不能重复出现")
-            logistics_by_country[country_code] = details
+            logistics_by_country[cast(str, country_code)] = details
         return logistics_by_country
 
 

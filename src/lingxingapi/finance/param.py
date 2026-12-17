@@ -481,8 +481,8 @@ class Receivables(FinanceShare):
 
 # 亚马逊库存数据 -----------------------------------------------------------------------------------------------------------------
 # . Ledger Details
-class LedgerDetail(PageOffsetAndLength):
-    """查询亚马逊库存明细台账参数"""
+class _LedgerFilters(PageOffsetAndLength):
+    """库存明细与汇总台账共用的筛选条件。"""
 
     offset: NonBoolNonNegativeInt | None = Field(
         description="分页偏移量；服务端默认 0",
@@ -552,13 +552,6 @@ class LedgerDetail(PageOffsetAndLength):
         # - - - - - - - - - -
         default=None,
     )
-    reference_id: str | None = Field(
-        description="库存事件引用标识，支持模糊搜索，保留字母及前导零；首尾空白沿参数基类规则去除，空字符串不表示仅筛选空引用 [原字段 'referenceId']",
-        examples=["40040360129530"],
-        # - - - - - - - - - -
-        default=None,
-        alias="referenceId",
-    )
 
     @field_validator("event_types", mode="after")
     @classmethod
@@ -566,7 +559,7 @@ class LedgerDetail(PageOffsetAndLength):
         """None 保持省略；字符串或列表/元组逐项裁剪后映射标准名称，拒绝非字符串及空白项，保留顺序、重复项、空容器、代码及未知非空值。"""
         if v is None:
             return None
-        res: list = []
+        res: list[str] = []
         for i in v:
             if i == "Shipments":
                 res.append("01")
@@ -599,8 +592,20 @@ class LedgerDetail(PageOffsetAndLength):
         return v
 
 
+class LedgerDetail(_LedgerFilters):
+    """查询亚马逊库存明细台账参数"""
+
+    reference_id: str | None = Field(
+        description="库存事件引用标识，支持模糊搜索，保留字母及前导零；首尾空白沿参数基类规则去除，空字符串不表示仅筛选空引用 [原字段 'referenceId']",
+        examples=["40040360129530"],
+        # - - - - - - - - - -
+        default=None,
+        alias="referenceId",
+    )
+
+
 # . Ledger Summaries
-class LedgerSummary(LedgerDetail):
+class LedgerSummary(_LedgerFilters):
     """亚马逊库存汇总台账查询参数。
 
     event_types 与 reference_id 是兼容字段，公开汇总方法不接收，不能作为汇总筛选。"""

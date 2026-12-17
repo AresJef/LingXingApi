@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import Any
 from pydantic import BaseModel, Field, field_validator
 from lingxingapi.base import schema as base_schema
 from lingxingapi.base.schema import FlattenDataMixin, ResponseV1, ResponseResult, FlattenDataRecords
@@ -1076,7 +1075,7 @@ class McfOrderLogisticsTrackingEvent(BaseModel):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("event_address", mode="before")
     @classmethod
-    def _validate_event_address(cls, v) -> dict | Any:
+    def _validate_event_address(cls, v: object) -> object:
         return {} if v is None else v
 
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
+from typing import TypeGuard
 from pydantic import Field, field_validator
 from lingxingapi import fields
 from lingxingapi.base.param import Parameter, PageOffsetAndLength
@@ -10,6 +12,10 @@ from lingxingapi.fields import (
     NonNegativeFloat,
     StrOrNone2Blank,
 )
+
+
+def _is_batch(v: object) -> TypeGuard[Sequence[object]]:
+    return isinstance(v, Sequence) and not isinstance(v, (str, bytes, bytearray))
 
 
 # 销售 - Listing ----------------------------------------------------------------------------------------------------------------
@@ -42,7 +48,7 @@ class Listings(PageOffsetAndLength):
 
     @field_validator("search_field", mode="before")
     @classmethod
-    def _validate_search_field(cls, v) -> str | None:
+    def _validate_search_field(cls, v: object) -> object:
         if v is None:
             return None
         if v == "msku":
@@ -64,13 +70,13 @@ class EditListingOperator(Parameter):
 
 class EditListingOperators(Parameter):
     # 修改负责人参数列表
-    operators: list = Field(alias="sid_asin_list")
+    operators: list[dict[str, object]] = Field(alias="sid_asin_list")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("operators", mode="before")
     @classmethod
-    def _validate_operators(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_operators(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [EditListingOperator.model_validate_params(v)]
         else:
             res = [EditListingOperator.model_validate_params(i) for i in v]
@@ -97,13 +103,13 @@ class EditListingPrice(Parameter):
 
 class EditListingPrices(Parameter):
     # 修改商品价格参数列表
-    prices: list = Field(alias="pricing_params")
+    prices: list[dict[str, object]] = Field(alias="pricing_params")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("prices", mode="before")
     @classmethod
-    def _validate_prices(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_prices(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [EditListingPrice.model_validate_params(v)]
         else:
             res = [EditListingPrice.model_validate_params(i) for i in v]
@@ -128,13 +134,13 @@ class PairListingProduct(Parameter):
 
 class PairListingProducts(Parameter):
     # 修改商品配对参数列表
-    pair_products: list = Field(alias="data")
+    pair_products: list[dict[str, object]] = Field(alias="data")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("pair_products", mode="before")
     @classmethod
-    def _validate_pair_products(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_pair_products(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [PairListingProduct.model_validate_params(v)]
         else:
             res = [PairListingProduct.model_validate_params(i) for i in v]
@@ -153,13 +159,13 @@ class UnpairListingProduct(Parameter):
 
 class UnpairListingProducts(Parameter):
     # 删除商品配对参数列表
-    unpair_products: list = Field(alias="list")
+    unpair_products: list[dict[str, object]] = Field(alias="list")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("unpair_products", mode="before")
     @classmethod
-    def _validate_unpair_products(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_unpair_products(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [UnpairListingProduct.model_validate_params(v)]
         else:
             res = [UnpairListingProduct.model_validate_params(i) for i in v]
@@ -198,13 +204,13 @@ class ListingTags(Parameter):
 
 class ListingTagsMskus(Parameter):
     # 查询Listing标签参数列表
-    mskus: list = Field(alias="bind_detail")
+    mskus: list[dict[str, object]] = Field(alias="bind_detail")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("mskus", mode="before")
     @classmethod
-    def _validate_mskus(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_mskus(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [ListingTags.model_validate_params(v)]
         else:
             res = [ListingTags.model_validate_params(i) for i in v]
@@ -225,14 +231,14 @@ class SetListingTag(Parameter):
     # 领星标签ID列表 (ListingTag.tag_id)
     tag_ids: fields.NonNegativeIntList = Field(alias="tagIds")
     # 亚马逊卖家SKU列表
-    mskus: list = Field(alias="bindDetail")
+    mskus: list[dict[str, object]] = Field(alias="bindDetail")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     @field_validator("mskus", mode="before")
     @classmethod
-    def _validate_mskus(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_mskus(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [EditListingTag.model_validate_params(v)]
         else:
             res = [EditListingTag.model_validate_params(i) for i in v]
@@ -245,14 +251,14 @@ class UnsetListingTag(Parameter):
     # 领星标签ID列表 (ListingTag.tag_id)
     tag_ids: fields.NonNegativeIntList = Field(alias="globalTagIds")
     # 亚马逊卖家SKU列表
-    mskus: list = Field(alias="bindDetail")
+    mskus: list[dict[str, object]] = Field(alias="bindDetail")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     @field_validator("mskus", mode="before")
     @classmethod
-    def _validate_mskus(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_mskus(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [EditListingTag.model_validate_params(v)]
         else:
             res = [EditListingTag.model_validate_params(i) for i in v]
@@ -271,13 +277,13 @@ class ListingFbaFees(Parameter):
 
 class ListingFbaFeesMskus(Parameter):
     # 查询预估 FBA 费用参数列表
-    mskus: list = Field(alias="data")
+    mskus: list[dict[str, object]] = Field(alias="data")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("mskus", mode="before")
     @classmethod
-    def _validate_mskus(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_mskus(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [ListingFbaFees.model_validate_params(v)]
         else:
             res = [ListingFbaFees.model_validate_params(i) for i in v]
@@ -300,13 +306,13 @@ class EditListingFbm(Parameter):
 
 class EditListingFbms(Parameter):
     # 更新 FBM 库存参数列表
-    mskus: list = Field(alias="fbmInventoryList")
+    mskus: list[dict[str, object]] = Field(alias="fbmInventoryList")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("mskus", mode="before")
     @classmethod
-    def _validate_mskus(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_mskus(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [EditListingFbm.model_validate_params(v)]
         else:
             res = [EditListingFbm.model_validate_params(i) for i in v]
@@ -420,13 +426,13 @@ class McfFulfillmentOrderId(Parameter):
 
 class McfFulfillmentOrderIds(Parameter):
     # 订单ID参数列表
-    fulfillment_order_ids: list = Field(alias="order_info")
+    fulfillment_order_ids: list[dict[str, object]] = Field(alias="order_info")
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("fulfillment_order_ids", mode="before")
     @classmethod
-    def _validate_fulfillment_order_ids(cls, v) -> list[dict]:
-        if not isinstance(v, (list, tuple)):
+    def _validate_fulfillment_order_ids(cls, v: object) -> list[dict[str, object]]:
+        if not _is_batch(v):
             res = [McfFulfillmentOrderId.model_validate_params(v)]
         else:
             res = [McfFulfillmentOrderId.model_validate_params(i) for i in v]

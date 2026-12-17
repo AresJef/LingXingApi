@@ -273,8 +273,8 @@ def test_hidden_reference_does_not_inherit_detail_string_compatibility(value: in
         param.LedgerSummary.model_validate(BASE | {"reference_id": value})
 
 
-def test_hidden_event_model_inheritance_is_preserved_without_public_api_expansion() -> None:
-    assert param.LedgerSummary.__bases__ == (param.LedgerDetail,)
+def test_hidden_event_filter_is_preserved_without_public_api_expansion() -> None:
+    assert param.LedgerSummary.__bases__ == param.LedgerDetail.__bases__
     body = param.LedgerSummary.model_validate_params(BASE | {"event_types": [" Shipments ", "06", "future"]})
     assert body == WIRE | {"eventTypes": ["01", "06", "future"]}
     names = list(inspect.signature(FinanceAPI.LedgerSummary).parameters)

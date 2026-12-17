@@ -98,7 +98,7 @@ class RenameSellers(Parameter):
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     @field_validator("renames", mode="before")
     @classmethod
-    def _validate_renames(cls, v: object) -> list[dict[str, int | str]]:
+    def _validate_renames(cls, v: object) -> list[dict[str, object]]:
         """逐项处理店铺改名；支持单项或非空列表、元组，保留输入顺序。"""
         if isinstance(v, (list, tuple)):
             if len(v) <= 0:
