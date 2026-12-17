@@ -3,6 +3,7 @@
 import json
 import math
 from collections import UserDict
+from enum import Enum, StrEnum
 from typing import Annotated, Any
 
 import pytest
@@ -17,6 +18,7 @@ from pydantic import (
 from response_contract import contract_issues
 
 from lingxingapi import errors, fields
+from lingxingapi.base.param import Parameter
 from lingxingapi.base.schema import (
     AttachmentFile,
     BaseResponse,
@@ -78,7 +80,7 @@ def test_numeric_inputs(annotation, strict, json_input):
     else:
         assert validate(-2) == -2
     if annotation == fields.FiniteNumberOrStr:
-        for text in ("USD", "12.34", "-1.50", "info", "infinite", "", "1", "0"):
+        for text in ("USD", "12.34", "-1.50", "info", "infinite", "true", "yes", "", "1", "0"):
             assert validate(text) == text
     elif strict:
         with pytest.raises(ValidationError):
@@ -113,6 +115,119 @@ def test_strict_scope(annotation, scope):
         else:
             with pytest.raises(ValidationError):
                 validate({"value": "2"})
+
+
+class NumberParameter(Parameter):
+    value: fields.FiniteNumberOrStr
+
+
+class TextValue(Enum):
+    INFINITY = "+inf"
+    NAN = "NaN"
+    CURRENCY = "USD"
+    PRICE = "12.34"
+
+
+class StringValue(StrEnum):
+    INFINITY = "-Infinity"
+    PRICE = "-1.50"
+
+
+class TextSubclass(str):
+    pass
+
+
+@pytest.mark.parametrize("strict", [None, False, True])
+def test_number_converted_text(strict):
+    for value in (
+        b"nan",
+        b" +Infinity ",
+        bytearray(b"-inf"),
+        memoryview(b"nan"),
+        TextValue.INFINITY,
+        TextValue.NAN,
+        StringValue.INFINITY,
+        TextSubclass("+nan"),
+    ):
+        with pytest.raises(ValidationError):
+            NumberParameter.model_validate({"value": value}, strict=strict)
+        with pytest.raises(ValidationError):
+            NumberParameter.model_validate_params({"value": value})
+
+    # Pydantic 的字符串分支不解码 memoryview。
+    with pytest.raises(ValidationError):
+        NumberParameter.model_validate({"value": memoryview(b"USD")}, strict=strict)
+    for value, text in (
+        (b"12.34", "12.34"),
+        (bytearray(b"USD"), "USD"),
+        (TextValue.CURRENCY, "USD"),
+        (TextValue.PRICE, "12.34"),
+        (StringValue.PRICE, "-1.50"),
+        (TextSubclass("001"), "001"),
+    ):
+        data = {"value": value}
+        expected = {"value": text}
+        assert NumberParameter.model_validate_params(data) == expected
+        if strict and not isinstance(value, str):
+            with pytest.raises(ValidationError):
+                NumberParameter.model_validate(data, strict=strict)
+        else:
+            model = NumberParameter.model_validate(data, strict=strict)
+            assert model.model_dump(mode="json") == expected
+
+
+@pytest.mark.parametrize("strict", [None, False, True])
+def test_number_python_whitespace(strict):
+    adapter = TypeAdapter(fields.FiniteNumberOrStr)
+    for codepoint in range(0x110000):
+        space = chr(codepoint)
+        if not space.isspace():
+            continue
+        for text in (space + "+InF", "NaN" + space, space + "-infinity" + space):
+            with pytest.raises(ValidationError):
+                adapter.validate_python(text, strict=strict)
+            with pytest.raises(ValidationError):
+                adapter.validate_json(json.dumps(text), strict=strict)
+            data = {"value": text}
+            with pytest.raises(ValidationError):
+                NumberParameter.model_validate_params(data)
+            with pytest.raises(ValidationError):
+                NumberParameter.model_validate(data, strict=strict)
+            with pytest.raises(ValidationError):
+                NumberParameter.model_validate_json(json.dumps(data), strict=strict)
+        data = {"value": "in" + space + "f"}
+        assert NumberParameter.model_validate_params(data) == data
+        assert NumberParameter.model_validate(data, strict=strict).model_dump(mode="json") == data
+        model = NumberParameter.model_validate_json(json.dumps(data), strict=strict)
+        assert model.model_dump(mode="json") == data
+
+
+def test_number_text_schema_and_wire():
+    class SerializedNumber(BaseModel):
+        value: fields.FiniteNumberOrStr
+        optional: fields.FiniteNumberOrStr | None
+
+        @field_serializer("value", "optional", when_used="unless-none")
+        def serialize_number(self, value: fields.FiniteNumberOrStr) -> str:
+            return str(value)
+
+    choices = [{"type": "string"}, {"type": "integer"}, {"type": "number"}]
+    nullable = [*choices, {"type": "null"}]
+    for mode in ("validation", "serialization"):
+        assert TypeAdapter(fields.FiniteNumberOrStr).json_schema(mode=mode) == {"anyOf": choices}
+        assert TypeAdapter(fields.FiniteNumberOrStr | None).json_schema(mode=mode) == {"anyOf": nullable}
+    inputs = SerializedNumber.model_json_schema(mode="validation")["properties"]
+    outputs = SerializedNumber.model_json_schema(mode="serialization")["properties"]
+    assert inputs["value"]["anyOf"] == choices
+    assert inputs["optional"]["anyOf"] == nullable
+    assert outputs["value"] == {"title": "Value", "type": "string"}
+    assert outputs["optional"]["anyOf"] == [{"type": "null"}, {"type": "string"}]
+    for optional in (None, "001", -2):
+        model = SerializedNumber(value=-1, optional=optional)
+        assert model.model_dump(mode="json") == {
+            "value": "-1",
+            "optional": None if optional is None else str(optional),
+        }
 
 
 class Ratio(BaseModel):

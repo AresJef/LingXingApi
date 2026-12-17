@@ -46,32 +46,34 @@ class NonBool:
             numeric = handler(source)
             strict = {**numeric, "strict": True}
 
-        # 仅把布尔值和非有限数文本转为 None，交由内层非空数值校验拒绝。
+        # 将禁用值映射到 None，由紧随其后的非空分支拒绝。
         sentinel = core_schema.with_default_schema(
             core_schema.none_schema(), on_error="default", default=None
         )
-        guards: list[CoreSchema] = []
-        if str in members:
-            forbidden = core_schema.str_schema(
-                pattern=r"(?i)^\s*[+-]?(?:nan|inf(?:inity)?)\s*$"
-            )
-            guards.append(core_schema.chain_schema([forbidden, sentinel]))
-
         # 调用级 strict=False 可覆盖严格设置。smart 联合让原始数字和字符串
         # 优先于宽松布尔转换，在 Python 和 JSON 输入中都只拦截真正的布尔值。
         boolean = core_schema.chain_schema([core_schema.bool_schema(strict=True), sentinel])
-        guard = core_schema.union_schema(
-            [boolean, *guards, core_schema.any_schema()],
-            metadata={
-                # chain 的输入文档取首步，守卫本身沿用内层数值约束。
-                "pydantic_js_annotation_functions": [
-                    lambda schema, generate: generate(numeric)
-                ]
-            },
-        )
+        # chain 的输入、输出文档都沿用联合本身，隐藏内部哨兵。
+        metadata = {"pydantic_js_annotation_functions": [lambda schema, generate: generate(numeric)]}
+        guard = core_schema.union_schema([boolean, core_schema.any_schema()], metadata=metadata)
+        steps = [guard, numeric]
+        strict_steps = [guard, strict]
+        if str in members:
+            # int 分支也可能解包出 Enum 的字符串值，必须检查整个联合的最终输出。
+            # Rust 的 Unicode 空白集比 Python str.strip 少四个分隔符。
+            forbidden = core_schema.str_schema(
+                pattern=r"^[\s\x1c-\x1f]*[+-]?(?i-u:nan|inf(?:inity)?)[\s\x1c-\x1f]*$"
+            )
+            text_guard = core_schema.union_schema(
+                [core_schema.chain_schema([forbidden, sentinel]), core_schema.any_schema()],
+                mode="left_to_right",
+            )
+            output = core_schema.is_instance_schema((str, int, float), metadata=metadata)
+            for branch in (steps, strict_steps):
+                branch.extend([text_guard, output])
         return core_schema.lax_or_strict_schema(
-            core_schema.chain_schema([guard, numeric]),
-            core_schema.chain_schema([guard, strict]),
+            core_schema.chain_schema(steps),
+            core_schema.chain_schema(strict_steps),
         )
 
     @classmethod
