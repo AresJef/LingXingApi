@@ -128,7 +128,7 @@ if first_page.next_token:
 8. 最低支持的 Python 版本提升至 3.13。运行时依赖显式加入 `multidict`，移除对 `numpy` 和 `typing-extensions` 的直接依赖。如果应用本身使用后两者，请在应用中自行声明。
 9. 本次收紧的非状态位整数参数仅限标量，包括分页参数（`offset`、`length`、`page`）、标量 `sid` 和部分业务 ID、数量字段。这些字段不再接受 `True` 或 `False`。合法整数和数字字符串的转换规则不变。以 0/1 表示的开关和枚举位仍兼容布尔值，例如 `finance.Receivables` 的对账和到账状态。
 
-   使用 `list[NonNegativeInt]` 校验的列表和可变参数不在此次收紧范围内。例如，`sales.RemoveListingGlobalTag(*tag_id)` 会将 `True` 和 `False` 转为标签 ID `1` 和 `0`，请在调用前排除布尔值。
+   使用 `list[int]` 或 `list[NonNegativeInt]` 校验的列表和可变参数仍会将 `True` 和 `False` 分别转为 `1` 和 `0`。请在调用前排除布尔值。受影响的参数包括 `sales.RemoveListingGlobalTag(*tag_id)`、写接口 `purchase.CreatePurchasePlan` 明细中的 `responsible_staff_ids`、`tools.ProductAlerts` 的 `sids` 和 `alert_model_ids`，以及 `tools.InventoryAlerts` 的 `alert_model_ids` 和 `product_types`。
 
    写接口及其他业务数值参数（`NonNegativeFloat`、`FiniteNumber`、`FiniteNumberOrStr`）拒绝布尔值、`NaN`、正负无穷大及表示这些非有限数的字符串。原先允许负数或字符串数值的字段仍支持相应用法。
 
@@ -149,13 +149,21 @@ if first_page.next_token:
 
     `fba.ShipmentTransports` 仍继承 `StaID`。
 
-14. `lingxingapi` 全包已通过 `mypy` 静态类型检查。源码分发包（sdist）和 `py3-none-any` wheel 均在包根提供 PEP 561 `py.typed` 标记。公开写接口的字典参数采用只读类型注解，支持预先声明的变量。
+14. `lingxingapi` 全包已通过 `mypy` 静态类型检查。源码分发包（sdist）和 `py3-none-any` wheel 均在包根提供 PEP 561 `py.typed` 标记。部分公开接口的字典参数已采用只读容器注解，支持预先声明的变量，涉及 `product`、`sales` 等板块的写接口和 `sales` 的部分 `*args` 查询方法。
 
-    - 单项字典和可变参数中的每个字典使用 `Mapping[str, object]`，可传入 `dict`。对于 `*args` 签名，请逐项传入或用 `*items` 解包列表，不能把整个列表作为一项传入。
+    - 单项字典和 `*args` 中的每个字典使用 `Mapping[str, object]`，可传入 `dict`。对于 `*args` 签名，请逐项传入或用 `*items` 解包列表，不能把整个列表作为一项传入。
     - 双层嵌套字典使用 `Mapping[str, Mapping[str, object]]`，可传入 `dict[str, dict[...]]`。
-    - 仅接受字典元素的批量参数使用 `Sequence[Mapping[str, object]]`，可传入 `list[dict[...]]`，运行时拒绝字符串。
+    - 已采用只读序列注解的纯字典批量参数使用 `Sequence[Mapping[str, object]]`，可传入 `list[dict[...]]`。
 
-    `product.EditProductGlobalAttribute` 的 `attr_values` 仍接受单个字符串或字符串与字典混合的序列。`product.EditProductBrands` 和 `product.EditProductCategories` 仍可逐项传入字符串或字典。这些方法将每个字符串视为一项，不按字符拆分。上述批量参数均拒绝字节串、字节视图、`range`、`array` 等非预期序列。
+    以下六个写接口参数仍使用 `list`。由于 `list` 不协变，元素类型为子类型的列表不能直接替代指定类型的列表，请按方法签名声明变量。
+
+    - `product.EditProduct` 的 `spu_attributes`、`product.EditSpuProduct` 的 `auxiliary_materials` 和 `attr_skcs` 均为 `list[dict[str, object]] | None`。
+    - `purchase.EditSupplier` 的 `payment_accounts`、`purchase.CreatePurchasePlan` 的 `items` 和 `custom_fields` 使用 `list[dict[str, object] | <Model>]`，其中 `<Model>` 为各参数对应的模型。`payment_accounts` 和 `custom_fields` 也接受 `None`。
+
+    运行时能否接受空序列取决于校验方式。
+
+    - 经批量校验器处理的参数拒绝空和非空的 `bytes`、`bytearray`、`memoryview`、`range` 和 `array`。其中，支持单个或多个字典的参数也拒绝字符串，例如 `product.EditProduct` 的 `combo_items`、`product_images`、`supplier_quotes` 和 `product.EditSpuProduct` 的 `items`。`product.EditProductGlobalAttribute` 的 `attr_values` 仍接受单个字符串或字符串与字典混合的序列。`product.EditProductBrands` 和 `product.EditProductCategories` 仍可逐项传入字符串或字典。这三个方法将每个字符串视为一项，不按字符拆分。
+    - `product.EditProduct` 的 `additional_box_specs`、`auxiliary_materials`、`custom_fields` 和上述六个保留 `list` 签名的参数直接由 Pydantic 按 `list[Model]` 校验。它们拒绝空和非空的字符串、`bytes`、`bytearray`，也拒绝非空的 `memoryview`、`range` 和 `array`。请勿误传 `memoryview(b"")`、`range(0)` 或 `array("B")` 等空序列，SDK 会将它们作为空列表 `[]` 提交。
 
 ## 开发与测试
 
