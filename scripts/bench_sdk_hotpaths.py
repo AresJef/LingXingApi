@@ -44,11 +44,9 @@ def normalize_date(value: str) -> str:
     return utils._format_date(parse_str(value, default=utils.DEFAULT_DATE))
 
 
-def split_csv(value: object) -> list[str]:
+def split_csv(value: str | None) -> list[str]:
     if value is None or value == "":
         return []
-    if not isinstance(value, str):
-        raise ValueError("需要逗号分隔的字符串")
     return value.split(",")
 
 
@@ -150,7 +148,14 @@ def scenarios():
     )
 
 
-def measure(validate, batch, args):
+def rejection_type(name: str, mode: str, distribution: str) -> type[Exception]:
+    # 财务原验证器对该批非字符串直接调用 split，未进入 Pydantic 错误构造。
+    if (name, mode, distribution) == ("CommaSeparatedList", "baseline", "reject"):
+        return AttributeError
+    return ValidationError
+
+
+def measure(validate, batch, args, expected_error):
     samples = []
     for index in range(args.warmup + args.rounds):
         rejected = 0
@@ -158,7 +163,7 @@ def measure(validate, batch, args):
         for value in batch:
             try:
                 validate(value)
-            except ValidationError:
+            except expected_error:
                 rejected += 1
         elapsed = (perf_counter_ns() - start) / 1e6
         if index >= args.warmup:
@@ -196,7 +201,8 @@ def run(args):
                     values = [json.dumps(value) for value in values]
                 batch = list(islice(cycle(values), args.batch_size))
                 key = f"{name}/{path}/{distribution}"
-                result = measure(validate, batch, args)
+                expected_error = rejection_type(name, mode, distribution)
+                result = measure(validate, batch, args, expected_error)
                 if distribution == "dense" and result["rejected_per_batch"]:
                     raise ValueError(f"{key} 有效输入被拒绝")
                 results[key] = dict(mode=mode, **result)

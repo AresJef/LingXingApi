@@ -2912,6 +2912,77 @@ def test_frozen_rule_contracts() -> None:
                         assert path.endswith(".py") and ast.parse(source).body
 
 
+@pytest.mark.parametrize("path", ["python", "json"])
+def test_csv_hotpath_rejections(path: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    from argparse import Namespace
+    from typing import Annotated
+
+    from pydantic import BeforeValidator, TypeAdapter, ValidationError
+
+    from lingxingapi.finance.schema import (
+        IncomeStatementAsin,
+        IncomeStatementLsku,
+        IncomeStatementMsku,
+    )
+    from scripts import bench_sdk_hotpaths as bench
+
+    name = "CommaSeparatedList"
+    args = Namespace(warmup=1, rounds=2, batch_size=3)
+
+    def validator(adapter):
+        return adapter.validate_json if path == "json" else adapter.validate_python
+
+    def encode(value):
+        return json.dumps(value) if path == "json" else value
+
+    monkeypatch.delattr(bench.fields, name, raising=False)
+    scenarios = {row[0]: row[1:] for row in bench.scenarios()}
+    mode, adapter, dense, sparse, reject = scenarios[name]
+    assert mode == "baseline"
+    assert dense == ["red,blue", "a,, a,a"] and sparse == [None, ""]
+    assert reject == [1, False, []]
+    baseline = validator(adapter)
+    for model in (IncomeStatementAsin, IncomeStatementMsku, IncomeStatementLsku):
+        original = BeforeValidator(model._validate_comma_separated_fields)
+        finance = validator(TypeAdapter(Annotated[list[str], original]))
+        for value in dense + sparse:
+            assert baseline(encode(value)) == finance(encode(value))
+        for value in reject:
+            with pytest.raises(AttributeError):
+                finance(encode(value))
+            with pytest.raises(AttributeError):
+                baseline(encode(value))
+    key = f"{name}/{path}/reject"
+    assert bench.run(args)[key]["rejected_per_batch"] == len(reject)
+    for distribution in ("dense", "sparse-null", "mixed"):
+        assert bench.rejection_type(name, mode, distribution) is ValidationError
+
+    def guarded(value):
+        if value is not None and not isinstance(value, str):
+            raise ValueError("需要字符串")
+        return bench.split_csv(value)
+
+    candidate = Annotated[list[str], BeforeValidator(guarded)]
+    monkeypatch.setattr(bench.fields, name, candidate, raising=False)
+    candidate_adapter = next(row[2] for row in bench.scenarios() if row[0] == name)
+    validate_candidate = validator(candidate_adapter)
+    result = bench.run(args)[key]
+    assert result["mode"] == "candidate"
+    assert result["rejected_per_batch"] == len(reject)
+    for value in reject:
+        with pytest.raises(ValidationError):
+            validate_candidate(encode(value))
+
+    def broken(value):
+        raise AttributeError("unexpected")
+
+    for scenario, version, *_ in bench.scenarios():
+        for distribution in ("dense", "sparse-null", "mixed", "reject"):
+            expected = bench.rejection_type(scenario, version, distribution)
+            with pytest.raises(AttributeError, match="unexpected"):
+                bench.measure(broken, [encode(1)], args, expected)
+
+
 def test_offline_hotpath_cli(tmp_path: Path) -> None:
     script = ROOT / "scripts/bench_sdk_hotpaths.py"
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
