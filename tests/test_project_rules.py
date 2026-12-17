@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 import tarfile
@@ -1292,6 +1293,7 @@ def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
         for file in (ROOT / "src/lingxingapi").rglob("*")
         if file.is_file() and file.suffix in {".py", ".pyi"}
     ]
+    sdk_files.append("lingxingapi/py.typed")
     with tarfile.open(tmp_path / "lingxingapi-1.tar.gz", "w:gz") as archive:
         for name in ("LICENSE", *("src/" + file for file in sdk_files), bad):
             if name:
@@ -1318,23 +1320,33 @@ def test_dist_allowlist(tmp_path: Path, bad: str) -> None:
     assert any("wheel" in issue for issue in hygiene.validate_dist_dir(tmp_path))
 
 
+SDK_FILES = ("api.py", "api.pyi", "py.typed")
+
+
 def make_dist(
     root: Path,
     *,
-    sdist_files: tuple[str, ...] = ("api.py", "api.pyi"),
-    wheel_files: tuple[str, ...] = ("api.py", "api.pyi"),
+    sdist_files: tuple[str, ...] = SDK_FILES,
+    wheel_files: tuple[str, ...] = SDK_FILES,
+    tar_marker_type: bytes = tarfile.REGTYPE,
+    zip_marker_link: bool = False,
     configs: tuple[bytes, ...] = (),
     link: bytes | None = None,
 ) -> Path:
     sdk = root / "src/lingxingapi"
     sdk.mkdir(parents=True)
-    for file in ("api.py", "api.pyi"):
+    for file in SDK_FILES:
         (sdk / file).touch()
     dist = root / "dist"
     dist.mkdir()
     with tarfile.open(dist / "lingxingapi-1.tar.gz", "w:gz") as archive:
         for file in sdist_files:
-            archive.addfile(tarfile.TarInfo("lingxingapi-1/src/lingxingapi/" + file))
+            member = tarfile.TarInfo("lingxingapi-1/src/lingxingapi/" + file)
+            if file == "py.typed":
+                member.type = tar_marker_type
+                if member.islnk() or member.issym():
+                    member.linkname = "api.py"
+            archive.addfile(member)
         for content in configs:
             config = tarfile.TarInfo("lingxingapi-1/setup.cfg")
             config.size = len(content)
@@ -1346,7 +1358,12 @@ def make_dist(
             archive.addfile(config)
     with zipfile.ZipFile(dist / "lingxingapi-1-py3-none-any.whl", "w") as archive:
         for file in wheel_files:
-            archive.writestr("lingxingapi/" + file, "")
+            if file == "py.typed" and zip_marker_link:
+                entry = zipfile.ZipInfo("lingxingapi/py.typed")
+                entry.external_attr = stat.S_IFLNK << 16
+                archive.writestr(entry, "api.py")
+            else:
+                archive.writestr("lingxingapi/" + file, "")
     return dist
 
 
@@ -1359,9 +1376,9 @@ def clean_dist(tmp_path: Path) -> Path:
 @pytest.mark.parametrize(
     "files, issue",
     [
-        (("api.py",), "missing"),
-        (("api.py", "api.pyi", "extra.py"), "extra"),
-        (("api.py", "api.pyi", "api.py"), "duplicate"),
+        (("api.py", "py.typed"), "missing"),
+        ((*SDK_FILES, "extra.py"), "extra"),
+        ((*SDK_FILES, "api.py"), "duplicate"),
     ],
 )
 def test_dist_sdk_inventory(tmp_path: Path, kind: str, files: tuple[str, ...], issue: str) -> None:
@@ -1372,6 +1389,73 @@ def test_dist_sdk_inventory(tmp_path: Path, kind: str, files: tuple[str, ...], i
         dist = make_dist(tmp_path, **{f"{kind}_files": files})
     problems = hygiene.validate_dist_dir(dist, root=tmp_path)
     assert len(problems) == 1 and f"{issue} {kind}" in problems[0]
+
+
+def assert_marker_check(dist: Path, expected: str) -> None:
+    root = dist.parent
+    problems = hygiene.validate_dist_dir(dist, root=root)
+    if expected == "PASS":
+        assert problems == []
+    else:
+        assert any(expected in problem for problem in problems)
+
+    # The CLI resolves the source inventory relative to its own script.
+    script = Path("scripts/check_project_rules.py")
+    for relative in (script, Path("tests/support/hygiene_checks.py")):
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, root / relative)
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", str(script), "--check-dist", str(dist)],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == int(bool(problems)), result.stderr
+    assert result.stdout.splitlines() == (problems or ["PASS"])
+
+
+@pytest.mark.parametrize("state", ["regular", "missing", "directory", "symlink"])
+def test_dist_source_marker(clean_dist: Path, state: str) -> None:
+    marker = clean_dist.parent / "src/lingxingapi/py.typed"
+    if state != "regular":
+        marker.unlink()
+    if state == "directory":
+        marker.mkdir()
+    elif state == "symlink":
+        marker.symlink_to("api.py")
+    assert_marker_check(
+        clean_dist, "PASS" if state == "regular" else "DIST: missing or unsafe SDK source file py.typed"
+    )
+
+
+@pytest.mark.parametrize("kind", ["sdist", "wheel"])
+@pytest.mark.parametrize(
+    "member",
+    [None, "py.typed", "sub/py.typed", "foo.typed", "PY.TYPED", "py.typed/", "py.typed/a.py"],
+)
+def test_dist_archive_marker(tmp_path: Path, kind: str, member: str | None) -> None:
+    if member is None:
+        files = ("api.py", "api.pyi")
+        expected = f"DIST: missing {kind} SDK file py.typed"
+    else:
+        files = (*SDK_FILES, member)
+        issue = "duplicate" if member == "py.typed" else "invalid"
+        expected = f"DIST: {issue} {kind} member"
+    if kind == "wheel" and member == "py.typed":
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            dist = make_dist(tmp_path, wheel_files=files)
+    else:
+        dist = make_dist(tmp_path, **{f"{kind}_files": files})
+    assert_marker_check(dist, expected)
+
+
+@pytest.mark.parametrize("marker_type", [tarfile.DIRTYPE, tarfile.SYMTYPE, tarfile.LNKTYPE])
+def test_dist_tar_marker_type(tmp_path: Path, marker_type: bytes) -> None:
+    dist = make_dist(tmp_path, tar_marker_type=marker_type)
+    assert_marker_check(dist, "DIST: invalid sdist member")
+
+
+def test_dist_zip_marker_link(tmp_path: Path) -> None:
+    dist = make_dist(tmp_path, zip_marker_link=True)
+    assert_marker_check(dist, "DIST: invalid wheel member")
 
 
 EGG_CONFIG = b"[egg_info]\ntag_build = \ntag_date = 0\n"
@@ -1816,6 +1900,7 @@ def test_distribution_member_policy(
     allowed = [
         "lingxingapi/tools/api." + suffix for suffix in ("py", "pyi")
     ]
+    allowed.append("lingxingapi/py.typed")
     for name in allowed:
         source = tmp_path / "src" / name
         source.parent.mkdir(parents=True, exist_ok=True)

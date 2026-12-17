@@ -13,6 +13,7 @@ keywords = ["async", "api", "lingxing", "erp"]
 license = "MIT"
 license-files = ["LICENSE"]
 classifiers = [
+    "Typing :: Typed",
     "Programming Language :: Python :: 3",
     "Operating System :: Unix",
     "Operating System :: MacOS :: MacOS X",
@@ -38,6 +39,9 @@ test = ["pytest>=8", "PyYAML>=6.0", "ruff>=0.8", "mypy>=2.4.1"]
 [tool.setuptools]
 package-dir = {"" = "src"}
 include-package-data = true
+
+[tool.setuptools.package-data]
+lingxingapi = ["py.typed"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -126,6 +126,28 @@ if first_page.next_token:
 6. `AsyncSshSocksTunnelConfig` 默认启用 `verify_host_key=True`。请提前配置已知主机文件，文件缺失或主机密钥校验失败时连接会中止。默认健康检查地址全部使用 HTTPS，检查时禁止跳转。自定义地址也请使用 HTTPS。
 7. 自定义接入代码请将 `BaseAPI._handle_response_data` 改为调用 `lingxingapi.base.api` 的无状态函数 `parse_response_data(url, res_data, extract_data=False)`，传入响应字节。`utils.py` 已移除未使用的函数和外网 TCP 探活逻辑，请清理相关引用。
 8. 最低支持的 Python 版本提升至 3.13。运行时依赖显式加入 `multidict`，移除对 `numpy` 和 `typing-extensions` 的直接依赖。如果应用本身使用后两者，请在应用中自行声明。
+9. 分页参数（`offset`、`length`、`page`）、`sid` 等非状态位整数参数不再接受 `True` 或 `False`。合法整数和数字字符串的转换规则不变。以 0/1 表示的开关和枚举位仍兼容布尔值，例如 `finance.Receivables` 的对账和到账状态。
+
+   写接口及其他业务数值参数（`NonNegativeFloat`、`FiniteNumber`、`FiniteNumberOrStr`）拒绝布尔值、`NaN`、正负无穷大及表示这些非有限数的字符串。原先允许负数或字符串数值的字段仍支持相应用法。
+
+10. `ads` 响应模型中，15 处字符串字段的默认值从 `None` 改为 `""`，10 处可空列表字段改用 `ListOrNone2Empty[...]`，默认返回 `[]`，收到 `null` 也返回 `[]`。请相应调整原有的 `is None` 判断。`video_creatives` 的每个元素须为 `dict[str, object]`。
+11. 使用 `FlattenDataMixin` 的响应若缺少 `data`、`data` 不是映射或缺少指定的展平键，SDK 会抛出已脱敏的 `ResponseDataError`。`{"list": null}` 和单对象展平仍受支持。`sales.Listing.b2b_discounts`、`purchase.Supplier.purchase_staff_ids` 以及 `warehouse` 的 `SellerInventoryItem` 和 `SellerInventoryBinItem` 不再静默忽略误传的 `False`、`0` 或其他非法类型。
+
+    `sales` 的 `EditListingPrice.failure_detail` 和五个促销响应（`PromotionCoupons`、`PromotionDeals`、`PromotionActivities`、`PromotionDiscounts`、`PromotionOnListings`）的列表字段统一使用 `ListOrNone2Empty[...]`。传入 `{}`、`""` 或 `0` 会抛出 Pydantic `ValidationError`。`failure_detail` 的元素校验遵循外层 `strict=True`，错误路径包含列表索引，例如 `("failure_detail", 0, "sid")`。
+
+12. 财务利润表模型 `IncomeStatementAsin`、`IncomeStatementMsku` 和 `IncomeStatementLsku` 的逗号分隔字段收到非字符串输入时，请改为捕获 Pydantic `ValidationError`，原先的 `AttributeError` 不再抛出。
+13. 以下六个参数类不再继承原父类。字段顺序、必填字段、校验行为和发送报文保持一致。原先针对父类的 `issubclass` 和 `isinstance` 判断将返回 `False`，请改用具体参数类判断。
+
+    | 板块 | 参数类 | 原父类 |
+    | --- | --- | --- |
+    | `source` | `FbaRemovalOrders`、`FbaRemovalShipments` | `Orders` |
+    | `product` | `EditLocalProductSupplierQuote` | `EditProductSupplierQuote` |
+    | `finance` | `LedgerSummary` | `LedgerDetail` |
+    | `fba` | `ShipmentDetails`、`ShipmentBoxes` | `StaID` |
+
+    `fba.ShipmentTransports` 仍继承 `StaID`。
+
+14. `lingxingapi` 全包已通过 `mypy` 静态类型检查。源码分发包（sdist）和 `py3-none-any` wheel 均在包根提供 PEP 561 `py.typed` 标记。公开写接口的字典和批量参数采用只读类型注解 `Mapping[str, object]`、`Mapping[str, Mapping[str, object]]` 或 `Sequence[Mapping[str, object]]`，可直接传入预先声明的 `dict` 和 `list[dict[...]]` 变量。批量参数在运行时拒绝字符串、字节串、字节视图、`range`、`array` 等误传序列。
 
 ## 开发与测试
 

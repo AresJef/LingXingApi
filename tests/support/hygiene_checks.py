@@ -671,6 +671,8 @@ DIST_INFO = {
 def _sdk_member(parts: list[str], directory: bool) -> bool:
     if not parts:
         return directory
+    if parts == ["py.typed"]:
+        return not directory
     directories = parts if directory else parts[:-1]
     for name in directories:
         if not name.isidentifier() or name.casefold() in {
@@ -698,6 +700,8 @@ def _sdk_member(parts: list[str], directory: bool) -> bool:
 
 
 def _allowed(name: str, directory: bool, prefix: str | None) -> bool:
+    if not directory and name.endswith("/"):
+        return False
     parts = name.removesuffix("/").split("/")
     if any(part in {"", ".", ".."} or "\\" in part for part in parts):
         return False
@@ -766,6 +770,9 @@ def validate_dist_dir(
     if root is None:
         root = Path(__file__).resolve().parents[2]
     sdk = root / "src" / "lingxingapi"
+    marker = sdk / "py.typed"
+    if linked(root, marker.relative_to(root)) or not marker.is_file():
+        return ["DIST: missing or unsafe SDK source file py.typed"]
     expected = {
         file.relative_to(sdk).as_posix()
         for file in sdk.rglob("*")
@@ -773,6 +780,7 @@ def validate_dist_dir(
     }
     if not expected:
         return ["DIST: missing SDK source files"]
+    expected.add("py.typed")
 
     issues = []
 
