@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import io
@@ -15,6 +16,7 @@ import tarfile
 import textwrap
 import tomllib
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -2620,3 +2622,338 @@ def test_conventions_decisions() -> None:
     assert len(rows[2:]) == 10
     assert any(rules.SEPARATOR in row and "无配置" in row for row in rows)
     assert any("句号" in row and "不作硬门禁" in row for row in rows)
+
+
+@dataclass(frozen=True)
+class FrozenCase:
+    rule: str
+    case_id: str
+    verdict: str
+    path: str
+    source: str
+
+
+_SCHEMA = "src/lingxingapi/finance/schema.py"
+_PARAM = "src/lingxingapi/finance/param.py"
+_API = "src/lingxingapi/finance/api.py"
+_SAMPLE = "tests/fixtures/finance/receivables.json"
+_SECTIONS = (
+    "主键与联合索引",
+    "店铺、站点、仓库与关联实体",
+    "商品标识与描述属性",
+    "业务状态、分类与标志",
+    "业务日期与时间范围",
+    "数量、金额、费用与派生指标",
+    "备注、创建更新信息与其他辅助字段",
+)
+
+
+def _row(declaration: str, comment: str = "") -> str:
+    prefix = f"    # {comment}\n" if comment else ""
+    return f"class Row(BaseModel):\n\n{prefix}    value: str = Field({declaration})\n"
+
+
+RULE4_FROZEN_CASES = (
+    *(
+        FrozenCase("4", f"redundant-{key}", "violation", _PARAM, _row(f'{key}="value"'))
+        for key in ("alias", "validation_alias")
+    ),
+    FrozenCase(
+        "4",
+        "mro",
+        "allow",
+        _PARAM,
+        """
+class FinanceShare(BaseModel):
+    mids: list[int] = Field(alias="countryCodes")
+
+class Receivables(FinanceShare):
+    mids: list[int] = Field(alias="mids")
+""",
+    ),
+    *(
+        FrozenCase(
+            "4",
+            f"mapping-{key}-{wire}",
+            verdict,
+            _SCHEMA,
+            _row(f"""{key}="wire", description="金额 [原字段 '{wire}']" """),
+        )
+        for key in ("alias", "validation_alias")
+        for wire, verdict in (("wire", "allow"), ("other", "violation"))
+    ),
+    *(
+        FrozenCase(
+            "4",
+            f"duplicate-{note}",
+            "violation",
+            _SCHEMA,
+            _row('description="金额"', note),
+        )
+        for note in ("value", "金额")
+    ),
+    *(
+        FrozenCase(
+            "4", f"section-{title}", "allow", _SCHEMA, _row('description="金额"', title)
+        )
+        for title in _SECTIONS
+    ),
+    FrozenCase(
+        "4",
+        "parameter-note",
+        "allow",
+        _PARAM,
+        _row('description="金额"', "金额按店铺币种填写"),
+    ),
+)
+
+
+def _method(prose: str) -> str:
+    return 'class Client:\n    async def query(self):\n        """' + prose + '"""\n'
+
+
+RULE5_FROZEN_CASES = (
+    FrozenCase(
+        "5", "description-cn", "violation", _SCHEMA, _row('description="仅供内部盲审"')
+    ),
+    FrozenCase("5", "method-en", "violation", _API, _method("通过 Spec Gate 后使用。")),
+    FrozenCase(
+        "5", "comment-stage", "violation", _PARAM, _row("", "Stage " + "3 回补")
+    ),
+    FrozenCase(
+        "5",
+        "code-block",
+        "allow",
+        _API,
+        _method(
+            "示例。\n\n        .. code-block:: python\n\n            label = 'Spec Gate'"
+        ),
+    ),
+    FrozenCase(
+        "5",
+        "identifier",
+        "allow",
+        _SCHEMA,
+        _row('description="返回 spec_gate_id 字段"'),
+    ),
+    FrozenCase("5", "business", "allow", _PARAM, _row("", "订单审核通过后可发货")),
+)
+
+
+def _example(path: str, value: object) -> str:
+    if path == _SAMPLE:
+        return json.dumps({"data": [{"value": value}]}, ensure_ascii=False)
+    if path == _SCHEMA:
+        return _row(f"examples=[{value!r}]")
+    return _method(
+        f"Examples:\n\n        .. code-block:: python\n\n            value = {value!r}"
+    )
+
+
+RULE6_FROZEN_CASES = tuple(
+    FrozenCase("6", f"{Path(path).stem}-{value}", verdict, path, _example(path, value))
+    for path in (_SAMPLE, _SCHEMA, _API)
+    for verdict, values in (
+        (
+            "violation",
+            (
+                "AAAA",
+                "aaaa",
+                "0000",
+                "示示",
+                "TESTASIN",
+                "SDK-DEMO",
+                "FXAMPLE",
+                "12345",
+                "test_item",
+            ),
+        ),
+        ("allow", ("UK", "US", "DE", "example.com", "example.org", 0, 100, 12.34)),
+    )
+    for value in values
+)
+
+
+@dataclass(frozen=True)
+class IncrementalCase:
+    case_id: str
+    verdict: str
+    before: dict[str, str]
+    current: dict[str, str]
+    mode: str = "git"
+    flags: tuple[str, ...] = ()
+    renames: tuple[tuple[str, str], ...] = ()
+    rule: str = "H6"
+
+
+_BAD_SAMPLE = {_SAMPLE: _example(_SAMPLE, "AAAA")}
+_GOOD_SAMPLE = {_SAMPLE: _example(_SAMPLE, "UK")}
+_OLD_SAMPLE = "tests/fixtures/finance/previous.json"
+_OLD_EXAMPLE = {_API: example_source({"v": "existing"})}
+_NEW_EXAMPLE = {_API: example_source({"v": "updated"})}
+_RUNTIME_CHANGE = {_API: _OLD_EXAMPLE[_API] + "\nLIMIT = 2\n"}
+
+INCREMENTAL_H6_FROZEN_CASES = (
+    *(
+        IncrementalCase(f"{mode}-{action}", verdict, before, current, mode)
+        for mode in ("directory", "git")
+        for action, verdict, before, current in (
+            ("add", "violation", {}, _BAD_SAMPLE),
+            ("modify", "violation", _GOOD_SAMPLE, _BAD_SAMPLE),
+            ("delete", "allow", _BAD_SAMPLE, {}),
+            ("unchanged", "allow", _BAD_SAMPLE, _BAD_SAMPLE),
+        )
+    ),
+    IncrementalCase(
+        "rename",
+        "allow",
+        {_OLD_SAMPLE: _BAD_SAMPLE[_SAMPLE]},
+        _BAD_SAMPLE,
+        renames=((_OLD_SAMPLE, _SAMPLE),),
+    ),
+    IncrementalCase(
+        "rename-edit",
+        "violation",
+        {_OLD_SAMPLE: _GOOD_SAMPLE[_SAMPLE]},
+        _BAD_SAMPLE,
+        renames=((_OLD_SAMPLE, _SAMPLE),),
+    ),
+    IncrementalCase(
+        "unchanged-declaration",
+        "allow",
+        {_PARAM: _row('alias="value"')},
+        {_PARAM: _row('alias="value"') + "\nLIMIT = 3\n"},
+    ),
+    IncrementalCase(
+        "unchanged-json-path",
+        "allow",
+        _BAD_SAMPLE,
+        {_SAMPLE: '{"data":[{"value":"AAAA","currency":"USD"}]}'},
+    ),
+    IncrementalCase(
+        "uncontrolled-json", "allow", {}, {"tests/metrics.json": _BAD_SAMPLE[_SAMPLE]}
+    ),
+    IncrementalCase(
+        "uncommitted",
+        "violation",
+        {_PARAM: _row("")},
+        {_PARAM: _row('alias="value"')},
+        "worktree",
+    ),
+    IncrementalCase("untracked", "violation", {}, _BAD_SAMPLE, "worktree"),
+    IncrementalCase("empty-incremental", "allow", {}, _BAD_SAMPLE, "empty_tree"),
+    IncrementalCase(
+        "empty-global",
+        "violation",
+        {},
+        {_SCHEMA: "class Row(BaseModel):\n    tags: list\n"},
+        "empty_tree",
+    ),
+    IncrementalCase("default-runtime", "allow", _OLD_EXAMPLE, _RUNTIME_CHANGE),
+    IncrementalCase(
+        "docs-runtime",
+        "violation",
+        _OLD_EXAMPLE,
+        _RUNTIME_CHANGE,
+        flags=("--docs-only",),
+    ),
+    IncrementalCase(
+        "docs-example", "allow", _OLD_EXAMPLE, _NEW_EXAMPLE, flags=("--docs-only",)
+    ),
+    IncrementalCase(
+        "gap-overwrite",
+        "violation",
+        _OLD_EXAMPLE,
+        _NEW_EXAMPLE,
+        flags=("--example-gaps-only",),
+    ),
+    IncrementalCase(
+        "gap-runtime",
+        "violation",
+        _OLD_EXAMPLE,
+        _RUNTIME_CHANGE,
+        flags=("--example-gaps-only",),
+    ),
+    IncrementalCase(
+        "gap-fill",
+        "allow",
+        {_API: example_source({"v": ""})},
+        _NEW_EXAMPLE,
+        flags=("--example-gaps-only",),
+    ),
+)
+
+
+def test_frozen_rule_contracts() -> None:
+    seen = set()
+    for rule, cases, violations, allowed in (
+        ("4", RULE4_FROZEN_CASES, 6, 11),
+        ("5", RULE5_FROZEN_CASES, 3, 3),
+        ("6", RULE6_FROZEN_CASES, 27, 24),
+        ("H6", INCREMENTAL_H6_FROZEN_CASES, 11, 12),
+    ):
+        assert sum(case.verdict == "violation" for case in cases) == violations
+        assert sum(case.verdict == "allow" for case in cases) == allowed
+        for case in cases:
+            assert case.rule == rule and case.verdict in {"violation", "allow"}
+            assert case.case_id and case.case_id not in seen
+            seen.add(case.case_id)
+            if isinstance(case, IncrementalCase):
+                for old, new in case.renames:
+                    assert old in case.before and new in case.current
+                snapshots = (case.before, case.current)
+            else:
+                snapshots = ({case.path: case.source},)
+            for snapshot in snapshots:
+                for path, source in snapshot.items():
+                    if path.endswith(".json"):
+                        assert json.loads(source)["data"]
+                    else:
+                        assert path.endswith(".py") and ast.parse(source).body
+
+
+def test_offline_hotpath_cli(tmp_path: Path) -> None:
+    script = ROOT / "scripts/bench_sdk_hotpaths.py"
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    assert config["tool"]["pytest"]["ini_options"]["testpaths"] == ["tests"]
+    assert not script.is_relative_to(ROOT / "tests")
+    command = [sys.executable, "-B", str(script)]
+    options = dict(cwd=tmp_path, capture_output=True, text=True)
+    help_text = subprocess.run([*command, "--help"], check=True, **options).stdout
+    assert "--compare" in help_text and "--quick" in help_text
+    snapshot = tmp_path / "baseline.json"
+    subprocess.run(
+        [*command, "--quick", "--output", str(snapshot)], check=True, **options
+    )
+    data = json.loads(snapshot.read_text())
+    for key in (
+        "git_head",
+        "python_version",
+        "pydantic_version",
+        "pydantic_core_version",
+    ):
+        assert data[key]
+    assert data["config"] == dict(rounds=2, warmup=1, batch_size=500)
+    names = """IntOrNone2Zero FloatOrNone2Zero StrOrNone2Blank ListOrNone2Empty
+        NonNegativeInt NonBoolNonNegativeInt NonBoolInt NonNegativeFloat FiniteNumber
+        FiniteNumberOrStr ResponseDateStr CommaSeparatedList FlattenDataRecords""".split()
+    assert data["scenarios"].keys() == {
+        f"{name}/{path}/{distribution}"
+        for name in names
+        for path in ("python", "json")
+        for distribution in ("dense", "sparse-null", "mixed", "reject")
+    }
+    for result in data["scenarios"].values():
+        assert result["mode"] in {"baseline", "candidate"}
+        assert 0 < result["min_ms"] <= result["median_ms"] <= result["p95_ms"]
+        assert result["ops_per_sec"] > 0
+    for path in ("python", "json"):
+        rejected = data["scenarios"][f"ListOrNone2Empty/{path}/reject"]
+        assert rejected["rejected_per_batch"] == data["config"]["batch_size"]
+    compare = [*command, "--quick", "--compare", str(snapshot)]
+    table = subprocess.run(compare, check=True, **options).stdout
+    assert "regressions=" in table and all(key in table for key in data["scenarios"])
+    data["scenarios"]["NonBoolInt/python/dense"]["median_ms"] = 1e-12
+    snapshot.write_text(json.dumps(data))
+    failure = subprocess.run([*compare, "--fail-on-regression"], **options)
+    assert failure.returncode == 1 and "regressions=" in failure.stdout

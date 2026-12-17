@@ -36,6 +36,17 @@ python -B scripts/check_project_rules.py --baseline-ref "$BASELINE"
 
 纯文档改动在基线命令末尾加 `--docs-only`，仅回补示例空缺时加 `--example-gaps-only`。记录命令、退出码、测试数量和缺口。格式检查无法证明业务行为或来源覆盖。
 
+## 按需对比离线热路径
+
+在已激活的本树环境中采集基线，切换版本并核对 SDK 来源后用相同参数复测。
+
+```bash
+python -B scripts/bench_sdk_hotpaths.py --output ../baseline.json
+python -B scripts/bench_sdk_hotpaths.py --compare ../baseline.json --max-regression-pct 15 --fail-on-regression
+```
+
+默认每批 15000 条，预热 2 轮后测 7 轮。两次都加 `--quick` 可快速自检。按 Python 和 JSON 路径比较批次中位耗时，正百分比表示变慢。结合每批拒绝数判断输入行为是否改变。脚本不在 pytest 默认收集范围内，也不随分发包发布。
+
 ## 审查与发布
 
 从包含完整 Git 历史且无私有目录的干净克隆检出候选 SHA，核对基线可达。用预缓存依赖离线初始化并重复以上门禁，基线仍用评审范围之前的 SHA。确保 `dist/` 为空，用 `uv build` 构建两包，也可用 `python -m build`。离线时启用 uv 离线模式或为 pip 指定本地包源并禁用索引，缺依赖时停止。
