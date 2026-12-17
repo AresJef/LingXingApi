@@ -4,6 +4,7 @@ import datetime
 from typing import Annotated, TypeAlias, TypeVar, get_args
 
 from pydantic import (
+    AfterValidator,
     BeforeValidator,
     Field,
     FiniteFloat,
@@ -94,7 +95,7 @@ def parse_response_date(value: str) -> str:
     return _format_date(parse_str(value, default=DEFAULT_DATE))
 
 
-ResponseDateStr: TypeAlias = Annotated[str, BeforeValidator(parse_response_date)]
+ResponseDateStr: TypeAlias = Annotated[str, AfterValidator(parse_response_date)]
 
 
 def _int_or_none_to_zero(value: object) -> object:

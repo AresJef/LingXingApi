@@ -191,11 +191,25 @@ def test_shared_fields(annotation, value, expected):
     assert adapter.validate_json(json.dumps(value)) == expected
 
 
+@pytest.mark.parametrize("value", [False, None, {}, [], 1, "invalid"])
+def test_invalid_response_date(value):
+    adapter = TypeAdapter(fields.ResponseDateStr)
+    expected = "value_error" if value == "invalid" else "string_type"
+    for validate, raw in ((adapter.validate_python, value), (adapter.validate_json, json.dumps(value))):
+        with pytest.raises(ValidationError) as caught:
+            validate(raw)
+        assert caught.value.errors()[0]["type"] == expected
+
+
+def test_parse_response_date_rejects_non_string():
+    with pytest.raises(ValueError, match="响应日期必须是字符串"):
+        fields.parse_response_date(123)
+
+
 @pytest.mark.parametrize("value", [False, {}, [], 1, "invalid"])
-def test_invalid_response_values(value):
-    for annotation in (fields.ResponseDateStr, fields.CommaSeparatedList[int]):
-        with pytest.raises(ValidationError):
-            TypeAdapter(annotation).validate_python(value)
+def test_invalid_comma_separated_list(value):
+    with pytest.raises(ValidationError):
+        TypeAdapter(fields.CommaSeparatedList[int]).validate_python(value)
 
 
 @pytest.mark.parametrize(
