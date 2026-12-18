@@ -220,7 +220,9 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--max-regression-pct", type=float, default=15.0)
-    parser.add_argument("--fail-on-regression", action="store_true")
+    parser.add_argument(
+        "--fail-on-regression", action="store_true", help="仅同模式耗时增幅超过阈值时退出 1"
+    )
     args = parser.parse_args()
     if args.rounds is None:
         args.rounds = 2 if args.quick else 7
@@ -251,8 +253,11 @@ def main():
         config=config,
         scenarios=results,
     )
-    regressions = 0
+    same_mode_regressions = 0
     if args.compare:
+        same_mode_total = 0
+        cross_mode_regressions = 0
+        cross_mode_total = 0
         previous = baseline["scenarios"]
         if previous.keys() != results.keys():
             parser.error("场景集合不同")
@@ -261,13 +266,21 @@ def main():
             old = previous[key]
             ratio = result["median_ms"] / old["median_ms"]
             delta = (ratio - 1) * 100
-            regressions += delta > args.max_regression_pct
+            regressed = delta > args.max_regression_pct
+            if old["mode"] == result["mode"]:
+                same_mode_total += 1
+                same_mode_regressions += regressed
+            else:
+                cross_mode_total += 1
+                cross_mode_regressions += regressed
             print(
                 f"{key}  {old['mode']}->{result['mode']}  {ratio:.3f}x  {delta:+.2f}%  "
                 f"{old['rejected_per_batch']}/{result['rejected_per_batch']}"
             )
         print(
-            f"regressions={regressions}/{len(results)} threshold={args.max_regression_pct}%"
+            f"same_mode_regressions={same_mode_regressions}/{same_mode_total} "
+            f"cross_mode_regressions={cross_mode_regressions}/{cross_mode_total} "
+            f"threshold={args.max_regression_pct}%"
         )
     if args.output or not args.compare:
         payload = json.dumps(snapshot, indent=2, allow_nan=False)
@@ -275,7 +288,7 @@ def main():
             args.output.write_text(payload + "\n", encoding="utf-8")
         else:
             print(payload)
-    return int(args.fail_on_regression and regressions > 0)
+    return int(args.fail_on_regression and same_mode_regressions > 0)
 
 
 if __name__ == "__main__":

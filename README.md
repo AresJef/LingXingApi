@@ -115,7 +115,7 @@ if first_page.next_token:
 1. 将导入路径 `lingxingapi.warehourse` 改为 `lingxingapi.warehouse`，通过 `client.warehouse` 访问仓库板块。
 2. 将导入和异常捕获中的 `errors.ReponseError` 改为 `errors.ResponseError`。代理协议或认证被拒时捕获新增的 `ApiProxyError`。`errors.py` 不再重导出第三方异常。如需使用，请从 `aiohttp` 导入 `ClientPayloadError`、`ClientConnectionError`，从 `aiohttp_socks` 导入 `ProxyConnectionError`、`ProxyTimeoutError`。
 
-   构造 `BaseApiError` 时，`message` 之后的 `url`、`err_code`、`data` 只能按关键字传入。四个同名属性均只读，每次读取 `data` 都会得到脱敏快照的深拷贝。
+   构造 `BaseApiError` 时，`message` 之后的 `url`、`err_code`、`data` 只能按关键字传入。四个同名属性均只读，每次读取 `BaseApiError.data` 都会得到脱敏快照的深拷贝。快照仅将忽略大小写后精确匹配认证凭据键的值替换为 `***`，保留其他业务数据供排障。只有异常文本中的数据展示会截断。业务数据仍可能需要保密，请勿将异常原文或 `data` 整段写入公开日志。OAuth 令牌端点异常不附带令牌响应原文。
 
 3. `API` 只接受六个参数。只有 `app_id` 和 `app_secret` 可以按位置传入，`timeout`、`retry`、`max_tcp_connections`、`proxy_connector` 必须按关键字传入。旧的 12 个 `ignore_*` 参数已删除。改用不可变的 `RetryConfig` 和 `RetryRule`，分别配置七类业务错误、兜底规则 `fallback` 和鉴权规则 `auth`，也可选用 `recommended()` 或 `persistent()` 预设。业务规则支持 `max_retries=-1` 无限重试，此时 `wait_seconds` 必须为正，启用指数退避时还须指定 `max_wait_seconds`。
 4. 鉴权重发由 `auth`（`RetryRule`）控制。令牌过期（`2001003`）、令牌失效（`2001005`，如多个服务共享账号导致旧令牌失效）触发令牌更新，签名过期（`2001007`）触发重签。三者共享重发额度，默认最多 2 次，上限 10 次，写接口也适用。
@@ -133,7 +133,7 @@ if first_page.next_token:
    写接口及其他业务数值参数（`NonNegativeFloat`、`FiniteNumber`、`FiniteNumberOrStr`）拒绝布尔值、`NaN`、正负无穷大及表示这些非有限数的字符串。原先允许负数或字符串数值的字段仍支持相应用法。
 
 10. `ads` 响应模型中，15 处字符串字段的默认值从 `None` 改为 `""`，10 处可空列表字段改用 `ListOrNone2Empty[...]`，默认返回 `[]`，收到 `null` 也返回 `[]`。请相应调整原有的 `is None` 判断。`video_creatives` 的每个元素须为 `dict[str, object]`。
-11. 使用 `FlattenDataMixin` 的响应若缺少 `data`、`data` 不是映射或缺少指定的展平键，SDK 会抛出已脱敏的 `ResponseDataError`。当 `data` 为 `{"list": null}`（展平键为 `list`）或展平键对应单个对象时，`FlattenDataMixin` 仍会提取该值，交给具体响应模型校验。是否接受单个对象、是否将 `null` 转为空列表以及是否接受空列表，均取决于该模型的定义。`sales.Listing.b2b_discounts`、`purchase.Supplier.purchase_staff_ids` 以及 `warehouse` 的 `SellerInventoryItem` 和 `SellerInventoryBinItem` 不再静默忽略误传的 `False`、`0` 或其他非法类型。
+11. 使用 `FlattenDataMixin` 的响应若缺少 `data`、`data` 不是映射或缺少指定的展平键，SDK 会清理引用原始数据的局部变量后抛出 `ResponseDataError`。其 `data` 沿用第 2 条的快照规则，仅遮蔽认证凭据键对应的值。当 `data` 为 `{"list": null}`（展平键为 `list`）或展平键对应单个对象时，`FlattenDataMixin` 仍会提取该值，交给具体响应模型校验。是否接受单个对象、是否将 `null` 转为空列表以及是否接受空列表，均取决于该模型的定义。`sales.Listing.b2b_discounts`、`purchase.Supplier.purchase_staff_ids` 以及 `warehouse` 的 `SellerInventoryItem` 和 `SellerInventoryBinItem` 不再静默忽略误传的 `False`、`0` 或其他非法类型。
 
     `sales` 的 `EditListingPrice.failure_detail` 和五个促销响应（`PromotionCoupons`、`PromotionDeals`、`PromotionActivities`、`PromotionDiscounts`、`PromotionOnListings`）的列表字段统一使用 `ListOrNone2Empty[...]`。传入 `{}`、`""` 或 `0` 会抛出 Pydantic `ValidationError`。`failure_detail` 的元素校验遵循外层 `strict=True`，错误路径包含列表索引，例如 `("failure_detail", 0, "sid")`。
 

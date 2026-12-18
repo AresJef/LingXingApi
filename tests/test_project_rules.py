@@ -3211,10 +3211,27 @@ def test_offline_hotpath_cli(tmp_path: Path) -> None:
     compare = [*command, "--quick", "--compare", str(snapshot)]
     table = subprocess.run(compare, check=True, **options).stdout
     assert "regressions=" in table and all(key in table for key in data["scenarios"])
-    data["scenarios"]["NonBoolInt/python/dense"]["median_ms"] = 1e-12
+    # 用相距足够远的基线隔离计时噪声，仅验证分组与退出码。
+    gated = [*compare, "--fail-on-regression"]
+    for scenario in data["scenarios"].values():
+        scenario["median_ms"] = 1e12
     snapshot.write_text(json.dumps(data))
-    failure = subprocess.run([*compare, "--fail-on-regression"], **options)
-    assert failure.returncode == 1 and "regressions=" in failure.stdout
+    passed = subprocess.run(gated, check=True, **options)
+    assert "same_mode_regressions=0/104 cross_mode_regressions=0/0" in passed.stdout
+
+    numeric = data["scenarios"]["NonBoolInt/python/dense"]
+    numeric["median_ms"] = 1e-12
+    numeric["mode"] = "baseline"
+    snapshot.write_text(json.dumps(data))
+    mixed = subprocess.run(gated, check=True, **options)
+    assert "NonBoolInt/python/dense  baseline->candidate" in mixed.stdout
+    assert "same_mode_regressions=0/103 cross_mode_regressions=1/1" in mixed.stdout
+
+    numeric["mode"] = "candidate"
+    snapshot.write_text(json.dumps(data))
+    failure = subprocess.run(gated, **options)
+    assert failure.returncode == 1
+    assert "same_mode_regressions=1/104 cross_mode_regressions=0/0" in failure.stdout
 
 
 @pytest.mark.parametrize(
