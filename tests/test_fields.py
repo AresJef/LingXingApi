@@ -5,7 +5,7 @@ import math
 from collections import UserDict
 from decimal import Decimal
 from enum import Enum, IntEnum, StrEnum
-from typing import Annotated, Any
+from typing import Annotated, Any, get_args
 
 import pytest
 from pydantic import (
@@ -263,16 +263,12 @@ def test_enum_text_and_decimal_contract(annotation, strict):
         USD = "USD"
         PRICE = "12.5"
 
-    class Label(Indexed, StrEnum):
-        USD = "USD"
-        PRICE = "12.5"
-
     class Amount(Enum):
         PRICE = Decimal("1.5")
 
     adapter = TypeAdapter(annotation)
-    for member in (*Code, *Label):
-        if annotation == fields.FiniteNumberOrStr and (not strict or isinstance(member, str)):
+    for member in Code:
+        if annotation == fields.FiniteNumberOrStr and not strict:
             assert adapter.validate_python(member, strict=strict) == member.value
         else:
             with pytest.raises(ValidationError):
@@ -287,6 +283,99 @@ def test_enum_text_and_decimal_contract(annotation, strict):
             assert adapter.validate_python(Decimal("5"), strict=strict) == 5
     else:
         assert adapter.validate_python(Amount.PRICE.value, strict=strict) == 1.5
+
+
+class NumericProtocols:
+    def __index__(self):
+        pytest.fail("unexpected __index__")
+
+    def __float__(self):
+        pytest.fail("unexpected __float__")
+
+    def __int__(self):
+        pytest.fail("unexpected __int__")
+
+
+class Label(NumericProtocols, StrEnum):
+    SIZE = "20"
+    PRICE = "12.5"
+    USD = "USD"
+    NAN = "nan"
+    SIGNED_NAN = "\x1d-NaN"
+    INF = " \x1c+Infinity "
+
+
+class LegacyLabel(NumericProtocols, str, Enum):
+    SIZE = "20"
+    PRICE = "12.5"
+    USD = "USD"
+    NAN = "nan"
+    SIGNED_NAN = "\x1d-NaN"
+    INF = " \x1c+Infinity "
+
+
+class FloatingValue(NumericProtocols, float, Enum):
+    ONE = 1.0
+    FRACTION = 1.5
+    NAN = math.nan
+    INF = math.inf
+
+
+class PlainValue(NumericProtocols, Enum):
+    FIVE = 5
+    USD = "USD"
+
+
+@pytest.mark.parametrize("annotation", [*NUMBERS, Annotated[int, Field(le=10), fields.NonBool]])
+@pytest.mark.parametrize("scope", ["default", "field", "nullable_field", "model", "annotated"])
+def test_enum_strict_overrides(annotation, scope):
+    primitive = annotation
+    if scope == "annotated":
+        source, *constraints, marker = get_args(annotation)
+        annotation = Annotated[source, *constraints, Field(strict=True), marker]
+    elif scope == "nullable_field":
+        annotation = annotation | None
+
+    class Model(BaseModel):
+        model_config = ConfigDict(strict=scope == "model")
+        value: annotation = Field(strict=True) if scope in ("field", "nullable_field") else Field()
+
+    def validate(value, strict):
+        return Model.model_validate({"value": value}, strict=strict).value
+
+    for strict in (None, True, False):
+        for member in (*Label, *LegacyLabel, *FloatingValue, IntegerValue.FIVE):
+            try:
+                expected = validate(member.value, strict)
+            except ValidationError:
+                with pytest.raises(ValidationError):
+                    validate(member, strict)
+            else:
+                result = validate(member, strict)
+                assert type(result) is type(expected)
+                assert result == expected
+        accepted = {}
+        if strict is False or (strict is None and scope == "default"):
+            if primitive == fields.FiniteNumberOrStr:
+                accepted = {
+                    NumericValue.INTEGER: "5",
+                    NumericValue.FRACTION: "1.5",
+                    TextValue.CURRENCY: "USD",
+                    PlainValue.FIVE: "5",
+                    PlainValue.USD: "USD",
+                }
+            elif primitive != fields.NonNegativeFloat:
+                accepted = {NumericValue.INTEGER: 5, PlainValue.FIVE: 5}
+                if primitive == fields.FiniteNumber:
+                    accepted[NumericValue.FRACTION] = 1.5
+        for member in (NumericValue.INTEGER, NumericValue.FRACTION, TextValue.CURRENCY, *PlainValue):
+            if member in accepted:
+                result = validate(member, strict)
+                assert type(result) is type(accepted[member])
+                assert result == accepted[member]
+            else:
+                with pytest.raises(ValidationError):
+                    validate(member, strict)
 
 
 class TextSubclass(str):

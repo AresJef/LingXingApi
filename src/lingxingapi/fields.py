@@ -39,14 +39,18 @@ class NonBool:
         members = get_args(source)
         if type(None) in members:
             raise TypeError("可空联合必须放在 NonBool 守卫外层")
+        choices = tuple(handler(member) for member in members) if members else (handler(source),)
+        # 字段级 strict 会落在内层分支上，枚举守卫也必须遵循相同的默认值。
+        # 调用级 strict 仍由 Pydantic 同时覆盖外层和内层。
+        strict_defaults = {choice.get("strict") for choice in choices}
+        field_strict = strict_defaults.pop() if len(strict_defaults) == 1 else None
         if members:
-            # 字段级 strict 约束必须分别施加在联合的每个分支上。
-            numeric: CoreSchema = core_schema.union_schema([handler(member) for member in members])
+            numeric: CoreSchema = core_schema.union_schema(list(choices))
             strict: CoreSchema = core_schema.union_schema([
-                {**choice, "strict": True} for choice in numeric["choices"]
+                {**choice, "strict": True} for choice in choices
             ])
         else:
-            numeric = handler(source)
+            numeric = choices[0]
             strict = {**numeric, "strict": True}
 
         # 将禁用值映射到 None，由紧随其后的非空分支拒绝。
@@ -61,7 +65,7 @@ class NonBool:
 
         json_guard = core_schema.union_schema([boolean, core_schema.any_schema()])
         accepts_text = str in members
-        accepts_float = numeric["type"] == "float" or FiniteFloat in members
+        accepts_float = any(choice["type"] == "float" for choice in choices)
         if accepts_text:
             # Rust 的 Unicode 空白集比 Python str.strip 少四个分隔符。
             forbidden = core_schema.str_schema(
@@ -78,14 +82,18 @@ class NonBool:
             # 普通枚举只在宽松模式下解包，混入标量类型的枚举保留对应类型。
             def guard_enum(value: Enum) -> object:
                 raw = value.value
-                if type(raw) is str and accepts_text:
-                    return validate_text(raw) if not strict_mode or isinstance(value, str) else None
+                if type(raw) is str:
+                    if accepts_text:
+                        return validate_text(raw) if not strict_mode or isinstance(value, str) else None
+                    return raw if isinstance(value, str) else None
                 if type(raw) is int:
                     if isinstance(value, int):
                         return raw
-                elif type(raw) is float and accepts_float and math.isfinite(raw):
+                elif type(raw) is float and math.isfinite(raw):
                     if isinstance(value, float):
                         return raw
+                    if not accepts_float:
+                        return None
                 else:
                     return None
                 if strict_mode or numeric["type"] == "float":
@@ -118,6 +126,7 @@ class NonBool:
         return core_schema.lax_or_strict_schema(
             core_schema.chain_schema(guarded_steps(numeric, strict_mode=False)),
             core_schema.chain_schema(guarded_steps(strict, strict_mode=True)),
+            strict=field_strict,
         )
 
     @classmethod

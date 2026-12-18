@@ -4,7 +4,7 @@ import asyncio
 from array import array
 from collections import UserDict, UserList
 from decimal import Decimal
-from enum import Enum
+from enum import Enum, StrEnum
 from types import MappingProxyType, SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -55,6 +55,33 @@ def test_invalid_enums_stop_before_transport(member: InvalidNumber) -> None:
         CreatePurchasePlanItem.model_validate_params({"lsku": "L", "purchase_qty": member})
 
 
+class StrCode(StrEnum):
+    NAN = "\x1d-NaN"
+    INF = " \x1c+Infinity "
+
+    def __index__(self) -> int:
+        return 1
+
+
+def test_numeric_str_enum_wire() -> None:
+    class PriceText(StrEnum):
+        SIZE = "20"
+        PRICE = "12.5"
+
+    assert PageOffsetAndLength.model_validate_params({"length": PriceText.SIZE}) == {"length": 20}
+    assert EditProduct.model_validate_params({
+        "lsku": "L",
+        "product_name": "N",
+        "purchase_price": PriceText.PRICE,
+        "customs_clearance": {"unit_price": PriceText.PRICE},
+    }) == {
+        "sku": "L",
+        "product_name": "N",
+        "cg_price": 12.5,
+        "clearance": {"customs_clearance_price": 12.5},
+    }
+
+
 class Switch(Enum):
     OFF = False
     ON = True
@@ -71,8 +98,8 @@ class Code(Enum):
         return list(type(self)).index(self)
 
 
-@pytest.mark.parametrize("member", Switch)
-def test_indexed_purchase_price_stops_before_transport(member: Switch) -> None:
+@pytest.mark.parametrize("member", [*Switch, *Code, *StrCode])
+def test_indexed_purchase_price_stops_before_transport(member: Switch | Code | StrCode) -> None:
     send = AsyncMock(side_effect=AssertionError("invalid price reached transport"))
     api = SimpleNamespace(_request_with_sign=send)
     with pytest.raises(InvalidParametersError):
@@ -80,8 +107,8 @@ def test_indexed_purchase_price_stops_before_transport(member: Switch) -> None:
     assert send.await_count == 0
 
 
-@pytest.mark.parametrize("member", Code)
-def test_indexed_auxiliary_ratio_stops_before_transport(member: Code) -> None:
+@pytest.mark.parametrize("member", [*Switch, *Code, *StrCode])
+def test_indexed_auxiliary_ratio_stops_before_transport(member: Switch | Code | StrCode) -> None:
     send = AsyncMock(side_effect=AssertionError("invalid ratio reached transport"))
     api = SimpleNamespace(_request_with_sign=send)
     with pytest.raises(InvalidParametersError):
