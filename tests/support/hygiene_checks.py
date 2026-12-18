@@ -26,9 +26,12 @@ SKILLS = (
     "lingxing-redaction",
     "lingxing-review-and-ship",
 )
+CLAUDE_SKILLS = Path(".claude/skills")
+SKILL_LINKS = {CLAUDE_SKILLS / skill for skill in SKILLS}
 CONVENTIONS = ".agents/references/sdk-conventions.md"
 REQUIRED = (
     "AGENTS.md",
+    "CLAUDE.md",
     "orca.yaml",
     "scripts/orca_setup.sh",
     CONVENTIONS,
@@ -95,7 +98,11 @@ def forbidden(path: Path) -> bool:
             "conftest.py",
             "orca.local.yaml",
         }
-        or any(part.casefold() == ".ds_store" for part in path.parts)
+        or any(part.casefold() in {".ds_store", "claude.local.md"} for part in path.parts)
+        or (
+            path.parent.name.casefold() == ".claude"
+            and path.name.casefold() == "settings.local.json"
+        )
         or any(part.casefold().startswith(".env") for part in path.parts)
         or path.as_posix().casefold().startswith(".agents/skills/local-")
     )
@@ -108,6 +115,26 @@ def linked(root: Path, relative: Path) -> bool:
         if path.is_symlink():
             return True
     return False
+
+
+def _skill_link_issue(root: Path, relative: Path) -> str | None:
+    path = root / relative
+    target = Path(".agents/skills") / relative.name
+    try:
+        if linked(root, relative.parent):
+            return "SYMLINK"
+        if not path.is_symlink():
+            return "SYMLINK" if path.exists() else "MISSING_FILE"
+        if (
+            os.readlink(path) == f"../../{target.as_posix()}"
+            and not forbidden(target)
+            and not linked(root, target)
+            and (root / target).is_dir()
+        ):
+            return None
+    except OSError:
+        pass
+    return "SYMLINK"
 
 
 def _source_links(root: Path) -> set[Path]:
@@ -131,18 +158,23 @@ def _source_links(root: Path) -> set[Path]:
 def _inventory(root: Path) -> list[Path]:
     if (root / ".git").exists():
         data = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
-        return [Path(os.fsdecode(item)) for item in data.split(b"\0") if item]
+        paths = [Path(os.fsdecode(item)) for item in data.split(b"\0") if item]
+        # Skill discovery also sees untracked links.
+        if not linked(root, CLAUDE_SKILLS) and (root / CLAUDE_SKILLS).is_dir():
+            for path in (root / CLAUDE_SKILLS).iterdir():
+                if path.is_symlink():
+                    paths.append(path.relative_to(root))
+        return paths
     paths = []
     for directory, dirs, files in root.walk():
-        dirs[:] = [
-            name for name in dirs
-            if name not in {".git", ".venv"} and name.casefold() not in LOCAL_CACHES
-        ]
         for name in dirs.copy():
-            relative = (directory / name).relative_to(root)
-            if forbidden(relative):
+            path = directory / name
+            relative = path.relative_to(root)
+            if path.is_symlink() or forbidden(relative):
                 dirs.remove(name)
                 paths.append(relative)
+            elif name in {".git", ".venv"} or name.casefold() in LOCAL_CACHES:
+                dirs.remove(name)
         paths.extend((directory / name).relative_to(root) for name in files)
     return paths
 
@@ -592,6 +624,8 @@ def _calls_setup(setup: str) -> bool:
 
 
 def _governance(name: str, text: str) -> list[str]:
+    if name == "CLAUDE.md" and text not in {"@AGENTS.md\n", "@AGENTS.md\r\n"}:
+        return [f"{name}: expected only @AGENTS.md"]
     if name == "AGENTS.md" and len(text.splitlines()) > 150:
         return [f"{name}: over 150 lines"]
     if name != "orca.yaml" and not name.endswith("/SKILL.md"):
@@ -646,10 +680,14 @@ def hygiene_issues(root: Path) -> list[str]:
                 for path in (root / folder).rglob("*.md")
                 if not forbidden(path.relative_to(root))
             )
-    for relative in sorted(inventory | required | documents):
+    for relative in sorted(inventory | required | documents | SKILL_LINKS):
         path = root / relative
         if forbidden(relative):
             issues.append(f"{relative}: FORBIDDEN_PATH")
+            continue
+        if relative in SKILL_LINKS:
+            if issue := _skill_link_issue(root, relative):
+                issues.append(f"{relative}: {issue}")
             continue
         if linked(root, relative):
             issues.append(f"{relative}: SYMLINK")

@@ -78,6 +78,8 @@ tempCodeRunnerFile.py
 /tools
 
 # Local project files #
+**/CLAUDE.local.md
+**/.claude/settings.local.json
 .env*
 /PROJECT_RULES.md
 /tasks/

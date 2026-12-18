@@ -670,6 +670,11 @@ def governance(root: Path) -> None:
     )
     (root / "scripts/orca_setup.sh").chmod(0o755)
     put(root / "AGENTS.md", "[docs](docs/architecture.md#overview)")
+    put(root / "CLAUDE.md", "@AGENTS.md\n")
+    skills = root / ".claude/skills"
+    skills.mkdir(parents=True)
+    for skill in hygiene.SKILLS:
+        (skills / skill).symlink_to(f"../../.agents/skills/{skill}", target_is_directory=True)
 
 
 def git(root: Path, *args: str) -> None:
@@ -687,6 +692,69 @@ def git(root: Path, *args: str) -> None:
         cwd=root,
         check=True,
     )
+
+
+@pytest.mark.parametrize("with_git", [False, True])
+def test_claude_skill_links(tmp_path: Path, with_git: bool) -> None:
+    governance(tmp_path)
+    if with_git:
+        git(tmp_path, "init", "-q")
+        git(tmp_path, "add", "-f", ".")
+    assert hygiene.hygiene_issues(tmp_path) == []
+    skills = tmp_path / ".claude/skills"
+    for skill in hygiene.SKILLS:
+        link = skills / skill
+        link.unlink()
+        assert hygiene.hygiene_issues(tmp_path) == [f".claude/skills/{skill}: MISSING_FILE"]
+        link.symlink_to(f"../../.agents/skills/{skill}", target_is_directory=True)
+    (skills / "extra").symlink_to(tmp_path / "docs", target_is_directory=True)
+    assert hygiene.hygiene_issues(tmp_path) == [".claude/skills/extra: SYMLINK"]
+
+
+@pytest.mark.parametrize(
+    "replacement",
+    ["file", "directory", "absolute", "equivalent", "wrong", "outside", "private", "local"],
+)
+def test_claude_skill_replacement(tmp_path: Path, replacement: str) -> None:
+    governance(tmp_path)
+    skill = hygiene.SKILLS[0]
+    relative = Path(".claude/skills") / skill
+    link = tmp_path / relative
+    link.unlink()
+    if replacement == "file":
+        put(link)
+    elif replacement == "directory":
+        link.mkdir()
+    else:
+        targets = {
+            "absolute": str(tmp_path / ".agents/skills" / skill),
+            "equivalent": f"./../../.agents/skills/{skill}",
+            "wrong": f"../../.agents/skills/{hygiene.SKILLS[1]}",
+            "outside": "../../../outside",
+            "private": f"../../{PRIVATE_ROOT}demo",
+            "local": "../../.agents/skills/local-demo",
+        }
+        link.symlink_to(targets[replacement], target_is_directory=True)
+    assert hygiene.hygiene_issues(tmp_path) == [f"{relative}: SYMLINK"]
+
+
+@pytest.mark.parametrize(
+    "folder", [".claude", ".claude/skills", ".agents", ".agents/skills", f".agents/skills/{hygiene.SKILLS[0]}"]
+)
+def test_claude_rejects_linked_directories(tmp_path: Path, folder: str) -> None:
+    root = tmp_path / "repo"
+    governance(root)
+    directory = root / folder
+    moved = directory.rename(tmp_path / "moved")
+    directory.symlink_to(moved, target_is_directory=True)
+    assert f".claude/skills/{hygiene.SKILLS[0]}: SYMLINK" in hygiene.hygiene_issues(root)
+
+
+@pytest.mark.parametrize("content", ["", "other\n", "@AGENTS.md\n# extra", "@AGENTS.md\n\n", "@AGENTS.md\x00\n"])
+def test_claude_import_must_stand_alone(tmp_path: Path, content: str) -> None:
+    governance(tmp_path)
+    put(tmp_path / "CLAUDE.md", content)
+    assert hygiene.hygiene_issues(tmp_path) == ["CLAUDE.md: expected only @AGENTS.md"]
 
 
 def test_governance_requires_every_entry(tmp_path: Path) -> None:
@@ -869,9 +937,16 @@ def test_git_inventory_rejects_only_private_roots(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "name", [".env-prod", ".envrc", "docs/.ENVlocal", "nested/.EnV-data/config.txt"]
+    "name",
+    [
+        ".env-prod", ".envrc", "docs/.ENVlocal", "nested/.EnV-data/config.txt",
+        "CLAUDE.local.md", "docs/CLAUDE.local.md", "src/CLAUDE.local.md",
+        "nested/claude.LOCAL.md",
+        ".claude/settings.local.json", "nested/.claude/settings.local.json",
+        "nested/.CLAUDE/Settings.Local.JSON",
+    ],
 )
-def test_env_prefix_rejected_before_read(
+def test_private_config_rejected_before_read(
     tmp_path: Path, name: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     governance(tmp_path)
