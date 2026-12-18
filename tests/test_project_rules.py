@@ -2968,6 +2968,40 @@ GOVERNANCE_DOCS = (
     "docs/project-blueprint.md",
 )
 SAMPLE_KEYS = ("endpoint", "source", "arguments", "request", "response")
+INTERNAL_CODE = re.compile(r"(?<![A-Za-z0-9])(?:[SQ]\d+[a-z]?|Item\s*\d+)(?![A-Za-z0-9])")
+LINK = re.compile(r"\]\((?!https?:|mailto:)([^)#\s]*)(?:#([^)\s]+))?\)")
+
+
+def internal_code(text: str) -> bool:
+    """Chinese text has no word boundary, so only ASCII neighbours are excluded."""
+    return INTERNAL_CODE.search(text) is not None
+
+
+def _without_fences(text: str) -> str:
+    return re.sub(r"^(```|````).*?^\1", "", text, flags=re.MULTILINE | re.DOTALL)
+
+
+def _prose(text: str) -> str:
+    return re.sub(r"`[^`\n]*`", "", _without_fences(text))
+
+
+def _slugs(path: Path) -> set[str]:
+    text = _without_fences(path.read_text())
+    headings = re.findall(r"^#{1,6}\s+(.+?)\s*#*$", text, re.MULTILINE)
+    return {re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-") for title in headings}
+
+
+def broken_links(name: str) -> list[str]:
+    """Relative links must reach an existing file and, when anchored, a real heading."""
+    source = ROOT / name
+    issues = []
+    for target, anchor in LINK.findall(_prose(source.read_text())):
+        path = (source.parent / target).resolve() if target else source
+        if not path.is_file():
+            issues.append(f"{name}: {target}")
+        elif anchor and path.suffix == ".md" and anchor not in _slugs(path):
+            issues.append(f"{name}: {target}#{anchor}")
+    return issues
 
 
 def test_agents_entry_routes_to_manual_knowledge_base_and_skills() -> None:
@@ -3000,12 +3034,14 @@ def test_agents_entry_routes_to_manual_knowledge_base_and_skills() -> None:
 
 def test_governance_docs_match_current_foundation() -> None:
     retired = ("文档快照", "HTTP 401", "静默变化", "正文历史", "基" + "石")
-    internal = re.compile(r"\b[SQ]\d+[a-z]?\b|\bItem\s+\d+")
+    assert internal_code("进入S4阶段，按Q17执行") and internal_code("见Item 78")
+    assert not internal_code("SHA256 与 UTF-8")
     for name in GOVERNANCE_DOCS:
         text = (ROOT / name).read_text()
         assert hygiene._text_issues(Path(name), text) == [], name
         assert PRIVATE_ROOT not in text.casefold(), name
-        assert not internal.search(text), name
+        assert not internal_code(text), name
+        assert broken_links(name) == [], name
         for term in retired:
             assert term not in text, (name, term)
         if name != "AGENTS.md":
@@ -3021,6 +3057,32 @@ def test_governance_docs_match_current_foundation() -> None:
     blueprint = (ROOT / "docs/project-blueprint.md").read_text()
     for term in ("轻量目录与更新日志", "按需单页现查", "类型与含义并排", "未接入接口盘点"):
         assert term in blueprint, term
+    # Offline exception lookup never compares fields; the field comparison is two-way.
+    for name in ("AGENTS.md", f".agents/skills/{hygiene.SKILLS[0]}/SKILL.md",
+                 f".agents/skills/{hygiene.SKILLS[2]}/SKILL.md", "docs/project-blueprint.md"):
+        text = (ROOT / name).read_text()
+        assert "不比对字段契约" in text and "SDK 有而官方未列" in text, name
+    assert "纯离线特例查询核对" not in (ROOT / f".agents/skills/{hygiene.SKILLS[2]}/SKILL.md").read_text()
+
+
+def test_redaction_skill_covers_current_implementation() -> None:
+    text = (ROOT / f".agents/skills/{hygiene.SKILLS[3]}/SKILL.md").read_text()
+    for term in (
+        "路径 `*` 只匹配列表下标",
+        "`@` 匹配动态字典键对应的值子树",
+        "末段 `@key`",
+        "父字典须在同方向登记末段 `@key`",
+        "`request_id`、`requestId`、`traceId`",
+        "`response_time`、`responseTime`",
+        "日差平移",
+        "嵌套时间字段按各自路径规则独立处理",
+        "/dp/{映射后的 ASIN}",
+        "/stores/page/{映射后的页面标识}",
+        "`.de` 商品页和 `.co.uk` 品牌店页",
+        "预检在锁内完成",
+        "同一把锁内读回核对摘要",
+    ):
+        assert term in text, term
 
 
 def test_conventions_decisions() -> None:
