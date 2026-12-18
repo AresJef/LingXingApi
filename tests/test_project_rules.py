@@ -2623,6 +2623,79 @@ def test_complete_quoted_credentials(name: str) -> None:
     assert hygiene._text_issues(Path(name), json.dumps({"AppSecret": "hidden"})) == []
 
 
+@pytest.mark.parametrize(
+    "field",
+    ["accessToken", "refreshToken", "appSecret", "access_token", "refresh_token", "app_secret"],
+)
+def test_subscript_and_parameter_credentials(tmp_path: Path, field: str) -> None:
+    governance(tmp_path)
+    path = Path("src/lingxingapi/tools/sample.py")
+    literal = repr("demoAbcD")
+    target = f"obj.headers[{field!r}]"
+    leaks = [
+        f"{target} = {literal}",
+        f"d[{field.swapcase()!r}]: str = {literal}",
+        f"first, [*rest, {target}] = 1, [2, {literal}]",
+        f"def f(first, {field}: str = {literal}, /, last=None): pass",
+        f"def f(first, {field.swapcase()}: str = {literal}): pass",
+        f"async def f(*, required, {field}: str = {literal}): pass",
+        f"f = lambda first, {field}=({literal}): None",
+        f"f = lambda *, {field}=({literal}): None",
+        f"{target} = '***'; call({field}={literal})",
+        f"def f({field}: str = '***', other=call({field}={literal})): pass",
+        f"{field} = 'abcd'",
+    ]
+    source = "\n".join(leaks)
+    expected = [f"{path}:{line}: PRIVATE_TEXT" for line in range(1, len(leaks) + 1)]
+    put(tmp_path / path, source)
+    assert hygiene._text_issues(path, source) == expected
+    assert hygiene.hygiene_issues(tmp_path) == expected
+
+    safe = ["token_var", "config.value", "''", "'***'", "'your_token'"]
+    if field.casefold() in hygiene.TOKEN_FIELDS:
+        safe.extend(repr(token) for token in sorted(hygiene.TEST_TOKENS))
+    statements = [f"call({field}=longVariableName1234)", f"def f({field}, other={literal}): pass"]
+    for value in safe:
+        statements.extend([
+            f"{target} = {value}",
+            f"def f({field}: str = {value}, *, required): pass",
+            f"f = lambda *, {field}={value}: None",
+        ])
+    source = "\n".join(statements)
+    put(tmp_path / path, source)
+    assert hygiene._text_issues(path, source) == []
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
+@pytest.mark.parametrize("name", ["docs/example.md", "docs/example.yaml", "tests/example.py"])
+def test_long_bare_tokens_in_public_text(tmp_path: Path, name: str) -> None:
+    governance(tmp_path)
+    path = Path(name)
+    token = "q6aTBv1Dab9uH2VpJkQz"
+    query = f"GET https://example.com/api?accessToken={token}&page=1"
+    yaml = f"refreshToken: {token}"
+    source = f"{query}\n{yaml}"
+    lines = [1, 2]
+    if path.suffix == ".py":
+        source = f'# {query}\nexample = """\n{yaml}\n{query}\n"""'
+        lines = [1, 3, 4]
+    put(tmp_path / path, source)
+    expected = [f"{path}:{line}: PRIVATE_TEXT" for line in lines]
+    assert hygiene._text_issues(path, source) == expected
+    assert hygiene.hygiene_issues(tmp_path) == expected
+
+    public = [
+        "accessToken: string", "refreshToken: str", "access_token: optional",
+        "access_token=None", "accessToken: Internationalization", "refresh_token=refresh_token",
+        "accessToken=your_token_123456789", "refreshToken: offline-test",
+    ]
+    prefix = "# " if path.suffix == ".py" else ""
+    source = "\n".join(prefix + line for line in public)
+    put(tmp_path / path, source)
+    assert hygiene._text_issues(path, source) == []
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
 def test_root_path_file_boundaries(tmp_path: Path) -> None:
     governance(tmp_path)
     path = Path("tests/sample.py")

@@ -155,8 +155,21 @@ def _credential(field: str, value: str) -> bool:
     )
 
 
+def _bare_credential_shape(field: str, value: str) -> bool:
+    if field in {"appsecret", "app_secret"} and len(value) >= 8:
+        return True
+    if re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", value):
+        return True
+    # Long opaque tokens can lack both hex encoding and separators.
+    # Ignore ordinary words, including initial capitals, in prose.
+    return len(value) >= 16 and (
+        any(char.isdigit() for char in value)
+        or (value.isalpha() and not value.islower() and not value.isupper() and not value.istitle())
+    )
+
+
 def _assignment_credentials(
-    target: ast.expr, value: ast.expr, targets: list[ast.expr], lines: set[int]
+    target: ast.expr | ast.arg, value: ast.expr, targets: list[ast.expr], lines: set[int]
 ) -> None:
     if isinstance(target, (ast.Tuple, ast.List)):
         if isinstance(value, (ast.Tuple, ast.List)):
@@ -172,12 +185,25 @@ def _assignment_credentials(
         field = target.id.casefold()
     elif isinstance(target, ast.Attribute):
         field = target.attr.casefold()
+    elif isinstance(target, ast.arg):
+        field = target.arg.casefold()
+    elif (
+        isinstance(target, ast.Subscript)
+        and isinstance(target.slice, ast.Constant)
+        and isinstance(target.slice.value, str)
+    ):
+        field = target.slice.value.casefold()
     else:
         return
     if field not in CREDENTIAL_FIELDS:
         return
     if isinstance(value, ast.Constant) and isinstance(value.value, str):
-        targets.append(target)
+        # Only names and attributes end at a regex field boundary. An arg
+        # can end at its annotation, and a subscript ends at the bracket.
+        if isinstance(target, (ast.Name, ast.Attribute)):
+            targets.append(target)
+        elif value.value == "***":
+            return
         if _credential(field, value.value):
             lines.add(target.lineno)
 
@@ -285,6 +311,13 @@ def _text_issues(relative: Path, text: str) -> list[str]:
                     _assignment_credentials(target, node.value, targets, credential_lines)
             elif isinstance(node, ast.AnnAssign) and node.value is not None:
                 _assignment_credentials(node.target, node.value, targets, credential_lines)
+            elif isinstance(node, ast.arguments):
+                positional = node.posonlyargs + node.args
+                for arg, default in zip(reversed(positional), reversed(node.defaults), strict=False):
+                    _assignment_credentials(arg, default, targets, credential_lines)
+                for arg, keyword_default in zip(node.kwonlyargs, node.kw_defaults, strict=True):
+                    if keyword_default is not None:
+                        _assignment_credentials(arg, keyword_default, targets, credential_lines)
             if not check_private_references:
                 continue
             if isinstance(node, ast.Import):
@@ -325,10 +358,7 @@ def _text_issues(relative: Path, text: str) -> list[str]:
         if match["quoted"] is not None and match.end("field") in assigned:
             continue
         bare = match["bare"]
-        if bare and not (
-            (field in {"appsecret", "app_secret"} and len(bare) >= 8)
-            or re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", bare)
-        ):
+        if bare and not _bare_credential_shape(field, bare):
             continue
         if bare and tree is not None:
             if text_spans is None:
