@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import ast
 from datetime import datetime, time
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass
 import io
 import re
 import textwrap
@@ -12,6 +13,8 @@ import tokenize
 from pathlib import Path
 import inspect
 import json
+
+from .conventions import REGISTRY, BannedNames, parse_api_modules
 
 SEPARATOR = "# - - - - - - - - - -"
 PYDANTIC_VALIDATORS = {"field_validator", "model_validator", "validator", "root_validator"}
@@ -900,12 +903,145 @@ def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
     return False
 
 
+@dataclass(frozen=True)
+class PublicName:
+    """一处公开声明的名称。
+
+    ``kind`` 为 ``param``（注册业务 API 类公开方法的形参，``owner`` 形如
+    ``lingxingapi.<模块>.api.<类>.<方法>``）或 ``field``（业务 Parameter/Schema 模型的公开实例字段，
+    ``owner`` 形如 ``lingxingapi.<模块>.<文件>.<类>``）。``path``、``line`` 指向报告位置。
+    """
+
+    kind: str
+    owner: str
+    name: str
+    path: Path
+    line: int
+
+    @property
+    def key(self) -> tuple[str, str, str]:
+        return self.kind, self.owner, self.name
+
+
+def _visible_fields(index: SourceIndex, key: str) -> dict[str, tuple[str, int]]:
+    """沿 C3 顺序自基类向子类累计公开实例字段，返回 ``名称 -> (声明类, 行号)``。"""
+    fields: dict[str, tuple[str, int]] = {}
+    for owner in reversed(index.order(key)):
+        node = index.classes.get(owner)
+        if node is None:
+            continue
+        module = owner.rpartition(".")[0]
+        for stmt in node.body:
+            if not (isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name)):
+                continue
+            name = stmt.target.id
+            if name.startswith("_") or "ClassVar" in index.members(module, stmt.annotation):
+                fields.pop(name, None)
+            else:
+                fields[name] = (owner, stmt.lineno)
+    return fields
+
+
+def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[str, str, str], PublicName]:
+    """统一枚举注册业务板块的公开声明名，供增量与全量停用名检查复用。
+
+    只含：注册 API 类直接定义的公开实例方法形参（不含 ``self``、内部嵌套函数与 validator），
+    以及业务板块内 ``BaseModel`` 子类的公开实例字段（含继承与覆写，不含 ``_*``、``ClassVar``
+    和 wire 别名）。
+    """
+    files = {_module_name(path): path for path in index.trees}
+    names: dict[tuple[str, str, str], PublicName] = {}
+    for module, class_name in modules.items():
+        key = f"lingxingapi.{module}.api.{class_name}"
+        node = index.classes.get(key)
+        if node is None:
+            continue
+        for method in node.body:
+            if not isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) or method.name.startswith("_"):
+                continue
+            arguments = method.args
+            positional = [*arguments.posonlyargs, *arguments.args]
+            if not any(_name(d) == "staticmethod" for d in method.decorator_list):
+                positional = positional[1:]
+            owner = f"{key}.{method.name}"
+            for arg in (*positional, *arguments.kwonlyargs, arguments.vararg, arguments.kwarg):
+                if arg is not None:
+                    item = PublicName("param", owner, arg.arg, files[key.rpartition(".")[0]], arg.lineno)
+                    names[item.key] = item
+    for key, node in index.classes.items():
+        module = key.rpartition(".")[0]
+        parts = module.split(".")
+        if len(parts) < 3 or parts[1] not in modules:
+            continue
+        if not any(base.endswith(".BaseModel") for base in index.order(key)):
+            continue
+        for name, (owner, line) in _visible_fields(index, key).items():
+            item = PublicName("field", key, name, files[module], line if owner == key else node.lineno)
+            names[item.key] = item
+    return names
+
+
+def banned_name_issues(names: Iterable[PublicName], banned: BannedNames) -> Iterator[str]:
+    """逐项报告命中受控停用名的公开声明。"""
+    for item in sorted(names, key=lambda n: (str(n.path), n.line, n.key)):
+        rule = banned.match(item.name)
+        if rule is None:
+            continue
+        owner = ".".join(item.owner.split(".")[-(2 if item.kind == "param" else 1) :])
+        yield (
+            f"{item.path}:{item.line}: {owner}.{item.name} BANNED_NAME "
+            f"公开名命中受控停用名（{rule[0]} {rule[1]}），须改用手册第 2 章词典名"
+        )
+
+
+def _registry(sources: Mapping[Path, str], path: Path) -> dict[str, str]:
+    source = sources.get(path)
+    if source is None:
+        raise ValueError(f"missing {path}")
+    return parse_api_modules(source)
+
+
+def _new_banned_names(
+    previous: dict[Path, str],
+    current: dict[Path, str],
+    renames: dict[Path, Path],
+    old_index: SourceIndex,
+    index: SourceIndex,
+    banned: BannedNames,
+) -> Iterator[str]:
+    """只拦新增、改名、私有转公开及换父类新暴露的停用名，基线存量不报。"""
+    old_names = public_names(old_index, _registry(previous, renames.get(REGISTRY, REGISTRY)))
+    moved = {
+        _module_name(old) + ".": _module_name(new) + "."
+        for new, old in renames.items()
+        if new != old and new.parts[:2] == ("src", "lingxingapi") and new.suffix == ".py"
+    }
+
+    def translated(owner: str) -> str:
+        for old, new in moved.items():
+            if owner.startswith(old):
+                return new + owner[len(old) :]
+        return owner
+
+    existing = {(k, translated(o), n) for k, o, n in old_names}
+    names = public_names(index, _registry(current, REGISTRY))
+    yield from banned_name_issues(
+        (item for key, item in names.items() if key not in existing), banned
+    )
+
+
 def incremental_issues(
-    previous: dict[Path, str], current: dict[Path, str], renames: dict[Path, Path]
+    previous: dict[Path, str],
+    current: dict[Path, str],
+    renames: dict[Path, Path],
+    *,
+    banned_names: BannedNames | None = None,
 ) -> Iterator[str]:
     """按同名声明的被检属性和样本叶子对照，忽略无关的源码变化。"""
     old_index = SourceIndex(previous)
     index = SourceIndex(current)
+    if banned_names is not None:
+        yield from _new_banned_names(previous, current, renames, old_index, index, banned_names)
     for path, source in sorted(current.items()):
         old_path = renames.get(path, path)
         before = previous.get(old_path)

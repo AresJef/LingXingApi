@@ -16,7 +16,10 @@ from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path
 from types import MappingProxyType
-from typing import get_args, get_type_hints
+from typing import TYPE_CHECKING, get_args, get_type_hints
+
+if TYPE_CHECKING:
+    from support.conventions import BannedNames
 
 ROOT = Path(__file__).parents[1]
 
@@ -24,89 +27,18 @@ EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 GATES = {
     Path("scripts/check_project_rules.py"),
     Path("tests/test_project_rules.py"),
+    Path("tests/support/conventions.py"),
     Path("tests/support/source_semantics.py"),
     Path("tests/support/source_checks.py"),
     Path("tests/support/hygiene_checks.py"),
 }
 
 
-def _check_registry_bindings(node: ast.AST, declaration: ast.Name) -> None:
-    """拒绝模块作用域内除声明目标外的注册表绑定和删除。"""
-    if node is declaration:
-        return
-    match node:
-        case ast.Name(id=name, ctx=ast.Store() | ast.Del()):
-            binding = name
-        case ast.alias(name=name, asname=alias):
-            binding = alias or name.partition(".")[0]
-        case ast.FunctionDef() | ast.AsyncFunctionDef() | ast.ClassDef():
-            binding = node.name
-        case ast.ExceptHandler() | ast.MatchAs() | ast.MatchStar():
-            binding = node.name
-        case ast.MatchMapping():
-            binding = node.rest
-        case _:
-            binding = None
-    if binding == "API_MODULES":
-        raise ValueError("unexpected API_MODULES binding")
-
-    for child in ast.iter_child_nodes(node):
-        # 定义头仍在外层求值，函数和类的语句体、lambda 的表达式体另有作用域。
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            if isinstance(child, ast.stmt):
-                continue
-        if isinstance(node, ast.Lambda) and child is node.body:
-            continue
-        # 推导式循环变量是局部的，但赋值表达式绑定到外层作用域。
-        if isinstance(node, ast.comprehension) and child is node.target:
-            continue
-        _check_registry_bindings(child, declaration)
-
-
 def _load_api_modules(root: Path) -> dict[str, str]:
-    """仅解析被检树的注册声明，不执行 SDK 代码。"""
-    from support.hygiene_checks import linked
+    """仅解析被检树的注册声明，不执行 SDK 代码；解析器是 support.conventions 的唯一实现。"""
+    from support.conventions import load_api_modules
 
-    relative = Path("src/lingxingapi/api.py")
-    if root.is_symlink() or linked(root, relative) or not (root / relative).is_file():
-        raise ValueError("missing or linked api.py")
-    tree = ast.parse((root / relative).read_text(encoding="utf-8"))
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1:
-            target = node.targets[0]
-        elif isinstance(node, ast.AnnAssign):
-            target = node.target
-        else:
-            continue
-        if isinstance(target, ast.Name) and target.id == "API_MODULES":
-            _check_registry_bindings(tree, target)
-            registry = node.value
-            break
-    else:
-        raise ValueError("missing direct API_MODULES declaration")
-
-    if not (
-        isinstance(registry, ast.Call)
-        and isinstance(registry.func, ast.Name)
-        and registry.func.id == "MappingProxyType"
-        and not registry.keywords
-        and len(registry.args) == 1
-        and isinstance(registry.args[0], ast.Dict)
-        and registry.args[0].keys
-    ):
-        raise ValueError("expected nonempty API_MODULES mapping")
-    mapping = registry.args[0]
-    modules = {}
-    for key, value in zip(mapping.keys, mapping.values, strict=True):
-        if (
-            not isinstance(key, ast.Constant)
-            or not isinstance(key.value, str)
-            or key.value in modules
-            or not isinstance(value, ast.Name)
-        ):
-            raise ValueError("invalid API_MODULES entry")
-        modules[key.value] = value.id
-    return modules
+    return load_api_modules(root)
 
 
 def fixture_inventory(
@@ -397,6 +329,8 @@ def compare_sources(
     docs_only: bool,
     example_gaps_only: bool,
     issues: list[str],
+    *,
+    banned_names: BannedNames | None = None,
 ) -> tuple[list[str], str]:
     from support.source_checks import example_gap_issues, incremental_issues
     from support.source_semantics import documentation_only_changes
@@ -452,7 +386,11 @@ def compare_sources(
             )
     if baseline_ref != EMPTY_TREE:
         try:
-            issues.extend(incremental_issues(previous, current, renames))
+            issues.extend(
+                incremental_issues(
+                    previous, current, renames, banned_names=banned_names
+                )
+            )
         except (SyntaxError, ValueError) as error:
             issues.append(f"BASELINE: INPUT_ERROR {error}")
             return compared, "input_error"
@@ -467,6 +405,7 @@ def scan_project(
     example_gaps_only: bool = False,
 ) -> dict[str, object]:
     """扫描有离线验收证据的范围；无公开样本的方法单列，基线用于可选源码对照，常规注解规范由 Ruff 检查。"""
+    from support.conventions import ConventionsError, load_manual, public_methods
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
         SourceIndex, docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
@@ -495,13 +434,34 @@ def scan_project(
 
     if any(issue.endswith(": SYMLINK") for issue in issues):
         return incomplete()
-    compared, mode = compare_sources(
-        root, baseline, baseline_ref, docs_only, example_gaps_only, issues
-    )
-
+    # 手册先于一切源码比对校验：表损坏时停止，不以缺失的停用名降级放行。
+    modules: dict[str, str] | None
     try:
         modules = _load_api_modules(root)
     except (OSError, SyntaxError, ValueError, RecursionError):
+        modules = None  # 无效注册表由下方 MODULE_SCOPE 报告。
+    banned = None
+    if modules is not None:
+        try:
+            manual = load_manual(root, methods=public_methods(root, modules))
+        except ConventionsError as error:
+            issues.extend(error.issues)
+            return incomplete()
+        except (OSError, SyntaxError, ValueError, RecursionError):
+            issues.append("CONVENTIONS: 无法枚举当前树公开方法")
+            return incomplete()
+        banned = manual.banned
+    compared, mode = compare_sources(
+        root,
+        baseline,
+        baseline_ref,
+        docs_only,
+        example_gaps_only,
+        issues,
+        banned_names=banned,
+    )
+
+    if modules is None:
         issues.append("MODULE_SCOPE: invalid or missing API_MODULES")
         return incomplete()
     paths = sorted((root / "src/lingxingapi").glob("*/api.py"))

@@ -22,7 +22,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
-from support import hygiene_checks as hygiene
+from support import conventions, hygiene_checks as hygiene
 from support import source_checks as rules
 
 PRIVATE_ROOT = "tools" + "/"
@@ -659,11 +659,36 @@ def synthetic_sdk(root: Path) -> None:
         put(root / "src/lingxingapi" / module / "api.py", future)
 
 
+MANUAL_HEADER = "| 编号 | 适用方法 | 忽略建模路径 | 边界 | 决定及证据 |\n| --- | --- | --- | --- | --- |"
+MANUAL_BANNED = (
+    "**受控停用名**。门禁直接读取下表。\n\n"
+    "| 匹配方式 | 停用名 |\n| --- | --- |\n"
+    "| `exact` | `sku`, `skus`, `currency_icon`, `remark` |\n"
+    "| `suffix` | `_time_local`, `_time_cnt`, `_remark` |\n"
+)
+
+
+def manual_text(
+    a: tuple[str, ...] = (),
+    b: tuple[str, ...] = (),
+    c: tuple[str, ...] = (),
+    *,
+    banned: str = MANUAL_BANNED,
+    header: str = MANUAL_HEADER,
+) -> str:
+    """合法的手册模板；附录行由调用方给出。"""
+    titles = conventions.APPENDICES
+    sections = [f"## {titles[k]}\n\n{header}\n" + "".join(f"{row}\n" for row in rows)
+                for k, rows in zip("ABC", (a, b, c), strict=True)]
+    return f"# 手册\n\n## 2. 词典\n\n{banned}\n## 3. 其他\n\n" + "\n".join(sections)
+
+
 def governance(root: Path) -> None:
     for name in hygiene.REQUIRED:
         path = put(root / name)
         if path.name == "SKILL.md":
             put(path, f"---\nname: {path.parent.name}\ndescription: public\n---\n")
+    put(root / hygiene.CONVENTIONS, manual_text())
     put(
         root / "orca.yaml",
         "scripts:\n  setup: bash scripts/orca_setup.sh\nsetupAgentStartupPolicy: wait-for-setup\n",
@@ -3988,3 +4013,579 @@ def test_wording_excludes_code_in_both_scans(snippet: str) -> None:
         assert any("PUBLIC_WORDING" in issue for issue in rules.docstring_issues(text)) == expected
         issues = list(rules.incremental_issues({}, {Path(_API): _method(text)}, {}))
         assert any("INTERNAL_TERM" in issue for issue in issues) == expected
+
+
+# ---------------------------------------------------------------------------
+# 手册：受控停用名与附录 A/B/C 五列表
+# ---------------------------------------------------------------------------
+
+FROZEN_EXACT = {"sku", "skus", "currency_icon", "remark"}
+FROZEN_SUFFIX = ("_time_local", "_time_cnt", "_remark")
+APPROVED_PATHS = {
+    "A05": "response.data.records.*.otherFbaTransactionFees",
+    "A08": "response.data.*.line_number",
+    "A22": "response.data.records.*.customerCountryCode",
+    "A24": "response.data.list.*.item_list.*.zid",
+    "A28": "response.data.*.new_source",
+    "A29": "response.data.*.type",
+    "A30": "response.total",
+    "A38": "response.data.*.is_parent",
+}
+METHODS = {"basic": {"States", "Sellers"}, "finance": {"Receivables", "IncomeStatementSellers"}}
+
+
+def entry(
+    identifier: str = "A01",
+    methods: str = "basic.States",
+    ignored: str = "—",
+    boundary: str = "边界",
+    decision: str = "决定",
+) -> str:
+    return f"| {identifier} | {methods} | {ignored} | {boundary} | {decision} |"
+
+
+def real_manual() -> conventions.Manual:
+    return conventions.load_conventions(ROOT)
+
+
+def test_banned_names_are_frozen_in_the_manual() -> None:
+    banned = real_manual().banned
+    assert banned.exact == FROZEN_EXACT
+    assert banned.suffix == FROZEN_SUFFIX
+
+
+def test_banned_names_match_case_sensitively_by_kind() -> None:
+    banned = real_manual().banned
+    for name in ("sku", "skus", "currency_icon", "remark", "create_time_cnt", "x_time_local", "item_remark", "_remark"):
+        assert banned.is_banned(name), name
+    for name in ("SKU", "Remark", "msku", "lsku", "fnsku", "sku_id", "currency_symbol", "remarks", "time_local", "note", "x_time_Local"):
+        assert not banned.is_banned(name), name
+    assert banned.match("remark") == ("exact", "remark")
+    assert banned.match("pair_time_cnt") == ("suffix", "_time_cnt")
+
+
+def test_real_manual_tables_are_exactly_the_approved_set() -> None:
+    manual = real_manual()
+    sizes = [len(manual.appendix(letter)) for letter in "ABC"]
+    assert sizes == [57, 2, 3]
+    assert [e.id for e in manual.appendix("A")] == [f"A{i:02d}" for i in range(1, 58)]
+    assert [e.id for e in manual.appendix("B")] == ["B01", "B02"]
+    assert [e.id for e in manual.appendix("C")] == ["C01", "C02", "C03"]
+    assert sum(len(e.ignored) for e in manual.entries) == 71
+    assert all(not e.ignored for letter in "BC" for e in manual.appendix(letter))
+    by_id = {e.id: e for e in manual.entries}
+    for identifier, path in APPROVED_PATHS.items():
+        assert path in by_id[identifier].ignored
+    assert sum(len(by_id[f"A{i}"].ignored) for i in range(39, 53)) == 51
+    assert sum(len(by_id[f"A{i}"].ignored) for i in range(53, 58)) == 12
+    assert len(by_id["A23"].methods) == 14 and len(by_id["A36"].methods) == 5
+    assert len(by_id["A37"].methods) == 10 and len(by_id["B01"].methods) == 46
+    assert all(len(by_id[f"A0{i}"].methods) == 5 for i in range(1, 6))
+    assert "AdsInvoiceDetailData | None" in by_id["A10"].decision
+    # 排除项不得出现在忽略列。
+    ignored = {path for e in manual.entries for path in e.ignored}
+    assert not any(p.endswith(("next_token", ".gmt_modified", ".item_purchase_remark")) for p in ignored)
+    assert "response.data.*.list" not in ignored and "response.total" not in {
+        p for e in manual.entries if e.id != "A30" for p in e.ignored
+    }
+
+
+def test_real_manual_appendix_b01_lists_every_token_response_method() -> None:
+    from typing import get_type_hints
+
+    from lingxingapi.api import API_MODULES
+    from lingxingapi.base.schema import ResponseV1Token
+
+    expected = {
+        f"{module}.{name}"
+        for module, cls in API_MODULES.items()
+        for name, function in vars(cls).items()
+        if not name.startswith("_") and callable(function)
+        and isinstance(ret := get_type_hints(function)["return"], type) and issubclass(ret, ResponseV1Token)
+    }
+    b01 = next(e for e in real_manual().appendix("B") if e.id == "B01")
+    assert set(b01.methods) == expected and len(b01.methods) == len(expected) == 46
+    assert "ResponseV1Token" in b01.decision and "同步核对" in b01.decision
+
+
+def test_real_manual_decisions_stay_public() -> None:
+    for e in real_manual().entries:
+        text = e.boundary + e.decision
+        assert not hygiene._root_tools(text) and not hygiene.PRIVATE.search(text), e.id
+    for e in real_manual().appendix("A")[38:]:
+        assert not any(word in e.decision for word in ("REPORT", "verification", "验收.md", "诊断", "私有")), e.id
+        assert "tests/" in e.decision and "维护者" in e.decision, e.id
+    for letter in ("A53", "A54", "A55", "A56", "A57"):
+        decision = next(e for e in real_manual().entries if e.id == letter).decision
+        assert "强校验" in decision and "不降级" in decision
+
+
+def test_split_row_is_escape_aware() -> None:
+    assert conventions._split_row("| a | b \\| c | d |") == ["a", "b | c", "d"]
+    assert conventions._split_row("| `AdsInvoiceDetailData \\| None` |") == ["`AdsInvoiceDetailData | None`"]
+    assert conventions._split_row("| a | b") is None
+    assert conventions._split_row("| a | b \\|") is None
+    assert conventions._split_row("a | b |") is None
+
+
+def test_valid_manual_and_query_api() -> None:
+    a = (
+        entry("A01", "basic.States, basic.Sellers", "response.data.*.x, response.total", "含 \\| 的边界"),
+        entry("A02", "basic.States", "response.data.records.*.y"),
+        entry("A03", "finance.Receivables"),
+    )
+    manual = conventions.parse_manual(
+        manual_text(a, (entry("B01", "basic.Sellers"),), (entry("C01", "finance.Receivables"),)),
+        methods=METHODS,
+    )
+    assert manual.lookup("basic.States") == manual.entries[:2]
+    assert [e.id for e in manual.lookup("basic.Sellers")] == ["A01", "B01"]
+    assert manual.ignored_paths("basic.States") == {"response.data.*.x", "response.total", "response.data.records.*.y"}
+    assert manual.ignored_paths("basic.Sellers") == {"response.data.*.x", "response.total"}
+    assert manual.ignored_paths("finance.Receivables") == frozenset()
+    assert manual.lookup("States") == () and manual.lookup("basic") == ()
+    assert manual.entries[0].boundary == "含 | 的边界"
+    # 不提供方法全集时只校验格式。
+    assert conventions.parse_manual(manual_text((entry(methods="x.Unknown"),))).entries[0].methods == ("x.Unknown",)
+
+
+BROKEN = {
+    "legacy_header": (manual_text(header="| 边界 | 适用决定及证据 |\n| --- | --- |"), "旧两列表头"),
+    "bad_header": (manual_text(header=MANUAL_HEADER.replace("忽略建模路径", "路径")), "表头须为"),
+    "missing_separator": (manual_text(header=MANUAL_HEADER.splitlines()[0]), "分隔行"),
+    "bad_separator": (manual_text(header=MANUAL_HEADER.replace("| --- | --- | --- | --- | --- |", "| - | --- | --- | --- | --- |")), "分隔行"),
+    "four_columns": (manual_text(("| A01 | basic.States | — | 边界 |",)), "5 列"),
+    "six_columns": (manual_text((entry() + " 多 |",)), "5 列"),
+    "unescaped_pipe": (manual_text((entry(boundary="Data | None"),)), "5 列"),
+    "empty_column": (manual_text((entry(decision=" "),)), "空列"),
+    "duplicate_id": (manual_text((entry("A01"), entry("A01"))), "编号 A01 重复"),
+    "duplicate_id_across": (manual_text((entry("A01"),), (entry("A01", "basic.Sellers"),)), "须形如 B01"),
+    "id_format": (manual_text((entry("a1"),)), "须形如 A01"),
+    "wrong_letter": (manual_text((entry("B01"),)), "须形如 A01"),
+    "wildcard_method": (manual_text((entry(methods="finance.*"),)), "禁止通配符"),
+    "short_name": (manual_text((entry(methods="States"),)), "完整 module.Method"),
+    "class_name": (manual_text((entry(methods="finance.IncomeStatement"),)), "不存在或归属错误"),
+    "missing_method": (manual_text((entry(methods="basic.NoSuch"),)), "不存在或归属错误"),
+    "wrong_module": (manual_text((entry(methods="finance.States"),)), "归属错误，该方法属于 basic.States"),
+    "unregistered_module": (manual_text((entry(methods="nomod.States"),)), "未在 API_MODULES 注册"),
+    "duplicate_method": (manual_text((entry(methods="basic.States, basic.States"),)), "重复项"),
+    "empty_method_item": (manual_text((entry(methods="basic.States,"),)), "完整 module.Method"),
+    "no_direction": (manual_text((entry(ignored="data.x"),)), "request. 或 response."),
+    "bare_direction": (manual_text((entry(ignored="response."),)), "至少一段"),
+    "empty_segment": (manual_text((entry(ignored="response.data..x"),)), "空段"),
+    "trailing_dot": (manual_text((entry(ignored="response.data.x."),)), "空段"),
+    "repeated_segment": (manual_text((entry(ignored="response.data.data.x"),)), "重复段"),
+    "swallowing_wildcard": (manual_text((entry(ignored="response.data.*"),)), "通配符结尾"),
+    "partial_wildcard": (manual_text((entry(ignored="response.data.*x.y"),)), "非法段"),
+    "double_wildcard": (manual_text((entry(ignored="response.data.**.y"),)), "非法段"),
+    "illegal_character": (manual_text((entry(ignored="response.data.a-b"),)), "非法段"),
+    "duplicate_path_in_row": (manual_text((entry(ignored="response.a, response.a"),)), "重复项"),
+    "dash_mixed": (manual_text((entry(ignored="—, response.a"),)), "须以 request. 或 response. 开头"),
+    "b_nonempty": (manual_text(b=(entry("B01", ignored="response.data.x"),)), "只能为 —"),
+    "c_nonempty": (manual_text(c=(entry("C01", ignored="response.total"),)), "只能为 —"),
+    "duplicate_grant": (
+        manual_text((entry("A01", "basic.States, basic.Sellers", "response.total"), entry("A02", "basic.Sellers", "response.total"))),
+        "已由 A01 授权",
+    ),
+    "missing_appendix": (manual_text().replace("## 附录 C 暂留技术债与官方形态缺口", "## 附录 D 其他"), "附录 A、B、C"),
+    "reordered_appendix": (
+        manual_text().replace("附录 A 正式批准特例", "附录 X").replace("附录 B 已知存量待改", "附录 A 正式批准特例").replace("附录 X", "附录 B 已知存量待改"),
+        "附录 A、B、C",
+    ),
+    "extra_appendix": (manual_text() + "\n## 附录 D 其他\n\n| x |\n", "附录 A、B、C"),
+    "no_table": (manual_text().replace(MANUAL_HEADER, "正文"), "缺少表格"),
+    "trailing_prose": (manual_text((entry(),)) + "\n补充说明。\n", "表后存在多余内容"),
+    "broken_row": (manual_text(("| A01 | basic.States | — | 边界 | 决定",)), "格式损坏"),
+    "banned_missing": (manual_text(banned=""), "须恰有一处受控停用名表"),
+    "banned_twice": (manual_text(banned=MANUAL_BANNED + "\n" + MANUAL_BANNED), "须恰有一处受控停用名表"),
+    "banned_header": (manual_text(banned=MANUAL_BANNED.replace("匹配方式", "方式")), "表头须为"),
+    "banned_without_table": (manual_text(banned="**受控停用名**。\n\n正文\n"), "受控停用名表缺失"),
+    "banned_no_separator": (manual_text(banned=MANUAL_BANNED.replace("| --- | --- |\n", "")), "分隔行"),
+    "banned_no_suffix_row": (manual_text(banned="\n".join(MANUAL_BANNED.splitlines()[:-1]) + "\n"), "`exact` 与 `suffix` 两行"),
+    "banned_swapped": (
+        manual_text(banned=MANUAL_BANNED.replace("`exact`", "`tmp`").replace("`suffix`", "`exact`").replace("`tmp`", "`suffix`")),
+        "`exact` 与 `suffix` 两行",
+    ),
+    "banned_empty_cell": (manual_text(banned=MANUAL_BANNED.replace("`sku`, `skus`, `currency_icon`, `remark`", " ")), "条目为空或格式损坏"),
+    "banned_unquoted": (manual_text(banned=MANUAL_BANNED.replace("`sku`, ", "sku, ")), "条目为空或格式损坏"),
+    "banned_uppercase": (manual_text(banned=MANUAL_BANNED.replace("`sku`", "`SKU`")), "非法或重复条目"),
+    "banned_duplicate": (manual_text(banned=MANUAL_BANNED.replace("`skus`", "`sku`")), "非法或重复条目"),
+    "banned_suffix_shape": (manual_text(banned=MANUAL_BANNED.replace("`_remark`", "`remark`")), "非法或重复条目"),
+    "chapter_missing": (manual_text().replace("## 2. 词典", "## 2x 词典"), "第 2 章"),
+}
+
+
+@pytest.mark.parametrize("case", sorted(BROKEN))
+def test_broken_manual_is_blocked_with_line_numbers(case: str) -> None:
+    text, message = BROKEN[case]
+    with pytest.raises(conventions.ConventionsError) as caught:
+        conventions.parse_manual(text, methods=METHODS)
+    issues = caught.value.issues
+    assert issues and any(message in issue for issue in issues), issues
+    assert all(issue.startswith(f"{conventions.MANUAL.as_posix()}:") and ": CONVENTIONS " in issue for issue in issues)
+    assert all(issue.split(":")[1].isdigit() and int(issue.split(":")[1]) >= 1 for issue in issues)
+
+
+def test_error_line_points_at_the_broken_row() -> None:
+    text = manual_text((entry("A01"), entry("A02", methods="basic.NoSuch")))
+    line = text.split("\n").index(entry("A02", methods="basic.NoSuch")) + 1
+    with pytest.raises(conventions.ConventionsError) as caught:
+        conventions.parse_manual(text, methods=METHODS)
+    assert caught.value.issues[0].startswith(f"{conventions.MANUAL.as_posix()}:{line}: ")
+
+
+def test_real_manual_file_is_validated_from_disk(tmp_path: Path) -> None:
+    with pytest.raises(conventions.ConventionsError, match="手册缺失"):
+        conventions.load_manual(tmp_path)
+    put(tmp_path / conventions.MANUAL, manual_text())
+    assert conventions.load_manual(tmp_path).entries == ()
+    (tmp_path / conventions.MANUAL).unlink()
+    (tmp_path / conventions.MANUAL).symlink_to(ROOT / conventions.MANUAL)
+    with pytest.raises(conventions.ConventionsError, match="手册缺失"):
+        conventions.load_manual(tmp_path)
+
+
+def test_public_methods_come_from_registered_classes(tmp_path: Path) -> None:
+    put(tmp_path / "src/lingxingapi/api.py", "API_MODULES = MappingProxyType({'a': A, 'b': B})\n")
+    put(
+        tmp_path / "src/lingxingapi/a/api.py",
+        "class Helper:\n    async def Other(self): ...\n"
+        "class A:\n    async def One(self): ...\n    def Two(self): ...\n    def _hidden(self): ...\n"
+        "    x = 1\n    def Nested(self):\n        def inner(): ...\n",
+    )
+    assert conventions.public_methods(tmp_path) == {"a": {"One", "Two", "Nested"}, "b": frozenset()}
+    (tmp_path / "src/lingxingapi/a/api.py").unlink()
+    (tmp_path / "src/lingxingapi/a/api.py").symlink_to(tmp_path / "src/lingxingapi/api.py")
+    with pytest.raises(ValueError):
+        conventions.public_methods(tmp_path)
+    assert conventions.public_methods(ROOT)["tools"] == {"MonitorAsins", "MonitorKeywords", "ProductAlerts", "InventoryAlerts"}
+    assert sum(len(v) for v in conventions.public_methods(ROOT).values()) == 192
+
+
+def test_conventions_module_is_stdlib_only_and_loads_in_isolated_mode() -> None:
+    tree = ast.parse((ROOT / "tests/support/conventions.py").read_text(encoding="utf-8"))
+    imported = {
+        (node.module or "").split(".")[0] if isinstance(node, ast.ImportFrom) else alias.name.split(".")[0]
+        for node in ast.walk(tree)
+        for alias in (node.names if isinstance(node, (ast.Import, ast.ImportFrom)) else [])
+        if not (isinstance(node, ast.ImportFrom) and node.level)
+    } | {"os" for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.level}
+    assert imported <= set(sys.stdlib_module_names)
+    assert not any(isinstance(n, ast.ImportFrom) and n.level for n in ast.walk(tree))
+    probe = textwrap.dedent(
+        """
+        import importlib.util, json, sys
+        from pathlib import Path
+        root = Path(sys.argv[1])
+        before = set(sys.modules)
+        spec = importlib.util.spec_from_file_location("isolated_conventions", root / "tests/support/conventions.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        manual = module.load_conventions(root)
+        loaded = {name.split(".")[0] for name in set(sys.modules) - before}
+        print(json.dumps({
+            "loaded": sorted(loaded),
+            "rows": len(manual.entries),
+            "stdlib": sorted(loaded - set(sys.stdlib_module_names) - {spec.name}),
+            "modules": module.load_api_modules(root)["sales"],
+        }))
+        """
+    )
+    result = subprocess.run(
+        [sys.executable, "-B", "-I", "-S", "-c", probe, str(ROOT)],
+        capture_output=True, text=True, check=False, cwd=ROOT / "scripts",
+    )
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["rows"] == 62 and report["modules"] == "SalesAPI"
+    assert report["stdlib"] == [] and "lingxingapi" not in report["loaded"]
+    assert "support" not in report["loaded"] and "pydantic" not in report["loaded"]
+
+
+def test_gate_never_imports_support_at_module_level() -> None:
+    tree = ast.parse((ROOT / "scripts/check_project_rules.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [node.module or ""] if isinstance(node, ast.ImportFrom) else [a.name for a in node.names]
+            assert not any(name.split(".")[0] in {"support", "lingxingapi"} for name in names)
+    wrapper = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_load_api_modules")
+    assert any(isinstance(n, ast.ImportFrom) and n.module == "support.conventions" for n in ast.walk(wrapper))
+    assert Path("tests/support/conventions.py") in rules_cli.GATES
+
+
+def test_load_api_modules_wrapper_matches_the_shared_parser() -> None:
+    assert rules_cli._load_api_modules(ROOT) == conventions.load_api_modules(ROOT)
+    assert not hasattr(rules_cli, "_check_registry_bindings")
+
+
+@pytest.mark.parametrize("state", ["missing", "legacy", "unknown_method", "wrong_module", "no_banned_table"])
+def test_project_scan_blocks_a_broken_manual(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, state: str
+) -> None:
+    governance(tmp_path)
+    synthetic_sdk(tmp_path)
+    texts = {
+        "legacy": manual_text(header="| 边界 | 适用决定及证据 |\n| --- | --- |"),
+        "unknown_method": manual_text((entry(methods="basic.NoSuch"),)),
+        "wrong_module": manual_text((entry(methods="sales.States"),)),
+        "no_banned_table": manual_text(banned=""),
+    }
+    if state == "missing":
+        (tmp_path / hygiene.CONVENTIONS).unlink()
+    else:
+        put(tmp_path / hygiene.CONVENTIONS, texts[state])
+    for stage in ("compare_sources", "fixture_inventory"):
+        monkeypatch.setattr(rules_cli, stage, Mock(side_effect=AssertionError(stage)))
+    for options in ({}, {"baseline_ref": rules_cli.EMPTY_TREE}, {"docs_only": True}):
+        result = rules_cli.scan_project(tmp_path, **options)
+        assert any("CONVENTIONS" in issue for issue in result["issues"]), result["issues"]
+        assert result["annotation_check"] == "incomplete" and result["registered_methods"] == 0
+
+
+def test_project_scan_accepts_the_real_manual_and_passes_banned_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    governance(tmp_path)
+    synthetic_sdk(tmp_path)
+    seen = []
+
+    def spy(*args: object, **kwargs: object) -> tuple[list[str], str]:
+        seen.append(kwargs["banned_names"])
+        return [], "none"
+
+    monkeypatch.setattr(rules_cli, "compare_sources", spy)
+    assert rules_cli.scan_project(tmp_path)["issues"] == []
+    assert seen[0].exact == FROZEN_EXACT and seen[0].suffix == FROZEN_SUFFIX
+
+
+# ---------------------------------------------------------------------------
+# 停用名增量门禁
+# ---------------------------------------------------------------------------
+
+BANNED = conventions.BannedNames(frozenset(FROZEN_EXACT), FROZEN_SUFFIX)
+SYNTH_REGISTRY = (
+    "from types import MappingProxyType\n"
+    "from lingxingapi.demo.api import DemoAPI\n"
+    "API_MODULES = MappingProxyType({'demo': DemoAPI})\n"
+)
+SYNTH_BASE = "from pydantic import BaseModel\n\n\nclass Base(BaseModel):\n    sid: int = 0\n"
+
+
+def synth(api: str = "", schema: str = "", param: str = "", base: str = SYNTH_BASE) -> dict[Path, str]:
+    """最小合成树：注册一个 demo 板块，方法体 ``api`` 缩进进板块类。"""
+    header = "from __future__ import annotations\nfrom typing import ClassVar\nfrom pydantic import BaseModel, Field\nfrom lingxingapi.base.schema import Base\n\n"
+    return {
+        Path("src/lingxingapi/api.py"): SYNTH_REGISTRY,
+        Path("src/lingxingapi/base/schema.py"): base,
+        Path("src/lingxingapi/demo/api.py"): "class DemoAPI:\n" + textwrap.indent(api or "pass\n", "    "),
+        Path("src/lingxingapi/demo/schema.py"): header + schema,
+        Path("src/lingxingapi/demo/param.py"): header + param,
+    }
+
+
+def banned_issues(previous: dict[Path, str], current: dict[Path, str], renames: dict[Path, Path] | None = None) -> list[str]:
+    issues = list(rules.incremental_issues(previous, current, renames or {}, banned_names=BANNED))
+    return [issue for issue in issues if "BANNED_NAME" in issue]
+
+
+def test_public_names_enumeration() -> None:
+    sources = synth(
+        api=(
+            "async def Query(self, sid, /, mid, *args, remark=None, **extra):\n"
+            "    def inner(sku): ...\n"
+            "async def _private(self, sku): ...\n"
+            "@staticmethod\n"
+            "def Static(first, second): ...\n"
+        ),
+        schema=(
+            "class Row(Base):\n"
+            "    name: str = ''\n"
+            "    _hidden: str = ''\n"
+            "    kind: ClassVar[str] = 'x'\n"
+            "    alias_field: str = Field(default='', alias='sku', validation_alias='remark')\n"
+            "    def helper(self, sku): ...\n"
+            "    class Inner(BaseModel):\n"
+            "        nested: int = 0\n"
+            "class Child(Row):\n"
+            "    kind: str = ''\n"
+            "    name: ClassVar[str] = ''\n"
+            "class Plain:\n"
+            "    sku: str = ''\n"
+        ),
+    )
+    names = rules.public_names(rules.SourceIndex(sources), {"demo": "DemoAPI"})
+    params = {(o.rpartition(".")[2], n) for k, o, n in names if k == "param"}
+    assert params == {
+        ("Query", "sid"), ("Query", "mid"), ("Query", "args"), ("Query", "remark"), ("Query", "extra"),
+        ("Static", "first"), ("Static", "second"),
+    }
+    fields = {(o.rpartition(".")[2], n) for k, o, n in names if k == "field"}
+    assert fields == {
+        ("Row", "sid"), ("Row", "name"), ("Row", "alias_field"),
+        ("Child", "sid"), ("Child", "alias_field"), ("Child", "kind"),
+    }
+    # 共享 base 目录自身不枚举，只经继承暴露在业务模型上。
+    assert not any(".base." in o for _, o, _ in names)
+
+
+@pytest.mark.parametrize(
+    "api_before, api_after, expected",
+    [
+        ("async def Q(self, msku): ...", "async def Q(self, sku): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, remark=None): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, *, skus=None): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, sku, /): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, *remark): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, **currency_icon): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, item_remark=None, create_time_cnt=None): ...", 2),
+        ("async def Q(self): ...", "async def Q(self, order_time_local=None): ...", 1),
+        ("async def Q(self): ...", "async def Q(self, msku=None, SKU=None, remarks=None, note=None): ...", 0),
+        ("async def Q(self): ...", "async def Q(self):\n    def inner(sku): ...\n    return inner", 0),
+        ("async def Q(self): ...", "async def Q(self): ...\nasync def _P(self, sku): ...", 0),
+        ("async def Q(self): ...", "async def Q(self): ...\nasync def R(self, sku): ...", 1),
+        ("async def _Q(self, sku): ...", "async def Q(self, sku): ...", 1),
+        ("async def Q(self, sku): ...", "async def Q(self, sku): ...", 0),
+        ("async def Q(self, sku): ...", "async def Q(\n    self,\n    sku,  # 备注\n): ...", 0),
+        ("async def Q(self, sku): ...", "async def Q(self, sku, extra=None): ...", 0),
+        ("async def Q(self, sku): ...", "async def Renamed(self, sku): ...", 1),
+        ("async def Q(self, sku): ...", "async def Q(self, remark): ...", 1),
+    ],
+)
+def test_incremental_banned_api_parameters(api_before: str, api_after: str, expected: int) -> None:
+    assert len(banned_issues(synth(api=api_before + "\n"), synth(api=api_after + "\n"))) == expected
+
+
+@pytest.mark.parametrize(
+    "before, after, expected",
+    [
+        ("class Row(Base):\n    msku: str = ''\n", "class Row(Base):\n    sku: str = ''\n", 1),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    remark: str = ''\n", 1),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    create_time_cnt: str = ''\n    memo_remark: str = ''\n", 2),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    paid_time_local: str = ''\n    skus: list[str] = []\n", 2),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n\nclass New(Base):\n    currency_icon: str = ''\n", 1),
+        ("class Row(Base):\n    _sku: str = ''\n", "class Row(Base):\n    sku: str = ''\n", 1),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    _sku: str = ''\n    _remark: str = ''\n", 0),
+        ("class Row(Base):\n    sku: ClassVar[str] = ''\n", "class Row(Base):\n    sku: ClassVar[str] = 'x'\n", 0),
+        ("class Row(Base):\n    sku: ClassVar[str] = ''\n", "class Row(Base):\n    sku: str = ''\n", 1),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    kind: ClassVar[str] = ''\n    remark: ClassVar[str] = ''\n", 0),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = Field(default='', alias='remark')\n    symbol: str = Field(default='', validation_alias='currency_icon')\n", 0),
+        ("class Row(Base):\n    name: str = ''\n", "class Row(Base):\n    name: str = ''\n    symbol: str = Field('', alias='sku', validation_alias='remark')\n", 0),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = ''\n    other: int = 0\n", 0),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    # 备注说明\n    remark:   str   =   ''\n", 0),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = Field(default='', description='备注')\n", 0),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = ''\n\nclass Other(Row):\n    pass\n", 1),
+        ("class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    pass\n", "class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    remark: str = ''\n", 0),
+    ],
+)
+def test_incremental_banned_model_fields(before: str, after: str, expected: int) -> None:
+    assert len(banned_issues(synth(schema=before), synth(schema=after))) == expected
+
+
+def test_incremental_banned_inheritance_and_parent_changes() -> None:
+    schema = "class Plain(Base):\n    name: str = ''\nclass Rich(Base):\n    name: str = ''\n    remark: str = ''\n"
+    # 换父类后新暴露。
+    before = synth(schema=schema + "class Kid(Plain):\n    pass\n")
+    after = synth(schema=schema + "class Kid(Rich):\n    pass\n")
+    issues = banned_issues(before, after)
+    assert len(issues) == 1 and "Kid.remark" in issues[0]
+    # 共享基类新增停用名，所有子类新暴露。
+    base = SYNTH_BASE + "    remark: str = ''\n"
+    issues = banned_issues(synth(schema=schema), synth(schema=schema, base=base))
+    assert [i.split(" ")[1] for i in issues] == ["Plain.remark"]  # Rich 原有该字段，不是新暴露。
+    # 子类继承已有父类的停用名并重新声明，不是新暴露。
+    kid = "class Kid(Rich):\n    pass\n"
+    assert not banned_issues(synth(schema=schema + kid), synth(schema=schema + kid.replace("pass", "remark: str = ''")))
+    # 抽出共享父类，子类原有存量仍由父类提供。
+    owned = "class Kid(Base):\n    remark: str = ''\n"
+    moved = "class Mid(Base):\n    remark: str = ''\nclass Kid(Mid):\n    pass\n"
+    issues = banned_issues(synth(schema=owned), synth(schema=moved))
+    assert len(issues) == 1 and "Mid.remark" in issues[0]
+
+
+def test_incremental_banned_validator_and_nested_models_are_covered() -> None:
+    schema = (
+        "class Item(Base):\n    name: str = ''\n"
+        "class Row(Base):\n    items: list[Item] = []\n"
+        "    @field_validator('items')\n    @classmethod\n    def check(cls, value, remark=None): ...\n"
+    )
+    added = schema.replace("class Item(Base):\n    name: str = ''\n", "class Item(Base):\n    name: str = ''\n    sku: str = ''\n")
+    issues = banned_issues(synth(schema=schema), synth(schema=added))
+    assert len(issues) == 1 and "Item.sku" in issues[0]  # validator 形参不属于公开声明。
+
+
+def test_incremental_banned_file_rename_keeps_stock() -> None:
+    old = synth(schema="class Row(Base):\n    remark: str = ''\n")
+    new = dict(old)
+    moved = Path("src/lingxingapi/demo/schema_moved.py")
+    new[moved] = new.pop(Path("src/lingxingapi/demo/schema.py"))
+    assert banned_issues(old, new, {moved: Path("src/lingxingapi/demo/schema.py")}) == []
+    assert len(banned_issues(old, new)) == 1  # 没有重命名记录时视为新类。
+
+
+def test_incremental_banned_names_are_opt_in_and_pure_memory(monkeypatch: pytest.MonkeyPatch) -> None:
+    before = synth(schema="class Row(Base):\n    name: str = ''\n")
+    after = synth(schema="class Row(Base):\n    name: str = ''\n    remark: str = ''\n")
+    assert [i for i in rules.incremental_issues(before, after, {}) if "BANNED_NAME" in i] == []
+    monkeypatch.setattr(Path, "read_text", Mock(side_effect=AssertionError("disk")))
+    monkeypatch.setattr(Path, "read_bytes", Mock(side_effect=AssertionError("disk")))
+    monkeypatch.setattr(Path, "open", Mock(side_effect=AssertionError("disk")))
+    assert len(banned_issues(before, after)) == 1
+
+
+def test_incremental_banned_names_need_both_registries() -> None:
+    with_registry = synth()
+    without = {k: v for k, v in with_registry.items() if k != Path("src/lingxingapi/api.py")}
+    for previous, current in ((without, with_registry), (with_registry, without)):
+        with pytest.raises(ValueError):
+            list(rules.incremental_issues(previous, current, {}, banned_names=BANNED))
+
+
+def test_directory_and_git_baselines_report_the_same_banned_names(tmp_path: Path) -> None:
+    before = synth(schema="class Row(Base):\n    remark: str = ''\n    name: str = ''\n")
+    after = synth(
+        schema="class Row(Base):\n    remark: str = ''\n    name: str = ''\n    sku: str = ''\n",
+        api="async def Q(self, remark): ...\n",
+    )
+    repo = tmp_path / "repo"
+    for path, source in before.items():
+        put(repo / path, source)
+    for gate in rules_cli.GATES:
+        put(repo / gate, "x = 1\n")
+    shutil.copytree(repo, tmp_path / "before")
+    git(repo, "init", "-q")
+    git(repo, "add", "-f", ".")
+    git(repo, "commit", "-qm", "before")
+    for path, source in after.items():
+        put(repo / path, source)
+    banned = conventions.BannedNames(frozenset(FROZEN_EXACT), FROZEN_SUFFIX)
+    by_directory: list[str] = []
+    by_git: list[str] = []
+    rules_cli.compare_sources(repo, tmp_path / "before", None, False, False, by_directory, banned_names=banned)
+    rules_cli.compare_sources(repo, None, "HEAD", False, False, by_git, banned_names=banned)
+    assert by_directory == by_git
+    assert sorted(i.split(" ")[1] for i in by_git) == ["DemoAPI.Q.remark", "Row.sku"]
+    # 初始导入基线（空树）没有比较对象，不做增量拦截。
+    initial: list[str] = []
+    assert rules_cli.compare_sources(
+        repo, None, rules_cli.EMPTY_TREE, False, False, initial, banned_names=banned
+    ) == ([], "empty_tree_initial_import")
+    assert initial == []
+    # 未提供停用名时不做该检查。
+    quiet: list[str] = []
+    rules_cli.compare_sources(repo, None, "HEAD", False, False, quiet)
+    assert quiet == []
+
+
+@pytest.mark.parametrize("mode", [{}, {"docs_only": True}, {"example_gaps_only": True}])
+def test_project_scan_reports_new_banned_names_in_every_baseline_mode(tmp_path: Path, mode: dict[str, bool]) -> None:
+    root = tmp_path / "repo"
+    governance(root)
+    synthetic_sdk(root)
+    put(root / "src/lingxingapi/basic/api.py", "from __future__ import annotations\nclass BasicAPI:\n    async def States(self, sid): ...\n")
+    shutil.copytree(root, tmp_path / "before")
+    put(root / "src/lingxingapi/basic/api.py", "from __future__ import annotations\nclass BasicAPI:\n    async def States(self, sid, remark=None): ...\n")
+    result = rules_cli.scan_project(root, baseline=tmp_path / "before", **mode)
+    assert any("BANNED_NAME" in issue and "BasicAPI.States.remark" in issue for issue in result["issues"]), result["issues"]
+    unchanged = rules_cli.scan_project(root, baseline=root)
+    assert not any("BANNED_NAME" in issue for issue in unchanged["issues"])
