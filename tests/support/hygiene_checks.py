@@ -684,6 +684,8 @@ def hygiene_issues(root: Path) -> list[str]:
         path = root / relative
         if forbidden(relative):
             issues.append(f"{relative}: FORBIDDEN_PATH")
+            if linked(root, relative):
+                issues.append(f"{relative}: SYMLINK")
             continue
         if relative in SKILL_LINKS:
             if issue := _skill_link_issue(root, relative):

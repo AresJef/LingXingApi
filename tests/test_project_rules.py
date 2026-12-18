@@ -963,6 +963,63 @@ def test_private_config_rejected_before_read(
     assert hygiene.hygiene_issues(tmp_path) == [f"{name}: FORBIDDEN_PATH"]
 
 
+@pytest.mark.parametrize("with_git", [False, True])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "CLAUDE.local.md",
+        "src/CLAUDE.local.md",
+        ".claude/skills/CLAUDE.local.md",
+        ".claude/settings.local.json",
+        "nested/.claude/settings.local.json",
+        "orca.local.yaml",
+    ],
+)
+def test_forbidden_symlinks_stop_project_scan(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, with_git: bool
+) -> None:
+    root = tmp_path / "repo"
+    governance(root)
+    private = put(root / name, "synthetic")
+    target = put(tmp_path / "outside", "synthetic")
+    if with_git:
+        git(root, "init", "-q")
+        git(root, "add", "-f", ".")
+
+    original = Path.open
+
+    def guarded(path: Path, *args: object, **kwargs: object) -> io.IOBase:
+        assert path not in {private, target}
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", guarded)
+    forbidden = f"{name}: FORBIDDEN_PATH"
+    assert hygiene.hygiene_issues(root) == [forbidden]
+
+    private.unlink()
+    private.symlink_to(target)
+    if with_git:
+        git(root, "add", "-f", name)
+    for stage in ("compare_sources", "_load_api_modules", "fixture_inventory"):
+        monkeypatch.setattr(rules_cli, stage, Mock(side_effect=AssertionError(stage)))
+    report = rules_cli.scan_project(root)
+    assert report["issues"] == [forbidden, f"{name}: SYMLINK"]
+    assert report["registered_methods"] == 0
+    assert report["annotation_check"] == "incomplete"
+
+
+def test_forbidden_tracked_file_with_linked_parent(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    governance(root)
+    name = "nested/.claude/settings.local.json"
+    private = put(root / name, "synthetic")
+    git(root, "init", "-q")
+    git(root, "add", "-f", ".")
+    moved = private.parent.rename(tmp_path / "outside")
+    private.parent.symlink_to(moved, target_is_directory=True)
+    assert hygiene.hygiene_issues(root) == [f"{name}: FORBIDDEN_PATH", f"{name}: SYMLINK"]
+
+
 def test_symlinks_rejected_before_read(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
