@@ -55,6 +55,52 @@ def test_invalid_enums_stop_before_transport(member: InvalidNumber) -> None:
         CreatePurchasePlanItem.model_validate_params({"lsku": "L", "purchase_qty": member})
 
 
+class Switch(Enum):
+    OFF = False
+    ON = True
+
+    def __index__(self) -> int:
+        return int(self.value)
+
+
+class Code(Enum):
+    NAN = "nan"
+    INF = " \x1c+Infinity "
+
+    def __index__(self) -> int:
+        return list(type(self)).index(self)
+
+
+@pytest.mark.parametrize("member", Switch)
+def test_indexed_purchase_price_stops_before_transport(member: Switch) -> None:
+    send = AsyncMock(side_effect=AssertionError("invalid price reached transport"))
+    api = SimpleNamespace(_request_with_sign=send)
+    with pytest.raises(InvalidParametersError):
+        asyncio.run(ProductAPI.EditProduct(api, lsku="L", product_name="N", purchase_price=member))
+    assert send.await_count == 0
+
+
+@pytest.mark.parametrize("member", Code)
+def test_indexed_auxiliary_ratio_stops_before_transport(member: Code) -> None:
+    send = AsyncMock(side_effect=AssertionError("invalid ratio reached transport"))
+    api = SimpleNamespace(_request_with_sign=send)
+    with pytest.raises(InvalidParametersError):
+        asyncio.run(
+            ProductAPI.EditSpuProduct(
+                api,
+                spu="S",
+                spu_name="N",
+                items={
+                    "lsku": "L",
+                    "product_name": "N",
+                    "spu_attributes": [{"attr_id": 1, "attr_value_id": 2}],
+                },
+                auxiliary_materials=[{"aux_sku": "A", "aux_ratio_qty": member, "sku_ratio_qty": 2}],
+            )
+        )
+    assert send.await_count == 0
+
+
 def test_clearance_decimal_preserves_signed_numeric_wire() -> None:
     assert EditProduct.model_validate_params(
         {"lsku": "L", "product_name": "N", "customs_clearance": {"unit_price": Decimal("-1.25")}}

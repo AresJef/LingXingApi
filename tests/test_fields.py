@@ -3,6 +3,7 @@
 import json
 import math
 from collections import UserDict
+from decimal import Decimal
 from enum import Enum, IntEnum, StrEnum
 from typing import Annotated, Any
 
@@ -209,6 +210,83 @@ class TextValue(Enum):
 class StringValue(StrEnum):
     INFINITY = "-Infinity"
     PRICE = "-1.50"
+
+
+class Indexed:
+    def __index__(self):
+        return 1
+
+
+class Floatable:
+    def __float__(self):
+        return 1.0
+
+
+class Intable:
+    def __int__(self):
+        return 1
+
+
+@pytest.mark.parametrize("protocol", [Indexed, Floatable, Intable])
+@pytest.mark.parametrize("annotation", NUMBERS)
+@pytest.mark.parametrize("strict", [None, False, True])
+@pytest.mark.parametrize("nullable", [False, True])
+def test_enum_before_numeric_protocols(protocol, annotation, strict, nullable):
+    class Wrapped(protocol, Enum):
+        OFF = False
+        ON = True
+        NAN = math.nan
+        INF = math.inf
+        NEG_INF = -math.inf
+        TEXT_NAN = "nan"
+        TEXT_INF = " \x1c+Infinity "
+        PRICE = Decimal("1.5")
+
+    class Text(protocol, StrEnum):
+        NAN = "\x1d-NaN"
+        INF = "+Inf\x1e"
+
+    class Floating(protocol, float, Enum):
+        NAN = math.nan
+        INF = math.inf
+
+    adapter = TypeAdapter(annotation | None if nullable else annotation)
+    for member in (*Wrapped, *Text, *Floating):
+        with pytest.raises(ValidationError):
+            adapter.validate_python(member, strict=strict)
+
+
+@pytest.mark.parametrize("strict", [None, False, True])
+@pytest.mark.parametrize("annotation", NUMBERS)
+def test_enum_text_and_decimal_contract(annotation, strict):
+    class Code(Indexed, Enum):
+        USD = "USD"
+        PRICE = "12.5"
+
+    class Label(Indexed, StrEnum):
+        USD = "USD"
+        PRICE = "12.5"
+
+    class Amount(Enum):
+        PRICE = Decimal("1.5")
+
+    adapter = TypeAdapter(annotation)
+    for member in (*Code, *Label):
+        if annotation == fields.FiniteNumberOrStr and (not strict or isinstance(member, str)):
+            assert adapter.validate_python(member, strict=strict) == member.value
+        else:
+            with pytest.raises(ValidationError):
+                adapter.validate_python(member, strict=strict)
+    with pytest.raises(ValidationError):
+        adapter.validate_python(Amount.PRICE, strict=strict)
+    if annotation in (fields.NonBoolInt, fields.NonBoolNonNegativeInt):
+        if strict:
+            with pytest.raises(ValidationError):
+                adapter.validate_python(Decimal("5"), strict=strict)
+        else:
+            assert adapter.validate_python(Decimal("5"), strict=strict) == 5
+    else:
+        assert adapter.validate_python(Amount.PRICE.value, strict=strict) == 1.5
 
 
 class TextSubclass(str):

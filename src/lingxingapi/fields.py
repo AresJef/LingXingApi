@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime
 import math
+from decimal import Decimal
 from enum import Enum
 from typing import Annotated, TypeAlias, TypeVar, get_args
 
@@ -17,7 +18,7 @@ from pydantic import (
     TypeAdapter,
 )
 from pydantic.json_schema import JsonSchemaValue
-from pydantic_core import CoreSchema, core_schema
+from pydantic_core import CoreSchema, SchemaValidator, core_schema
 from rstimes import parse_str
 
 from lingxingapi.utils import DEFAULT_DATE, _format_date, _format_datetime, _format_month, parse_datetime
@@ -58,37 +59,10 @@ class NonBool:
         # chain 的输入、输出文档都沿用联合本身，隐藏内部哨兵。
         metadata = {"pydantic_js_annotation_functions": [lambda schema, generate: generate(numeric)]}
 
-        # 宽松 int 会直接返回普通 Enum.value，str 还会将布尔枚举转成文本。
-        # 仅检查特殊输入，合法枚举仍交原分支处理严格模式、上下限与转换。
-        def guard_enum(value: object) -> object:
-            if not isinstance(value, Enum):
-                return value
-            raw = value.value
-            if type(raw) is int:
-                return value
-            if type(raw) is float and FiniteFloat in members and math.isfinite(raw):
-                return value
-            if type(raw) is str and str in members:
-                return value
-            return None
-
-        # JSON 没有枚举，独立 float 分支也不会解包枚举。只在有 int 分支时
-        # 增加 Python 守卫，常用标量仍由原生分支直接处理。
-        guard: CoreSchema = core_schema.union_schema([boolean, core_schema.any_schema()], metadata=metadata)
-        if source is int or int in members:
-            guard = core_schema.json_or_python_schema(
-                json_schema=guard,
-                python_schema=core_schema.union_schema([
-                    boolean,
-                    core_schema.is_instance_schema((int, float, str, type(None))),
-                    core_schema.no_info_plain_validator_function(guard_enum),
-                ]),
-                metadata=metadata,
-            )
-        steps = [guard, numeric]
-        strict_steps = [guard, strict]
-        if str in members:
-            # int 分支也可能解包出 Enum 的字符串值，必须检查整个联合的最终输出。
+        json_guard = core_schema.union_schema([boolean, core_schema.any_schema()])
+        accepts_text = str in members
+        accepts_float = numeric["type"] == "float" or FiniteFloat in members
+        if accepts_text:
             # Rust 的 Unicode 空白集比 Python str.strip 少四个分隔符。
             forbidden = core_schema.str_schema(
                 pattern=r"^[\s\x1c-\x1f]*[+-]?(?i-u:nan|inf(?:inity)?)[\s\x1c-\x1f]*$"
@@ -97,12 +71,53 @@ class NonBool:
                 [core_schema.chain_schema([forbidden, sentinel]), core_schema.any_schema()],
                 mode="left_to_right",
             )
-            output = core_schema.is_instance_schema((str, int, float), metadata=metadata)
-            for branch in (steps, strict_steps):
-                branch.extend([text_guard, output])
+            validate_text = SchemaValidator(text_guard).validate_python
+
+        def guarded_steps(schema: CoreSchema, *, strict_mode: bool) -> list[CoreSchema]:
+            # 只按枚举原值校验，避免 __index__ 等协议将开关或文本改写成数字。
+            # 普通枚举只在宽松模式下解包，混入标量类型的枚举保留对应类型。
+            def guard_enum(value: Enum) -> object:
+                raw = value.value
+                if type(raw) is str and accepts_text:
+                    return validate_text(raw) if not strict_mode or isinstance(value, str) else None
+                if type(raw) is int:
+                    if isinstance(value, int):
+                        return raw
+                elif type(raw) is float and accepts_float and math.isfinite(raw):
+                    if isinstance(value, float):
+                        return raw
+                else:
+                    return None
+                if strict_mode or numeric["type"] == "float":
+                    return None
+                return str(raw) if accepts_text else raw
+
+            def guard_python(value: object) -> object:
+                # 精确类型判断不放过 IntEnum、StrEnum 或混入 float 的枚举。
+                kind = type(value)
+                if kind is int or kind is float or kind is str:
+                    return value
+                if kind is bool:
+                    return None
+                if kind is Decimal or kind is bytes or value is None:
+                    return value
+                return guard_enum(value) if isinstance(value, Enum) else value
+
+            guard = core_schema.json_or_python_schema(
+                json_schema=json_guard,
+                python_schema=core_schema.no_info_plain_validator_function(guard_python),
+                metadata=metadata,
+            )
+            steps: list[CoreSchema] = [guard, schema]
+            if accepts_text:
+                # bytes 等输入也可能在联合转换后才成为禁用文本。
+                output = core_schema.is_instance_schema((str, int, float), metadata=metadata)
+                steps.extend([text_guard, output])
+            return steps
+
         return core_schema.lax_or_strict_schema(
-            core_schema.chain_schema(steps),
-            core_schema.chain_schema(strict_steps),
+            core_schema.chain_schema(guarded_steps(numeric, strict_mode=False)),
+            core_schema.chain_schema(guarded_steps(strict, strict_mode=True)),
         )
 
     @classmethod
