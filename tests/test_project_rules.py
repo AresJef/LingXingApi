@@ -8,6 +8,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import stat
@@ -2959,6 +2960,67 @@ def test_public_sample_contract() -> None:
         for key in ("endpoint", "source", "arguments", "request", "response"):
             assert f"`{key}`" in paragraph
         assert "不含私有路径或原文" in paragraph
+
+
+GOVERNANCE_DOCS = (
+    "AGENTS.md",
+    *(f".agents/skills/{skill}/SKILL.md" for skill in hygiene.SKILLS),
+    "docs/project-blueprint.md",
+)
+SAMPLE_KEYS = ("endpoint", "source", "arguments", "request", "response")
+
+
+def test_agents_entry_routes_to_manual_knowledge_base_and_skills() -> None:
+    text = (ROOT / "AGENTS.md").read_text()
+    assert len(text.splitlines()) <= 100
+    assert "(.agents/references/sdk-conventions.md)" in text
+    for term in (
+        "本地官方文档知识库",
+        "单页现查",
+        "字段差异对照",
+        "未接入接口盘点",
+        "特例查询",
+        "必须先查",
+        "命名词典",
+        "受控停用名",
+        "七区排序",
+        "五键样本",
+        "附录 A、B、C",
+        "静默降级",
+        "亚马逊公开技术文档页",
+        "登录墙",
+        "立即停步",
+        "维护者提供脱敏材料",
+        "禁用钥匙串",
+    ):
+        assert term in text, term
+    for skill in hygiene.SKILLS:
+        assert f"(.agents/skills/{skill}/SKILL.md" in text
+
+
+def test_governance_docs_match_current_foundation() -> None:
+    retired = ("文档快照", "HTTP 401", "静默变化", "正文历史", "基" + "石")
+    internal = re.compile(r"\b[SQ]\d+[a-z]?\b|\bItem\s+\d+")
+    for name in GOVERNANCE_DOCS:
+        text = (ROOT / name).read_text()
+        assert hygiene._text_issues(Path(name), text) == [], name
+        assert PRIVATE_ROOT not in text.casefold(), name
+        assert not internal.search(text), name
+        for term in retired:
+            assert term not in text, (name, term)
+        if name != "AGENTS.md":
+            for key in SAMPLE_KEYS:
+                assert f"`{key}`" in text, (name, key)
+    assert hygiene.hygiene_issues(ROOT) == []
+    for skill in (*hygiene.SKILLS[:3], hygiene.SKILLS[4]):
+        text = (ROOT / f".agents/skills/{skill}/SKILL.md").read_text()
+        assert "禁用钥匙串" in text and "全量本地" in text and "零失败" in text, skill
+    read_only = (ROOT / f".agents/skills/{hygiene.SKILLS[0]}/SKILL.md").read_text()
+    for term in ("单页现查", "字段差异对照", "未接入接口盘点", "特例查询", "登录墙"):
+        assert term in read_only, term
+    blueprint = (ROOT / "docs/project-blueprint.md").read_text()
+    for term in ("轻量目录与更新日志", "按需单页现查", "类型与含义并排", "未接入接口盘点"):
+        assert term in blueprint, term
 
 
 def test_conventions_decisions() -> None:
