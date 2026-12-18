@@ -903,13 +903,17 @@ def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
     return False
 
 
+_DOC_OPTIONS = {"description", "examples", "title", "json_schema_extra"}
+
+
 @dataclass(frozen=True)
 class PublicName:
-    """一处公开声明的名称。
+    """一处公开声明的名称及其生效契约。
 
-    ``kind`` 为 ``param``（注册业务 API 类公开方法的形参，``owner`` 形如
+    ``kind`` 为 ``param``（注册业务 API 类公开实例方法的形参，``owner`` 形如
     ``lingxingapi.<模块>.api.<类>.<方法>``）或 ``field``（业务 Parameter/Schema 模型的公开实例字段，
     ``owner`` 形如 ``lingxingapi.<模块>.<文件>.<类>``）。``path``、``line`` 指向报告位置。
+    ``contract`` 汇总有效注解、默认值与必填性、传参方式等影响接受域的声明，格式、注释与文案不计入。
     """
 
     kind: str
@@ -917,15 +921,48 @@ class PublicName:
     name: str
     path: Path
     line: int
+    contract: str = ""
 
     @property
     def key(self) -> tuple[str, str, str]:
         return self.kind, self.owner, self.name
 
 
-def _visible_fields(index: SourceIndex, key: str) -> dict[str, tuple[str, int]]:
-    """沿 C3 顺序自基类向子类累计公开实例字段，返回 ``名称 -> (声明类, 行号)``。"""
-    fields: dict[str, tuple[str, int]] = {}
+def _effective(index: SourceIndex, module: str, node: ast.expr, seen: tuple[str, ...] = ()) -> str:
+    """把注解展开成与排版无关的有效形式：类型别名内联，``Field`` 元数据交给选项比较。"""
+    node = _forward(node)
+    if isinstance(node, (ast.Name, ast.Attribute)):
+        key = index.resolve(module, node)
+        if key in index.aliases and key not in seen:
+            inner = _effective(index, key.rpartition(".")[0], index.aliases[key], (*seen, key))
+            return "{" + inner + "}"
+        return key
+    if isinstance(node, ast.Subscript):
+        return f"{_effective(index, module, node.value, seen)}[{_effective(index, module, node.slice, seen)}]"
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+        return f"({_effective(index, module, node.left, seen)}|{_effective(index, module, node.right, seen)})"
+    if isinstance(node, (ast.Tuple, ast.List)):
+        return "(" + ",".join(_effective(index, module, item, seen) for item in node.elts) + ")"
+    if isinstance(node, ast.Call):
+        function = _effective(index, module, node.func, seen)
+        if function.endswith(".Field"):
+            return "Field"
+        arguments = [_effective(index, module, arg, seen) for arg in node.args]
+        arguments += [f"{kw.arg}={_effective(index, module, kw.value, seen)}" for kw in node.keywords]
+        return f"{function}({','.join(arguments)})"
+    return ast.dump(node)
+
+
+def _field_contract(index: SourceIndex, owner: str, stmt: ast.AnnAssign) -> str:
+    module = owner.rpartition(".")[0]
+    options = index.field_options(module, stmt)
+    items = sorted((k, ast.dump(v)) for k, v in options.items() if k not in _DOC_OPTIONS)
+    return f"{_effective(index, module, stmt.annotation)}|{items}"
+
+
+def _visible_fields(index: SourceIndex, key: str) -> dict[str, tuple[str, int, str]]:
+    """沿 C3 顺序自基类向子类累计公开实例字段，返回 ``名称 -> (声明类, 行号, 生效契约)``。"""
+    fields: dict[str, tuple[str, int, str]] = {}
     for owner in reversed(index.order(key)):
         node = index.classes.get(owner)
         if node is None:
@@ -938,16 +975,43 @@ def _visible_fields(index: SourceIndex, key: str) -> dict[str, tuple[str, int]]:
             if name.startswith("_") or "ClassVar" in index.members(module, stmt.annotation):
                 fields.pop(name, None)
             else:
-                fields[name] = (owner, stmt.lineno)
+                fields[name] = (owner, stmt.lineno, _field_contract(index, owner, stmt))
     return fields
+
+
+def _parameters(
+    index: SourceIndex, module: str, method: ast.FunctionDef | ast.AsyncFunctionDef
+) -> Iterator[tuple[ast.arg, str]]:
+    """公开形参及其传参方式、有效注解和默认值；``self`` 与 ``_*`` 私有形参不计。"""
+    arguments = method.args
+    positional = [*arguments.posonlyargs, *arguments.args]
+    defaults = [None] * (len(positional) - len(arguments.defaults)) + list(arguments.defaults)
+    candidates = [
+        ("posonly" if i < len(arguments.posonlyargs) else "arg", arg, default)
+        for i, (arg, default) in enumerate(zip(positional, defaults, strict=True))
+    ][1:]
+    candidates += [
+        ("kwonly", arg, default)
+        for arg, default in zip(arguments.kwonlyargs, arguments.kw_defaults, strict=True)
+    ]
+    if arguments.vararg:
+        candidates.append(("vararg", arguments.vararg, None))
+    if arguments.kwarg:
+        candidates.append(("kwarg", arguments.kwarg, None))
+    for kind, arg, default in candidates:
+        if arg.arg.startswith("_"):
+            continue
+        annotation = _effective(index, module, arg.annotation) if arg.annotation else ""
+        value = "" if default is None else ast.dump(default)
+        yield arg, f"{kind}|{annotation}|{value}"
 
 
 def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[str, str, str], PublicName]:
     """统一枚举注册业务板块的公开声明名，供增量与全量停用名检查复用。
 
-    只含：注册 API 类直接定义的公开实例方法形参（不含 ``self``、内部嵌套函数与 validator），
-    以及业务板块内 ``BaseModel`` 子类的公开实例字段（含继承与覆写，不含 ``_*``、``ClassVar``
-    和 wire 别名）。
+    只含：注册 API 类直接定义的公开实例方法（不含 ``_*``、静态方法与类方法）的公开形参
+    （不含 ``self``、``_*``、内部嵌套函数与 validator），以及业务板块内 ``BaseModel`` 子类的
+    公开实例字段（含继承与覆写，不含 ``_*``、``ClassVar`` 和 wire 别名）。
     """
     files = {_module_name(path): path for path in index.trees}
     names: dict[tuple[str, str, str], PublicName] = {}
@@ -959,15 +1023,12 @@ def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[s
         for method in node.body:
             if not isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) or method.name.startswith("_"):
                 continue
-            arguments = method.args
-            positional = [*arguments.posonlyargs, *arguments.args]
-            if not any(_name(d) == "staticmethod" for d in method.decorator_list):
-                positional = positional[1:]
+            if any(_name(d) in {"staticmethod", "classmethod"} for d in method.decorator_list):
+                continue
             owner = f"{key}.{method.name}"
-            for arg in (*positional, *arguments.kwonlyargs, arguments.vararg, arguments.kwarg):
-                if arg is not None:
-                    item = PublicName("param", owner, arg.arg, files[key.rpartition(".")[0]], arg.lineno)
-                    names[item.key] = item
+            for arg, contract in _parameters(index, key.rpartition(".")[0], method):
+                item = PublicName("param", owner, arg.arg, files[key.rpartition(".")[0]], arg.lineno, contract)
+                names[item.key] = item
     for key, node in index.classes.items():
         module = key.rpartition(".")[0]
         parts = module.split(".")
@@ -975,14 +1036,14 @@ def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[s
             continue
         if not any(base.endswith(".BaseModel") for base in index.order(key)):
             continue
-        for name, (owner, line) in _visible_fields(index, key).items():
-            item = PublicName("field", key, name, files[module], line if owner == key else node.lineno)
+        for name, (owner, line, contract) in _visible_fields(index, key).items():
+            item = PublicName("field", key, name, files[module], line if owner == key else node.lineno, contract)
             names[item.key] = item
     return names
 
 
-def banned_name_issues(names: Iterable[PublicName], banned: BannedNames) -> Iterator[str]:
-    """逐项报告命中受控停用名的公开声明。"""
+def banned_name_issues(names: Iterable[PublicName], banned: BannedNames, reason: str = "") -> Iterator[str]:
+    """逐项报告命中受控停用名的公开声明；``reason`` 说明增量判定依据。"""
     for item in sorted(names, key=lambda n: (str(n.path), n.line, n.key)):
         rule = banned.match(item.name)
         if rule is None:
@@ -990,7 +1051,7 @@ def banned_name_issues(names: Iterable[PublicName], banned: BannedNames) -> Iter
         owner = ".".join(item.owner.split(".")[-(2 if item.kind == "param" else 1) :])
         yield (
             f"{item.path}:{item.line}: {owner}.{item.name} BANNED_NAME "
-            f"公开名命中受控停用名（{rule[0]} {rule[1]}），须改用手册第 2 章词典名"
+            f"公开名命中受控停用名（{rule[0]} {rule[1]}）{reason}，须改用手册第 2 章词典名"
         )
 
 
@@ -1001,32 +1062,63 @@ def _registry(sources: Mapping[Path, str], path: Path) -> dict[str, str]:
     return parse_api_modules(source)
 
 
+def _moved_modules(previous: Mapping[Path, str], current: Mapping[Path, str]) -> dict[Path, Path]:
+    """按内容识别 SDK 源文件的纯移动（``新路径 -> 旧路径``）。
+
+    只认删除与新增文件之间内容完全相同且双方各唯一的一对；歧义、复制新增或相似文件不视为移动。
+    只看两份快照本身，目录基线与 Git 基线因此得出相同结论。
+    """
+
+    def sdk(path: Path) -> bool:
+        return path.parts[:2] == ("src", "lingxingapi") and path.suffix == ".py"
+
+    removed: dict[str, list[Path]] = {}
+    added: dict[str, list[Path]] = {}
+    for path, source in previous.items():
+        if sdk(path) and path not in current:
+            removed.setdefault(source, []).append(path)
+    for path, source in current.items():
+        if sdk(path) and path not in previous:
+            added.setdefault(source, []).append(path)
+    return {
+        new[0]: removed[source][0]
+        for source, new in added.items()
+        if len(new) == 1 and len(removed.get(source, ())) == 1
+    }
+
+
 def _new_banned_names(
     previous: dict[Path, str],
     current: dict[Path, str],
-    renames: dict[Path, Path],
     old_index: SourceIndex,
     index: SourceIndex,
     banned: BannedNames,
 ) -> Iterator[str]:
-    """只拦新增、改名、私有转公开及换父类新暴露的停用名，基线存量不报。"""
-    old_names = public_names(old_index, _registry(previous, renames.get(REGISTRY, REGISTRY)))
-    moved = {
-        _module_name(old) + ".": _module_name(new) + "."
-        for new, old in renames.items()
-        if new != old and new.parts[:2] == ("src", "lingxingapi") and new.suffix == ".py"
+    """拦新增、改名、私有转公开、换父类新暴露，以及同名声明的接受域实质变更；基线存量不报。"""
+    moved = _moved_modules(previous, current)
+    old_names = public_names(old_index, _registry(previous, moved.get(REGISTRY, REGISTRY)))
+    renamed = {_module_name(old): _module_name(new) for new, old in moved.items()}
+    pattern = (
+        re.compile(r"(?<![\w.])(" + "|".join(re.escape(m) for m in sorted(renamed, key=len, reverse=True)) + r")(?!\w)")
+        if renamed
+        else None
+    )
+
+    def translated(text: str) -> str:
+        return pattern.sub(lambda m: renamed[m[1]], text) if pattern else text
+
+    existing = {
+        (item.kind, translated(item.owner), item.name): translated(item.contract)
+        for item in old_names.values()
     }
-
-    def translated(owner: str) -> str:
-        for old, new in moved.items():
-            if owner.startswith(old):
-                return new + owner[len(old) :]
-        return owner
-
-    existing = {(k, translated(o), n) for k, o, n in old_names}
     names = public_names(index, _registry(current, REGISTRY))
     yield from banned_name_issues(
         (item for key, item in names.items() if key not in existing), banned
+    )
+    yield from banned_name_issues(
+        (item for key, item in names.items() if key in existing and existing[key] != item.contract),
+        banned,
+        "，同名声明的类型、必填性、默认值或传参方式发生实质变更",
     )
 
 
@@ -1041,7 +1133,7 @@ def incremental_issues(
     old_index = SourceIndex(previous)
     index = SourceIndex(current)
     if banned_names is not None:
-        yield from _new_banned_names(previous, current, renames, old_index, index, banned_names)
+        yield from _new_banned_names(previous, current, old_index, index, banned_names)
     for path, source in sorted(current.items()):
         old_path = renames.get(path, path)
         before = previous.get(old_path)

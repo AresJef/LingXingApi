@@ -656,7 +656,8 @@ def synthetic_sdk(root: Path) -> None:
     future = "from __future__ import annotations\n"
     put(root / "src/lingxingapi/api.py", future + f"API_MODULES = MappingProxyType({{{entries}}})\n")
     for module in modules:
-        put(root / "src/lingxingapi" / module / "api.py", future)
+        body = f"class {modules[module]}:\n    async def States(self): ...\n" if module == "basic" else ""
+        put(root / "src/lingxingapi" / module / "api.py", future + body)
 
 
 MANUAL_HEADER = "| 编号 | 适用方法 | 忽略建模路径 | 边界 | 决定及证据 |\n| --- | --- | --- | --- | --- |"
@@ -669,15 +670,21 @@ MANUAL_BANNED = (
 
 
 def manual_text(
-    a: tuple[str, ...] = (),
-    b: tuple[str, ...] = (),
-    c: tuple[str, ...] = (),
+    a: tuple[str, ...] | None = None,
+    b: tuple[str, ...] | None = None,
+    c: tuple[str, ...] | None = None,
     *,
     banned: str = MANUAL_BANNED,
     header: str = MANUAL_HEADER,
 ) -> str:
-    """合法的手册模板；附录行由调用方给出。"""
+    """合法的手册模板：每个附录至少一行；未给出的附录用无授权的最小行，显式 ``()`` 表示空表体。"""
     titles = conventions.APPENDICES
+    minimal = {
+        "A": ("| A01 | basic.States | — | 边界 | 决定 |",),
+        "B": ("| B01 | basic.States | — | 边界 | 决定 |",),
+        "C": ("| C01 | basic.States | — | 边界 | 决定 |",),
+    }
+    a, b, c = (minimal[k] if rows is None else rows for k, rows in zip("ABC", (a, b, c), strict=True))
     sections = [f"## {titles[k]}\n\n{header}\n" + "".join(f"{row}\n" for row in rows)
                 for k, rows in zip("ABC", (a, b, c), strict=True)]
     return f"# 手册\n\n## 2. 词典\n\n{banned}\n## 3. 其他\n\n" + "\n".join(sections)
@@ -4120,6 +4127,13 @@ def test_real_manual_decisions_stay_public() -> None:
         assert "强校验" in decision and "不降级" in decision
 
 
+def test_manual_wording_matches_the_registered_strong_checks() -> None:
+    text = (ROOT / conventions.MANUAL).read_text(encoding="utf-8")
+    assert "另行强校验本身不授予忽略建模许可" in text and "专用契约继续强校验" in text
+    assert "有条件放行、缺键补值和另行强校验的键不属于忽略建模" not in text
+    assert "同名声明的类型、必填性、默认值、传参方式发生实质变更" in text
+
+
 def test_split_row_is_escape_aware() -> None:
     assert conventions._split_row("| a | b \\| c | d |") == ["a", "b | c", "d"]
     assert conventions._split_row("| `AdsInvoiceDetailData \\| None` |") == ["`AdsInvoiceDetailData | None`"]
@@ -4211,6 +4225,10 @@ BROKEN = {
     "banned_uppercase": (manual_text(banned=MANUAL_BANNED.replace("`sku`", "`SKU`")), "非法或重复条目"),
     "banned_duplicate": (manual_text(banned=MANUAL_BANNED.replace("`skus`", "`sku`")), "非法或重复条目"),
     "banned_suffix_shape": (manual_text(banned=MANUAL_BANNED.replace("`_remark`", "`remark`")), "非法或重复条目"),
+    "empty_a": (manual_text(a=()), "只有表头和分隔行"),
+    "empty_b": (manual_text(b=()), "只有表头和分隔行"),
+    "empty_c": (manual_text(c=()), "只有表头和分隔行"),
+    "empty_all": (manual_text(a=(), b=(), c=()), "只有表头和分隔行"),
     "chapter_missing": (manual_text().replace("## 2. 词典", "## 2x 词典"), "第 2 章"),
 }
 
@@ -4238,7 +4256,7 @@ def test_real_manual_file_is_validated_from_disk(tmp_path: Path) -> None:
     with pytest.raises(conventions.ConventionsError, match="手册缺失"):
         conventions.load_manual(tmp_path)
     put(tmp_path / conventions.MANUAL, manual_text())
-    assert conventions.load_manual(tmp_path).entries == ()
+    assert [e.id for e in conventions.load_manual(tmp_path).entries] == ["A01", "B01", "C01"]
     (tmp_path / conventions.MANUAL).unlink()
     (tmp_path / conventions.MANUAL).symlink_to(ROOT / conventions.MANUAL)
     with pytest.raises(conventions.ConventionsError, match="手册缺失"):
@@ -4319,7 +4337,9 @@ def test_load_api_modules_wrapper_matches_the_shared_parser() -> None:
     assert not hasattr(rules_cli, "_check_registry_bindings")
 
 
-@pytest.mark.parametrize("state", ["missing", "legacy", "unknown_method", "wrong_module", "no_banned_table"])
+@pytest.mark.parametrize(
+    "state", ["missing", "legacy", "unknown_method", "wrong_module", "no_banned_table", "empty_a", "empty_b", "empty_c"]
+)
 def test_project_scan_blocks_a_broken_manual(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, state: str
 ) -> None:
@@ -4330,6 +4350,9 @@ def test_project_scan_blocks_a_broken_manual(
         "unknown_method": manual_text((entry(methods="basic.NoSuch"),)),
         "wrong_module": manual_text((entry(methods="sales.States"),)),
         "no_banned_table": manual_text(banned=""),
+        "empty_a": manual_text(a=()),
+        "empty_b": manual_text(b=()),
+        "empty_c": manual_text(c=()),
     }
     if state == "missing":
         (tmp_path / hygiene.CONVENTIONS).unlink()
@@ -4374,7 +4397,7 @@ SYNTH_BASE = "from pydantic import BaseModel\n\n\nclass Base(BaseModel):\n    si
 
 def synth(api: str = "", schema: str = "", param: str = "", base: str = SYNTH_BASE) -> dict[Path, str]:
     """最小合成树：注册一个 demo 板块，方法体 ``api`` 缩进进板块类。"""
-    header = "from __future__ import annotations\nfrom typing import ClassVar\nfrom pydantic import BaseModel, Field\nfrom lingxingapi.base.schema import Base\n\n"
+    header = "from __future__ import annotations\nfrom typing import Annotated, ClassVar\nfrom pydantic import BaseModel, Field\nfrom lingxingapi.base.schema import Base\n\n"
     return {
         Path("src/lingxingapi/api.py"): SYNTH_REGISTRY,
         Path("src/lingxingapi/base/schema.py"): base,
@@ -4392,11 +4415,15 @@ def banned_issues(previous: dict[Path, str], current: dict[Path, str], renames: 
 def test_public_names_enumeration() -> None:
     sources = synth(
         api=(
-            "async def Query(self, sid, /, mid, *args, remark=None, **extra):\n"
+            "async def Query(self, sid, /, mid, *args, remark=None, _hidden=None, **extra):\n"
             "    def inner(sku): ...\n"
             "async def _private(self, sku): ...\n"
             "@staticmethod\n"
             "def Static(first, second): ...\n"
+            "@classmethod\n"
+            "def Factory(cls, third): ...\n"
+            "async def Keywords(self, *, only, _item_time_cnt=None, **_rest): ...\n"
+            "async def Variadic(self, *_args, **options): ...\n"
         ),
         schema=(
             "class Row(Base):\n"
@@ -4418,7 +4445,7 @@ def test_public_names_enumeration() -> None:
     params = {(o.rpartition(".")[2], n) for k, o, n in names if k == "param"}
     assert params == {
         ("Query", "sid"), ("Query", "mid"), ("Query", "args"), ("Query", "remark"), ("Query", "extra"),
-        ("Static", "first"), ("Static", "second"),
+        ("Keywords", "only"), ("Variadic", "options"),
     }
     fields = {(o.rpartition(".")[2], n) for k, o, n in names if k == "field"}
     assert fields == {
@@ -4454,6 +4481,66 @@ def test_public_names_enumeration() -> None:
 )
 def test_incremental_banned_api_parameters(api_before: str, api_after: str, expected: int) -> None:
     assert len(banned_issues(synth(api=api_before + "\n"), synth(api=api_after + "\n"))) == expected
+
+
+@pytest.mark.parametrize(
+    "api_before, api_after, expected",
+    [
+        # 同名停用参数的类型、默认值、必填性或传参方式变化。
+        ("async def Q(self, sku: str): ...", "async def Q(self, sku: int): ...", 1),
+        ("async def Q(self, sku: str): ...", "async def Q(self, sku: str | None): ...", 1),
+        ("async def Q(self, sku: str): ...", "async def Q(self, sku: str = ''): ...", 1),
+        ("async def Q(self, sku: str = ''): ...", "async def Q(self, sku: str = 'x'): ...", 1),
+        ("async def Q(self, sku: str = ''): ...", "async def Q(self, sku: str): ...", 1),
+        ("async def Q(self, sku: str): ...", "async def Q(self, *, sku: str): ...", 1),
+        ("async def Q(self, sku: str): ...", "async def Q(self, sku: str, /): ...", 1),
+        ("async def Q(self, *sku: str): ...", "async def Q(self, **sku: str): ...", 1),
+        ("async def Q(self, sku): ...", "async def Q(self, sku: str): ...", 1),
+        # 无实质变化。
+        ("async def Q(self, sku: str = ''): ...", "async def Q(\n    self,\n    sku:   str='',  # 备注\n): ...", 0),
+        ("async def Q(self, sku: str): ...", "async def Q(self, other: int, sku: str): ...", 0),
+        ("async def Q(self, sku: 'str'): ...", "async def Q(self, sku: str): ...", 0),
+        ("async def Q(self, msku: str): ...", "async def Q(self, msku: int): ...", 0),
+        ("async def Q(self, _sku: str): ...", "async def Q(self, _sku: int): ...", 0),
+        ("async def Q(self, sku: str): ...", "@staticmethod\nasync def Q(sku: int): ...", 0),
+    ],
+)
+def test_incremental_banned_parameter_contract_changes(api_before: str, api_after: str, expected: int) -> None:
+    issues = banned_issues(synth(api=api_before + "\n"), synth(api=api_after + "\n"))
+    assert len(issues) == expected
+    assert all("实质变更" in issue or expected == 0 for issue in issues)
+
+
+ALIAS_SCHEMA = "Name = Annotated[str, Field(description='旧')]\nOther = Annotated[int, Field(ge=0)]\n"
+
+
+@pytest.mark.parametrize(
+    "before, after, expected",
+    [
+        ("class Row(Base):\n    remark: str\n", "class Row(Base):\n    remark: str = ''\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: int = 0\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = Field(default='', max_length=3)\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = Field(default_factory=str)\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: str = Field('', validation_alias='old_remark')\n", 1),
+        ("class Row(Base):\n    remark: str | None = None\n", "class Row(Base):\n    remark: str = ''\n", 1),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: ClassVar[str] = ''\n", 0),
+        # 类型别名内联：别名定义改变，使用它的存量字段接受域随之改变。
+        (ALIAS_SCHEMA + "class Row(Base):\n    remark: Other = 0\n", ALIAS_SCHEMA.replace("ge=0", "ge=1") + "class Row(Base):\n    remark: Other = 0\n", 1),
+        (ALIAS_SCHEMA + "class Row(Base):\n    remark: Name = ''\n", ALIAS_SCHEMA.replace("旧", "新") + "class Row(Base):\n    remark: Name = ''\n", 0),
+        (ALIAS_SCHEMA + "class Row(Base):\n    remark: Name = ''\n", ALIAS_SCHEMA + "class Row(Base):\n    remark: str = ''\n", 1),
+        # 仅文案、排版、注释、示例变化不报。
+        ("class Row(Base):\n    remark: str = Field(default='', description='甲', examples=['a'])\n", "class Row(Base):\n    # 说明\n    remark:   str = Field(\n        default='',\n        description='乙',\n        examples=['b'],\n    )\n", 0),
+        ("class Row(Base):\n    remark: Annotated[str, Field(description='甲')] = ''\n", "class Row(Base):\n    remark: Annotated[str, Field(description='乙')] = ''\n", 0),
+        ("class Row(Base):\n    remark: str = ''\n", "class Row(Base):\n    remark: 'str' = Field(...)\n", 1),
+        # 继承生效的契约：父类字段变化影响子类，等价覆写不报。
+        ("class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    pass\n", "class Row(Base):\n    remark: int = 0\nclass Kid(Row):\n    pass\n", 2),
+        ("class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    pass\n", "class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    remark: str = ''\n", 0),
+        ("class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    pass\n", "class Row(Base):\n    remark: str = ''\nclass Kid(Row):\n    remark: int = 0\n", 1),
+    ],
+)
+def test_incremental_banned_field_contract_changes(before: str, after: str, expected: int) -> None:
+    assert len(banned_issues(synth(schema=before), synth(schema=after))) == expected
 
 
 @pytest.mark.parametrize(
@@ -4519,8 +4606,24 @@ def test_incremental_banned_file_rename_keeps_stock() -> None:
     new = dict(old)
     moved = Path("src/lingxingapi/demo/schema_moved.py")
     new[moved] = new.pop(Path("src/lingxingapi/demo/schema.py"))
+    # 是否传入 Git 改名表都不影响结论：纯移动按两份快照的内容识别。
     assert banned_issues(old, new, {moved: Path("src/lingxingapi/demo/schema.py")}) == []
-    assert len(banned_issues(old, new)) == 1  # 没有重命名记录时视为新类。
+    assert banned_issues(old, new) == []
+    # 移动并实质改变声明、复制新增、歧义的相同内容均不豁免。
+    changed = dict(new)
+    changed[moved] = changed[moved].replace("remark: str", "remark: int")
+    assert len(banned_issues(old, changed)) == 1
+    copied = dict(old)
+    copied[moved] = old[Path("src/lingxingapi/demo/schema.py")]
+    assert len(banned_issues(old, copied)) == 1
+    twin = dict(new)
+    twin[Path("src/lingxingapi/demo/schema_twin.py")] = new[moved]
+    assert len(banned_issues(old, twin)) == 2
+    # 引用同文件内类型的存量在移动后契约保持一致。
+    local = synth(schema="class Item(Base):\n    name: str = ''\nclass Row(Base):\n    remark: Item\n")
+    relocated = dict(local)
+    relocated[moved] = relocated.pop(Path("src/lingxingapi/demo/schema.py"))
+    assert banned_issues(local, relocated) == []
 
 
 def test_incremental_banned_names_are_opt_in_and_pure_memory(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -4575,6 +4678,69 @@ def test_directory_and_git_baselines_report_the_same_banned_names(tmp_path: Path
     quiet: list[str] = []
     rules_cli.compare_sources(repo, None, "HEAD", False, False, quiet)
     assert quiet == []
+
+
+def baseline_pair(tmp_path: Path, before: dict[Path, str]) -> tuple[Path, Path]:
+    """同一原树：一份目录基线，一份已提交的 Git 仓库。"""
+    repo = tmp_path / "repo"
+    for path, source in before.items():
+        put(repo / path, source)
+    for gate in rules_cli.GATES:
+        put(repo / gate, "x = 1\n")
+    shutil.copytree(repo, tmp_path / "before")
+    git(repo, "init", "-q")
+    git(repo, "add", "-f", ".")
+    git(repo, "commit", "-qm", "before")
+    return repo, tmp_path / "before"
+
+
+def both_baselines(repo: Path, directory: Path) -> tuple[list[str], list[str]]:
+    banned = conventions.BannedNames(frozenset(FROZEN_EXACT), FROZEN_SUFFIX)
+    by_directory: list[str] = []
+    by_git: list[str] = []
+    rules_cli.compare_sources(repo, directory, None, False, False, by_directory, banned_names=banned)
+    rules_cli.compare_sources(repo, None, "HEAD", False, False, by_git, banned_names=banned)
+    return [i for i in by_directory if "BANNED_NAME" in i], [i for i in by_git if "BANNED_NAME" in i]
+
+
+def test_pure_move_keeps_stock_in_both_baseline_entrances(tmp_path: Path) -> None:
+    repo, directory = baseline_pair(tmp_path, synth(schema="class Row(Base):\n    remark: str = ''\n"))
+    git(repo, "mv", "src/lingxingapi/demo/schema.py", "src/lingxingapi/demo/rows.py")
+    assert git_renames(repo) == ["R100"]
+    assert both_baselines(repo, directory) == ([], [])
+
+
+def git_renames(repo: Path) -> list[str]:
+    output = subprocess.check_output(["git", "diff", "--cached", "--name-status", "-M", "HEAD"], cwd=repo, text=True)
+    return [line.split("\t")[0] for line in output.splitlines()]
+
+
+@pytest.mark.parametrize("change", ["type", "default", "rename"])
+def test_move_with_substantive_change_is_blocked_in_both_baseline_entrances(tmp_path: Path, change: str) -> None:
+    repo, directory = baseline_pair(tmp_path, synth(schema="class Row(Base):\n    remark: str = ''\n    name: str = ''\n"))
+    git(repo, "mv", "src/lingxingapi/demo/schema.py", "src/lingxingapi/demo/rows.py")
+    moved = repo / "src/lingxingapi/demo/rows.py"
+    text = moved.read_text(encoding="utf-8")
+    edits = {
+        "type": text.replace("remark: str = ''", "remark: int = 0"),
+        "default": text.replace("remark: str = ''", "remark: str"),
+        "rename": text.replace("remark: str = ''", "item_remark: str = ''"),
+    }
+    moved.write_text(edits[change], encoding="utf-8")
+    git(repo, "add", "-A")
+    by_directory, by_git = both_baselines(repo, directory)
+    assert by_directory == by_git and len(by_git) == 1 and "remark" in by_git[0]
+
+
+def test_copy_and_ambiguous_duplicates_are_not_exempted_in_either_entrance(tmp_path: Path) -> None:
+    repo, directory = baseline_pair(tmp_path, synth(schema="class Row(Base):\n    remark: str = ''\n"))
+    shutil.copyfile(repo / "src/lingxingapi/demo/schema.py", repo / "src/lingxingapi/demo/copy.py")
+    git(repo, "add", "-A")
+    by_directory, by_git = both_baselines(repo, directory)
+    assert by_directory == by_git and len(by_git) == 1
+    git(repo, "mv", "src/lingxingapi/demo/schema.py", "src/lingxingapi/demo/rows.py")
+    by_directory, by_git = both_baselines(repo, directory)
+    assert by_directory == by_git and len(by_git) == 2
 
 
 @pytest.mark.parametrize("mode", [{}, {"docs_only": True}, {"example_gaps_only": True}])

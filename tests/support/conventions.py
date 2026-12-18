@@ -8,7 +8,7 @@
 * 第 2 章的受控停用名表，经 ``BannedNames`` 按区分大小写的精确名与后缀匹配。
 * 附录 A、B、C 的唯一五列表，经 ``Manual`` 按精确 ``module.Method`` 查询条目与已批准忽略路径。
 
-表缺失、表头不符、列数或取值非法、编号或授权重复时一律抛出带行号的
+表缺失、表头不符、数据行为空、列数或取值非法、编号或授权重复时一律抛出带行号的
 ``ConventionsError``，不降级为空特例。
 """
 
@@ -427,6 +427,9 @@ class _Parser:
             _SEPARATOR.fullmatch(cell) for cell in rows[1][1]
         ):
             self.fail(rows[1][0] if len(rows) > 1 else number, f"{title}缺少合法分隔行")
+            return []
+        if len(rows) == 2:
+            self.fail(number, f"{title}只有表头和分隔行，没有数据行")
             return []
         result = []
         for number, cells in rows[2:]:
