@@ -3726,6 +3726,87 @@ def test_flattened_data_original_fields(tmp_path: Path, mode: str) -> None:
         assert any(f"{cls}.data ORIGINAL_FIELD" in issue for issue in issues)
 
 
+@pytest.mark.parametrize("mode", ["git_commit", "directory"])
+def test_effective_flatten_key_changes(tmp_path: Path, mode: str) -> None:
+    root = tmp_path / "repo"
+    before = tmp_path / "before"
+    base = Path("src/lingxingapi/base/schema.py")
+    schema = Path(_SCHEMA)
+    mixins = """class FlattenDataMixin:
+    _flatten_key = "list"
+
+class FlattenDataRecords(FlattenDataMixin):
+    _flatten_key = "records"
+"""
+    models = """from lingxingapi.base.schema import FlattenDataMixin, FlattenDataRecords
+
+class Shipments(FlattenDataMixin):
+    _flatten_key = "list"
+    data: list = Field(description="[原字段 'data.list']")
+    other: str = Field(description="[原字段 'legacy']")
+
+class Plans(FlattenDataRecords):
+    data: list = Field(description="[原字段 'data.records']")
+
+class Plain:
+    data: list = Field(description="[原字段 'data']")
+
+class Legacy(FlattenDataMixin):
+    data: list = Field(description="[原字段 'legacy']")
+
+class Aliased(FlattenDataRecords):
+    data: list = Field(alias="rows", description="[原字段 'legacy']")
+
+class Validated(FlattenDataRecords):
+    data: list = Field(validation_alias="rows", description="[原字段 'legacy']")
+"""
+    for folder in (root, before):
+        put(folder / base, mixins)
+        put(folder / schema, models)
+    baseline = before
+    ref = None
+    if mode == "git_commit":
+        git(root, "init", "-q")
+        git(root, "add", ".")
+        git(root, "commit", "-qm", "before")
+        baseline = None
+        ref = "HEAD"
+
+    def check(source: str, expected: str | None, shared: str = mixins) -> None:
+        put(root / base, shared)
+        put(root / schema, source)
+        issues = []
+        _, actual = rules_cli.compare_sources(root, baseline, ref, False, False, issues)
+        assert actual == mode
+        if expected is None:
+            assert issues == []
+        else:
+            assert len(issues) == 1 and f"{expected}.data ORIGINAL_FIELD" in issues[0]
+
+    changed = models.replace('_flatten_key = "list"', '_flatten_key = "records"')
+    check(changed, "Shipments")
+    check(changed.replace("data.list", "data.records"), None)
+    check(models, "Plans", mixins.replace('"records"', '"rows"'))
+    check(models.replace("Plans(FlattenDataRecords)", "Plans(FlattenDataMixin)"), "Plans")
+    check(models.replace("Plans(FlattenDataRecords)", "Plans"), "Plans")
+    check(models.replace("Plain:", "Plain(FlattenDataMixin):"), "Plain")
+    extracted = models.replace("Legacy(", "Shared(") + "\nclass Legacy(Shared): pass\n"
+    check(extracted, None)
+    check(
+        extracted.replace("Shared(FlattenDataMixin)", "Shared(FlattenDataRecords)"),
+        "Shared",
+    )
+
+    renamed = Path("src/lingxingapi/moved/schema.py")
+    assert not list(
+        rules.incremental_issues(
+            {base: mixins, schema: models},
+            {base: mixins, renamed: extracted},
+            {renamed: schema},
+        )
+    )
+
+
 def test_duplicate_comment_created_by_description() -> None:
     path = Path(_SCHEMA)
     before = _row('description="旧说明"', "金额")

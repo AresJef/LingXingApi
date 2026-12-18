@@ -928,6 +928,7 @@ def incremental_issues(
         declarations = dict(_declarations(index, path, source))
         for (cls, name), (line, props, options) in declarations.items():
             label = f"{path}:{line}: {cls}.{name}"
+            old_cls = cls
             previous_field = old.get((cls, name))
             if not previous_field and cls and "doc" not in props:
                 # 提取共享父类时，子类原有的同名字段仍由该父类提供。
@@ -937,6 +938,7 @@ def incremental_issues(
                         and (child, field) not in declarations
                         and module + "." + cls in index.order(module + "." + child)[1:]
                     ):
+                        old_cls = child
                         previous_field = record
                         break
             _, prior, old_options = previous_field or (None, {}, {})
@@ -975,13 +977,22 @@ def incremental_issues(
             if path.name != "schema.py":
                 continue
             description = props["text"] or ""
-            if changed & {"description", "validation_alias", "alias"}:
+            originals = _ORIGINAL.findall(description)
+            if originals:
                 names = _wire_names(options, name)
+                flatten_key = old_flatten_key = None
                 if name == "data" and names == {name}:
                     flatten_key = _flatten_key(index, module + "." + cls)
+                    if previous_field:
+                        old_flatten_key = _flatten_key(
+                            old_index, _module_name(old_path) + "." + old_cls
+                        )
                     if flatten_key:
                         names = {f"data.{flatten_key}"}
-                if any(wire not in names for wire in _ORIGINAL.findall(description)):
+                if (
+                    changed & {"description", "validation_alias", "alias"}
+                    or flatten_key != old_flatten_key
+                ) and any(wire not in names for wire in originals):
                     yield f"{label} ORIGINAL_FIELD 原字段与输入映射不符"
             if changed & {"comment", "description"} and (
                 _duplicate_notes(props, name) - _duplicate_notes(prior, name)
