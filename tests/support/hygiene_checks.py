@@ -66,11 +66,12 @@ DIGEST_ENTRY = re.compile(
 TOKEN_FIELDS = ("access_token", "refresh_token", "accesstoken", "refreshtoken")
 CREDENTIAL_FIELDS = {"app_secret", "appsecret", *TOKEN_FIELDS}
 TEST_TOKENS = {"offline-test", "unit-sdk-token", "refresh_token"}
+BARE_CHAR = r"(?:[a-z0-9_./+=~-]|%[0-9a-f]{2})"
 CREDENTIAL = re.compile(
-    r"""(?=\bauthorization["']?\s*:\s*["']?bearer\s+(?P<secret>[a-z0-9_./+=~-]{8,})"""
+    rf"""(?=\bauthorization["']?\s*:\s*["']?bearer\s+(?P<secret>{BARE_CHAR}{{8,}})"""
     rf"""|\b(?P<field>{'|'.join(TOKEN_FIELDS)}|app_?secret)["']?\s*[:=]\s*"""
     r"""(?:(?P<quote>["'])(?P<quoted>(?:\\.|(?!(?P=quote))[^\\\r\n])*)(?P=quote)"""
-    r"""|(?P<bare>[a-z0-9_./+=~-]+)))""",
+    rf"""|(?P<bare>{BARE_CHAR}+)))""",
     re.IGNORECASE,
 )
 PLACEHOLDER = re.compile(
@@ -158,14 +159,33 @@ def _credential(field: str, value: str) -> bool:
 def _bare_credential_shape(field: str, value: str) -> bool:
     if field in {"appsecret", "app_secret"} and len(value) >= 8:
         return True
-    if re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", value):
+    # Decode after extraction so encoded delimiters stay inside this value.
+    decoded = unquote(value).rstrip(".")
+    if any(
+        re.match(r"(?i)(?:[a-f0-9]{16,}\b|[a-z0-9_]+-[a-z0-9_])", candidate)
+        for candidate in (value, decoded)
+    ):
         return True
-    # Long opaque tokens can lack both hex encoding and separators.
-    # Ignore ordinary words, including initial capitals, in prose.
-    return len(value) >= 16 and (
-        any(char.isdigit() for char in value)
-        or (value.isalpha() and not value.islower() and not value.isupper() and not value.istitle())
-    )
+    if len(decoded) < 16:
+        return False
+    if "+" in decoded or "=" in decoded:
+        return True
+
+    # A field path can include version components. Require every other
+    # component to look like words, including snake, camel and Pascal case.
+    parts = re.split(r"[./]", decoded.strip("/"))
+    for part in parts:
+        if len(parts) > 1 and re.fullmatch(r"[vV][0-9]{1,3}", part):
+            continue
+        for word in part.split("_"):
+            if word.isalpha() and (word.islower() or word.isupper() or word.istitle()):
+                continue
+            if not re.fullmatch(r"[A-Z]?[a-z]+(?:[A-Z][a-z]+)*", word):
+                return True
+            # Frequent case switches suggest random data even without digits.
+            if sum(char.isupper() for char in word) * 3 > len(word):
+                return True
+    return False
 
 
 def _assignment_credentials(

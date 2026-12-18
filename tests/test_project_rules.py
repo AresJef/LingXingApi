@@ -2696,6 +2696,49 @@ def test_long_bare_tokens_in_public_text(tmp_path: Path, name: str) -> None:
     assert hygiene.hygiene_issues(tmp_path) == []
 
 
+@pytest.mark.parametrize("name", ["docs/sample.md", "docs/sample.yaml", "tests/sample.py"])
+def test_encoded_tokens_and_field_descriptions(tmp_path: Path, name: str) -> None:
+    governance(tmp_path)
+    path = Path(name)
+    encoded = "q6aT%2BBv1Dab9uH2VpJkQ"
+    query = f"GET https://example.com/api?accessToken={encoded}&page=1"
+    values = [
+        "qUaT_BvJDabHuHVpJkQz", "qUaT+BvJDabHuHVpJkQz", "qUaT/BvJDabHuHVpJkQz",
+        "qUaTBvJDabHuHVpJkQo=", "qUaTBvJDabHuHVpJkQz.", "qUaT%2fBvJDabHuHVpJkQz",
+        "abcdefghijklmno1", "ABCDEFGHIJKLMNO1", "aBaBaBaBaBaBaBaBa",
+        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.YWJjZA",
+        "response.v2.qUaTBvJDabHuHVpJkQz", "data/qUaTBvJDabHuHVpJkQz/token",
+    ]
+    leaks = [query, f"Authorization: Bearer {encoded}"]
+    leaks.extend(f"refresh_token: {value}" for value in values)
+    source = "\n".join(leaks)
+    lines = list(range(1, len(leaks) + 1))
+    if path.suffix == ".py":
+        source = f'# {query}\nexample = """\n{source}\n"""'
+        lines = [1, *range(3, len(leaks) + 3)]
+    put(tmp_path / path, source)
+    expected = [f"{path}:{line}: PRIVATE_TEXT" for line in lines]
+    assert hygiene._text_issues(path, source) == expected
+    assert hygiene.hygiene_issues(tmp_path) == expected
+
+    fields = [
+        "authenticationToken", "DocumentationOnly", "response.v2.accessToken",
+        "refreshAccessToken", "CustomerAccountDetails", "data.v1.refreshToken",
+        "result/v12/customer_id", "string&page=1234567890123456", "str#1234567890123456",
+    ]
+    descriptions = [f"accessToken: {field}" for field in fields]
+    source = "\n".join(descriptions)
+    if path.suffix == ".md":
+        source = "字段说明\n- " + "\n- ".join(descriptions)
+    elif path.suffix == ".py":
+        args = "\n        ".join(descriptions)
+        comments = "\n# ".join(descriptions)
+        source = f'def example():\n    """Args:\n        {args}\n    """\n# {comments}'
+    put(tmp_path / path, source)
+    assert hygiene._text_issues(path, source) == []
+    assert hygiene.hygiene_issues(tmp_path) == []
+
+
 def test_root_path_file_boundaries(tmp_path: Path) -> None:
     governance(tmp_path)
     path = Path("tests/sample.py")
