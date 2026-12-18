@@ -3691,3 +3691,70 @@ def test_git_rename_with_changed_leaf(tmp_path: Path) -> None:
     issues = []
     rules_cli.compare_sources(tmp_path, None, "HEAD", False, False, issues)
     assert len(issues) == 1 and "PLACEHOLDER ('name',)" in issues[0]
+
+
+@pytest.mark.parametrize("mode", ["git_commit", "directory"])
+def test_flattened_data_original_fields(tmp_path: Path, mode: str) -> None:
+    root = baseline_repo(tmp_path)
+    baseline = ROOT if mode == "directory" else None
+    ref = "HEAD" if mode == "git_commit" else None
+    for module, count in (("fba", 8), ("finance", 6), ("product", 3)):
+        path = root / f"src/lingxingapi/{module}/schema.py"
+        source = path.read_text()
+        marker = "[原字段 'data."
+        assert source.count(marker) == count
+        path.write_text(source.replace(marker, "查询结果" + marker))
+
+    issues = []
+    _, actual = rules_cli.compare_sources(root, baseline, ref, False, False, issues)
+    assert actual == mode
+    assert issues == []
+
+    path = root / "src/lingxingapi/fba/schema.py"
+    source = path.read_text()
+    for key, wrong in (
+        ("data.records", "data.list"),
+        ("data.list", "data.records"),
+        ("data.packingGroupList", "data"),
+        ("data.shipmentList", "data.shipmentLis"),
+    ):
+        source = source.replace(f"查询结果[原字段 '{key}']", f"[原字段 '{wrong}']", 1)
+    path.write_text(source)
+    rules_cli.compare_sources(root, baseline, ref, False, False, issues)
+    assert len(issues) == 4
+    for cls in ("StaPlans", "Shipments", "PackingGroups", "ShipmentDetails"):
+        assert any(f"{cls}.data ORIGINAL_FIELD" in issue for issue in issues)
+
+
+def test_duplicate_comment_created_by_description() -> None:
+    path = Path(_SCHEMA)
+    before = _row('description="旧说明"', "金额")
+    after = before.replace("旧说明", "金额")
+    issues = list(rules.incremental_issues({path: before}, {path: after}, {}))
+    assert len(issues) == 1 and "DUPLICATE_COMMENT" in issues[0]
+    for current in (after.replace(": str", ": int"), after.replace("    # 金额\n", "")):
+        assert not list(rules.incremental_issues({path: after}, {path: current}, {}))
+    for title in _SECTIONS:
+        source = _row(f'description="{title}"', title)
+        assert not list(rules.incremental_issues({}, {path: source}, {}))
+
+
+@pytest.mark.parametrize("ending", ["\n", "\n\n"])
+def test_first_line_section_has_no_preceding_blank(ending: str) -> None:
+    path = Path(_API)
+    source = f"# {_SECTIONS[0]}\ndef query(): pass{ending}"
+    index = rules.SourceIndex({path: source})
+    declarations = dict(rules._declarations(index, path, source))
+    assert declarations["", "query"][1]["comment"] == _SECTIONS[0]
+
+
+@pytest.mark.parametrize(
+    "snippet",
+    [".. code-block:: python\n\n    label = '当前样本'", "```python\nlabel = '当前样本'\n```", "`当前样本`"],
+)
+def test_wording_excludes_code_in_both_scans(snippet: str) -> None:
+    doc = "说明。\n\n" + snippet + "\n\n结束。"
+    for text, expected in ((doc, False), (doc + "当前样本", True)):
+        assert any("PUBLIC_WORDING" in issue for issue in rules.docstring_issues(text)) == expected
+        issues = list(rules.incremental_issues({}, {Path(_API): _method(text)}, {}))
+        assert any("INTERNAL_TERM" in issue for issue in issues) == expected

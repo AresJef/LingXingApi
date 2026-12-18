@@ -12,6 +12,7 @@ import types
 from typing import Any, Union, get_args, get_origin
 
 from pydantic import AliasChoices, BaseModel, TypeAdapter
+from pydantic.fields import FieldInfo
 
 EmptyRule = Callable[[type, str, dict], bool]
 
@@ -40,7 +41,8 @@ def documentation_example(
 
 
 def _wire(
-    value: object, annotation: object, path: str, require_information: bool, allow_empty: EmptyRule | None
+    value: object, annotation: object, path: str, require_information: bool, allow_empty: EmptyRule | None,
+    field_info: FieldInfo | None = None,
 ) -> object:
     """严格检查公开字段/输出类型后转回输入别名，仅供离线模型重放。"""
     origin, arguments = get_origin(annotation), get_args(annotation)
@@ -74,7 +76,7 @@ def _wire(
                     f"{path}.{name}: 已有非空静态示例，文档不能仅展示空值"
                 )
             wire[alias] = _wire(
-                value[name], field.annotation, path + "." + name, require_information, allow_empty
+                value[name], field.annotation, path + "." + name, require_information, allow_empty, field
             )
         return wire
     if origin is list or annotation is list:
@@ -100,8 +102,11 @@ def _wire(
             for key, item in value.items()
         }
     assert value is not Ellipsis, f"{path}: 省略号只能用于列表尾部"
+    if field_info is not None:
+        annotation = field_info.rebuild_annotation()
     checked = TypeAdapter(annotation).validate_python(value, strict=True)
     assert type(checked) is type(value), f"{path}: 必须使用模型输出类型"
+    assert checked == value, f"{path}: 必须使用模型输出值"
     return value
 
 

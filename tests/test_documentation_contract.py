@@ -6,10 +6,10 @@ import ast
 from copy import deepcopy
 import json
 from pathlib import Path
-from typing import get_type_hints
+from typing import Annotated, get_type_hints
 
 import pytest
-from pydantic import AliasChoices, AliasPath, BaseModel, Field
+from pydantic import AliasChoices, AliasPath, BaseModel, BeforeValidator, Field
 
 from lingxingapi.basic.api import BasicAPI
 from lingxingapi.ads.api import AdsAPI
@@ -39,6 +39,20 @@ def approved_empty(model: type, name: str, value: dict) -> bool:
 BASIC_METHODS = ('Marketplaces', 'States', 'Sellers', 'ConceptSellers', 'Accounts', 'ExchangeRates', 'RenameSellers', 'EditExchangeRate')
 ADS_METHODS = ('AdProfiles', 'Portfolios', 'SpCampaigns', 'SpAdGroups', 'SpProducts', 'SpKeywords', 'SpTargets', 'SpNegativeKeywords', 'SpNegativeTargets', 'SbCampaigns', 'SbAdGroups', 'SbCreatives', 'SbKeywords', 'SbTargets', 'SbNegativeKeywords', 'SbNegativeTargets', 'SdCampaigns', 'SdAdGroups', 'SdProducts', 'SdTargets', 'SdNegativeTargets', 'AdsOperationLogs')
 METHODS = [*(getattr(BasicAPI, name) for name in BASIC_METHODS), *(getattr(AdsAPI, name) for name in ADS_METHODS)]
+
+
+def test_output_rejects_lossy_same_type_conversion() -> None:
+    class Child(BaseModel):
+        label: Annotated[str, BeforeValidator(str.strip)]
+
+    class Example(BaseModel):
+        child: Child
+        items: list
+
+    shown = {"child": {"label": ""}, "items": [1, None, ""]}
+    assert validate_output_structure(shown, Example) == shown
+    with pytest.raises(AssertionError, match=r"child\.label: 必须使用模型输出值"):
+        validate_output_structure({"child": {"label": " a "}, "items": []}, Example)
 
 
 def test_nonempty_example_cannot_be_omitted_as_an_optional_default() -> None:

@@ -141,7 +141,7 @@ def example_gap_issues(before: str, after: str) -> list[str]:
 def _wording(text: str, line: int) -> list[str]:
     return (
         [f"{line}: PUBLIC_WORDING 公开文案含内部过程措辞"]
-        if INTERNAL_WORDING.search(text)
+        if any(INTERNAL_WORDING.search(row) for row in _prose(text))
         else []
     )
 
@@ -843,6 +843,7 @@ def _declarations(index: SourceIndex, path: Path, source: str):
             if (
                 comments
                 and comments[-1] in _SECTION_TITLES
+                and start - len(comments) >= 2
                 and not lines[start - len(comments) - 2].strip()
             ):
                 comments.pop()
@@ -859,6 +860,32 @@ def _wire_names(options, name):
     if isinstance(alias, ast.Constant) and isinstance(alias.value, str):
         return {alias.value}
     return {name}
+
+
+def _flatten_key(index: SourceIndex, cls: str) -> str | None:
+    order = index.order(cls)
+    if "lingxingapi.base.schema.FlattenDataMixin" not in order:
+        return None
+    for key in order:
+        if key not in index.classes:
+            continue
+        for node in reversed(index.classes[key].body):
+            if isinstance(node, ast.Assign):
+                targets = node.targets
+            elif isinstance(node, ast.AnnAssign) and node.value is not None:
+                targets = [node.target]
+            else:
+                continue
+            if any(isinstance(t, ast.Name) and t.id == "_flatten_key" for t in targets):
+                value = node.value
+                if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                    return value.value
+                return None
+    return None
+
+
+def _duplicate_notes(props, name):
+    return set(props.get("comment", "").splitlines()) & {name, props.get("text")} - {""}
 
 
 def _overrides(index: SourceIndex, module: str, cls: str, name: str) -> bool:
@@ -949,14 +976,14 @@ def incremental_issues(
                 continue
             description = props["text"] or ""
             if changed & {"description", "validation_alias", "alias"}:
-                if any(
-                    wire not in _wire_names(options, name)
-                    for wire in _ORIGINAL.findall(description)
-                ):
+                names = _wire_names(options, name)
+                if name == "data" and names == {name}:
+                    flatten_key = _flatten_key(index, module + "." + cls)
+                    if flatten_key:
+                        names = {f"data.{flatten_key}"}
+                if any(wire not in names for wire in _ORIGINAL.findall(description)):
                     yield f"{label} ORIGINAL_FIELD 原字段与输入映射不符"
-            if "comment" in changed and any(
-                note in (name, description)
-                for note in props["comment"].splitlines()
-                if note
+            if changed & {"comment", "description"} and (
+                _duplicate_notes(props, name) - _duplicate_notes(prior, name)
             ):
                 yield f"{label} DUPLICATE_COMMENT 注释与字段重复"
