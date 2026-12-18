@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import datetime
+import math
+from enum import Enum
 from typing import Annotated, TypeAlias, TypeVar, get_args
 
 from pydantic import (
@@ -55,7 +57,34 @@ class NonBool:
         boolean = core_schema.chain_schema([core_schema.bool_schema(strict=True), sentinel])
         # chain 的输入、输出文档都沿用联合本身，隐藏内部哨兵。
         metadata = {"pydantic_js_annotation_functions": [lambda schema, generate: generate(numeric)]}
-        guard = core_schema.union_schema([boolean, core_schema.any_schema()], metadata=metadata)
+
+        # 宽松 int 会直接返回普通 Enum.value，str 还会将布尔枚举转成文本。
+        # 仅检查特殊输入，合法枚举仍交原分支处理严格模式、上下限与转换。
+        def guard_enum(value: object) -> object:
+            if not isinstance(value, Enum):
+                return value
+            raw = value.value
+            if type(raw) is int:
+                return value
+            if type(raw) is float and FiniteFloat in members and math.isfinite(raw):
+                return value
+            if type(raw) is str and str in members:
+                return value
+            return None
+
+        # JSON 没有枚举，独立 float 分支也不会解包枚举。只在有 int 分支时
+        # 增加 Python 守卫，常用标量仍由原生分支直接处理。
+        guard: CoreSchema = core_schema.union_schema([boolean, core_schema.any_schema()], metadata=metadata)
+        if source is int or int in members:
+            guard = core_schema.json_or_python_schema(
+                json_schema=guard,
+                python_schema=core_schema.union_schema([
+                    boolean,
+                    core_schema.is_instance_schema((int, float, str, type(None))),
+                    core_schema.no_info_plain_validator_function(guard_enum),
+                ]),
+                metadata=metadata,
+            )
         steps = [guard, numeric]
         strict_steps = [guard, strict]
         if str in members:

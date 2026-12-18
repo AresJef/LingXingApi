@@ -3,13 +3,15 @@ from __future__ import annotations
 import asyncio
 from array import array
 from collections import UserDict, UserList
+from decimal import Decimal
+from enum import Enum
 from types import MappingProxyType, SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import ValidationError
 
-from lingxingapi.base.param import Parameter
+from lingxingapi.base.param import PageOffsetAndLength, Parameter
 from lingxingapi.fba.param import ShipmentBoxes, ShipmentDetails, ShipmentTransports, StaID
 from lingxingapi.finance.param import LedgerSummary
 from lingxingapi.errors import InvalidParametersError
@@ -22,9 +24,66 @@ from lingxingapi.product.param import (
     EditProductGlobalAttribute,
     EditProductSupplierQuote,
     EditSpuProduct,
+    EditSpuProductAuxiliaryRelation,
 )
+from lingxingapi.purchase.param import CreatePurchasePlanItem
 from lingxingapi.sales.param import EditListingOperators
 from lingxingapi.source.param import FbaRemovalOrders, FbaRemovalShipments
+
+
+class InvalidNumber(Enum):
+    FALSE = False
+    TRUE = True
+    NAN = float("nan")
+    INF = float("inf")
+    NEG_INF = float("-inf")
+    TEXT_NAN = "nan"
+
+
+@pytest.mark.parametrize("member", InvalidNumber)
+def test_invalid_enums_stop_before_transport(member: InvalidNumber) -> None:
+    send = AsyncMock(side_effect=AssertionError("invalid price reached transport"))
+    api = SimpleNamespace(_request_with_sign=send)
+    with pytest.raises(InvalidParametersError):
+        asyncio.run(
+            ProductAPI.EditProduct(api, lsku="L", product_name="N", customs_clearance={"unit_price": member})
+        )
+    assert send.await_count == 0
+    with pytest.raises(ValidationError):
+        PageOffsetAndLength.model_validate_params({"offset": member})
+    with pytest.raises(ValidationError):
+        CreatePurchasePlanItem.model_validate_params({"lsku": "L", "purchase_qty": member})
+
+
+def test_clearance_decimal_preserves_signed_numeric_wire() -> None:
+    assert EditProduct.model_validate_params(
+        {"lsku": "L", "product_name": "N", "customs_clearance": {"unit_price": Decimal("-1.25")}}
+    ) == {"sku": "L", "product_name": "N", "clearance": {"customs_clearance_price": -1.25}}
+
+
+def test_purchase_quantity_preserves_signed_integer_contract() -> None:
+    class Quantity(Enum):
+        FRACTION = 1.5
+        SIGNED = -5
+
+    with pytest.raises(ValidationError):
+        CreatePurchasePlanItem.model_validate_params({"lsku": "L", "purchase_qty": Quantity.FRACTION})
+    assert CreatePurchasePlanItem.model_validate_params(
+        {"lsku": "L", "purchase_qty": Quantity.SIGNED}
+    ) == {"sku": "L", "quantity_plan": -5}
+
+
+def test_spu_relation_decimal_wire_and_schema() -> None:
+    model = EditSpuProductAuxiliaryRelation
+    inputs = model.model_json_schema(mode="validation", by_alias=False)["properties"]
+    outputs = model.model_json_schema(mode="serialization", by_alias=False)["properties"]
+    for key in ("aux_ratio_qty", "sku_ratio_qty"):
+        assert inputs[key]["anyOf"] == [{"type": "string"}, {"type": "integer"}, {"type": "number"}]
+        assert outputs[key]["type"] == "string"
+        assert "anyOf" not in outputs[key]
+    assert model.model_validate_params(
+        {"aux_sku": "A", "aux_ratio_qty": Decimal("1E-7"), "sku_ratio_qty": Decimal("-1.25")}
+    ) == {"aux_sku": "A", "aux_qty": "0.0000001", "sku_qty": "-1.25"}
 
 
 def test_product_mappings_and_sequences_preserve_wire_values() -> None:

@@ -1400,7 +1400,7 @@ class ProductAPI(BaseAPI):
                 如要保留，请传当前完整负责人列表；传 [] 可清空。创建时领星可能将创建人加为负责人。
             purchase_info (Mapping[str, object] | None): 采购信息；可传 purchase_staff_id、purchase_lead_time（天）、purchase_note、product_material，
                 单品及包装的长宽高（厘米）、单品净重和毛重（克），以及 box_length、box_width、box_height（厘米）、box_weight（千克）和 box_unit_count。
-            auxiliary_materials (list[dict] | None): 与 SPU 关联的现有辅料。每项提供 aux_sku、aux_ratio_qty 和 sku_ratio_qty；
+            auxiliary_materials (list[dict[str, object]] | None): 与 SPU 关联的现有辅料。每项提供 aux_sku、aux_ratio_qty 和 sku_ratio_qty；
                 请使用整数份数，例如 2 和 3；不要传带小数点的字符串（如 "2.0"）。传 [] 可解除现有辅料关联。
             customs_info (Mapping[str, object] | None): 物流、报关及清关信息。base_info 可含 special_attr_ids（产品特殊属性 ID 列表）及 customs_export_hs_code；
                 declaration 提供 name_cn、name_en、declared_unit、declared_unit_price 等报关字段；
@@ -1408,7 +1408,7 @@ class ProductAPI(BaseAPI):
                 logistics_by_country 以地区代码（如 US）为键，
                 可填写 purchase_transport_costs、purchase_transport_currency_code、clearance_price、clearance_currency_code、
                 customs_import_hs_code 和 customs_import_tax_rate。
-            attr_skcs (list[dict] | None): 属性 SKC 列表。每项提供 attr_id 和 skc；新增时领星可按商家规则生成 SKC。
+            attr_skcs (list[dict[str, object]] | None): 属性 SKC 列表。每项提供 attr_id 和 skc；新增时领星可按商家规则生成 SKC。
 
         Returns:
             product.schema.EditSpuProductResult: 本次添加或编辑得到的 SPU 标识和子 SKU 列表。

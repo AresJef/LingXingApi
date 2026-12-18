@@ -3,7 +3,7 @@
 import json
 import math
 from collections import UserDict
-from enum import Enum, StrEnum
+from enum import Enum, IntEnum, StrEnum
 from typing import Annotated, Any
 
 import pytest
@@ -119,6 +119,84 @@ def test_strict_scope(annotation, scope):
 
 class NumberParameter(Parameter):
     value: fields.FiniteNumberOrStr
+
+
+class NumericValue(Enum):
+    FALSE = False
+    TRUE = True
+    NAN = math.nan
+    INF = math.inf
+    NEG_INF = -math.inf
+    TEXT_NAN = "nan"
+    TEXT_INF = "\x1c-Infinity\x1f"
+    FRACTION = 1.5
+    INTEGER = 5
+    NEGATIVE = -5
+    TOO_LARGE = 11
+
+
+class IntegerValue(IntEnum):
+    FIVE = 5
+
+
+@pytest.mark.parametrize("annotation", NUMBERS)
+@pytest.mark.parametrize("strict", [None, False, True])
+def test_numeric_enum_boundaries(annotation, strict):
+    adapter = TypeAdapter(annotation | None)
+
+    def validate(value):
+        return adapter.validate_python(value, strict=strict)
+
+    for member in (
+        NumericValue.FALSE,
+        NumericValue.TRUE,
+        NumericValue.NAN,
+        NumericValue.INF,
+        NumericValue.NEG_INF,
+        NumericValue.TEXT_NAN,
+        NumericValue.TEXT_INF,
+    ):
+        with pytest.raises(ValidationError):
+            validate(member)
+
+    assert validate(None) is None
+    result = validate(IntegerValue.FIVE)
+    assert result == 5
+    assert type(result) is (float if annotation == fields.NonNegativeFloat else int)
+    accepted = {}
+    if not strict:
+        if annotation == fields.NonBoolNonNegativeInt:
+            accepted = {NumericValue.INTEGER: 5}
+        elif annotation == fields.NonBoolInt:
+            accepted = {NumericValue.INTEGER: 5, NumericValue.NEGATIVE: -5}
+        elif annotation == fields.FiniteNumber:
+            accepted = {NumericValue.INTEGER: 5, NumericValue.NEGATIVE: -5, NumericValue.FRACTION: 1.5}
+        elif annotation == fields.FiniteNumberOrStr:
+            accepted = {NumericValue.INTEGER: "5", NumericValue.NEGATIVE: "-5", NumericValue.FRACTION: "1.5"}
+    for member in (NumericValue.INTEGER, NumericValue.NEGATIVE, NumericValue.FRACTION):
+        if member not in accepted:
+            with pytest.raises(ValidationError):
+                validate(member)
+        else:
+            result = validate(member)
+            assert type(result) is type(accepted[member])
+            assert result == accepted[member]
+
+
+@pytest.mark.parametrize("strict", [None, False, True])
+def test_bounded_enum_and_nullable_schema(strict):
+    adapter = TypeAdapter(Annotated[int, Field(le=10), fields.NonBool] | None)
+    for mode in ("validation", "serialization"):
+        assert adapter.json_schema(mode=mode) == {
+            "anyOf": [{"type": "integer", "maximum": 10}, {"type": "null"}]
+        }
+    for member in (NumericValue.TRUE, NumericValue.TOO_LARGE):
+        with pytest.raises(ValidationError):
+            adapter.validate_python(member, strict=strict)
+        with pytest.raises(ValidationError):
+            adapter.validate_json(json.dumps(member.value), strict=strict)
+    assert adapter.validate_json("null", strict=strict) is None
+    assert adapter.validate_json("-5", strict=strict) == -5
 
 
 class TextValue(Enum):
