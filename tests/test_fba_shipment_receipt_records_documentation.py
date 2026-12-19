@@ -34,7 +34,24 @@ def static_documentation_only(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def provenance() -> _JSONValue:
-    return json.loads(PROVENANCE.read_text().replace("received_time_local", "received_time_loc"))
+    saved = json.loads(PROVENANCE.read_bytes())
+    old, new = "received_time_local", "received_time_loc"
+    prefix = "schema.ShipmentReceiptRecord."
+    sources = saved["field_sources"]
+    metadata = saved["field_metadata_at_authoring"]
+    for fields in (sources, metadata):
+        assert prefix + new not in fields
+        fields[prefix + new] = fields.pop(prefix + old)
+    data = "schema.ShipmentReceiptRecords.data"
+    for rows in (
+        saved["public_example_at_authoring"]["data"],
+        sources[data]["example"],
+        *metadata[data]["examples"],
+    ):
+        for row in rows:
+            assert new not in row
+            row[new] = row.pop(old)
+    return saved
 
 
 def first(value: _JSONValue) -> _JSONValue:

@@ -485,6 +485,7 @@ class SourceIndex:
 
     def __init__(self, sources: dict[Path, str]) -> None:
         self.trees = {}
+        self.paths = {}
         self.imports = {}
         self.classes = {}
         self.aliases = {}
@@ -493,6 +494,7 @@ class SourceIndex:
             if path.parts[:2] != ("src", "lingxingapi") or path.suffix != ".py":
                 continue
             module = _module_name(path)
+            self.paths[module] = path
             tree = self.trees[path] = ast.parse(source)
             names = self.imports[module] = {}
             for node in tree.body:
@@ -566,6 +568,9 @@ class SourceIndex:
                     queue.pop(0)
         self.orders[key] = result
         return result
+
+    def is_model(self, key: str) -> bool:
+        return any(base.endswith(".BaseModel") for base in self.order(key))
 
     def members(
         self, module: str, node: ast.expr, seen: frozenset[str] = frozenset()
@@ -675,8 +680,7 @@ def _type_issues(index: SourceIndex, path: Path) -> Iterator[str]:
                 yield f"{node.lineno}: BARE_CONTAINER {name} 缺少泛型参数"
         if not isinstance(node, ast.ClassDef):
             continue
-        order = index.order(module + "." + node.name)
-        if not any(base.endswith(".BaseModel") for base in order):
+        if not index.is_model(module + "." + node.name):
             continue
         for field in node.body:
             if not isinstance(field, ast.AnnAssign) or not isinstance(
@@ -1013,7 +1017,6 @@ def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[s
     （不含 ``self``、``_*``、内部嵌套函数与 validator），以及业务板块内 ``BaseModel`` 子类的
     公开实例字段（含继承与覆写，不含 ``_*``、``ClassVar`` 和 wire 别名）。
     """
-    files = {_module_name(path): path for path in index.trees}
     names: dict[tuple[str, str, str], PublicName] = {}
     for module, class_name in modules.items():
         key = f"lingxingapi.{module}.api.{class_name}"
@@ -1026,18 +1029,19 @@ def public_names(index: SourceIndex, modules: Mapping[str, str]) -> dict[tuple[s
             if any(_name(d) in {"staticmethod", "classmethod"} for d in method.decorator_list):
                 continue
             owner = f"{key}.{method.name}"
-            for arg, contract in _parameters(index, key.rpartition(".")[0], method):
-                item = PublicName("param", owner, arg.arg, files[key.rpartition(".")[0]], arg.lineno, contract)
+            api_module = key.rpartition(".")[0]
+            for arg, contract in _parameters(index, api_module, method):
+                item = PublicName("param", owner, arg.arg, index.paths[api_module], arg.lineno, contract)
                 names[item.key] = item
     for key, node in index.classes.items():
         module = key.rpartition(".")[0]
         parts = module.split(".")
         if len(parts) < 3 or parts[1] not in modules:
             continue
-        if not any(base.endswith(".BaseModel") for base in index.order(key)):
+        if not index.is_model(key):
             continue
         for name, (owner, line, contract) in _visible_fields(index, key).items():
-            item = PublicName("field", key, name, files[module], line if owner == key else node.lineno, contract)
+            item = PublicName("field", key, name, index.paths[module], line if owner == key else node.lineno, contract)
             names[item.key] = item
     return names
 
@@ -1053,6 +1057,72 @@ def banned_name_issues(names: Iterable[PublicName], banned: BannedNames, reason:
             f"{item.path}:{item.line}: {owner}.{item.name} BANNED_NAME "
             f"公开名命中受控停用名（{rule[0]} {rule[1]}）{reason}，须改用手册第 2 章词典名"
         )
+
+
+def registered_owners(
+    index: SourceIndex, modules: Mapping[str, str], registered: Iterable[str]
+) -> set[str]:
+    """从被检树的登记方法追踪模型，不使用调用进程缓存的 SDK 类型。"""
+    owners: set[str] = set()
+    visited: set[str] = set()
+    business = tuple(f"lingxingapi.{module}." for module in modules)
+
+    def visit(key: str) -> None:
+        if key in visited:
+            return
+        visited.add(key)
+        module = key.rpartition(".")[0]
+        if key in index.aliases:
+            annotation(module, index.aliases[key])
+            return
+        if key not in index.classes or not index.is_model(key):
+            return
+        for parent in index.order(key)[1:]:
+            visit(parent)
+        model = index.classes[key]
+        for field in model.body:
+            if isinstance(field, ast.AnnAssign):
+                annotation(module, field.annotation)
+        # 共享父类参与追踪，公开字段由业务子类继承。业务校验器也可直接引用模型。
+        if key.startswith(business):
+            owners.add(key)
+            references(module, model)
+
+    def annotation(module: str, node: ast.expr) -> None:
+        node = _forward(node)
+        if isinstance(node, ast.Subscript):
+            key = index.resolve(module, node.value)
+            visit(key)
+            name = key.rpartition(".")[2]
+            if name != "Literal":
+                args = _arguments(node)
+                for arg in args[:1] if name == "Annotated" else args:
+                    annotation(module, arg)
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+            annotation(module, node.left)
+            annotation(module, node.right)
+        elif isinstance(node, (ast.Name, ast.Attribute)):
+            visit(index.resolve(module, node))
+
+    def references(module: str, tree: ast.AST) -> None:
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Name, ast.Attribute)) and isinstance(node.ctx, ast.Load):
+                visit(index.resolve(module, node))
+
+    for endpoint in registered:
+        section, method = endpoint.split(".")
+        module = f"lingxingapi.{section}.api"
+        api = f"{module}.{modules[section]}"
+        owners.add(f"{api}.{method}")
+        if api not in index.classes:
+            continue
+        for node in index.classes[api].body:
+            if isinstance(node, (ast.AsyncFunctionDef, ast.FunctionDef)) and node.name == method:
+                if node.returns is not None:
+                    annotation(module, node.returns)
+                for statement in node.body:
+                    references(module, statement)
+    return owners
 
 
 def registered_banned_name_issues(

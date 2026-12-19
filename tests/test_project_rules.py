@@ -4881,7 +4881,8 @@ def test_project_scan_reports_new_banned_names_in_every_baseline_mode(tmp_path: 
     assert not any("BANNED_NAME" in issue for issue in unchanged["issues"])
 
 
-def test_current_non_sales_public_names_are_clean() -> None:
+def test_non_sales_cleanup_snapshot_includes_unregistered_names() -> None:
+    """仅核对本次非 sales 存量清理范围。运行时门禁按登记关系检查所有板块。"""
     modules = rules_cli._load_api_modules(ROOT)
     sources = {p.relative_to(ROOT): p.read_text() for p in rules.validator_sources(ROOT)}
     names = rules.public_names(rules.SourceIndex(sources), modules)
@@ -4933,3 +4934,108 @@ def test_registered_names_are_checked_in_the_scanned_tree_and_cli(tmp_path: Path
             hits = [issue for issue in issues if f": {model}.{name} BANNED_NAME " in issue]
             assert len(hits) == 1
             assert ("实质变更" in hits[0]) == (name == "remark")
+
+
+def test_registered_owners_match_runtime_on_current_tree() -> None:
+    modules = rules_cli._load_api_modules(ROOT)
+    methods, models, _ = rules_cli.registered_scope(ROOT)
+    registered = {f"{method.__module__.split('.')[-2]}.{method.__name__}" for method in methods}
+    sources = {p.relative_to(ROOT): p.read_text() for p in rules.validator_sources(ROOT)}
+    owners = rules.registered_owners(rules.SourceIndex(sources), modules, registered)
+    assert owners == {f"{obj.__module__}.{obj.__qualname__}" for obj in (*methods, *models)}
+
+
+def test_registered_owners_follow_aliases_forward_refs_and_parameter_imports() -> None:
+    sources = synth(
+        api=(
+            "async def Query(self) -> Result:\n"
+            "    BaseAPI._validate_params(QueryParams, args, url)\n"
+            "    BaseAPI._validate_params(PageOffsetAndLength, args, url)\n"
+        ),
+        schema=(
+            "from typing import Union\n"
+            "class Row(Base): pass\n"
+            "class Other(Base): pass\n"
+            "class Unused(Base): pass\n"
+            "type Result = Union[list['Row'], dict[str, Other | None]]\n"
+        ),
+        param="class QueryParams(Base): pass\nclass PageItem(Base): pass\n",
+    )
+    api = Path("src/lingxingapi/demo/api.py")
+    sources[api] = (
+        "from .schema import Result\n"
+        "from .param import QueryParams\n"
+        "from lingxingapi.base.param import PageOffsetAndLength\n"
+        + sources[api]
+    )
+    sources[Path("src/lingxingapi/base/param.py")] = (
+        "from pydantic import BaseModel\n"
+        "from lingxingapi.demo.param import PageItem\n"
+        "class PageOffsetAndLength(BaseModel):\n    data: list['PageItem']\n"
+    )
+    owners = rules.registered_owners(rules.SourceIndex(sources), {"demo": "DemoAPI"}, {"demo.Query"})
+    assert owners == {
+        "lingxingapi.demo.api.DemoAPI.Query",
+        "lingxingapi.demo.schema.Row",
+        "lingxingapi.demo.schema.Other",
+        "lingxingapi.demo.param.QueryParams",
+        "lingxingapi.demo.param.PageItem",
+    }
+
+
+@pytest.mark.parametrize("kind", ["param", "schema"])
+def test_cross_tree_registration_follows_added_and_removed_references(tmp_path: Path, kind: str) -> None:
+    from lingxingapi.basic import param, schema
+
+    root = baseline_repo(tmp_path)
+    put(root / "tests/fixtures/states.json", json.dumps({"endpoint": "basic.States", "response": {}}))
+    basic = root / "src/lingxingapi/basic"
+    if kind == "param":
+        model = "StateQuery"
+        source = basic / "param.py"
+        source.write_text(source.read_text() + '''
+class StateQuery(CountryCode):
+    remark: str = Field(
+        description="备注",
+        examples=["a"],
+        # - - - - - - - - - -
+        default="",
+    )
+''')
+        link = basic / "api.py"
+        before, after = "param.CountryCode, args, url", "param.StateQuery, args, url"
+    else:
+        model = "Province"
+        source = link = basic / "schema.py"
+        anchor = "class States(ResponseV1):"
+        source.write_text(source.read_text().replace(anchor, '''class Province(State):
+    remark: str = Field(
+        description="备注",
+        examples=["a"],
+    )
+
+
+''' + anchor))
+        before, after = "data: list[State]", "data: list[Province]"
+
+    original = link.read_text()
+    assert original.count(before) == 1
+    owner = f"lingxingapi.basic.{kind}.{model}"
+    for connected in (True, False):
+        link.write_text(original.replace(before, after) if connected else original)
+        scanned = rules_cli.scan_project(root)
+        result = subprocess.run(
+            [sys.executable, "-B", "scripts/check_project_rules.py", "--json"],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+        assert result.returncode == int(connected), result.stderr
+        cli = json.loads(result.stdout)
+        assert scanned["models"] == cli["models"]
+        assert (owner in scanned["models"]) == connected
+        hits = [issue for issue in scanned["issues"] if " BANNED_NAME " in issue]
+        assert hits == [issue for issue in cli["issues"] if " BANNED_NAME " in issue]
+        assert len(hits) == int(connected)
+        if connected:
+            assert hits[0].startswith(f"src/lingxingapi/basic/{kind}.py:")
+            assert f": {model}.remark BANNED_NAME " in hits[0]
+        assert not hasattr(param, "StateQuery") and not hasattr(schema, "Province")

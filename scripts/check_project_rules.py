@@ -164,10 +164,19 @@ def registered_scope(
     return methods, models, counts["envelope_files"]
 
 
+def _registered_methods(endpoints: set[str], modules: dict[str, str]) -> list[Callable[..., object]]:
+    methods = []
+    for endpoint in sorted(endpoints):
+        module, name = endpoint.split(".")
+        api = importlib.import_module(f"lingxingapi.{module}.api")
+        methods.append(getattr(getattr(api, modules[module]), name))
+    return methods
+
+
 def _resolve(endpoints: set[str], modules: dict[str, str]) -> tuple[list[Callable[..., object]], set[type]]:
     from pydantic import BaseModel
 
-    methods: dict[str, Callable[..., object]] = {}
+    methods = _registered_methods(endpoints, modules)
     models: set[type[BaseModel]] = set()
     business_prefixes = tuple(
         f"lingxingapi.{module}." for module in modules
@@ -201,11 +210,8 @@ def _resolve(endpoints: set[str], modules: dict[str, str]) -> tuple[list[Callabl
         for argument in get_args(annotation):
             visit(argument)
 
-    for endpoint in sorted(endpoints):
-        module, name = endpoint.split(".")
-        api = importlib.import_module(f"lingxingapi.{module}.api")
-        method = getattr(getattr(api, modules[module]), name)
-        methods[endpoint] = method
+    for method in methods:
+        module = method.__module__.split(".")[-2]
         visit(get_type_hints(method)["return"])
         parameters = importlib.import_module(f"lingxingapi.{module}.param")
         for node in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(method)))):
@@ -220,7 +226,7 @@ def _resolve(endpoints: set[str], modules: dict[str, str]) -> tuple[list[Callabl
     business = {
         model for model in models if model.__module__.startswith(business_prefixes)
     }
-    return list(methods.values()), business
+    return methods, business
 
 
 def _sources(root: Path, unchanged: set[Path] | None = None) -> dict[Path, str]:
@@ -409,7 +415,7 @@ def scan_project(
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
         SourceIndex, docstring_issues, model_source_issues, registered_banned_name_issues,
-        sdk_source_issues, validator_sources,
+        registered_owners, sdk_source_issues, validator_sources,
     )
 
     if example_gaps_only:
@@ -512,7 +518,7 @@ def scan_project(
                     issues.append(f"{module}/route.py: ROUTE_TYPE {name} 必须为 Route 实例")
 
         registered, counts = fixture_inventory(root, issues, modules)
-        methods, models = _resolve(registered, modules)
+        methods = _registered_methods(registered, modules)
         from documentation_contract import (
             documentation_example,
             validate_output_structure,
@@ -530,7 +536,8 @@ def scan_project(
     validator_paths = validator_sources(root)
     sources = {path.relative_to(root): path.read_text() for path in validator_paths}
     index = SourceIndex(sources)
-    owners = {f"{obj.__module__}.{obj.__qualname__}" for obj in (*methods, *models)}
+    owners = registered_owners(index, modules, registered)
+    models = owners.intersection(index.classes)
     issues.extend(registered_banned_name_issues(index, modules, owners, manual.banned, issues))
     for path, source in sources.items():
         issues.extend(
@@ -539,12 +546,12 @@ def scan_project(
         )
     resolved_root = ROOT.resolve()
     for model in models:
-        source = Path(inspect.getfile(model)).resolve().relative_to(resolved_root)
-        by_file[root / source].add(model.__name__)
+        module, _, name = model.rpartition(".")
+        by_file[index.paths[module]].add(name)
     for path, names in sorted(by_file.items()):
         issues.extend(
-            f"{path.relative_to(root)}:{issue}"
-            for issue in model_source_issues(path.read_text(), names)
+            f"{path}:{issue}"
+            for issue in model_source_issues(sources[path], names)
         )
     endpoints = set()
     for method in methods:
@@ -594,7 +601,7 @@ def scan_project(
         "registered_scenes": counts["envelope_files"],
         "registered_methods": len(methods),
         "methods": sorted(registered),
-        "models": sorted(model.__module__ + "." + model.__name__ for model in models),
+        "models": sorted(models),
         "unconnected_methods": unconnected,
         "issues": sorted(issues),
         "annotation_check": "static_future_annotations",
