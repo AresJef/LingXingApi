@@ -63,7 +63,7 @@ EXPECTED_FIELD_ORDER = (
     # 负责人及记录维护
     "developer_name",
     "operator_names",
-    "update_time_cnt",
+    "update_time_cn",
 )
 
 FIXED_ALIASES = {

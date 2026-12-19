@@ -855,8 +855,7 @@ class PlacementOptionExpirationOffsetRules(BaseModel):
         validation_alias="transitionRules",
     )
 
-    # 时区是否固定偏移 [原字段 'fixedOffset']
-    fixed_offset: bool = Field(
+    is_fixed_offset: bool = Field(
         description="时区是否固定偏移 [原字段 'fixedOffset']",
         examples=[True],
         # - - - - - - - - - -
@@ -893,7 +892,7 @@ class PlacementOptionExpirationOffset(BaseModel):
                 # 时区过渡规则列表 [原字段 'transitionRules']
                 "transition_rules": [],
                 # 时区是否固定偏移 [原字段 'fixedOffset']
-                "fixed_offset": True,
+                "is_fixed_offset": True,
             },
         ],
     )
@@ -988,7 +987,7 @@ class PlacementOptionExpiration(BaseModel):
                     # 时区过渡规则列表 [原字段 'transitionRules']
                     "transition_rules": [],
                     # 时区是否固定偏移 [原字段 'fixedOffset']
-                    "fixed_offset": True,
+                    "is_fixed_offset": True,
                 },
             },
         ],
@@ -1296,7 +1295,7 @@ class PlacementOption(BaseModel):
                         # 时区过渡规则列表 [原字段 'transitionRules']
                         "transition_rules": [],
                         # 时区是否固定偏移 [原字段 'fixedOffset']
-                        "fixed_offset": True,
+                        "is_fixed_offset": True,
                     },
                 },
             },
@@ -1457,7 +1456,7 @@ class PlacementOptions(ResponseV2, FlattenDataMixin):
                                 # 时区过渡规则列表 [原字段 'transitionRules']
                                 "transition_rules": [],
                                 # 时区是否固定偏移 [原字段 'fixedOffset']
-                                "fixed_offset": True,
+                                "is_fixed_offset": True,
                             },
                         },
                     },
@@ -2210,9 +2209,11 @@ class Shipment(BaseModel):
         description="是否为AWD货件",
         examples=[0],
     )
-    remark: StrOrNone2Blank = Field(
-        description="货件备注",
+    note: StrOrNone2Blank = Field(
+        description="货件备注 [原字段 'remark']",
         examples=["示例备注"],
+        # - - - - - - - - - -
+        validation_alias="remark",
     )
     # STA计划名称
     sta_plan_name: str = Field(
@@ -2386,7 +2387,7 @@ class Shipments(ResponseV1, FlattenDataMixin):
                     "closed_time": "2026-10-21 11:04",
                     "is_sta": 1,
                     "is_awd": 0,
-                    "remark": "",
+                    "note": "",
                     "sta_plan_name": "",
                     "sta_inbound_plan_id": "wfa0a0aa00-0aa0-000a-a000-a0000000a86a",
                     "sta_shipment_id": "sh00a0aa00-0a00-0000-a00a-000a00a0a023",
@@ -3287,7 +3288,7 @@ class ShipmentReceiptRecord(BaseModel):
         # - - - - - - - - - -
         validation_alias="received_date",
     )
-    received_time_local: StrOrNone2Blank = Field(
+    received_time_loc: StrOrNone2Blank = Field(
         description="当地接收时间文本，保留接口原文 [原字段 'received_date_locale']",
         examples=["2026-09-03T00:00:00+00:00"],
         # - - - - - - - - - -
@@ -3295,7 +3296,7 @@ class ShipmentReceiptRecord(BaseModel):
     )
     # 货件接收时间 (时间戳) [原字段 'received_date_timestamp']
     received_time_ts: int = Field(
-        description="领星返回的接收时间戳；换算后可能与 received_time_utc 或 received_time_local 不一致 [原字段 'received_date_timestamp']",
+        description="领星返回的接收时间戳；换算后可能与 received_time_utc 或 received_time_loc 不一致 [原字段 'received_date_timestamp']",
         examples=[1788364800],
         # - - - - - - - - - -
         validation_alias="received_date_timestamp",
@@ -3322,7 +3323,7 @@ class ShipmentReceiptRecords(ResponseV1):
                     "received_qty": 300,
                     "received_date": "2026-09-03",
                     "received_time_utc": "2026-09-03T00:00:00+00:00",
-                    "received_time_local": "2026-09-03T00:00:00+00:00",
+                    "received_time_loc": "2026-09-03T00:00:00+00:00",
                     "received_time_ts": 1788364800,
                 }
             ]

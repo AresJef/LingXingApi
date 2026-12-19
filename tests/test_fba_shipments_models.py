@@ -19,9 +19,9 @@ from lingxingapi.fields import IntOrNone2Zero, StrOrNone2Blank
 from shipments_helpers import synthetic_item, synthetic_response, synthetic_shipment
 
 FIELD_CASES = [
-    (schema.Shipment, "is_awd", IntOrNone2Zero, synthetic_shipment),
-    (schema.Shipment, "remark", StrOrNone2Blank, synthetic_shipment),
-    (schema.ShipmentItem, "asin", StrOrNone2Blank, synthetic_item),
+    (schema.Shipment, "is_awd", "is_awd", IntOrNone2Zero, synthetic_shipment),
+    (schema.Shipment, "remark", "note", StrOrNone2Blank, synthetic_shipment),
+    (schema.ShipmentItem, "asin", "asin", StrOrNone2Blank, synthetic_item),
 ]
 
 
@@ -72,9 +72,9 @@ def test_each_published_response_preserves_every_new_field_and_exact_helper_outp
     ):
         assert type(shipment) is schema.Shipment
         assert "zid" not in dump and "parent_id" not in dump
-        for name, helper in (("is_awd", IntOrNone2Zero), ("remark", StrOrNone2Blank)):
+        for name, key, helper in (("is_awd", "is_awd", IntOrNone2Zero), ("note", "remark", StrOrNone2Blank)):
             adapter = TypeAdapter(helper)
-            expected = adapter.validate_python(wire[name])
+            expected = adapter.validate_python(wire[key])
             assert getattr(shipment, name) == expected
             assert type(getattr(shipment, name)) is type(expected)
             assert dump[name] == adapter.dump_python(expected)
@@ -111,9 +111,9 @@ def test_complete_synthetic_response_keeps_records_aliases_and_serialization() -
         assert type(shipment) is schema.Shipment
         assert shipment.is_awd == wire["is_awd"] == 0
         assert type(shipment.is_awd) is int
-        assert shipment.remark == wire["remark"] == ""
-        assert type(shipment.remark) is str
-        assert public["is_awd"] == 0 and public["remark"] == ""
+        assert shipment.note == wire["remark"] == ""
+        assert type(shipment.note) is str
+        assert public["is_awd"] == 0 and public["note"] == ""
         assert shipment.seller_name == wire["seller"]
         assert (
             shipment.tracking_numbers[0].box_id
@@ -137,32 +137,33 @@ def test_complete_synthetic_response_keeps_records_aliases_and_serialization() -
             assert item.curr_item_qty == wire_item["quantity_shipped"]
 
 
-@pytest.mark.parametrize("model,field,helper,factory", FIELD_CASES)
+@pytest.mark.parametrize("model,key,field,helper,factory", FIELD_CASES)
 def test_new_fields_are_required_without_defaults_and_use_existing_helpers(
-    model: type[BaseModel], field: str, helper: type[object], factory: Callable[[], dict[str, object]]
+    model: type[BaseModel], key: str, field: str, helper: type[object], factory: Callable[[], dict[str, object]]
 ) -> None:
     field_info = model.model_fields[field]
     assert field_info.is_required()
     assert get_type_hints(model, include_extras=True)[field] == helper
-    assert field_info.validation_alias is None
+    assert field_info.validation_alias == (key if key != field else None)
     assert field_info.serialization_alias is None
-    for mode in ("validation", "serialization"):
+    for mode, name in (("validation", key), ("serialization", field)):
         document = model.model_json_schema(mode=mode)
-        assert field in document["required"]
-        assert "default" not in document["properties"][field]
-        assert "enum" not in document["properties"][field]
+        assert name in document["required"]
+        assert "default" not in document["properties"][name]
+        assert "enum" not in document["properties"][name]
 
 
-@pytest.mark.parametrize("model,field,helper,factory", FIELD_CASES)
+@pytest.mark.parametrize("model,key,field,helper,factory", FIELD_CASES)
 def test_synthetic_null_uses_the_approved_helper_output(
     model: type[BaseModel],
+    key: str,
     field: str,
     helper: type[object],
     factory: Callable[[], dict[str, object]],
 ) -> None:
     # Synthesized null is compatibility coverage; no live null was observed.
     payload = factory()
-    payload[field] = None
+    payload[key] = None
     result = model.model_validate(payload)
     expected = TypeAdapter(helper).validate_python(None)
     assert getattr(result, field) == expected
@@ -181,21 +182,21 @@ def test_complete_synthetic_response_converts_nulls_at_their_nested_paths() -> N
     for by_alias in (False, True):
         public = result.model_dump(by_alias=by_alias)["data"][0]
         assert public["is_awd"] == 0 and type(public["is_awd"]) is int
-        assert public["remark"] == "" and type(public["remark"]) is str
+        assert public["note"] == "" and type(public["note"]) is str
         assert public["items"][0]["asin"] == ""
         assert type(public["items"][0]["asin"]) is str
 
 
-@pytest.mark.parametrize("model,field,helper,factory", FIELD_CASES)
+@pytest.mark.parametrize("model,key,field,helper,factory", FIELD_CASES)
 def test_each_new_field_remains_required_when_its_wire_key_is_missing(
-    model: type[BaseModel], field: str, helper: type[object], factory: Callable[[], dict[str, object]]
+    model: type[BaseModel], key: str, field: str, helper: type[object], factory: Callable[[], dict[str, object]]
 ) -> None:
     payload = factory()
-    del payload[field]
+    del payload[key]
     with pytest.raises(ValidationError) as caught:
         model.model_validate(payload)
     assert [(entry["loc"], entry["type"]) for entry in caught.value.errors()] == [
-        ((field,), "missing")
+        ((key,), "missing")
     ]
 
 
@@ -241,10 +242,10 @@ def test_is_awd_matches_existing_integer_helper_conversion_and_rejection(value: 
 
 
 @pytest.mark.parametrize(
-    "model,field,factory",
+    "model,key,field,factory",
     [
-        (schema.Shipment, "remark", synthetic_shipment),
-        (schema.ShipmentItem, "asin", synthetic_item),
+        (schema.Shipment, "remark", "note", synthetic_shipment),
+        (schema.ShipmentItem, "asin", "asin", synthetic_item),
     ],
 )
 @pytest.mark.parametrize(
@@ -266,17 +267,17 @@ def test_is_awd_matches_existing_integer_helper_conversion_and_rejection(value: 
     ],
 )
 def test_text_fields_match_existing_string_helper_conversion_and_rejection(
-    model: type[BaseModel], field: str, factory: Callable[[], dict[str, object]], value: object
+    model: type[BaseModel], key: str, field: str, factory: Callable[[], dict[str, object]], value: object
 ) -> None:
     payload = factory()
-    payload[field] = value
+    payload[key] = value
     adapter = TypeAdapter(StrOrNone2Blank)
     try:
         expected = adapter.validate_python(value)
     except ValidationError:
         with pytest.raises(ValidationError) as caught:
             model.model_validate(payload)
-        assert [entry["loc"] for entry in caught.value.errors()] == [(field,)]
+        assert [entry["loc"] for entry in caught.value.errors()] == [(key,)]
     else:
         result = model.model_validate(payload)
         assert getattr(result, field) == expected

@@ -328,9 +328,9 @@ class FinanceAPI(BaseAPI):
                             # 财务事件的原因代码 [原字段 'reasonCode']；需结合事件类型（event_type）解释，可为空字符串。
                             "reason_code": "",
                             # 领星记录创建时间 [原字段 'gmtCreate']；时区未确认。
-                            "create_time_cnt": "2026-10-08 09:06:01.623",
+                            "create_time_cn": "2026-10-08 09:06:01.623",
                             # 领星记录最近修改时间 [原字段 'gmtModified']；不用于回填财务记账时间。
-                            "update_time_cnt": "2026-10-08 09:06:01.623",
+                            "update_time_cn": "2026-10-08 09:06:01.623",
                         },
                     ],
                 }
@@ -767,7 +767,7 @@ class FinanceAPI(BaseAPI):
                             # Listing 负责人名称，多人以逗号分隔 [原字段 'listing']
                             "operator_names": "示例称",
                             # 领星记录更新时间 [原字段 'gmtModified']；按接口原文保留，不用于回填财务记账时间。
-                            "update_time_cnt": "2026-11-01 22:13:59",
+                            "update_time_cn": "2026-11-01 22:13:59",
                         },
                     ],
                 }

@@ -659,7 +659,7 @@ class FbaAPI(BaseAPI):
                                         # 时区过渡规则列表 [原字段 'transitionRules']
                                         "transition_rules": [],
                                         # 时区是否固定偏移 [原字段 'fixedOffset']
-                                        "fixed_offset": True,
+                                        "is_fixed_offset": True,
                                     },
                                 },
                             },
@@ -1029,7 +1029,7 @@ class FbaAPI(BaseAPI):
                             # 是否为AWD货件
                             "is_awd": 0,
                             # 货件备注
-                            "remark": "",
+                            "note": "",
                             # STA计划名称
                             "sta_plan_name": "",
                             # STA计划ID
@@ -1686,7 +1686,7 @@ class FbaAPI(BaseAPI):
                             # UTC接收时间字符串 [原字段 'received_date']
                             "received_time_utc": "2026-09-03T00:00:00+00:00",
                             # 货件接收地当地时间 [原字段 'received_date_locale']
-                            "received_time_local": "2026-09-03T00:00:00+00:00",
+                            "received_time_loc": "2026-09-03T00:00:00+00:00",
                             # 接收时间戳，可能与上述时间文本对应的时刻不同 [原字段 'received_date_timestamp']
                             "received_time_ts": 1788364800,
                         },

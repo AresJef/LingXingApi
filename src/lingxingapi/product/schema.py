@@ -3245,7 +3245,7 @@ class AuxiliaryQuote(BaseModel):
         # - - - - - - - - - -
         validation_alias="cg_price",
     )
-    can_view_purchase_cost: int = Field(
+    has_purchase_cost_permission: int = Field(
         description="是否有权查看采购成本：0 否，1 是 [原字段 'has_cg_permission']",
         examples=[1],
         # - - - - - - - - - -

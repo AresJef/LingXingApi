@@ -45,11 +45,11 @@ def test_synthetic_explicit_null_local_becomes_blank_in_all_dumps() -> None:
     raw["data"][0]["received_date_locale"] = None
     before = deepcopy(raw)
     parsed = schema.ShipmentReceiptRecords.model_validate(deepcopy(raw))
-    assert parsed.data[0].received_time_local == ""
+    assert parsed.data[0].received_time_loc == ""
     for mode in ("python", "json"):
         for alias in (False, True):
-            assert parsed.model_dump(mode=mode, by_alias=alias)["data"][0]["received_time_local"] == ""
-            assert json.loads(parsed.model_dump_json(by_alias=alias))["data"][0]["received_time_local"] == ""
+            assert parsed.model_dump(mode=mode, by_alias=alias)["data"][0]["received_time_loc"] == ""
+            assert json.loads(parsed.model_dump_json(by_alias=alias))["data"][0]["received_time_loc"] == ""
     assert raw == before
 
 
@@ -68,7 +68,7 @@ def test_synthetic_strings_preserved_without_date_parsing_strip_or_timezone_corr
     raw = synthetic_row()
     raw["received_date_locale"] = value
     parsed = schema.ShipmentReceiptRecord.model_validate(raw)
-    assert type(parsed.received_time_local) is str and parsed.received_time_local == value
+    assert type(parsed.received_time_loc) is str and parsed.received_time_loc == value
     assert parsed.received_time_utc == raw["received_date"]
     assert parsed.received_time_ts == raw["received_date_timestamp"]
 
@@ -94,7 +94,7 @@ def test_synthetic_index_null_or_invalid_input_rejected_not_converted_to_zero(
         schema.ShipmentReceiptRecord.model_validate(raw)
 
 
-@pytest.mark.parametrize("public,wire,expected_type", [("received_time_local", "received_date_locale", StrOrNone2Blank),
+@pytest.mark.parametrize("public,wire,expected_type", [("received_time_loc", "received_date_locale", StrOrNone2Blank),
                                                      ("uid_idx", "unique_index", int)])
 def test_exact_alias_required_type_and_no_default(public: str, wire: str, expected_type: type[object]) -> None:
     model = schema.ShipmentReceiptRecord
@@ -116,7 +116,7 @@ def test_joint_index_order_and_both_field_descriptions_are_explicit() -> None:
         description = model.model_fields[field].description
         assert other in description and "共同组成唯一索引" in description
     assert model.model_fields["uid_idx"].examples == [0]
-    local = model.model_fields["received_time_local"]
+    local = model.model_fields["received_time_loc"]
     assert local.examples == ["2026-09-03T00:00:00+00:00"]
     assert "received_date_locale" in local.description and "中国" not in local.description
 
@@ -187,14 +187,14 @@ def test_public_method_keeps_optional_date_position_and_original_request_body() 
     send = AsyncMock(return_value=synthetic_response())
     parsed = asyncio.run(FbaAPI.ShipmentReceiptRecords(SimpleNamespace(_request_with_sign=send), 1, "2026-09-03", shipment_ids="FBA123ABC"))
     send.assert_awaited_once_with("POST", "/erp/sc/data/fba_report/receivedInventory", body={"sid": 1, "event_date": "2026-09-03", "fba_shipment_id": ["FBA123ABC"]})
-    assert parsed.data[0].uid_idx == 0 and parsed.data[0].received_time_local == "2026-09-03T00:00:00+00:00"
+    assert parsed.data[0].uid_idx == 0 and parsed.data[0].received_time_loc == "2026-09-03T00:00:00+00:00"
 
 
 def test_method_documentation_has_complete_output_and_approved_field_semantics() -> None:
     from documentation_contract import validate_documentation
     shown = validate_documentation(FbaAPI.ShipmentReceiptRecords, schema.ShipmentReceiptRecords)
     assert shown["data"][0]["uid_idx"] == 0
-    assert shown["data"][0]["received_time_local"] == "2026-09-03T00:00:00+00:00"
+    assert shown["data"][0]["received_time_loc"] == "2026-09-03T00:00:00+00:00"
     assert len(shown["data"]) == 1 and len(shown["data"][0]) == 14
     doc = inspect.getdoc(FbaAPI.ShipmentReceiptRecords)
     assert "共同组成唯一索引" in doc and "中国" not in doc
@@ -206,7 +206,7 @@ def test_three_changed_fields_keep_documentation_metadata_order_and_separator() 
     source = Path(schema.__file__).read_text()
     model = next(node for node in ast.parse(source).body if isinstance(node, ast.ClassDef) and node.name == "ShipmentReceiptRecord")
     for node in model.body:
-        if not isinstance(node, ast.AnnAssign) or node.target.id not in {"uid_md5", "uid_idx", "received_time_local"}:
+        if not isinstance(node, ast.AnnAssign) or node.target.id not in {"uid_md5", "uid_idx", "received_time_loc"}:
             continue
         assert [kw.arg for kw in node.value.keywords] == ["description", "examples", "validation_alias"]
         segment = ast.get_source_segment(source, node)

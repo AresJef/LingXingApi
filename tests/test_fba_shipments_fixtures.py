@@ -84,7 +84,7 @@ def test_every_real_record_keeps_full_aliases_types_counts_and_ignored_wire_zid(
     assert parsed.total_count==raw['total']
     for row,model in zip(raw["data"]["list"],parsed.data,strict=True):
         assert type(model.is_awd) is int and model.is_awd==TypeAdapter(IntOrNone2Zero).validate_python(row['is_awd'])
-        assert type(model.remark) is str and model.remark==TypeAdapter(StrOrNone2Blank).validate_python(row['remark'])
+        assert type(model.note) is str and model.note==TypeAdapter(StrOrNone2Blank).validate_python(row['remark'])
         assert model.creator_id==row['uid'] and model.seller_name==row['seller']
         assert len(model.items)==len(row['item_list']) and len(model.tracking_numbers)==len(row['tracking_number_list'])
         for item,product in zip(row['item_list'],model.items,strict=True):

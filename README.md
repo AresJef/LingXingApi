@@ -165,6 +165,27 @@ if first_page.next_token:
     - 经批量校验器处理的参数拒绝空和非空的 `bytes`、`bytearray`、`memoryview`、`range` 和 `array`。其中，支持单个或多个字典的参数也拒绝字符串，例如 `product.EditProduct` 的 `combo_items`、`product_images`、`supplier_quotes` 和 `product.EditSpuProduct` 的 `items`。`product.EditProductGlobalAttribute` 的 `attr_values` 仍接受单个字符串或字符串与字典混合的序列。`product.EditProductBrands` 和 `product.EditProductCategories` 仍可逐项传入字符串或字典。这三个方法将每个字符串视为一项，不按字符拆分。
     - `product.EditProduct` 的 `additional_box_specs`、`auxiliary_materials`、`custom_fields` 和上述六个保留 `list` 签名的参数直接由 Pydantic 按 `list[Model]` 校验。它们拒绝空和非空的字符串、`bytes`、`bytearray`，也拒绝非空的 `memoryview`、`range` 和 `array`。请勿误传 `memoryview(b"")`、`range(0)` 或 `array("B")` 等空序列，SDK 会将它们作为空列表 `[]` 提交。
 
+15. 以下响应模型的属性名和序列化输出键已更名。请同步更新属性访问和字典取值。接口原始响应键、类型和返回值保持不变。
+
+    | 响应模型 | 旧字段 | 新字段 |
+    | --- | --- | --- |
+    | `fba.Shipment` | `remark` | `note` |
+    | `fba.ShipmentReceiptRecord` | `received_time_local` | `received_time_loc` |
+    | `finance.Transaction` | `create_time_cnt` | `create_time_cn` |
+    | `finance.Transaction` | `update_time_cnt` | `update_time_cn` |
+    | `finance.ShipmentSettlement` | `update_time_cnt` | `update_time_cn` |
+    | `source.FbaReturnOrder` | `update_time_cnt` | `update_time_cn` |
+    | `tools.ProductAlert` | `skus` | `items` |
+    | `warehouse.WarehouseBin` | `skus` | `items` |
+    | `fba.PlacementOptionExpirationOffsetRules` | `fixed_offset` | `is_fixed_offset` |
+    | `ads.Portfolio` | `in_budget` | `is_in_budget` |
+    | `ads.SpCampaign` | `premium_bid_adjustment` | `has_premium_bid_adjustment` |
+    | `ads.SbCampaign` | `bid_optimization` | `is_bid_optimization_enabled` |
+    | `ads.SbCreativeConfig` | `consent_to_translate` | `has_translation_consent` |
+    | `product.AuxiliaryQuote` | `can_view_purchase_cost` | `has_purchase_cost_permission` |
+    | `source.FbaInventoryItem` | `mfn_listing_exists` | `has_mfn_listing` |
+    | `source.FbaInventoryItem` | `afn_listing_exists` | `has_afn_listing` |
+
 ## 开发与测试
 
 在仓库根目录激活独立虚拟环境后执行以下命令。测试使用脱敏或合成样本，无需领星凭据，也不会调用领星服务。完整流程见[贡献指南](docs/contributing.md)。

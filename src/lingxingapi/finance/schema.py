@@ -628,14 +628,14 @@ class Transaction(BaseModel):
     )
 
     # 记录创建与修改时间 -----------------------------------------------------------
-    create_time_cnt: str = Field(
+    create_time_cn: str = Field(
         description="领星记录创建时间 [原字段 'gmtCreate']；时区未确认。",
         examples=["2026-10-08 09:06:01.623"],
         # - - - - - - - - - -
         validation_alias="gmtCreate",
     )
 
-    update_time_cnt: str = Field(
+    update_time_cn: str = Field(
         description="领星记录最近修改时间 [原字段 'gmtModified']；不用于回填财务记账时间。",
         examples=["2026-10-08 09:06:01.623"],
         # - - - - - - - - - -
@@ -715,8 +715,8 @@ class Transactions(ResponseV1, FlattenDataRecords):
                     "safe_t_claim_id": "",
                     "swap_reason": "",
                     "reason_code": "",
-                    "create_time_cnt": "2026-10-08 09:06:01.623",
-                    "update_time_cnt": "2026-10-08 09:06:01.623",
+                    "create_time_cn": "2026-10-08 09:06:01.623",
+                    "update_time_cn": "2026-10-08 09:06:01.623",
                 }
             ]
         ],
@@ -1676,7 +1676,7 @@ class ShipmentSettlement(BaseModel):
         # - - - - - - - - - -
         validation_alias="listing",
     )
-    update_time_cnt: str = Field(
+    update_time_cn: str = Field(
         description=(
             "领星记录更新时间 [原字段 'gmtModified']；"
             "按接口原文保留，不用于回填财务记账时间。"
@@ -1738,7 +1738,7 @@ class ShipmentSettlements(ResponseV1TraceId, FlattenDataRecords):
                     "transfer_time_loc": "2026-11-01 18:18:20",
                     "developer_name": "",
                     "operator_names": "示例称",
-                    "update_time_cnt": "2026-11-01 22:13:59",
+                    "update_time_cn": "2026-11-01 22:13:59",
                 }
             ]
         ],

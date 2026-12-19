@@ -151,7 +151,7 @@ class WarehouseAPI(BaseAPI):
 
         Returns:
             warehouse.schema.WarehouseBins: 本页仓位列表和仓位条数。无匹配时 data 为空；
-                非空时每条仓位的 skus 是商品关联，不是库存数量。仓位及商品字段的
+                非空时每条仓位的 items 是商品关联，不是库存数量。仓位及商品字段的
                 非空示意见 warehouse.schema.WarehouseBin 和 WarehouseBinItem。
 
         Examples:
@@ -199,7 +199,7 @@ class WarehouseAPI(BaseAPI):
                             # 领星返回的仓位状态。
                             "bin_status": 2,
                             # 仓位关联的商品，不是库存数量。
-                            "skus": [
+                            "items": [
                                 {
                                     # 领星店铺 ID。
                                     "sid": 990401,

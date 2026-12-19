@@ -91,9 +91,11 @@ class Portfolio(BaseModel):
             '{"amount": 1.0, "policy": "dateRange", "startDate": "20260313", "currencyCode": "GBP"}'
         ],
     )
-    in_budget: int = Field(
-        description="当前是否在预算范围内 (0: 超出预算, 1: 在预算内)",
+    is_in_budget: int = Field(
+        description="当前是否在预算范围内 (0: 超出预算, 1: 在预算内) [原字段 'in_budget']",
         examples=[0],
+        # - - - - - - - - - -
+        validation_alias="in_budget",
     )
     state: StrOrNone2Blank = Field(
         description="广告状态",
@@ -131,7 +133,7 @@ class Portfolios(ResponseV1Token):
                     "portfolio_id": 800000000004,
                     "portfolio_name": "A000000AAA-000 0A0A 组",
                     "budget": '{"amount": 1.0, "policy": "dateRange", "startDate": "20260313", "currencyCode": "GBP"}',
-                    "in_budget": 0,
+                    "is_in_budget": 0,
                     "state": "enabled",
                     "status": "PORTFOLIO_OUT_OF_BUDGET",
                     "create_time_ts": 1755676941815,
@@ -173,9 +175,11 @@ class SpCampaign(BaseModel):
         description="投放类型",
         examples=["manual"],
     )
-    premium_bid_adjustment: int = Field(
-        description="溢价报价调整 (0: 不调整, 1: 调整)",
+    has_premium_bid_adjustment: int = Field(
+        description="溢价报价调整 (0: 不调整, 1: 调整) [原字段 'premium_bid_adjustment']",
         examples=[1],
+        # - - - - - - - - - -
+        validation_alias="premium_bid_adjustment",
     )
     daily_budget: float = Field(
         description="每日预算",
@@ -244,7 +248,7 @@ class SpCampaigns(ResponseV1Token):
                     "campaign_name": "AA-000AAA-AAAI",
                     "campaign_type": "sponsoredProducts",
                     "targeting_type": "manual",
-                    "premium_bid_adjustment": 0,
+                    "has_premium_bid_adjustment": 0,
                     "daily_budget": 6.0,
                     "last_over_budget_at": "2026-10-12 22:17:35",
                     "bidding": '{"strategy": "manual", "adjustments": [{"predicate": "placementRestOfSearch", "percentage": 50}, {"predicate": "placementTop", "percentage": 80}]}',
@@ -843,9 +847,11 @@ class SbCampaign(BaseModel):
         description="自定义竞价调整",
         examples=[0.0],
     )
-    bid_optimization: IntOrNone2Zero = Field(
-        description="是否使用自动竞价 (0: 否, 1: 是)",
+    is_bid_optimization_enabled: IntOrNone2Zero = Field(
+        description="是否使用自动竞价 (0: 否, 1: 是) [原字段 'bid_optimization']",
         examples=[1],
+        # - - - - - - - - - -
+        validation_alias="bid_optimization",
     )
     bidding: StrOrNone2Blank = Field(
         description="SB 广告活动的竞价配置（JSON 字符串）",
@@ -895,7 +901,7 @@ class SbCampaigns(ResponseV1Token):
                     "budget_type": "daily",
                     "last_over_budget_at": "2026-10-12 22:17:35",
                     "bid_multiplier": 0.0,
-                    "bid_optimization": 1,
+                    "is_bid_optimization_enabled": 1,
                     "bidding": '{"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"}',
                     "start_time": "2022-11-17 00:00:00",
                     "end_time": "",
@@ -1058,7 +1064,7 @@ class SbCreativeConfig(BaseModel):
         default_factory=list,
         validation_alias="asinExclusions",
     )
-    consent_to_translate: bool = Field(
+    has_translation_consent: bool = Field(
         description="是否同意翻译 [原字段 'consentToTranslate']",
         examples=[False],
         # - - - - - - - - - -
@@ -1258,7 +1264,7 @@ class SbCreative(BaseModel):
                 "creative_version": 1,
                 "asins": ["A00AAAA0F5"],
                 "asin_excluded": ["A0A0A0AAJN"],
-                "consent_to_translate": False,
+                "has_translation_consent": False,
                 "brand_name": "AaaaAaaal",
                 "brand_logo_asset_id": "amzn1.assetlibrary.asset1.0000000a00a0000000000a000a0a0167:version_v1",
                 "brand_logo_url": "https://a.aaaaa-aaaaaa.aaa/aaaaaa/A/aa-aa-aa0000aa-a000/aa0a0a00-0a00-0aaa-0aa0-a0000000a0a0.afx",
@@ -1370,7 +1376,7 @@ class SbCreatives(ResponseV1Token):
                         "creative_version": 1,
                         "asins": ["A0AAA0AA6O"],
                         "asin_excluded": ["A0A0A0AAJN"],
-                        "consent_to_translate": False,
+                        "has_translation_consent": False,
                         "brand_name": "",
                         "brand_logo_asset_id": "",
                         "brand_logo_url": "",

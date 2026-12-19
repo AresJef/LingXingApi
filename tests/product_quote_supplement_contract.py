@@ -51,7 +51,7 @@ def verify_quote_supplement(endpoint: str, raw: dict[str, object], *, empty: boo
                 aux = item["aux_quote"]
                 require(aux["aux_id"] == purchase["product_id"] == wire["id"]
                         and aux["purchase_price"] == float(purchase["cg_price"])
-                        and aux["can_view_purchase_cost"] == purchase["has_cg_permission"]
+                        and aux["has_purchase_cost_permission"] == purchase["has_cg_permission"]
                         and set(aux["suppliers"]) == set(purchase["suppliers"]), "辅料报价与父项不符")
                 for ident, original in purchase["suppliers"].items():
                     out = aux["suppliers"][ident]

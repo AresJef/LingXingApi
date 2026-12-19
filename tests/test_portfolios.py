@@ -78,7 +78,7 @@ def test_daily_collection_contains_only_the_fixed_sixteen_scenes(
         for wire, row in zip(raw["data"], parsed.data, strict=True):
             assert row.profile_id == int(wire["profile_id"]) and row.portfolio_id == int(wire["portfolio_id"])
             assert row.portfolio_name == wire["name"] and row.budget == wire["budget"]
-            assert row.in_budget == wire["in_budget"] and row.state == wire["state"]
+            assert row.is_in_budget == wire["in_budget"] and row.state == wire["state"]
             assert row.status == wire["serving_status"]
             assert row.create_time_ts == wire["creation_date"] and row.update_time_ts == wire["last_updated_date"]
         if raw["next_token"] not in (None, ""):

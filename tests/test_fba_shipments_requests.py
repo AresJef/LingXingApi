@@ -397,7 +397,7 @@ def test_public_sdk_http_replay_uses_complete_synthetic_response_without_v2_head
         assert result.response_count == len(result.data) == 2
         assert result.total_count == 3
         assert [shipment.is_awd for shipment in result.data] == [0, 0]
-        assert [shipment.remark for shipment in result.data] == ["", ""]
+        assert [shipment.note for shipment in result.data] == ["", ""]
         assert [item.asin for shipment in result.data for item in shipment.items] == [
             "B000000001",
             "B000000002",

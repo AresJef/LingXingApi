@@ -20,7 +20,7 @@ from support.source_checks import docstring_issues, model_source_issues
 from documentation_contract import documentation_example, validate_output_structure
 from lingxingapi.fba import param, schema
 from lingxingapi.fba.api import FbaAPI
-from test_fba_shipment_boxes_documentation import HISTORICAL_DOCSLOTS, historical_documentation_view, shipment_closed_name
+from test_fba_shipment_boxes_documentation import HISTORICAL_DOCSLOTS, historical_documentation_view, shipment_field_names
 
 SCHEMA_MODELS = (
     schema.ShipmentAddress,
@@ -56,7 +56,7 @@ EXPIRATION_ITEM = {
 }
 FIELD_VALUE_EXCEPTIONS = {
     (schema.Shipment, "items"): [EXPIRATION_ITEM],
-    (schema.Shipment, "remark"): "示例备注",
+    (schema.Shipment, "note"): "示例备注",
     (schema.Shipment, "sta_plan_name"): "00000000,000aa-00示-例例",
     (schema.Shipment, "bill_of_lading_number"): "00000000000001",
     (schema.Shipment, "freight_pro_number"): "00000000000001",
@@ -150,7 +150,7 @@ def validate_shown(shown: dict[str, object]) -> dict[str, object]:
     assert parsed.model_dump() == expected
     assert json.loads(parsed.model_dump_json()) == expected
     assert parsed.model_dump(by_alias=True) == expected
-    payload = json.dumps(shipment_closed_name(historical_documentation_view(shown, "Shipments"), historical=True), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(shipment_field_names(historical_documentation_view(shown, "Shipments"), historical=True), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     assert hashlib.sha256(payload.encode()).hexdigest() == STATIC_OUTPUT_SHA256
     return parsed
 
@@ -223,7 +223,7 @@ def test_method_example_replays_the_actual_wrapper_and_preserves_full_source_cou
     row = shown["data"][0]
     assert row["shipment_id"] == "FBA00AA0A0NH"
     assert type(row["is_awd"]) is int and row["is_awd"] == 0
-    assert row["remark"] == "" and row["items"][0]["asin"]
+    assert row["note"] == "" and row["items"][0]["asin"]
     assert "zid" not in row and "parent_id" not in row
 
 
@@ -278,7 +278,7 @@ def test_formal_nonempty_field_examples_preserve_the_coherent_api_record() -> No
     for (model, field), value in FIELD_VALUE_EXCEPTIONS.items():
         assert model.model_fields[field].examples == [value]
     assert len(FIELD_VALUE_EXCEPTIONS) == 10
-    for name in ("remark", "sta_plan_name", "bill_of_lading_number", "freight_pro_number"):
+    for name in ("note", "sta_plan_name", "bill_of_lading_number", "freight_pro_number"):
         assert schema.Shipment.model_fields[name].examples[0]
         assert row[name] == ""
     assert FREIGHT_SOURCE[0].endswith("shipments-freight-exact.json")
@@ -442,7 +442,7 @@ def test_malformed_public_examples_cannot_pass_structure_or_display_contract(cha
     _, shown = documentation_example(FbaAPI.Shipments)
     row = shown["data"][0]
     if change == "missing":
-        del row["remark"]
+        del row["note"]
     elif change == "extra":
         row["parent_id"] = 50000001
     elif change == "alias":

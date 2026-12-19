@@ -539,7 +539,7 @@ class SourceAPI(BaseAPI):
                             # 领星单独返回的站点退货日期，不从退货时间换算。 [原字段 'return_date_locale']
                             'return_date_loc': '2025-08-06',
                             # 数据最后修改时间 (北京时间)。 [原字段 'gmt_modified']
-                            'update_time_cnt': '2026-10-03 12:44:11',
+                            'update_time_cn': '2026-10-03 12:44:11',
                         },
                     ],
                 }
@@ -1291,11 +1291,11 @@ class SourceAPI(BaseAPI):
                             # 商品单位采购成本 [原字段 'cg_price']。
                             "cost_of_goods": 0.0,
                             # 是否是FBM配送 (Yes, No)。
-                            "mfn_listing_exists": "",
+                            "has_mfn_listing": "",
                             # FBM可售库存数量 [原字段 'mfn_fulfillable_quantity']。
                             "mfn_fulfillable_qty": 0,
                             # 是否是FBA配送 (Yes, No)。
-                            "afn_listing_exists": "",
+                            "has_afn_listing": "",
                             # FBA可售库存数量 [原字段 'afn_fulfillable_quantity']。
                             "afn_fulfillable_qty": 0,
                             # FBA不可售库存数量 [原字段 'afn_unsellable_quantity']。

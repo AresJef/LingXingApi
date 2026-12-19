@@ -187,7 +187,7 @@ class WarehouseBin(BaseModel):
         # - - - - - - - - - -
         validation_alias="status",
     )
-    skus: list[WarehouseBinItem] = Field(
+    items: list[WarehouseBinItem] = Field(
         description="仓位关联的商品条目列表，包含店铺和商品标识，不表示库存数量。 [原字段 'sku_fnsku']",
         examples=[[{
             "sid": 990401,
@@ -214,7 +214,7 @@ class WarehouseBins(ResponseV1):
             "bin_name": "A-1-3",
             "bin_type": 5,
             "bin_status": 2,
-            "skus": [
+            "items": [
                 {
                     "sid": 990401,
                     "seller_name": "示例店铺",

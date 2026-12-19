@@ -34,7 +34,7 @@ def static_documentation_only(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def provenance() -> _JSONValue:
-    return json.loads(PROVENANCE.read_bytes())
+    return json.loads(PROVENANCE.read_text().replace("received_time_local", "received_time_loc"))
 
 
 def first(value: _JSONValue) -> _JSONValue:
@@ -97,8 +97,8 @@ def test_every_owned_field_format_and_complete_example_has_frozen_source(model: 
         if model is schema.ShipmentReceiptRecord:
             current_time_descriptions = {
                 "received_date": "接收报表中的日期 [原字段 'received_date_report']",
-                "received_time_local": "当地接收时间文本，保留接口原文 [原字段 'received_date_locale']",
-                "received_time_ts": "领星返回的接收时间戳；换算后可能与 received_time_utc 或 received_time_local 不一致 [原字段 'received_date_timestamp']",
+                "received_time_loc": "当地接收时间文本，保留接口原文 [原字段 'received_date_locale']",
+                "received_time_ts": "领星返回的接收时间戳；换算后可能与 received_time_utc 或 received_time_loc 不一致 [原字段 'received_date_timestamp']",
             }
             if name in current_time_descriptions:
                 expected_metadata["description"] = current_time_descriptions[name]

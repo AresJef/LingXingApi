@@ -168,7 +168,7 @@ def test_auxiliary_materials_synthetic_quote_detail_and_record_list_are_independ
     assert not {"is_primary_supplier", "supplier_product_urls"} & record.model_dump().keys()
     detail = result.aux_quote
     assert detail is not None and detail.purchase_price == 4.0
-    assert type(detail.can_view_purchase_cost) is int and detail.can_view_purchase_cost == can_view
+    assert type(detail.has_purchase_cost_permission) is int and detail.has_purchase_cost_permission == can_view
     assert detail.suppliers["31"].is_primary == 1
     assert detail.suppliers["31"].phone == "01234"
     price = detail.suppliers["31"].quotes["CNY"].price_tiers[0]

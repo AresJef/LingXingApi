@@ -110,7 +110,7 @@ def test_warehouse_bins_reconstructed_shape_through_public_sdk() -> None:
     expected = {
         "warehouse_id": warehouse_id, "warehouse_name": "示例仓库",
         "bin_id": bin_id, "bin_name": "A-1-3", "bin_type": 5, "bin_status": 2,
-        "skus": [
+        "items": [
             {
                 "sid": 0, "seller_name": "", "lsku_id": 990301,
                 "lsku": "DEMO-LOCAL-A", "fnsku": "", "product_name": "示例商品 A",
@@ -124,8 +124,8 @@ def test_warehouse_bins_reconstructed_shape_through_public_sdk() -> None:
     assert json.dumps(model.data[0].model_dump(), ensure_ascii=False) == json.dumps(expected, ensure_ascii=False)
 
     representative = model.data[0].model_dump()
-    item = representative["skus"][1]
-    representative["skus"] = [item]
+    item = representative["items"][1]
+    representative["items"] = [item]
     assert "官方成功响应" in (WarehouseAPI.WarehouseBins.__doc__ or "")
     assert "官方成功响应" in (schema.WarehouseBins.__doc__ or "")
     call, shown = documentation_example(WarehouseAPI.WarehouseBins)
@@ -155,7 +155,7 @@ def test_warehouse_bins_reconstructed_shape_through_public_sdk() -> None:
 def test_warehouse_bins_reconstruction_keeps_existing_parse_boundaries(wire_key: str) -> None:
     base: dict[str, object] = {"wid": 990101, "Ware_house_name": "示例仓库", "id": 990201,
             "storage_bin": "A-1-3", "status": 2, "type": 5, "sku_fnsku": []}
-    assert schema.WarehouseBin.model_validate(base).skus == []
+    assert schema.WarehouseBin.model_validate(base).items == []
     with pytest.raises(ValidationError) as exc:
         schema.WarehouseBin.model_validate({k: v for k, v in base.items() if k != wire_key})
     assert [(e["loc"], e["type"]) for e in exc.value.errors(include_input=False)] == [

@@ -55,7 +55,7 @@ PUBLIC_KEYS = {
         "month_name", "weekday_name", "offset",
     ),
     "offset": ("timezone_id", "seconds", "rules"),
-    "rules": ("transitions", "transition_rules", "fixed_offset"),
+    "rules": ("transitions", "transition_rules", "is_fixed_offset"),
     "fee": ("charge", "type", "amount", "currency_code"),
     "shipment": (
         "shipment_id", "shipment_name", "fulfillment_center_id", "inbound_region",
@@ -419,7 +419,7 @@ def test_amounts_reject_bool_numeric_strings_null_and_containers(
 def test_fixed_offset_keeps_existing_boolean_value_semantics(value: bool) -> None:
     raw = response()
     wire(raw, "rules")["fixedOffset"] = value
-    assert validate(raw).data[0].expiration.offset.rules.fixed_offset is value
+    assert validate(raw).data[0].expiration.offset.rules.is_fixed_offset is value
 
 
 @pytest.mark.parametrize("value", [0, 1, "true", "false", None, [], {}])
@@ -656,7 +656,7 @@ def test_parse_corruption_to_any_public_level_is_detected_safely(
         elif corruption == "rule_value":
             option.expiration.offset.rules.transitions = ["private-parse-sentinel"]
         elif corruption == "rule_type":
-            option.expiration.offset.rules.fixed_offset = 1
+            option.expiration.offset.rules.is_fixed_offset = 1
         elif corruption == "address_value":
             shipment.ship_to_address.city = "private-parse-sentinel"
         elif corruption == "nullable_default":
@@ -739,7 +739,7 @@ def test_both_json_dumps_are_checked_for_shapes_fields_types_values_and_json(
         elif corruption == "offset":
             option["expiration"]["offset"]["seconds"] = False
         elif corruption == "rule":
-            option["expiration"]["offset"]["rules"]["fixed_offset"] = 1
+            option["expiration"]["offset"]["rules"]["is_fixed_offset"] = 1
         elif corruption == "address":
             shipment["ship_to_address"]["city"] = "private-output-value-sentinel"
         elif corruption == "shipment":
@@ -787,7 +787,7 @@ def test_both_json_dumps_are_checked_for_shapes_fields_types_values_and_json(
     assert "private-output" not in str(error)
 
 
-@pytest.mark.parametrize("location,name", [("root", "request_id"), ("root", "data"), ("rules", "fixed_offset"), ("fee", "amount"), ("address", "address_line2"), ("item", "item_qty")])
+@pytest.mark.parametrize("location,name", [("root", "request_id"), ("root", "data"), ("rules", "is_fixed_offset"), ("fee", "amount"), ("address", "address_line2"), ("item", "item_qty")])
 def test_missing_parsed_attributes_raise_safe_contract_errors(
     monkeypatch: pytest.MonkeyPatch,
     location: str,

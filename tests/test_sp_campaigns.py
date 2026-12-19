@@ -112,7 +112,7 @@ def test_bidding_is_preserved_as_complete_opaque_string_without_enum_or_date_par
                           start_date="not-parsed-as-date", state="other", campaign_type="other", premium_bid_adjustment=5)
     row = validate_sp_campaigns_response(raw).data[0]
     assert row.bidding == raw["data"][0]["bidding"] and row.start_time == "not-parsed-as-date"
-    assert row.state == row.campaign_type == "other" and row.premium_bid_adjustment == 5
+    assert row.state == row.campaign_type == "other" and row.has_premium_bid_adjustment == 5
 
 
 def empty_response() -> dict[str, object]:

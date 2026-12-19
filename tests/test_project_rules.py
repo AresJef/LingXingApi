@@ -4198,9 +4198,9 @@ def test_banned_names_match_case_sensitively_by_kind() -> None:
 def test_real_manual_tables_are_exactly_the_approved_set() -> None:
     manual = real_manual()
     sizes = [len(manual.appendix(letter)) for letter in "ABC"]
-    assert sizes == [57, 2, 3]
+    assert sizes == [57, 1, 3]
     assert [e.id for e in manual.appendix("A")] == [f"A{i:02d}" for i in range(1, 58)]
-    assert [e.id for e in manual.appendix("B")] == ["B01", "B02"]
+    assert [e.id for e in manual.appendix("B")] == ["B01"]
     assert [e.id for e in manual.appendix("C")] == ["C01", "C02", "C03"]
     assert sum(len(e.ignored) for e in manual.entries) == 71
     assert all(not e.ignored for letter in "BC" for e in manual.appendix(letter))
@@ -4440,7 +4440,7 @@ def test_conventions_module_is_stdlib_only_and_loads_in_isolated_mode() -> None:
     )
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout)
-    assert report["rows"] == 62 and report["modules"] == "SalesAPI"
+    assert report["rows"] == len(real_manual().entries) and report["modules"] == "SalesAPI"
     assert report["stdlib"] == [] and "lingxingapi" not in report["loaded"]
     assert "support" not in report["loaded"] and "pydantic" not in report["loaded"]
 

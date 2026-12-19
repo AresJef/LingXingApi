@@ -63,7 +63,7 @@ def test_all_real_rows_keys_values_types_and_dump_modes_are_kept() -> None:
             assert len(wire) == 15 and len(row.model_dump()) == 14
             assert type(wire["new_source"]) is int and wire["new_source"] == 1
             assert row.uid_idx == wire["unique_index"] == 0
-            assert row.received_time_local == wire["received_date_locale"] == "2026-09-03T00:00:00+00:00"
+            assert row.received_time_loc == wire["received_date_locale"] == "2026-09-03T00:00:00+00:00"
             assert row.received_time_utc == wire["received_date"] == "2026-09-03T00:00:00+00:00"
             assert type(row.received_time_ts) is int and row.received_time_ts == wire["received_date_timestamp"] == 1788364800
             assert list(row.model_dump())[:2] == ["uid_md5", "uid_idx"]

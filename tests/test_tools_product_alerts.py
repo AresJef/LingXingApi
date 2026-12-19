@@ -42,7 +42,7 @@ INT_FIELDS = {
 }
 ORDER = (
     "alert_id", "alert_model_id", "alert_model_name", "alert_rule_id", "alert_rule_name",
-    "alert_metric", "alert_time", "asin", "title", "country", "asin_url", "image_url", "skus",
+    "alert_metric", "alert_time", "asin", "title", "country", "asin_url", "image_url", "items",
     "notification_time", "notification_methods", "recipient_id", "recipient_name",
     "handling_status", "handling_status_desc", "read_status", "read_status_desc",
 )
@@ -109,7 +109,7 @@ def test_official_nonempty_shape(monkeypatch: pytest.MonkeyPatch) -> None:
     for name, upstream_key in INT_FIELDS.items():
         assert type(actual[name]) is int
         assert str(actual[name]) == ROW[upstream_key]
-    assert actual["skus"] == [{"lsku": "HO", "product_name": "示例本地商品"}]
+    assert actual["items"] == [{"lsku": "HO", "product_name": "示例本地商品"}]
     assert "mskus" not in actual and "msku_list" not in actual
     assert "mskus" not in schema.ProductAlert.model_json_schema()["properties"]
     assert "msku_list" not in schema.ProductAlert.model_json_schema(by_alias=True)["properties"]
@@ -121,16 +121,16 @@ def test_official_nonempty_shape(monkeypatch: pytest.MonkeyPatch) -> None:
     for name, field in schema.ProductAlert.model_fields.items():
         assert field.examples == [rendered[name]]
     for name, field in schema.ProductAlertSku.model_fields.items():
-        assert field.examples == [rendered["skus"][0][name]]
+        assert field.examples == [rendered["items"][0][name]]
 
 
-@pytest.mark.parametrize("key", ORDER + ("skus.0.lsku", "skus.0.product_name"))
+@pytest.mark.parametrize("key", ORDER + ("items.0.lsku", "items.0.product_name"))
 @pytest.mark.parametrize("blank", [False, True], ids=["missing", "null"])
 def test_row_required_keys_and_null(key: str, blank: bool) -> None:
     original = deepcopy(ROW)
     model = schema.ProductAlert
     obj = original
-    if key.startswith("skus.0."):
+    if key.startswith("items.0."):
         model, obj, key = schema.ProductAlertSku, original["sku_list"][0], key.split(".")[-1]
     alias = model.model_fields[key].validation_alias or key
     if blank:

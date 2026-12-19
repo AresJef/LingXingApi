@@ -20,7 +20,7 @@ IGNORED_ROW_FIELDS = {
 }
 CREATIVE_DEFAULT_FIELDS = {
     "asins": "asins",
-    "asinExclusions": "asin_excluded", "consentToTranslate": "consent_to_translate",
+    "asinExclusions": "asin_excluded", "consentToTranslate": "has_translation_consent",
     "brandName": "brand_name", "brandLogoAssetID": "brand_logo_asset_id", "brandLogoUrl": "brand_logo_url",
     "headline": "headline", "headlines": "headlines", "originalHeadline": "headline_original",
     "originalHeadlines": "headlines_original", "customImageAssetId": "custom_image_asset_id",

@@ -82,7 +82,8 @@ def test_explicit_synthetic_null_is_valid_and_does_not_create_missing_defaults(f
     node=row['item_list'][0] if field=='asin' else row
     node[field]=None
     parsed=validate_shipments_response(raw)
-    actual=getattr(parsed.data[0].items[0] if field=='asin' else parsed.data[0],field)
+    public_name = "note" if field == "remark" else field
+    actual = getattr(parsed.data[0].items[0] if field == "asin" else parsed.data[0], public_name)
     assert actual == (0 if field=='is_awd' else '')
     assert type(actual) is (int if field=='is_awd' else str)
 

@@ -179,7 +179,7 @@ class AdsAPI(BaseAPI):
                             # 广告预算 (JSON 字符串)
                             'budget': '{"amount": 1.0, "policy": "dateRange", "startDate": "20260313", "currencyCode": "GBP"}',
                             # 当前是否在预算范围内 (0: 超出预算, 1: 在预算内)
-                            'in_budget': 0,
+                            'is_in_budget': 0,
                             # 广告状态
                             'state': 'enabled',
                             # 服务状态 [原字段 'serving_status']
@@ -281,7 +281,7 @@ class AdsAPI(BaseAPI):
                             # 投放类型
                             'targeting_type': 'manual',
                             # 溢价报价调整 (0: 不调整, 1: 调整)
-                            'premium_bid_adjustment': 0,
+                            'has_premium_bid_adjustment': 0,
                             # 每日预算
                             'daily_budget': 6.0,
                             # 上次超出预算的时间（YYYY-MM-DD HH:MM:SS） [原字段 'lastOverBudgetAt']
@@ -1028,7 +1028,7 @@ class AdsAPI(BaseAPI):
                             # 自定义竞价调整
                             'bid_multiplier': 0.0,
                             # 是否使用自动竞价 (0: 否, 1: 是)
-                            'bid_optimization': 1,
+                            'is_bid_optimization_enabled': 1,
                             # SB 广告活动的竞价配置（JSON 字符串）
                             'bidding': '{"bidOptimization": true, "bidOptimizationStrategy": "MAXIMIZE_IMMEDIATE_SALES"}',
                             # 开始时间 [原字段 'start_date']
@@ -1238,7 +1238,7 @@ class AdsAPI(BaseAPI):
                                 # 广告创意排除 ASIN 列表 [原字段 'asinExclusions']
                                 "asin_excluded": ["A0A0A0AAJN", ...],
                                 # 是否同意翻译 [原字段 'consentToTranslate']
-                                "consent_to_translate": False,
+                                "has_translation_consent": False,
                                 # 品牌名称 [原字段 'brandName']
                                 "brand_name": "",
                                 # 品牌Logo素材ID [原字段 'brandLogoAssetID']

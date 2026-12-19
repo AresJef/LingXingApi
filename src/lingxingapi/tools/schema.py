@@ -591,7 +591,7 @@ class ProductAlert(BaseModel):
         description="商品图片地址。",
         examples=["https://example.com/images/product.jpg"],
     )
-    skus: list[ProductAlertSku] = Field(
+    items: list[ProductAlertSku] = Field(
         description="对应的本地商品列表。 [原字段 'sku_list']",
         examples=[[{"lsku": "HO", "product_name": "示例本地商品"}]],
         # - - - - - - - - - -
@@ -666,7 +666,7 @@ class ProductAlerts(ResponseV1):
                     'country': '美国',
                     'asin_url': 'https://example.com/dp/B09MT9BKGH',
                     'image_url': 'https://example.com/images/product.jpg',
-                    'skus': [{'lsku': 'HO', 'product_name': '示例本地商品'}],
+                    'items': [{'lsku': 'HO', 'product_name': '示例本地商品'}],
                     'notification_time': '2023-06-25 16:50:41',
                     'notification_methods': '站内消息,强提醒',
                     'recipient_id': 1,

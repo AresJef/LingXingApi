@@ -68,9 +68,9 @@ def first(value: _JSONValue) -> _JSONValue:
 
 
 def _placement_option_fee_names(value: dict[str, object], *, historical: bool) -> dict[str, object]:
-    """Project only the two renamed fields without changing the frozen evidence."""
-    def rename(row: dict[str, object], current: str) -> dict[str, object]:
-        old, new = (current, "fee_amt") if historical else ("fee_amt", current)
+    """Project renamed fields without changing the frozen evidence."""
+    def rename(row: dict[str, object], current: str, former: str = "fee_amt") -> dict[str, object]:
+        old, new = (current, former) if historical else (former, current)
         assert old in row and new not in row
         return {new if key == old else key: item for key, item in row.items()}
 
@@ -78,21 +78,25 @@ def _placement_option_fee_names(value: dict[str, object], *, historical: bool) -
     for option in value["data"]:
         item = rename(option, "total_fee")
         item["fees"] = [rename(fee, "amount") for fee in option["fees"]]
+        item["expiration"] = deepcopy(option["expiration"])
+        offset = item["expiration"]["offset"]
+        offset["rules"] = rename(offset["rules"], "is_fixed_offset", "fixed_offset")
         data.append(item)
     return {**value, "data": data}
 
 
-def shipment_closed_name(value: dict[str, object], *, historical: bool) -> dict[str, object]:
+def shipment_field_names(value: dict[str, object], *, historical: bool) -> dict[str, object]:
     """Project the approved Shipments output rename for the immutable historical evidence."""
-    old, new = (
-        ("is_shipment_closed", "shipment_closed") if historical else ("shipment_closed", "is_shipment_closed")
-    )
+    names = {"is_shipment_closed": "shipment_closed", "note": "remark"}
+    if not historical:
+        names = {old: new for new, old in names.items()}
     rows = value["data"]
     assert isinstance(rows, list)
     updated: list[dict[str, object]] = []
     for row in rows:
-        assert isinstance(row, dict) and old in row and new not in row
-        updated.append({new if key == old else key: item for key, item in row.items()})
+        assert isinstance(row, dict) and names.keys() <= row.keys()
+        assert row.keys().isdisjoint(names.values())
+        updated.append({names.get(key, key): item for key, item in row.items()})
     return {**value, "data": updated}
 
 
@@ -110,7 +114,7 @@ def historical_documentation_view(shown: dict[str, object], api: str) -> dict[st
     if api == "PlacementOptions":
         comparison = _placement_option_fee_names(shown, historical=True)
     elif api == "Shipments":
-        comparison = shipment_closed_name(shown, historical=True)
+        comparison = shipment_field_names(shown, historical=True)
     assert digest(comparison) == record["after_example_sha256"]
     previous = deepcopy(comparison)
     for slot in record["slots"]:
@@ -123,7 +127,7 @@ def historical_documentation_view(shown: dict[str, object], api: str) -> dict[st
     if api == "PlacementOptions":
         return _placement_option_fee_names(previous, historical=False)
     if api == "Shipments":
-        return shipment_closed_name(previous, historical=False)
+        return shipment_field_names(previous, historical=False)
     return previous
 
 

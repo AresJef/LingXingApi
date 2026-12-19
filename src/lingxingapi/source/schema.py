@@ -747,7 +747,7 @@ class FbaReturnOrder(BaseModel):
         # - - - - - - - - - -
         validation_alias="return_date_locale",
     )
-    update_time_cnt: str = Field(
+    update_time_cn: str = Field(
         description="数据最后修改时间 (北京时间)。 [原字段 'gmt_modified']",
         examples=['2026-10-03 12:44:11'],
         # - - - - - - - - - -
@@ -782,7 +782,7 @@ class FbaReturnOrders(ResponseV1):
                 'purchase_date_loc': '2025-07-09',
                 'return_time': '2025-08-07T01:57:29+01:00',
                 'return_date_loc': '2025-08-06',
-                'update_time_cnt': '2026-10-03 12:44:11',
+                'update_time_cn': '2026-10-03 12:44:11',
             },
         ]],
     )
@@ -2031,9 +2031,11 @@ class FbaInventoryItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="cg_price",
     )
-    mfn_listing_exists: str = Field(
-        description="是否是FBM配送 (Yes, No)。",
+    has_mfn_listing: str = Field(
+        description="是否是FBM配送 (Yes, No) [原字段 'mfn_listing_exists']。",
         examples=[''],
+        # - - - - - - - - - -
+        validation_alias="mfn_listing_exists",
     )
     mfn_fulfillable_qty: int = Field(
         description="FBM可售库存数量 [原字段 'mfn_fulfillable_quantity']。",
@@ -2041,9 +2043,11 @@ class FbaInventoryItem(BaseModel):
         # - - - - - - - - - -
         validation_alias="mfn_fulfillable_quantity",
     )
-    afn_listing_exists: str = Field(
-        description="是否是FBA配送 (Yes, No)。",
+    has_afn_listing: str = Field(
+        description="是否是FBA配送 (Yes, No) [原字段 'afn_listing_exists']。",
         examples=[''],
+        # - - - - - - - - - -
+        validation_alias="afn_listing_exists",
     )
     afn_fulfillable_qty: int = Field(
         description="FBA可售库存数量 [原字段 'afn_fulfillable_quantity']。",
@@ -2116,9 +2120,9 @@ class FbaInventory(ResponseV1):
             "landed_price": 0.0,
             "item_volume": 0.0,
             "cost_of_goods": 0.0,
-            "mfn_listing_exists": '',
+            "has_mfn_listing": '',
             "mfn_fulfillable_qty": 0,
-            "afn_listing_exists": '',
+            "has_afn_listing": '',
             "afn_fulfillable_qty": 0,
             "afn_unsellable_qty": 0,
             "afn_reserved_qty": 0,

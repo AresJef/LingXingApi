@@ -14,7 +14,7 @@ from test_sb_approved_fields import response
 
 DEFAULTS = {
     "asins": ('asins', []),
-    'asinExclusions': ('asin_excluded', []), 'consentToTranslate': ('consent_to_translate', False),
+    'asinExclusions': ('asin_excluded', []), 'consentToTranslate': ('has_translation_consent', False),
     'brandName': ('brand_name', ''), 'brandLogoAssetID': ('brand_logo_asset_id', ''),
     'brandLogoUrl': ('brand_logo_url', ''), 'headline': ('headline', ''),
     'headlines': ('headlines', []), 'originalHeadline': ('headline_original', ''),
