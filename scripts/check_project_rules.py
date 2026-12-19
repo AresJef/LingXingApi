@@ -408,7 +408,8 @@ def scan_project(
     from support.conventions import ConventionsError, load_manual, public_methods
     from support.hygiene_checks import hygiene_issues
     from support.source_checks import (
-        SourceIndex, docstring_issues, model_source_issues, sdk_source_issues, validator_sources,
+        SourceIndex, docstring_issues, model_source_issues, registered_banned_name_issues,
+        sdk_source_issues, validator_sources,
     )
 
     if example_gaps_only:
@@ -529,6 +530,8 @@ def scan_project(
     validator_paths = validator_sources(root)
     sources = {path.relative_to(root): path.read_text() for path in validator_paths}
     index = SourceIndex(sources)
+    owners = {f"{obj.__module__}.{obj.__qualname__}" for obj in (*methods, *models)}
+    issues.extend(registered_banned_name_issues(index, modules, owners, manual.banned, issues))
     for path, source in sources.items():
         issues.extend(
             f"{path}:{issue}"

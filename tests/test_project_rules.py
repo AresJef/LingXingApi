@@ -4879,3 +4879,57 @@ def test_project_scan_reports_new_banned_names_in_every_baseline_mode(tmp_path: 
     assert any("BANNED_NAME" in issue and "BasicAPI.States.remark" in issue for issue in result["issues"]), result["issues"]
     unchanged = rules_cli.scan_project(root, baseline=root)
     assert not any("BANNED_NAME" in issue for issue in unchanged["issues"])
+
+
+def test_current_non_sales_public_names_are_clean() -> None:
+    modules = rules_cli._load_api_modules(ROOT)
+    sources = {p.relative_to(ROOT): p.read_text() for p in rules.validator_sources(ROOT)}
+    names = rules.public_names(rules.SourceIndex(sources), modules)
+    non_sales = (item for item in names.values() if item.owner.split(".")[1] != "sales")
+    assert list(rules.banned_name_issues(non_sales, real_manual().banned)) == []
+
+
+def test_registered_names_are_checked_in_the_scanned_tree_and_cli(tmp_path: Path) -> None:
+    root = baseline_repo(tmp_path)
+    for endpoint in ("basic.States", "fba.PlacementOptions"):
+        put(root / f"tests/fixtures/{endpoint}.json", json.dumps({"endpoint": endpoint, "response": {}}))
+
+    def replace(relative: str, anchor: str, replacement: str) -> None:
+        path = root / "src/lingxingapi" / relative
+        source = path.read_text()
+        assert source.count(anchor) == 1
+        path.write_text(source.replace(anchor, replacement))
+
+    replace("basic/api.py", "def States(self, country_code: str)", "def States(self, skus: str)")
+    replace("basic/schema.py", "class State(BaseModel):", "class State(BaseModel):\n    remark: str")
+    replace("basic/param.py", "class CountryCode(Parameter):", "class CountryCode(Parameter):\n    edit_time_cnt: str")
+    replace("fba/schema.py", "class BaseItem(BaseModel):", "class BaseItem(BaseModel):\n    event_time_local: str")
+    replace("ads/schema.py", "class DspReport(BaseModel):", "class DspReport(BaseModel):\n    remark: str")
+    git(root, "add", "-f", ".")
+    git(root, "commit", "-qm", "stock names")
+
+    def check(issues: list[str]) -> None:
+        hits = [issue for issue in issues if " BANNED_NAME " in issue]
+        for declaration in ("BasicAPI.States.skus", "State.remark", "CountryCode.edit_time_cnt", "BaseItem.event_time_local"):
+            assert sum(f": {declaration} BANNED_NAME " in hit for hit in hits) == 1, hits
+        assert not any("DspReport." in hit or "/sales/" in hit for hit in hits)
+
+    for ref in (None, "HEAD"):
+        check(rules_cli.scan_project(root, baseline_ref=ref)["issues"])
+        args = ["--baseline-ref", ref] if ref else []
+        result = subprocess.run(
+            [sys.executable, "-B", "scripts/check_project_rules.py", "--json", *args],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+        assert result.returncode == 1, result.stderr
+        check(json.loads(result.stdout)["issues"])
+
+    for module, model in (("basic", "State"), ("ads", "DspReport")):
+        anchor = f"class {model}(BaseModel):\n    remark: str"
+        replace(f"{module}/schema.py", anchor, anchor.replace("remark: str", "remark: int\n    skus: str"))
+    issues = rules_cli.scan_project(root, baseline_ref="HEAD")["issues"]
+    for model in ("State", "DspReport"):
+        for name in ("remark", "skus"):
+            hits = [issue for issue in issues if f": {model}.{name} BANNED_NAME " in issue]
+            assert len(hits) == 1
+            assert ("实质变更" in hits[0]) == (name == "remark")

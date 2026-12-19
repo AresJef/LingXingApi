@@ -1055,6 +1055,23 @@ def banned_name_issues(names: Iterable[PublicName], banned: BannedNames, reason:
         )
 
 
+def registered_banned_name_issues(
+    index: SourceIndex,
+    modules: Mapping[str, str],
+    owners: set[str],
+    banned: BannedNames,
+    previous_issues: Iterable[str],
+) -> Iterator[str]:
+    """按完整限定名选取已登记声明，保留增量检查对同一位置给出的具体变更原因。"""
+    names = public_names(index, modules)
+    registered = (item for item in names.values() if item.owner in owners)
+    marker = " BANNED_NAME "
+    reported = {issue.partition(marker)[0] for issue in previous_issues if marker in issue}
+    for issue in banned_name_issues(registered, banned):
+        if issue.partition(marker)[0] not in reported:
+            yield issue
+
+
 def _registry(sources: Mapping[Path, str], path: Path) -> dict[str, str]:
     source = sources.get(path)
     if source is None:
